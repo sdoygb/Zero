@@ -71,3 +71,5 @@ import Zero.Zb083_Fan
 import Zero.Zb092_Chirality
 import Zero.Zb093_Structure
 import Zero.Zb094_Derivability
+import Zero.Zb100_Catalysis
+import Zero.Zb048_Challenge
