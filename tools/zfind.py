@@ -85,6 +85,7 @@ EXCLUDE = (
     ".git", "tools", "__pycache__", ".obsidian", ".DS_Store",
     "zenodo_tools", "zhihu_publish", "github_tools",
     "_snapshot", "移出_", "归档_",
+    "pdf_src",  # _staging/pdf_src 是正式篇的导出源码副本，进语料会让同一篇命中两次
 )
 TIER_WEIGHT = {"篇": 1.25, "文档": 1.0, "暂存": 0.85, "旧稿": 0.6}
 # 显示口径：与 zretrieval 的档位一致（内部键不变，只改展示）
@@ -116,6 +117,10 @@ def tier_of(rel: Path):
         return "旧稿"
     if top == "QM":
         return "文档"
+    if top in ("notes", "docs"):
+        # 合并库（2026-11-24）：Zb/Zc/Zd/Zs 四类篇的笔记分别住在 notes/zb|zc|zd|zs。
+        # 笔记是推导过程与反例的来源，按「文档」档进语料（权重低于正式篇）。
+        return "文档"
     if top == "ZeroGPU" and ((len(parts) > 1 and parts[1] == "doc") or parts[-1] == "README.md"):
         return "文档"
     if top == "ZeroLean" and parts[-1] == "README.md":
@@ -123,20 +128,69 @@ def tier_of(rel: Path):
     return None
 
 
-def load_docs():
-    docs = []
-    for p in sorted(ROOT.rglob("*.md")):
+CORPUS_CACHE = "zfind_corpus_cache.pkl"
+# 遍历时整棵剪掉的目录（15G 大件；里面没有可检索的正式篇/笔记）
+PRUNE = {
+    ".git", "tools", "__pycache__", ".obsidian", "zenodo_tools",
+    "zhihu_publish", "github_tools", "pdf_export", "visual", "figures",
+    "ZeroLean", "ZeroReal", "results",
+}
+
+
+def _corpus_files():
+    """按固定顺序列出参与语料的文件；tier_of 决定档位。
+
+    用 os.walk 剪枝而不是 rglob：15G 的库里 rglob 全部 md 要 1.5s，
+    剪掉大件目录后只走真正放文档的分支。
+    """
+    out = []
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = sorted(d for d in dirnames
+                             if not _excluded(d) and d not in PRUNE)
+        for name in sorted(filenames):
+            if not name.endswith(".md") or name == "README.md":
+                continue
+            p = Path(dirpath) / name
+            try:
+                rel = p.relative_to(ROOT)
+            except ValueError:
+                continue
+            tier = tier_of(rel)
+            if tier:
+                out.append((p, rel, tier))
+    return out
+
+
+def _corpus_signature(files):
+    """rel + mtime + size 的指纹；任一文件增删改都会换指纹。"""
+    import hashlib
+    h = hashlib.sha1()
+    for p, rel, tier in files:
         try:
-            rel = p.relative_to(ROOT)
-        except ValueError:
+            st = p.stat()
+        except OSError:
             continue
-        if p.name == "README.md":
-            continue
-        if any(_excluded(part) for part in rel.parts):
-            continue
-        tier = tier_of(rel)
-        if not tier:
-            continue
+        h.update(f"{rel}|{st.st_mtime_ns}|{st.st_size}|{tier}\n".encode())
+    return h.hexdigest()
+
+
+def load_docs():
+    """读全部语料；带 pickle 缓存（全库 4000 篇读全文约 2s，缓存后约 0.15s）。"""
+    import pickle
+
+    files = _corpus_files()
+    sig = _corpus_signature(files)
+    cache = ROOT / "ZeroReal" / "results" / CORPUS_CACHE
+    if cache.exists():
+        try:
+            blob = pickle.loads(cache.read_bytes())
+            if blob.get("sig") == sig and blob.get("vault") == str(ROOT):
+                return blob["docs"]
+        except Exception:  # noqa: BLE001 —— 坏缓存只该降级成重读
+            pass
+
+    docs = []
+    for p, rel, tier in files:
         try:
             text = p.read_text(encoding="utf-8")
         except (UnicodeDecodeError, OSError):
@@ -155,6 +209,11 @@ def load_docs():
             "heads_low": "\n".join(heads).lower(),
             "fname_low": fname.lower(),
         })
+    try:
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_bytes(pickle.dumps({"sig": sig, "vault": str(ROOT), "docs": docs}))
+    except OSError:
+        pass
     return docs
 
 _LAZY = {"docs": None}
@@ -212,18 +271,24 @@ def expand(terms, groups=None):
 
 # ─────────────────────────── 排名 ───────────────────────────
 
-def rank(terms, expanded):
-    n = len(docs())
+def rank(terms, expanded, pool=None):
+    """对 pool（默认全语料）打分。
+
+    两阶段检索用：先对「正式篇＋文档」打分（~600 篇），0 命中再对全库降级，
+    这样常见查询不必扫 3800 篇暂存。
+    """
+    pool = docs() if pool is None else pool
+    n = len(pool)
     # 判定型标记词（导出/定理/判定/开放…）只用来找既有判定，不参与打分：
     # 否则 pos/hist 查询会被「导出」这种高频词带成"命中 143 篇"。
     scored = [t for t in expanded if t not in MARKER] or expanded
     idf, df = {}, {}
     for t in scored:
-        df[t] = sum(1 for d in docs()
+        df[t] = sum(1 for d in pool
                     if count(d["fname_low"] + "\n" + d["heads_low"], t) or count(d["low"], t))
         idf[t] = math.log((n + 1) / (df[t] + 1)) + 1.0
     rows = []
-    for d in docs():
+    for d in pool:
         tb = sum(count(d["fname_low"] + "\n" + d["heads_low"], t) for t in scored)
         bb = {t: count(d["low"], t) for t in scored}
         total = sum(bb.values())
@@ -352,8 +417,21 @@ def cmd_search(a):
         print("用法：zfind.py search \"词1 词2\" --family obj")
         return 2
     expanded = expand(terms)
-    rows, df, _ = rank(terms, expanded)
+    # 两阶段：先扫「正式篇＋文档」；0 命中才降级扫全库（含 3781 篇暂存）。
+    # 暂存篇在词法上会糊住正式篇（实测 ClimX 稿挤掉 MoB2 标定），也占 97% 的加载量。
+    staged = bool(getattr(a, "staging", False))
+    pool = None if staged else [d for d in docs() if d["tier"] in ("篇", "文档")]
+    rows, df, _ = rank(terms, expanded, pool)
+    escalated = False
+    if pool is not None and not rows:
+        rows, df, _ = rank(terms, expanded)
+        escalated = True
     dead = [t for t in expanded if df.get(t, 0) == 0]
+    # --prefix 只保留指定编号族（Zb/Zc/Zd/Zs）的篇：合并库后跨主题词会互相挤占必读席位
+    prefixes = [x.strip() for x in (getattr(a, "prefix", "") or "").split(",") if x.strip()]
+    if prefixes:
+        rows = [r for r in rows
+                if note_prefix_num(note_id(r["doc"]))[0] in prefixes]
     must = [r for r in rows if r["primary_title"] and r["tier"] == "篇"]
     refs = [r for r in rows if r["primary_title"] and r["tier"] != "篇"]
     formal = [r for r in rows if r["tier"] == "篇"]
@@ -411,6 +489,10 @@ def cmd_search(a):
     print(f"━━ 查询族 {a.family}｜词：{' '.join(terms)}")
     print(f"   同义扩展：{'、'.join(x for x in expanded if x not in terms) or '（无）'}")
     print(f"   可搜 {len(docs())} 篇（正式 {sum(1 for d in docs() if d['tier'] == '篇')}）；本题命中 {len(rows)} 篇")
+    if prefixes:
+        print(f"   编号族过滤：{'、'.join(prefixes)}（其余前缀不参与排序与必读）")
+    if escalated:
+        print("   ⓘ 正式篇＋文档 0 命中，已降级扫全库（含暂存）")
     if dead:
         print(f"   ⚠ 库内 0 命中：{'、'.join(dead)}（拼写？该换说法？）")
     if must:
@@ -913,21 +995,24 @@ def audit_data():
     nmax = nums[-1] if nums else 0
     have = set(nums)
     missing = [n for n in range(1, nmax + 1) if n not in have]
-    searchable = 0
-    for q in ROOT.rglob("*.md"):
-        if q.name == "README.md":
-            continue
-        rel = q.relative_to(ROOT)
-        if any(_excluded(part) for part in rel.parts):
-            continue
-        if tier_of(rel):
-            searchable += 1
+    # 与 docs() 同一套语料口径（剪枝＋EXCLUDE），否则状态卡显示的可搜篇数会与实际检索不一致
+    searchable = len(_corpus_files())
     dirty, hits = [], 0
+    legacy_dirty, legacy_hits = [], 0
     try:
         sc = _style_check()
         for q in notes:
             hh = sc.scan(q)
-            if hh:
+            if not hh:
+                continue
+            # Zc／Zd／Zs 是 2026-11-24 合进来的存量篇（Zenodo 已发布），
+            # 体例命中只作基线记录、不追溯改写；Zb 仍要求 0 处。
+            pid = note_id(q.name)
+            pre = note_prefix_num(pid)[0] if pid else ""
+            if pre in ("Zc", "Zd", "Zs"):
+                legacy_dirty.append(q.name.split("_")[0])
+                legacy_hits += len(hh)
+            else:
                 dirty.append(q.name.split("_")[0])
                 hits += len(hh)
     except Exception:  # noqa: BLE001
@@ -936,12 +1021,12 @@ def audit_data():
     rd = ROOT / "README.md"
     if rd.exists():
         rt = rd.read_text(encoding="utf-8")
-        m1 = re.search(r"正式稿 \*\*(\d+) 篇\*\*（Z(\d{3})–Z(\d{3})）", rt)
-        m2 = re.search(r"下一篇编号 Z(\d{3})", rt)
-        if m1 and (int(m1.group(1)) != len(notes) or int(m1.group(3)) != nmax):
-            drift.append(f"README 写 {m1.group(1)} 篇 Z{m1.group(2)}–Z{m1.group(3)}，实测 {len(notes)} 篇 Z001–Z{nmax:03d}")
+        m1 = re.search(r"正式稿 \*\*(\d+) 篇\*\*", rt)
+        m2 = re.search(r"下一篇 (?:编号 )?`?Zb(\d{3})`?", rt)
+        if m1 and int(m1.group(1)) != len(notes):
+            drift.append(f"README 写 {m1.group(1)} 篇，实测 {len(notes)} 篇")
         if m2 and int(m2.group(1)) != nmax + 1:
-            drift.append(f"README 下一篇写 Z{m2.group(1)}，应为 Z{nmax + 1:03d}")
+            drift.append(f"README 下一篇写 Zb{m2.group(1)}，应为 Zb{nmax + 1:03d}")
     w = load_window()
     window = None
     if w and w.get("queries"):
@@ -951,6 +1036,7 @@ def audit_data():
     return {"ok": True, "formal": len(notes), "max": nmax, "next": nmax + 1,
             "missing": missing, "searchable": searchable,
             "drift": drift, "style": {"dirty": dirty, "hits": hits},
+            "legacy_style": {"dirty": legacy_dirty, "hits": legacy_hits},
             "window": window}
 
 
@@ -959,9 +1045,11 @@ def cmd_audit(a):
     if getattr(a, "json", False):
         print(json.dumps(data, ensure_ascii=False))
         return 0
-    print(f"正式 {data['formal']} 篇（Z001–Z{data['max']:03d}，缺 {len(data['missing'])} 个）；可搜 {data['searchable']} 篇")
+    print(f"正式 {data['formal']} 篇（主前缀 Zb001–Zb{data['max']:03d}，缺 {len(data['missing'])} 个）；可搜 {data['searchable']} 篇")
     print("README 漂移：" + ("；".join(data["drift"]) if data["drift"] else "无"))
-    print(f"体例机检：{len(data['style']['dirty'])} 篇 / {data['style']['hits']} 处")
+    lg = data.get("legacy_style") or {"dirty": [], "hits": 0}
+    print(f"体例机检：{len(data['style']['dirty'])} 篇 / {data['style']['hits']} 处（Zb 口径）"
+          f"；存量前缀 {len(lg['dirty'])} 篇 / {lg['hits']} 处（基线，不追溯）")
     return 0
 
 
@@ -1064,11 +1152,19 @@ def cmd_selftest(a):
 
     formal = [d for d in docs() if d["tier"] == "篇"]
     # 语料回归项绑定“某个具体库”的内容（哪篇该被命中）。空库／新库上它们必然失败，
-    # 但失败不说明工具坏了。故：库太小则跳过这些项并写明跳过，只跑与语料无关的逻辑项。
-    has_corpus = len(formal) >= 140
+    # 但失败不说明工具坏了。故：库太小或篇号不是旧库风格（裸 Z 号）则跳过这些项，
+    # 只跑与语料无关的逻辑项。合并库（Zb/Zc/Zd/Zs）走“新库”分支。
+    def _pref(d):
+        pid = note_id(d["key"])
+        return note_prefix_num(pid)[0] if pid else None
+    by_prefix = {}
+    for d in formal:
+        by_prefix[_pref(d)] = by_prefix.get(_pref(d), 0) + 1
+    old_style = by_prefix.get("Z", 0) >= 140
+    has_corpus = len(formal) >= 140 and old_style
     if not has_corpus:
-        print(f"1) 语料\n   跳过  语料回归项（本库正式篇 {len(formal)}，阈值 ≥140；"
-              f"这些断言绑定旧库内容，不适用于新库）")
+        print(f"1) 语料\n   跳过  旧库语料回归项（正式篇 {len(formal)}，前缀 {sorted(k for k in by_prefix if k)}；"
+              f"这些断言绑定旧库 Z 号，不适用于前缀库）")
     else:
         print("1) 语料")
         chk(len(formal) >= 140, f"正式篇 {len(formal)}（≥140）")
@@ -1095,6 +1191,15 @@ def cmd_selftest(a):
         chk("弱混合角" in e, f"Weinberg → 扩展出弱混合角（{e}）")
         rows, _, _ = rank(["Weinberg"], e)
         chk(any("Z151" in r["doc"] for r in rows[:5]), "Weinberg → 前 5 命中含 Z151")
+    elif len(formal) >= 140:
+        print("2) 已知标题命中（前缀库）")
+        h = title_hits("双缝")
+        chk("Zb027" in h, f"双缝 → 标题命中含 Zb027（实际 {h[:8]}）")
+        h = title_hits("精细结构")
+        chk("Zb036" in h, f"精细结构 → 含 Zb036（实际 {h[:8]}）")
+        print("3) 同义扩展")
+        e = expand(["Weinberg"])
+        chk("弱混合角" in e, f"Weinberg → 扩展出弱混合角（{e}）")
     else:
         print("3) 同义扩展")
         e = expand(["Weinberg"])
@@ -1119,6 +1224,9 @@ def cmd_selftest(a):
         d120 = resolve_doc("Z120")
         d014 = resolve_doc("Z014")
         chk(all([d117, d120, d014]), "测试篇存在")
+    elif len(formal) >= 3:
+        d117, d120, d014 = formal[:3]
+        chk(True, f"测试篇（真实前缀篇 {[d['name'][:8] for d in formal[:3]]}）")
     else:
         _F = [{"name": f"Z{n:03d}_测试.md"} for n in (1, 2, 3)]
         d117, d120, d014 = _F
@@ -1214,6 +1322,10 @@ def main():
     s.add_argument("query")
     s.add_argument("--family", default="obj", choices=["obj", "syn", "pos", "hist"])
     s.add_argument("--top", type=int, default=10)
+    s.add_argument("--prefix", default="",
+                   help="只保留这些编号族，如 Zb,Zd（合并库后防跨主题挤占必读）")
+    s.add_argument("--staging", action="store_true",
+                   help="强制扫全库（含暂存）；默认先扫正式篇＋文档，0 命中才降级")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_search)
 
