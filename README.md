@@ -12,7 +12,7 @@ Zero 把「零」立成一个可算的对象：
 
 $$
 \text{零}=\ker L,\qquad
-\text{场}=(\ker L)^{\perp}=\Bigl\{x:\textstyle\sum_v x_v=0\Bigr\}.
+\text{场}=(\ker L)^{\perp}=\left\{x:\textstyle\sum_v x_v=0\right\}.
 $$
 
 两条公理：
