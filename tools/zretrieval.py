@@ -1,23 +1,30 @@
 #!/usr/bin/env python3
-"""zretrieval.py —— 全语料检索（含归档），BM25 基线 + 可选的向量检索。
+"""zretrieval.py —— 全语料召回（本地两视图融合，默认不联网）。
 
 为什么要有它
 ------------
-`tools/zfind.py` 把 `_staging/归档_`、`移出_`、`_snapshot` 排除在语料之外（EXCLUDE 与
-`_excluded`），于是 1116 篇里只有 639 篇可搜。2026-10-28 那次"准备做对象=闭合构型"的
-判断就是因为这个盲区差点做错——决定性反证 D50／D51 正好在被排除的归档里。
+`tools/zfind.py` 把 `_staging/归档_`、`移出_`、`_snapshot` 排除在语料之外，于是
+2026-10-28 那次"准备做对象=闭合构型"的判断差点做错——决定性反证 D50／D51 正好在
+被排除的归档里。本工具是检索门的**第 0 步**：全语料召回，命中后再读原文核实。
 
-本工具做两件事：
-  1. **全语料 BM25**（纯标准库，无依赖）：把"唯一草稿"类归档纳入召回。
-  2. **可选向量检索**（SiliconFlow bge-m3，1024 维）：解决"换一套词就搜不到"。
-     需要 `~/.config/zero/siliconflow.env` 里的 SILICONFLOW_API_KEY 与账户余额。
+默认路径（`--multi`）：本地两视图融合，无网络、无 API：
+  · 词二元组视图：BM25 × 命中覆盖因子，问句骨架先删，二元组按 PMI 成词度加权；
+  · 单字视图：管形态变体（针扎→针刺／针灸）；
+  · 两路 RRF 融合。语料＝正式篇＋notes/＋`_staging` 根下工作稿与 `推导/`＋`归档_*`
+    （`_staging` 下的第三方项目工作区不收，见 local_search.STAGING_KEEP_SUB）。
+  索引落盘在 `ZeroReal/results/local_search/<sig>.pkl`，首次建库约 15 秒，之后秒开。
+  细节与评测见 `tools/local_search.py`、`tools/eval_local.py`。
+
+可选的联网向量路径（`--vector`／`--hybrid`／`embed`）保留但**不再自动调用**：
+它依赖 SiliconFlow 的嵌入接口与账户余额，接口 402 时会降级。没有余额时别用。
 
 用法
 ----
   python3 tools/zretrieval.py stats
-  python3 tools/zretrieval.py query "为什么格点上的点不能和层一一对应" --k 5
-  python3 tools/zretrieval.py embed          # 建向量索引（要 key+余额）
-  python3 tools/zretrieval.py query "..." --k 5 --vector
+  python3 tools/zretrieval.py query "为什么格点上的点不能和层一一对应" --k 5 --multi
+  python3 tools/zretrieval.py query "..." --k 5 --multi --json
+  python3 tools/zretrieval.py reindex            # 强制重建本地索引
+  python3 tools/zretrieval.py status             # 本地索引是否最新
 
 定位：**召回层**，不替代 zfind 的四族检索门与结论卡；命中后仍须读原文核实。
 """
@@ -140,20 +147,22 @@ def _tier(rel: str) -> str:
     return "正式"
 
 
-def chunk_file(p: Path) -> list[Chunk]:
+def chunk_file(p: Path, max_len: int | None = None, overlap: int | None = None) -> list[Chunk]:
     rel = str(p.relative_to(ROOT))
     # 篇名要能唯一定位到文件：截断会造出 "zero_layers_" 这种前缀，召回后无法登记已读
     note = NOTE_RE.match(p.name).group(1) if NOTE_RE.match(p.name) else p.stem
     tier = _tier(rel)
+    max_len = max_len or CHUNK_MAX
+    overlap = overlap or CHUNK_OVERLAP
     out = []
     for head, start, body in split_sections(p.read_text(encoding="utf-8", errors="ignore")):
         i = 0
         while i < len(body):
-            piece = body[i:i + CHUNK_MAX]
+            piece = body[i:i + max_len]
             out.append(Chunk(rel, note, head, start + body[:i].count("\n"), piece, tier))
-            if i + CHUNK_MAX >= len(body):
+            if i + max_len >= len(body):
                 break
-            i += CHUNK_MAX - CHUNK_OVERLAP
+            i += max_len - overlap
     return out
 
 
@@ -182,38 +191,47 @@ def index_status() -> dict:
             "dims": st.get("dims"), "chunks": st.get("chunks")}
 
 
-def corpus_signature(files, max_len: int, overlap: int) -> str:
+def corpus_signature(files, max_len: int, overlap: int, tag: str | None = None) -> str:
     h = hashlib.sha256()
     for p in files:
         st = p.stat()
         h.update(f"{p}|{st.st_mtime_ns}|{st.st_size}".encode())
-    h.update(f"|{CHUNK_TAG}|{max_len}|{overlap}".encode())
+    h.update(f"|{tag or CHUNK_TAG}|{max_len}|{overlap}".encode())
     return h.hexdigest()
 
 
+def corpus_cache_path(tag: str | None = None) -> Path:
+    tag = tag or CHUNK_TAG
+    if tag == CHUNK_TAG:
+        return CORPUS_CACHE
+    return CORPUS_CACHE.with_name(f"corpus_cache_{tag}.pkl")
+
+
 def load_corpus(use_cache: bool = True, max_len: int | None = None,
-                overlap: int | None = None):
-    """返回 (chunks, BM25)。带落盘缓存：文件没变就直接加载（0.64s vs 1.55s）。"""
+                overlap: int | None = None, tag: str | None = None):
+    """返回 (chunks, BM25)。带落盘缓存：文件没变就直接加载（0.64s vs 1.55s）。
+
+    tag=`sec`（整节，≤2000 字）或 `fine`（细块，450 字）；两级各自缓存、各自索引。
+    """
     import pickle
-    global CHUNK_MAX, CHUNK_OVERLAP
-    if max_len:
-        CHUNK_MAX = max_len
-    if overlap:
-        CHUNK_OVERLAP = overlap
+    tag = tag or CHUNK_TAG
+    ml = max_len or CHUNK_MAX
+    ov = overlap or CHUNK_OVERLAP
     files = iter_files()
-    sig = corpus_signature(files, CHUNK_MAX, CHUNK_OVERLAP)
-    if use_cache and CORPUS_CACHE.exists():
+    sig = corpus_signature(files, ml, ov, tag)
+    cache = corpus_cache_path(tag)
+    if use_cache and cache.exists():
         try:
-            d = pickle.loads(CORPUS_CACHE.read_bytes())
-            if d.get("sig") == sig and d.get("tag") == CHUNK_TAG:
+            d = pickle.loads(cache.read_bytes())
+            if d.get("sig") == sig and d.get("tag") == tag:
                 return d["chunks"], d["bm"]
         except Exception:  # noqa: BLE001
             pass
-    chunks = [c for f in files for c in chunk_file(f)]
+    chunks = [c for f in files for c in chunk_file(f, ml, ov)]
     bm = BM25().fit(chunks)
-    CORPUS_CACHE.parent.mkdir(parents=True, exist_ok=True)
-    CORPUS_CACHE.write_bytes(pickle.dumps(
-        {"sig": sig, "tag": CHUNK_TAG, "chunks": chunks, "bm": bm}, protocol=4))
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    cache.write_bytes(pickle.dumps(
+        {"sig": sig, "tag": tag, "chunks": chunks, "bm": bm}, protocol=4))
     return chunks, bm
 
 
@@ -270,11 +288,15 @@ class BM25:
 
 # ── 向量检索（可选）────────────────────────────────────────
 def cache_path(model: str = DEFAULT_MODEL, dims: int | None = None,
-               ctx: bool = False) -> Path:
+               ctx: bool = False, tag: str | None = None) -> Path:
+    """索引文件名：model-dims-{tag}[-ctx]。
+
+    tag：`sec`＝整节（≤2000 字），`fine`＝细块（450 字）。两级并存、查询时 RRF 融合。
+    """
     slug = model.split("/")[-1].lower().replace(".", "-")
     if dims:
         slug += f"-{dims}"
-    path = ROOT / "ZeroReal" / "results" / f"vector_index_{slug}-{CHUNK_TAG}.npz"
+    path = ROOT / "ZeroReal" / "results" / f"vector_index_{slug}-{tag or CHUNK_TAG}.npz"
     return path.with_name(path.stem + "-ctx" + path.suffix) if ctx else path
 
 
@@ -297,8 +319,9 @@ def _sf_key() -> str:
 def embed_chunks(chunks: list[Chunk], model: str = DEFAULT_MODEL, batch: int = 32,
                  workers: int = 2, limit: int | None = None, trunc: int = 480,
                  dims: int | None = None, ctx: bool = False,
-                 incremental: bool = False) -> None:
+                 incremental: bool = False, tag: str | None = None) -> None:
     """建向量索引。批小、并发低、带重试——隧道下 8 并发会超时，且批 32 超 8192 token。"""
+    tag = tag or CHUNK_TAG
     import concurrent.futures as cf
     import time
     import urllib.error
@@ -346,7 +369,7 @@ def embed_chunks(chunks: list[Chunk], model: str = DEFAULT_MODEL, batch: int = 3
     # 增量：只嵌入新块，已存在的键直接复用向量
     reuse: dict[str, "object"] = {}
     if incremental:
-        out0 = cache_path(model, dims, ctx)
+        out0 = cache_path(model, dims, ctx, tag)
         if out0.exists():
             import numpy as _np
             z0 = _np.load(out0)
@@ -380,19 +403,35 @@ def embed_chunks(chunks: list[Chunk], model: str = DEFAULT_MODEL, batch: int = 3
     else:
         arr = np.asarray(vecs, dtype=np.float32)
     arr /= np.linalg.norm(arr, axis=1, keepdims=True)
-    out = cache_path(model, dims, ctx)
+    out = cache_path(model, dims, ctx, tag)
     out.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(out, vec=arr, keys=np.array([c.key for c in chunks]))
     (out.with_suffix(".json")).write_text(json.dumps(
         [{"key": c.key, "path": c.path, "note": c.note, "heading": c.heading,
           "start": c.start, "tier": c.tier, "text": c.text[:300]} for c in chunks], ensure_ascii=False))
-    INDEX_STATE.write_text(json.dumps({
-        "built_at": __import__("datetime").datetime.now().isoformat(timespec="seconds"),
-        "model": model, "dims": dims or arr.shape[1], "ctx": ctx, "chunks": len(chunks),
-        "manifest": manifest(iter_files()),
-    }, ensure_ascii=False), encoding="utf-8")
+    INDEX_STATE.write_text(json.dumps(_merge_state(
+        tag=tag, model=model, dims=dims or arr.shape[1], ctx=ctx,
+        chunks=len(chunks), arr_dims=arr.shape[1]), ensure_ascii=False), encoding="utf-8")
     print(f"索引已存：{out}（{len(chunks)} 块，{arr.shape[1]} 维）")
     print(f"模型 {model}；本轮计费 token ≈ {tok[0]:,}（按 dashboard 单价自行折算）")
+
+
+def _merge_state(tag, model, dims, ctx, chunks, arr_dims) -> dict:
+    """索引状态按粒度合并：两级（fine/sec）各自记一份，manifest 共用。"""
+    now = __import__("datetime").datetime.now().isoformat(timespec="seconds")
+    prev = {}
+    if INDEX_STATE.exists():
+        try:
+            prev = json.loads(INDEX_STATE.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            prev = {}
+    gran = dict(prev.get("granularities") or {})
+    gran[tag] = {"tag": tag, "chunks": chunks, "dims": arr_dims, "ctx": ctx, "built_at": now}
+    return {
+        "built_at": now, "model": model, "dims": arr_dims, "ctx": ctx,
+        "chunks": chunks, "manifest": manifest(iter_files()),
+        "granularities": gran,
+    }
 
 
 def embed_one(text: str, model: str = DEFAULT_MODEL, dims: int | None = None) -> "object":
@@ -436,8 +475,14 @@ def query_vector(text: str, k: int = 8, model: str = DEFAULT_MODEL,
 
 
 # 多粒度：细块（450 字）与整节（≤2000 字）两套索引并存，篇号层面 RRF 融合
-FINE_INDEX = "vector_index_qwen3-embedding-8b-1024-ctx"
+FINE_INDEX = "vector_index_qwen3-embedding-8b-1024-fine-ctx"
 COARSE_INDEX = "vector_index_qwen3-embedding-8b-1024-sec-ctx"
+# RRF 各路上权重（2026-11-24 在 209 篇上实测：内容层 BM25 0.974 / 整节 0.684，
+# 等权融合会把 BM25 的第一名拖下来，故整节压低、细块作语义补强）
+RRF_W = {"lex": 0.2, "fine": 0.8, "sec": 1.0}   # 融合分支（非字面题）的权重
+ROUTE_RATIO = 1.2        # BM25 篇级 top1/top2 ≥ 此值 → 判为字面题，走纯 BM25
+FINE_MAX = 450          # 细块上限（字）；与整节 2000 字并存
+FINE_OVERLAP = 80
 
 
 def _load_index(name: str):
@@ -448,11 +493,11 @@ def _load_index(name: str):
     return z["vec"], meta
 
 
-LAST_MODE = "multi"   # "multi" | "bm25-fallback:<原因>"
+LAST_MODE = "local"   # "local-cache" | "local-built" | "bm25-fallback:<原因>"
 
 
 def bm25_only(text: str, chunks: list[Chunk], k: int = 10, pool: int = 30):
-    """全语料 BM25，按篇号去重。降级路径与检索门第 0 步同语料，只是没有语义层。"""
+    """旧单路 BM25（保留给 `--vault` 老库与对照评测；默认召回不再走它）。"""
     hits = BM25().fit(chunks).search(text, pool)
     seen, out = set(), []
     for i, (_, c) in enumerate(hits, 1):
@@ -463,44 +508,26 @@ def bm25_only(text: str, chunks: list[Chunk], k: int = 10, pool: int = 30):
     return out[:k]
 
 
-def multi_search(text: str, chunks: list[Chunk], k: int = 10, K: int = 60,
-                 model: str = DEFAULT_MODEL, dims: int | None = DEFAULT_DIMS):
-    """三路融合：BM25（整节）+ 细块向量 + 整节向量。
-
-    实测（18 条查询）：内容层 @5 = 0.944、MRR 0.760；D51 那条排第 4。
-    """
+def local_recall(text: str, k: int = 10, rebuild: bool = False):
+    """本地两视图召回（无网络）。返回 (hits, searcher)；hits = [(note, score)]。"""
     global LAST_MODE
-    import numpy as np
-    pool = max(k, 30)   # 候选池要够大：D51 单列在第 10–20 名，池小会漏掉
-    lex = [c.note for _, c in BM25().fit(chunks).search(text, pool)]
+    import local_search as lsmod
     try:
-        e = embed_one(text, model, dims)
+        searcher, mode = lsmod.load_or_build(ROOT, rebuild=rebuild, verbose=False)
     except Exception as exc:  # noqa: BLE001
         LAST_MODE = f"bm25-fallback：{type(exc).__name__}: {exc}"
-        return bm25_only(text, chunks, k, pool)
-    LAST_MODE = "multi"
-    lists = [lex]
-    loaded = 0
-    for name in (FINE_INDEX, COARSE_INDEX):
-        try:
-            vec, meta = _load_index(name)
-        except Exception:  # noqa: BLE001
-            continue                    # 缺哪一级就跳过哪一级，别整体降级
-        loaded += 1
-        idx = np.argsort(-(vec @ e))[:pool]
-        lists.append([meta[i]["note"] for i in idx])
-    if loaded == 0:
-        # 两级索引都没有：才退到纯 BM25
-        LAST_MODE = "bm25-fallback（缺向量索引；先跑 embed --ctx 建索引）"
-        return bm25_only(text, chunks, k, pool)
-    LAST_MODE = "multi" if loaded == 2 else "multi（仅一级索引）"
-    score: dict[str, float] = {}
-    for lst in lists:
-        for i, n in enumerate(lst, 1):
-            if n.upper().startswith("README"):
-                continue                    # 旧索引里还留着 README 块，查询时剔掉
-            score[n] = score.get(n, 0.0) + 1.0 / (K + i)
-    return sorted(score.items(), key=lambda x: -x[1])[:k]
+        chunks, _ = load_corpus()
+        return bm25_only(text, chunks, k), None
+    LAST_MODE = mode
+    return searcher.search(text, k), searcher
+
+
+def multi_search(text: str, chunks: list[Chunk] | None = None, k: int = 10, K: int = 60,
+                 model: str = DEFAULT_MODEL, dims: int | None = DEFAULT_DIMS,
+                 weights: dict | None = None):
+    """召回主路径：本地两视图（词二元组 + 单字）RRF 融合，不联网。"""
+    hits, _ = local_recall(text, k)
+    return hits
 
 
 def hybrid_search(text: str, chunks: list[Chunk], k: int = 8, K: int = 60,
@@ -535,59 +562,78 @@ def main() -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("stats")
     sub.add_parser("status")
+    sub.add_parser("reindex")
     q = sub.add_parser("query"); q.add_argument("text"); q.add_argument("--k", type=int, default=8)
     q.add_argument("--json", action="store_true", help="机器可读输出（供 zfind recall／插件调用）")
-    q.add_argument("--vector", action="store_true")
+    q.add_argument("--vector", action="store_true", help="联网向量（需 API/余额，已不默认）")
     q.add_argument("--model", default=DEFAULT_MODEL); q.add_argument("--dims", type=int, default=DEFAULT_DIMS)
-    q.add_argument("--hybrid", action="store_true")
-    q.add_argument("--multi", action="store_true", help="三路融合（推荐）")
+    q.add_argument("--hybrid", action="store_true", help="联网向量（需 API/余额，已不默认）")
+    q.add_argument("--multi", action="store_true", help="本地两视图融合（默认召回路径）")
     e = sub.add_parser("embed"); e.add_argument("--limit", type=int, default=None)
     e.add_argument("--batch", type=int, default=32); e.add_argument("--workers", type=int, default=2)
     e.add_argument("--dims", type=int, default=None)
     e.add_argument("--model", default=DEFAULT_MODEL)
     e.add_argument("--ctx", action="store_true")
     e.add_argument("--incremental", action="store_true", help="只嵌入变更块")
+    e.add_argument("--tag", default=CHUNK_TAG, choices=["sec", "fine"],
+                   help="索引粒度：sec＝整节（≤2000 字），fine＝细块（450 字）")
     a = ap.parse_args()
     apply_vault(a.vault)
 
     if a.cmd == "status":
-        st = index_status()
-        if st["state"] == "missing":
-            print(f"索引：未建（先跑 python3 tools/zretrieval.py embed --ctx）")
-            return 0
-        if st["state"] == "fresh":
-            print(f"索引：最新（{st['chunks']} 块，{st['model']}"
-                  f"{'/' + str(st['dims']) + '维' if st.get('dims') else ''}，建于 {st['built_at']}）")
-            return 0
-        n = len(st["added"]) + len(st["removed"]) + len(st["changed"])
-        print(f"索引：**过期** —— 语料变更 {n} 篇"
-              f"（新增 {len(st['added'])}／改 {len(st['changed'])}／删 {len(st['removed'])}）；"
-              f"重建：python3 tools/zretrieval.py embed --model \"{st.get('model')}\" "
-              f"{'--dims ' + str(st['dims']) + ' ' if st.get('dims') else ''}--ctx --incremental")
-        for k in (st["changed"] + st["added"])[:5]:
-            print(f"    · {k}")
+        import local_search as lsmod
+        sig, nfiles = lsmod.corpus_signature(ROOT)
+        path = lsmod.cache_path(sig, ROOT)
+        caches = sorted((ROOT / lsmod.CACHE_SUBDIR).glob("*.pkl"),
+                        key=lambda p: p.stat().st_mtime) if (ROOT / lsmod.CACHE_SUBDIR).exists() else []
+        if path.exists():
+            st = path.stat()
+            print(f"本地索引：最新（{nfiles} 篇；{path.name}，{st.st_size / 1e6:.0f}MB）")
+        elif caches:
+            print(f"本地索引：**过期**（语料或引擎变了；最近一份 {caches[-1].name}）")
+            print("  重建：python3 tools/zretrieval.py query \"…\" --multi   （会自动重建，约 15 秒）")
+        else:
+            print("本地索引：未建（首次 query --multi 会自动建，约 15 秒）")
         return 0
 
     if a.cmd == "stats":
+        import local_search as lsmod
+        sig, nfiles = lsmod.corpus_signature(ROOT)
+        path = lsmod.cache_path(sig, ROOT)
+        print(f"语料（本地索引口径）：{nfiles} 篇")
+        print(f"索引：{'已建' if path.exists() else '未建'}  {path}")
         files = iter_files()
         chunks, _ = load_corpus()
-        by_top = Counter(str(f.relative_to(ROOT)).split("/")[0] for f in files)
-        print(f"文件 {len(files)} 篇；块 {len(chunks)}")
-        for k, v in by_top.most_common():
-            print(f"  {k:24s} {v:4d}")
+        print(f"旧口径（联网向量时代的 {len(files)} 篇）：{len(chunks)} 块")
+        return 0
+
+    if a.cmd == "reindex":
+        import local_search as lsmod
+        searcher, mode = lsmod.load_or_build(ROOT, rebuild=True)
+        sig, nfiles = lsmod.corpus_signature(ROOT)
+        print(f"本地索引重建完成：{nfiles} 篇；缓存 {lsmod.cache_path(sig, ROOT)}")
         return 0
 
     files = iter_files()
-    chunks = [c for f in files for c in chunk_file(f)]
     if a.cmd == "embed":
+        tag = a.tag
+        ml = FINE_MAX if tag == "fine" else CHUNK_MAX
+        ov = FINE_OVERLAP if tag == "fine" else CHUNK_OVERLAP
+        chunks = [c for f in files for c in chunk_file(f, ml, ov)]
+        print(f"粒度 {tag}：{len(chunks)} 块（上限 {ml} 字）")
         embed_chunks(chunks, model=a.model, batch=a.batch, workers=a.workers,
-                     limit=a.limit, dims=a.dims, ctx=a.ctx, incremental=a.incremental)
+                     limit=a.limit, dims=a.dims, ctx=a.ctx, incremental=a.incremental,
+                     tag=tag)
         return 0
-
     if a.multi:
-        res = multi_search(a.text, chunks, a.k)
-        tmap = {c.note: c.tier for c in chunks}
-        pmap = {c.note: c.path for c in chunks}
+        res, searcher = local_recall(a.text, a.k, rebuild=getattr(a, "reindex", False))
+        if searcher is not None:
+            tmap = searcher.word.tiermap
+            pmap = searcher.word.notepath
+        else:
+            chunks = [c for f in files for c in chunk_file(f)]
+            tmap = {c.note: c.tier for c in chunks}
+            pmap = {c.note: c.path for c in chunks}
         if a.json:
             print(json.dumps({
                 "ok": True, "query": a.text, "mode": LAST_MODE, "k": len(res),
@@ -596,14 +642,16 @@ def main() -> int:
                          for n, sc in res],
             }, ensure_ascii=False))
             return 0
-        if LAST_MODE != "multi":
-            print(f"⚠ 语义检索不可用，已降级到全语料 BM25（{LAST_MODE}）")
+        if LAST_MODE.startswith("bm25-fallback"):
+            print(f"⚠ 本地索引不可用，退回旧单路 BM25（{LAST_MODE}）")
             print(f"查询（BM25 全语料）：{a.text}")
         else:
-            print(f"查询（三路融合 BM25+细块+整节）：{a.text}")
+            print(f"查询（本地两视图融合：词二元组＋单字）：{a.text}")
         for i, (n, sc) in enumerate(res, 1):
             print(f"  {i}. [{sc:.4f}] {n:24s} ({tmap.get(n, '?')})")
         return 0
+
+    chunks = [c for f in files for c in chunk_file(f)]
 
     if a.hybrid:
         print(f"查询（混合 BM25+向量）：{a.text}")

@@ -10,7 +10,7 @@
   preflight                 开工卡 ＋ 库况 ＋ 台账（每会话第一条命令）
   search "词1 词2" --family obj|syn|pos|hist
                             查库；打印「必读（标题命中）」「正文命中」「片段＋行号」
-  recall "用大白话问的问题"   第 0 步：全语料三路融合召回（740 篇含 `_staging/归档_推导稿`）
+  recall "用大白话问的问题"   第 0 步：全语料召回（本地两视图，含 `_staging` 与归档目录）
   prior "词"                库里关于该词的**既有判定**行（定理／判定／开放／具名输入）
   read Z117 Z120            登记已读（结论门据此判定）
   conclude --claim "…"      结论门：族不全／必读未读／已读<3 篇 ⟹ 拒绝（退出码 1）
@@ -535,7 +535,7 @@ def short_of(name: str) -> str:
 
 
 def recall_search(text: str, k: int = RECALL_K, timeout: int = 180) -> dict:
-    """全语料三路融合召回（含 `_staging/归档_推导稿`）。失败抛 RuntimeError。"""
+    """全语料召回（本地两视图，含归档目录）。失败抛 RuntimeError。"""
     if not ZRETRIEVAL.exists():
         raise RuntimeError(f"缺 {ZRETRIEVAL}")
     try:
@@ -589,9 +589,14 @@ def cmd_recall(a):
         print(f"✗ 全语料召回失败：{payload['error']}")
         print('  退回词法：python3 tools/zfind.py search "关键词" --family obj')
         return 1
-    mode = "三路融合" if payload["mode"] == "multi" else f"降级（{payload['mode']}）"
+    if payload["mode"].startswith("local"):
+        mode = "本地两视图（词二元组＋单字）"
+    elif payload["mode"] == "multi":
+        mode = "旧三路融合"
+    else:
+        mode = f"降级（{payload['mode']}）"
     print(f"━━ 全语料召回（{mode}）｜{text}")
-    print(f"   语料含 _staging/归档_推导稿；返回前 {len(hits)} 条")
+    print(f"   语料＝正式篇＋notes/＋_staging 工作稿与推导/＋归档目录；返回前 {len(hits)} 条")
     for i, h in enumerate(hits, 1):
         print(f"   {i}. [{h.get('score', 0):.4f}] {h.get('note', '?'):26s} ({h.get('tier', '?')})")
     print("   召回层只把证据送到面前；下结论仍须 read 原文，再走四族＋conclude。")

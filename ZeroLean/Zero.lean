@@ -1,5 +1,7 @@
 import Zero.Basic
 import Zero.Conjugation
+import Zero.DickeFiber
+import Zero.Zb045_Closure
 import Zero.AxiomLedger
 import Zero.Zb001_Zero
 import Zero.Zb003_AuxBallot
@@ -73,3 +75,7 @@ import Zero.Zb093_Structure
 import Zero.Zb094_Derivability
 import Zero.Zb100_Catalysis
 import Zero.Zb048_Challenge
+
+import Zero.Zb069_S3
+import Zero.Zb098_Capacity
+import Zero.Zb081_Chain

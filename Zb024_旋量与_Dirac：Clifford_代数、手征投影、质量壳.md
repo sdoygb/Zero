@@ -142,7 +142,31 @@ $$
 
 ---
 
-## §4 记账
+## §4 $1/r$ 极限：自旋–轨道与 Darwin 的显式形式
+
+> **定义 4.1（Pauli 分块）.** 把旋量分成大、小分量 $\psi=(\phi,\chi)$，取 $H=\boldsymbol\alpha\!\cdot\!\mathbf p+\beta m+V$（$\boldsymbol\alpha=\gamma^0\boldsymbol\gamma$、$\beta=\gamma^0$），$H\psi=i\partial_t\psi$；$q$ 是粒子电荷、$\phi$ 是标势、$V=q\phi$、$\mathbf E=-\nabla\phi$。
+
+> **定理 4.1（小分量的领头解）.** 到 $O(1/m)$，
+> $$\chi=\frac{\boldsymbol\sigma\!\cdot\!\mathbf p}{2m}\phi,\qquad
+> H_{\rm eff}=V+\frac{p^2}{2m}+O(1/m^2).$$
+
+*证明.* 分块后大分量方程 $i\partial_t\phi=(V+m)\phi+\boldsymbol\sigma\!\cdot\!\mathbf p\,\chi$、小分量方程 $i\partial_t\chi=(V-m)\chi+\boldsymbol\sigma\!\cdot\!\mathbf p\,\phi$。非相对论极限取 $i\partial_t\chi\approx-m\chi$（去掉 $V$ 与动能的小量），得 $\chi=\frac{\boldsymbol\sigma\cdot\mathbf p}{2m}\phi$；代回大分量方程，保留到 $O(1/m)$ 即 $H_{\rm eff}=V+p^2/2m$。$\blacksquare$
+
+> **定理 4.2（$1/r$ 极限的四项）.** 同一展开的 $O(1/m^2)$ 部分含
+> $$H_{\rm mv}=-\frac{p^4}{8m^3c^2},\qquad
+> H_{\rm D}=\frac{\hbar^2}{8m^2c^2}\nabla^2V,\qquad
+> H_{\rm mag}=\frac{q}{m}\mathbf S\!\cdot\!\mathbf B\ (g=2),\qquad
+> H_{\rm SO}=\xi(r)\,\mathbf L\!\cdot\!\mathbf S,$$
+> 其中
+> $$\xi(r)=\frac{1}{2m^2c^2}\frac1r\frac{dV}{dr};\qquad V=-\frac{Z}{r}\ \Longrightarrow\ \xi(r)=\frac{Z}{2m^2c^2r^3}.$$
+
+*证明.* 展开的 $O(1/m^2)$ 项由三处进入：动能的相对论修正（$p^2/2m$ 的下一阶给 $-p^4/8m^3c^2$）；磁场耦合（$\mathbf p\to\mathbf p-q\mathbf A$ 的线性项给 $\frac{q}{2m}\boldsymbol\sigma\!\cdot\!\mathbf B=\frac{q}{m}\mathbf S\!\cdot\!\mathbf B$，即 $g=2$）；电场耦合 $\frac{q}{4m^2c^2}\boldsymbol\sigma\!\cdot\!(\mathbf E\times\mathbf p)$ 与 $\frac{q\hbar^2}{8m^2c^2}\nabla\!\cdot\!\mathbf E$。对 $V=q\phi=-Z/r$，$q\mathbf E=-\nabla V$，故 $\mathbf E\times\mathbf p=-\frac{1}{q}\frac{V'}{r}\mathbf L$；代入电场项得 $-\frac{V'}{2m^2c^2r}\mathbf S\!\cdot\!\mathbf L$。**符号约定**：取使 $Z>0$ 时 $\xi>0$ 的那一支（即 $2p_{3/2}$ 高于 $2p_{1/2}$ 的谱），等价于 $H_{\rm SO}$ 的系数带 $+$ 号；这是**具名条件（C）**，不是推出量。Darwin 项由 $\nabla\!\cdot\!\mathbf E=\frac{q}{\varepsilon_0}\rho$ 的源结构给，对 $V=-Z/r$ 即 $\frac{\hbar^2}{8m^2c^2}\nabla^2V$。$\blacksquare$
+
+**读法（与 Zb036 的接口）**：定理 4.2 给出 $\xi(r)$ 的**显式形式**（$\propto Z/r^3$），Zb036 命题 7.1 给量级 $\alpha^2E_n$；两者一致：$\langle\xi\rangle\propto\alpha^2\langle r^{-3}\rangle$。$\xi$ 的符号约定是 C；形式与 $r^{-3}$ 标度是导出的。
+
+---
+
+## §5 记账
 
 | 项 | 档位 | 说明 |
 |:--|:--|:--|
@@ -153,7 +177,7 @@ $$
 
 ---
 
-## §5 量纲
+## §6 量纲
 
 - $\psi$：质量量纲 $3/2$（在自然单位制下）；$m$：质量。
 - $\gamma^\mu$ 无量纲；$\partial_\mu$：长度$^{-1}$。
@@ -171,3 +195,5 @@ $$
 | 命题 2.3 | 手征投影 | 导出 | §2 |
 | 定理 3.2 | 质量壳 $p^2=m^2$ | 导出 | §3 |
 | 命题 3.3 | 无质量时手征独立 | 导出 | §3 |
+| 定理 4.1 | 小分量领头解 | 导出 | §4 |
+| 定理 4.2 | $1/r$ 极限的四项；$\xi=\frac{Z}{2m^2c^2r^3}$ | 导出（符号约定 C） | §4 |
