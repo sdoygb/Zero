@@ -3,17 +3,22 @@
 这个仓库把一套离散/格点物理框架（下称 Zero）里**能被 Lean 内核逐行检查**的那部分命题写成 Lean 4 定理。
 它不是"把 96 篇都形式化"——那需要 850 条定理头的量级；它给的是**逐篇的机器验证状态**。
 
-## 现状（2026-11-10 机器检查）
+## 现状（2026-12-06 机器检查）
 
 | 项 | 值 |
 |:--|--:|
-| `lake build` | **通过**（9121 jobs） |
-| 审计定理（含辅助） | **959 条** |
-| 模块 | **75 个** `.lean`，8753 行 |
-| 有 kernel 定理的篇 | **42 / 96** |
+| `lake build` | **通过** |
+| 作者定理 | **554 条**（源码声明；其中 **535 条进审计**，19 条为 `private` 或未 import） |
+| 环境常量 | **1009 条**（含编译器生成的辅助定理 **474 条**） |
+| 模块 | **85 个** `.lean`，9347 行 |
+| 有 kernel 定理的篇 | **49 / 155** |
 | `sorryAx` 出现次数 | **0** |
-| 公理依赖 | `propext`（136 条只用它）、`Classical.choice`、`Quot.sound`；**60 条零公理** |
+| 公理依赖 | `propext`（37 条只用它）、`Classical.choice`、`Quot.sound`；**21 条零公理** |
 | 工具链 | Lean `v4.35.0` + Mathlib（`rev = "v4.35.0"`） |
+
+**两个计数不要混**：`theorems` 数的是源码里手写的 `theorem`/`lemma`；环境里 `Zero.*` 的
+thmInfo 常量还包括 `_proof_1_7`、`eq_1` 这类编译器为 `def`/`structure` 生成的辅助定理，
+后者不算定理数（`R4` 保证 `Zero/` 下每个模块都被 import，否则它的定理根本不进审计环境）。
 
 ## 它是什么 / 不是什么
 
@@ -37,17 +42,19 @@
 ```bash
 cd ZeroLean
 lake build                          # 全绿 = 所有定理被内核接受
-python3 scripts/check.py            # CI：build + 自动审计 + 三条守则
+python3 scripts/check.py            # CI：build + 自动审计 + 四条守则
 python3 scripts/check.py --coverage  # 逐篇覆盖
 python3 scripts/coverage_matrix.py   # 重生成覆盖矩阵
 ```
 
-## CI 三条守则
+## CI 四条守则
 
 - **R1 禁 `sorryAx`**：证明不许有洞。
 - **R2 公理白名单**：只允许 `propext` / `Classical.choice` / `Quot.sound`，以及
   `scripts/axioms-allow.txt` 里登记的具名输入；未登记的公有理 = 未登记的输入。
 - **R3 定理名对篇号**：`zbNNN_*` 的 NNN 必须对应真实存在的篇；文件名同理。
+- **R4 模块可达**：`Zero/` 下每个 `.lean`（`Audit.lean` 除外）必须被某个文件 import；
+  没被 import 的模块不进审计环境，R1–R3 都抓不到。
 
 审计由 `Zero/Audit.lean` 遍历环境里的 `Zero.*` 定理，逐条打印依赖公理；`check.py` 解析这些行。
 **依赖清单 = 机械版的"要素来源表"**：
@@ -67,7 +74,7 @@ python3 scripts/coverage_matrix.py   # 重生成覆盖矩阵
 | `Zero/Audit.lean` | 遍历 `Zero.*`，打印每条定理的公理依赖 |
 | `Zero/AxiomLedger.lean` | 公理账本（具名输入一览） |
 | `Zero/ZbNNN_*.lean` | 逐篇定理 |
-| `scripts/check.py` | CI：build + 审计 + 守则 R1–R3 |
+| `scripts/check.py` | CI：build + 审计 + 守则 R1–R4 |
 | `scripts/axioms-allow.txt` | 允许的具名输入清单 |
 
 ## 许可

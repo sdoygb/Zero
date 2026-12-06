@@ -18,6 +18,7 @@ import Zero.Zb010_Taylor
 import Zero.Zb011_DimDict
 import Zero.Zb011_DimCount
 import Zero.Zb011_Coupling
+import Zero.Zb011_Dimension
 import Zero.Zb012_AuxLaplacian
 import Zero.Zb012_Poisson
 import Zero.Zb013_Tensor
@@ -79,3 +80,6 @@ import Zero.Zb048_Challenge
 import Zero.Zb069_S3
 import Zero.Zb098_Capacity
 import Zero.Zb081_Chain
+import Zero.Zb129_Spectral
+
+import Zero.Zb131_Conj
