@@ -119,6 +119,11 @@ bash verify/run_all.sh    # 末行 ALL PASS
 
 ---
 
+## 给 AI 客户端
+
+`tools/zero_mcp.py` 是一个零依赖的 MCP server：挂到 Claude Desktop／Cursor 后，模型可以直接检索这 293 篇。
+配置与三个工具见 [MCP.md](MCP.md)。
+
 ## 体例
 
 - **正文只写正面结果**：已证写定理＋证明；未完整证明写「开放（背靠 Zbxxx 定理 n）」；不写判死式断语。
