@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb097 · 离散舞台的对称群：格点等距群是离散群，精确洛伦兹不变性住在极限里</title>
+<meta name="description" content="离散舞台的对称群：格点等距群是离散群，精确洛伦兹不变性住在极限里">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb097 · 离散舞台的对称群：格点等距群是离散群，精确洛伦兹不变性住在极限里</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb010（$O(a^2)$ 收敛、Weyl 极限）、Zb016（连续化的三条路线）、Zb062（有限系统无相变的同型判据）、Zb070（S／L／A 三档分层）、Zb005（色散与唯一锚）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>ZeroGPU/src/zb097_lattice_isometry.py</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>ZeroGPU/results/zb097_lattice_isometry.json</div></details></td></tr><tr><th>登记日期</th><td>2026-11-10</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇给”连续统为什么只能是近似”一句可算的判据。舞台是格点 <span class="math inline">\(\Lambda=a\mathbb Z^d\)</span>，<span class="math inline">\(a&gt;0\)</span>；它的<strong>等距群</strong> <span class="math inline">\(\operatorname{Isom}(\Lambda)\)</span> 是 <span class="math inline">\(\mathbb Z^d\rtimes O(d;\mathbb Z)\)</span>——平移可数、点群有限，整体是<strong>离散群</strong>。<span class="math inline">\(SO(d)\)</span>（<span class="math inline">\(d\ge2\)</span>）是连续群，不嵌入离散群。由此得到本库舞台的对称性结构：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{等距群}:\ \operatorname{Isom}(a\mathbb Z^d)\cong\mathbb Z^d\rtimes O(d;\mathbb Z),\quad O(d;\mathbb Z)\ \text{有限};\\
+&amp;\textbf{不相容}:\ SO(d)\ \text{不嵌入}\ \operatorname{Isom}(\Lambda)\quad(d\ge2);\\
+&amp;\textbf{住所在}:\ \text{舞台对称性}\ \subsetneq\ \text{连续对称性};\ \text{后者是}\ a\to0\ \text{的极限}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>三条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>等距群结构（定理 1.1）</strong>：<span class="math inline">\(\operatorname{Isom}(a\mathbb Z^d)\)</span> 恰为平移半直积点群，点群有限；给出 <span class="math inline">\(d=1,2,3,4\)</span> 的点群阶。</li>
+<li><strong>不嵌入（定理 1.2）</strong>：<span class="math inline">\(SO(d)\)</span> 不单射入 <span class="math inline">\(\operatorname{Isom}(\Lambda)\)</span>——基数论证，不依赖任何参数。</li>
+<li><strong>收敛率（推论 1.4）</strong>：舞台不变量的连续化以 <span class="math inline">\(O(a^2)\)</span> 逼近（Zb010 推论 1.3），故”连续统”在本库的准确含义是<strong>误差阶</strong>，不是精确对称群。</li>
+</ol>
+<p><strong>第四条结果（§5）</strong>：把外部那条三难（精确洛伦兹／有限信息密度／物理格距）并进来逐支核对，结论是——<strong>第一支由定理 1.2 独立给出，不需要有限信息密度</strong>；另两支的前提在库内不成立，故记为外部论证（档 E）。本库的账本熵是 <span class="math inline">\(O(\ln L)\)</span> 的亚广延量（Zb047 命题 5.2），与面积律 <span class="math inline">\(S\propto A\)</span> 不是同一个量。</p>
+<hr />
+<h2 id="等距群是离散群">§1 等距群是离散群</h2>
+<blockquote>
+<p id="def-1-0"><strong>定义 1.0（舞台）.</strong> 取 <span class="math inline">\(\Lambda_a:=a\mathbb Z^d\subset\mathbb R^d\)</span>，<span class="math inline">\(a&gt;0\)</span>。<span class="math inline">\(\operatorname{Isom}(\Lambda_a)\)</span> 是使 <span class="math inline">\(\Lambda_a\)</span> 映到自身的欧氏等距全体： <span class="math display">\[
+\operatorname{Isom}(\Lambda_a)=\bigl\{x\mapsto Rx+t\ :\ R\in O(d),\ t\in\mathbb R^d,\ (R\Lambda_a+t)\subseteq\Lambda_a\bigr\}.
+\tag{1.1}
+\]</span></p>
+</blockquote>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（等距群的结构）.</strong> 记 <span class="math inline">\(T_a:=\{x\mapsto x+t:t\in\Lambda_a\}\)</span>、<span class="math inline">\(P_a:=\{R\in O(d):R\Lambda_a=\Lambda_a\}\)</span>。则 <span class="math display">\[
+\operatorname{Isom}(\Lambda_a)=T_a\rtimes P_a,\qquad T_a\cong\mathbb Z^d,\qquad |P_a|&lt;\infty .
+\tag{1.2}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 先看 <span class="math inline">\(t\)</span>：<span class="math inline">\(R=1\)</span> 时 <span class="math inline">\(0\in\Lambda_a\)</span>，故 <span class="math inline">\(t\in\Lambda_a\)</span>，于是纯平移部分恰是 <span class="math inline">\(T_a\cong\mathbb Z^d\)</span>。</p>
+<p>再看 <span class="math inline">\(P_a\)</span>：取标准基 <span class="math inline">\(e_i\)</span>，<span class="math inline">\(R\)</span> 是正交阵且把 <span class="math inline">\(\Lambda_a\)</span> 的双向生成集 <span class="math inline">\(\{ae_i\}\)</span> 映到自身，故 <span class="math inline">\(aRe_i\in\Lambda_a\)</span>，即 <span class="math inline">\(R\in\mathbb Z^{d\times d}\)</span>（元素为整数）。正交且整数 <span class="math inline">\(\Longrightarrow\)</span> 每列是单位向量且各列正交，故每列恰有一个 <span class="math inline">\(\pm1\)</span>、其余为零——这种矩阵只有有限多个（至多 <span class="math inline">\(2^d d!\)</span> 个），且构成群。</p>
+<p>最后，任一等距可写为 <span class="math inline">\(x\mapsto R(x+t_0)+t_1\)</span> 的合成，<span class="math inline">\(R\in P_a\)</span>，故整体是 <span class="math inline">\(T_a\rtimes P_a\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-1-5"><strong>推论 1.5（点群的阶与维数的关系）.</strong> <span class="math inline">\(|P_a|=2^d d!\)</span> 当 <span class="math inline">\(\Lambda_a\)</span> 是立方格且 <span class="math inline">\(R\)</span> 允许把 <span class="math inline">\(e_i\)</span> 送到 <span class="math inline">\(\pm e_j\)</span>；对本库用的 <span class="math inline">\(d=4\)</span>，<span class="math inline">\(|P_a|=2^4\cdot 4!=384\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 由定理 1.1 的证明，每列恰有一个 <span class="math inline">\(\pm1\)</span>，选择位置（<span class="math inline">\(d!\)</span> 种）与符号（<span class="math inline">\(2^d\)</span> 种）独立，故 <span class="math inline">\(|P_a|=2^d d!\)</span>。脚本 <code>zb097_lattice_isometry.py</code> 在 <span class="math inline">\(d=1,2,3,4\)</span> 上枚举核对：<span class="math inline">\(2,8,48,384\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>读法.</strong> <span class="math inline">\(|\operatorname{Isom}(\Lambda_a)|=\aleph_0\)</span>——可数。这一条不看 <span class="math inline">\(a\)</span> 的大小，<span class="math inline">\(a\to0\)</span> 也不变：<strong>变小的是格距，不是对称群的基数</strong>。</p>
+</blockquote>
+<hr />
+<h2 id="sod-不嵌入">§2 <span class="math inline">\(SO(d)\)</span> 不嵌入</h2>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（不嵌入）.</strong> 对 <span class="math inline">\(d\ge2\)</span>，不存在单同态 <span class="math inline">\(\iota:SO(d)\hookrightarrow\operatorname{Isom}(\Lambda_a)\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 由定理 1.1，<span class="math inline">\(\operatorname{Isom}(\Lambda_a)\)</span> 是可数集（<span class="math inline">\(\mathbb Z^d\times P_a\)</span>，两者都有限或可数）。<span class="math inline">\(SO(d)\)</span>（<span class="math inline">\(d\ge2\)</span>）与 <span class="math inline">\(\mathbb R\)</span> 等势，不可数。可数集不含有不可数子集，故无单射，更无单同态。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-1-3"><strong>推论 1.3（对称性的住址）.</strong> 舞台的对称群是离散群；连续旋转群是 <span class="math inline">\(a\to0\)</span> 的极限对象，不在舞台的对称群里面。这两件事的差别是<strong>基数</strong>的差别，不是”精度不足”。</p>
+</blockquote>
+<blockquote>
+<p><strong>注 1.6（为什么不靠 DGS 定理）.</strong> 文献里有一条更强的陈述（周期格点不存在精确 <span class="math inline">\(SO(d)\)</span> 不变的理论，常引 1977 年的结果）。本篇用的是更弱、更初等的一条：<strong>等距群可数</strong>。差别在于：DGS 那条讲的是”理论的对称性”，需要先定义”理论”；本篇只讲”舞台的对称群”，一步到位。两条的结论方向一致，本篇只取能自证的那条。</p>
+</blockquote>
+<hr />
+<h2 id="连续统在本库的准确含义">§3 连续统在本库的准确含义</h2>
+<blockquote>
+<p id="cor-1-4"><strong>推论 1.4（误差阶）.</strong> 设 <span class="math inline">\(u\)</span> 是舞台上由格点数据给出的场的采样，<span class="math inline">\(D_a\)</span> 是二阶中心差分（Zb010 定义 1.1）。若 <span class="math inline">\(f\in C^6\)</span>，则 <span class="math display">\[
+\max_i\bigl|(D_af)_i-f&#39;&#39;(x_i)\bigr|\le\frac{a^2}{12}\lVert f^{(4)}\rVert_\infty+O(a^4).
+\tag{3.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 即 Zb010 定理 1.2 与推论 1.3，Taylor 展开逐项；改写为”连续化误差”的口径。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> “连续统”在本库不是一个精确的对称群，而是一个<strong>误差阶</strong>：<span class="math inline">\(O(a^2)\)</span> 的局部逼近（Zb010），<span class="math inline">\(O(a)\)</span> 的 Weyl 关系收敛（Zb010 定理 1.6、推论 1.7）。由 §2，这不是逼近得不够好，而是<strong>逼近是唯一可能的成立方式</strong>——被逼近的那个对象（连续群）本身不坐在舞台上。</p>
+<p>这条与 Zb065 §5 的读法一致：洛伦兹不变量是 <span class="math inline">\(\hat q\to0\)</span> 的切片。</p>
+<hr />
+<h2 id="同型判据库里已有的两个先例">§4 同型判据：库里已有的两个先例</h2>
+<p>本篇的论证形状在本库不是第一次出现。两个先例给出了同样的”阶段—极限”结构：</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">篇</th>
+<th style="text-align: left;">有限的那一侧</th>
+<th style="text-align: left;">极限的那一侧</th>
+<th style="text-align: left;">结构</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Zb062</strong></td>
+<td style="text-align: left;">有限维 <span class="math inline">\(Z(\beta)=\sum_i e^{-\beta E_i}\)</span> 解析</td>
+<td style="text-align: left;">真正的相变（<span class="math inline">\(F\)</span> 的非解析点）</td>
+<td style="text-align: left;">有限系统<strong>没有</strong>非解析点；相变要作为外部结构（I）加入</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Zb097（本篇）</strong></td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Isom}(\Lambda_a)\)</span> 可数</td>
+<td style="text-align: left;"><span class="math inline">\(SO(d)\)</span> 连续</td>
+<td style="text-align: left;">舞台<strong>不含</strong>连续群；连续对称性只在 <span class="math inline">\(a\to0\)</span> 的极限里</td>
+</tr>
+</tbody>
+</table>
+<p>两篇的共同形态：</p>
+<p><span class="math display">\[
+\boxed{\;\text{有限结构} \Longrightarrow \text{某类连续对象只以极限身份出现}\;}
+\tag{4.1}
+\]</span></p>
+<p>Zb062 用的是”有限个指数之和解析”，本篇用的是”可数集不含不可数子集”。二者都是<strong>基数／解析性</strong>层面的判据，不依赖参数取值。</p>
+<hr />
+<h2 id="把-b-并进来的账">§5 把 (B) 并进来的账</h2>
+<p>外部文献里有一条更强的三难陈述，把三件事放在一起：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">记号</th>
+<th style="text-align: left;">陈述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">(A)</td>
+<td style="text-align: left;">精确欧氏/洛伦兹不变性</td>
+</tr>
+<tr>
+<td style="text-align: left;">(B)</td>
+<td style="text-align: left;">有限信息密度（<span class="math inline">\(S=A/4\ell_P^2\)</span>，贝肯斯坦—霍金）</td>
+</tr>
+<tr>
+<td style="text-align: left;">(C)</td>
+<td style="text-align: left;">格距是物理常数（不是要趋于零的调节器）</td>
+</tr>
+</tbody>
+</table>
+<p>三难的形式是：任两条推出第三条的否定。</p>
+<h3 id="三难的三支逐个核">§5.1 三难的三支逐个核</h3>
+<p>本库对这支的账，逐条按档位记：</p>
+<p><strong><span class="math inline">\((B)+(C)\Rightarrow\neg(A)\)</span>：由定理 1.2 直接给出。</strong> 若舞台是 <span class="math inline">\(a\mathbb Z^d\)</span> 且 <span class="math inline">\(a&gt;0\)</span>，则 <span class="math inline">\(\operatorname{Isom}(a\mathbb Z^d)\)</span> 可数；<span class="math inline">\(SO(d)\)</span> 不可数；故 <span class="math inline">\(SO(d)\)</span> 不嵌在舞台的对称群里。<strong>这一支不需要 (B)</strong>——本篇 §2 已经独立给出。把 (B) 并进来只是把结论加强成”任何有限信息密度也救不了”，而舞台本身的那一半已经立住。</p>
+<p><strong><span class="math inline">\((A)+(C)\Rightarrow\neg(B)\)</span>：这一支在库内不成立。</strong> 它的论证是”精确 <span class="math inline">\(SO(4)\)</span> + 固定格距 ⟹ 单个顶点的旋转轨道是半径 <span class="math inline">\(\ell_P\)</span> 的球面 <span class="math inline">\(S^3\)</span>，不可数 ⟹ 每格自由度无穷”。库内的情形不是这样：舞台的顶点是一个点，不是整个轨道；旋转不作用在顶点上（§2），只作用在<strong>场</strong>上。故”<span class="math inline">\(S^3\)</span> 的不可数性 ⟹ 无穷自由度”这一步在库内没有对应——<strong>本库的顶点自由度不随轨道变化</strong>。</p>
+<p><strong><span class="math inline">\((A)+(B)\Rightarrow\neg(C)\)</span>：这一支在库内也不取。</strong> 它要求 (A) 成立并且格距是物理的。库内 (A) 已由定理 1.2 排除，(C) 也未取（§5.2）。这一支的前提在库内两条都不成立，故<strong>它的结论（格距只能是调节器）在库内不成为定理</strong>。</p>
+<blockquote>
+<p><strong>读法.</strong> 三支里，本库真正接住的只有第一支，而且接住的方式比原文更强——定理 1.2 只用了”舞台是格点”，(B) 一次也没用。另两支的前提在库内不成立，故它们在库内不是定理，而是<strong>外部论证</strong>（档 E）。</p>
+</blockquote>
+<h3 id="库内已有关于-b-的东西账本熵">§5.2 库内已有关于 (B) 的东西：账本熵</h3>
+<p>本库不推贝肯斯坦—霍金熵，但有一件相关的结果，能说明 (B) 在库内属于哪一层。</p>
+<blockquote>
+<p id="prop-5-1"><strong>命题 5.1（本库的熵增长率与面积律的对照）.</strong> 由 Zb047 命题 5.2，账本熵 <span class="math inline">\(H(p)\le\ln L\)</span>；若把 <span class="math inline">\(L\)</span> 取成格点的自由度计数，则 <span class="math display">\[
+\frac{H}{L}\le\frac{\ln L}{L}\longrightarrow 0 ,
+\tag{5.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 即 Zb047 命题 5.2，逐字引用；此处只做对照读法。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 面积律说 <span class="math inline">\(S\propto A\)</span>，即<span class="math inline">\(S\)</span> 随”边界大小”线性增长；本库的账本熵是 <span class="math inline">\(O(\ln L)\)</span>，按体积计是<strong>亚广延</strong>的。两件事的增长率不同：</p>
+<p><span class="math display">\[
+\text{面积律}:\ S\propto A\sim L^{d-1}\qquad\text{本库账本熵}:\ S\le\ln L .
+\]</span></p>
+<p><strong>这不是矛盾，是记账对象不同</strong>：面积律数的是”边界上的信息容量”，本库的账本熵数的是”记录多重集上的最大熵”（Zb047 §3 的粗粒化）。把两者等同需要一条桥，而库内没有这条桥。</p>
+<p><strong>故 (B) 在本库的档位定为：外部已证定理（E），且与库内熵不是同一个量。</strong></p>
+<h3 id="本库对-c-的账">§5.3 本库对 (C) 的账</h3>
+<p>Zb005 把 <span class="math inline">\(a\)</span> 钉成 <span class="math inline">\(\lambda_C(e)/8.8767\)</span>（唯一锚的读数）。这是一个<strong>单位（锚）</strong>层面的选择：</p>
+<p><span class="math display">\[
+\text{本库取 (C)? 不取——}a\ \text{是锚的读数，不是物理格距}
+\tag{5.2}
+\]</span></p>
+<p>这条选择在本篇的论证上不承担任何重量：定理 1.2 对任意 <span class="math inline">\(a&gt;0\)</span> 成立，与 <span class="math inline">\(a\)</span> 取什么值无关。</p>
+<blockquote>
+<p><strong>小结.</strong> 三难原文的形状是”三条互斥，选两条”。；本库的位置是：第一条（舞台不含 <span class="math inline">\(SO(d)\)</span>）<strong>已自证</strong>；第二条（有限信息密度）是<strong>(E) 且与库内熵不同量</strong>；第三条（格距物理）<strong>不取</strong>。三者之外，本库不需要任何”选”。</p>
+</blockquote>
+<hr />
+<h2 id="判定">§6 判定</h2>
+<p><strong>边界汇总.</strong> 本篇的连续极限与面积律对照，见 Zb126 的量子引力节。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">问题</th>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">舞台的对称群是什么</td>
+<td style="text-align: left;"><span class="math inline">\(\mathbb Z^d\rtimes O(d;\mathbb Z)\)</span>，可数</td>
+<td style="text-align: left;">定理 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">精确 <span class="math inline">\(SO(d)\)</span> 在不在舞台里</td>
+<td style="text-align: left;"><strong>不在</strong></td>
+<td style="text-align: left;">定理 1.2（基数）</td>
+</tr>
+<tr>
+<td style="text-align: left;">“连续统”在本库指什么</td>
+<td style="text-align: left;"><strong>误差阶</strong>：<span class="math inline">\(O(a^2)\)</span> 局部、<span class="math inline">\(O(a)\)</span> Weyl</td>
+<td style="text-align: left;">推论 1.4、Zb010 定理 1.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">这和 Zb062 是不是同一形态</td>
+<td style="text-align: left;"><strong>是</strong>：有限结构 ⟹ 连续对象只以极限出现</td>
+<td style="text-align: left;">§4 表</td>
+</tr>
+<tr>
+<td style="text-align: left;">三难是否需要贝肯斯坦—霍金熵</td>
+<td style="text-align: left;"><strong>不需要</strong>：第一支由定理 1.2 独立给出</td>
+<td style="text-align: left;">§5.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">(B) 在库内是什么</td>
+<td style="text-align: left;">外部已证定理（E）；与账本熵不同量（<span class="math inline">\(A\)</span> vs <span class="math inline">\(\ln L\)</span>）</td>
+<td style="text-align: left;">§5.2、Zb047 命题 5.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">(C) 在库内取不取</td>
+<td style="text-align: left;"><strong>不取</strong>：<span class="math inline">\(a\)</span> 是锚的读数</td>
+<td style="text-align: left;">§5.3、Zb005</td>
+</tr>
+<tr>
+<td style="text-align: left;">另两支在库内是不是定理</td>
+<td style="text-align: left;"><strong>不是</strong>：前提在库内不成立，记为外部论证</td>
+<td style="text-align: left;">§5.1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话</strong>：本库的舞台给出一组离散对称性，连续对称性是它的极限而非成员；连续统的成立方式是误差阶，不是精确不变性。</p>
+<hr />
+<h2 id="声明分层借-zb070-的-sla加一档-e">§7 声明分层（借 Zb070 的 S／L／A，加一档 E）</h2>
+<p>本篇每条陈述标明档位。Zb070 已给 S／L／A 三档（陈述层／承重层／公理层），本篇加一档：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">档</th>
+<th style="text-align: left;">含义</th>
+<th style="text-align: left;">本篇用到它的地方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>A</strong></td>
+<td style="text-align: left;">从 Zb001 两条公理 + 构造推出</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>L</strong></td>
+<td style="text-align: left;">被某条推导实际承重</td>
+<td style="text-align: left;">定理 1.2（§2 用它，Zb010 的误差阶也用它）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>S</strong></td>
+<td style="text-align: left;">只用库内定义陈述</td>
+<td style="text-align: left;">定义 1.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>E</strong></td>
+<td style="text-align: left;"><strong>外部已证定理</strong>（不属本库，作为具名条件 C）</td>
+<td style="text-align: left;">注 1.6 提到的 DGS 型结果；§5 的贝肯斯坦—霍金</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">结论</th>
+<th style="text-align: left;">档</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.1（等距群结构）</td>
+<td style="text-align: left;"><strong>A</strong>（正交+整数 ⟹ 有限，自证）</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 1.2（不嵌入）</td>
+<td style="text-align: left;"><strong>A</strong>（基数，自证）</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 1.4（误差阶）</td>
+<td style="text-align: left;"><strong>L</strong>（承 Zb010 定理 1.2）</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5 的三难</td>
+<td style="text-align: left;"><strong>E 待记账</strong>（(B) 未并入）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>为什么要加 E 档</strong>：外部定理（如 DGS）不是本库的 A，也不是 S；把它混进 A 会让”自证”的含义失效。单列一档，读者一眼能看出哪条结论依赖本库之外的已证结果。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.1</td>
+<td style="text-align: left;">已证（§1，两段：平移、点群）</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 1.2</td>
+<td style="text-align: left;">已证（§2，基数论证）</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 1.4</td>
+<td style="text-align: left;">已证（引 Zb010 定理 1.2）</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 1.5</td>
+<td style="text-align: left;">已证 + 脚本枚举 <span class="math inline">\(d\le4\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">系到 Zb062／Zb065／Zb010</td>
+<td style="text-align: left;">已指</td>
+</tr>
+<tr>
+<td style="text-align: left;">三难第一支</td>
+<td style="text-align: left;">已由其独立给出（定理 1.2），未用 (B)</td>
+</tr>
+<tr>
+<td style="text-align: left;">三难另两支</td>
+<td style="text-align: left;">前提在库内不成立，记为外部论证（E），未当定理</td>
+</tr>
+<tr>
+<td style="text-align: left;">(B) 的档位</td>
+<td style="text-align: left;">(E)；与 Zb047 命题 5.2 的账本熵不同量</td>
+</tr>
+<tr>
+<td style="text-align: left;">外部定理（DGS 型）</td>
+<td style="text-align: left;">档位 E，未混入 A</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb097,
+  title  = {离散舞台的对称群：格点等距群是离散群，精确洛伦兹不变性住在极限里},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb097},
+  url    = {https://sdoygb.github.io/Zero/Zb097/}
+}</pre></div><div class="nav"><a href="../Zb096/">← Zb096</a><a href="../Zb098/">Zb098 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

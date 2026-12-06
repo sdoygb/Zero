@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zd003 · 常温窗口：300 K 的必要条件与材料图谱</title>
+<meta name="description" content="常温窗口：300 K 的必要条件与材料图谱">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zd003 · 常温窗口：300 K 的必要条件与材料图谱</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zd001（三条判据）、Zd002（$T_c=T_c(\lambda,\omega_{\log},a,M)$）、Zb005（舞台谱）、Zb006（舞台是输入）、Zb062（有限系统无相变）、Zb072 §11（$T_c$ 形式与 $\mu^*$）</td></tr><tr><th>关联脚本</th><td><details><summary>2 项</summary><div>`src/rt_window.py`、`src/mp_window.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>2 项</summary><div>`data/rt_window.json`、`data/mp_window.json`；材料表在 Zero 库 `_staging/批量Tc_全表.csv`（1058 条，JARVIS-SuperConDB 的 $\alpha^2F$ 派生的 $\lambda,\omega_{\log}$ 与结构）与 `_staging/MP_声子_分档_全表.csv`（7678 条，phonopy 声子 ＋ 分档模型 $\lambda$）</div></details></td></tr><tr><th>登记日期</th><td>2026-11-17</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>取 Zd002 的 <span class="math inline">\(T_c\)</span> 形式（Allen–Dynes），固定 <span class="math inline">\(T_c=300\ \mathrm K\)</span> 反解 <span class="math inline">\(\omega_{\log}\)</span>：</p>
+<p><span class="math display">\[
+\omega_{\log}^{\rm req}(\lambda;\mu^*)=\frac{300}{1/1.2}\,
+\exp\Bigl[\frac{1.04(1+\lambda)}{\lambda-\mu^*(1+0.62\lambda)}\Bigr].
+\tag{0.1}
+\]</span></p>
+<p><strong>三条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>上限定理（定理 1.1）</strong>：对一切允许的 <span class="math inline">\(\lambda\)</span>， <span class="math display">\[\frac{T_c}{\omega_{\log}}&lt;\frac1{1.2}\exp\Bigl[-\frac{1.04}{1-0.62\mu^*}\Bigr].\]</span> 在库的 <span class="math inline">\(\mu^*\in[0.077,0.113]\)</span> 上，这个上限是 <span class="math inline">\(0.280\)</span>–<span class="math inline">\(0.272\)</span>。故 <span class="math inline">\(T_c=300\ \mathrm K\)</span> 的<strong>必要条件</strong>是 <span class="math inline">\(\omega_{\log}\ge1073\)</span>–<span class="math inline">\(1101\ \mathrm K\)</span>。</li>
+<li><strong>窗口曲线（命题 1.3）</strong>：在 <span class="math inline">\(\mu^*=0.10\)</span> 上，<span class="math inline">\(\lambda=2\)</span> 要 <span class="math inline">\(\omega_{\log}\ge2086\ \mathrm K\)</span>，<span class="math inline">\(\lambda=3\)</span> 要 <span class="math inline">\(1667\ \mathrm K\)</span>，<span class="math inline">\(\lambda=5\)</span> 要 <span class="math inline">\(1402\ \mathrm K\)</span>，<span class="math inline">\(\lambda\to\infty\)</span> 要 <span class="math inline">\(1091\ \mathrm K\)</span>。</li>
+<li><strong>材料图谱（§2）</strong>：1058 条常压材料里 <span class="math inline">\(\omega_{\log}\)</span> 的最大值是 <span class="math inline">\(912\ \mathrm K\)</span>；<span class="math inline">\(\lambda\ge1\)</span> 的子集里最大值 <span class="math inline">\(307\ \mathrm K\)</span>，<span class="math inline">\(\lambda\ge2\)</span> 里 <span class="math inline">\(172.6\ \mathrm K\)</span>。<strong>窗口在这张表里是空的</strong>；离窗口最近的一条（MoN，<span class="math inline">\(T_c=33.0\ \mathrm K\)</span>）要把 <span class="math inline">\(\omega_{\log}\)</span> 乘 <span class="math inline">\(8.87\)</span> 才进窗口。第二张表（MP 7678 条，§2.5）给同一形状：<span class="math inline">\(\omega_{\log}&gt;1091\ \mathrm K\)</span> 的只有 <span class="math inline">\(15\)</span> 条，<span class="math inline">\(\lambda\le0.270\)</span>，窗口 <span class="math inline">\(0\)</span> 条。</li>
+</ol>
+<p><strong>一条判定（数据）</strong>：在常压、声子介导的 1058 条材料空间里，<span class="math inline">\((\lambda,\omega_{\log})\)</span> 落在一个<strong>楔形</strong>里（<span class="math inline">\(\ln\lambda\)</span> 与 <span class="math inline">\(\ln\omega_{\log}\)</span> 的相关 <span class="math inline">\(-0.775\)</span>），窗口在楔外。要把 <span class="math inline">\(T_c\)</span> 推到 300 K，需要在这个空间之外找舞台；舞台是否稳定是 Zb006 命题 4.0 的<strong>结构选择（I）</strong>。</p>
+<hr />
+<h2 id="上限与窗口">§1 上限与窗口</h2>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（<span class="math inline">\(T_c/\omega_{\log}\)</span> 的上限）.</strong> 在 (0.1) 的 Allen–Dynes 形式里，设 <span class="math inline">\(0\le\mu^*&lt;1/0.62\)</span>，<span class="math inline">\(a:=1-0.62\mu^*&gt;0\)</span>，<span class="math inline">\(\lambda&gt;\mu^*/a\)</span>。则 <span class="math inline">\(T_c/\omega_{\log}\)</span> 随 <span class="math inline">\(\lambda\)</span> 严格单调增，且 <span class="math display">\[\frac{T_c}{\omega_{\log}}&lt;\frac1{1.2}\exp\Bigl[-\frac{1.04}{a}\Bigr]=\frac1{1.2}\exp\Bigl[-\frac{1.04}{1-0.62\mu^*}\Bigr].\]</span></p>
+</blockquote>
+<p><em>证明.</em> 记 <span class="math inline">\(g(\lambda)=-1.04(1+\lambda)/(a\lambda-\mu^*)\)</span>。则 <span class="math display">\[g&#39;(\lambda)=-1.04\cdot\frac{(a\lambda-\mu^*)-a(1+\lambda)}{(a\lambda-\mu^*)^2}
+=\frac{1.04(a+\mu^*)}{(a\lambda-\mu^*)^2}&gt;0 .\]</span> 故 <span class="math inline">\(g\)</span> 严格增，<span class="math inline">\(\lim_{\lambda\to\infty}g=-1.04/a\)</span>，于是 <span class="math inline">\(T_c/\omega_{\log}=\frac1{1.2}e^{g(\lambda)}&lt;\frac1{1.2}e^{-1.04/a}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-1-2"><strong>推论 1.2（300 K 的必要条件）.</strong> 若 <span class="math inline">\(T_c\ge300\ \mathrm K\)</span>，则 <span class="math display">\[\omega_{\log}&gt;\frac{300}{0.2796}=1073\ \mathrm K\quad(\mu^*=0.077),
+\qquad \omega_{\log}&gt;\frac{300}{0.2724}=1101\ \mathrm K\quad(\mu^*=0.113).\]</span></p>
+</blockquote>
+<p><em>证明.</em> 由定理 1.1，<span class="math inline">\(300\le T_c&lt;0.280\,\omega_{\log}\)</span>（<span class="math inline">\(\mu^*=0.077\)</span>），解出 <span class="math inline">\(\omega_{\log}&gt;1073\)</span>；<span class="math inline">\(\mu^*=0.113\)</span> 同理。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验.</strong> 定理 1.1 的单调性在 <span class="math inline">\(\lambda=1,2,3,5,10\)</span> 上逐点核验：<span class="math inline">\(T_c/\omega_{\log}=0.0696,0.1438,0.1799,0.2140,0.2429\)</span>（<span class="math inline">\(\mu^*=0.10\)</span>），与上限 <span class="math inline">\(0.2750\)</span> 的差随 <span class="math inline">\(\lambda\)</span> 收窄。</p>
+<blockquote>
+<p id="prop-1-3"><strong>命题 1.3（窗口曲线）.</strong> 在 <span class="math inline">\(\mu^*=0.10\)</span> 上，使 <span class="math inline">\(T_c=300\ \mathrm K\)</span> 的 <span class="math inline">\(\omega_{\log}^{\rm req}\)</span> 是</p>
+</blockquote>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 6%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(\lambda\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(1.5\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(2.5\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(3\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(4\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(5\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(7\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(10\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\infty\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\omega_{\log}^{\rm req}\)</span> (K)</td>
+<td style="text-align: center;"><span class="math inline">\(4308\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2632\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2086\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1822\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1667\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1495\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1402\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1304\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1235\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1091\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>反过来，固定 <span class="math inline">\(\omega_{\log}\)</span> 的 <span class="math inline">\(\lambda\)</span> 下界是：</p>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(\omega_{\log}\)</span> (K)</th>
+<th style="text-align: center;"><span class="math inline">\(1300\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(1400\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(1500\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(1600\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(1800\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(2000\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(2500\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(3000\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\lambda_{\min}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(7.11\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(5.03\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3.96\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3.31\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2.56\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2.13\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1.59\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1.32\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><em>证明.</em> 把 <span class="math inline">\(T_c=300\)</span> 代入 (0.1) 解出 <span class="math inline">\(\omega_{\log}\)</span>；第二表由数值反解（二分法，残差 <span class="math inline">\(&lt;10^{-9}\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 窗口不是一条线，是 <span class="math inline">\(\lambda\)</span>–<span class="math inline">\(\omega_{\log}\)</span> 平面上的一条曲线以上：<strong>轻离子抬左边，强耦合抬下边</strong>。<span class="math inline">\(300\ \mathrm K\)</span> 的两条代表性走法：<span class="math inline">\(\lambda=2\)</span> 时 <span class="math inline">\(\omega_{\log}\ge2086\ \mathrm K\)</span>；<span class="math inline">\(\omega_{\log}=1400\ \mathrm K\)</span> 时 <span class="math inline">\(\lambda\ge5.03\)</span>。</p>
+<hr />
+<h2 id="材料图谱">§2 材料图谱</h2>
+<p><strong>数据.</strong> 1058 条（JARVIS-SuperConDB 的 <span class="math inline">\(\alpha^2F\)</span> 派生 <span class="math inline">\(\lambda\)</span>、<span class="math inline">\(\omega_{\log}\)</span>，结构给 <span class="math inline">\(a\)</span>、<span class="math inline">\(M\)</span>），有效 <span class="math inline">\(T_c&gt;0\)</span> 的 1051 条。全表的 <span class="math inline">\(T_c\)</span> 最大值 <span class="math inline">\(33.0\ \mathrm K\)</span>（MoN），<span class="math inline">\(\omega_{\log}\)</span> 最大值 <span class="math inline">\(912.4\ \mathrm K\)</span>（B<span class="math inline">\(_2\)</span>CN）。图：<code>data/fig_rt_window.png</code>（横轴 <span class="math inline">\(\lambda\)</span>、纵轴 <span class="math inline">\(\omega_{\log}\)</span>，红线是 <span class="math inline">\(T_c=300\ \mathrm K\)</span> 的窗口，红区在窗口之上）。</p>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（楔形）.</strong> 在该表上： (i) <span class="math inline">\(\lambda\ge1\)</span> 的 273 条里，<span class="math inline">\(\omega_{\log}\)</span> 的最大值是 <span class="math inline">\(307.3\ \mathrm K\)</span>； (ii) <span class="math inline">\(\lambda\ge2\)</span> 的 131 条里，最大值 <span class="math inline">\(172.6\ \mathrm K\)</span>； (iii) <span class="math inline">\(\operatorname{corr}(\ln\lambda,\ln\omega_{\log})=-0.775\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 逐条统计；相关系数用 <span class="math inline">\(\lambda&gt;0.02\)</span>、<span class="math inline">\(\omega_{\log}&gt;1\)</span> 的 929 条算。<span class="math inline">\(\blacksquare\)</span>（脚本 <code>src/rt_window.py</code>。）</p>
+<p><strong>前沿表（每个 <span class="math inline">\(\lambda\)</span> 阈值以上的 <span class="math inline">\(\omega_{\log}\)</span> 最大值）：</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(\lambda\ge\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(0.2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(0.4\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(0.6\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(0.8\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(1.0\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(1.5\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(2.0\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(3.0\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(5.0\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">条数</td>
+<td style="text-align: center;"><span class="math inline">\(929\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(625\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(428\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(336\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(273\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(190\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(131\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(69\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(31\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\omega_{\log}^{\max}\)</span> (K)</td>
+<td style="text-align: center;"><span class="math inline">\(912\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(912\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(846\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(512\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(307\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(217\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(173\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(72\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(49\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong><span class="math inline">\(T_c\)</span> 最高的七条：</strong></p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">材料</th>
+<th style="text-align: center;"><span class="math inline">\(\lambda\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\omega_{\log}\)</span> (K)</th>
+<th style="text-align: center;"><span class="math inline">\(\mu^*\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(T_c\)</span> (K)</th>
+<th style="text-align: center;">进 300 K 要乘</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">MoN</td>
+<td style="text-align: center;"><span class="math inline">\(1.367\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(307.3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.0816\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(33.0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(8.87\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">B<span class="math inline">\(_2\)</span>Mg</td>
+<td style="text-align: center;"><span class="math inline">\(0.696\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(846.3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.0903\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(29.3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(9.56\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">B<span class="math inline">\(_2\)</span>Ca</td>
+<td style="text-align: center;"><span class="math inline">\(0.868\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(511.7\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.0917\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(28.1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(10.19\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">CV</td>
+<td style="text-align: center;"><span class="math inline">\(2.325\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(172.6\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.0843\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(27.7\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(10.66\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">NZr</td>
+<td style="text-align: center;"><span class="math inline">\(0.955\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(423.2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.0921\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(27.5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(10.52\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">CF<span class="math inline">\(_2\)</span>Si</td>
+<td style="text-align: center;"><span class="math inline">\(1.572\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(216.9\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.0957\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(25.6\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(11.48\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Mn</td>
+<td style="text-align: center;"><span class="math inline">\(1.250\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(230.9\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.0768\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(22.9\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(12.74\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 前沿的形状就是楔形：<span class="math inline">\(\lambda\)</span> 每抬一档，<span class="math inline">\(\omega_{\log}\)</span> 的最大值就掉一档。窗口在 <span class="math inline">\(\lambda\ge2\)</span> 一侧要求 <span class="math inline">\(\omega_{\log}\ge2086\ \mathrm K\)</span>，而该侧的实际最大值是 <span class="math inline">\(173\ \mathrm K\)</span>——差 <span class="math inline">\(12\)</span> 倍；即使取 <span class="math inline">\(\lambda=5\)</span>、<span class="math inline">\(\omega_{\log}=1402\ \mathrm K\)</span>，该侧最大值也只有 <span class="math inline">\(49\ \mathrm K\)</span>。</p>
+<hr />
+<h3 id="第二张表mp-声子分档7678-条">2.5 第二张表：MP 声子分档（7678 条）</h3>
+<p><strong>数据.</strong> Zero 库 <code>_staging/MP_声子_分档_全表.csv</code>：<span class="math inline">\(\omega_{\log}\)</span> 来自 phonopy 的 DFT 声子（F）；<span class="math inline">\(\lambda\)</span> 来自库内分档模型（F，<strong>模型值</strong>，不是 <span class="math inline">\(\alpha^2F\)</span> 的第一性原理）。有效 7678 条。</p>
+<blockquote>
+<p id="prop-2-2"><strong>命题 2.2（第二张表的窗口）.</strong> 在这张表上： (i) <span class="math inline">\(\omega_{\log}\)</span> 最大 <span class="math inline">\(2240.9\ \mathrm K\)</span>（BiCCaO，<span class="math inline">\(\lambda=0.028\)</span>）； (ii) <span class="math inline">\(\omega_{\log}&gt;1091\ \mathrm K\)</span> 的只有 <span class="math inline">\(15\)</span> 条，其中 <span class="math inline">\(\lambda\)</span> 最大 <span class="math inline">\(0.270\)</span>（C）； (iii) 窗口内 <span class="math inline">\(0\)</span> 条；离窗口最近的一条 <span class="math inline">\(\lambda/\lambda_{\rm req}=0.042\)</span>（C，<span class="math inline">\(\omega_{\log}=1336.5\ \mathrm K\)</span>，<span class="math inline">\(\lambda=0.259\)</span>，需要 <span class="math inline">\(6.15\)</span>）； (iv) 前沿：<span class="math inline">\(\lambda\ge0.5\)</span> 的 <span class="math inline">\(662\)</span> 条里 <span class="math inline">\(\omega_{\log}^{\max}=335.3\ \mathrm K\)</span>；<span class="math inline">\(\lambda\ge1\)</span> 的 <span class="math inline">\(23\)</span> 条里 <span class="math inline">\(195.9\ \mathrm K\)</span>；<span class="math inline">\(\lambda\ge2\)</span> 的 <span class="math inline">\(8\)</span> 条里 <span class="math inline">\(26.2\ \mathrm K\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 逐条统计（脚本 <code>src/mp_window.py</code>）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 两张表的构造不同（JARVIS 的 <span class="math inline">\(\lambda\)</span> 来自 <span class="math inline">\(\alpha^2F\)</span>；MP 的 <span class="math inline">\(\lambda\)</span> 来自分档模型），楔形一样，而且第二张更极端：高 <span class="math inline">\(\omega\)</span> 端（C、CN、CHN）是共价绝缘体，<span class="math inline">\(\lambda\)</span> 只有 <span class="math inline">\(0.03\)</span>–<span class="math inline">\(0.26\)</span>。故楔形不是单表伪影。</p>
+<p><strong>边界.</strong> MP 表的 <span class="math inline">\(\lambda\)</span> 是模型值，用它只作”楔形不是单表伪影”的对照；<span class="math inline">\(\omega_{\log}\)</span> 是 phonopy 的 DFT 值，可用。</p>
+<hr />
+<h2 id="楔形从哪来">§3 楔形从哪来</h2>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（两个参数的结构形式）.</strong> 在本库的链上 <span class="math display">\[\lambda=2V N(0)\propto\frac{V}{t},\qquad
+\omega_{\log}\sim\frac{c}{a}\sim\frac1a\sqrt{\frac{t}{M}},\]</span> 其中 <span class="math inline">\(t\)</span> 是带宽、<span class="math inline">\(V\)</span> 是配对强度、<span class="math inline">\(M\)</span> 是离子质量、<span class="math inline">\(a\)</span> 是格距。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\lambda=2VN(0)\)</span> 与 <span class="math inline">\(N(0)\propto1/t\)</span> 是 Zb072 §11.3 的归一；<span class="math inline">\(\omega_D=\sqrt{K/M}\)</span>、<span class="math inline">\(K=\varepsilon_F/a^2\)</span>、<span class="math inline">\(\varepsilon_F=t\)</span> 是 Zb072 命题 11.11。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（为什么两件事反相关）.</strong> 抬 <span class="math inline">\(\omega_{\log}\)</span> 最有效的办法是减小 <span class="math inline">\(M\)</span>（轻离子），抬 <span class="math inline">\(\lambda\)</span> 最有效的办法是增大 <span class="math inline">\(V/t\)</span> 或 <span class="math inline">\(N(0)\)</span>。前者要<strong>硬</strong>的键（深势、低极化率），后者要<strong>软</strong>的、态密度高的电子结构；在材料里这两件事通常朝相反方向走。表里的 <span class="math inline">\(-0.775\)</span> 是这条张力的读数，不是本库的定理——它是 1058 条材料上的观察。</p>
+<p><strong>边界.</strong> 命题 3.1 只给<strong>形状</strong>：<span class="math inline">\(c\)</span>、<span class="math inline">\(t\)</span>、<span class="math inline">\(V\)</span> 的数值是舞台与材料输入（I／F）；“楔形”的档位是 §2 的统计（数据），命题 3.1 只解释它的方向。斜率的分解决定：几何给 <span class="math inline">\(-1/2\)</span>，数据是 <span class="math inline">\(-0.81\)</span>–<span class="math inline">\(-0.88\)</span>，差的那一半是 <span class="math inline">\(V\propto t^{0.38\text{–}0.44}\)</span>（Zd008）。</p>
+<hr />
+<h2 id="判定窗口的意义">§4 判定：窗口的意义</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">问题</th>
+<th style="text-align: left;">本库的答案</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(T_c\ge300\ \mathrm K\)</span> 的必要条件？</td>
+<td style="text-align: left;"><span class="math inline">\(\omega_{\log}\ge1073\)</span>–<span class="math inline">\(1101\ \mathrm K\)</span>（定理 1.1＋推论 1.2）</td>
+<td style="text-align: left;">定理（AD 形式内）</td>
+</tr>
+<tr>
+<td style="text-align: left;">给定 <span class="math inline">\((\lambda,\omega_{\log})\)</span>，<span class="math inline">\(T_c\ge300\)</span> 吗？</td>
+<td style="text-align: left;">代入 (0.1) 即可判</td>
+<td style="text-align: left;">定理（AD 形式内）</td>
+</tr>
+<tr>
+<td style="text-align: left;">常压材料里有在窗口内的吗？</td>
+<td style="text-align: left;">两张表都没有：1058 条最近差 <span class="math inline">\(8.87\)</span> 倍（命题 2.1）；7678 条窗口 <span class="math inline">\(0\)</span> 条、最近 <span class="math inline">\(\lambda/\lambda_{\rm req}=0.042\)</span>（命题 2.2）</td>
+<td style="text-align: left;">数据</td>
+</tr>
+<tr>
+<td style="text-align: left;">窗口能被某个常压舞台实现吗？</td>
+<td style="text-align: left;">取决于舞台稳定性；舞台是<strong>结构选择（I）</strong>（Zb006 命题 4.0）</td>
+<td style="text-align: left;"><strong>开放（背靠 Zb006 命题 4.0）</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">非声子机制能到 300 K 吗？</td>
+<td style="text-align: left;">本库没有顶点函数，配对信道由核的形状因子定（Zb073 §2.5）；非声子核是<strong>具名条件（C）</strong></td>
+<td style="text-align: left;"><strong>开放（背靠 Zb073 命题 2.4）</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 窗口给出的是<strong>目标集</strong>，不是材料。三条离开楔形的路都从 (0.1) 的结构来：</p>
+<ol type="1">
+<li><strong>抬 <span class="math inline">\(\omega_{\log}\)</span></strong>：轻离子（<span class="math inline">\(M\downarrow\)</span>）。代价是 <span class="math inline">\(\mu^*\)</span> 随 <span class="math inline">\(M\)</span> 减小而升高（<span class="math inline">\(M=m_p\)</span> 给 <span class="math inline">\(0.100\)</span>，<span class="math inline">\(M=100m_p\)</span> 给 <span class="math inline">\(0.081\)</span>，Zb072 命题 11.13）——这个代价小，不改变量级。</li>
+<li><strong>抬 <span class="math inline">\(\lambda\)</span></strong>：强耦合或高态密度（范霍夫、平带）。代价是晶格稳定性（声子软化）与相位刚度，两者都不在本库的定理集里。</li>
+<li><strong>解耦</strong>：把”供声子的层”与”供电子的层”分开（层间分工）。这是唯一一条不从楔形内部硬抬的路；它的模型见 Zd004。</li>
+</ol>
+<hr />
+<h2 id="边界">§5 边界</h2>
+<ol type="1">
+<li><strong>(0.1) 在 <span class="math inline">\(\lambda&gt;1.5\)</span> 是外推</strong>：Zb072 §11.12 已记系统偏差（<span class="math inline">\(\lambda&gt;1.5\)</span> 带中位比 <span class="math inline">\(4.28\)</span> 倍）。定理 1.1 的上限是 (0.1) 的上限；强耦合端需要 Eliashberg 修正，上限的系数会变。</li>
+<li><strong>数据是常压、声子介导、计算值</strong>：1058 条的 <span class="math inline">\(T_c\)</span> 是 Allen–Dynes 计算值，不是实测（Zb072 命题 11.5）；高压氢化物不在表内。</li>
+<li><strong><span class="math inline">\(\lambda\)</span> 与 <span class="math inline">\(\omega_{\log}\)</span> 是输入</strong>：本篇不把它们从结构导出；窗口是”给定四个数后的判据”，不是”从化学式算出四个数”。</li>
+<li><strong><span class="math inline">\(300\ \mathrm K\)</span> 是约定</strong>：窗口随目标温度线性缩放；<span class="math inline">\(T_c\to\)</span> 别的值时把 <span class="math inline">\(300\)</span> 换掉即可。</li>
+<li><strong><span class="math inline">\(\mu^*\)</span> 的取值域</strong>：推论 1.2 用 <span class="math inline">\([0.077,0.113]\)</span>；若材料的 <span class="math inline">\(\mu^*\)</span> 超出此域，上限按定理 1.1 的闭式重算。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.1</td>
+<td style="text-align: left;"><span class="math inline">\(T_c/\omega_{\log}\)</span> 上限</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 1.2</td>
+<td style="text-align: left;"><span class="math inline">\(\omega_{\log}\ge1073\)</span>–<span class="math inline">\(1101\)</span> K</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 1.3</td>
+<td style="text-align: left;">窗口曲线</td>
+<td style="text-align: left;">定理＋数值</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.1</td>
+<td style="text-align: left;">楔形（三条统计）</td>
+<td style="text-align: left;">数据</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.2</td>
+<td style="text-align: left;">第二张表（MP 7678）</td>
+<td style="text-align: left;">数据</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.1</td>
+<td style="text-align: left;"><span class="math inline">\(\lambda\)</span>、<span class="math inline">\(\omega\)</span> 的结构形式</td>
+<td style="text-align: left;">定理（形状）</td>
+<td style="text-align: left;">Zb072 §11.3、11.11</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4 判定</td>
+<td style="text-align: left;">数据＋开放</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">Zb006、Zb073</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5 边界</td>
+<td style="text-align: left;">五条</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zd003,
+  title  = {常温窗口：300 K 的必要条件与材料图谱},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zd003},
+  url    = {https://sdoygb.github.io/Zero/Zd003/}
+}</pre></div><div class="nav"><a href="../Zd002/">← Zd002</a><a href="../Zd004/">Zd004 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

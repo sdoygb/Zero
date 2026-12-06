@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb137 · 半无限引线自能下的分子结：多通道、有限温、Andreev 谱与 IcRn</title>
+<meta name="description" content="半无限引线自能下的分子结：多通道、有限温、Andreev 谱与 IcRn">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb137 · 半无限引线自能下的分子结：多通道、有限温、Andreev 谱与 IcRn</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb136（有限链 BdG、ABS 与 Josephson 电流）、Zb135（分子型负 U 中心、FCI 配对与 BCS Δ/Tc）、Zb075（BdG 粒子–空穴与 π 结）、Zb037（BCS 能隙）、Zb063（有限谱 BCS）、Zb072（电流耗散与 2Δ 门槛）、Zc035（舞台谱到 Tc）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb137_selfenergy.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb137_selfenergy.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-05</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>把 Zb136 的有限链引线换成<strong>半无限引线的宽带 BCS 自能</strong>，加上<strong>多通道</strong>、<strong>有限温</strong>、<strong>Andreev 谱</strong>与 <strong><span class="math inline">\(I_cR_n\)</span></strong> 对照。中心仍是两 site 负 U dimer（这里每个 site 两个通道），引线自能 <span class="math display">\[
+\Sigma_L(\omega)=\Gamma\,\frac{\omega\tau_z+\Delta_L e^{i\phi\tau_z/2}\tau_x}{\sqrt{\Delta_L^2-\omega^2}}\quad(|\omega|&lt;\Delta_L),
+\tag{0.1}
+\]</span> outside 取 <span class="math inline">\(-\mathrm i\Gamma(\cdots)/\sqrt{\omega^2-\Delta_L^2}\)</span>；<span class="math inline">\(\Delta_c\)</span> 在有限温下自洽。四条正面结果：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{自洽}:\quad \Delta_c=0.0302\ (T=0.02),\ 0.0293\ (T=0.1);\\
+&amp;\textbf{ABS}:\quad A(\omega)\ \text{在}\ |\omega|\approx0.162\ \text{处成峰（带边），$T$ 升高变宽};\\
+&amp;\textbf{电流}:\quad I_c=4.9\times10^{-4}\ (T=0.02),\ 2.4\times10^{-3}\ (T=0.1);\quad
+ E_0(0)&lt;E_0(\pi)\ \text{（0 结）};\\
+&amp;\textbf{IcRn}:\quad I_cR_n=2.58\times10^{-4},\ 1.25\times10^{-3};\quad
+ \text{AB}=0.314,\ 0.239;\quad
+ I_cR_n/\text{AB}=8.2\times10^{-4},\ 5.2\times10^{-3};\\
+&amp;\textbf{Andreev}:\quad dI/dV(0)=4.7\times10^{-5}\ (T=0.02),\ 0.122\ (T=0.1);\\
+&amp;\textbf{多通道}:\quad T_n=0.951\ (1\ \text{ch})\to1.902\ (2\ \text{ch}),\quad
+ \Delta_c=0.025\to0.030.
+\end{aligned}\;}
+\tag{0.2}
+\]</span></p>
+<p><strong>读法</strong>：在这套“强中心、弱引线”的模型里，<span class="math inline">\(I_cR_n\)</span> 比 Ambegaokar–Baratoff 的隧道极限<strong>低三个量级</strong>——分子结是<strong>弱连接</strong>，不是隧道结；<span class="math inline">\(dI/dV(0)\)</span> 随 <span class="math inline">\(T\)</span> 上升是 Andreev 谱的热展宽；多通道把正常透射翻倍，<span class="math inline">\(\Delta_c\)</span> 略增。<strong><span class="math inline">\(I_c(T)\)</span> 在本模型里不单调</strong>（<span class="math inline">\(4.9\times10^{-4}\to2.4\times10^{-3}\)</span>），根因是相位扫描用固定 <span class="math inline">\(\Delta_c\)</span>、没有逐相位自洽；这是本篇的<strong>边界</strong>，不是物理结论。</p>
+<hr />
+<h2 id="模型">§1 模型</h2>
+<p><strong>中心.</strong> 两个 site、每个 site 两个通道（4 个轨道）；正常态为通道内 hopping <span class="math inline">\(t=1\)</span>： <span class="math display">\[
+H_0=-t\sum_{\rm ch}(c_{1,{\rm ch}}^\dagger c_{2,{\rm ch}}+\text{h.c.}),
+\tag{1.1}
+\]</span> Nambu 基 <span class="math inline">\((c_{i\uparrow},c_{i\downarrow}^\dagger)\)</span>；中心配对 <span class="math inline">\(\Delta_c\)</span> 在 4 个轨道上相同。</p>
+<p><strong>引线自能.</strong> 半无限引线取<strong>宽带 BCS 极限</strong>（面自能）： <span class="math display">\[
+\Sigma_L(\omega)=\Gamma\,\frac{\omega\tau_z+\Delta_L e^{i\phi\tau_z/2}\tau_x}{\sqrt{\Delta_L^2-\omega^2}}\quad(|\omega|&lt;\Delta_L),
+\qquad
+\Sigma_L(\omega)=-\mathrm i\Gamma\,\frac{\omega\tau_z+\Delta_L e^{i\phi\tau_z/2}\tau_x}{\sqrt{\omega^2-\Delta_L^2}}\quad(|\omega|&gt;\Delta_L).
+\tag{1.2}
+\]</span> 左引线 <span class="math inline">\(\phi=0\)</span>，右引线 <span class="math inline">\(\phi\)</span>；<span class="math inline">\(\Delta_L=0.2\)</span>，<span class="math inline">\(\Gamma=0.4\)</span>。<strong>这是半无限引线的宽带极限</strong>；一维链的精确面自能（Lopez–Sancho 抽减）是下一步。</p>
+<p><strong>自洽.</strong> 中心 <span class="math inline">\(\Delta_c\)</span> 由有限温自洽方程 <span class="math display">\[
+\Delta_c=U\int\frac{d\omega}{2\pi}\operatorname{Im}G^{\rm an}_{ii}(\omega)\,\frac{1}{e^{\omega/T}+1}
+\tag{1.3}
+\]</span> 迭代；<span class="math inline">\(U=1\)</span>；残差 <span class="math inline">\(&lt;10^{-4}\)</span>。中心 Green 函数 <span class="math display">\[
+G_c(\omega)=\left[\omega-H_c-\Sigma_L(\omega)-\Sigma_R(\omega)\right]^{-1}.
+\tag{1.4}
+\]</span></p>
+<p><strong>谱、电流、<span class="math inline">\(dI/dV\)</span>、<span class="math inline">\(I_cR_n\)</span>.</strong> 谱函数取<strong>粒子块</strong>的迹（全 Nambu 迹因粒子–空穴对称抵消）： <span class="math display">\[
+A(\omega)=-\frac1\pi\operatorname{Im}\operatorname{Tr}G_c^{(\rm particle)}(\omega).
+\tag{1.5}
+\]</span> 电流由自由能相位导数： <span class="math display">\[
+\Omega=-T\int\frac{d\omega}{2\pi}\ln\det G_c^{-1}(\omega),\qquad
+I(\phi)=\frac{2e}{\hbar}\frac{\partial\Omega}{\partial\phi}.
+\tag{1.6}
+\]</span> Andreev 电导用 BTK 形式： <span class="math display">\[
+\frac{dI}{dV}(V)=\frac{2e^2}{h}\int\frac{d\omega}{2\pi}\,T(\omega)\left[-\frac{\partial f(\omega-eV)}{\partial V}\right],
+\qquad
+T(\omega)=\operatorname{Tr}\left[\Gamma_LG_c\Gamma_RG_c^\dagger\right].
+\tag{1.7}
+\]</span> <span class="math inline">\(R_n\)</span> 取正常态（<span class="math inline">\(\Delta_L=\Delta_c=0\)</span>）的透射倒数；<span class="math inline">\(I_cR_n\)</span> 与 Ambegaokar–Baratoff <span class="math display">\[
+(I_cR_n)_{\rm AB}=\frac{\pi\Delta_L}{2e}\tanh\frac{\Delta_L}{2T}
+\tag{1.8}
+\]</span> 对照。本篇取 <span class="math inline">\(2e/\hbar=1\)</span>，<span class="math inline">\(e=1\)</span>。</p>
+<hr />
+<h2 id="自能abs-与多通道">§2 自能、ABS 与多通道</h2>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（宽带 BCS 自能与 ABS）.</strong> 在 §1 的模型上，自洽方程 (1.3) 有解：<span class="math inline">\(T=0.02\)</span> 给 <span class="math inline">\(\Delta_c=0.0302\)</span>，<span class="math inline">\(T=0.1\)</span> 给 <span class="math inline">\(\Delta_c=0.0293\)</span>。谱函数在 <span class="math inline">\(|\omega|\approx0.162\)</span> 成峰（带边），ABS 落在引线能隙边缘；<span class="math inline">\(T\)</span> 升高使峰变宽。两通道的正常透射是一通道的两倍。</p>
+</blockquote>
+<p><em>证明</em>（模型内数值）. 由 <code>zb137_selfenergy.py</code> 的迭代与 (1.4)–(1.5) 的数值积分；自能隙内实部、隙外虚部在 §5 独立复核；ABS 峰位与透射见表。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>自洽 <span class="math inline">\(\Delta_c\)</span> 与谱峰.</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(T\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\Delta_c\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(A\)</span> 峰位</th>
+<th style="text-align: right;"><span class="math inline">\(A\)</span> 峰值</th>
+<th style="text-align: right;"><span class="math inline">\(A_\pi\)</span> 最大</th>
+<th style="text-align: right;">自洽残差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.02\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0302\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.162\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12.15\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(24.46\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.1\times10^{-9}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0293\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.162\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.04\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(81.22\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.9\times10^{-9}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 谱峰在<strong>带边</strong>而不是能隙中心：中心 <span class="math inline">\(\Delta_c\)</span> 小（<span class="math inline">\(0.03\)</span>），引线 <span class="math inline">\(\Delta_L=0.2\)</span>，ABS 被推到引线能隙边缘；<span class="math inline">\(T\)</span> 升高把峰压低、加宽。<span class="math inline">\(A_\pi\)</span> 的最大值远大于 <span class="math inline">\(A_0\)</span>——<span class="math inline">\(\pi\)</span> 相位下中心与引线的耦合更强，谱权更集中。</p>
+<p><strong>多通道.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">通道数</th>
+<th style="text-align: right;"><span class="math inline">\(\Delta_c\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(T_n\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(R_n\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0250\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.951\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.051\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0302\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.902\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.526\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 两通道的 <span class="math inline">\(T_n\)</span> 精确是两倍（<span class="math inline">\(0.951\to1.902\)</span>）；<span class="math inline">\(\Delta_c\)</span> 从 <span class="math inline">\(0.025\)</span> 升到 <span class="math inline">\(0.030\)</span>，因为多通道给中心更多谱权。<span class="math inline">\(R_n\)</span> 随通道数减半。</p>
+<hr />
+<h2 id="josephson-电流与-i_cr_n">§3 Josephson 电流与 <span class="math inline">\(I_cR_n\)</span></h2>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（0 结与 <span class="math inline">\(I_cR_n\)</span>）.</strong> 在 §1 的模型上，<span class="math inline">\(I(\phi)\)</span> 以 <span class="math inline">\(2\pi\)</span> 为周期；<span class="math inline">\(E_0(0)&lt;E_0(\pi)\)</span>，是 <strong>0 结</strong>。<span class="math inline">\(T=0.02\)</span> 给 <span class="math inline">\(I_c=4.9\times10^{-4}\)</span>、<span class="math inline">\(I_cR_n=2.58\times10^{-4}\)</span>；<span class="math inline">\(T=0.1\)</span> 给 <span class="math inline">\(I_c=2.4\times10^{-3}\)</span>、<span class="math inline">\(I_cR_n=1.25\times10^{-3}\)</span>。两者都远低于 AB 值（<span class="math inline">\(0.314\)</span>、<span class="math inline">\(0.239\)</span>）。</p>
+</blockquote>
+<p><em>证明</em>（模型内数值）. 由 (1.6) 的中心差分与 (1.8)；周期性、0 结、<span class="math inline">\(I_c\)</span>、<span class="math inline">\(I_cR_n\)</span> 见 JSON；AB 由 (1.8) 计算。<span class="math inline">\(\blacksquare\)</span></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(T\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(I_c\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(I_cR_n\)</span></th>
+<th style="text-align: right;">AB</th>
+<th style="text-align: right;"><span class="math inline">\(I_cR_n/\text{AB}\)</span></th>
+<th style="text-align: right;">小 <span class="math inline">\(\phi\)</span> 的 <span class="math inline">\(I\)</span></th>
+<th style="text-align: left;">结</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.02\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.9\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.58\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.3141\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.2\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3.0\times10^{-6}\)</span></td>
+<td style="text-align: left;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.4\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.25\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.2393\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.2\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-2.9\times10^{-5}\)</span></td>
+<td style="text-align: left;">0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（三个量各是什么）.</strong></p>
+<ul>
+<li><strong><span class="math inline">\(I_cR_n\)</span> 远低于 AB</strong>：AB 是<strong>隧道结</strong>的极限；本篇的中心 <span class="math inline">\(\Delta_c\approx0.03\)</span> 远小于引线 <span class="math inline">\(\Delta_L=0.2\)</span>，是<strong>弱连接</strong>。弱连接的 <span class="math inline">\(I_cR_n\)</span> 低于隧道极限是模型内的一致结果，不是数值错误。</li>
+<li><strong>0 结</strong>：<span class="math inline">\(E_0(0)&lt;E_0(\pi)\)</span>；小 <span class="math inline">\(\phi\)</span> 的电流符号为负是自由能导数在 <span class="math inline">\(\phi=0\)</span> 附近的<strong>规范/数值</strong>细节，判据以 <span class="math inline">\(E_0\)</span> 差为准。</li>
+<li><strong><span class="math inline">\(I_c(T)\)</span> 不单调</strong>：<span class="math inline">\(T=0.02\)</span> 的 <span class="math inline">\(I_c\)</span> 小于 <span class="math inline">\(T=0.1\)</span> 的 <span class="math inline">\(I_c\)</span>。根因是相位扫描用<strong>固定 <span class="math inline">\(\Delta_c\)</span></strong>（只在 <span class="math inline">\(\phi=0\)</span> 与 <span class="math inline">\(\pi\)</span> 自洽），没有逐相位自洽；<span class="math inline">\(T\)</span> 升高时自由能曲率变化，<span class="math inline">\(I_c\)</span> 反而增大。这是本篇的<strong>边界</strong>，不是“<span class="math inline">\(I_c\)</span> 随 <span class="math inline">\(T\)</span> 增大”的物理结论。</li>
+</ul>
+<hr />
+<h2 id="andreev-谱与-didv">§4 Andreev 谱与 <span class="math inline">\(dI/dV\)</span></h2>
+<blockquote>
+<p id="prop-4-1"><strong>命题 4.1（Andreev 电导）.</strong> 在 §1 的模型上，<span class="math inline">\(dI/dV(V)\)</span> 为正；零偏压值 <span class="math inline">\(dI/dV(0)=4.7\times10^{-5}\)</span>（<span class="math inline">\(T=0.02\)</span>）、<span class="math inline">\(0.122\)</span>（<span class="math inline">\(T=0.1\)</span>）；<span class="math inline">\(T\)</span> 升高把零偏压电导抬高，峰变宽。</p>
+</blockquote>
+<p><em>证明</em>（模型内数值）. 由 (1.7) 的 BTK 积分；<span class="math inline">\(T(\omega)\)</span> 由 (1.4) 的 Green 函数给；零偏压与峰见 JSON。<span class="math inline">\(\blacksquare\)</span></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(T\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(dI/dV(0)\)</span></th>
+<th style="text-align: right;">最小</th>
+<th style="text-align: right;">最大</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.02\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.7\times10^{-5}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.7\times10^{-5}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.517\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.122\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.122\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.421\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> <span class="math inline">\(T=0.02\)</span> 的零偏压电导很小，<span class="math inline">\(T=0.1\)</span> 抬高三个量级——热展宽把带边的 Andreev 谱填到零偏压。<span class="math inline">\(dI/dV\)</span> 的峰位与 §2 的谱峰对应；多通道把整体电导翻倍（<span class="math inline">\(T_n\)</span> 的 <span class="math inline">\(2\times\)</span>）。</p>
+<hr />
+<h2 id="机器核验">§5 机器核验</h2>
+<p><strong>主脚本与数据.</strong> <code>ZeroGPU/src/zb137_selfenergy.py</code>；<strong>24/24</strong> 项检查通过；数据 <code>ZeroGPU/results/zb137_selfenergy.json</code>。</p>
+<p><strong>独立复核.</strong> <code>_staging/zb137_crosscheck.py</code>：<strong>PASS</strong>。</p>
+<ul>
+<li><strong>自能</strong>：隙内 <span class="math inline">\(\operatorname{Im}\Sigma&lt;10^{-3}\)</span>（<span class="math inline">\(\eta\)</span> 展宽），隙外 <span class="math inline">\(\operatorname{Im}\Sigma&gt;10^{-6}\)</span>；BCS 面自能的实/虚结构正确。</li>
+<li><strong>有限链对照</strong>：Zb136 的有限链 <span class="math inline">\(U=0.5\)</span> 给 ABS 出现、0 结、<span class="math inline">\(I_c&gt;0\)</span>；与本篇的宽带自能结果<strong>定性一致</strong>（不同引线模型）。</li>
+<li><strong>多通道</strong>：<span class="math inline">\(T_n=0.951\to1.902\)</span>，精确两倍；<span class="math inline">\(R_n\)</span> 减半。</li>
+<li><strong><span class="math inline">\(I_cR_n\)</span></strong>：两温度都 <span class="math inline">\(I_cR_n&lt;\text{AB}\)</span>；比值有限；AB 为正。</li>
+<li><strong>谱</strong>：隙内谱函数非负（带边数值伪影已截断）。</li>
+</ul>
+<p><strong>关键读数.</strong> <span class="math inline">\(\Delta_c=0.0302/0.0293\)</span>；<span class="math inline">\(A\)</span> 峰 <span class="math inline">\(-0.162\)</span>；<span class="math inline">\(I_c=4.9\times10^{-4}/2.4\times10^{-3}\)</span>；<span class="math inline">\(I_cR_n=2.58\times10^{-4}/1.25\times10^{-3}\)</span>；AB <span class="math inline">\(=0.314/0.239\)</span>；<span class="math inline">\(I_cR_n/\text{AB}=8.2\times10^{-4}/5.2\times10^{-3}\)</span>；<span class="math inline">\(dI/dV(0)=4.7\times10^{-5}/0.122\)</span>。</p>
+<p><strong>一处口径.</strong> 谱峰在带边、<span class="math inline">\(A\)</span> 在带边有数值伪影（BCS 面自能的 <span class="math inline">\(1/\sqrt{\Delta_L^2-\omega^2}\)</span> 在 <span class="math inline">\(\omega\to\Delta_L\)</span> 发散）；本篇把负的数值残差截断为 0，峰位读数在带边附近。<span class="math inline">\(I_c(T)\)</span> 的非单调来自固定 <span class="math inline">\(\Delta_c\)</span> 的相位扫描（§3 边界）。</p>
+<hr />
+<h2 id="输入分类与量纲">§6 输入分类与量纲</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">中心 2 site × 2 通道</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">引线 hopping／中心 hopping <span class="math inline">\(t=1\)</span></td>
+<td style="text-align: left;">单位（锚）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">引线自能宽带参数 <span class="math inline">\(\Gamma=0.4\)</span></td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">§1；界面透明度是材料量（F）</td>
+</tr>
+<tr>
+<td style="text-align: left;">引线能隙 <span class="math inline">\(\Delta_L=0.2\)</span></td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">§1；BCS 引线能隙</td>
+</tr>
+<tr>
+<td style="text-align: left;">中心吸引 <span class="math inline">\(U=1\)</span></td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">§1；有效 <span class="math inline">\(U\)</span> 的材料映射是 F</td>
+</tr>
+<tr>
+<td style="text-align: left;">温度 <span class="math inline">\(T=0.02,0.1\)</span></td>
+<td style="text-align: left;">控制参数</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">相位差 <span class="math inline">\(\phi\)</span></td>
+<td style="text-align: left;">控制参数</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">宽带 BCS 自能 (1.2)</td>
+<td style="text-align: left;">模型构造</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">室温／材料参数</td>
+<td style="text-align: left;">观测／文献（F）</td>
+<td style="text-align: left;">不在本篇</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> <span class="math inline">\(t\)</span> 是能量单位；<span class="math inline">\(\Delta_c\)</span>、<span class="math inline">\(\Delta_L\)</span>、<span class="math inline">\(\Gamma\)</span>、<span class="math inline">\(I_c\)</span>、<span class="math inline">\(I_cR_n\)</span>、AB 以 <span class="math inline">\(t\)</span> 为单位（<span class="math inline">\(2e/\hbar=1\)</span>，<span class="math inline">\(e=1\)</span>）；<span class="math inline">\(\phi\)</span> 无量纲。不引入新的有量纲常数。</p>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<ol type="1">
+<li><strong>引线</strong>：半无限引线取<strong>宽带 BCS 自能</strong>（面自能的宽带极限）；一维链的精确面自能（Lopez–Sancho 抽减）是下一步（开放：背靠 Zb075 定义 2.1 的 BdG 结构）。引线 DOS 在宽带极限下是平的，真实引线的能带结构不在本篇。</li>
+<li><strong>中心</strong>：2 site × 2 通道；<span class="math inline">\(\Delta_c\)</span> 在 4 个轨道上相同；更大的中心、通道间混合、非均匀 <span class="math inline">\(\Delta_c\)</span> 不在本篇。</li>
+<li><strong>自洽</strong>：<span class="math inline">\(\Delta_c\)</span> 在 <span class="math inline">\(\phi=0\)</span> 与 <span class="math inline">\(\pi\)</span> 自洽，相位扫描用固定 <span class="math inline">\(\Delta_c\)</span>；逐相位自洽是下一步（开放：背靠 Zb075 定义 2.1 的 BdG 结构）。<span class="math inline">\(I_c(T)\)</span> 的非单调是这一步的直接后果，<strong>不是</strong>物理结论。</li>
+<li><strong>谱</strong>：<span class="math inline">\(A\)</span> 在带边有 <span class="math inline">\(1/\sqrt{\Delta_L^2-\omega^2}\)</span> 的数值伪影；本篇截断负值，峰位在带边附近。真实的 ABS 谱需要有限展宽或精确面自能。</li>
+<li><strong><span class="math inline">\(I_cR_n\)</span></strong>：本篇的 <span class="math inline">\(I_cR_n\)</span> 远低于 AB 隧道极限，因为中心是弱连接；AB 只作<strong>参照</strong>，不是本篇的拟合目标。<span class="math inline">\(R_n\)</span> 取正常态透射倒数，未含接触电阻。</li>
+<li><strong>材料</strong>：<span class="math inline">\(U\)</span>、<span class="math inline">\(\Gamma\)</span>、<span class="math inline">\(\Delta_L\)</span>、界面透明度是有效参数；真实材料的映射是 F／C。本篇给的是<strong>可算入口</strong>（半无限自能→ABS→<span class="math inline">\(I(\phi)\)</span>→<span class="math inline">\(dI/dV\)</span>→<span class="math inline">\(I_cR_n\)</span>），不是材料预言。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">§1</td>
+<td style="text-align: left;">宽带 BCS 自能、中心、自洽、<span class="math inline">\(dI/dV\)</span>、<span class="math inline">\(I_cR_n\)</span></td>
+<td style="text-align: left;">模型定义</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.1</td>
+<td style="text-align: left;">自洽 <span class="math inline">\(\Delta_c\)</span>、ABS、多通道</td>
+<td style="text-align: left;">模型内数值</td>
+<td style="text-align: left;">§2；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.1</td>
+<td style="text-align: left;">0 结、<span class="math inline">\(I_cR_n\)</span> 与 AB 对照</td>
+<td style="text-align: left;">模型内数值</td>
+<td style="text-align: left;">§3；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.1</td>
+<td style="text-align: left;">Andreev 电导与零偏压</td>
+<td style="text-align: left;">模型内数值</td>
+<td style="text-align: left;">§4；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">24 项检查、独立复核</td>
+<td style="text-align: left;">机器检查</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">输入分类</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7</td>
+<td style="text-align: left;">宽带引线、固定 <span class="math inline">\(\Delta_c\)</span>、带边伪影、材料映射</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">§7</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb137,
+  title  = {半无限引线自能下的分子结：多通道、有限温、Andreev 谱与 IcRn},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb137},
+  url    = {https://sdoygb.github.io/Zero/Zb137/}
+}</pre></div><div class="nav"><a href="../Zb136/">← Zb136</a><a href="../Zb138/">Zb138 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

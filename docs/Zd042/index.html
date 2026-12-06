@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zd042 · $\lambda$ 的可识别性：两个通道的抵消与结构界</title>
+<meta name="description" content="$\lambda$ 的可识别性：两个通道的抵消与结构界">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zd042 · $\lambda$ 的可识别性：两个通道的抵消与结构界</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zd009（$\lambda=C(D/t)^2$）、Zd014（$n$）、Zd020（三段桥与七材料表）、Zd021（通道分解）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zd042_identifiability.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zd042_identifiability.json`；七材料表来自 Zd020 §5.5</div></details></td></tr><tr><th>登记日期</th><td>2026-12-04</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zd021 把费米面处的形变势拆成两个通道：</p>
+<p><span class="math display">\[
+\frac{D_{\rm eff}}{t}=n_{\rm eff}=x+y,\qquad x:=\frac{\Xi_d}{t},\quad y:=n\,\frac{\varepsilon_F}{t},
+\qquad \lambda=C\,(x+y)^2 .
+\tag{0.1}
+\]</span></p>
+<p><strong>三条结果</strong>：</p>
+<ol type="1">
+<li><strong>不可识别（命题 1.1）</strong>：<span class="math inline">\(\lambda\)</span> 只定 <span class="math inline">\(|x+y|\)</span>，不定 <span class="math inline">\(x\)</span> 与 <span class="math inline">\(y\)</span> 各自。等 <span class="math inline">\(\lambda\)</span> 的集合是 <span class="math inline">\(x\)</span>–<span class="math inline">\(y\)</span> 平面上的一条直线；对任何 <span class="math inline">\(x\)</span> 都有 <span class="math inline">\(y=\pm\sqrt{\lambda/C}-x\)</span>。故一组不含 <span class="math inline">\(x\)</span>（或 <span class="math inline">\(y\)</span>）的描述符，不能从 <span class="math inline">\(\lambda\)</span> 反解出 <span class="math inline">\(x\)</span>。</li>
+<li><strong>结构界（命题 1.2）</strong>：若 <span class="math inline">\(|x|\le X\)</span>、<span class="math inline">\(|y|\le Y\)</span>，则 <span class="math inline">\(0\le\lambda\le C(X+Y)^2\)</span>；下界 <span class="math inline">\(0\)</span> 由 <span class="math inline">\(x=-y\)</span> 的抵消达到。七材料的 <span class="math inline">\(X=0.22\)</span>–<span class="math inline">\(1.30\)</span>（<span class="math inline">\(x\in[0.18,0.61]\,e^2/(at)\)</span>，Zd021 §3.5）；取 <span class="math inline">\(|\varepsilon_F/t|\le1\)</span> 时 <span class="math inline">\(\lambda\)</span> 的上界是 <span class="math inline">\(11\)</span>–<span class="math inline">\(54\)</span>，取 <span class="math inline">\(\le3\)</span> 时是 <span class="math inline">\(64\)</span>–<span class="math inline">\(363\)</span>。<strong>这个界同时包含 <span class="math inline">\(\lambda=0\)</span> 与 <span class="math inline">\(\lambda=2\)</span>–<span class="math inline">\(5\)</span></strong>。</li>
+<li><strong>七材料的读数</strong>：<span class="math inline">\(n_{\rm eff}=0.34\)</span>–<span class="math inline">\(0.79\)</span>，<span class="math inline">\(x\)</span> 的结构带 <span class="math inline">\(0.22\)</span>–<span class="math inline">\(1.30\)</span> 覆盖它；若只用 hopping 通道（<span class="math inline">\(y\)</span>），反解的 <span class="math inline">\(|\varepsilon_F/t|=0.10\)</span>–<span class="math inline">\(0.22\)</span>，七个材料全部落在半满的 <span class="math inline">\(5\%\)</span> 以内（Zd021 的巧合）。两条读数都自洽，<strong>数据不能分开 <span class="math inline">\(x\)</span> 与 <span class="math inline">\(y\)</span></strong>。</li>
+</ol>
+<p><strong>一条判定</strong>：<span class="math inline">\(\lambda\)</span> 的标量描述符路线停在这条不可识别性上；结构界（<span class="math inline">\([0,11\)</span>–<span class="math inline">\(54]\)</span>）宽到不能认证 <span class="math inline">\(\lambda\ge2\)</span>。要窄化，需要一个独立的 <span class="math inline">\(x\)</span> 探针（压强导数、DFPT 形变势）或直接算 EPC；换模型类／换特征不能补这个信息（Zd041）。</p>
+<hr />
+<h2 id="两个通道与不可识别性">§1 两个通道与不可识别性</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（两个通道）.</strong> 由 Zd021 命题 2.1， <span class="math display">\[n_{\rm eff}=\frac{\Xi(k_F)}{t}=\frac{\Xi_d}{t}+n\,\frac{\varepsilon_F}{t}=x+y,\]</span> 其中 <span class="math inline">\(\Xi_d\)</span> 是对角（on-site）形变势，<span class="math inline">\(n=-\partial\ln t/\partial\ln a\)</span>，<span class="math inline">\(\varepsilon_F/t\)</span> 是填充的读数；<span class="math inline">\(\lambda=C n_{\rm eff}^2\)</span>，<span class="math inline">\(C=c_N\kappa^2g_L\)</span>（Zd009／Zd014）。</p>
+</blockquote>
+<blockquote>
+<p id="prop-1-1"><strong>命题 1.1（等 <span class="math inline">\(\lambda\)</span> 是一条直线）.</strong> 固定 <span class="math inline">\(\lambda&gt;0\)</span> 与 <span class="math inline">\(C\)</span>，满足 (0.1) 的 <span class="math inline">\((x,y)\)</span> 是 <span class="math display">\[x+y=\pm\sqrt{\lambda/C}.\]</span> 对任何 <span class="math inline">\(x\in\mathbb R\)</span>，取 <span class="math inline">\(y=\pm\sqrt{\lambda/C}-x\)</span> 即得同一 <span class="math inline">\(\lambda\)</span>。故映射 <span class="math inline">\((x,y)\mapsto\lambda\)</span> 不是单射；<span class="math inline">\(\lambda\)</span> 只给出 <span class="math inline">\(|x+y|\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 由 <span class="math inline">\(\lambda=C(x+y)^2\)</span> 开方得 <span class="math inline">\(x+y=\pm\sqrt{\lambda/C}\)</span>；直线的参数化解即上式。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这条不是「模型不准」，是「信息不够」：<span class="math inline">\(\lambda\)</span> 是一个和，<span class="math inline">\(x\)</span> 与 <span class="math inline">\(y\)</span> 是两个加数；一个和不能定两个加数。要分开，必须有一个独立的方程（第二个观测量）或一个独立的输入（<span class="math inline">\(x\)</span> 的第一性值）。</p>
+<blockquote>
+<p id="prop-1-2"><strong>命题 1.2（结构界）.</strong> 设 <span class="math inline">\(|x|\le X\)</span>、<span class="math inline">\(|y|\le Y\)</span>。则 <span class="math display">\[0\le\lambda\le C\,(X+Y)^2.\]</span> 下界 <span class="math inline">\(0\)</span> 在 <span class="math inline">\(x=-y\)</span>（完全抵消）时达到；上界在 <span class="math inline">\(x,y\)</span> 同号且取到 <span class="math inline">\(X,Y\)</span> 时达到。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(|x+y|\le|x|+|y|\le X+Y\)</span>，平方乘 <span class="math inline">\(C\)</span> 即得；下界由 <span class="math inline">\(x+y=0\)</span> 给出。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这个界是「结构性」的：它只用 <span class="math inline">\(x,y\)</span> 的取值范围，不用任何材料数据。它的宽度就是不可识别性的代价。</p>
+<hr />
+<h2 id="七材料的数">§2 七材料的数</h2>
+<p><strong>口径.</strong> 七材料表（<span class="math inline">\(a\)</span>、<span class="math inline">\(t_{\rm bare}\)</span>、<span class="math inline">\(n_H\)</span>、<span class="math inline">\(\lambda\)</span>、<span class="math inline">\(n_{\rm eff}\)</span>）取 Zd020 §5.5；<span class="math inline">\(C=1.366\)</span>（<span class="math inline">\(g_L=1\)</span>）；<span class="math inline">\(x\)</span> 的带取 <span class="math inline">\([0.18,0.61]\,e^2/(at)\)</span>（Zd021 §3.5）；<span class="math inline">\(y\)</span> 的上界取 <span class="math inline">\(n_H|\varepsilon_F/t|\)</span>。</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">材料</th>
+<th style="text-align: right;"><span class="math inline">\(a\)</span> (Å)</th>
+<th style="text-align: right;"><span class="math inline">\(t\)</span> (eV)</th>
+<th style="text-align: right;"><span class="math inline">\(n_H\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\lambda\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(n_{\rm eff}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(e^2/(at)\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(x\)</span> 带</th>
+<th style="text-align: right;"><span class="math inline">\(\lambda^{\max}\)</span>（<span class="math inline">\(|\varepsilon_F/t|\le1\)</span>）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">C</td>
+<td style="text-align: right;"><span class="math inline">\(3.567\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.87\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.259\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.435\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.407\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.253\)</span>–<span class="math inline">\(0.858\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(11.2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Si</td>
+<td style="text-align: right;"><span class="math inline">\(5.431\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.24\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.209\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.391\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.138\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.385\)</span>–<span class="math inline">\(1.304\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(14.9\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">W</td>
+<td style="text-align: right;"><span class="math inline">\(3.165\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.64\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.337\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.497\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.250\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.225\)</span>–<span class="math inline">\(0.762\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(45.4\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Ta</td>
+<td style="text-align: right;"><span class="math inline">\(3.306\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.34\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.778\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.755\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.304\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.235\)</span>–<span class="math inline">\(0.796\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(45.9\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Nb</td>
+<td style="text-align: right;"><span class="math inline">\(3.301\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.35\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.860\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.794\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.302\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.234\)</span>–<span class="math inline">\(0.794\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(45.9\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Mo</td>
+<td style="text-align: right;"><span class="math inline">\(3.147\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.68\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.695\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.713\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.243\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.224\)</span>–<span class="math inline">\(0.758\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(45.3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Cu</td>
+<td style="text-align: right;"><span class="math inline">\(3.615\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.79\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.158\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.340\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.428\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.257\)</span>–<span class="math inline">\(0.871\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(11.3\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（三条）.</strong></p>
+<ol type="1">
+<li><strong><span class="math inline">\(x\)</span> 的带覆盖 <span class="math inline">\(n_{\rm eff}\)</span></strong>：七材料的 <span class="math inline">\(n_{\rm eff}\)</span> 是 <span class="math inline">\(0.34\)</span>–<span class="math inline">\(0.79\)</span>，<span class="math inline">\(x\)</span> 的带是 <span class="math inline">\(0.22\)</span>–<span class="math inline">\(1.30\)</span>——<span class="math inline">\(y=0\)</span> 时结构带就能覆盖读数。故「<span class="math inline">\(x\)</span> 主导、<span class="math inline">\(y\)</span> 小」是一支自洽的读法。</li>
+<li><strong><span class="math inline">\(y\)</span> 主导要一个巧合</strong>：若 <span class="math inline">\(y\)</span> 主导，<span class="math inline">\(|\varepsilon_F/t|=n_{\rm eff}/n_H=0.10\)</span>–<span class="math inline">\(0.22\)</span>，七个横跨 sp 与 d、电子数 <span class="math inline">\(1\)</span>–<span class="math inline">\(6\)</span> 的材料全部落在半满的 <span class="math inline">\(5\%\)</span> 以内（Zd021 §2 的巧合）。故 <span class="math inline">\(y\)</span> 主导这一支要求一个未被解释的填充巧合。</li>
+<li><strong>结构界太宽</strong>：<span class="math inline">\(|\varepsilon_F/t|\le1\)</span> 时上界 <span class="math inline">\(11\)</span>–<span class="math inline">\(54\)</span>；<span class="math inline">\(\le3\)</span> 时 <span class="math inline">\(64\)</span>–<span class="math inline">\(363\)</span>；下界 <span class="math inline">\(0\)</span>。<span class="math inline">\(\lambda=2\)</span>–<span class="math inline">\(5\)</span> 的目标在界内，<span class="math inline">\(\lambda=0\)</span> 的零也在界内；<strong>这个界不能把「过窗口」与「没过窗口」分开</strong>。</li>
+</ol>
+<hr />
+<h2 id="结构界为什么太宽">§3 结构界为什么太宽</h2>
+<p><strong>抵消.</strong> 界宽的直接原因是 <span class="math inline">\(x+y\)</span> 可以和到零：<span class="math inline">\(x\)</span> 与 <span class="math inline">\(y\)</span> 异号时，两个较大的项抵消出一个小 <span class="math inline">\(n_{\rm eff}\)</span>。Zd021 边界 4 已说符号可以相反（成键／反键两支）。所以 <span class="math inline">\(n_{\rm eff}=0.5\)</span> 既可以是 <span class="math inline">\(x=0.5,y=0\)</span>，也可以是 <span class="math inline">\(x=2,y=-1.5\)</span>；后者的两个通道都大，但 <span class="math inline">\(\lambda\)</span> 一样。</p>
+<p><strong><span class="math inline">\(y\)</span> 的上界.</strong> <span class="math inline">\(|y|\le n_H|\varepsilon_F/t|\)</span>；<span class="math inline">\(n_H=2\)</span>（sp）或 <span class="math inline">\(5\)</span>（d），<span class="math inline">\(|\varepsilon_F/t|\)</span> 由填充定，最大到带边（<span class="math inline">\(3\)</span>–<span class="math inline">\(5\)</span>）。d 金属的 <span class="math inline">\(n_H=5\)</span> 把界放大到 <span class="math inline">\(5|\varepsilon_F/t|\)</span>；这就是 W/Ta/Nb/Mo 的上界（<span class="math inline">\(45\)</span>）比 C/Si/Cu（<span class="math inline">\(11\)</span>–<span class="math inline">\(15\)</span>）大 <span class="math inline">\(3\)</span>–<span class="math inline">\(4\)</span> 倍的原因。</p>
+<p><strong>读数不支持「界」的窄化.</strong> 七材料的 <span class="math inline">\(n_{\rm eff}\)</span> 都小于 <span class="math inline">\(1\)</span>，而 <span class="math inline">\(y\)</span> 的上界是 <span class="math inline">\(2\)</span>–<span class="math inline">\(15\)</span>；数据本身就要求 <span class="math inline">\(x\)</span> 与 <span class="math inline">\(y\)</span> 有抵消或 <span class="math inline">\(|\varepsilon_F/t|\)</span> 很小。没有第二个观测量，这两支分不开。</p>
+<hr />
+<h2 id="对筛查的意思">§4 对筛查的意思</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(\lambda\)</span> 的标量描述符路线停在命题 1.1</strong>：<span class="math inline">\(\lambda\)</span> 只给 <span class="math inline">\(|x+y|\)</span>；任何不含 <span class="math inline">\(x\)</span> 的特征集（元素分数、<span class="math inline">\(\omega_{\log}\)</span>、<span class="math inline">\(M\)</span>、<span class="math inline">\(V\)</span>、<span class="math inline">\(\omega_2\)</span>）都不能定 <span class="math inline">\(x\)</span>。Zd040 的分档失败、Zd041 的换模型失败，都是这条的实例。</li>
+<li><strong>结构界不能认证 <span class="math inline">\(\lambda\ge2\)</span></strong>：上界 <span class="math inline">\(11\)</span>–<span class="math inline">\(54\)</span>、下界 <span class="math inline">\(0\)</span>，目标在界内；要认证，必须窄化 <span class="math inline">\(x\)</span> 或 <span class="math inline">\(y\)</span>。</li>
+<li><strong>两条窄化路</strong>：①<strong>独立的 <span class="math inline">\(x\)</span> 探针</strong>——压强导数（<span class="math inline">\(\partial\ln\lambda/\partial P\)</span> 含 <span class="math inline">\(x,y\)</span> 的组合）、DFPT 形变势、或双轴应变下的 <span class="math inline">\(\lambda\)</span> 变化；②<strong>直接 EPC</strong>——DFPT 的 <span class="math inline">\(\alpha^2F\)</span> 给 <span class="math inline">\(\lambda\)</span>，不经过 <span class="math inline">\(x,y\)</span> 的分解。前者是理论/实验的窄化，后者是数据供给（<span class="math inline">\(10^3\)</span> CPU·h/条）。</li>
+<li><strong>筛查的用法</strong>：在拿到独立 <span class="math inline">\(x\)</span> 之前，<span class="math inline">\(\lambda\)</span> 的筛选只能当 triage（Zd040 的 <span class="math inline">\(\lambda\ge2\)</span> 精度 <span class="math inline">\(0.403\)</span>、<span class="math inline">\(\lambda\ge5\)</span> 精度 <span class="math inline">\(0.094\)</span>）；<span class="math inline">\(T_c\)</span> 目标走门 + DFPT（Zd040 的 <span class="math inline">\(200\)</span> 条/阳性，<span class="math inline">\(T_c\ge30\ \mathrm K\)</span>）。</li>
+</ol>
+<hr />
+<h2 id="边界">§5 边界</h2>
+<ol type="1">
+<li><strong>七个材料、一个 <span class="math inline">\(C\)</span></strong>：七材料表来自 Zd020 §5.5；<span class="math inline">\(C=1.366\)</span>（<span class="math inline">\(g_L=1\)</span>）；<span class="math inline">\(g_L=1/3\)</span> 时 <span class="math inline">\(C=0.455\)</span>，<span class="math inline">\(n_{\rm eff}\)</span> 整体乘 <span class="math inline">\(\sqrt3\)</span>，界同比放大。</li>
+<li><strong><span class="math inline">\(x\)</span> 的带是 C</strong>：<span class="math inline">\([0.18,0.61]\,e^2/(at)\)</span> 的系数 <span class="math inline">\(c\)</span> 是 C（有效价、局域场、屏蔽的残余）；换 <span class="math inline">\(c\)</span> 的带，界变。</li>
+<li><strong><span class="math inline">\(y\)</span> 的上界是假设</strong>：<span class="math inline">\(|\varepsilon_F/t|\le1\)</span> 或 <span class="math inline">\(\le3\)</span> 是填充的读数范围，不是定理；带边端可以更大。</li>
+<li><strong>下界 <span class="math inline">\(0\)</span> 是可能性</strong>：<span class="math inline">\(x=-y\)</span> 的完全抵消是一个解；数据只给 <span class="math inline">\(|x+y|\)</span>，每个材料与这个解的距离是未知的。</li>
+<li><strong><span class="math inline">\(n_{\rm eff}\)</span> 是反解</strong>：把 <span class="math inline">\(\lambda\)</span> 全归到 <span class="math inline">\(n_{\rm eff}\)</span>；若 <span class="math inline">\(\lambda\)</span> 还有别的来源（自旋涨落、等离子体），<span class="math inline">\(n_{\rm eff}\)</span> 会偏高（Zd014 边界 4）。</li>
+<li><strong>不可识别性是「这组标量」的</strong>：不是「物理上 <span class="math inline">\(x\)</span> 不可知」；加一个独立探针就能分开。</li>
+</ol>
+<hr />
+<h2 id="复跑">复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zd042_identifiability.py</span></code></pre></div>
+<p><strong>核对数</strong>：<span class="math inline">\(C=1.366\)</span>；七材料 <span class="math inline">\(n_{\rm eff}=0.34\)</span>–<span class="math inline">\(0.79\)</span>；<span class="math inline">\(x\)</span> 带 <span class="math inline">\(0.22\)</span>–<span class="math inline">\(1.30\)</span>；<span class="math inline">\(|\varepsilon_F/t|\le1\)</span> 的上界 <span class="math inline">\(11\)</span>–<span class="math inline">\(54\)</span>；<span class="math inline">\(\le3\)</span> 的上界 <span class="math inline">\(64\)</span>–<span class="math inline">\(363\)</span>；下界 <span class="math inline">\(0\)</span>。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 1.1</td>
+<td style="text-align: left;">两通道分解</td>
+<td style="text-align: left;">引用</td>
+<td style="text-align: left;">Zd021 命题 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 1.1</td>
+<td style="text-align: left;">等 <span class="math inline">\(\lambda\)</span> 是直线、不可识别</td>
+<td style="text-align: left;">定理（代数）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 1.2</td>
+<td style="text-align: left;">结构界 <span class="math inline">\([0,C(X+Y)^2]\)</span></td>
+<td style="text-align: left;">定理（代数）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">§2 表</td>
+<td style="text-align: left;">七材料的 <span class="math inline">\(x\)</span> 带与上界</td>
+<td style="text-align: left;">数值（C 输入）</td>
+<td style="text-align: left;">脚本、Zd020 §5.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3 读法</td>
+<td style="text-align: left;">抵消、<span class="math inline">\(y\)</span> 的上界、数据</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§1–§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4 判定</td>
+<td style="text-align: left;">标量路线停在不可识别性</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§1–§3、Zd040／041</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5 边界</td>
+<td style="text-align: left;">六条</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zd042,
+  title  = {$\lambda$ 的可识别性：两个通道的抵消与结构界},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zd042},
+  url    = {https://sdoygb.github.io/Zero/Zd042/}
+}</pre></div><div class="nav"><a href="../Zd041/">← Zd041</a><a href="../Zd043/">Zd043 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

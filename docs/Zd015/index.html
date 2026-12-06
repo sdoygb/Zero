@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zd015 · $\lambda$ 的上界与稳定性：稳定的高 $\lambda$ 都是软材料</title>
+<meta name="description" content="$\lambda$ 的上界与稳定性：稳定的高 $\lambda$ 都是软材料">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zd015 · $\lambda$ 的上界与稳定性：稳定的高 $\lambda$ 都是软材料</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zd003（窗口）、Zd009（$\lambda=C(D/t)^2$）、Zd010（先过 $\omega$ 门）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`src/stability.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`data/stability.json`；JARVIS 原始 JSON（含 `stability` 字段）在 Zero 库 `_staging/材料库/`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-17</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zd009 说 <span class="math inline">\(\lambda\)</span> 可以大。本篇问它的<strong>上界</strong>：晶格稳定性允许 <span class="math inline">\(\lambda\)</span> 到多大？</p>
+<p><span class="math display">\[
+\boxed{\;\text{RPA：}\tilde\omega^2=\omega^2-4g^2N(0)\omega&gt;0
+\ \Longrightarrow\ \lambda&lt;\tfrac12;\qquad
+\text{数据：稳定集的 }\lambda\text{ 中位 }0.36,\ \lambda&gt;2\text{ 只占 }1.8\%.\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>三条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>RPA 上界（命题 1.1）</strong>：静态声子自能给 <span class="math inline">\(\lambda&lt;1/2\)</span>。这个界<strong>太严</strong>：稳定集里有 <span class="math inline">\(\lambda\)</span> 到 <span class="math inline">\(8.14\)</span> 的材料（命题 2.1），故 RPA 不是精确判据。</li>
+<li><strong>稳定性与 <span class="math inline">\(\lambda\)</span> 强相关（命题 2.1）</strong>：稳定集（<span class="math inline">\(626\)</span> 条）<span class="math inline">\(\lambda\)</span> 中位 <span class="math inline">\(0.359\)</span>、<span class="math inline">\(&gt;2\)</span> 的占 <span class="math inline">\(1.8\%\)</span>；不稳定集（<span class="math inline">\(431\)</span> 条）中位 <span class="math inline">\(1.107\)</span>、<span class="math inline">\(&gt;2\)</span> 的占 <span class="math inline">\(27.8\%\)</span>。<strong>高 <span class="math inline">\(\lambda\)</span> 与不稳定同向</strong>。</li>
+<li><strong>稳定的高 <span class="math inline">\(\lambda\)</span> 都是软材料（命题 2.2）</strong>：稳定集里 <span class="math inline">\(\lambda&gt;2\)</span> 的 <span class="math inline">\(11\)</span> 条，<span class="math inline">\(\omega_{\log}\)</span> 是 <span class="math inline">\(9.5\)</span>–<span class="math inline">\(172.6\ \mathrm K\)</span>；<strong>没有一条</strong>同时满足 <span class="math inline">\(\lambda&gt;2\)</span> 与 <span class="math inline">\(\omega_{\log}&gt;1091\ \mathrm K\)</span>（稳定与不稳定两集都是 <span class="math inline">\(0\)</span> 条）。</li>
+</ol>
+<p><strong>一条判定</strong>：<span class="math inline">\(\lambda\)</span> 的上界不是一条普适数，是”<strong>稳定＋硬</strong>”的联合约束：稳定的高 <span class="math inline">\(\lambda\)</span> 材料全是软的，硬材料的 <span class="math inline">\(\lambda\)</span> 上界在 <span class="math inline">\(O(1)\)</span>。窗口的 <span class="math inline">\(\lambda=2\)</span> 支要”硬材料也有 <span class="math inline">\(\lambda=2\)</span>“，这在表里不存在——只能靠层间分工把 <span class="math inline">\(\omega\)</span> 与 <span class="math inline">\(\lambda\)</span> 分开。</p>
+<hr />
+<h2 id="rpa-上界">§1 RPA 上界</h2>
+<blockquote>
+<p id="prop-1-1"><strong>命题 1.1（RPA 的 <span class="math inline">\(\lambda&lt;1/2\)</span>）.</strong> 取单模 Holstein 耦合 <span class="math inline">\(H_{\rm int}=g(a+a^\dagger)\rho\)</span>，静态声子自能 <span class="math inline">\(\Pi(0)=-2g^2N(0)\)</span>。则 <span class="math display">\[\tilde\omega^2=\omega^2+2\omega\Pi(0)=\omega^2-4g^2N(0)\omega .\]</span> 稳定性 <span class="math inline">\(\tilde\omega^2&gt;0\)</span> 等价于 <span class="math inline">\(g^2N(0)&lt;\omega/4\)</span>，即 <span class="math display">\[\lambda=\frac{2g^2N(0)}{\omega}&lt;\frac12 .\]</span></p>
+</blockquote>
+<p><em>证明.</em> 把 <span class="math inline">\(\Pi(0)\)</span> 代入 <span class="math inline">\(\tilde\omega^2=\omega^2+2\omega\Pi(0)\)</span> 得第二式；令其 <span class="math inline">\(&gt;0\)</span> 解出 <span class="math inline">\(g^2N(0)&lt;\omega/4\)</span>；除以 <span class="math inline">\(\omega/2\)</span> 得 <span class="math inline">\(\lambda&lt;1/2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这个界是”声子不被电子响应拉塌”的静态判据。它对<strong>单模、q=0、RPA</strong>成立；对真实材料，bare 刚度含离子贡献、软化是 q 依赖的、强耦合端 RPA 失效——故它只是量级。</p>
+<hr />
+<h2 id="数据">§2 数据</h2>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（稳定／不稳定的 <span class="math inline">\(\lambda\)</span> 分布）.</strong> JARVIS 原始 JSON 的 <code>stability</code> 字段：</p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">集合</th>
+<th style="text-align: center;">条数</th>
+<th style="text-align: center;"><span class="math inline">\(\lambda\)</span> 中位</th>
+<th style="text-align: center;">四分位</th>
+<th style="text-align: center;"><span class="math inline">\(&gt;1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(&gt;2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(&gt;5\)</span></th>
+<th style="text-align: center;">最大</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">stable</td>
+<td style="text-align: center;"><span class="math inline">\(626\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.359\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.528\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(6.7\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1.8\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.3\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(8.14\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">unstable</td>
+<td style="text-align: center;"><span class="math inline">\(431\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1.107\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2.193\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(53.6\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(27.8\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(6.7\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(18.27\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><em>证明.</em> 逐条统计（脚本 <code>src/stability.py</code>）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 稳定性与 <span class="math inline">\(\lambda\)</span> 的关联很强：不稳定集的 <span class="math inline">\(\lambda\)</span> 中位是稳定集的 <span class="math inline">\(3\)</span> 倍。RPA 的 <span class="math inline">\(\lambda&lt;1/2\)</span> 太严（稳定集最大 <span class="math inline">\(8.14\)</span>），但”高 <span class="math inline">\(\lambda\)</span> 偏向不稳定”这个方向与 RPA 一致。</p>
+<blockquote>
+<p id="prop-2-2"><strong>命题 2.2（稳定的高 <span class="math inline">\(\lambda\)</span> 是软的）.</strong> 稳定集里 <span class="math inline">\(\lambda&gt;2\)</span> 的 <span class="math inline">\(11\)</span> 条，<span class="math inline">\(\omega_{\log}\)</span> 全在 <span class="math inline">\(9.5\)</span>–<span class="math inline">\(172.6\ \mathrm K\)</span>；稳定集与不稳定集里，<strong>同时</strong> <span class="math inline">\(\lambda&gt;2\)</span> 且 <span class="math inline">\(\omega_{\log}&gt;1091\ \mathrm K\)</span> 的条数都是 <span class="math inline">\(0\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 逐条筛选（脚本 <code>src/stability.py</code> 的 <code>joint_lam2_w1091</code>；两集都是 <span class="math inline">\(0\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这是楔形的<strong>稳定性版本</strong>：不是”高 <span class="math inline">\(\lambda\)</span> 少见”，是”高 <span class="math inline">\(\lambda\)</span> 只出现在软材料里，而软材料过不了门 1”。<span class="math inline">\(\lambda\)</span> 大来自 <span class="math inline">\(\omega\)</span> 小（<span class="math inline">\(\lambda\propto1/\omega^2\)</span>），不是来自 <span class="math inline">\(D/t\)</span> 大（Zd009/Zd014）。</p>
+<hr />
+<h2 id="为什么-rpa-太严">§3 为什么 RPA 太严</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">原因</th>
+<th style="text-align: left;">后果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">bare 刚度含离子贡献</td>
+<td style="text-align: left;"><span class="math inline">\(\omega^2\)</span> 不只是电子能标的 <span class="math inline">\(t/a^2\)</span>，软化被稀释</td>
+</tr>
+<tr>
+<td style="text-align: left;">软化是 q 依赖的</td>
+<td style="text-align: left;">q=0 的判据不是最软点；Kohn 异常在特定 q</td>
+</tr>
+<tr>
+<td style="text-align: left;">强耦合端 RPA 失效</td>
+<td style="text-align: left;">极化子／双极化子图像接管，<span class="math inline">\(\lambda\)</span> 可以过 <span class="math inline">\(1/2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">顶点修正</td>
+<td style="text-align: left;">高阶项把有效耦合往下拉</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 故”<span class="math inline">\(\lambda&lt;1/2\)</span>“不能写成材料的硬上界；能写的是<strong>联合约束</strong>：稳定的、硬的材料，<span class="math inline">\(\lambda\)</span> 在 <span class="math inline">\(O(1)\)</span>；要 <span class="math inline">\(\lambda=2\)</span>–<span class="math inline">\(5\)</span>，得接受软（<span class="math inline">\(\omega\)</span> 低）或亚稳（Zd006 的势垒条件）。</p>
+<hr />
+<h2 id="判定">§4 判定</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">问题</th>
+<th style="text-align: left;">答案</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">RPA 的 <span class="math inline">\(\lambda&lt;1/2\)</span> 成立吗？</td>
+<td style="text-align: left;">作为模型判据成立；作为材料界太严</td>
+<td style="text-align: left;">定理＋边界</td>
+</tr>
+<tr>
+<td style="text-align: left;">稳定材料的 <span class="math inline">\(\lambda\)</span> 上界？</td>
+<td style="text-align: left;">中位 <span class="math inline">\(0.36\)</span>、<span class="math inline">\(&gt;2\)</span> 占 <span class="math inline">\(1.8\%\)</span>；最大 <span class="math inline">\(8.14\)</span>（软）</td>
+<td style="text-align: left;">数据</td>
+</tr>
+<tr>
+<td style="text-align: left;">稳定的高 <span class="math inline">\(\lambda\)</span> 有硬的吗？</td>
+<td style="text-align: left;">没有：<span class="math inline">\(\lambda&gt;2\)</span> 的 <span class="math inline">\(11\)</span> 条 <span class="math inline">\(\omega\le173\ \mathrm K\)</span></td>
+<td style="text-align: left;">数据</td>
+</tr>
+<tr>
+<td style="text-align: left;">窗口的 <span class="math inline">\(\lambda=2\)</span> 支可行吗？</td>
+<td style="text-align: left;">表内没有”硬＋<span class="math inline">\(\lambda=2\)</span>“的材料；需要层间分工</td>
+<td style="text-align: left;">判定</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 这一步把 Zd010 的楔形从”<span class="math inline">\(\lambda\)</span>–<span class="math inline">\(\omega\)</span> 反相关”升级成”<strong>稳定＋硬＋高 <span class="math inline">\(\lambda\)</span> 三者不可兼得</strong>”。层间分工（Zd005/Zd011）是唯一在表内找到的结构出路：A 层供硬 <span class="math inline">\(\omega\)</span>，B 层供 <span class="math inline">\(\lambda\)</span>，界面供 <span class="math inline">\(g\)</span>。</p>
+<hr />
+<h2 id="边界">§5 边界</h2>
+<ol type="1">
+<li><strong><code>stability</code> 是数据库的标记</strong>：它来自形成能／凸包判定，不是动力学稳定性；被标 stable 的结构也可能有软模。</li>
+<li><strong>RPA 的因子</strong>：<span class="math inline">\(\Pi(0)=-2g^2N(0)\)</span> 与 <span class="math inline">\(\tilde\omega^2=\omega^2+2\omega\Pi\)</span> 的系数依赖单模归一；换归一不改变 <span class="math inline">\(\lambda&lt;1/2\)</span> 的量级。</li>
+<li><strong>q 依赖未算</strong>：本篇用 q=0 的判据；真实软化在特定 q，判据会更松或更紧。</li>
+<li><strong><span class="math inline">\(\omega\)</span> 的阈值</strong>：<span class="math inline">\(1091\ \mathrm K\)</span> 是 Zd003 的 AD 门槛；换形式会移动，但”软材料过不了门”不变。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">命题 1.1</td>
+<td style="text-align: left;">RPA 的 <span class="math inline">\(\lambda&lt;1/2\)</span></td>
+<td style="text-align: left;">定理（模型内）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.1</td>
+<td style="text-align: left;">稳定／不稳定的 <span class="math inline">\(\lambda\)</span> 分布</td>
+<td style="text-align: left;">数据</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.2</td>
+<td style="text-align: left;">稳定高 <span class="math inline">\(\lambda\)</span> 全软；联合为空</td>
+<td style="text-align: left;">数据</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3 表</td>
+<td style="text-align: left;">RPA 太严的四条原因</td>
+<td style="text-align: left;">读法</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4 判定</td>
+<td style="text-align: left;">三者不可兼得</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5 边界</td>
+<td style="text-align: left;">四条</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zd015,
+  title  = {$\lambda$ 的上界与稳定性：稳定的高 $\lambda$ 都是软材料},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zd015},
+  url    = {https://sdoygb.github.io/Zero/Zd015/}
+}</pre></div><div class="nav"><a href="../Zd014/">← Zd014</a><a href="../Zd016/">Zd016 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

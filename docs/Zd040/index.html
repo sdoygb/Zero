@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zd040 · 筛查的召回：$\lambda$ 分档把高 $\omega$ 前沿判成低档</title>
+<meta name="description" content="筛查的召回：$\lambda$ 分档把高 $\omega$ 前沿判成低档">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zd040 · 筛查的召回：$\lambda$ 分档把高 $\omega$ 前沿判成低档</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（核查篇）</td></tr><tr><th>前置</th><td>Zd010（候选扫描与分档）、Zd039（窗口的 $\lambda$ 依赖）、Zb072 §11（$T_c$ 与 Allen–Dynes）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zd040_tier_recall.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zd040_tier_recall.json`；分档模型 `_staging/材料筛选_λ分档_20261106.py`（JARVIS 1046 条，留一元素集）</div></details></td></tr><tr><th>登记日期</th><td>2026-12-04</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p><span class="math inline">\(\lambda\)</span> 分档（<span class="math inline">\(\hat\lambda&gt;0.8\)</span>，岭回归，元素分数＋<span class="math inline">\(\ln\omega_{\log}\)</span>＋<span class="math inline">\(\ln M\)</span>＋<span class="math inline">\(\ln V\)</span>＋<span class="math inline">\(\ln\omega_2\)</span>）在 <span class="math inline">\(\lambda\ge0.8\)</span> 上的精度是 <span class="math inline">\(0.846\)</span>，看起来是合格的筛选档。把它接到 <span class="math inline">\(T_c\)</span> 上，两个数把问题暴露出来：</p>
+<p><span class="math display">\[
+\text{top-}10\ \text{真 }T_c\ \text{只保留 }1/10;\qquad
+T_c\ge30\ \mathrm K\ \text{的 }4\ \text{条真阳性保留 }0/4 .
+\tag{0.1}
+\]</span></p>
+<p><strong>原因不是精度，是召回</strong>：分档学到了群体的楔形。<span class="math inline">\(\operatorname{corr}(\ln\omega_{\log},\ln\lambda)\)</span> 在真值上是 <span class="math inline">\(-0.775\)</span>，在分档预测上是 <span class="math inline">\(-0.869\)</span>；<span class="math inline">\(\omega_{\log}\ge500\ \mathrm K\)</span> 的 39 条里，判为高档的是 <span class="math inline">\(0/39\)</span>。高温前沿（B<span class="math inline">\(_2\)</span>Mg 一族：高 <span class="math inline">\(\omega\)</span>、中等 <span class="math inline">\(\lambda\)</span>）恰好是楔形的例外，分档把它判成低档（B<span class="math inline">\(_2\)</span>Mg：<span class="math inline">\(\lambda=0.696\to\hat\lambda=0.137\)</span>，<span class="math inline">\(T_c=32.7\to0.0\ \mathrm K\)</span>）。</p>
+<p><strong>三条结果</strong>：</p>
+<ol type="1">
+<li><strong><span class="math inline">\(\lambda\)</span> 三分档可用</strong>：<span class="math inline">\(\lambda\ge2\)</span> 的精度 <span class="math inline">\(0.403\)</span>、召回 <span class="math inline">\(1.0\)</span>；<span class="math inline">\(\lambda\ge5\)</span> 的精度 <span class="math inline">\(0.094\)</span>、召回 <span class="math inline">\(1.0\)</span>。它适合做「值不值得算」的 triage，不适合做 <span class="math inline">\(T_c\)</span> 的筛查器。</li>
+<li><strong><span class="math inline">\(T_c\)</span> 目标的约束是召回</strong>：<span class="math inline">\(T_c\ge20/25/30\ \mathrm K\)</span> 的召回是 <span class="math inline">\(0.25/0.14/0.0\)</span>；top-<span class="math inline">\(10\)</span> 真 <span class="math inline">\(T_c\)</span> 只保留 <span class="math inline">\(1/10\)</span>，top-<span class="math inline">\(50\)</span> 保留 <span class="math inline">\(21/50\)</span>。</li>
+<li><strong>预算</strong>：<span class="math inline">\(\lambda\ge2\)</span> 的期望 DFPT 是 <span class="math inline">\(1/0.403=2.5\)</span> 条（<span class="math inline">\(2.5\times10^3\)</span> CPU·h）；<span class="math inline">\(\lambda\ge5\)</span> 是 <span class="math inline">\(10.6\)</span> 条（<span class="math inline">\(1.1\times10^4\)</span> CPU·h）；<span class="math inline">\(T_c\ge30\ \mathrm K\)</span> 用「门 + DFPT」是 <span class="math inline">\(801/4=200\)</span> 条/阳性（<span class="math inline">\(2\times10^5\)</span> CPU·h），分档在这一档召回 <span class="math inline">\(0\)</span>，帮不上。</li>
+</ol>
+<p><strong>一条判定</strong>：<span class="math inline">\(\lambda\)</span> 分档的目标集是「<span class="math inline">\(\lambda\)</span> 的三档」，不是「<span class="math inline">\(T_c\)</span> 的高低」；<span class="math inline">\(T_c\)</span> 目标要用 <span class="math inline">\(T_c\)</span> 定向的分数（或不对称损失／分位数回归），或者对高 <span class="math inline">\(\omega\)</span> 前沿直接走「门 + DFPT」。</p>
+<hr />
+<h2 id="三段与三条记账">§1 三段与三条记账</h2>
+<p><strong>筛查的三段</strong>：候选集 <span class="math inline">\(C\)</span>（<span class="math inline">\(N\)</span> 条）→ 必要门 <span class="math inline">\(G\)</span>（<span class="math inline">\(\omega_{\log}\)</span> 门，便宜）→ 分档 <span class="math inline">\(T\)</span>（<span class="math inline">\(\hat\lambda\)</span> 档，便宜）→ DFPT（<span class="math inline">\(c\approx10^3\)</span> CPU·h/条，贵）。记 <span class="math inline">\(p_0\)</span> 为候选集的真阳性率，<span class="math inline">\(p_t\)</span> 为分档保留集的精度（真阳性率），<span class="math inline">\(r_t\)</span> 为分档的召回。</p>
+<blockquote>
+<p id="prop-1-1"><strong>命题 1.1（必要门不丢真阳性）.</strong> 若 <span class="math inline">\(G\)</span> 是 <span class="math inline">\(T_c\ge T\)</span> 的必要条件（<span class="math inline">\(T_c\ge T\Rightarrow G\)</span>），则先过 <span class="math inline">\(G\)</span> 的筛查与不过 <span class="math inline">\(G\)</span> 的筛查有相同的召回，且期望 DFPT 成本按保留比例下降。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(G\)</span> 只删去 <span class="math inline">\(\neg G\)</span> 的候选；由必要性，<span class="math inline">\(\neg G\)</span> 里没有真阳性，故召回不变。期望成本从 <span class="math inline">\(Nc\)</span> 降到 <span class="math inline">\(|G|c\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>边界.</strong> 必要性是在 <span class="math inline">\(\lambda\)</span> 的上界 <span class="math inline">\(\Lambda\)</span> 内成立的（Zd039）；<span class="math inline">\(\Lambda\)</span> 取得过小会把真阳性删掉。<span class="math inline">\(G\)</span> 的阈值必须用 <span class="math inline">\(\omega_{\log}^{\rm req}(\Lambda;T)\)</span>，不能用与 <span class="math inline">\(\lambda\)</span> 无关的常数门。</p>
+<blockquote>
+<p id="prop-1-2"><strong>命题 1.2（分档的期望成本）.</strong> 若分档保留集的精度为 <span class="math inline">\(p_t\)</span>，在保留集里逐条做 DFPT，则找到一个真阳性的期望 DFPT 次数是 <span class="math inline">\(1/p_t\)</span>，期望成本是 <span class="math inline">\(c/p_t\)</span>；相对随机抽样的加速是 <span class="math inline">\(p_t/p_0\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 保留集里每条独立地以 <span class="math inline">\(p_t\)</span> 为真阳性；首次成功的期望试验次数是 <span class="math inline">\(1/p_t\)</span>（几何分布）。随机抽样的 <span class="math inline">\(p_0\)</span> 同理。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-1-3"><strong>命题 1.3（召回的硬约束）.</strong> 若分档对前 <span class="math inline">\(k\)</span> 个真阳性的召回是 <span class="math inline">\(r_k\)</span>，则无论精度多高，最多 <span class="math inline">\(r_k k\)</span> 个真阳性能进入 DFPT。</p>
+</blockquote>
+<p><em>证明.</em> 进入 DFPT 的真阳性必须同时在前 <span class="math inline">\(k\)</span> 个真阳性与保留集中；其数目 <span class="math inline">\(\le r_k k\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 三条合起来：门省成本、分档省成本，但<strong>分档省成本的前提是召回</strong>；召回为 <span class="math inline">\(0\)</span> 时，精度再高也拿不到目标。§2 的数就是这条的实例。</p>
+<hr />
+<h2 id="数据">§2 数据</h2>
+<p><strong>口径.</strong> 1046 条 JARVIS（<code>材料筛选_λ分档_20261106.py</code> 的 <code>build_rows</code>）；留一元素集预测 <span class="math inline">\(\hat\lambda\)</span>；<span class="math inline">\(T_c\)</span> 用该模型自带的 AD（<span class="math inline">\(\mu^*=0.085\)</span>，无 <span class="math inline">\(f_1f_2\)</span>）；高档 = <span class="math inline">\(\hat\lambda&gt;0.8\)</span>。</p>
+<h3 id="lambda-阈值">2.1 <span class="math inline">\(\lambda\)</span> 阈值</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(\lambda\ge\)</span></th>
+<th style="text-align: right;">基率 <span class="math inline">\(p_0\)</span></th>
+<th style="text-align: right;">高档条数</th>
+<th style="text-align: right;">TP</th>
+<th style="text-align: right;">精度</th>
+<th style="text-align: right;">召回</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.317\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(318\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(269\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.846\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.810\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.122\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(318\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(128\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.403\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.000\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(5.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.029\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(318\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(30\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.094\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.000\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 对 <span class="math inline">\(\lambda\ge2\)</span> 与 <span class="math inline">\(\ge5\)</span>，召回是 <span class="math inline">\(1.0\)</span>：所有真高 <span class="math inline">\(\lambda\)</span> 都进了高档（分档在高 <span class="math inline">\(\lambda\)</span> 端是<strong>过包含</strong>的）；代价是精度掉到 <span class="math inline">\(0.40/0.09\)</span>。作为「值不值得算」的 triage，这是可用的；作为「<span class="math inline">\(T_c\)</span> 高不高」的判据，精度不够。</p>
+<h3 id="t_c-阈值">2.2 <span class="math inline">\(T_c\)</span> 阈值</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(T_c\ge\)</span></th>
+<th style="text-align: right;">真阳性</th>
+<th style="text-align: right;">高档 TP</th>
+<th style="text-align: right;">精度</th>
+<th style="text-align: right;">召回</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(20\ \mathrm K\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.013\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.250\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(25\ \mathrm K\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.003\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.143\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(30\ \mathrm K\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.000\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.000\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 三个阈值上，精度与召回都随 <span class="math inline">\(T_c\)</span> 升高而掉；<span class="math inline">\(30\ \mathrm K\)</span> 端高档里一条真阳性也没有。这不是「分档太松」，是「分档看不见高 <span class="math inline">\(T_c\)</span> 的那一族」——见 2.3。</p>
+<h3 id="top-k-召回">2.3 top-<span class="math inline">\(k\)</span> 召回</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(k\)</span></th>
+<th style="text-align: right;">真 <span class="math inline">\(T_c\)</span> top-<span class="math inline">\(k\)</span> 中高档数</th>
+<th style="text-align: right;">与预测 <span class="math inline">\(T_c\)</span> top-<span class="math inline">\(k\)</span> 的重叠</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(50\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(21\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(23\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> top-<span class="math inline">\(10\)</span> 召回 <span class="math inline">\(1/10\)</span>：分档保留的高档里，只有 CV 一条在真 <span class="math inline">\(T_c\)</span> 前十；预测 <span class="math inline">\(T_c\)</span> 的前十与真前十也只重叠 <span class="math inline">\(1\)</span> 条。<span class="math inline">\(k\)</span> 放大到 <span class="math inline">\(50\)</span> 才回到约一半——这是「粗筛」而不是「精排」的召回曲线。</p>
+<h3 id="前十压缩在哪">2.4 前十：压缩在哪</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">材料</th>
+<th style="text-align: right;"><span class="math inline">\(\lambda\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\hat\lambda\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\omega_{\log}\)</span> (K)</th>
+<th style="text-align: right;"><span class="math inline">\(T_c\)</span> (K)</th>
+<th style="text-align: right;"><span class="math inline">\(\hat T_c\)</span> (K)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">MoN</td>
+<td style="text-align: right;"><span class="math inline">\(1.367\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.654\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(307\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(33.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10.3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">B<span class="math inline">\(_2\)</span>Mg</td>
+<td style="text-align: right;"><span class="math inline">\(0.696\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.137\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(846\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(32.7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">B<span class="math inline">\(_2\)</span>Mg</td>
+<td style="text-align: right;"><span class="math inline">\(0.696\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.137\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(846\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(32.7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">B<span class="math inline">\(_2\)</span>Ca</td>
+<td style="text-align: right;"><span class="math inline">\(0.868\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.252\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(512\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(30.6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">NZr</td>
+<td style="text-align: right;"><span class="math inline">\(0.955\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.357\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(423\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(29.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">CV</td>
+<td style="text-align: right;"><span class="math inline">\(2.325\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.657\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(173\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(28.1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(22.4\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">CFSi</td>
+<td style="text-align: right;"><span class="math inline">\(1.572\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.485\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(217\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(26.9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.9\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Mn</td>
+<td style="text-align: right;"><span class="math inline">\(1.250\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.731\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(231\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(22.9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.9\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Mn</td>
+<td style="text-align: right;"><span class="math inline">\(1.250\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.731\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(231\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(22.9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.9\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">CLi</td>
+<td style="text-align: right;"><span class="math inline">\(0.903\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.416\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(343\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(21.9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.4\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（三条）.</strong></p>
+<ol type="1">
+<li><strong>压缩集中在高 <span class="math inline">\(\omega\)</span> 端</strong>：<span class="math inline">\(\omega_{\log}=846\)</span> 的 B<span class="math inline">\(_2\)</span>Mg 被压到 <span class="math inline">\(\hat\lambda=0.137\)</span>、<span class="math inline">\(\hat T_c=0.0\)</span>；<span class="math inline">\(\omega_{\log}=512\)</span> 的 B<span class="math inline">\(_2\)</span>Ca 压到 <span class="math inline">\(0.252\)</span>、<span class="math inline">\(0.1\)</span>；<span class="math inline">\(\omega_{\log}=423\)</span> 的 NZr 压到 <span class="math inline">\(0.357\)</span>、<span class="math inline">\(1.3\)</span>。<span class="math inline">\(\omega_{\log}=173\)</span> 的 CV 反而抬到 <span class="math inline">\(1.657\)</span>、<span class="math inline">\(22.4\)</span>。</li>
+<li><strong><span class="math inline">\(T_c\)</span> 的指数放大压缩</strong>：<span class="math inline">\(\hat\lambda\)</span> 差 <span class="math inline">\(1.3\)</span>–<span class="math inline">\(5\)</span> 倍，经 <span class="math inline">\(e^{-1/\lambda}\)</span> 后在 <span class="math inline">\(T_c\)</span> 上差 <span class="math inline">\(10\)</span>–<span class="math inline">\(30\)</span> 倍——B<span class="math inline">\(_2\)</span>Mg 的 <span class="math inline">\(32.7\to0.0\)</span> 就是这样来的。</li>
+<li><strong><span class="math inline">\(\hat\lambda\)</span> 与 <span class="math inline">\(\omega\)</span> 的反相关比真值更强</strong>：真值 <span class="math inline">\(-0.775\)</span>，预测 <span class="math inline">\(-0.869\)</span>。分档不只是「没修正楔形」，它把楔形<strong>学得更紧</strong>；而高温前沿是楔形的例外。</li>
+</ol>
+<h3 id="高-omega-子集">2.5 高 <span class="math inline">\(\omega\)</span> 子集</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(\omega_{\log}\ge\)</span></th>
+<th style="text-align: right;">条数</th>
+<th style="text-align: right;">真 <span class="math inline">\(\lambda\)</span> 中位</th>
+<th style="text-align: right;"><span class="math inline">\(\hat\lambda\)</span> 中位</th>
+<th style="text-align: right;">判为高档的比例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(300\ \mathrm K\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(229\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.300\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.288\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.004\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(500\ \mathrm K\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(39\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.262\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.252\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.000\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(700\ \mathrm K\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.562\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.212\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.000\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> <span class="math inline">\(\omega_{\log}\ge500\ \mathrm K\)</span> 的 <span class="math inline">\(39\)</span> 条里，高档是 <span class="math inline">\(0/39\)</span>；<span class="math inline">\(\ge700\ \mathrm K\)</span> 的 6 条里 <span class="math inline">\(\hat\lambda\)</span> 中位只有 <span class="math inline">\(0.212\)</span>（真值 <span class="math inline">\(0.562\)</span>）。<strong>分档的高档与高 <span class="math inline">\(\omega\)</span> 前沿几乎不相交</strong>——这就是 top-<span class="math inline">\(10\)</span> 召回 <span class="math inline">\(1/10\)</span> 的几何原因。</p>
+<hr />
+<h2 id="预算">§3 预算</h2>
+<p><span class="math inline">\(c=10^3\)</span> CPU·h/条（DFPT 的 <span class="math inline">\(\alpha^2F\)</span>）；<span class="math inline">\(1/p_t\)</span> 是期望 DFPT 次数。</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">目标</th>
+<th style="text-align: right;">分档精度 <span class="math inline">\(p_t\)</span></th>
+<th style="text-align: right;">期望 DFPT/阳性</th>
+<th style="text-align: right;">期望 CPU·h/阳性</th>
+<th style="text-align: left;">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\lambda\ge2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.403\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.5\times10^3\)</span></td>
+<td style="text-align: left;">分档 triage 可用</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\lambda\ge5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.094\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10.6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.1\times10^4\)</span></td>
+<td style="text-align: left;">分档 triage 可用</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(T_c\ge30\ \mathrm K\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.000\)</span></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: left;">分档召回 <span class="math inline">\(0\)</span>；改「门 + DFPT」：<span class="math inline">\(801/4=200\)</span> 条、<span class="math inline">\(2\times10^5\)</span> CPU·h</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(T_c\ge40/77\ \mathrm K\)</span></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: left;">本表（AD，<span class="math inline">\(\mu^*=0.085\)</span>）最高 <span class="math inline">\(33.5\ \mathrm K\)</span>，<span class="math inline">\(0\)</span> 条</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（三条）.</strong></p>
+<ol type="1">
+<li><strong><span class="math inline">\(\lambda\)</span> 目标</strong>：分档把 <span class="math inline">\(2.5\)</span>–<span class="math inline">\(10.6\)</span> 条 DFPT 压到一条阳性；相对随机（<span class="math inline">\(1/0.122=8.2\)</span> 与 <span class="math inline">\(1/0.029=34.9\)</span>）的加速是 <span class="math inline">\(3.3\)</span> 倍。</li>
+<li><strong><span class="math inline">\(T_c\)</span> 目标</strong>：分档的召回 <span class="math inline">\(0\)</span>，精度再高也没用；门后逐条 DFPT 的预算是 <span class="math inline">\(200\)</span> 条/阳性（<span class="math inline">\(2\times10^5\)</span> CPU·h）。这是「30 K 端」的数；<span class="math inline">\(40/77\ \mathrm K\)</span> 端表内没有阳性，预算不存在。</li>
+<li><strong>两条路的分工</strong>：<span class="math inline">\(\lambda\)</span> 三档用分档；<span class="math inline">\(T_c\)</span> 前沿用门 + DFPT，或用 <span class="math inline">\(T_c\)</span> 定向的分数。混用会把召回打成 <span class="math inline">\(0\)</span>。</li>
+</ol>
+<hr />
+<h2 id="判定">§4 判定</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">问题</th>
+<th style="text-align: left;">本库的答案</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\lambda\)</span> 分档能筛 <span class="math inline">\(\lambda\ge2/5\)</span> 吗？</td>
+<td style="text-align: left;">能：精度 <span class="math inline">\(0.403/0.094\)</span>，召回 <span class="math inline">\(1.0\)</span></td>
+<td style="text-align: left;">数据（1046 条，LOO）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\lambda\)</span> 分档能筛 <span class="math inline">\(T_c\ge30\ \mathrm K\)</span> 吗？</td>
+<td style="text-align: left;">召回 <span class="math inline">\(0/4\)</span>；top-<span class="math inline">\(10\)</span> 保留 <span class="math inline">\(1/10\)</span></td>
+<td style="text-align: left;">数据</td>
+</tr>
+<tr>
+<td style="text-align: left;">为什么？</td>
+<td style="text-align: left;"><span class="math inline">\(\hat\lambda\)</span> 与 <span class="math inline">\(\omega\)</span> 的反相关 <span class="math inline">\(-0.869\)</span>（真值 <span class="math inline">\(-0.775\)</span>）；高 <span class="math inline">\(\omega\)</span> 子集高档 <span class="math inline">\(0/39\)</span></td>
+<td style="text-align: left;">数据</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(T_c\)</span> 目标该用什么？</td>
+<td style="text-align: left;"><span class="math inline">\(T_c\)</span> 定向的分数（不对称损失／分位数回归），或高 <span class="math inline">\(\omega\)</span> 前沿走「门 + DFPT」</td>
+<td style="text-align: left;">判定</td>
+</tr>
+<tr>
+<td style="text-align: left;">门后预算？</td>
+<td style="text-align: left;"><span class="math inline">\(30\ \mathrm K\)</span>：<span class="math inline">\(200\)</span> 条 DFPT/阳性（<span class="math inline">\(2\times10^5\)</span> CPU·h）；<span class="math inline">\(40/77\ \mathrm K\)</span>：表内 <span class="math inline">\(0\)</span> 条</td>
+<td style="text-align: left;">数据</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 分档不是「不准」，是「准在另一个目标上」：它把群体的楔形学紧了，因而把楔形的例外（高 <span class="math inline">\(\omega\)</span> + 中等 <span class="math inline">\(\lambda\)</span>，即 B<span class="math inline">\(_2\)</span>Mg 一族）判成低档。筛查的目标若是 <span class="math inline">\(T_c\)</span>，<strong>召回是硬约束</strong>；先把召回修好，再谈精度。</p>
+<hr />
+<h2 id="边界">§5 边界</h2>
+<ol type="1">
+<li><strong>一个代理、一张表</strong>：岭回归、留一元素集、JARVIS 1046 条；换模型／换损失／换表，数会变。这里的结论是「这个代理不能当 <span class="math inline">\(T_c\)</span> 筛查器」，不是「所有代理都不行」。</li>
+<li><strong><span class="math inline">\(T_c\)</span> 口径</strong>：用分档模型自带的 AD（<span class="math inline">\(\mu^*=0.085\)</span>，无 <span class="math inline">\(f_1f_2\)</span>）；与 Zd039 的完整 AD 差 <span class="math inline">\(10\%\)</span>–<span class="math inline">\(20\%\)</span>，不影响「高 <span class="math inline">\(\omega\)</span> 端被压到低档」的定性。</li>
+<li><strong><span class="math inline">\(30\ \mathrm K\)</span> 的 <span class="math inline">\(200\)</span> 条/阳性</strong>：是本表（1046 条）的数；<span class="math inline">\(40/77\ \mathrm K\)</span> 端表内 <span class="math inline">\(0\)</span> 条阳性，预算不存在。</li>
+<li><strong>「高 <span class="math inline">\(\omega\)</span> 前沿」的操作定义</strong>：<span class="math inline">\(\omega_{\log}\ge300\ \mathrm K\)</span>（229 条）；这个阈值是读法，不是定理。</li>
+<li><strong>修法是设计需求</strong>：不对称损失／分位数回归／分层抽样都可以试；本篇只给「当前代理的召回失败」这一条硬约束，不给新模型的性能承诺。</li>
+</ol>
+<hr />
+<h2 id="复跑">复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zd040_tier_recall.py</span></code></pre></div>
+<p><strong>核对数</strong>：<span class="math inline">\(\lambda\ge0.8/2/5\)</span> 的精度 <span class="math inline">\(0.846/0.403/0.094\)</span>、召回 <span class="math inline">\(0.810/1.0/1.0\)</span>；<span class="math inline">\(T_c\ge20/25/30\)</span> 的召回 <span class="math inline">\(0.250/0.143/0.0\)</span>；top-<span class="math inline">\(10\)</span> 高档 <span class="math inline">\(1/10\)</span>、预测 top-<span class="math inline">\(10\)</span> 重叠 <span class="math inline">\(1/10\)</span>；<span class="math inline">\(\operatorname{corr}(\ln\omega,\ln\hat\lambda)=-0.869\)</span>；<span class="math inline">\(\omega\ge500\ \mathrm K\)</span> 高档 <span class="math inline">\(0/39\)</span>；门后 <span class="math inline">\(801/4=200\)</span> 条/阳性。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">命题 1.1</td>
+<td style="text-align: left;">必要门不丢真阳性</td>
+<td style="text-align: left;">定理（条件于必要性）</td>
+<td style="text-align: left;">§1、Zd039</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 1.2</td>
+<td style="text-align: left;"><span class="math inline">\(1/p_t\)</span> 的期望成本</td>
+<td style="text-align: left;">定理（几何分布）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 1.3</td>
+<td style="text-align: left;">召回的硬约束</td>
+<td style="text-align: left;">定理（计数）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">§2 表</td>
+<td style="text-align: left;"><span class="math inline">\(\lambda\)</span>／<span class="math inline">\(T_c\)</span>／top-<span class="math inline">\(k\)</span> 的精度与召回</td>
+<td style="text-align: left;">数据（1046 条，LOO）</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§2.4</td>
+<td style="text-align: left;">前十的压缩</td>
+<td style="text-align: left;">数据</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§2.5</td>
+<td style="text-align: left;">高 <span class="math inline">\(\omega\)</span> 子集 <span class="math inline">\(0/39\)</span></td>
+<td style="text-align: left;">数据</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3 表</td>
+<td style="text-align: left;">预算</td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">脚本、<span class="math inline">\(c=10^3\)</span> CPU·h</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4 判定</td>
+<td style="text-align: left;">分档的目标集</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§1–§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5 边界</td>
+<td style="text-align: left;">五条</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zd040,
+  title  = {筛查的召回：$\lambda$ 分档把高 $\omega$ 前沿判成低档},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zd040},
+  url    = {https://sdoygb.github.io/Zero/Zd040/}
+}</pre></div><div class="nav"><a href="../Zd039/">← Zd039</a><a href="../Zd041/">Zd041 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc056 · 第二梯队起步：同一 WCI 空间的激发态、预注册盲测（C$_2$）与 1-RDM</title>
+<meta name="description" content="第二梯队起步：同一 WCI 空间的激发态、预注册盲测（C$_2$）与 1-RDM">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc056 · 第二梯队起步：同一 WCI 空间的激发态、预注册盲测（C$_2$）与 1-RDM</h1><hr />
+<h2 id="结论两条">§0 结论（两条）</h2>
+<ol type="1">
+<li><strong>同一套 WCI 空间的前 3 根</strong>（H<span class="math inline">\(_2\)</span>O：<span class="math inline">\(V=435\)</span>；NH<span class="math inline">\(_3\)</span>：<span class="math inline">\(V=2086\)</span>）：H<span class="math inline">\(_2\)</span>O 的 <span class="math inline">\(E_0,E_1,E_2\)</span> 与 pyscf 差 <span class="math inline">\(\le7\times10^{-6}\)</span>；NH<span class="math inline">\(_3\)</span> 的 <span class="math inline">\(E_0\)</span> 差 <span class="math inline">\(1.5\times10^{-5}\)</span>，<span class="math inline">\(E_1,E_2\)</span> 差 <span class="math inline">\(1.6\times10^{-3}\)</span>／<span class="math inline">\(2.7\times10^{-3}\)</span>——<strong>WCI 空间为基态优化，激发态偏差大</strong>（这是 WCI 的边界，不是态序错）。</li>
+<li><strong>预注册＋先跑后验（C<span class="math inline">\(_2\)</span>/STO-3G）</strong>：输入卡 SHA256 <span class="math inline">\(=6c46\cdots\)</span>；先出数 <span class="math inline">\(E_0=-74.6902109576\)</span>（332 秒），pyscf 后验 <span class="math inline">\(-74.6902109575\)</span>（差 <span class="math inline">\(5.2\times10^{-11}\)</span>）；自然轨道占据 <span class="math inline">\(0.013/0.133/1.87\)</span>——C<span class="math inline">\(_2\)</span> 的多参考直接可见。</li>
+</ol>
+<hr />
+<h2 id="同一-wci-空间的前-3-根">§1 同一 WCI 空间的前 3 根</h2>
+<p><strong>表 1 · WCI 变分空间的前 3 个本征值（Ha）</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">体系</th>
+<th style="text-align: right;"><span class="math inline">\(V\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(E_0\)</span>（差）</th>
+<th style="text-align: right;"><span class="math inline">\(E_1\)</span>（差）</th>
+<th style="text-align: right;"><span class="math inline">\(E_2\)</span>（差）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O</td>
+<td style="text-align: right;">435</td>
+<td style="text-align: right;"><span class="math inline">\(-75.012438\)</span>（<span class="math inline">\(-1\times10^{-6}\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(-74.614053\)</span>（<span class="math inline">\(7\times10^{-6}\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(-74.554286\)</span>（<span class="math inline">\(7\times10^{-6}\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">NH<span class="math inline">\(_3\)</span></td>
+<td style="text-align: right;">2086</td>
+<td style="text-align: right;"><span class="math inline">\(-55.518772\)</span>（<span class="math inline">\(1.5\times10^{-5}\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(-55.034186\)</span>（<span class="math inline">\(1.6\times10^{-3}\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(-54.995187\)</span>（<span class="math inline">\(2.7\times10^{-3}\)</span>）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：态序（<span class="math inline">\(E_0&lt;E_1&lt;E_2\)</span>）与 pyscf 一致；H<span class="math inline">\(_2\)</span>O 的激发态也在 <span class="math inline">\(10^{-5}\)</span> 内（它的 WCI 空间已接近全空间），NH<span class="math inline">\(_3\)</span> 的激发态偏差是”基态优化的空间”对激发态不够——这正是不给激发态单独换空间的代价，也是诚实记录。</p>
+<hr />
+<h2 id="预注册与先跑后验">§2 预注册与先跑后验</h2>
+<p><strong>输入卡</strong>（SHA256 <span class="math inline">\(=6c46b937\cdots\)</span>）：靶子 C<span class="math inline">\(_2\)</span>/STO-3G、<span class="math inline">\(R=1.2425\)</span> Å、方法＝稀疏 Lanczos（<span class="math inline">\(S_z=0\)</span> 块）、tol <span class="math inline">\(=10^{-10}\)</span>、判据＝与独立 FCI 差 <span class="math inline">\(&lt;10^{-6}\)</span> Ha。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">步骤</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">先出数（本引擎，44100 维，332 秒）</td>
+<td style="text-align: right;"><span class="math inline">\(-74.6902109576\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">后验（pyscf 全 FCI）</td>
+<td style="text-align: right;"><span class="math inline">\(-74.6902109575\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">差</td>
+<td style="text-align: right;"><span class="math inline">\(5.2\times10^{-11}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">自然轨道占据（最低 8 个）</td>
+<td style="text-align: right;"><span class="math inline">\(0.013,\ 0.133,\ 0.133,\ 0.415,\ 1.581,\ 1.871,\ 1.871,\ 1.985\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：<span class="math inline">\(0.013/0.133\)</span> 与 <span class="math inline">\(1.87/1.87\)</span> 的部分占据是 C<span class="math inline">\(_2\)</span> 的强关联（<span class="math inline">\(\pi\)</span> 轨道的静态关联）——它不是”单参考加小修正”的体系。</p>
+<hr />
+<h2 id="边界">§3 边界</h2>
+<ol type="1">
+<li><strong>cc-pVDZ/cc-pVTZ 的靶子超出本实现规模</strong>：C<span class="math inline">\(_2\)</span>/cc-pVDZ 的 <span class="math inline">\(S_z=0\)</span> 维数 <span class="math inline">\(\sim1.4\times10^{11}\)</span>，稀疏非零 <span class="math inline">\(\sim10^{13}\)</span>——本引擎（Python）与 pyscf 的确定性 FCI 都做不了；“第三方 FCIQMC/DMRG 核验”不在本会话能力内（记录为开放）。</li>
+<li><strong>激发态只到前 3 根</strong>：更高根、跃迁矩/振子强度未做（Zc039 有跃迁矩的原子层，分子层未接）。</li>
+<li><strong>1-RDM 的符号</strong>：<span class="math inline">\(\gamma\)</span> 由 <span class="math inline">\(\langle I|a^\dagger_p a_q|J\rangle\)</span> 的逐态求和给，已对称化；<span class="math inline">\(\mathrm{tr}\,\gamma=N_{\rm elec}\)</span>。</li>
+</ol>
+<hr />
+<h2 id="记账ci">§4 记账（C／I）</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">基组、几何</td>
+<td style="text-align: left;"><strong>I／初值·边界</strong></td>
+<td style="text-align: left;">STO-3G、平衡结构</td>
+</tr>
+<tr>
+<td style="text-align: left;">MO 积分</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">Zc050 引擎</td>
+</tr>
+<tr>
+<td style="text-align: left;">稀疏 H、Lanczos</td>
+<td style="text-align: left;"><strong>定理／工具</strong></td>
+<td style="text-align: left;">Zc052</td>
+</tr>
+<tr>
+<td style="text-align: left;">预注册 SHA256</td>
+<td style="text-align: left;"><strong>记录</strong></td>
+<td style="text-align: left;">输入卡哈希</td>
+</tr>
+<tr>
+<td style="text-align: left;">pyscf 参考</td>
+<td style="text-align: left;"><strong>外部判据</strong></td>
+<td style="text-align: left;">不进本库定理</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="复跑">§5 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero261114</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/prereg_c2.py     <span class="co"># 预注册 + 先跑后验 + 1-RDM</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/fci_wci_mol.py   <span class="co"># （WCI 的 kappa）</span></span></code></pre></div>
+<p><strong>核对数</strong>（<code>data/prereg_c2.json</code>、<code>data/fci_wci_mol.json</code>）：</p>
+<ul>
+<li>C<span class="math inline">\(_2\)</span>：SHA256 <span class="math inline">\(6c46b937\cdots\)</span>；<span class="math inline">\(E_0=-74.6902109576\)</span>（差 <span class="math inline">\(5.2\times10^{-11}\)</span>）；自然轨道 <span class="math inline">\(0.013/0.133/1.87\)</span>。</li>
+<li>H<span class="math inline">\(_2\)</span>O：同一 WCI 空间 <span class="math inline">\(V=435\)</span>，前 3 根差 <span class="math inline">\(\le7\times10^{-6}\)</span>。</li>
+<li>NH<span class="math inline">\(_3\)</span>：<span class="math inline">\(V=2086\)</span>，<span class="math inline">\(E_0\)</span> 差 <span class="math inline">\(1.5\times10^{-5}\)</span>、<span class="math inline">\(E_1/E_2\)</span> 差 <span class="math inline">\(10^{-3}\)</span> 量级。</li>
+</ul>
+<p><strong>一句话</strong>：<strong>同一套 WCI 空间给 H<span class="math inline">\(_2\)</span>O 的前 3 根到 <span class="math inline">\(10^{-5}\)</span>、NH<span class="math inline">\(_3\)</span> 的基态到 <span class="math inline">\(10^{-5}\)</span>（激发态 <span class="math inline">\(10^{-3}\)</span>，空间为基态优化的代价）；预注册＋先跑后验在 C<span class="math inline">\(_2\)</span> 上把 <span class="math inline">\(E_0\)</span> 定到 <span class="math inline">\(5\times10^{-11}\)</span>，自然轨道占据 <span class="math inline">\(0.013/0.133/1.87\)</span> 把 C<span class="math inline">\(_2\)</span> 的多参考摆出来。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc056,
+  title  = {第二梯队起步：同一 WCI 空间的激发态、预注册盲测（C$_2$）与 1-RDM},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc056},
+  url    = {https://sdoygb.github.io/Zero/Zc056/}
+}</pre></div><div class="nav"><a href="../Zc055/">← Zc055</a><a href="../Zc057/">Zc057 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

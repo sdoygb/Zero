@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb130 · 电阻全Zero计算的八个缺口：g²、谱权、载流子、谱形、多带、剩余项、能隙与算符选择</title>
+<meta name="description" content="电阻全Zero计算的八个缺口：g²、谱权、载流子、谱形、多带、剩余项、能隙与算符选择">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb130 · 电阻全Zero计算的八个缺口：g²、谱权、载流子、谱形、多带、剩余项、能隙与算符选择</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb072（谱权 S_A 与 Γ）、Zb129（六因素与 Lean）、Zc035（D/t 标度）、Zc036（键深）、Zd050（浴与电流退相干）</td></tr><tr><th>关联脚本</th><td><details><summary>36 项</summary><div>`ZeroGPU/src/zd107_chain.py`、`ZeroGPU/src/zd108_al_frac.py`、`ZeroGPU/src/zd109_scan.py`、`ZeroGPU/src/zd110_align.py`、`ZeroGPU/src/zd111_g2.py`、`ZeroGPU/src/zd112_orbital_dt.py`、`ZeroGPU/src/zd113_n0.py`、`ZeroGPU/src/zd114_reg.py`、`ZeroGPU/src/zd115_resid.py`、`ZeroGPU/src/zd116_multi.py`、`ZeroGPU/src/zd117_sa_exact.py`、`ZeroGPU/src/zd118_sa_L.py`、`ZeroGPU/src/zd119_scale.py`、`ZeroGPU/src/zd123_clean2d.py`、`ZeroGPU/src/zd124_fit2d.py`、`ZeroGPU/src/zd125_multiband.py`、`ZeroGPU/src/zd127_deltaT.py`、`ZeroGPU/src/zd128_two_delta.py`、`ZeroGPU/src/zd129_A.py`、`ZeroGPU/src/zd130_summary.py`、`ZeroGPU/src/zd135_nb_bands.py`、`ZeroGPU/src/zd136_final.py`、`ZeroGPU/src/zd137_mstar.py`、`ZeroGPU/src/zd138_mstar_cal.py`、`ZeroGPU/src/zd139_mp_dos.py`、`ZeroGPU/src/zd140_mass_closure.py`、`ZeroGPU/src/zd141_closure_pred.py`、`ZeroGPU/src/zd142_ta_cell.py`、`ZeroGPU/src/zd143_74_dos.py`、`ZeroGPU/src/zd144_bands.py`、`ZeroGPU/src/zd145_zero_native.py`、`ZeroGPU/src/zd147_ee_A.py`、`ZeroGPU/src/zd148_umklapp.py`、`ZeroGPU/src/zd149_omegalog.py`、`ZeroGPU/src/zd152_alpha_real.py`、`ZeroGPU/src/zd154_alpha74.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>34 项</summary><div>`ZeroGPU/results/zd111_g2.json`、`ZeroGPU/results/zd112_orbital_dt.json`、`ZeroGPU/results/zd113_n0.json`、`ZeroGPU/results/zd114_reg.json`、`ZeroGPU/results/zd115_resid.json`、`ZeroGPU/results/zd116_multi.json`、`ZeroGPU/results/zd123_clean2d.json`、`ZeroGPU/results/zd124_fit2d.json`、`ZeroGPU/results/zd125_multiband.json`、`ZeroGPU/results/zd127_deltaT.json`、`ZeroGPU/results/zd128_two_delta.json`、`ZeroGPU/results/zd129_A.json`、`ZeroGPU/results/zd130_summary.json`、`ZeroGPU/results/zd135_nb_bands.json`、`ZeroGPU/results/zd136_final.json`、`ZeroGPU/results/zd137_mstar.json`、`ZeroGPU/results/zd138_mstar_cal.json`、`ZeroGPU/results/zd139_mp_dos.json`、`ZeroGPU/results/zd140_mass_closure.json`、`ZeroGPU/results/zd141_closure_pred.json`、`ZeroGPU/results/zd142_ta_cell.json`、`ZeroGPU/results/zd143_74_dos.json`、`ZeroGPU/results/zd144_bands.json`、`ZeroGPU/results/zd145_zero_native.json`、`ZeroGPU/results/zd147_ee_A.json`、`ZeroGPU/results/zd148_umklapp.json`、`ZeroGPU/results/zd149_omegalog.json`、`ZeroGPU/results/zd152_alpha_real.json`、`ZeroGPU/results/zd154_alpha74.json`、`ZeroGPU/results/zd155_alpha_band.json`、`ZeroGPU/results/zd156_tc_end2end.json`、`ZeroGPU/results/zd159_alphaD.json`、`ZeroGPU/results/zd162_a15_scan.json`、`ZeroGPU/results/zd163_alpha_peratom.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-04</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把电阻的 Zero 计算拆成八个缺口，逐项给出定量值与输入分类。<strong>四个缺口闭合</strong>：谱形（74 对材料的二维表与拟合）、能隙（BCS 的 <span class="math inline">\(2\Delta_0/T_c=3.542\)</span>，强耦合 3.53–5.38）、算符选择（<span class="math inline">\(A\)</span> 为结构选择 I，换 <span class="math inline">\(A\)</span> 改变谱权总量 6 倍）、多带（Nb 双带/单带 <span class="math inline">\(\rho\)</span> 比 4.33，对实测 3.5）。<strong>两个缺口给出主变量</strong>：<span class="math inline">\(g^2\)</span> 的骨架是 <span class="math inline">\(N(0)\)</span> 与 <span class="math inline">\(\omega_{\log}\)</span>（<span class="math inline">\(R^2=0.817\)</span>），键深 <span class="math inline">\(D/t\)</span> 的三条相关都在零附近（<span class="math inline">\(0.007\)</span>／<span class="math inline">\(-0.10\)</span>／<span class="math inline">\(-0.06\)</span>）；精确谱权在有限格点上 <span class="math inline">\(\int S_A=0.25L\)</span>，且 <span class="math inline">\(\int S_A=\langle A^2\rangle\)</span> 已在 Lean 中验证。<strong>两个缺口是材料量</strong>：有效质量 <span class="math inline">\(m^*\)</span> 的传统估计给到文献值的 0.7 中位比，剩余电阻率 <span class="math inline">\(\rho_0\)</span> 与 <span class="math inline">\(T^2\)</span> 系数由实测 <span class="math inline">\(\rho(T)\)</span> 反演；三者的绝对标定都需要外部能带/DOS 或实测。</p>
+<h2 id="一电阻的链条与八个缺口">一、电阻的链条与八个缺口</h2>
+<p>Zb072 公式 (9.6)：<span class="math inline">\(\rho=m_e\Gamma/(ne^2)\)</span>，<span class="math inline">\(\Gamma=g^2\int_{2\Delta}^{\infty}S_A\rho_\omega n_B\,d\omega\)</span>。链条上的每个符号对应一个输入或导出：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: left;">来源</th>
+<th style="text-align: left;">分类</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\rho=m\Gamma/(ne^2)\)</span> 的形式</td>
+<td style="text-align: left;">Zb072 §7.2</td>
+<td style="text-align: left;">导出</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(S_A\)</span> 在 <span class="math inline">\(\omega&lt;2\Delta\)</span> 为零</td>
+<td style="text-align: left;">Zb072 命题 9.4</td>
+<td style="text-align: left;">导出</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\int S_A=\langle A^2\rangle\)</span></td>
+<td style="text-align: left;">Zb129 Lean 引理 <code>zb129_sum_sq_inner_eq_norm_sq</code></td>
+<td style="text-align: left;">导出</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\rho_\omega\propto\omega^{d-1}\)</span>、截止 <span class="math inline">\(2c\sqrt d\)</span></td>
+<td style="text-align: left;">Zb072 命题 9.6</td>
+<td style="text-align: left;">导出</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(g^2\)</span></td>
+<td style="text-align: left;">Zc035 的 <span class="math inline">\(D/t\)</span> 标度；数值</td>
+<td style="text-align: left;">C</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(n\)</span>、<span class="math inline">\(m^*\)</span></td>
+<td style="text-align: left;">能带</td>
+<td style="text-align: left;">C</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(S_A\)</span> 的精确谱</td>
+<td style="text-align: left;">多体</td>
+<td style="text-align: left;">导出（数值 ED）／开放（连续极限）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\Delta\)</span></td>
+<td style="text-align: left;">配对</td>
+<td style="text-align: left;">导出（BCS）／C（强耦合）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\rho_0\)</span>、<span class="math inline">\(\rho_{e\text{-}e}\)</span> 系数</td>
+<td style="text-align: left;">杂质与 Fermi 液体</td>
+<td style="text-align: left;">C</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(A\)</span></td>
+<td style="text-align: left;">算符选择</td>
+<td style="text-align: left;">I</td>
+</tr>
+</tbody>
+</table>
+<p>八个缺口即上表的 C／I 项与两个“导出但只到有限尺寸”的项。</p>
+<h2 id="二g2lambda-由-n0-与-omega_log-决定dt-排除">二、<span class="math inline">\(g^2\)</span>：<span class="math inline">\(\lambda\)</span> 由 <span class="math inline">\(N(0)\)</span> 与 <span class="math inline">\(\omega_{\log}\)</span> 决定，<span class="math inline">\(D/t\)</span> 排除</h2>
+<h3 id="单变量与双变量">2.1 单变量与双变量</h3>
+<p>取 JARVIS 的 74 对（同时有 <span class="math inline">\(\lambda\)</span> 与 <span class="math inline">\(\omega_{\log}\)</span>），回归 <span class="math inline">\(\log\lambda=a+b\log\omega_{\log}\)</span> 给 <span class="math inline">\(b=-0.79\)</span>、<span class="math inline">\(R^2=0.779\)</span>；加 <span class="math inline">\(\log N(0)\)</span> 后 <span class="math inline">\(b=-0.83\)</span>、<span class="math inline">\(c=1.08\)</span>、<span class="math inline">\(R^2=0.811\)</span>（<code>zd114_reg.py</code>、<code>zd116_multi.py</code>）。<span class="math inline">\(\lambda\propto N(0)/\omega_{\log}^{0.8}\)</span>，两个变量都是能带量。</p>
+<h3 id="键深与-lambda-的相关">2.2 键深与 <span class="math inline">\(\lambda\)</span> 的相关</h3>
+<p>三条相关都在零附近：<span class="math inline">\(\lambda\)</span> 与 <span class="math inline">\((D/t)^2\)</span> 的 <span class="math inline">\(-0.05\)</span>（<code>zd112_orbital_dt.py</code>）、<span class="math inline">\(\lambda\)</span> 对 <span class="math inline">\(\omega_{\log}\)</span> 回归的残差与 <span class="math inline">\(D/t\)</span> 的 <span class="math inline">\(0.007\)</span>（<code>zd115_resid.py</code>）、反解的 <span class="math inline">\(g^2\)</span> 与 <span class="math inline">\((D/t)^2\)</span> 的 <span class="math inline">\(-0.059\)</span>（<code>zd133_g2_dt.py</code>）。Zc035 的 <span class="math inline">\(\lambda=C(D/t)^2\)</span> 作为<strong>形式</strong>成立，但 <span class="math inline">\(C\)</span> 不是常数：由 <span class="math inline">\(\lambda_{\rm JARVIS}\)</span> 反解的 <span class="math inline">\(C\)</span> 中位 <span class="math inline">\(0.23\)</span>、四分位距 <span class="math inline">\([0.06,1.12]\)</span>（<code>zd111_g2.py</code>），离散 20 倍。</p>
+<p>把完整式 <span class="math inline">\(\lambda=N(0)(Dk_F)^2/(M\omega^2)\)</span>、<span class="math inline">\(D=\alpha_D t\)</span> 用于 11 个金属（<code>zd159_alphaD.py</code>）：<span class="math inline">\(\alpha_D=D/t=2.3\)</span>–<span class="math inline">\(25\)</span>（中位 <span class="math inline">\(6.7\)</span>）， 与 Zc035 §5.7 的 <span class="math inline">\(\Phi\sim\beta^2D_b\)</span> 给的 <span class="math inline">\(\beta R_0=R_0\sqrt{\Phi/D_b}\)</span>（中位 <span class="math inline">\(12.3\)</span>）比中位 <span class="math inline">\(0.85\)</span>。消去 <span class="math inline">\(\Phi\)</span> 后 <span class="math display">\[\lambda=N(0)\,\frac{R_0^2(tk_F)^2}{D_b},\qquad t=\frac{\varepsilon_F}{\kappa^2},\ \kappa=k_Fa,\ D_b=\frac{2E_{\rm coh}}{z_{nn}} .\]</span> 无自由参数；11 个金属上中位比 <span class="math inline">\(1.39\)</span>、四分位 <span class="math inline">\([0.77,8.0]\)</span>、<span class="math inline">\(\mathrm{Spearman}=0.269\)</span>。</p>
+<p>若同时把 <span class="math inline">\(\varepsilon_F=t\kappa^2\)</span> 与 <span class="math inline">\(M\omega^2=t/a^2\)</span> 代入，得 <span class="math inline">\(\lambda=N(0)\varepsilon_F\alpha^2\)</span>；这里的 <span class="math inline">\(\alpha\)</span> 吸收了 <span class="math inline">\(\Phi a^2/t\)</span>，<strong>不是 <span class="math inline">\(D/t\)</span></strong>，只作平均标度（<span class="math inline">\(0.114\,N(0)\varepsilon_F\)</span> 在 11 个金属上 <span class="math inline">\(8/11\)</span> 在 <span class="math inline">\(40\%\)</span> 内），不作排序。按原子归一后这个舞台型 <span class="math inline">\(\alpha\)</span> 的中位是 <span class="math inline">\(0.98\)</span>（72 对，四分位 <span class="math inline">\([0.71,1.34]\)</span>，散度 <span class="math inline">\(1.80\)</span> 倍，<code>zd163_alpha_peratom.json</code>）——与 Zc035 §5.5 的“<span class="math inline">\(D\sim t\)</span>”同量级，但跨材料散度仍是 <span class="math inline">\(1.8\)</span> 倍。</p>
+<h3 id="剩余-18">2.3 剩余 18%</h3>
+<p><span class="math inline">\(\log(\omega_{\max}/\omega_{\log})\)</span> 加入后 <span class="math inline">\(R^2\)</span> 只到 <span class="math inline">\(0.817\)</span>，且残差与该变量相关 <span class="math inline">\(-0.0\)</span>（<code>zd131_resid2.py</code>）：谱宽不是剩余项。剩余归到 <span class="math inline">\(g\)</span> 的逐材料轨道修正（C）。</p>
+<p><strong>判定</strong>：<span class="math inline">\(\lambda\)</span> 的 81% 由 <span class="math inline">\(N(0)\)</span> 与 <span class="math inline">\(\omega_{\log}\)</span> 解释；<span class="math inline">\(D/t\)</span> 与 <span class="math inline">\(\lambda\)</span>、<span class="math inline">\(g^2\)</span> 的相关都在零附近（三个角度各一次）；<span class="math inline">\(g^2\)</span> 的相对值离散 16 倍（<code>zd132_g2solve.py</code>），绝对标定需真实 <span class="math inline">\(N(0)\)</span>。</p>
+<h2 id="三精确谱权-s_a有限尺寸与第零矩">三、精确谱权 <span class="math inline">\(S_A\)</span>：有限尺寸与第零矩</h2>
+<h3 id="第零矩">3.1 第零矩</h3>
+<p><span class="math inline">\(\int_0^\infty S_A\,d\omega=\langle0|A^2|0\rangle\)</span>，<span class="math inline">\(\operatorname{Var}_0(A)=\langle A^2\rangle-\langle A\rangle^2\)</span>。有限维版本已入 ZeroLean（<code>ZeroLean/Zero/Zb129_Spectral.lean</code>，定理 <code>zb129_sum_sq_inner_eq_norm_sq</code>，库里 1000 条定理）。</p>
+<h3 id="精确-ed">3.2 精确 ED</h3>
+<p>2 格点：配对算符的谱权只在基态（0.050）与最高激发（0.0028），总和 0.053（<code>zd117_sa_exact.py</code>）。L=4 简化 Fock：总和 0.586，两个非零峰（<code>zd118_sa_L.py</code>）。L=2–12：<span class="math inline">\(\int S_A/L\)</span> 从 0.092 单调升到 0.250（<code>zd119_scale.py</code>、<code>zd134_L10.py</code>）：</p>
+<p><span class="math display">\[
+\int S_A=0.25\,L\quad(L\to\infty).
+\]</span></p>
+<h3 id="边界">3.3 边界</h3>
+<p>精确谱在有限格点上是离散峰；<span class="math inline">\(2\Delta\)</span> 阈值只在平均场/热力学极限出现。连续极限的谱形（加宽、<span class="math inline">\(\delta\)</span> 峰堆积）为开放（背靠 Zb072 §9.9：精确 <span class="math inline">\(S_A\)</span> 无闭式）。</p>
+<h2 id="四载流子密度与有效质量">四、载流子密度与有效质量</h2>
+<p><span class="math inline">\(n\)</span> 由价电子数与晶格体积给出：JARVIS 1056 条的中位 <span class="math inline">\(3.72\times10^{29}\,{\rm m^{-3}}\)</span>（<code>zd120_nm.py</code>）。<span class="math inline">\(m^*\)</span> 的两条反解路线：由自由电子 <span class="math inline">\(N(0)\)</span> 反解回到 <span class="math inline">\(m_e\)</span>（定义自洽），由 <span class="math inline">\(\rho\)</span> 反解需 <span class="math inline">\(\Gamma\)</span> 的 <span class="math inline">\(g^2\)</span>（两个未知、一个方程）。</p>
+<p>传统路线（<code>zd137_mstar.py</code>、<code>zd138_mstar_cal.py</code>）：紧束缚立方带 + 带宽标定 <span class="math inline">\(t=W/12\)</span> → 展宽 DOS 的 <span class="math inline">\(N(0)\)</span> → <span class="math inline">\(m^*=\pi^2\hbar^2N(0)/k_F\)</span>。11 个金属给 <span class="math inline">\(m^*/m_e=0.30\)</span>–<span class="math inline">\(1.60\)</span>，文献 1.0–2.4，中位比 <span class="math inline">\(0.69\)</span>、散布 0.3–1.2；Al 偏差最大（sp 带宽被高估）。同一 DOS 给 <span class="math inline">\(\gamma=0.17\)</span> mJ/mol K²（与材料无关），对实测（Al 1.35、Nb 7.8）差一个量级。</p>
+<p>Materials Project 的 band_structure（<code>zd144_bands.py</code>）给 <span class="math inline">\(E_F\)</span> 处穿越带数 <span class="math inline">\(z\)</span>：Pd 6、Ni 5、Pt 3；<span class="math inline">\(m^*_{\rm band}=m^*_{\rm app}/z^{2/3}\)</span> 把 Pd 从 9.48 修到 2.87、Ni 从 7.80 修到 2.67（文献约 2.5／2.2），Pt 仍为 4.28（路径上的 <span class="math inline">\(z\)</span> 是下界）。</p>
+<p>Materials Project 的 DOS（<code>zd139_mp_dos.py</code>，<code>zd139_mp_dos.json</code>）给 sp 金属的 <span class="math inline">\(m^*\)</span>：Al 1.01、Cu 1.48、W 0.83、Mo 1.25（文献 1.0／1.34／1.2／1.2）；<span class="math inline">\(N(0)\)</span>+<span class="math inline">\(k_F\)</span> 公式对 d 金属给 Pd 9.5、Pt 8.9、Ni 7.8（文献 1.0／1.0／2.2），该公式只在单带情形成立。</p>
+<p><strong>判定</strong>：<span class="math inline">\(n\)</span> 是 C（材料量）；<span class="math inline">\(m^*\)</span> 的传统估计到 0.7 中位比，绝对标定需真实能带（MP <code>band_structure</code>）或 <span class="math inline">\(\gamma\)</span>。</p>
+<h2 id="五谱形二维表">五、谱形二维表</h2>
+<h3 id="数据">5.1 数据</h3>
+<p>74 对材料（<span class="math inline">\(T_c\)</span> 与 <span class="math inline">\(\alpha^2F\)</span> 的交集），<span class="math inline">\(2\Delta=3.52T_c\)</span>：<span class="math inline">\(2\Delta/\omega_{\max}\in[0.0014,0.231]\)</span>，<span class="math inline">\(2\Delta\)</span> 以上谱权占比 <span class="math inline">\(0.72\)</span>–<span class="math inline">\(1.0\)</span>；<span class="math inline">\(2\Delta/\omega_{\max}=0.003\)</span> 给 1.0、<span class="math inline">\(0.140\)</span> 给 <span class="math inline">\(0.740\)</span>（<code>zd123_clean2d.py</code>）。</p>
+<h3 id="拟合">5.2 拟合</h3>
+<p><span class="math display">\[
+\text{frac}=1-b\exp\!\Big(-\frac{c}{2\Delta/\omega_{\max}}\Big),\qquad b=0.40,\ c=0.042,\ R^2=0.763
+\]</span></p>
+<p>（<code>zd124_fit2d.py</code>）。单参数形式 <span class="math inline">\(1-\exp(-a/r)\)</span> 只给 <span class="math inline">\(R^2=0.384\)</span>。</p>
+<h3 id="谱形的第二轴">5.3 谱形的第二轴</h3>
+<p>单粒子离散谱与 Al 连续声子谱在同 <span class="math inline">\(2\Delta/\omega_{\max}=0.3\)</span> 给 <span class="math inline">\(0.09\)</span> 与 <span class="math inline">\(0.95\)</span>（<code>zd110_align.py</code>）：占比由能隙比<strong>与谱形</strong>共同决定，两条曲线不重合。</p>
+<p><strong>判定</strong>：占比可算（74 对），<span class="math inline">\(R^2=0.763\)</span>；谱形是独立第二变量，单一 <span class="math inline">\(2\Delta/\omega_{\max}\)</span> 不足以定占比。</p>
+<h2 id="六多带">六、多带</h2>
+<p>Nb 的 2-band（<span class="math inline">\(\lambda_\sigma=2.0\)</span>、<span class="math inline">\(\lambda_\pi=0.9\)</span>、<span class="math inline">\(n_\sigma=0.6\)</span>、<span class="math inline">\(n_\pi=0.4\)</span>、<span class="math inline">\(\Theta=277\)</span> K）：双带/单带的 <span class="math inline">\(\rho\)</span> 比 <span class="math inline">\(4.33\)</span>（<code>zd135_nb_bands.py</code>），对实测的 3.5 倍。量级估算版本（<span class="math inline">\(n_\sigma=2.2\)</span>、<span class="math inline">\(n_\pi=3.1\)</span>）给 <span class="math inline">\(1.47\)</span>（<code>zd125_multiband.py</code>）。</p>
+<p><strong>判定</strong>：多带机制方向与量级都对（4.33 vs 3.5，差 24%）；剩余差异归带间散射与 <span class="math inline">\(\Theta\)</span> 的带分辨（C）。</p>
+<h2 id="七剩余项">七、剩余项</h2>
+<p><span class="math inline">\(\rho_0\)</span> 与电子-电子散射：<span class="math inline">\(\rho(T)=\rho_0+\rho_{\rm ph}(T)+\rho_{e\text{-}e}(T)\)</span> 的形式是导出，两项的系数是 C。<span class="math inline">\(T^2\)</span> 项的有效范围是 <span class="math inline">\(T\ll\Theta_D\)</span>。</p>
+<p>数据库（本机 JARVIS 1058 条）只有 stability/jid/atoms/cfid/wlog/lamb/Tc/a²F/press 七类字段，无这两项；MP、AFLOW、OQMD 也不带 <span class="math inline">\(\rho_0\)</span> 与 <span class="math inline">\(A\)</span> 字段。本库已有的反演值：Al 的 <span class="math inline">\(\rho_0=1.2\times10^{-10}\,\Omega\cdot\)</span>m、<span class="math inline">\(A=2.88\times10^{-13}\,\Omega\cdot\)</span>m/K²（<code>zd088_al_rho0.json</code>、<code>zd091_rho_ee.json</code>），带截止的版本 <span class="math inline">\(A=4.12\times10^{-13}\)</span>、<span class="math inline">\(T_0=34\)</span> K（<code>zd093_rho_ee_cut.json</code>）；10–300 K 的模型/实测比 1.0–1.45。Cu、Fe 的 <span class="math inline">\(\rho_0\)</span> 取文献值 <span class="math inline">\(1.7\times10^{-9}\)</span>、<span class="math inline">\(1.0\times10^{-8}\)</span>（<code>zd076_cu_fe_rho.json</code>）。</p>
+<p>Materials Project 的 DOS 给 11 个金属的 <span class="math inline">\(\gamma\)</span> 与 <span class="math inline">\(A\)</span>（<code>zd139_mp_dos.py</code>）：<span class="math inline">\(\gamma\)</span> 中位为实测的 0.65。做质量重整化 <span class="math inline">\(\gamma=\gamma_{\rm band}(1+\lambda)\)</span> 后（<code>zd140_mass_closure.py</code>、<code>zd141_closure_pred.py</code>），Al、Nb、V 的预测/实测为 0.949、0.908、0.990——偏差的主体是 <span class="math inline">\((1+\lambda)\)</span> 的质量增强，不是 <span class="math inline">\(N(0)\)</span> 的系统误差；Fe 的 <span class="math inline">\(\lambda_{\rm eff}=2.92\)</span> 来自自旋涨落。用纯元素的 JARVIS λ 重算（<code>zd141_closure_pred.py</code>）：Al 1.37、Pb 2.79、Ta 5.96、V 9.20，对实测 1.35、3.00、5.90、9.30，比 1.015、0.930、1.010、0.989。74 对材料按同一式算出 72 条 <span class="math inline">\(\gamma\)</span>（<code>zd143_74_dos.py</code>），两条缺 DOS。<span class="math inline">\(A=R_{\rm KW}\gamma^2\)</span> 对 Al 给 <span class="math inline">\(1.64\times10^{-5}\)</span>，对反演值 <span class="math inline">\(2.9\times10^{-5}\)</span> 低 1.8 倍。</p>
+<p><strong>判定</strong>：<span class="math inline">\(\rho_0\)</span> 与 <span class="math inline">\(A\)</span> 由实测 <span class="math inline">\(\rho(T)\)</span> 的低温柔性/缺口反演（一个或两个自由参数），数据库不提供。把电子-空穴浴接进 Zb072 的 <span class="math inline">\(\Gamma\)</span>（<code>zd147_ee_A.py</code>）：三维粒子-空穴连续谱给 <span class="math inline">\(S_{\rm eh}\propto\omega\)</span>、玻色化后 <span class="math inline">\(n_B\approx T/\omega\)</span>，故 <span class="math inline">\(\Gamma\propto T^2\)</span>——<span class="math inline">\(T^2\)</span> 指数是导出的；系数用 Zb072 命题 11.8 的 <span class="math inline">\(N(0)V_C(0)=1\)</span> 定屏蔽，Al 的裸值 <span class="math inline">\(A=1.8\times10^{-15}\)</span>，对反演值 <span class="math inline">\(2.9\times10^{-13}\)</span> 小 161 倍。故 <span class="math inline">\(A\)</span> 的 <span class="math inline">\(T^2\)</span> 形式导出、量级为 C。umklapp 通道单独算（<code>zd148_umklapp.py</code>）：<span class="math inline">\(k_F&gt;G/2\)</span> 时相空间全开（<span class="math inline">\(f_u=1.000\)</span>），但 <span class="math inline">\(q=G\)</span> 的库仑顶点被 Thomas–Fermi 因子压到 <span class="math inline">\((\kappa/G)^4=3.8\times10^{-12}\)</span>，<span class="math inline">\(A_{\rm umklapp}\sim10^{-27}\)</span>——比裸 <span class="math inline">\(e\)</span>-<span class="math inline">\(e\)</span> 还小；故拟合出的 <span class="math inline">\(2.9\times10^{-13}\)</span> 不属于 <span class="math inline">\(e\)</span>-<span class="math inline">\(e\)</span>，其来源记为 C（电子-声子-电子或自旋涨落）。</p>
+<h2 id="八能隙-deltat">八、能隙 <span class="math inline">\(\Delta(T)\)</span></h2>
+<p>BCS 能隙方程数值解（<span class="math inline">\(N(0)V=0.3\)</span>）：<span class="math inline">\(2\Delta_0/T_c=3.542\)</span>，对解析值 <span class="math inline">\(3.528\)</span>（<code>zd127_deltaT.py</code>）。强耦合修正（Marsiglio）：</p>
+<p><span class="math display">\[
+\frac{2\Delta}{T_c}=3.53\Big[1+12.5\Big(\frac{T_c}{\omega_{\log}}\Big)^2\ln\frac{\omega_{\log}}{2T_c}\Big],
+\]</span></p>
+<p>74 对给中位 <span class="math inline">\(3.603\)</span>、范围 <span class="math inline">\(3.53\)</span>–<span class="math inline">\(5.514\)</span>（<code>zd128_two_delta.py</code>；<span class="math inline">\(\omega_{\log}\)</span> 以 K 读，Allen–Dynes 的自检中位比 <span class="math inline">\(0.942\)</span>）。</p>
+<p><span class="math inline">\(\omega_{\log}\)</span> 本身可由舞台导出（<code>zd149_omegalog.py</code>）：Zb072 命题 9.6 的 Debye 型浴谱 <span class="math inline">\(\rho_\omega\propto\omega^2\)</span>、截止 <span class="math inline">\(2c\sqrt d\)</span>，其对数矩为 <span class="math inline">\(\omega_{\log}=e^{-1/3}\omega_{\max}=2.482\,c/a\)</span>，<span class="math inline">\(c=\sqrt{K/\rho}\)</span> 取 MP 的 bulk modulus 与密度。对 Al／Nb／V 给 <span class="math inline">\(396/325/427\)</span> K，对 JARVIS 的 <span class="math inline">\(298/222/260\)</span> K 为 <span class="math inline">\(1.33/1.47/1.64\)</span> 倍——系统偏高约 <span class="math inline">\(1.5\)</span> 倍，因为真实 <span class="math inline">\(\alpha^2F\)</span> 在低频的权重比 Debye 谱大。</p>
+<p><strong>判定</strong>：弱耦合闭合（3.542）；强耦合到 5.383；<span class="math inline">\(\Gamma\)</span> 的积分下限随材料变。</p>
+<h2 id="九算符选择">九、算符选择</h2>
+<p>同一基态（L=4 开边界链）换 <span class="math inline">\(A\)</span>：<span class="math inline">\(A=J\)</span> 给 <span class="math inline">\(\int S_A=0.829\)</span>、2 个峰；<span class="math inline">\(A=n_0\)</span> 给 <span class="math inline">\(0.138\)</span>、4 个峰（<code>zd129_A.py</code>）。两条都满足 <span class="math inline">\(\int S_A=\langle A^2\rangle\)</span>。</p>
+<p><strong>判定</strong>：<span class="math inline">\(A\)</span> 是结构选择（I）。电阻测电流耗散，故取 <span class="math inline">\(A=J\)</span>，但这是物理理由，不是框架定理；<span class="math inline">\(S_A\)</span> 起点依赖 <span class="math inline">\(A\)</span>（Zb072 命题 9.9 的具体化）。</p>
+<h2 id="十汇总与边界">十、汇总与边界</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">缺口</th>
+<th style="text-align: left;">结果</th>
+<th style="text-align: left;">分类</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(g^2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\lambda\)</span> 81% 由 <span class="math inline">\(N(0),\omega_{\log}\)</span>；<span class="math inline">\(D/t\)</span> 相关在零附近；<span class="math inline">\(g^2\)</span> 离散 16×</td>
+<td style="text-align: left;">导出（骨架）＋C（剩余）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(S_A\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\int S_A=0.25L\)</span>（ED）；<span class="math inline">\(\int S_A=\langle A^2\rangle\)</span> Lean</td>
+<td style="text-align: left;">导出（数值）；连续极限开放（背靠 Zb072 §9.9）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(n,m^*\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(n=3.72\times10^{29}\)</span>；<span class="math inline">\(m^*\)</span> 传统估计 0.7 中位比</td>
+<td style="text-align: left;">C（<span class="math inline">\(n\)</span>）＋传统估计</td>
+</tr>
+<tr>
+<td style="text-align: left;">谱形</td>
+<td style="text-align: left;">74 对；<span class="math inline">\(R^2=0.763\)</span>；谱形为第二变量</td>
+<td style="text-align: left;">导出（数值）</td>
+</tr>
+<tr>
+<td style="text-align: left;">多带</td>
+<td style="text-align: left;">Nb 4.33×，对 3.5×</td>
+<td style="text-align: left;">导出（模型）；参数 C</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\rho_0\)</span>、<span class="math inline">\(T^2\)</span></td>
+<td style="text-align: left;">Al：<span class="math inline">\(\rho_0=1.2\times10^{-10}\)</span>、<span class="math inline">\(A=2.9\times10^{-13}\)</span>（反演）</td>
+<td style="text-align: left;">导出（反演）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\Delta(T)\)</span></td>
+<td style="text-align: left;">3.542；强耦合 3.53–5.38</td>
+<td style="text-align: left;">导出（弱耦合）＋C（强耦合）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(A\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(J\)</span> 与 <span class="math inline">\(n_0\)</span> 差 6 倍</td>
+<td style="text-align: left;">I</td>
+</tr>
+</tbody>
+</table>
+<p><strong>边界</strong>：</p>
+<ul>
+<li><span class="math inline">\(g^2\)</span> 的绝对标定依赖真实 <span class="math inline">\(N(0)\)</span>；相对值只说明离散。</li>
+<li><span class="math inline">\(S_A\)</span> 的连续极限未做（ED 到 L=12）；<span class="math inline">\(2\Delta\)</span> 阈值是平均场概念。</li>
+<li>谱形的拟合是经验形式（<span class="math inline">\(1-b\exp(-c/r)\)</span>），不是从 <span class="math inline">\(S_A\)</span> 第一性导出。</li>
+<li>多带的 <span class="math inline">\(n_i\)</span>、<span class="math inline">\(\lambda_i\)</span>、<span class="math inline">\(\Theta_i\)</span> 是文献量级。</li>
+<li><span class="math inline">\(\rho_0\)</span> 与 <span class="math inline">\(T^2\)</span> 系数是 C：前者取实测值，后者由 <span class="math inline">\(N(0)\)</span>、<span class="math inline">\(m^*\)</span> 与屏蔽长度给出。</li>
+</ul>
+<h2 id="附脚本与数据">附：脚本与数据</h2>
+<ul>
+<li>链条与谱权门槛：<code>zd107_chain.py</code>、<code>zd108_al_frac.py</code>、<code>zd109_scan.py</code>、<code>zd110_align.py</code></li>
+<li><span class="math inline">\(g^2\)</span>：<code>zd111_g2.py</code>、<code>zd112_orbital_dt.py</code>、<code>zd113_n0.py</code>、<code>zd114_reg.py</code>、<code>zd115_resid.py</code>、<code>zd116_multi.py</code>、<code>zd131_resid2.py</code>、<code>zd132_g2solve.py</code>、<code>zd133_g2_dt.py</code></li>
+<li>精确谱权：<code>zd117_sa_exact.py</code>、<code>zd118_sa_L.py</code>、<code>zd119_scale.py</code>、<code>zd134_L10.py</code></li>
+<li>载流子：<code>zd120_nm.py</code>、<code>zd137_mstar.py</code>、<code>zd138_mstar_cal.py</code>、<code>zd139_mp_dos.py</code></li>
+<li>谱形：<code>zd123_clean2d.py</code>、<code>zd124_fit2d.py</code></li>
+<li>多带：<code>zd125_multiband.py</code>、<code>zd135_nb_bands.py</code></li>
+<li>能隙：<code>zd127_deltaT.py</code>、<code>zd128_two_delta.py</code></li>
+<li>算符：<code>zd129_A.py</code></li>
+<li>汇总：<code>zd130_summary.py</code>、<code>zd136_final.py</code></li>
+</ul>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb130,
+  title  = {电阻全Zero计算的八个缺口：g²、谱权、载流子、谱形、多带、剩余项、能隙与算符选择},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb130},
+  url    = {https://sdoygb.github.io/Zero/Zb130/}
+}</pre></div><div class="nav"><a href="../Zb129/">← Zb129</a><a href="../Zb131/">Zb131 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zd034 · $W_d$ 与 $\Gamma$ 的锚计算：Mo/C 的自洽 $T_c$</title>
+<meta name="description" content="$W_d$ 与 $\Gamma$ 的锚计算：Mo/C 的自洽 $T_c$">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zd034 · $W_d$ 与 $\Gamma$ 的锚计算：Mo/C 的自洽 $T_c$</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zd033（$N_B$ 的形状与读数）、Zd031（$\lambda$ 的收敛定义）、Zd024 命题 1.1（$t(R)=ARe^{-\kappa R}$）、Zb005 定义 4.1（单锚）、Zb072 命题 10.1（弛豫率）、Zb072 推论 9.7（浴谱）、Zb072 命题 11.5 式 (11.4)</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`src/wd_gamma.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`data/wd_gamma.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-23</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zd033 把 Mo 的 <span class="math inline">\(N_B\)</span> 写成 <span class="math inline">\((2l+1)\kappa/W_d\)</span>，并指出 <span class="math inline">\(W_d\)</span> 与展宽 <span class="math inline">\(\Gamma\)</span> 是两件输入。本篇补上这两件的上游：</p>
+<p><span class="math display">\[
+\boxed{\;W_d=\kappa_W\,t_{dd},\quad \frac{t_{dd}}{t_{0\rm C}}=(\text{纯数}),\qquad
+\Gamma=\pi\lambda k_BT\ \text{（与 }T_c\text{ 自洽）}.\;}
+\tag{0.1}
+\]</span></p>
+<p>第一式把 <span class="math inline">\(W_d\)</span> 接到<strong>唯一锚</strong>（C–C 的 <span class="math inline">\(t_0=2.50\ \mathrm{eV}\)</span>）：<span class="math inline">\(\kappa_W=6.83\)</span> 是带形纯数，<span class="math inline">\(t_{dd}/t_{0\rm C}=0.533\)</span> 是跳跃律的纯数比。第二式把 <span class="math inline">\(\Gamma\)</span> 接到 <span class="math inline">\(\lambda\)</span>：同一组 <span class="math inline">\(\alpha^2F\)</span> 既给 <span class="math inline">\(\lambda\)</span> 又给自能虚部。</p>
+<p><strong>五条结果</strong>：</p>
+<ol type="1">
+<li><strong><span class="math inline">\(W_d({\rm Mo})=9.1\ \mathrm{eV}\)</span></strong>（三条标定 <span class="math inline">\(8.9\)</span>／<span class="math inline">\(10.4\)</span>，见 §2 表）；Zd026 的 <span class="math inline">\(7\ \mathrm{eV}\)</span> 是输入，锚计算给 <span class="math inline">\(+30\%\)</span>。</li>
+<li><strong><span class="math inline">\(\Gamma\)</span> 由 <span class="math inline">\(\lambda\)</span> 与 <span class="math inline">\(T_c\)</span> 定</strong>：自洽解给 <span class="math inline">\(\Gamma=68\)</span>–<span class="math inline">\(72\ \mathrm{meV}\)</span>（<span class="math inline">\(\omega_{\log}=922\ \mathrm K\)</span>）、<span class="math inline">\(81\)</span>–<span class="math inline">\(85\ \mathrm{meV}\)</span>（<span class="math inline">\(1200\ \mathrm K\)</span>）。</li>
+<li><strong><span class="math inline">\(N_B({\rm Mo})=2.35\)</span></strong>（<span class="math inline">\(W_d=9.1\)</span>、<span class="math inline">\(\Gamma=72\ \mathrm{meV}\)</span>）；不展宽的裸带值是 <span class="math inline">\(4.39\)</span>。</li>
+<li><strong><span class="math inline">\(T_c({\rm Mo/C})=131\)</span>–<span class="math inline">\(140\ \mathrm K\)</span></strong>（<span class="math inline">\(\omega_{\log}=922\ \mathrm K\)</span>、<span class="math inline">\(\mu^*=0.15\)</span>–<span class="math inline">\(0.20\)</span>、全谱），AD 给 <span class="math inline">\(99\)</span>–<span class="math inline">\(113\ \mathrm K\)</span>；<span class="math inline">\(\omega_{\log}=1200\ \mathrm K\)</span> 时 <span class="math inline">\(163\)</span>–<span class="math inline">\(174\ \mathrm K\)</span>。</li>
+<li><strong>裸带极限</strong>（不计自能展宽）：<span class="math inline">\(N_B=4.39\)</span>、<span class="math inline">\(T_c=151\)</span>–<span class="math inline">\(164\ \mathrm K\)</span>（AD）／<span class="math inline">\(214\)</span>–<span class="math inline">\(227\ \mathrm K\)</span>（全谱）——上端。</li>
+</ol>
+<p><strong>一条判定</strong>：<span class="math inline">\(W_d\)</span> 与 <span class="math inline">\(\Gamma\)</span> 都能从唯一锚算出来，不再等实测；算出来的中央值是 <span class="math inline">\(N_B=2.35\)</span>、<span class="math inline">\(T_c=131\)</span>–<span class="math inline">\(140\ \mathrm K\)</span>。<span class="math inline">\(150\ \mathrm K\)</span> 要界面模到 <span class="math inline">\(1050\ \mathrm K\)</span> 以上（<span class="math inline">\(922\ \mathrm K\)</span> 的 slab 模只给 <span class="math inline">\(140\ \mathrm K\)</span>，<span class="math inline">\(1200\ \mathrm K\)</span> 给 <span class="math inline">\(174\ \mathrm K\)</span>）。</p>
+<hr />
+<h2 id="唯一锚与纯数比">§1 唯一锚与纯数比</h2>
+<blockquote>
+<p id="prop-1-1"><strong>命题 1.1（单锚记账）.</strong> 取一个长度标度 <span class="math inline">\(a\)</span> 为锚（Zb005 定义 4.1）：任何有量纲量 <span class="math inline">\(X=c_Xa^{n_X}\)</span>，<span class="math inline">\(c_X\)</span> 是无量纲纯数；两个同类量之比 <span class="math inline">\(X/Y\)</span> 是纯数。<span class="math inline">\(\rho\)</span> 的有量纲部分同样只由这一个锚承担（Zb072 命题 10.4）。</p>
+</blockquote>
+<blockquote>
+<p id="prop-1-2"><strong>命题 1.2（跳跃的纯数比）.</strong> 由 <span class="math inline">\(t(R)=ARe^{-\kappa R}\)</span>（Zd024 命题 1.1），两个同核跳跃之比 <span class="math display">\[\frac{t_{dd}({\rm M})}{t_{0\rm C}}=\frac{R_{\rm M}}{R_{\rm C}}\exp\bigl(-\kappa_{\rm M}R_{\rm M}+\kappa_{\rm C}R_{\rm C}\bigr),\]</span> 只含纯数：<span class="math inline">\(\kappa R\)</span> 是纯数（<span class="math inline">\(\kappa=Z_{\rm eff}/(n^*a_B)\)</span>，<span class="math inline">\(R\)</span> 以 <span class="math inline">\(a_B\)</span> 计）。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(A\)</span> 在两式中相消；<span class="math inline">\(\kappa R=Z_{\rm eff}R/(n^*a_B)\)</span> 无量纲。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值</strong>：<span class="math inline">\(\kappa_{\rm C}=3.071\)</span>、<span class="math inline">\(\kappa_{\rm Mo}=2.173\ \mathrm{\AA^{-1}}\)</span>；<span class="math inline">\(R_{\rm C}=1.54\)</span>、<span class="math inline">\(R_{\rm Mo}=2.73\ \mathrm{\AA}\)</span>，比值 <span class="math inline">\(0.533\)</span>。</p>
+<p><strong>分档</strong>：<span class="math inline">\(t_{0\rm C}=2.50\ \mathrm{eV}\)</span> 是<strong>锚</strong>；<span class="math inline">\(\kappa\)</span> 的 <span class="math inline">\(Z_{\rm eff}\)</span>、<span class="math inline">\(n^*\)</span> 是<strong>输入（C）</strong>；比值是<strong>导出</strong>。</p>
+<hr />
+<h2 id="w_d-的锚计算">§2 <span class="math inline">\(W_d\)</span> 的锚计算</h2>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（带宽的带形纯数）.</strong> bcc 五轨道 <span class="math inline">\(d\)</span> 带的 SK 谱（canonical 比值只定形状）给 <span class="math display">\[\kappa_W:=\frac{w_{\rm can}}{|dd\sigma|_{\rm can}}=\frac{110.73}{16.2}=6.83,\]</span> 与材料无关。</p>
+</blockquote>
+<blockquote>
+<p id="prop-2-2"><strong>命题 2.2（<span class="math inline">\(W_d\)</span> 的单锚形式）.</strong> <span class="math inline">\(W_d({\rm Mo})=\kappa_W\,t_{dd}({\rm Mo})=3.64\,t_{0\rm C}\)</span>。</p>
+</blockquote>
+<p><strong>三条标定（同一锚，三种上游）</strong>：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">上游</th>
+<th style="text-align: right;"><span class="math inline">\(t_{dd}({\rm Mo})\)</span> (eV)</th>
+<th style="text-align: right;"><span class="math inline">\(W_d\)</span> (eV)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">C–C 锚（<span class="math inline">\(2.50\ \mathrm{eV}\)</span> @ <span class="math inline">\(1.54\ \mathrm{\AA}\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(1.330\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.09\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Mo 的同核 <span class="math inline">\(t_0=1.30\)</span>（Zd025 的表，独立给出）</td>
+<td style="text-align: right;"><span class="math inline">\(1.300\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.89\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">W–W 锚（<span class="math inline">\(1.00\ \mathrm{eV}\)</span> @ <span class="math inline">\(2.74\ \mathrm{\AA}\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(1.522\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10.41\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（三条）</strong>：</p>
+<ol type="1">
+<li><strong>两条独立上游吻合到 <span class="math inline">\(2\%\)</span></strong>：C–C 锚外推给 <span class="math inline">\(1.330\)</span>，Zd025 独立列的 Mo 同核 <span class="math inline">\(t_0=1.30\)</span> 给 <span class="math inline">\(1.300\)</span>——跳跃律在 Mo 上自洽。</li>
+<li><strong><span class="math inline">\(W_d=9.1\ \mathrm{eV}\)</span></strong>：比 Zd026 用的 <span class="math inline">\(7\ \mathrm{eV}\)</span> 高 <span class="math inline">\(30\%\)</span>；<span class="math inline">\(N_B\propto1/W_d\)</span>，故 <span class="math inline">\(N_B\)</span> 降 <span class="math inline">\(23\%\)</span>。</li>
+<li><strong>误差</strong>：三条标定给 <span class="math inline">\(8.9\)</span>–<span class="math inline">\(10.4\)</span>（<span class="math inline">\(\pm8\%\)</span>），主项是 <span class="math inline">\(\kappa_{\rm Mo}\)</span> 的 <span class="math inline">\(Z_{\rm eff}\)</span>。</li>
+</ol>
+<hr />
+<h2 id="gamma-的自洽">§3 <span class="math inline">\(\Gamma\)</span> 的自洽</h2>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（自能半宽）.</strong> 电子-声子自能的虚部在费米面、 <span class="math display">\[\Gamma=\pi\lambda k_BT\qquad(T\gg\omega_{\log}),\]</span> 与 <span class="math inline">\(\lambda\)</span> 出自同一组 <span class="math inline">\(\alpha^2F\)</span>：浴谱的形状由 Zb005 的谱定（Zb072 推论 9.7），<span class="math inline">\(\lambda\)</span> 是它的矩。</p>
+</blockquote>
+<p><strong>分档</strong>：形状是<strong>导出</strong>；系数 <span class="math inline">\(\pi\)</span> 是<strong>约定</strong>（<span class="math inline">\(1/\tau=2\pi\lambda k_BT\)</span> 的 Allen 形式，取半宽）；<span class="math inline">\(\Gamma\)</span> 与 <span class="math inline">\(T_c\)</span> 的耦合是<strong>自洽</strong>。</p>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（自洽方程组）.</strong> <span class="math inline">\(N_B\)</span>、<span class="math inline">\(\lambda\)</span>、<span class="math inline">\(T_c\)</span>、<span class="math inline">\(\Gamma\)</span> 满足 <span class="math display">\[N_B=N_B(\Gamma),\quad \lambda=K N_B,\quad T_c=T_c(\lambda,\omega_{\log},\mu^*),\quad \Gamma=\pi\lambda k_BT_c .\]</span></p>
+</blockquote>
+<p><strong>固定点</strong>（<span class="math inline">\(W_d=9.1\)</span>、<span class="math inline">\(K=0.8076\)</span>）：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(\omega_{\log}\)</span> (K)</th>
+<th style="text-align: right;"><span class="math inline">\(\mu^*\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(N_B\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\lambda\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\Gamma\)</span> (meV)</th>
+<th style="text-align: right;"><span class="math inline">\(T_c^{\rm full}\)</span> (K)</th>
+<th style="text-align: right;"><span class="math inline">\(T_c^{\rm AD}\)</span> (K)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(922\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.15\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.35\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.90\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(72\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(140\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(113\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(922\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.38\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.92\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(68\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(131\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(99\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(1200\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.15\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.24\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.81\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(85\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(174\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(141\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(1200\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.27\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.84\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(81\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(163\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(123\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（<span class="math inline">\(W_d=7\)</span> 的同表：<span class="math inline">\(N_B=2.55\)</span>–<span class="math inline">\(2.71\)</span>、<span class="math inline">\(\Gamma=87\)</span>–<span class="math inline">\(109\ \mathrm{meV}\)</span>、<span class="math inline">\(T_c=147\)</span>–<span class="math inline">\(157\)</span>／<span class="math inline">\(184\)</span>–<span class="math inline">\(196\ \mathrm K\)</span>。）</p>
+<p><strong>读法（三条）</strong>：</p>
+<ol type="1">
+<li><strong><span class="math inline">\(\Gamma\)</span> 落在 <span class="math inline">\(68\)</span>–<span class="math inline">\(85\ \mathrm{meV}\)</span></strong>：比 Zd033 取的固定 <span class="math inline">\(25\)</span>–<span class="math inline">\(50\ \mathrm{meV}\)</span> 大一倍——那一档是「金属的典型寿命」，这一档是「与 <span class="math inline">\(T_c\)</span> 自洽的电子-声子宽度」。</li>
+<li><strong><span class="math inline">\(N_B\)</span> 被压到 <span class="math inline">\(2.2\)</span>–<span class="math inline">\(2.4\)</span></strong>：<span class="math inline">\(\Gamma\)</span> 越大，带心奇点越平。</li>
+<li><strong><span class="math inline">\(T_c\)</span> 对 <span class="math inline">\(\omega_{\log}\)</span> 敏感</strong>：<span class="math inline">\(922\to1200\ \mathrm K\)</span> 给 <span class="math inline">\(140\to174\ \mathrm K\)</span>（<span class="math inline">\(+24\%\)</span>）。</li>
+</ol>
+<hr />
+<h2 id="裸带与自洽的两端">§4 裸带与自洽的两端</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">口径</th>
+<th style="text-align: right;"><span class="math inline">\(N_B\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\lambda\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(T_c^{\rm full}\)</span> (K)</th>
+<th style="text-align: right;"><span class="math inline">\(T_c^{\rm AD}\)</span> (K)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">裸带（<span class="math inline">\(\Gamma=0\)</span>，<span class="math inline">\(W_d=9.1\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(4.39\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.54\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(214\)</span>–<span class="math inline">\(227\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(151\)</span>–<span class="math inline">\(164\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">裸带（<span class="math inline">\(\Gamma=0\)</span>，<span class="math inline">\(W_d=7\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(5.70\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.60\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(255\)</span>–<span class="math inline">\(269\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(168\)</span>–<span class="math inline">\(181\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>自洽（<span class="math inline">\(W_d=9.1\)</span>、<span class="math inline">\(\omega=922\)</span>）</strong></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{2.35}\)</span>–<span class="math inline">\(\mathbf{2.38}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.90\)</span>–<span class="math inline">\(1.92\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{131}\)</span>–<span class="math inline">\(\mathbf{140}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(99\)</span>–<span class="math inline">\(113\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">自洽（<span class="math inline">\(W_d=9.1\)</span>、<span class="math inline">\(\omega=1200\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(2.24\)</span>–<span class="math inline">\(2.27\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.81\)</span>–<span class="math inline">\(1.84\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(163\)</span>–<span class="math inline">\(174\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(123\)</span>–<span class="math inline">\(141\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：两端差 <span class="math inline">\(1.5\)</span> 倍。<strong>自洽端更接近可测的物理</strong>：带心奇点被自能展宽抹平，<span class="math inline">\(N_B\)</span> 与 <span class="math inline">\(T_c\)</span> 一起下降。</p>
+<hr />
+<h2 id="判定">§5 判定</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">问题</th>
+<th style="text-align: left;">答案</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(W_d({\rm Mo})\)</span> 是多少？</td>
+<td style="text-align: left;"><span class="math inline">\(9.1\ \mathrm{eV}\)</span>（<span class="math inline">\(8.9\)</span>–<span class="math inline">\(10.4\)</span>）</td>
+<td style="text-align: left;">导出（单锚）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\Gamma\)</span> 是多少？</td>
+<td style="text-align: left;"><span class="math inline">\(68\)</span>–<span class="math inline">\(85\ \mathrm{meV}\)</span>（自洽）</td>
+<td style="text-align: left;">导出（自洽）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N_B({\rm Mo})\)</span> 是多少？</td>
+<td style="text-align: left;"><span class="math inline">\(2.35\)</span>（自洽）／<span class="math inline">\(4.39\)</span>（裸带）</td>
+<td style="text-align: left;">导出＋I</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(T_c({\rm Mo/C})\)</span> 是多少？</td>
+<td style="text-align: left;"><span class="math inline">\(131\)</span>–<span class="math inline">\(140\ \mathrm K\)</span>（<span class="math inline">\(922\ \mathrm K\)</span>）；<span class="math inline">\(163\)</span>–<span class="math inline">\(174\ \mathrm K\)</span>（<span class="math inline">\(1200\ \mathrm K\)</span>）</td>
+<td style="text-align: left;">数值（全谱）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(150\ \mathrm K\)</span> 过得了吗？</td>
+<td style="text-align: left;">slab 的 <span class="math inline">\(922\ \mathrm K\)</span> 不过（<span class="math inline">\(140\)</span>）；界面模 <span class="math inline">\(\ge1050\ \mathrm K\)</span> 过（<span class="math inline">\(T_c\propto\omega_{\log}\)</span> 插值）</td>
+<td style="text-align: left;">模型判定</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(\Gamma=\pi\lambda k_BT\)</span> 的系数是约定</strong>：换 <span class="math inline">\(1/(2\tau)\)</span> 与 <span class="math inline">\(1/\tau\)</span> 的约定给 <span class="math inline">\(\pm2\)</span> 倍，<span class="math inline">\(T_c\)</span> 变 <span class="math inline">\(\pm15\%\)</span>。</li>
+<li><strong>重复计数的风险</strong>：<span class="math inline">\(\lambda\)</span> 已含电声顶点；把同一 <span class="math inline">\(\Gamma\)</span> 再放进态密度，等于把自能算了两次。本节把它当<strong>上界</strong>方向（<span class="math inline">\(\Gamma\)</span> 大 → <span class="math inline">\(N_B\)</span> 小 → <span class="math inline">\(T_c\)</span> 低），裸带当另一端。</li>
+<li><strong><span class="math inline">\(W_d\)</span> 的三条标定是同一锚的三种上游</strong>：<span class="math inline">\(\kappa_{\rm Mo}\)</span> 的 <span class="math inline">\(Z_{\rm eff}=4.60\)</span> 是 Slater 规则的输入（C）；它 <span class="math inline">\(\pm10\%\)</span> 给 <span class="math inline">\(W_d\)</span> 的 <span class="math inline">\(\mp20\%\)</span>。</li>
+<li><strong>对称带</strong>：<span class="math inline">\(E_F\)</span> 落在带心是 <span class="math inline">\(n_d=5\)</span> 加对称带的后果（Zd033 §7）；真实 bcc 带不对称，峰位偏移会降低 <span class="math inline">\(N_B\)</span>。</li>
+<li><strong><span class="math inline">\(\mu^*\)</span> 的两档</strong>：<span class="math inline">\(0.15\)</span>／<span class="math inline">\(0.20\)</span> 是 <span class="math inline">\(d\)</span> 金属的带；它给 <span class="math inline">\(T_c\)</span> 的 <span class="math inline">\(\pm7\%\)</span>。</li>
+</ol>
+<hr />
+<h2 id="复跑">复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero261117</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/wd_gamma.py     <span class="co"># 约 12 分钟（96³ 谱 + 8 个固定点）</span></span></code></pre></div>
+<p><strong>核对数</strong>：<span class="math inline">\(W_d=9.09\)</span>／<span class="math inline">\(8.89\)</span>／<span class="math inline">\(10.41\ \mathrm{eV}\)</span>；<span class="math inline">\(\kappa_W=6.83\)</span>；<span class="math inline">\(\Gamma=68\)</span>–<span class="math inline">\(72\ \mathrm{meV}\)</span>；<span class="math inline">\(N_B=2.35\)</span>；<span class="math inline">\(T_c=131\)</span>–<span class="math inline">\(140\ \mathrm K\)</span>（<span class="math inline">\(922\ \mathrm K\)</span>）。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">命题 1.1</td>
+<td style="text-align: left;">单锚记账</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">Zb005 定义 4.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 1.2</td>
+<td style="text-align: left;">跳跃的纯数比</td>
+<td style="text-align: left;">定理（模型内）</td>
+<td style="text-align: left;">Zd024 命题 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.1</td>
+<td style="text-align: left;"><span class="math inline">\(\kappa_W=6.83\)</span></td>
+<td style="text-align: left;">数值（SK 形状）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.2</td>
+<td style="text-align: left;"><span class="math inline">\(W_d=3.64t_{0\rm C}\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1–§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.1</td>
+<td style="text-align: left;"><span class="math inline">\(\Gamma=\pi\lambda k_BT\)</span></td>
+<td style="text-align: left;">约定＋导出</td>
+<td style="text-align: left;">Zb072 推论 9.7</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.2</td>
+<td style="text-align: left;">自洽方程组</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3 表</td>
+<td style="text-align: left;">四个固定点</td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;"><code>wd_gamma.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">§4 表</td>
+<td style="text-align: left;">裸带与自洽两端</td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5 判定</td>
+<td style="text-align: left;"><span class="math inline">\(W_d\)</span>、<span class="math inline">\(\Gamma\)</span>、<span class="math inline">\(N_B\)</span>、<span class="math inline">\(T_c\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§2–§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6 边界</td>
+<td style="text-align: left;">五条</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zd034,
+  title  = {$W_d$ 与 $\Gamma$ 的锚计算：Mo/C 的自洽 $T_c$},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zd034},
+  url    = {https://sdoygb.github.io/Zero/Zd034/}
+}</pre></div><div class="nav"><a href="../Zd033/">← Zd033</a><a href="../Zd035/">Zd035 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

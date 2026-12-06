@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc040 · 分子核运动：Born–Oppenheimer 分离、简正模、转动与 Franck–Condon</title>
+<meta name="description" content="分子核运动：Born–Oppenheimer 分离、简正模、转动与 Franck–Condon">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc040 · 分子核运动：Born–Oppenheimer 分离、简正模、转动与 Franck–Condon</h1><hr />
+<h2 id="结论五条">§0 结论（五条）</h2>
+<ol type="1">
+<li><strong>BO 分离是两尺度</strong>：电子在固定核构型下松弛到不动点（Zb049 定理 2.1 的收敛支），核在电子基态势能面上走；非绝热耦合有闭式 <span class="math display">\[\langle n&#39;;\mathbf R|\partial_{\mathbf R}|n;\mathbf R\rangle=\frac{\langle n&#39;;\mathbf R|\partial_{\mathbf R}H_e|n;\mathbf R\rangle}{E_n(\mathbf R)-E_{n&#39;}(\mathbf R)}\]</span> （命题 1.2）。BO 参数 <span class="math inline">\(\kappa=(m_e/M)^{1/4}\)</span>：H<span class="math inline">\(_2\)</span> 的 <span class="math inline">\(0.129\)</span>、H<span class="math inline">\(_2\)</span>O 的 <span class="math inline">\(0.074\)</span>（表 1）。</li>
+<li><strong>简正模计数是定理</strong>：非线性分子 <span class="math inline">\(3N-6\)</span>、线性分子 <span class="math inline">\(3N-5\)</span>（定理 2.2）。证明的关键是力常数矩阵 <span class="math inline">\(K\)</span> 的零空间<strong>恰为刚性运动</strong>（定理 2.1）：平动 <span class="math inline">\(3\)</span> 维、转动非线性 <span class="math inline">\(3\)</span> 维／线性 <span class="math inline">\(2\)</span> 维。</li>
+<li><strong>转动</strong>：刚性转子 <span class="math inline">\(E_J=\frac{\hbar^2}{2I}J(J+1)\)</span>、<span class="math inline">\(B=\frac{\hbar}{4\pi cI}\)</span>（命题 3.1）。双原子核验：HCl <span class="math inline">\(B=10.587\)</span> cm<span class="math inline">\(^{-1}\)</span>（对照 <span class="math inline">\(10.59\)</span>）、CO <span class="math inline">\(1.930\)</span>（<span class="math inline">\(1.931\)</span>）、H<span class="math inline">\(_2\)</span> <span class="math inline">\(60.85\)</span>（<span class="math inline">\(60.85\)</span>）、HF <span class="math inline">\(20.948\)</span>。</li>
+<li><strong>Franck–Condon</strong>：谐振子位移后的重叠是 Poisson 分布 <span class="math inline">\(|\langle n|0\rangle|^2=e^{-S}S^n/n!\)</span>，<span class="math inline">\(S=d^2\mu\omega/(2\hbar)\)</span>（命题 4.1）。<span class="math inline">\(S=1\)</span> 给 <span class="math inline">\(0.3679/0.3679/0.1839\)</span>；<span class="math inline">\(d=0.1\)</span> Å 的 O–H 伸缩给 <span class="math inline">\(S=0.514\)</span>。</li>
+<li><strong>边界</strong>：逐分子频率要力常数矩阵的非对角（弯折、非键耦合），是 C；本库的电子结构（势能面 <span class="math inline">\(E_n(\mathbf R)\)</span>）不在，所以 BO 的”电子侧”只给 <span class="math inline">\(1/r\)</span> 模型下的氢（Zb036）；点群表是 I。</li>
+</ol>
+<hr />
+<h2 id="bornoppenheimer-分离">§1 Born–Oppenheimer 分离</h2>
+<h3 id="两套坐标与两个尺度">1.1 两套坐标与两个尺度</h3>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（分子哈密顿量）.</strong> 核坐标 <span class="math inline">\(\mathbf R=(\mathbf R_1,\dots,\mathbf R_N)\)</span>、电子坐标 <span class="math inline">\(\mathbf r\)</span>： <span class="math display">\[H=T_n+H_e(\mathbf R),\qquad T_n=-\sum_{a}\frac{\hbar^2}{2M_a}\nabla^2_{\mathbf R_a},\qquad
+H_e=T_e+V_{ee}+V_{en}(\mathbf R)+V_{nn}(\mathbf R).\]</span></p>
+</blockquote>
+<p><strong>读法</strong>：<span class="math inline">\(H_e(\mathbf R)\)</span> 把核构型当<strong>参数</strong>；它的本征态与能量是 <span class="math inline">\(|n;\mathbf R\rangle\)</span>、<span class="math inline">\(E_n(\mathbf R)\)</span>。电子质量 <span class="math inline">\(m_e\)</span> 与核质量 <span class="math inline">\(M\)</span> 的比给两个尺度：电子能量 <span class="math inline">\(\varepsilon_{\rm el}\)</span>、核运动能量 <span class="math inline">\(\varepsilon_{\rm nuc}\sim\kappa^2\varepsilon_{\rm el}\)</span>。</p>
+<blockquote>
+<p id="prop-1-1"><strong>命题 1.1（电子本征态与势能面）.</strong> 对每个固定 <span class="math inline">\(\mathbf R\)</span>，<span class="math inline">\(H_e(\mathbf R)\)</span> 有本征基 <span class="math inline">\(\{|n;\mathbf R\rangle\}\)</span>、本征值 <span class="math inline">\(E_n(\mathbf R)\)</span>；<span class="math inline">\(E_n(\mathbf R)\)</span> 就是第 <span class="math inline">\(n\)</span> 个<strong>势能面</strong>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(H_e(\mathbf R)\)</span> 是电子 Hilbert 空间上的自伴算子（<span class="math inline">\(T_e\)</span> 自伴、<span class="math inline">\(V\)</span> 有界below），谱定理给正交本征基；<span class="math inline">\(\mathbf R\)</span> 只是参数。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="非绝热耦合的闭式">1.2 非绝热耦合的闭式</h3>
+<blockquote>
+<p id="prop-1-2"><strong>命题 1.2（非绝热耦合）.</strong> 对 <span class="math inline">\(n&#39;\ne n\)</span>， <span class="math display">\[\langle n&#39;;\mathbf R|\partial_{\mathbf R}|n;\mathbf R\rangle
+=\frac{\langle n&#39;;\mathbf R|\partial_{\mathbf R}H_e|n;\mathbf R\rangle}{E_n(\mathbf R)-E_{n&#39;}(\mathbf R)} .\]</span></p>
+</blockquote>
+<p><em>证明.</em> 对 <span class="math inline">\(H_e|n\rangle=E_n|n\rangle\)</span> 求 <span class="math inline">\(\partial_{\mathbf R}\)</span>： <span class="math display">\[(\partial_{\mathbf R}H_e)|n\rangle+H_e|\partial_{\mathbf R}n\rangle=(\partial_{\mathbf R}E_n)|n\rangle+E_n|\partial_{\mathbf R}n\rangle .\]</span> 左乘 <span class="math inline">\(\langle n&#39;|\)</span>（<span class="math inline">\(n&#39;\ne n\)</span>，用 <span class="math inline">\(\langle n&#39;|H_e=E_{n&#39;}\langle n&#39;|\)</span>）：<span class="math inline">\(\langle n&#39;|\partial_{\mathbf R}H_e|n\rangle=(E_n-E_{n&#39;})\langle n&#39;|\partial_{\mathbf R}n\rangle\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：耦合 <span class="math inline">\(\propto1/\)</span>间隙。间隙趋零时 BO 失效——这正是”锥形交叉”的位置（<span class="math inline">\(\partial_{\mathbf R}H_e\)</span> 的非对角在简并处发散）。</p>
+<blockquote>
+<p id="prop-1-3"><strong>命题 1.3（BO 的条件界）.</strong> 设 <span class="math inline">\(\|\partial_{\mathbf R}H_e\|\le C\)</span>、电子间隙 <span class="math inline">\(\ge\Delta\)</span>。则绝热近似（只保留 <span class="math inline">\(n\)</span> 一支）对第 <span class="math inline">\(n\)</span> 支能量的修正满足 <span class="math display">\[|\delta E_n|\le\frac{\hbar^2}{2M}\Bigl(\frac{C}{\Delta}\Bigr)^2 .\]</span> 量级记号 <span class="math inline">\(\kappa=(m_e/M)^{1/4}\)</span>：取 <span class="math inline">\(C\sim\varepsilon_{\rm el}/a_0\)</span>、<span class="math inline">\(\Delta\sim\varepsilon_{\rm el}\)</span>，界 <span class="math inline">\(\le\kappa^4\varepsilon_{\rm el}\)</span>（相对量 <span class="math inline">\(\kappa^4\)</span>）。</p>
+</blockquote>
+<p><em>证明.</em> 非绝热项的二阶微扰给 <span class="math inline">\(|\delta E_n|\le\frac{\hbar^2}{2M}\sum_{n&#39;\ne n}\frac{|\langle n&#39;|\partial_{\mathbf R}H_e|n\rangle|^2}{(E_n-E_{n&#39;})^2}\le\frac{\hbar^2}{2M}\frac{C^2}{\Delta^2}\)</span>（用命题 1.2 的闭式与 <span class="math inline">\(\Delta\)</span> 的定义；对角项 <span class="math inline">\(\langle n|\partial^2|n\rangle\)</span> 同阶并入 <span class="math inline">\(C\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>表 1 · BO 参数 <span class="math inline">\(\kappa=(m_e/M)^{1/4}\)</span>（脚本 <code>bo_kappa</code>）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(M\)</span>（amu）</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">18</th>
+<th style="text-align: right;">28</th>
+<th style="text-align: right;">44</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\kappa\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.1530\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.1287\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0743\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0665\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0594\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>与库内绝热条件的接口</strong>：Zb057 定理 2.2 的绝热条件是”慢变参数 <span class="math inline">\(h\ll\omega/2\pi\)</span>“；这里把”慢变参数”换成核坐标、把”快模”换成电子间隙，结构同型：<strong>参数变化率 × 间隙 <span class="math inline">\(\ll\)</span> 1</strong>。</p>
+<h3 id="谐振子玩具两尺度的可解模型">1.3 谐振子玩具：两尺度的可解模型</h3>
+<blockquote>
+<p id="prop-1-4"><strong>命题 1.4（两尺度谐振子）.</strong> 设快模频率 <span class="math inline">\(\omega_e\)</span>、慢模频率 <span class="math inline">\(\omega_n\)</span>，耦合 <span class="math inline">\(g\)</span>。绝热（BO）近似丢掉 <span class="math inline">\(g^2/\omega_e\)</span> 型的非对角项，误差 <span class="math inline">\(\sim(g/\omega_e)^2\)</span>；当 <span class="math inline">\(\omega_n/\omega_e\ll1\)</span> 时，慢模看到的有效势是 <span class="math inline">\(V_{\rm eff}(R)=E_0(R)+\frac{\hbar\omega_n}{2}\)</span>（零点能随 <span class="math inline">\(R\)</span> 变）。</p>
+</blockquote>
+<p><em>证明.</em> 两模谐振子的 <span class="math inline">\(2\times2\)</span> 块：对角化给 <span class="math inline">\(\omega_\pm=\frac{\omega_e+\omega_n}{2}\pm\sqrt{(\frac{\omega_e-\omega_n}{2})^2+g^2}\)</span>；绝热近似取 <span class="math inline">\(\omega_-\approx\omega_n-g^2/\omega_e\)</span>，误差 <span class="math inline">\(O(g^2/\omega_e^2)\)</span>。零点能项由 <span class="math inline">\(E_0(R)=\frac{\hbar\omega_e(R)}{2}\)</span> 对 <span class="math inline">\(R\)</span> 的依赖给。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：BO 的”电子跟随核”在可解模型里就是”快模被绝热消去”；残差是 <span class="math inline">\(g^2/\omega_e\)</span>，与命题 1.2 的 <span class="math inline">\(1/\)</span>间隙同型。<strong>记账</strong>：命题 1.4 是两模谐振子模型；谐振子的格点载体见 Zb108（命题 1.1–3.1：余弦对易子、能级 <span class="math inline">\(1+O(a^2)\)</span>、升降算符 <span class="math inline">\([a,a^\dagger]=1+O(a^2)\)</span>），连续版是 <span class="math inline">\(a\to0\)</span> 极限。</p>
+<hr />
+<h2 id="简正模计数定理与零空间">§2 简正模：计数定理与零空间</h2>
+<h3 id="力常数矩阵">2.1 力常数矩阵</h3>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（力常数矩阵）.</strong> 在平衡构型 <span class="math inline">\(\mathbf R_0\)</span> 附近，势能展开 <span class="math display">\[V(\mathbf R_0+\mathbf u)=V_0+\frac12\mathbf u^{\mathsf T}K\mathbf u+O(u^3),\qquad
+K_{a\alpha,b\beta}=\frac{\partial^2V}{\partial R_{a\alpha}\partial R_{b\beta}}\Big|_{\mathbf R_0}.\]</span></p>
+</blockquote>
+<p><strong>读法</strong>：<span class="math inline">\(K\)</span> 是 <span class="math inline">\(3N\times3N\)</span> 对称矩阵；简正模＝<span class="math inline">\(M^{-1/2}KM^{-1/2}\)</span> 的本征向量（<span class="math inline">\(M\)</span> 是质量对角阵）。</p>
+<h3 id="零空间刚性运动">2.2 零空间＝刚性运动</h3>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（<span class="math inline">\(K\)</span> 的零空间）.</strong> 若 <span class="math inline">\(V\)</span> 只依赖键长与键角（转动与平移不变），则刚性运动空间 <span class="math inline">\(\mathcal R\subset\ker K\)</span>： <span class="math display">\[\mathcal R=\{\mathbf u:\ u_{a}=\mathbf t+\boldsymbol\omega\times\mathbf R_a\},\qquad
+\dim\mathcal R=6\ (\text{非线性}),\quad 5\ (\text{线性}).\]</span></p>
+</blockquote>
+<p><em>证明.</em> 平动 <span class="math inline">\(\mathbf u_a=\mathbf t\)</span>：键长与键角不变，故 <span class="math inline">\(V\)</span> 不变，<span class="math inline">\(K\mathbf u=0\)</span>。转动 <span class="math inline">\(\mathbf u_a=\boldsymbol\omega\times\mathbf R_a\)</span>：键长变化的一阶 <span class="math inline">\(\hat n_{ab}\cdot(\mathbf u_a-\mathbf u_b)=\hat n_{ab}\cdot(\boldsymbol\omega\times(\mathbf R_a-\mathbf R_b))=0\)</span>（叉积垂直于 <span class="math inline">\(\mathbf R_a-\mathbf R_b\)</span>）；键角变化的一阶同理为零（刚体转动保持所有角）。故一阶导为零，<span class="math inline">\(K\mathbf u=0\)</span>。维数：平动 <span class="math inline">\(3\)</span>；转动由 <span class="math inline">\(\boldsymbol\omega\in\mathbb R^3\)</span> 参数化，但线性分子 <span class="math inline">\(\boldsymbol\omega\parallel\)</span> 分子轴时 <span class="math inline">\(\mathbf u\equiv0\)</span>，故 <span class="math inline">\(2\)</span>；非线性 <span class="math inline">\(3\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（简正模计数）.</strong> 若平衡是稳定的且 <span class="math inline">\(\ker K=\mathcal R\)</span>（没有非刚性的零形变），则非零简正模数 <span class="math display">\[n_{\rm vib}=3N-6\ (\text{非线性}),\qquad 3N-5\ (\text{线性}).\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\dim\ker K=\dim\mathcal R=6\)</span> 或 <span class="math inline">\(5\)</span>（定理 2.1）；稳定平衡给 <span class="math inline">\(K\)</span> 在 <span class="math inline">\(\mathcal R^\perp\)</span> 上正定，故 <span class="math inline">\(\operatorname{rank}K=3N-6\)</span> 或 <span class="math inline">\(3N-5\)</span>；每个正本征值给一个振动模。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值核验</strong>（<code>data/molecular_modes.json</code> 的 <code>h2o_K</code>）：H<span class="math inline">\(_2\)</span>O 的三原子模型（两个 O–H 伸缩＋一个弯折，力常数取 <span class="math inline">\(1\)</span> 的相对单位），<span class="math inline">\(9\times9\)</span> 的 <span class="math inline">\(K\)</span> 的数值零空间为 <span class="math inline">\(6\)</span>，非零模 <span class="math inline">\(3\)</span>——与定理 2.2 一致。CO<span class="math inline">\(_2\)</span> 只含键伸缩时零空间为 <span class="math inline">\(7\)</span>（多出 <span class="math inline">\(2\)</span> 个弯曲零模），说明定理 2.1 的条件”<span class="math inline">\(\ker K=\mathcal R\)</span>“要求势能对弯折也非退化；加弯折项后回到 <span class="math inline">\(5\)</span>。</p>
+<p><strong>表 2 · 计数（脚本 <code>mode_count</code>）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">分子</th>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: left;">线性？</th>
+<th style="text-align: right;"><span class="math inline">\(n_{\rm vib}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">CO<span class="math inline">\(_2\)</span></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">是</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;">CH<span class="math inline">\(_4\)</span></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td style="text-align: left;">苯</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: right;">30</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：<span class="math inline">\(n_{\rm vib}\)</span> 是纯计数，不需要力常数；频率才需要 <span class="math inline">\(K\)</span> 的本征值。</p>
+<h3 id="频率与对称性分类">2.3 频率与对称性分类</h3>
+<blockquote>
+<p id="prop-2-3"><strong>命题 2.3（频率）.</strong> 令 <span class="math inline">\(\tilde K=M^{-1/2}KM^{-1/2}\)</span>，本征值 <span class="math inline">\(\lambda_k\)</span>；则 <span class="math inline">\(\omega_k=\sqrt{\lambda_k}\)</span>（原子单位），第 <span class="math inline">\(k\)</span> 个模的频率由 <span class="math inline">\(\lambda_k\)</span> 给。</p>
+</blockquote>
+<p><em>证明.</em> 给定运动方程 <span class="math inline">\(M\ddot{\mathbf u}=-K\mathbf u\)</span>（具名条件 C）；代 <span class="math inline">\(\mathbf u=M^{-1/2}\mathbf q\)</span> 得 <span class="math inline">\(\ddot{\mathbf q}=-\tilde K\mathbf q\)</span>；<span class="math inline">\(\tilde K\)</span> 对称正定（在 <span class="math inline">\(\mathcal R^\perp\)</span> 上），本征值 <span class="math inline">\(\lambda_k\)</span> 给 <span class="math inline">\(\omega_k^2=\lambda_k\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>对称性分类（最小实例）</strong>：H<span class="math inline">\(_2\)</span>O 属 <span class="math inline">\(C_{2v}\)</span>（<span class="math inline">\(E,C_2,\sigma_v(xz),\sigma_v&#39;(yz)\)</span>）；三个模按不可约表示分：对称伸缩 <span class="math inline">\(A_1\)</span>、弯曲 <span class="math inline">\(A_1\)</span>、反对称伸缩 <span class="math inline">\(B_2\)</span>（表 3）。点群表是<strong>结构选择 I</strong>（本库未建一般点群表；Zb092 的 <span class="math inline">\(\operatorname{Aut}(\Gamma)\)</span> 给点群的阶）。</p>
+<p><strong>表 3 · H<span class="math inline">\(_2\)</span>O 的 <span class="math inline">\(C_{2v}\)</span> 分类</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">模</th>
+<th style="text-align: left;">对称性</th>
+<th style="text-align: left;">红外活性</th>
+<th style="text-align: left;">Raman 活性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">对称伸缩</td>
+<td style="text-align: left;"><span class="math inline">\(A_1\)</span></td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;">是</td>
+</tr>
+<tr>
+<td style="text-align: left;">弯曲</td>
+<td style="text-align: left;"><span class="math inline">\(A_1\)</span></td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;">是</td>
+</tr>
+<tr>
+<td style="text-align: left;">反对称伸缩</td>
+<td style="text-align: left;"><span class="math inline">\(B_2\)</span></td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;">是</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：活性判据是”模的对称性 <span class="math inline">\(\times\)</span> 偶极/极化率的对称性含全对称表示”；<span class="math inline">\(C_{2v}\)</span> 下三个模都红外活性、都 Raman 活性（这是 <span class="math inline">\(C_{2v}\)</span> 的表给出的，不是新定理）。</p>
+<hr />
+<h2 id="转动刚性转子">§3 转动：刚性转子</h2>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（刚性转子）.</strong> 双原子（约化质量 <span class="math inline">\(\mu\)</span>、键长 <span class="math inline">\(R\)</span>）： <span class="math display">\[I=\mu R^2,\qquad E_J=\frac{\hbar^2}{2I}J(J+1),\qquad B=\frac{\hbar}{4\pi cI}\ (\text{cm}^{-1}).\]</span></p>
+</blockquote>
+<p><em>证明.</em> 转动动能 <span class="math inline">\(L^2/(2I)\)</span>，<span class="math inline">\(L^2\)</span> 的本征值 <span class="math inline">\(\hbar^2J(J+1)\)</span>（Zb020 定理 1.2）；<span class="math inline">\(B\)</span> 是 <span class="math inline">\(E_J/(hc)\)</span> 的系数换算。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>表 4 · 转动常数（脚本 <code>rotational_B_cm</code>）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">分子</th>
+<th style="text-align: right;"><span class="math inline">\(\mu\)</span>（amu）</th>
+<th style="text-align: right;"><span class="math inline">\(R\)</span>（Å）</th>
+<th style="text-align: right;"><span class="math inline">\(B\)</span>（cm<span class="math inline">\(^{-1}\)</span>）</th>
+<th style="text-align: right;">对照</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">HCl</td>
+<td style="text-align: right;"><span class="math inline">\(0.980\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.2746\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10.587\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10.59\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.504\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.7414\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(60.85\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(60.85\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">CO</td>
+<td style="text-align: right;"><span class="math inline">\(6.856\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.1283\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.930\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.931\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">HF</td>
+<td style="text-align: right;"><span class="math inline">\(0.957\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.9169\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(20.948\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(20.96\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：<span class="math inline">\(B\)</span> 的精度由 <span class="math inline">\(R\)</span> 与 <span class="math inline">\(\mu\)</span> 定；这就是”转动谱是几何的独立读数”的含义——给定 <span class="math inline">\(B\)</span> 可反解 <span class="math inline">\(R\)</span>（同位素替换给 <span class="math inline">\(\mu\)</span> 的改变）。</p>
+<hr />
+<h2 id="franckcondon谐振子重叠">§4 Franck–Condon：谐振子重叠</h2>
+<blockquote>
+<p id="prop-4-1"><strong>命题 4.1（位移后的重叠）.</strong> 初态为基态 <span class="math inline">\(|0\rangle\)</span>（中心 <span class="math inline">\(x=0\)</span>）、末态为同一谐振子（频率 <span class="math inline">\(\omega\)</span>、质量 <span class="math inline">\(\mu\)</span>）中心移到 <span class="math inline">\(x=d\)</span> 的 <span class="math inline">\(|n\rangle\)</span>。则 <span class="math display">\[|\langle n|0\rangle|^2=e^{-S}\frac{S^n}{n!},\qquad S=\frac{\mu\omega d^2}{2\hbar}.\]</span></p>
+</blockquote>
+<p><em>证明.</em> 平移算符 <span class="math inline">\(T_d=e^{-ipd/\hbar}\)</span>：<span class="math inline">\(|0\rangle_{\rm shifted}=T_d|0\rangle\)</span>。用 <span class="math inline">\(a,a^\dagger\)</span>：<span class="math inline">\(x=\sqrt{\hbar/(2\mu\omega)}(a+a^\dagger)\)</span>、<span class="math inline">\(p=i\sqrt{\mu\omega\hbar/2}(a^\dagger-a)\)</span>，故 <span class="math inline">\(T_d=\exp[-\lambda(a^\dagger-a)]\)</span>、<span class="math inline">\(\lambda=d\sqrt{\mu\omega/(2\hbar)}\)</span>。由 <span class="math inline">\([a,a^\dagger]=1\)</span> 与 BCH： <span class="math display">\[T_d=e^{-\lambda a^\dagger}e^{\lambda a}e^{-\lambda^2/2};\]</span> <span class="math inline">\(\langle n|T_d|0\rangle=e^{-\lambda^2/2}(-\lambda)^n/\sqrt{n!}\)</span>，取模方即得 <span class="math inline">\(S=\lambda^2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>表 5 · Poisson 分布（脚本 <code>fc_poisson</code>）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(S\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(n=0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(3\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(4\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(0.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.6065\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.3033\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0758\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0126\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0016\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(1.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.3679\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.3679\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.1839\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0613\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0153\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.1353\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.2707\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.2707\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.1804\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0902\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>数值</strong>（<code>S_examples</code>）：O–H 伸缩（<span class="math inline">\(\omega=3657\)</span> cm<span class="math inline">\(^{-1}\)</span>、<span class="math inline">\(\mu=0.948\)</span> amu）位移 <span class="math inline">\(d=0.1\)</span> Å 给 <span class="math inline">\(S=0.514\)</span>；<span class="math inline">\(d=0.2\)</span> Å 给 <span class="math inline">\(S=2.06\)</span>——量级与”电子跃迁常伴随 <span class="math inline">\(0.1\)</span>–<span class="math inline">\(0.2\)</span> Å 的键长变化”相符。</p>
+<p><strong>读法</strong>：FC 因子是<strong>强度分布</strong>的形状（不是绝对强度）；绝对强度还要跃迁矩阵元（Zc039 的 <span class="math inline">\(f\)</span>）与线型（Zb096）。</p>
+<blockquote>
+<p><strong>边界 4.1（谐振子的载体）.</strong> 命题 4.1 用谐振子的 <span class="math inline">\([x,p]=i\hbar\)</span> 与升降算符；本库的有限维舞台没有 <span class="math inline">\([X,P]=i\mathbf 1\)</span>（Zb020 定理 2.4），只有格点版（Zb020 定理 2.7）。格点载体由 <strong>Zb108</strong> 给：<span class="math inline">\([a,a^\dagger]=1+O(a^2)\)</span>、位移算符 <span class="math inline">\(T_d=e^{-i\hat pd/\hbar}\)</span>、FC 的 <span class="math inline">\(1+O(a^2)\)</span>（Zb108 命题 3.1、4.1）。故 FC 的 Poisson 分布是 <span class="math inline">\(a\to0\)</span> 极限，格点修正是 <span class="math inline">\(O(a^2)\)</span>。</p>
+</blockquote>
+<hr />
+<h2 id="记账ci">§5 记账（C／I）</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">分子几何（键长/键角）</td>
+<td style="text-align: left;"><strong>I／源</strong></td>
+<td style="text-align: left;">Zc034 §1.2 的驻点；平衡构型是输入</td>
+</tr>
+<tr>
+<td style="text-align: left;">键能/力常数</td>
+<td style="text-align: left;"><strong>C</strong></td>
+<td style="text-align: left;">Zc034 §4.5 的 Morse（<span class="math inline">\(D,a\)</span> 给定）</td>
+</tr>
+<tr>
+<td style="text-align: left;">核质量</td>
+<td style="text-align: left;"><strong>C</strong></td>
+<td style="text-align: left;">同位素质量表外</td>
+</tr>
+<tr>
+<td style="text-align: left;">电子本征态与间隙 <span class="math inline">\(E_n(\mathbf R)\)</span></td>
+<td style="text-align: left;"><strong>C</strong></td>
+<td style="text-align: left;">本库不建分子电子结构；氢的 <span class="math inline">\(1/r\)</span> 是 Zb036</td>
+</tr>
+<tr>
+<td style="text-align: left;">点群表</td>
+<td style="text-align: left;"><strong>I</strong></td>
+<td style="text-align: left;">本库只到 <span class="math inline">\(\operatorname{Aut}(\Gamma)\)</span>（Zb092）</td>
+</tr>
+<tr>
+<td style="text-align: left;">简正模计数 <span class="math inline">\(3N-6/3N-5\)</span></td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">定理 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">零空间＝刚性运动</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">定理 2.1（条件：势只依赖键长键角）</td>
+</tr>
+<tr>
+<td style="text-align: left;">刚性转子 <span class="math inline">\(E_J\)</span></td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">命题 3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">FC 的 Poisson</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">命题 4.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">逐分子频率</td>
+<td style="text-align: left;"><strong>开放</strong></td>
+<td style="text-align: left;">需要 <span class="math inline">\(K\)</span> 的非对角（弯折/非键）</td>
+</tr>
+<tr>
+<td style="text-align: left;">锥形交叉</td>
+<td style="text-align: left;"><strong>开放</strong></td>
+<td style="text-align: left;">命题 1.2 的间隙趋零支；本库无分子电子结构</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<ol type="1">
+<li><strong>BO 的严格误差界未给</strong>：命题 1.3 是量级论证（<span class="math inline">\(O(\kappa^2)\)</span>）；严格界需要对 <span class="math inline">\(\partial_{\mathbf R}H_e\)</span> 的矩阵元上界，表外。</li>
+<li><strong><span class="math inline">\(\ker K=\mathcal R\)</span> 是条件</strong>：CO<span class="math inline">\(_2\)</span> 只含键伸缩时零空间 <span class="math inline">\(7\)</span>（多两个弯曲零模）；真实分子对弯折非退化，故回到 <span class="math inline">\(5\)</span>。这条写成定理 2.1 的条件，不默认。</li>
+<li><strong>逐分子频率不在本篇</strong>：<span class="math inline">\(K\)</span> 的非对角（弯折、1-3 非键、电荷耦合）是 C；本篇只给计数、零空间、对称性与 FC 的闭式。</li>
+<li><strong>转动只做双原子</strong>：对称陀螺/球陀螺的 <span class="math inline">\(E_J\)</span> 要惯性张量的主值，公式同型；离心畸变（<span class="math inline">\(D_J\)</span>）不在。</li>
+<li><strong>FC 只做谐振子</strong>：非谐（Morse）的 FC 需要 Morse 波函数重叠，表外；Duschinsky 旋转（初末模不同）不在。</li>
+<li><strong>点群表是 I</strong>：<span class="math inline">\(C_{2v}\)</span> 的表是构造（本库未建一般点群），活性判据依它。</li>
+</ol>
+<hr />
+<h2 id="复跑">§7 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero261114</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/molecular_modes.py</span></code></pre></div>
+<p><strong>核对数</strong>（<code>data/molecular_modes.json</code>）：</p>
+<ul>
+<li><span class="math inline">\(\kappa\)</span>：<span class="math inline">\(M=2\)</span> 给 <span class="math inline">\(0.1287\)</span>、<span class="math inline">\(M=18\)</span> 给 <span class="math inline">\(0.0743\)</span>。</li>
+<li>计数：H<span class="math inline">\(_2\)</span>O <span class="math inline">\(3\)</span>、CO<span class="math inline">\(_2\)</span> <span class="math inline">\(4\)</span>、CH<span class="math inline">\(_4\)</span> <span class="math inline">\(9\)</span>、苯 <span class="math inline">\(30\)</span>。</li>
+<li>H<span class="math inline">\(_2\)</span>O 的 <span class="math inline">\(K\)</span>：零空间 <span class="math inline">\(6\)</span>、非零模 <span class="math inline">\(3\)</span>（定理 2.2 的数值核验）。</li>
+<li><span class="math inline">\(B\)</span>：HCl <span class="math inline">\(10.587\)</span>、H<span class="math inline">\(_2\)</span> <span class="math inline">\(60.85\)</span>、CO <span class="math inline">\(1.930\)</span>、HF <span class="math inline">\(20.948\)</span>（cm<span class="math inline">\(^{-1}\)</span>）。</li>
+<li>FC：<span class="math inline">\(S=1\)</span> 给 <span class="math inline">\(0.3679/0.3679/0.1839\)</span>；<span class="math inline">\(d=0.1\)</span> Å 的 O–H 给 <span class="math inline">\(S=0.514\)</span>。</li>
+</ul>
+<p><strong>一句话</strong>：<strong>BO 是两尺度（电子快、核慢，非绝热耦合 <span class="math inline">\(\propto1/\)</span>间隙）；简正模数是 <span class="math inline">\(3N-6/3N-5\)</span>（<span class="math inline">\(K\)</span> 的零空间＝刚性运动）；转动是刚性转子（<span class="math inline">\(B\)</span> 由 <span class="math inline">\(I\)</span> 给）；Franck–Condon 是位移谐振子的 Poisson 分布。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc040,
+  title  = {分子核运动：Born–Oppenheimer 分离、简正模、转动与 Franck–Condon},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc040},
+  url    = {https://sdoygb.github.io/Zero/Zc040/}
+}</pre></div><div class="nav"><a href="../Zc039/">← Zc039</a><a href="../Zc041/">Zc041 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

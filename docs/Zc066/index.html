@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc066 · 地板是基依赖的：自然轨道把行列式数压约六倍并改善收敛律</title>
+<meta name="description" content="地板是基依赖的：自然轨道把行列式数压约六倍并改善收敛律">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc066 · 地板是基依赖的：自然轨道把行列式数压约六倍并改善收敛律</h1><hr />
+<h2 id="结论五条">§0 结论（五条）</h2>
+<ol type="1">
+<li><strong>地板是基的函数</strong>（定义 1.1）：<span class="math inline">\(k(\varepsilon)=k(\varepsilon;U)\)</span>；同一体系在正则 MO 与自然轨道（NO）下地板不同。NO 的代价是一次 1-RDM 对角化。</li>
+<li><strong><span class="math inline">\(V=1\)</span> 有经典定理</strong>（命题 2.1，Löwdin）：NO 使最大行列式权重最大。<span class="math inline">\(V&gt;1\)</span> 没有普遍最优性（§2.3 的数值检验），NO 是<strong>近最优</strong>而非最优。</li>
+<li><strong>地板比随基组增长</strong>（表 1，<span class="math inline">\(\varepsilon=10^{-4}\)</span>，精确 FCI）：H<span class="math inline">\(_2\)</span>O/STO-3G <span class="math inline">\(29\to20\)</span>（<span class="math inline">\(1.45\)</span>），N<span class="math inline">\(_2\)</span>/STO-3G <span class="math inline">\(R=3.0\)</span> <span class="math inline">\(128\to70\)</span>（<span class="math inline">\(1.83\)</span>），H<span class="math inline">\(_2\)</span>O/6-31G <span class="math inline">\(3{,}812\to1{,}569\)</span>（<span class="math inline">\(2.43\)</span>）。</li>
+<li><strong>cc-pVDZ 上同 <span class="math inline">\(|V|\)</span> 误差比随 <span class="math inline">\(|V|\)</span> 上升，并在 <span class="math inline">\(|V|=29{,}601\)</span> 达 <span class="math inline">\(3.16\)</span>、<span class="math inline">\(|V|=39{,}201\)</span> 达 <span class="math inline">\(\approx3.7\)</span></strong>（表 2）；两条曲线幂律指数不同（正则 <span class="math inline">\(-0.523\)</span>，NO <span class="math inline">\(-0.897\)</span>），到化学精度（<span class="math inline">\(1.6\)</span> mHa）所需 <span class="math inline">\(|V|\)</span> 外推为 <span class="math inline">\(8.64\times10^{4}\)</span> 与 <span class="math inline">\(1.49\times10^{4}\)</span>，<strong>比 <span class="math inline">\(5.80\)</span></strong>（§3）。</li>
+<li><strong>自洽迭代收敛</strong>（测量 3.2）：用 NO 空间的 1-RDM 再旋转，能量只变 <span class="math inline">\(6\times10^{-6}\)</span> Ha——NO 是”1-RDM 旋转”的不动点。</li>
+</ol>
+<h2 id="定义与引理">§1 定义与引理</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（基依赖的地板）.</strong> 固定正交轨道基 <span class="math inline">\(U\)</span>，精确基态 <span class="math inline">\(\psi\)</span> 的行列式权重为 <span class="math inline">\(w_D(U)=|\langle D(U)|\psi\rangle|^2\)</span>。按降序累计，承载权重 <span class="math inline">\(1-\varepsilon\)</span> 所需的最少行列式数记为 <span class="math inline">\(k(\varepsilon;U)\)</span>。Zc065 的引理给出 <span class="math display">\[E_V\le E_0+\frac{\varepsilon}{1-\varepsilon}\,(E_{\max}-E_0),\]</span> 其中 <span class="math inline">\(\varepsilon=1-\sum_{D\in V}w_D(U)\)</span>。故同一 <span class="math inline">\(|V|\)</span> 下误差由 <span class="math inline">\(U\)</span> 通过 <span class="math inline">\(\varepsilon\)</span> 进入。</p>
+</blockquote>
+<blockquote>
+<p id="prop-1-1"><strong>命题 1.1（单调性）.</strong> 若 <span class="math inline">\(k(\varepsilon;U_1)&lt;k(\varepsilon;U_2)\)</span>，则在同一 <span class="math inline">\(\varepsilon\)</span> 下 <span class="math inline">\(U_1\)</span> 容许更小的 <span class="math inline">\(|V|\)</span>；误差上界不劣。</p>
+</blockquote>
+<p><em>证明.</em> 由定义 1.1，<span class="math inline">\(k(\varepsilon;U_1)&lt;k(\varepsilon;U_2)\)</span> 即同一 <span class="math inline">\(\varepsilon\)</span> 下 <span class="math inline">\(U_1\)</span> 所需行列式更少； 代入 Zc065 的引理，误差上界中 <span class="math inline">\(\varepsilon\)</span> 相同，故上界不劣。<span class="math inline">\(\blacksquare\)</span></p>
+<p><span class="math inline">\(U\)</span> 属于轨道旋转群；Zc047 把”选哪套轨道”列为结构选择（I），所以这是可调结构，不是物理输入。</p>
+<h2 id="最优基">§2 最优基</h2>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（<span class="math inline">\(V=1\)</span>，Löwdin）.</strong> 在所有正交基中，使最大行列式权重 <span class="math inline">\(w_{\max}(U)\)</span> 最大的基是自然轨道基（<span class="math inline">\(\psi\)</span> 的 1-RDM 本征基）。</p>
+</blockquote>
+<p><em>证明.</em> 见 Löwdin 的经典结果（自然轨道使最大 CI 系数最大）；本文的数值核对见 §2.2。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="数值h_2osto-3g">§2.2 数值（H<span class="math inline">\(_2\)</span>O/STO-3G）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">基</th>
+<th style="text-align: right;"><span class="math inline">\(w_{\max}\)</span></th>
+<th style="text-align: right;">捕获 <span class="math inline">\(V=20\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(k(10^{-4})\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">正则 MO</td>
+<td style="text-align: right;">0.9736</td>
+<td style="text-align: right;">0.99910</td>
+<td style="text-align: right;">29</td>
+</tr>
+<tr>
+<td style="text-align: left;">NO</td>
+<td style="text-align: right;"><strong>0.9739</strong></td>
+<td style="text-align: right;"><strong>0.99993</strong></td>
+<td style="text-align: right;"><strong>20</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">30 个随机旋转</td>
+<td style="text-align: right;">≤0.35</td>
+<td style="text-align: right;">≤0.85</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="v1近最优而非最优">§2.3 <span class="math inline">\(V&gt;1\)</span>：近最优而非最优</h3>
+<ul>
+<li>H<span class="math inline">\(_2\)</span>O/STO-3G：<span class="math inline">\(V=2,3,5,10,20\)</span> 各档 NO 都优于正则；对 <span class="math inline">\(V=5\)</span> 做转动局部优化得捕获 <span class="math inline">\(0.991342\)</span>，NO 为 <span class="math inline">\(0.991222\)</span>（<strong>高 <span class="math inline">\(1.2\times10^{-4}\)</span></strong>）。</li>
+<li>N<span class="math inline">\(_2\)</span>/STO-3G <span class="math inline">\(R=3.0\)</span>：目标 <span class="math inline">\(V=100\)</span> 的捕获，正则 <span class="math inline">\(0.999602\)</span>、NO <span class="math inline">\(0.999966\)</span>、三轮转动优化最优 <span class="math inline">\(0.999973\)</span>（<strong>比 NO 高 <span class="math inline">\(7\times10^{-6}\)</span></strong>，两个随机起点更低）。</li>
+</ul>
+<p>判定：<span class="math inline">\(V&gt;1\)</span> 时不存在”NO 最优”的普遍定理；NO 是<strong>数值近最优</strong>，差距在 <span class="math inline">\(10^{-4}\)</span>–<span class="math inline">\(10^{-6}\)</span> 量级。</p>
+<h2 id="cc-pvdz收敛律与-v-比">§3 cc-pVDZ：收敛律与 <span class="math inline">\(|V|\)</span> 比</h2>
+<p>精确 FCI 不可算，参照取外推 FCI（电子 <span class="math inline">\(-85.437691\)</span> Ha）。NO 基由 <span class="math inline">\(|V|=15{,}201\)</span> 空间的 1-RDM 给出（取一次，扫描中固定）。</p>
+<p><strong>表 2.</strong> 同 <span class="math inline">\(|V|\)</span> 的变分误差。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(|V|\)</span></th>
+<th style="text-align: right;">正则误差 (mHa)</th>
+<th style="text-align: right;">NO 误差 (mHa)</th>
+<th style="text-align: right;">比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">4,801</td>
+<td style="text-align: right;">7.09</td>
+<td style="text-align: right;">4.32</td>
+<td style="text-align: right;">1.64</td>
+</tr>
+<tr>
+<td style="text-align: right;">8,801</td>
+<td style="text-align: right;">5.35</td>
+<td style="text-align: right;">2.60</td>
+<td style="text-align: right;">2.06</td>
+</tr>
+<tr>
+<td style="text-align: right;">15,201</td>
+<td style="text-align: right;">4.17</td>
+<td style="text-align: right;">1.61</td>
+<td style="text-align: right;">2.59</td>
+</tr>
+<tr>
+<td style="text-align: right;">22,401</td>
+<td style="text-align: right;">3.15</td>
+<td style="text-align: right;">1.13</td>
+<td style="text-align: right;">2.80</td>
+</tr>
+<tr>
+<td style="text-align: right;">29,601</td>
+<td style="text-align: right;">2.73</td>
+<td style="text-align: right;">0.86</td>
+<td style="text-align: right;"><strong>3.16</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">39,201</td>
+<td style="text-align: right;">2.42（外推）</td>
+<td style="text-align: right;"><strong>0.65</strong></td>
+<td style="text-align: right;"><strong>≈3.7</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>幂律拟合</strong>（<span class="math inline">\(\mathrm{err}\propto V^{-p}\)</span>）：正则 <span class="math inline">\(p=0.523\)</span>（5 点），NO <span class="math inline">\(p=0.897\)</span>（6 点）。到 <span class="math inline">\(1.6\)</span> mHa 所需 <span class="math inline">\(|V|\)</span>：正则 <span class="math inline">\(8.64\times10^{4}\)</span>、NO <span class="math inline">\(1.49\times10^{4}\)</span>，<strong>比 <span class="math inline">\(5.80\)</span></strong>。</p>
+<h3 id="自洽">§3.2 自洽</h3>
+<p>由 NO 空间（<span class="math inline">\(|V|=15{,}201\)</span>）的 1-RDM 再旋转一次：<span class="math inline">\(E\)</span> 由 <span class="math inline">\(-85.436079\)</span> 变到 <span class="math inline">\(-85.436085\)</span> Ha（<span class="math inline">\(\Delta=6\times10^{-6}\)</span>）。NO 是不动点。</p>
+<h3 id="读数">§3.3 读数</h3>
+<ul>
+<li>同 <span class="math inline">\(|V|\)</span> 误差比单调上升（<span class="math inline">\(1.64\to3.16\)</span>），不是单点；</li>
+<li>NO 不只平移曲线，还改变指数（<span class="math inline">\(-0.52\to-0.88\)</span>）；</li>
+<li><span class="math inline">\(|V|\)</span> 比 <span class="math inline">\(5.8\)</span> 由幂律外推给出，误差比在最大实测点已 <span class="math inline">\(&gt;3\)</span>。</li>
+</ul>
+<h2 id="边界">§4 边界</h2>
+<ul>
+<li><strong><span class="math inline">\(V&gt;1\)</span> 的普遍最优性：开放</strong>（背靠 §2.3 的数值反例：H<span class="math inline">\(_2\)</span>O/STO-3G 上 <span class="math inline">\(V=5\)</span> 的转动局部优化比 NO 高 <span class="math inline">\(1.2\times10^{-4}\)</span>，N<span class="math inline">\(_2\)</span> 高 <span class="math inline">\(7\times10^{-6}\)</span>；Zc065 的引理只约束误差上界，不约束最优基）。</li>
+<li><strong><span class="math inline">\(5.8\)</span> 的精度</strong>：来自 5 点幂律外推，窗口给 <span class="math inline">\(\pm0.5\)</span>；cc-pVDZ 的参照是外推 FCI（外部判据），NO 来自近似 1-RDM。</li>
+<li><strong>强关联的全空间检验：开放</strong>（背靠 Zc065 §3 的通道谱；本文的 N<span class="math inline">\(_2\)</span> 检验到 <span class="math inline">\(V=100\)</span> 的捕获权重）。</li>
+</ul>
+<h2 id="与既有结论的关系">§5 与既有结论的关系</h2>
+<p>Zc065 的地板是<strong>给定基</strong>下的常数；本篇把它变成基的函数，并给出可操作结果：<strong>一次 1-RDM 对角化把 <span class="math inline">\(|V|\)</span> 压约 <span class="math inline">\(5.8\)</span> 倍（cc-pVDZ，化学精度口径），且收敛指数从 <span class="math inline">\(0.52\)</span> 升到 <span class="math inline">\(0.88\)</span></strong>。这属于结构选择（I）的优化，不改变行列式表示本身。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc066,
+  title  = {地板是基依赖的：自然轨道把行列式数压约六倍并改善收敛律},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc066},
+  url    = {https://sdoygb.github.io/Zero/Zc066/}
+}</pre></div><div class="nav"><a href="../Zc065/">← Zc065</a><a href="../Zc067/">Zc067 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

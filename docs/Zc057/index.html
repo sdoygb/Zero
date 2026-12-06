@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc057 · 第二梯队读数：四点的物理标度、S$^2$ 多重度、以及 |V| 的增长</title>
+<meta name="description" content="第二梯队读数：四点的物理标度、S$^2$ 多重度、以及 |V| 的增长">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc057 · 第二梯队读数：四点的物理标度、S$^2$ 多重度、以及 |V| 的增长</h1><p>vert$ vs <span class="math inline">\(K\)</span>）与 <span class="math inline">\(S^2\)</span> 多重度；并记录 <span class="math inline">\(\lvert V
+vert\)</span> 增长的非多项式事实。</p>
+<hr />
+<h2 id="结论三条">§0 结论（三条）</h2>
+<ol type="1">
+<li><strong>四点标度（STO-3G，<span class="math inline">\(K=7/8/9/12\)</span>）</strong>：时间 <span class="math inline">\(0.5/8.5/78.7/535\)</span> 秒，峰值内存 <span class="math inline">\(52/158/967/4183\)</span> MB，非零 <span class="math inline">\(6.2\times10^4/9.9\times10^5/8.9\times10^6/4.8\times10^7\)</span>——时间与内存都随<strong>非零数</strong>走（近线性），不是维数平方。</li>
+<li><strong><span class="math inline">\(\lvert V\rvert\)</span> 的增长不是多项式</strong>：WCI 化学精度空间 <span class="math inline">\(141/316/2140\)</span>（<span class="math inline">\(K=7/8/9\)</span>），每加一个空间轨道约 <span class="math inline">\(2.2\times\)</span> 到 <span class="math inline">\(6.8\times\)</span>——这<strong>不满足</strong>”<span class="math inline">\(\lvert V\rvert\)</span> 随 <span class="math inline">\(K\)</span> 多项式”的红线（诚实记录，不粉饰）。</li>
+<li><strong><span class="math inline">\(S^2\)</span> 多重度</strong>：H<span class="math inline">\(_2\)</span>O 前 3 根 <span class="math inline">\(S^2=0/2/0\)</span>、NH<span class="math inline">\(_3\)</span> 为 <span class="math inline">\(0/2/2\)</span>——基态单态、第一激发三重态，态序与自旋标签一致。</li>
+</ol>
+<hr />
+<h2 id="四点的物理标度">§1 四点的物理标度</h2>
+<p><strong>表 1 · 同族同基组（STO-3G）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">分子</th>
+<th style="text-align: right;"><span class="math inline">\(K\)</span></th>
+<th style="text-align: right;">dim</th>
+<th style="text-align: right;">非零</th>
+<th style="text-align: right;">墙钟（s）</th>
+<th style="text-align: right;">峰值内存（MB）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">441</td>
+<td style="text-align: right;"><span class="math inline">\(62\,181\)</span></td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">52</td>
+</tr>
+<tr>
+<td style="text-align: left;">NH<span class="math inline">\(_3\)</span></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3136</td>
+<td style="text-align: right;"><span class="math inline">\(990\,976\)</span></td>
+<td style="text-align: right;">8.5</td>
+<td style="text-align: right;">158</td>
+</tr>
+<tr>
+<td style="text-align: left;">CH<span class="math inline">\(_4\)</span></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">15876</td>
+<td style="text-align: right;"><span class="math inline">\(8\,891\,316\)</span></td>
+<td style="text-align: right;">78.7</td>
+<td style="text-align: right;">967</td>
+</tr>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O<span class="math inline">\(_2\)</span></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">48400</td>
+<td style="text-align: right;"><span class="math inline">\(48\,400\,000\)</span></td>
+<td style="text-align: right;">534.9</td>
+<td style="text-align: right;">4183</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：<span class="math inline">\(K\)</span> 从 7 到 12（<span class="math inline">\(\times1.7\)</span>），非零 <span class="math inline">\(\times779\)</span>、时间 <span class="math inline">\(\times1070\)</span>、内存 <span class="math inline">\(\times80\)</span>。时间/非零 <span class="math inline">\(\approx1.1\times10^{-5}\)</span> s 每非零，四点一致——<strong>成本由非零数（边）决定</strong>，与 Zc054 的结论一致。图：<code>data/fci_scaling3.png</code>（三面板：时间/内存/<span class="math inline">\(\lvert V
+vert\)</span>）。</p>
+<hr />
+<h2 id="lvert-vrvert-的增长诚实记录">§2 <span class="math inline">\(\lvert V\rvert\)</span> 的增长（诚实记录）</h2>
+<p><strong>表 2 · WCI 化学精度空间（Zc053 口径）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(K\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\lvert V\rvert\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\lvert V\rvert/{\rm dim}\)</span></th>
+<th style="text-align: right;">相邻比值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">141</td>
+<td style="text-align: right;"><span class="math inline">\(32.0\%\)</span></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">316</td>
+<td style="text-align: right;"><span class="math inline">\(10.1\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.24\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">2140</td>
+<td style="text-align: right;"><span class="math inline">\(13.5\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6.77\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：<span class="math inline">\(\lvert V\rvert\)</span> 从 141 到 2140（<span class="math inline">\(\times15.2\)</span>）而 <span class="math inline">\(K\)</span> 只 <span class="math inline">\(\times1.29\)</span>——这<strong>不是</strong>多项式；<span class="math inline">\(\kappa\)</span> 也不固定（<span class="math inline">\(32\%\to10\%\to13.5\%\)</span>）。也就是说：<strong>在这三个点上，“基态支撑的维数随 <span class="math inline">\(K\)</span> 多项式”不成立</strong>；WCI 的压缩是”每个分子内的常数因子”，不是随 <span class="math inline">\(K\)</span> 的标度律。</p>
+<hr />
+<h2 id="精确波函数的支撑不依赖-wci-的第二组证据">§2.5 精确波函数的支撑（不依赖 WCI 的第二组证据）</h2>
+<p>为避免”<span class="math inline">\(|V|\)</span> 只是 WCI 的口径”，直接数<strong>精确 FCI 波函数</strong>的系数支撑（<span class="math inline">\(|c|\ge\epsilon\)</span> 的组态数）：</p>
+<p><strong>表 2.5 · 支撑随 <span class="math inline">\(K\)</span>（STO-3G，<span class="math inline">\(S_z=0\)</span> 块）</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">分子</th>
+<th style="text-align: right;"><span class="math inline">\(K\)</span></th>
+<th style="text-align: right;">dim</th>
+<th style="text-align: right;"><span class="math inline">\(\epsilon=10^{-2}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\epsilon=10^{-3}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\epsilon=10^{-4}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">441</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">75</td>
+</tr>
+<tr>
+<td style="text-align: left;">NH<span class="math inline">\(_3\)</span></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3136</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">157</td>
+<td style="text-align: right;">480</td>
+</tr>
+<tr>
+<td style="text-align: left;">CH<span class="math inline">\(_4\)</span></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">15876</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">428</td>
+<td style="text-align: right;">2308</td>
+</tr>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O<span class="math inline">\(_2\)</span></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">48400</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">542</td>
+<td style="text-align: right;">1931</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：<span class="math inline">\(\epsilon=10^{-4}\)</span> 时 <span class="math inline">\(75\to480\to2308\)</span>（<span class="math inline">\(K=7\to9\)</span>）——每加一个空间轨道约 <span class="math inline">\(4.8\times\)</span>–<span class="math inline">\(6.4\times\)</span>，同样是<strong>超多项式</strong>；H<span class="math inline">\(_2\)</span>O<span class="math inline">\(_2\)</span>（不同分子）的 1931 破坏单调性，说明”同族”本身不成立。两组独立证据（WCI 的 <span class="math inline">\(|V|\)</span> 与精确支撑）给同一结论：<strong>“支撑随 <span class="math inline">\(K\)</span> 多项式”在 <span class="math inline">\(K=7\)</span>–<span class="math inline">\(12\)</span> 的 STO-3G 家族上不成立</strong>。</p>
+<hr />
+<h2 id="负控制主图kappa-对照">§3 负控制主图（<span class="math inline">\(\kappa\)</span> 对照）</h2>
+<p><strong>表 3 · 化学精度下的 <span class="math inline">\(\kappa=|V|/{\rm dim}\)</span>（主图：<code>data/kappa_negative_control.png</code>）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">体系</th>
+<th style="text-align: right;"><span class="math inline">\(\kappa\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">强关联模型</td>
+<td style="text-align: left;">Hubbard <span class="math inline">\(L=4\)</span>，<span class="math inline">\(U=0.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(100\%\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">强关联模型</td>
+<td style="text-align: left;">Hubbard <span class="math inline">\(L=6\)</span>，<span class="math inline">\(U=0.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(95.5\%\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">强关联模型</td>
+<td style="text-align: left;">Hubbard <span class="math inline">\(L=4\)</span>，<span class="math inline">\(U=4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(94.4\%\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">强关联模型</td>
+<td style="text-align: left;">Hubbard <span class="math inline">\(L=6\)</span>，<span class="math inline">\(U=4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(87.2\%\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">解离体系</td>
+<td style="text-align: left;">N<span class="math inline">\(_2\)</span> <span class="math inline">\(R=1.1\)</span> Å</td>
+<td style="text-align: right;"><span class="math inline">\(19.6\%\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">解离体系</td>
+<td style="text-align: left;">N<span class="math inline">\(_2\)</span> <span class="math inline">\(R=3.0\)</span> Å</td>
+<td style="text-align: right;"><span class="math inline">\(15.9\%\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">弱关联分子</td>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O</td>
+<td style="text-align: right;"><span class="math inline">\(32.0\%\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">弱关联分子</td>
+<td style="text-align: left;">CH<span class="math inline">\(_4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(13.5\%\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">弱关联分子</td>
+<td style="text-align: left;">NH<span class="math inline">\(_3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10.1\%\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：主图把三类放在同一坐标下——Hubbard 模型 <span class="math inline">\(87\%\)</span>–<span class="math inline">\(100\%\)</span>（压不动），N<span class="math inline">\(_2\)</span> 解离 <span class="math inline">\(16\%\)</span>–<span class="math inline">\(20\%\)</span>（不趋 <span class="math inline">\(1\)</span>），弱关联分子 <span class="math inline">\(10\%\)</span>–<span class="math inline">\(32\%\)</span>。<strong>负控制只对 Hubbard 成立</strong>（<span class="math inline">\(\kappa\to1\)</span>）；N<span class="math inline">\(_2\)</span> 解离的 <span class="math inline">\(\kappa\)</span> 与弱关联分子同量级——这说明”<span class="math inline">\(\kappa\)</span> 由关联强度与行度决定”这一定性判断在分子侧并不强。</p>
+<hr />
+<h2 id="s2-多重度">§4 <span class="math inline">\(S^2\)</span> 多重度</h2>
+<p><strong>表 3 · 前 3 根的 <span class="math inline">\(\langle S^2\rangle\)</span>（稠密对角化）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">体系</th>
+<th style="text-align: right;"><span class="math inline">\(E_0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(E_1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(E_2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O</td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">NH<span class="math inline">\(_3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：基态单态（<span class="math inline">\(S=0\)</span>）、第一激发三重态（<span class="math inline">\(S=1\)</span>），与 pyscf 的 <span class="math inline">\(E_1\)</span> 简并结构一致（Zc054 表 2 的 <span class="math inline">\(E_1=E_2\)</span> 是三重态的分量）。</p>
+<hr />
+<h2 id="记账ci">§5 记账（C／I）</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">基组、几何</td>
+<td style="text-align: left;"><strong>I／初值·边界</strong></td>
+<td style="text-align: left;">STO-3G、平衡结构</td>
+</tr>
+<tr>
+<td style="text-align: left;">MO 积分</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">Zc050 引擎</td>
+</tr>
+<tr>
+<td style="text-align: left;">稀疏 H、Lanczos</td>
+<td style="text-align: left;"><strong>定理／工具</strong></td>
+<td style="text-align: left;">Zc052</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\lvert V\rvert\)</span> 的数值</td>
+<td style="text-align: left;"><strong>测量</strong></td>
+<td style="text-align: left;">表 2</td>
+</tr>
+<tr>
+<td style="text-align: left;">pyscf 参考</td>
+<td style="text-align: left;"><strong>外部判据</strong></td>
+<td style="text-align: left;">不进本库定理</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(\lvert V\rvert\)</span> 的第四点（H<span class="math inline">\(_2\)</span>O<span class="math inline">\(_2\)</span>）未测</strong>：WCI 在 48400 维上的变分空间增长未跑；表 2 只有三点。</li>
+<li><strong>6-31G* 未接</strong>：19 基的积分成本 <span class="math inline">\(\sim10^7\)</span> 次链式调用（小时级），且 FCI 维数 <span class="math inline">\(1.35\times10^8\)</span> 超出稀疏/表——见 Zc055 §3 的 d 引擎（STO-3G+<span class="math inline">\(d\)</span> 已通过）。</li>
+<li><strong>标度律的结论是”时间/内存 ∝ 非零数”</strong>；<span class="math inline">\(\lvert V\rvert\)</span> 的标度律<strong>没有</strong>多项式证据。</li>
+<li><strong>cc-pVDZ/cc-pVTZ 的靶子</strong>（<span class="math inline">\(\sim10^{11}\)</span> 维）不在本实现内。</li>
+</ol>
+<hr />
+<h2 id="两条可推进项的现状数据指针">§6.5 两条可推进项的现状（数据指针）</h2>
+<ol type="1">
+<li><strong>6-31G* 序列的 RHF 层</strong>（pyscf 积分作输入）：H<span class="math inline">\(_2\)</span>O/NH<span class="math inline">\(_3\)</span>/CH<span class="math inline">\(_4\)</span>/C<span class="math inline">\(_2\)</span>H<span class="math inline">\(_6\)</span> 的 <span class="math inline">\(E_{\rm RHF}\)</span> 与基函数数 <span class="math inline">\(19/21/23/42\)</span> 已出（<code>data/rhf_631gs_seq.json</code>：<span class="math inline">\(-76.01052525/-56.18418777/-40.19507355/-78.5776126\)</span>）。 <strong>但</strong> FCI 维数到 <span class="math inline">\(10^8\)</span>–<span class="math inline">\(10^9\)</span>，序列的 FCI/<span class="math inline">\(|V|\)</span> 部分不可行——6-31G* 只能做 RHF 标度，不能做 FCI 标度。</li>
+<li><strong>cc-pVDZ 靶子</strong>：C<span class="math inline">\(_2\)</span>/cc-pVDZ 的 RHF/CCSD(T) 参考已出（28 基：<span class="math inline">\(-75.38690238\)</span>／<span class="math inline">\(-75.73005671\)</span>，<code>data/c2_ccpvdz.json</code>）； 精确 FCI 的 <span class="math inline">\(S_z=0\)</span> 维数 <span class="math inline">\(\sim1.4\times10^{11}\)</span>——超出本实现，预注册只能到 RHF/CCSD(T) 层。</li>
+<li><strong>支撑曲线</strong>（§2.5）：<span class="math inline">\(\epsilon=10^{-4}\)</span> 的支撑 <span class="math inline">\(75/480/2308/1931\)</span>——第二组证据同样否定”多项式”。</li>
+</ol>
+<hr />
+<h2 id="复跑">§7 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero261114</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> /tmp/scaling3.py   <span class="co"># （四点数据，脚本在 /tmp；等价逻辑见 src/fci_scaling2.py）</span></span></code></pre></div>
+<p><strong>核对数</strong>（<code>data/fci_scaling3.json</code>、<code>data/h2o2_sparse.npz</code>）：</p>
+<ul>
+<li>时间：<span class="math inline">\(0.5/8.5/78.7/534.9\)</span> 秒（<span class="math inline">\(K=7/8/9/12\)</span>）。</li>
+<li>内存：<span class="math inline">\(52/158/967/4183\)</span> MB。</li>
+<li><span class="math inline">\(\lvert V\rvert\)</span>：<span class="math inline">\(141/316/2140\)</span>（<span class="math inline">\(K=7/8/9\)</span>）。</li>
+<li><span class="math inline">\(S^2\)</span>：H<span class="math inline">\(_2\)</span>O <span class="math inline">\(0/2/0\)</span>、NH<span class="math inline">\(_3\)</span> <span class="math inline">\(0/2/2\)</span>。</li>
+</ul>
+<p><strong>一句话</strong>：<strong>四点（<span class="math inline">\(K=7/8/9/12\)</span>）的时间/内存随非零数近线性（<span class="math inline">\(\sim1.1\times10^{-5}\)</span> s/非零、内存 4.2 GB 到 <span class="math inline">\(K=12\)</span>）；但 <span class="math inline">\(\lvert V\rvert\)</span> 三点 141→316→2140 的增长不是多项式——“<span class="math inline">\(\lvert V\rvert\)</span> 随 <span class="math inline">\(K\)</span> 多项式”这条红线在本数据下不成立，WCI 的压缩是分子内的常数因子。<span class="math inline">\(S^2\)</span> 给基态单态、第一激发三重态。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc057,
+  title  = {第二梯队读数：四点的物理标度、S$^2$ 多重度、以及 |V| 的增长},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc057},
+  url    = {https://sdoygb.github.io/Zero/Zc057/}
+}</pre></div><div class="nav"><a href="../Zc056/">← Zc056</a><a href="../Zc058/">Zc058 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

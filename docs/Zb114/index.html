@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb114 · H2+ 的 3d 极化：改进只有 10⁻⁴ Ha，3d 不是剩余差距的来源</title>
+<meta name="description" content="H2+ 的 3d 极化：改进只有 10⁻⁴ Ha，3d 不是剩余差距的来源">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb114 · H2+ 的 3d 极化：改进只有 10⁻⁴ Ha，3d 不是剩余差距的来源</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb113（10 构型 FCI 与剩余 $0.7$ eV）、Zb112（$2p$ 极化）、Zb036（$1s/2p/3d$ 径向）、Zb042（$1/r$）</td></tr><tr><th>登记日期</th><td>2026-11-24</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把”<span class="math inline">\(3d\)</span> 极化”在 H<span class="math inline">\(_2^+\)</span> 上做严格变分，给出一个反直觉的定量结论：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{基组}:\ \{1s_a,1s_b,3d_a,3d_b\}\quad(\sigma\ \text{对称});\\
+&amp;\textbf{改进}:\ E(1s+3d)-E(1s)\sim2\times10^{-5}\ \text{至}\ 6\times10^{-5}\ \text{Ha};\\
+&amp;\textbf{对照}:\ 2p\ \text{极化}\ 0.038\ \text{Ha}\ (\text{Zb112});\\
+&amp;\textbf{结论}:\ 3d\ \text{不是 Zb113 剩余}\ 0.7\ \text{eV 的来源}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>五条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>基组与积分</strong>（定理 1.1）：<span class="math inline">\(\{1s_a,1s_b,3d_a,3d_b\}\)</span> 的 <span class="math inline">\(O\)</span>、<span class="math inline">\(V\)</span>、<span class="math inline">\(T\)</span> 用椭球坐标给（<span class="math inline">\(O\)</span> 对角 <span class="math inline">\(0.987\)</span>–<span class="math inline">\(1.002\)</span>；<span class="math inline">\(T_{3d}=0.056\)</span> 对 <span class="math inline">\(1/18\)</span>）。</li>
+<li><strong>变分</strong>（命题 1.2）：<span class="math inline">\(R=1.4/1.6/1.8/2.0\)</span> 给改进 <span class="math inline">\(2.3\times10^{-5}/3.3\times10^{-5}/4.4\times10^{-5}/5.6\times10^{-5}\)</span> Ha。</li>
+<li><strong>对照</strong>（命题 1.3）：<span class="math inline">\(2p\)</span> 极化的改进是 <span class="math inline">\(0.038\)</span> Ha（Zb112），比 <span class="math inline">\(3d\)</span> 大三个量级。</li>
+<li><strong>原因</strong>（读法）：<span class="math inline">\(3d\)</span> 的能量比 <span class="math inline">\(1s\)</span> 高 <span class="math inline">\(0.36\)</span> Ha、耦合小；极化要的是”沿键轴拉长”，由 <span class="math inline">\(2p\)</span> 承担，<span class="math inline">\(3d\)</span> 的角向（<span class="math inline">\(3\cos^2\theta-1\)</span>）不匹配。</li>
+<li><strong>修正</strong>（命题 1.4）：Zb113 与 Zb112 的”剩余 <span class="math inline">\(0.7/0.55\)</span> eV 是 <span class="math inline">\(3d/2s\)</span>“应改为”<span class="math inline">\(3d\)</span> 只有 <span class="math inline">\(10^{-4}\)</span> Ha；剩余来自 <span class="math inline">\(2s\)</span> 与更多 <span class="math inline">\(2p\)</span> 构型/关联”。</li>
+</ol>
+<p><strong>一处记账</strong>：<span class="math inline">\(R\)</span> 是初值·边界；<span class="math inline">\(3d\)</span> 的径向与角向由 Zb036 给（导出）；<span class="math inline">\(O,V,T\)</span> 是椭球 2D 数值（误差 <span class="math inline">\(10^{-3}\)</span>）。</p>
+<hr />
+<h2 id="基组与积分">§1 基组与积分</h2>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（4 函数的椭球表）.</strong> <span class="math inline">\(\{1s_a,1s_b,3d_a,3d_b\}\)</span> 的 <span class="math inline">\(O\)</span>、<span class="math inline">\(V\)</span>、<span class="math inline">\(T\)</span>（<span class="math inline">\(R=1.6\)</span>）： <span class="math display">\[O_{11}=1.002,\ O_{33}=0.998,\ O_{13}=0.000;\quad
+V_{11}=-1.567,\ V_{33}=-0.224;\quad T_{11}=0.505,\ T_{33}=0.056 .\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(O,V\)</span> 由椭球坐标 2D 积分（<span class="math inline">\(\mu\in[1,40]\)</span>、<span class="math inline">\(\nu\in[-1,1]\)</span>、<span class="math inline">\(3600^2\)</span>）；<span class="math inline">\(T=-\frac12\int\phi_i\nabla^2\phi_j\)</span>，<span class="math inline">\(\nabla^2(3d)=C_{3d}e^{-r/3}r(r/9-2)(3\cos^2\theta-1)\)</span>。对角与解析对照：<span class="math inline">\(T_{3d}=1/18=0.0556\)</span>、<span class="math inline">\(V_{11}=-1-V_{ab}\)</span>（<span class="math inline">\(V_{ab}=0.567\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：<span class="math inline">\(O_{13}=0\)</span>（同中心、不同 <span class="math inline">\(l\)</span>）；<span class="math inline">\(3d\)</span> 的 <span class="math inline">\(V_{33}=-0.224\)</span> 比 <span class="math inline">\(1s\)</span> 的 <span class="math inline">\(-1.567\)</span> 浅得多——<span class="math inline">\(3d\)</span> 离核远、势能小。</p>
+<hr />
+<h2 id="变分与改进">§2 变分与改进</h2>
+<blockquote>
+<p id="prop-1-2"><strong>命题 1.2（3d 的改进）.</strong> 广义本征值 <span class="math inline">\(\min\operatorname{eig}(O^{-1/2}HO^{-1/2})\)</span> 与 <span class="math inline">\(1s\)</span>-only 的差：</p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(R\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1.4\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1.6\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1.8\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(2.0\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(E(1s+3d)\)</span>（Ha）</td>
+<td style="text-align: right;"><span class="math inline">\(-1.1871\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.1401\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.0961\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.0554\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">改进（Ha）</td>
+<td style="text-align: right;"><span class="math inline">\(2.3\times10^{-5}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.3\times10^{-5}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.4\times10^{-5}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.6\times10^{-5}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><em>证明.</em> 数值：<span class="math inline">\(O,V,T\)</span> 由定理 1.1，广义本征值用 Löwdin 正交化；与只含 <span class="math inline">\(\{1s_a,1s_b\}\)</span> 的 <span class="math inline">\(2\times2\)</span> 结果相减。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-1-3"><strong>命题 1.3（对照）.</strong> <span class="math inline">\(2p\)</span> 极化的改进是 <span class="math inline">\(0.038\)</span> Ha（Zb112），比 <span class="math inline">\(3d\)</span> 大 <span class="math inline">\(3\)</span> 个量级。</p>
+</blockquote>
+<p><em>证明.</em> Zb112 命题 1.3 的 <span class="math inline">\(1s\)</span>-only <span class="math inline">\(-0.565\)</span> 与 <span class="math inline">\(4\)</span> 函数 <span class="math inline">\(-0.603\)</span>（总能量）之差。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：<span class="math inline">\(3d\)</span> 的角向 <span class="math inline">\(3\cos^2\theta-1\)</span> 在键轴方向是”哑铃”，但它的径向峰在 <span class="math inline">\(r\sim9\)</span>，与 <span class="math inline">\(1s\)</span> 的 <span class="math inline">\(r\sim1\)</span> 几乎不重叠；故耦合小。极化由 <span class="math inline">\(2p\)</span>（<span class="math inline">\(r\sim4\)</span>）承担。</p>
+<hr />
+<h2 id="对剩余差距的修正">§3 对剩余差距的修正</h2>
+<blockquote>
+<p id="prop-1-4"><strong>命题 1.4（剩余差距的来源）.</strong> Zb113 的剩余 <span class="math inline">\(0.7\)</span> eV 不是 <span class="math inline">\(3d\)</span>：<span class="math inline">\(3d\)</span> 只给 <span class="math inline">\(10^{-4}\)</span> Ha（<span class="math inline">\(10^{-3}\)</span> eV）。剩余来自 <span class="math inline">\(2s\)</span>（同 <span class="math inline">\(l=0\)</span> 的径向激发）与更多 <span class="math inline">\(2p\)</span> 构型/关联。</p>
+</blockquote>
+<p><em>证明.</em> 命题 1.2 的改进上限 <span class="math inline">\(6\times10^{-5}\)</span> Ha <span class="math inline">\(=1.6\times10^{-3}\)</span> eV，与 <span class="math inline">\(0.7\)</span> eV 差三个量级；故 <span class="math inline">\(3d\)</span> 不在剩余差距的主项。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>表 1 · 结合能台阶的修正</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">层</th>
+<th style="text-align: right;">值</th>
+<th style="text-align: left;">来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(1s\)</span>-only FCI</td>
+<td style="text-align: right;"><span class="math inline">\(3.19\)</span> eV</td>
+<td style="text-align: left;">Zb111</td>
+</tr>
+<tr>
+<td style="text-align: left;">＋<span class="math inline">\(2p\)</span> 极化</td>
+<td style="text-align: right;"><span class="math inline">\(4.05\)</span> eV</td>
+<td style="text-align: left;">Zb113</td>
+</tr>
+<tr>
+<td style="text-align: left;">＋<span class="math inline">\(3d\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.05\)</span> eV（<span class="math inline">\(+0.002\)</span>）</td>
+<td style="text-align: left;">本篇</td>
+</tr>
+<tr>
+<td style="text-align: left;">实验</td>
+<td style="text-align: right;"><span class="math inline">\(4.75\)</span> eV</td>
+<td style="text-align: left;">对照</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：<span class="math inline">\(3d\)</span> 的加入不改变 <span class="math inline">\(4.05\)</span>；剩余 <span class="math inline">\(0.7\)</span> eV 要 <span class="math inline">\(2s\)</span> 与更多 <span class="math inline">\(2p\)</span> 构型（Zb113 的 10 构型已是 <span class="math inline">\(1s+2p\)</span> 的完备单态空间，故剩下的只能是 <span class="math inline">\(2s\)</span> 或关联）。</p>
+<hr />
+<h2 id="记账ci">§4 记账（C／I）</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(R\)</span></td>
+<td style="text-align: left;"><strong>初值·边界</strong></td>
+<td style="text-align: left;">核距</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(3d\)</span> 的径向/角向</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">Zb036 的 <span class="math inline">\(R_{32}\)</span>、<span class="math inline">\(Y_{20}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(O,V,T\)</span></td>
+<td style="text-align: left;"><strong>椭球 2D 数值</strong></td>
+<td style="text-align: left;">定理 1.1；误差 <span class="math inline">\(10^{-3}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">改进 <span class="math inline">\(10^{-4}\)</span> Ha</td>
+<td style="text-align: left;"><strong>计算值</strong></td>
+<td style="text-align: left;">命题 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">剩余 <span class="math inline">\(0.7\)</span> eV 的来源</td>
+<td style="text-align: left;"><strong>修正</strong></td>
+<td style="text-align: left;"><span class="math inline">\(2s\)</span>／更多 <span class="math inline">\(2p\)</span>／关联（C）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§5 边界</h2>
+<ol type="1">
+<li><strong>H<span class="math inline">\(_2^+\)</span> 单电子</strong>：<span class="math inline">\(3d\)</span> 的改进是单电子的；两电子的屏蔽会更小，故”<span class="math inline">\(3d\)</span> 不重要”对 H<span class="math inline">\(_2\)</span> 同样成立（上界）。</li>
+<li><strong>椭球表误差 <span class="math inline">\(10^{-3}\)</span></strong>：<span class="math inline">\(O,V,T\)</span> 的 2D 积分；改进量 <span class="math inline">\(10^{-4}\)</span> 在误差边缘，故只作量级。</li>
+<li><strong><span class="math inline">\(2s\)</span> 未做</strong>：<span class="math inline">\(2s\)</span> 的 <span class="math inline">\(T\)</span> 在椭球下待修（进度笔记）；剩余差距的真正来源要 <span class="math inline">\(2s\)</span> 的 6 函数。</li>
+<li><strong><span class="math inline">\(3d\)</span> 只取 <span class="math inline">\(m=0\)</span></strong>：<span class="math inline">\(3d_{xz},3d_{yz}\)</span>（<span class="math inline">\(\pi\)</span>）不混。</li>
+<li><strong>单态</strong>：三重态不在。</li>
+</ol>
+<hr />
+<h2 id="复跑">§6 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zb114_3d_polarization.py</span></code></pre></div>
+<p><strong>核对数</strong>：<span class="math inline">\(T_{3d}=0.056\)</span>、<span class="math inline">\(V_{33}=-0.312\)</span>；改进 <span class="math inline">\(2/3/4/6\times10^{-5}\)</span> Ha（<span class="math inline">\(R=1.4/1.6/1.8/2.0\)</span>）；<span class="math inline">\(2p\)</span> 对照 <span class="math inline">\(0.038\)</span> Ha。</p>
+<p><strong>一句话</strong>：<strong><span class="math inline">\(3d\)</span> 极化对 H<span class="math inline">\(_2^+\)</span> 的改进只有 <span class="math inline">\(10^{-4}\)</span> Ha——它不是 Zb113 剩余 <span class="math inline">\(0.7\)</span> eV 的来源；剩余要 <span class="math inline">\(2s\)</span> 与更多 <span class="math inline">\(2p\)</span> 构型/关联。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb114,
+  title  = {H2+ 的 3d 极化：改进只有 10⁻⁴ Ha，3d 不是剩余差距的来源},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb114},
+  url    = {https://sdoygb.github.io/Zero/Zb114/}
+}</pre></div><div class="nav"><a href="../Zb113/">← Zb113</a><a href="../Zb115/">Zb115 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

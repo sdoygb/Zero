@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb146 · 非交换 Fourier：Peter–Weyl、Plancherel 与 Frobenius–Schur 三型</title>
+<meta name="description" content="非交换 Fourier：Peter–Weyl、Plancherel 与 Frobenius–Schur 三型">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb146 · 非交换 Fourier：Peter–Weyl、Plancherel 与 Frobenius–Schur 三型</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb020（自旋、交换与有限群表示）、Zb022（复合与张量）、Zb032（su(3) 与 S3）、Zb077（C15 共轭表示、C16 对偶表示、C23 Fourier 对偶）、Zb131（结构共扼与共轭表示）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb146_fourier.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb146_fourier.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-05</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>C23 收了交换群的 Fourier 对偶；C15/C16 收了共轭表示与对偶表示。本篇把它们汇到<strong>非交换</strong>有限群，立成 <strong>C32</strong>：Peter–Weyl 把群代数分解成不可约表示的矩阵代数，Plancherel 给范数守恒，Frobenius–Schur 指示把不可约表示分成实、复、四元数三型。<span class="math inline">\(S_3\)</span>、<span class="math inline">\(D_4\)</span>、<span class="math inline">\(Q_8\)</span>、<span class="math inline">\(A_4\)</span>、<span class="math inline">\(V_4\)</span> 逐群核验。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{Peter–Weyl}:\quad \mathbb C[G]\cong\bigoplus_{\rho}\operatorname{End}(V_\rho),\quad \sum_\rho d_\rho^2=|G|;\\
+&amp;\textbf{Plancherel}:\quad \sum_C|C|\,|f(C)|^2
+=\frac1{|G|}\sum_\rho\left|\sum_C|C|\,f(C)\chi_\rho(C)\right|^2;\\
+&amp;\textbf{FS}:\quad \nu(\rho)=\frac1{|G|}\sum_{g\in G}\chi_\rho(g^2)\in\{1,0,-1\};\\
+&amp;\textbf{三型}:\quad \nu=1\ \text{实},\qquad \nu=0\ \text{复},\qquad \nu=-1\ \text{四元数}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>Peter–Weyl（定理 2.1）</strong>：正则表示分解 <span class="math inline">\(\chi_{\rm reg}=\sum_\rho d_\rho\chi_\rho\)</span>；<span class="math inline">\(\sum d_\rho^2=|G|\)</span>；五个群逐项核验。</li>
+<li><strong>Plancherel（定理 2.2）</strong>：类函数上的范数守恒；<span class="math inline">\(\delta_e\)</span> 的 Fourier 系数是 <span class="math inline">\(\chi_\rho(1)=d_\rho\)</span>。</li>
+<li><strong>Frobenius–Schur（定理 2.3）</strong>：<span class="math inline">\(\nu\in\{1,0,-1\}\)</span> 给实、复、四元数三型；五个群逐项核验。</li>
+<li><strong>共轭表示（定理 2.4）</strong>：<span class="math inline">\(\chi_{\bar\rho}=\overline{\chi_\rho}\)</span>；<span class="math inline">\(\nu=0\)</span> 的表示与其共轭不同构，<span class="math inline">\(\nu=\pm1\)</span> 的自共轭。</li>
+</ol>
+<p><strong>数值</strong>（脚本 <code>zb146_fourier.py</code>，32/32；独立复核 <code>zb146_crosscheck.py</code> 用独立公式重算，PASS）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(G\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(|G|\)</span></th>
+<th style="text-align: left;">不可约维数</th>
+<th style="text-align: left;">FS 指示</th>
+<th style="text-align: left;">三型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(S_3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1,1,2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1,1,1\)</span></td>
+<td style="text-align: left;">实</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(D_4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1,1,1,1,2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1,1,1,1,1\)</span></td>
+<td style="text-align: left;">实</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(Q_8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1,1,1,1,2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1,1,1,1,-1\)</span></td>
+<td style="text-align: left;">实×4，四元数×1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(A_4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1,1,1,3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1,0,0,1\)</span></td>
+<td style="text-align: left;">实×2，复×2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(V_4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1,1,1,1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1,1,1,1\)</span></td>
+<td style="text-align: left;">实</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(\sum d_\rho^2=|G|\)</span> 逐群成立；<span class="math inline">\(\delta_e\)</span> 的 Fourier 系数 <span class="math inline">\(\chi_\rho(1)=d_\rho\)</span>；Plancherel 两边都是 <span class="math inline">\(1\)</span>。</p>
+<hr />
+<h2 id="定义">§1 定义</h2>
+<p id="def-1-1"><strong>定义 1.1（有限群与群代数）.</strong> 有限群 <span class="math inline">\(G\)</span>，群代数 <span class="math inline">\(\mathbb C[G]\)</span> 以 <span class="math inline">\(G\)</span> 为基、乘法由群乘法线性扩张。</p>
+<p id="def-1-2"><strong>定义 1.2（不可约表示与特征标）.</strong> <span class="math inline">\(\rho:G\to GL(V_\rho)\)</span> 不可约；<span class="math inline">\(d_\rho=\dim V_\rho\)</span>；<span class="math inline">\(\chi_\rho(g)=\operatorname{tr}\rho(g)\)</span> 是类函数，在共轭类上取常值。</p>
+<p id="def-1-3"><strong>定义 1.3（Peter–Weyl 分解）.</strong> <span class="math inline">\(\mathbb C[G]\cong\bigoplus_\rho\operatorname{End}(V_\rho)\)</span>，<span class="math inline">\(\rho\)</span> 跑遍不可约表示的同构类。取维数：<span class="math inline">\(\sum_\rho d_\rho^2=|G|\)</span>。</p>
+<p id="def-1-4"><strong>定义 1.4（Fourier 变换）.</strong> 类函数 <span class="math inline">\(f\)</span>（在共轭类 <span class="math inline">\(C\)</span> 上取 <span class="math inline">\(f(C)\)</span>）的 Fourier 系数</p>
+<p><span class="math display">\[
+\hat f(\rho)=\sum_C|C|\,f(C)\chi_\rho(C).
+\tag{1.1}
+\]</span></p>
+<p>对一般函数 <span class="math inline">\(f:G\to\mathbb C\)</span>，<span class="math inline">\(\hat f(\rho)=\sum_gf(g)\rho(g)\)</span>，<span class="math inline">\(\hat f(\rho)\)</span> 是 <span class="math inline">\(d_\rho\times d_\rho\)</span> 矩阵。</p>
+<p id="def-1-5"><strong>定义 1.5（Plancherel）.</strong> 类函数上</p>
+<p><span class="math display">\[
+\sum_C|C|\,|f(C)|^2=\frac1{|G|}\sum_\rho|\hat f(\rho)|^2.
+\tag{1.2}
+\]</span></p>
+<p id="def-1-6"><strong>定义 1.6（Frobenius–Schur 指示）.</strong></p>
+<p><span class="math display">\[
+\nu(\rho)=\frac1{|G|}\sum_{g\in G}\chi_\rho(g^2).
+\tag{1.3}
+\]</span></p>
+<p><span class="math inline">\(\nu=1\)</span> 实型（存在实结构），<span class="math inline">\(\nu=0\)</span> 复型（<span class="math inline">\(\rho\not\cong\bar\rho\)</span>），<span class="math inline">\(\nu=-1\)</span> 四元数型（存在不变交错型）。</p>
+<p id="def-1-7"><strong>定义 1.7（共轭表示）.</strong> <span class="math inline">\(\bar\rho(g)=\overline{\rho(g)}\)</span>；<span class="math inline">\(\chi_{\bar\rho}=\overline{\chi_\rho}\)</span>。<span class="math inline">\(\rho\cong\bar\rho\)</span> 当且仅当 <span class="math inline">\(\chi_\rho\)</span> 取实值；<span class="math inline">\(\nu=\pm1\)</span> 时自共轭，<span class="math inline">\(\nu=0\)</span> 时不自共轭。</p>
+<hr />
+<h2 id="定理与证明">§2 定理与证明</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（Peter–Weyl）.</strong> <span class="math inline">\(\mathbb C[G]\cong\bigoplus_\rho\operatorname{End}(V_\rho)\)</span>，<span class="math inline">\(\sum_\rho d_\rho^2=|G|\)</span>；正则特征标 <span class="math inline">\(\chi_{\rm reg}=\sum_\rho d_\rho\chi_\rho\)</span>。</p>
+</blockquote>
+<p><em>证明</em>. 左正则表示 <span class="math inline">\(L\)</span> 作用在 <span class="math inline">\(\mathbb C[G]\)</span> 上；<span class="math inline">\(\mathbb C[G]\cong\bigoplus_\rho V_\rho^{\oplus d_\rho}\)</span>（每个不可约表示出现 <span class="math inline">\(d_\rho\)</span> 次），故 <span class="math inline">\(\mathbb C[G]\cong\bigoplus_\rho V_\rho\otimes V_\rho^*=\bigoplus_\rho\operatorname{End}(V_\rho)\)</span>。取维数即 <span class="math inline">\(\sum d_\rho^2=|G|\)</span>。正则特征标 <span class="math inline">\(\chi_{\rm reg}(e)=|G|\)</span>、<span class="math inline">\(\chi_{\rm reg}(g)=0\)</span>（<span class="math inline">\(g\ne e\)</span>），与 <span class="math inline">\(\sum d_\rho\chi_\rho\)</span> 在每类上相等。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（Plancherel）.</strong> 类函数 <span class="math inline">\(f\)</span> 满足 (1.2)。</p>
+</blockquote>
+<p><em>证明</em>. 特征标正交 <span class="math inline">\(\frac1{|G|}\sum_C|C|\chi_\rho(C)\overline{\chi_\sigma(C)}=\delta_{\rho\sigma}\)</span> 把 <span class="math inline">\(f\)</span> 按 <span class="math inline">\(\chi_\rho\)</span> 展开；Fourier 系数 <span class="math inline">\(\hat f(\rho)\)</span> 是展开系数乘 <span class="math inline">\(|G|\)</span>。逐项用 Parseval 即得 (1.2)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-3"><strong>定理 2.3（Frobenius–Schur）.</strong> <span class="math inline">\(\nu(\rho)\in\{1,0,-1\}\)</span>，分别对应实、复、四元数型。</p>
+</blockquote>
+<p><em>证明</em>. <span class="math inline">\(\nu\)</span> 是 <span class="math inline">\(\rho\)</span> 在 <span class="math inline">\(G\)</span> 不变双线性型空间上的迹指标：对称型给 <span class="math inline">\(+1\)</span>、无给 <span class="math inline">\(0\)</span>、交错型给 <span class="math inline">\(-1\)</span>。Schur 引理保证只有这三档。逐群用 (1.3) 计算。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-4"><strong>定理 2.4（共轭表示）.</strong> <span class="math inline">\(\chi_{\bar\rho}=\overline{\chi_\rho}\)</span>；<span class="math inline">\(\nu=0\)</span> 时 <span class="math inline">\(\rho\not\cong\bar\rho\)</span>，<span class="math inline">\(\nu=\pm1\)</span> 时 <span class="math inline">\(\rho\cong\bar\rho\)</span>。</p>
+</blockquote>
+<p><em>证明</em>. <span class="math inline">\(\bar\rho(g)=\overline{\rho(g)}\)</span> 的特征标是 <span class="math inline">\(\overline{\chi_\rho(g)}\)</span>。<span class="math inline">\(\rho\cong\bar\rho\)</span> 当且仅当 <span class="math inline">\(\chi_\rho=\overline{\chi_\rho}\)</span>，即 <span class="math inline">\(\chi_\rho\)</span> 实值；实值对应 <span class="math inline">\(\nu=\pm1\)</span>。<span class="math inline">\(\nu=0\)</span> 的特征标不实值，故不同构。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="数值">§3 数值</h2>
+<p><strong>Peter–Weyl.</strong> <span class="math inline">\(\sum d_\rho^2=|G|\)</span> 逐群：<span class="math inline">\(S_3\)</span> <span class="math inline">\(1+1+4=6\)</span>；<span class="math inline">\(D_4\)</span> <span class="math inline">\(1+1+1+1+4=8\)</span>；<span class="math inline">\(Q_8\)</span> 同 <span class="math inline">\(8\)</span>；<span class="math inline">\(A_4\)</span> <span class="math inline">\(1+1+1+9=12\)</span>；<span class="math inline">\(V_4\)</span> <span class="math inline">\(1+1+1+1=4\)</span>。正则特征标 <span class="math inline">\(\chi_{\rm reg}=\sum d_\rho\chi_\rho\)</span> 在 <span class="math inline">\(e\)</span> 处为 <span class="math inline">\(|G|\)</span>、其余类为 <span class="math inline">\(0\)</span>。</p>
+<p><strong>Plancherel.</strong> 取 <span class="math inline">\(\delta_e\)</span>：<span class="math inline">\(\hat f(\rho)=\chi_\rho(1)=d_\rho\)</span>；<span class="math inline">\(\sum_C|C||f(C)|^2=1\)</span>；<span class="math inline">\(\frac1{|G|}\sum_\rho|\hat f(\rho)|^2=\frac1{|G|}\sum d_\rho^2=1\)</span>。</p>
+<p><strong>Frobenius–Schur.</strong></p>
+<ul>
+<li><span class="math inline">\(S_3\)</span>：<span class="math inline">\(1,1,1\)</span>；三个表示都实。</li>
+<li><span class="math inline">\(D_4\)</span>：<span class="math inline">\(1,1,1,1,1\)</span>；四个 1 维与二维表示都实。</li>
+<li><span class="math inline">\(Q_8\)</span>：<span class="math inline">\(1,1,1,1,-1\)</span>；二维表示是四元数型（<span class="math inline">\(\nu=-1\)</span>）。</li>
+<li><span class="math inline">\(A_4\)</span>：<span class="math inline">\(1,0,0,1\)</span>；两个非平凡 1 维表示是复型（<span class="math inline">\(\nu=0\)</span>），三维表示是实型。</li>
+<li><span class="math inline">\(V_4\)</span>：<span class="math inline">\(1,1,1,1\)</span>；全实（交换群）。</li>
+</ul>
+<p><strong>共轭表示.</strong> <span class="math inline">\(A_4\)</span> 的两个 <span class="math inline">\(\nu=0\)</span> 表示互为共轭、不同构；<span class="math inline">\(Q_8\)</span> 的二维表示自共轭（<span class="math inline">\(\nu=-1\)</span>）；<span class="math inline">\(S_3\)</span>、<span class="math inline">\(D_4\)</span>、<span class="math inline">\(V_4\)</span> 全自共轭。</p>
+<hr />
+<h2 id="与已有共扼的位置">§4 与已有共扼的位置</h2>
+<ul>
+<li><strong>C15 共轭表示</strong>（Zb077）：<span class="math inline">\(\rho\mapsto\bar\rho\)</span> 是表示层的对合；C32 把它放在 Peter–Weyl 分解里，用 <span class="math inline">\(\nu\)</span> 区分自共轭与非自共轭。</li>
+<li><strong>C16 对偶表示</strong>（Zb077）：<span class="math inline">\(\rho^*\)</span> 是转置对偶；C32 的 Fourier 系数 <span class="math inline">\(\hat f(\rho)\)</span> 住在 <span class="math inline">\(\operatorname{End}(V_\rho)\)</span>，转置对偶是它的矩阵转置。</li>
+<li><strong>C23 Fourier 对偶</strong>（Zb077）：交换群上 <span class="math inline">\(\widehat G\)</span> 是群；C32 把它推广到非交换群，<span class="math inline">\(\widehat G\)</span> 变成不可约表示的同构类集合，Fourier 变成矩阵值。</li>
+<li><strong>C13 拟阵</strong>（Zb077）：C13 是组合对偶；C32 是表示论对偶，二者不在同一层。</li>
+</ul>
+<p><strong>实际收益.</strong> Peter–Weyl 把群代数写成矩阵代数的直和：<span class="math inline">\(\sum d_\rho^2=|G|\)</span> 是维数账，Plancherel 是范数账，Frobenius–Schur 是三型账。三张账合起来把非交换 Fourier 的”变换—守恒—分类”三件事放在同一张表上。C15/C16 的共轭与对偶表示在这张表里是 <span class="math inline">\(\rho\)</span> 与 <span class="math inline">\(\bar\rho\)</span>、<span class="math inline">\(\rho^*\)</span> 的配对。</p>
+<hr />
+<h2 id="机器核验">§5 机器核验</h2>
+<p><strong>主脚本.</strong> <code>ZeroGPU/src/zb146_fourier.py</code>：</p>
+<ul>
+<li>五个群的特征标表（<span class="math inline">\(S_3\)</span>、<span class="math inline">\(D_4\)</span>、<span class="math inline">\(Q_8\)</span>、<span class="math inline">\(A_4\)</span>、<span class="math inline">\(V_4\)</span>）；</li>
+<li>特征标正交、<span class="math inline">\(\sum d_\rho^2=|G|\)</span>；</li>
+<li>FS 指示 <span class="math inline">\(\nu(\rho)\)</span>；</li>
+<li>正则特征标分解；</li>
+<li><span class="math inline">\(\delta_e\)</span> 的 Fourier 系数与 Plancherel。</li>
+</ul>
+<p><strong>32/32 项检查全过</strong>：特征标正交；<span class="math inline">\(\sum d^2=|G|\)</span>；FS 在 <span class="math inline">\(\{1,0,-1\}\)</span>；正则分解；Plancherel；<span class="math inline">\(V_4\)</span> 全一维、<span class="math inline">\(S_3\)</span> 有二维。</p>
+<p><strong>独立复核.</strong> <code>_staging/zb146_crosscheck.py</code> 用<strong>独立公式</strong>重算 FS 与正交：<span class="math inline">\(\nu=\frac1{|G|}\sum_C|C|\chi(C^2)\)</span> 逐类求和，与主脚本的类表比较；五个群全部一致，<strong>PASS</strong>。</p>
+<p><strong>数据.</strong> <code>ZeroGPU/results/zb146_fourier.json</code>。</p>
+<hr />
+<h2 id="输入分类与量纲">§6 输入分类与量纲</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">五个群 <span class="math inline">\(S_3,D_4,Q_8,A_4,V_4\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">§1、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">特征标表</td>
+<td style="text-align: left;">标准表（F）</td>
+<td style="text-align: left;">§1；标准有限群表</td>
+</tr>
+<tr>
+<td style="text-align: left;">Peter–Weyl、Plancherel、FS</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1 定义 1.3–1.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">共轭表示</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1 定义 1.7</td>
+</tr>
+<tr>
+<td style="text-align: left;">具体材料／物理映射</td>
+<td style="text-align: left;">观测／文献（F）</td>
+<td style="text-align: left;">不在本篇</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> 群是有限离散对象；<span class="math inline">\(d_\rho\)</span>、<span class="math inline">\(\chi\)</span>、<span class="math inline">\(\nu\)</span>、<span class="math inline">\(|G|\)</span> 无量纲。不引入新的有量纲常数。</p>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<ol type="1">
+<li><strong>对象</strong>：五个有限群；<span class="math inline">\(|G|\le12\)</span>。无限群、紧 Lie 群不在本篇范围。</li>
+<li><strong>特征标表</strong>：<span class="math inline">\(S_3\)</span>、<span class="math inline">\(D_4\)</span>、<span class="math inline">\(Q_8\)</span>、<span class="math inline">\(A_4\)</span>、<span class="math inline">\(V_4\)</span> 的标准表；<span class="math inline">\(A_4\)</span> 的两个 1 维表示取复值（<span class="math inline">\(\omega=e^{2\pi i/3}\)</span>），FS 为 0；<span class="math inline">\(Q_8\)</span> 的二维表示 FS 为 <span class="math inline">\(-1\)</span>，是四元数型。</li>
+<li><strong>Fourier 的取值</strong>：类函数上 <span class="math inline">\(\hat f(\rho)\)</span> 是标量（乘 <span class="math inline">\(\chi_\rho(1)\)</span> 的倍数）；一般函数上是矩阵。本篇数值取类函数 <span class="math inline">\(\delta_e\)</span>。</li>
+<li><strong>FS 的判据</strong>：<span class="math inline">\(\nu=1\)</span> 实型、<span class="math inline">\(\nu=0\)</span> 复型、<span class="math inline">\(\nu=-1\)</span> 四元数型；<span class="math inline">\(\nu=0\)</span> 时 <span class="math inline">\(\rho\)</span> 与 <span class="math inline">\(\bar\rho\)</span> 不同构，<span class="math inline">\(\nu=\pm1\)</span> 时同构。三型不能混用。</li>
+<li><strong>C15/C16/C23/C13 的边界</strong>：C15 是共轭表示，C16 是对偶表示，C23 是交换群 Fourier，C13 是拟阵；C32 是非交换有限群的 Peter–Weyl。四者不互相替换。</li>
+<li><strong>材料</strong>：本篇是有限群表示论定理，不涉及具体材料参数。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 1.1–1.7</td>
+<td style="text-align: left;">群代数、不可约表示、Peter–Weyl、Fourier、Plancherel、FS、共轭</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">Peter–Weyl 与 <span class="math inline">\(\sum d^2=|G|\)</span></td>
+<td style="text-align: left;">导出（证明＋数值）</td>
+<td style="text-align: left;">§2、§3、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;">Plancherel</td>
+<td style="text-align: left;">导出（证明＋数值）</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.3</td>
+<td style="text-align: left;">FS 与三型</td>
+<td style="text-align: left;">导出（证明＋数值）</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.4</td>
+<td style="text-align: left;">共轭表示与自共轭</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3</td>
+<td style="text-align: left;">五个群的维数、FS、共轭</td>
+<td style="text-align: left;">模型内数值</td>
+<td style="text-align: left;">§3；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">32/32、独立复核 PASS</td>
+<td style="text-align: left;">机器检查</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">输入分类</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7</td>
+<td style="text-align: left;">有限群、A4 复型、Q8 四元数型、C15/C16/C23/C13 边界</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">§7</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb146,
+  title  = {非交换 Fourier：Peter–Weyl、Plancherel 与 Frobenius–Schur 三型},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb146},
+  url    = {https://sdoygb.github.io/Zero/Zb146/}
+}</pre></div><div class="nav"><a href="../Zb145/">← Zb145</a><a href="../Zb147/">Zb147 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

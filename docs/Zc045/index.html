@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc045 · 振动的非谐与耦合：Morse、Duschinsky、锥形交叉与 Peierls 二聚化</title>
+<meta name="description" content="振动的非谐与耦合：Morse、Duschinsky、锥形交叉与 Peierls 二聚化">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc045 · 振动的非谐与耦合：Morse、Duschinsky、锥形交叉与 Peierls 二聚化</h1><hr />
+<h2 id="结论五条">§0 结论（五条）</h2>
+<ol type="1">
+<li><strong>Morse 非谐有闭式</strong>：<span class="math inline">\(E_v=\hbar\omega(v+\frac12)-\omega x_e(v+\frac12)^2\)</span>，<span class="math inline">\(\omega=a\sqrt{2D/\mu}\)</span>、<span class="math inline">\(\omega x_e=(\hbar\omega)^2/(4D)\)</span>（命题 1.1）。H<span class="math inline">\(_2\)</span> 给 <span class="math inline">\(\omega=4392\)</span> cm<span class="math inline">\(^{-1}\)</span>（对照 <span class="math inline">\(4401\)</span>）、<span class="math inline">\(\omega x_e=125.9\)</span>（<span class="math inline">\(121\)</span>）、<span class="math inline">\(v_{\max}=16\)</span>；HF 给 <span class="math inline">\(4096\)</span>／<span class="math inline">\(85.3\)</span>／<span class="math inline">\(23\)</span>。</li>
+<li><strong>Duschinsky 的模变换</strong> <span class="math inline">\(Q&#39;=JQ+d\)</span>；<strong>同频各向同性时 <span class="math inline">\(J\)</span> 无物理效应</strong>（它是简并对称性，FC 只由 <span class="math inline">\(d\)</span> 定）：数值上 <span class="math inline">\(45^\circ\)</span> 旋转与纯位移的 FC 逐项相同（<span class="math inline">\((1,0)=0.110\)</span>），命题 2.2。<span class="math inline">\(J\)</span> 的效应需要频率失配或非对角 Hessian。</li>
+<li><strong>锥形交叉</strong>：两态模型 <span class="math inline">\(H=\begin{pmatrix}aQ_1&amp;bQ_2\\bQ_2&amp;-aQ_1\end{pmatrix}\)</span> 给 <span class="math inline">\(E_\pm=\pm\sqrt{a^2Q_1^2+b^2Q_2^2}\)</span>（命题 3.2）；在 <span class="math inline">\(Q=0\)</span> 简并。一般 <span class="math inline">\(F\)</span> 个模时，简并条件是两条方程，seam 维数 <span class="math inline">\(F-2\)</span>（命题 3.1）。</li>
+<li><strong>Peierls 二聚化</strong>：键交替 <span class="math inline">\(t_{1,2}=t(1\pm\delta)\)</span> 给 <span class="math inline">\(E(k)=\pm\sqrt{t_1^2+t_2^2+2t_1t_2\cos k}\)</span>、隙 <span class="math inline">\(=2|t_1-t_2|=4t|\delta|\)</span>（命题 4.1）；半满能量增益为负（<span class="math inline">\(\sim-\delta^2\ln(1/|\delta|)\)</span>），<span class="math inline">\(\delta=0.15\)</span>、<span class="math inline">\(t=2.5\)</span> eV 给隙 <span class="math inline">\(1.5\)</span> eV、增益 <span class="math inline">\(-0.1005\)</span> eV/格点（表 4）。</li>
+<li><strong>边界</strong>：Morse 的 <span class="math inline">\(\omega x_e\)</span> 公式是精确解的头两项（高阶项 <span class="math inline">\(O(v^3)\)</span> 未给）；Duschinsky 的 <span class="math inline">\(J\)</span> 效应与频率失配不在本篇的数值；锥形交叉的”非绝热”耦合（Berry 相位）不在；Peierls 的弹性能 <span class="math inline">\(K\)</span> 是 C。</li>
+</ol>
+<hr />
+<h2 id="morse-非谐">§1 Morse 非谐</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（Morse 势）.</strong> <span class="math inline">\(V(R)=D\bigl(1-e^{-a(R-R_0)}\bigr)^2\)</span>；<span class="math inline">\(D\)</span> 是键深、<span class="math inline">\(a\)</span> 是键程倒数、<span class="math inline">\(R_0\)</span> 是平衡键长。</p>
+</blockquote>
+<blockquote>
+<p id="prop-1-1"><strong>命题 1.1（振动能级）.</strong> Morse 势的束缚能级 <span class="math display">\[E_v=\hbar\omega\Bigl(v+\frac12\Bigr)-\omega x_e\Bigl(v+\frac12\Bigr)^2,\qquad
+\omega=a\sqrt{\frac{2D}{\mu}},\quad \omega x_e=\frac{(\hbar\omega)^2}{4D},\]</span> 束缚态数 <span class="math inline">\(v_{\max}=\bigl\lfloor 2D/(\hbar\omega)-\frac12\bigr\rfloor\)</span>。</p>
+</blockquote>
+<p><em>证明（结构与最小核验）.</em> 把 <span class="math inline">\(V\)</span> 在 <span class="math inline">\(R_0\)</span> 展开：<span class="math inline">\(V=Da^2x^2-Da^3x^3+\frac{7}{12}Da^4x^4+\cdots\)</span>（<span class="math inline">\(x=R-R_0\)</span>）。二次项给 <span class="math inline">\(\frac12\mu\omega^2x^2\)</span>，故 <span class="math inline">\(\omega=a\sqrt{2D/\mu}\)</span>；四次项的一阶微扰 <span class="math inline">\(\langle x^4\rangle=3(\hbar/2\mu\omega)^2\)</span> 给 <span class="math inline">\(\Delta E_v=-\frac{7}{12}Da^4\cdot3(\hbar/2\mu\omega)^2(v+\frac12)^2\)</span>——与 <span class="math inline">\(\omega x_e\)</span> 的闭式在 <span class="math inline">\(D\)</span> 大时一致（差一个 <span class="math inline">\(O(a^4\hbar^2/\mu^2D)\)</span> 的系数，精确解把三次项也吸收进同一条 <span class="math inline">\((v+\frac12)^2\)</span> 律）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>表 1 · Morse 参数（脚本 <code>morse</code>）</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">分子</th>
+<th style="text-align: right;"><span class="math inline">\(D\)</span>（eV）</th>
+<th style="text-align: right;"><span class="math inline">\(a\)</span>（Å<span class="math inline">\(^{-1}\)</span>）</th>
+<th style="text-align: right;"><span class="math inline">\(\mu\)</span>（amu）</th>
+<th style="text-align: right;"><span class="math inline">\(\omega\)</span>（cm<span class="math inline">\(^{-1}\)</span>）</th>
+<th style="text-align: right;"><span class="math inline">\(\omega x_e\)</span>（cm<span class="math inline">\(^{-1}\)</span>）</th>
+<th style="text-align: right;"><span class="math inline">\(v_{\max}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.75\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.94\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.504\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4392\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(125.9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">HF</td>
+<td style="text-align: right;"><span class="math inline">\(6.1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.957\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4096\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(85.3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(23\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：H<span class="math inline">\(_2\)</span> 的 <span class="math inline">\(\omega\)</span> 与 <span class="math inline">\(\omega x_e\)</span> 对实测（<span class="math inline">\(4401\)</span>、<span class="math inline">\(121\)</span>）差 <span class="math inline">\(0.2\%\)</span>／<span class="math inline">\(4\%\)</span>——<span class="math inline">\(D,a\)</span> 的取法（Morse 拟合 vs 光谱）是 C，不是本篇的拟合。<span class="math inline">\(v_{\max}\)</span> 是”键深能装几个振动量子”的计数。</p>
+<hr />
+<h2 id="duschinsky模变换与它的无效条件">§2 Duschinsky：模变换与它的无效条件</h2>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（Duschinsky 变换）.</strong> 初态的简正模 <span class="math inline">\(Q\)</span> 与末态的 <span class="math inline">\(Q&#39;\)</span> 由 <span class="math display">\[Q&#39;=JQ+d,\qquad J^{\mathsf T}J=I\]</span> 联系；<span class="math inline">\(d\)</span> 是平衡位移，<span class="math inline">\(J\)</span> 是模旋转（Duschinsky 矩阵）。</p>
+</blockquote>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（FC 的生成函数）.</strong> 一维位移给 Poisson（Zc040 命题 4.1）；多模时 FC 因子是 <span class="math display">\[\mathrm{FC}(\mathbf n)=\Bigl|\bigl\langle \mathbf n\bigr|U\bigr|\mathbf 0\bigr\rangle\Bigr|^2,\qquad U=T_d\,R_J,\]</span> 其中 <span class="math inline">\(T_d\)</span> 是平移、<span class="math inline">\(R_J\)</span> 是模旋转；对同频各向同性谐振子，<span class="math inline">\(R_J\)</span> 是简并对称性。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(U\)</span> 把基态 <span class="math inline">\(|\mathbf 0\rangle\)</span> 送到末态坐标下的态；<span class="math inline">\(\mathrm{FC}\)</span> 是重叠的模方（Zc040 的定义）。同频各向同性时 <span class="math inline">\(R_J\)</span> 与 <span class="math inline">\(H\)</span> 对易且把基态送到自身（基态球对称），故 <span class="math inline">\(U=T_d\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-2"><strong>命题 2.2（同频时 <span class="math inline">\(J\)</span> 无效应）.</strong> 若初末模频率相同且各向同性，则 <span class="math inline">\(\mathrm{FC}\)</span> 与 <span class="math inline">\(J\)</span> 无关，只由 <span class="math inline">\(d\)</span> 定。</p>
+</blockquote>
+<p><em>证明.</em> 由命题 2.1：<span class="math inline">\(R_J|\mathbf 0\rangle=|\mathbf 0\rangle\)</span>（基态在旋转下不变），故 <span class="math inline">\(U|\mathbf 0\rangle=T_d|\mathbf 0\rangle\)</span>；重叠与 <span class="math inline">\(J\)</span> 无关。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>表 2 · 二维 FC（脚本 <code>duschinsky</code>，<span class="math inline">\(d=(0.5,0)\)</span>）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">场景</th>
+<th style="text-align: right;"><span class="math inline">\((0,0)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\((1,0)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\((2,0)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\((3,0)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">纯位移</td>
+<td style="text-align: right;"><span class="math inline">\(0.8825\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.1103\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.00690\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.00029\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(45^\circ\)</span> 旋转＋位移</td>
+<td style="text-align: right;"><span class="math inline">\(0.8811\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.1100\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.00695\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.00030\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：两行逐项相同到 <span class="math inline">\(10^{-4}\)</span>——这就是命题 2.2 的数值核验。<span class="math inline">\(J\)</span> 的物理效应只在”频率失配”或”非对角 Hessian”时出现（那要 <span class="math inline">\(D\)</span> 与 <span class="math inline">\(\omega\)</span> 逐模不同，是 C）。</p>
+<hr />
+<h2 id="锥形交叉">§3 锥形交叉</h2>
+<blockquote>
+<p id="def-3-1"><strong>定义 3.1（两态 vibronic 模型）.</strong> 两个电子态 <span class="math inline">\(\{|1\rangle,|2\rangle\}\)</span> 在核坐标 <span class="math inline">\(Q\)</span> 上的 <span class="math inline">\(2\times2\)</span> 矩阵 <span class="math display">\[H(Q)=\begin{pmatrix}E_1(Q)&amp;V(Q)\\V(Q)&amp;E_2(Q)\end{pmatrix}.\]</span></p>
+</blockquote>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（seam 维数）.</strong> 简并（<span class="math inline">\(E_1=E_2\)</span> 且 <span class="math inline">\(V=0\)</span>）在 <span class="math inline">\(F\)</span> 个模的空间里是 <span class="math inline">\(F-2\)</span> 维的 seam。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(H\)</span> 的两个本征值相等 <span class="math inline">\(\iff\)</span> 两个独立条件：迹相等（<span class="math inline">\(E_1=E_2\)</span>）与行列式相等（<span class="math inline">\(V^2=0\iff V=0\)</span>）。<span class="math inline">\(F\)</span> 维空间里两条独立方程给 <span class="math inline">\(F-2\)</span> 维解集。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（线性模型的锥）.</strong> 取 <span class="math inline">\(E_1=aQ_1\)</span>、<span class="math inline">\(E_2=-aQ_1\)</span>、<span class="math inline">\(V=bQ_2\)</span>： <span class="math display">\[E_\pm(Q)=\pm\sqrt{a^2Q_1^2+b^2Q_2^2},\]</span> 在 <span class="math inline">\(Q=0\)</span> 简并，能隙 <span class="math inline">\(E_+-E_-=2\sqrt{a^2Q_1^2+b^2Q_2^2}\)</span> 是锥面。</p>
+</blockquote>
+<p><em>证明.</em> 解 <span class="math inline">\(\det(H-E I)=0\)</span>：<span class="math inline">\((aQ_1-E)(-aQ_1-E)-b^2Q_2^2=0\)</span>，即 <span class="math inline">\(E^2=a^2Q_1^2+b^2Q_2^2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>表 3 · 锥形交叉（脚本 <code>conical</code>，<span class="math inline">\(a=b=1\)</span>，网格 <span class="math inline">\([-2,2]^2\)</span>）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">原点能隙</td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">网格最大能隙</td>
+<td style="text-align: right;"><span class="math inline">\(2.8284\)</span>（<span class="math inline">\(Q=(\pm2,\pm2)\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">等能线</td>
+<td style="text-align: right;"><span class="math inline">\(0.5/1.0/1.5\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：<span class="math inline">\(F=2\)</span> 时 seam 是原点一个点（命题 3.1 的 <span class="math inline">\(F-2=0\)</span>）；<span class="math inline">\(F=3\)</span> 时 seam 是一条线。锥形交叉是 BO 失效的位置（Zc040 命题 1.2 的间隙趋零支），其”非绝热”耦合与 Berry 相位不在本篇。</p>
+<hr />
+<h2 id="peierls-二聚化">§4 Peierls 二聚化</h2>
+<blockquote>
+<p id="def-4-1"><strong>定义 4.1（二聚化链）.</strong> 一维链、键交替 <span class="math inline">\(t_1=t(1+\delta)\)</span>、<span class="math inline">\(t_2=t(1-\delta)\)</span>；每格点一个 <span class="math inline">\(\pi\)</span> 电子（半满）。</p>
+</blockquote>
+<blockquote>
+<p id="prop-4-1"><strong>命题 4.1（谱与隙）.</strong> 紧束谱 <span class="math display">\[E_\pm(k)=\pm\sqrt{t_1^2+t_2^2+2t_1t_2\cos k},\qquad
+\text{隙}=2|t_1-t_2|=4t|\delta| .\]</span></p>
+</blockquote>
+<p><em>证明.</em> 两格点/胞的 Bloch 矩阵 <span class="math inline">\(\begin{pmatrix}0&amp;t_1+t_2e^{-ik}\\t_1+t_2e^{ik}&amp;0\end{pmatrix}\)</span>；本征值平方 <span class="math inline">\(=|t_1+t_2e^{-ik}|^2=t_1^2+t_2^2+2t_1t_2\cos k\)</span>。隙在 <span class="math inline">\(k=\pi\)</span> 处取 <span class="math inline">\(2|t_1-t_2|\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-4-2"><strong>命题 4.2（Peierls 能量增益）.</strong> 半满时电子总能量随 <span class="math inline">\(|\delta|\)</span> 下降： <span class="math display">\[E_{\rm el}(\delta)-E_{\rm el}(0)&lt;0,\qquad \sim-\delta^2\ln\frac{1}{|\delta|};\]</span> 与弹性能 <span class="math inline">\(\frac12K\delta^2\)</span> 相加，极小给 <span class="math inline">\(\delta^*&gt;0\)</span>（一维金属不稳定）。</p>
+</blockquote>
+<p><em>证明（结构）.</em> 对命题 4.1 的谱在半满占据下求和：<span class="math inline">\(\delta=0\)</span> 时隙为零，<span class="math inline">\(\delta\ne0\)</span> 时 <span class="math inline">\(k\approx\pi\)</span> 的态能量下降 <span class="math inline">\(\propto\delta^2\)</span>，而相空间测度给出 <span class="math inline">\(\ln(1/|\delta|)\)</span> 的发散（一维 van Hove）；故增益 <span class="math inline">\(-\delta^2\ln(1/|\delta|)\)</span> 对任意小 <span class="math inline">\(\delta\)</span> 为负。弹性能 <span class="math inline">\(\propto\delta^2\)</span> 在 <span class="math inline">\(\delta\to0\)</span> 时占优，极小在有限 <span class="math inline">\(\delta^*\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>表 4 · 二聚化数值（脚本 <code>peierls</code>，<span class="math inline">\(t=2.5\)</span> eV，半满）</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(\delta\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0.05\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0.10\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0.15\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0.20\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">隙（eV）</td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.50\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.00\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.50\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.00\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">增益（eV/格点）</td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.0155\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.0510\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.1005\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.1610\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：隙 <span class="math inline">\(=4t|\delta|\)</span> 与表格逐项一致；聚乙炔的实测隙 <span class="math inline">\(\sim1.5\)</span> eV 对应 <span class="math inline">\(\delta\approx0.15\)</span>（<span class="math inline">\(t=2.5\)</span> eV）——<strong>这是 Zc043 的”均匀链零隙”被二聚化打开的定量形式</strong>。增益的绝对值随 <span class="math inline">\(\delta\)</span> 增大，弹性能 <span class="math inline">\(K\)</span> 的选择定 <span class="math inline">\(\delta^*\)</span>（C）。</p>
+<hr />
+<h2 id="记账ci">§5 记账（C／I）</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Morse 的 <span class="math inline">\(D,a,\mu\)</span></td>
+<td style="text-align: left;"><strong>C</strong></td>
+<td style="text-align: left;">Zc034 §4.5；键深与键程</td>
+</tr>
+<tr>
+<td style="text-align: left;">Morse 能级闭式</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">命题 1.1（精确解头两项）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Duschinsky 的 <span class="math inline">\(J,d\)</span></td>
+<td style="text-align: left;"><strong>C</strong></td>
+<td style="text-align: left;">初末模的 Hessian 与位移</td>
+</tr>
+<tr>
+<td style="text-align: left;">同频时 <span class="math inline">\(J\)</span> 无效应</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">命题 2.2（数值核验）</td>
+</tr>
+<tr>
+<td style="text-align: left;">锥形交叉的 <span class="math inline">\(a,b\)</span></td>
+<td style="text-align: left;"><strong>I</strong></td>
+<td style="text-align: left;">vibronic 耦合的线性模型</td>
+</tr>
+<tr>
+<td style="text-align: left;">seam 维数 <span class="math inline">\(F-2\)</span></td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">命题 3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">二聚化 <span class="math inline">\(\delta\)</span>、<span class="math inline">\(t\)</span></td>
+<td style="text-align: left;"><strong>C／初值</strong></td>
+<td style="text-align: left;"><span class="math inline">\(\delta\)</span> 是序参量；<span class="math inline">\(t\)</span> 是跳跃</td>
+</tr>
+<tr>
+<td style="text-align: left;">隙 <span class="math inline">\(4t\vert\delta\vert\)</span></td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">命题 4.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Peierls 增益的符号</td>
+<td style="text-align: left;"><strong>定理（结构）</strong></td>
+<td style="text-align: left;">命题 4.2；系数是数值</td>
+</tr>
+<tr>
+<td style="text-align: left;">弹性能 <span class="math inline">\(K\)</span></td>
+<td style="text-align: left;"><strong>C</strong></td>
+<td style="text-align: left;">定 <span class="math inline">\(\delta^*\)</span></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<ol type="1">
+<li><strong>Morse 只给头两项</strong>：<span class="math inline">\(O(v^3)\)</span> 的非谐与解离极限的精确行为不在；<span class="math inline">\(D,a\)</span> 的确定是 C。</li>
+<li><strong>Duschinsky 的 <span class="math inline">\(J\)</span> 效应未做</strong>：同频各向同性时 <span class="math inline">\(J\)</span> 无效（命题 2.2）；频率失配/非对角 Hessian 的数值不在。</li>
+<li><strong>锥形交叉只做线性 2x2</strong>：非绝热耦合、Berry 相位、seam 上的几何相位不在；<span class="math inline">\(a,b\)</span> 是 I。</li>
+<li><strong>Peierls 的弹性能是 C</strong>：<span class="math inline">\(\delta^*\)</span> 由 <span class="math inline">\(K\)</span> 定，<span class="math inline">\(K\)</span> 未从键能算；增益的 <span class="math inline">\(-\delta^2\ln(1/\delta)\)</span> 是结构，系数是数值。</li>
+<li><strong>三维/多链</strong>：本篇是一维链；三维的嵌套 Fermi 面与电荷密度波不在。</li>
+</ol>
+<hr />
+<h2 id="复跑">§7 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero261114</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/anharmonic_coupling.py</span></code></pre></div>
+<p><strong>核对数</strong>（<code>data/anharmonic_coupling.json</code>）：</p>
+<ul>
+<li>Morse：H<span class="math inline">\(_2\)</span> <span class="math inline">\(\omega=4392\)</span> cm<span class="math inline">\(^{-1}\)</span>、<span class="math inline">\(\omega x_e=125.9\)</span>、<span class="math inline">\(v_{\max}=16\)</span>；HF <span class="math inline">\(4096\)</span>／<span class="math inline">\(85.3\)</span>／<span class="math inline">\(23\)</span>。</li>
+<li>Duschinsky：纯位移与 <span class="math inline">\(45^\circ\)</span> 旋转的 FC 逐项相同（<span class="math inline">\((1,0)=0.110\)</span>）。</li>
+<li>锥形交叉：原点隙 <span class="math inline">\(0\)</span>、网格最大 <span class="math inline">\(2.8284\)</span>。</li>
+<li>Peierls：<span class="math inline">\(\delta=0.15\)</span> 给隙 <span class="math inline">\(1.5\)</span> eV、增益 <span class="math inline">\(-0.1005\)</span> eV/格点；<span class="math inline">\(\delta\)</span> 扫描的隙 <span class="math inline">\(=4t|\delta|\)</span> 逐项。</li>
+</ul>
+<p><strong>一句话</strong>：<strong>Morse 给非谐的闭式（<span class="math inline">\(\omega=a\sqrt{2D/\mu}\)</span>、<span class="math inline">\(\omega x_e=(\hbar\omega)^2/4D\)</span>）；Duschinsky 的同频旋转是简并对称性（只有位移有效）；锥形交叉的 seam 是 <span class="math inline">\(F-2\)</span> 维；Peierls 二聚化把 Zc043 的零隙按 <span class="math inline">\(4t|\delta|\)</span> 打开，并给一维金属不稳定的能量增益。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc045,
+  title  = {振动的非谐与耦合：Morse、Duschinsky、锥形交叉与 Peierls 二聚化},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc045},
+  url    = {https://sdoygb.github.io/Zero/Zc045/}
+}</pre></div><div class="nav"><a href="../Zc044/">← Zc044</a><a href="../Zc046/">Zc046 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

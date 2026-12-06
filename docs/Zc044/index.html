@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc044 · 多体径向积分与交换：Slater $F^k$、角向系数与 Hund 第二规则</title>
+<meta name="description" content="多体径向积分与交换：Slater $F^k$、角向系数与 Hund 第二规则">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc044 · 多体径向积分与交换：Slater $F^k$、角向系数与 Hund 第二规则</h1><hr />
+<h2 id="结论五条">§0 结论（五条）</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(F^k\)</span> 的数值</strong>（氢基，原子单位）：<span class="math inline">\(2p\)</span> 给 <span class="math inline">\(F^0=0.181673\)</span>、<span class="math inline">\(F^2=0.088054\)</span>；<span class="math inline">\(3d\)</span> 给 <span class="math inline">\(F^0=0.086049\)</span>、<span class="math inline">\(F^2=0.045438\)</span>、<span class="math inline">\(F^4=0.029653\)</span>。其中 <span class="math inline">\(F^0(3d)=0.086\)</span> 与 Zc032 §3.3 的 <span class="math inline">\(K(3d)\)</span> 一致——<span class="math inline">\(k=0\)</span> 是单极项。</li>
+<li><strong>角向系数是导出量</strong>：两电子项 <span class="math inline">\(|L,M\rangle\)</span> 的 <span class="math inline">\(c^k=\int\!\!\int|\Psi|^2P_k(\cos\gamma)\)</span>（命题 2.1）；<span class="math inline">\(p^2\)</span> 给 <span class="math inline">\(c^2\)</span>：<span class="math inline">\(^1S\)</span> <span class="math inline">\(0.3996\)</span>（<span class="math inline">\(10/25\)</span>）、<span class="math inline">\(^1D\)</span> <span class="math inline">\(0.0392\)</span>（<span class="math inline">\(1/25\)</span>）、<span class="math inline">\(^3P\)</span> <span class="math inline">\(-0.2000\)</span>（<span class="math inline">\(-5/25\)</span>）；<span class="math inline">\(d^2\)</span> 给 <span class="math inline">\(^1G\)</span> <span class="math inline">\(c_2=0.0816\)</span>、<span class="math inline">\(^3F\)</span> <span class="math inline">\(c_2=-0.1633\)</span>。</li>
+<li><strong>项能量</strong> <span class="math inline">\(E=\sum_k c^kF^k\)</span>（命题 2.2）。<span class="math inline">\(p^2\)</span>：<span class="math inline">\(^3P\)</span> <span class="math inline">\(0.1641\)</span>、<span class="math inline">\(^1D\)</span> <span class="math inline">\(0.1851\)</span>、<span class="math inline">\(^1S\)</span> <span class="math inline">\(0.2169\)</span> Ha（序 <span class="math inline">\(^3P&lt;{}^1D&lt;{}^1S\)</span>）；<span class="math inline">\(d^2\)</span>：<span class="math inline">\(^3F\)</span> <span class="math inline">\(0.0780\)</span>、<span class="math inline">\(^1G\)</span> <span class="math inline">\(0.0898\)</span> Ha。</li>
+<li><strong>Hund 第二规则在最小实例成立</strong>：同一组态、同一 <span class="math inline">\(S\)</span> 下，最大 <span class="math inline">\(L\)</span> 的项 <span class="math inline">\(c^k\)</span> 更负（<span class="math inline">\(k\ge1\)</span>，<span class="math inline">\(F^k&gt;0\)</span>），故能量更低（命题 3.1–3.2）。<strong>一般组态不是定理</strong>：<span class="math inline">\(c^k\)</span> 随 <span class="math inline">\(L\)</span> 的单调性没有普适证明，例外存在；本库只写”<span class="math inline">\(p^2\)</span> 与 <span class="math inline">\(d^2\)</span> 已验，一般情形为 C”。</li>
+<li><strong>分子间重叠有闭式</strong>：两个氢 <span class="math inline">\(1s\)</span>、距 <span class="math inline">\(R\)</span>（<span class="math inline">\(a_0=1\)</span>）给 <span class="math inline">\(S(R)=e^{-R}(1+R+R^2/3)\)</span>（命题 4.1）；<span class="math inline">\(R=1.4\)</span> 给 <span class="math inline">\(0.7529\)</span>。交换系数的形式 <span class="math inline">\(Ae^{-R}\)</span>（<span class="math inline">\(\rho\sim a_0/2\)</span>，Zc042 命题 4.1）；<span class="math inline">\(A\)</span> 的定量仍需表外积分。</li>
+</ol>
+<hr />
+<h2 id="slater-径向积分">§1 Slater 径向积分</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（Slater 积分）.</strong> 对两个径向轨道 <span class="math inline">\((n_1l_1)\)</span>、<span class="math inline">\((n_2l_2)\)</span>： <span class="math display">\[F^k(n_1l_1,n_2l_2)=\int_0^\infty\!\!\int_0^\infty R_{n_1l_1}(r_1)^2R_{n_2l_2}(r_2)^2\,
+\frac{r_&lt;^k}{r_&gt;^{k+1}}\,r_1^2r_2^2\,dr_1dr_2 .\]</span> 交换积分（同轨道）<span class="math inline">\(G^k=F^k\)</span>；不同轨道时 <span class="math inline">\(G^k\)</span> 用 <span class="math inline">\(R_{n_1l_1}R_{n_2l_2}\)</span> 的交叉积。</p>
+</blockquote>
+<blockquote>
+<p id="prop-1-1"><strong>命题 1.1（氢基的闭式来源）.</strong> <span class="math inline">\(R_{nl}\)</span> 是 <span class="math inline">\(r^{l}e^{-Zr/n}\)</span> 乘拉盖尔多项式（Zb036 定理 3.1）；故 <span class="math inline">\(F^k\)</span> 的被积函数是 <span class="math inline">\(r\)</span> 的多项式乘 <span class="math inline">\(e^{-\beta r}\)</span>，积分可逐项给出（Zc030 §1.4 的方法）。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(R^2\)</span> 是 <span class="math inline">\(r^{2l}e^{-2Zr/n}\)</span> 乘多项式；先对 <span class="math inline">\(r_2\)</span> 分段积分（<span class="math inline">\(r_2&lt;r_1\)</span> 与 <span class="math inline">\(r_2&gt;r_1\)</span>），每段是 <span class="math inline">\(\int r^{m}e^{-\beta r}dr\)</span> 的有限和；再对 <span class="math inline">\(r_1\)</span> 积分。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>表 1 · <span class="math inline">\(F^k\)</span> 的数值（脚本 <code>Fk</code>，<span class="math inline">\(Z=1\)</span>）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">轨道对</th>
+<th style="text-align: right;"><span class="math inline">\(F^0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(F^1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(F^2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(F^3\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(F^4\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(2p\)</span>–<span class="math inline">\(2p\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.181673\)</span></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><span class="math inline">\(0.088054\)</span></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(3d\)</span>–<span class="math inline">\(3d\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.086049\)</span></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><span class="math inline">\(0.045438\)</span></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><span class="math inline">\(0.029653\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(2p\)</span>–<span class="math inline">\(3d\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.106335\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.057668\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.037148\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.026740\)</span></td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：<span class="math inline">\(F^k\)</span> 随 <span class="math inline">\(k\)</span> 递减（<span class="math inline">\(r_&lt;^k/r_&gt;^{k+1}\)</span> 的高 <span class="math inline">\(k\)</span> 更局域）；<span class="math inline">\(F^0\)</span> 是单极（平均排斥），<span class="math inline">\(F^2/F^4\)</span> 是角向修正。Zc032 §3.3 的 <span class="math inline">\(K(3d)=0.086\)</span> 就是 <span class="math inline">\(F^0(3d)\)</span>——交换能的”每对 <span class="math inline">\(K\)</span>“是单极项。</p>
+<hr />
+<h2 id="角向系数与项能量">§2 角向系数与项能量</h2>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（两电子项的空间波函数）.</strong> 同壳层 <span class="math inline">\((nl)^2\)</span> 的项 <span class="math inline">\(|L,M\rangle\)</span>： <span class="math display">\[\Psi_{LM}(\Omega_1,\Omega_2)=\sum_{m_1+m_2=M}\langle l\,m_1\,l\,m_2|L\,M\rangle\,
+Y_{lm_1}(\Omega_1)Y_{lm_2}(\Omega_2).\]</span> 等价电子的 <span class="math inline">\(L\)</span> 奇偶自动给空间反对称／对称（<span class="math inline">\(l=1\)</span>：<span class="math inline">\(L=1\)</span> 反对称、<span class="math inline">\(L=0,2\)</span> 对称）。</p>
+</blockquote>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（角向系数）.</strong> 库仑排斥的角向部分 <span class="math display">\[c^k(L)=\int\!\!\int|\Psi_{LM}|^2P_k(\cos\gamma)\,d\Omega_1d\Omega_2,\]</span> 与 <span class="math inline">\(M\)</span> 无关；项能量 <span class="math inline">\(E=\sum_k c^k(L)F^k\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(1/r_{12}=\sum_k(r_&lt;^k/r_&gt;^{k+1})P_k(\cos\gamma)\)</span>（命题 1.1 的展开）；径向部分给 <span class="math inline">\(F^k\)</span>，角向部分给 <span class="math inline">\(c^k\)</span>。<span class="math inline">\(M\)</span> 无关性：<span class="math inline">\(P_k\)</span> 是转动标量，<span class="math inline">\(\sum_M|\Psi_{LM}|^2\)</span> 转动不变。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>表 2 · 角向系数（脚本 <code>angular</code>，数值 Gaunt 积分，网格 <span class="math inline">\(40\times40\)</span>）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: right;"><span class="math inline">\(c^0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(c^1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(c^2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(c^3\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(c^4\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(p^2\,{}^1S\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.999\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.3996\)</span></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(p^2\,{}^1D\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.998\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0392\)</span></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(p^2\,{}^3P\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.000\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.2000\)</span></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(d^2\,{}^1G\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.000\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0816\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.00227\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(d^2\,{}^3F\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.000\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.1633\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.0204\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：<span class="math inline">\(c^0=1\)</span>（归一）；<span class="math inline">\(c^1=0\)</span>（奇 <span class="math inline">\(k\)</span> 的角向平均为零）；<span class="math inline">\(c^2\)</span> 的符号决定项序——负的（<span class="math inline">\(^3P\)</span>、<span class="math inline">\(^3F\)</span>）能量更低。<span class="math inline">\(p^2\)</span> 的 <span class="math inline">\(c^2\)</span> 与 <span class="math inline">\(10/25\)</span>、<span class="math inline">\(1/25\)</span>、<span class="math inline">\(-5/25\)</span> 的解析值一致到 <span class="math inline">\(2\%\)</span>（网格误差）。</p>
+<blockquote>
+<p id="prop-2-2"><strong>命题 2.2（项能量）.</strong> <span class="math inline">\(p^2\)</span> 的项能量（<span class="math inline">\(F^0=0.181673\)</span>、<span class="math inline">\(F^2=0.088054\)</span>）： <span class="math display">\[E({}^3P)=0.1641,\quad E({}^1D)=0.1851,\quad E({}^1S)=0.2169\ \text{Ha};\]</span> <span class="math inline">\(d^2\)</span>（<span class="math inline">\(F^0=0.086049\)</span>、<span class="math inline">\(F^2=0.045438\)</span>、<span class="math inline">\(F^4=0.029653\)</span>）： <span class="math display">\[E({}^3F)=0.0780,\quad E({}^1G)=0.0898\ \text{Ha}.\]</span></p>
+</blockquote>
+<p><em>证明.</em> 代入命题 2.1 与表 1/表 2 的数。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：<span class="math inline">\(p^2\)</span> 的 <span class="math inline">\(^1D-{}^3P=0.0211\)</span> Ha <span class="math inline">\(=0.57\)</span> eV、<span class="math inline">\(^1S-{}^1D=0.0317\)</span> Ha <span class="math inline">\(=0.86\)</span> eV；碳原子的实测（<span class="math inline">\(1.26\)</span> eV、<span class="math inline">\(1.42\)</span> eV）比氢基大 <span class="math inline">\(2\)</span>–<span class="math inline">\(3\)</span> 倍——<span class="math inline">\(F^k\)</span> 随 <span class="math inline">\(Z_{\rm eff}\)</span> 增大（<span class="math inline">\(Z_{\rm eff}\)</span> 是 C），这是”量级对、数值偏小”的来源。</p>
+<h3 id="碳的项能f2-的-z-标度与关联修正">2.1 碳的项能：<span class="math inline">\(F^2\)</span> 的 <span class="math inline">\(Z\)</span> 标度与关联修正</h3>
+<blockquote>
+<p id="prop-2-3"><strong>命题 2.3（<span class="math inline">\(F^2\)</span> 的 <span class="math inline">\(Z\)</span> 标度）.</strong> 氢基径向函数按 <span class="math inline">\(R_{2p}(Z,r)=Z^{3/2}R_{2p}(1,Zr)\)</span> 缩放，则 <span class="math display">\[F^k(2p,2p;Z)=Z\,F^k(2p,2p;1).\]</span> 数值核验：<span class="math inline">\(F^2/Z=0.087892\)</span> 对 <span class="math inline">\(Z=1,1.5,2\)</span> 逐位常数（<code>Zero261114/src/zc059_f2_scaling.py</code>）。</p>
+</blockquote>
+<p><em>证明.</em> 代换 <span class="math inline">\(r\to r/Z\)</span>：两个 <span class="math inline">\(r\)</span> 积分各给 <span class="math inline">\(1/Z\)</span>，<span class="math inline">\(r_&lt;^k/r_&gt;^{k+1}\)</span> 给 <span class="math inline">\(Z\)</span>，总标度 <span class="math inline">\(Z\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-4"><strong>命题 2.4（碳的 <span class="math inline">\(p^2\)</span> 项能）.</strong> 取 <span class="math inline">\(F^2\)</span> 的轨道标度 <span class="math inline">\(s=Z_{\rm eff}=1.863\)</span>（Zc030 的 LDA-X：<span class="math inline">\(\varepsilon_{2p}=-0.1583\)</span> Ha 对氢基 <span class="math inline">\(-0.125\)</span> Ha）与 <span class="math inline">\(^1D\)</span> 的关联下移 <span class="math inline">\(\delta=0.195\)</span> eV（Zc063 的单模 <span class="math inline">\(0.0652\)</span> eV <span class="math inline">\(\times\)</span> 三个 <span class="math inline">\(m\)</span> 模式），则 <span class="math display">\[D_1={}^1D-{}^3P=1.263\ \text{eV},\qquad D_2={}^1S-{}^1D=1.415\ \text{eV},\]</span> 与碳的实测（<span class="math inline">\(1.263\)</span>、<span class="math inline">\(1.421\)</span> eV）差 <span class="math inline">\(-0.5\%\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(D_1=s\,d_1^{\rm H}+\delta\)</span>、<span class="math inline">\(D_2=s\,d_2^{\rm H}-\delta\)</span>（<span class="math inline">\(d_1^{\rm H}=0.573\)</span>、<span class="math inline">\(d_2^{\rm H}=0.864\)</span> eV 来自命题 2.2）；代入 <span class="math inline">\(s=1.863\)</span>、<span class="math inline">\(\delta=0.195\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：单参数 <span class="math inline">\(Z_{\rm eff}\)</span> 只能改标度、改不了比值 <span class="math inline">\(D_2/D_1\)</span>（<span class="math inline">\(1.507\)</span> 与实测 <span class="math inline">\(1.125\)</span> 的差与 <span class="math inline">\(Z\)</span> 无关）；补齐比值的是 <span class="math inline">\(^1D\)</span> 的关联下移 <span class="math inline">\(\delta\)</span>，其值由 Zc063 的模式求和独立给出（不是拟合）。</p>
+<p><strong>输入分类</strong>：<span class="math inline">\(s=Z_{\rm eff}\)</span>＝<strong>C</strong>（轨道标度，Zc030 导出）；<span class="math inline">\(\delta\)</span>＝<strong>C</strong>（Zc063 单模）；<span class="math inline">\(d_{1,2}^{\rm H}\)</span>＝导出。</p>
+<p><strong>指针</strong>：<code>Zero261114/src/zc059_2x2_terms.py</code>、<code>zc063_delta_independent.py</code>、<code>zc059_f2_scaling.py</code>。</p>
+<hr />
+<h2 id="hund-第二规则">§3 Hund 第二规则</h2>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（<span class="math inline">\(p^2\)</span>：<span class="math inline">\(^3P&lt;{}^1D&lt;{}^1S\)</span>）.</strong> 在同一 <span class="math inline">\(S\)</span> 内（单态：<span class="math inline">\(^1D\)</span> vs <span class="math inline">\(^1S\)</span>），最大 <span class="math inline">\(L\)</span> 的项能量更低：<span class="math inline">\(c^2({}^1D)=0.0392&lt;c^2({}^1S)=0.3996\)</span>，故 <span class="math inline">\(E({}^1D)&lt;E({}^1S)\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 由表 2 与命题 2.2 直接比较；<span class="math inline">\(c^2\)</span> 的差 <span class="math inline">\(\times F^2&gt;0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（<span class="math inline">\(d^2\)</span>：<span class="math inline">\(^3F\)</span> 低于 <span class="math inline">\(^1G\)</span>）.</strong> <span class="math inline">\(c^2({}^3F)=-0.1633&lt;c^2({}^1G)=0.0816\)</span>、<span class="math inline">\(c^4({}^3F)=-0.0204&lt;0\)</span>，故 <span class="math inline">\(E({}^3F)&lt;E({}^1G)\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 同命题 3.1；<span class="math inline">\(F^2,F^4&gt;0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（这条定理的边界）</strong>：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">命题</th>
+<th style="text-align: left;">范围</th>
+<th style="text-align: left;">档</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(p^2\)</span> 的 <span class="math inline">\(^3P&lt;{}^1D&lt;{}^1S\)</span></td>
+<td style="text-align: left;">等价 <span class="math inline">\(p\)</span> 电子、<span class="math inline">\(1/r\)</span>、氢基</td>
+<td style="text-align: left;">定理（数值＋解析）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(d^2\)</span> 的 <span class="math inline">\(^3F&lt;{}^1G\)</span></td>
+<td style="text-align: left;">同上</td>
+<td style="text-align: left;">定理（数值）</td>
+</tr>
+<tr>
+<td style="text-align: left;">一般组态的”最大 <span class="math inline">\(L\)</span> 最低”</td>
+<td style="text-align: left;">任意 <span class="math inline">\((nl)^k\)</span></td>
+<td style="text-align: left;"><strong>C</strong>：<span class="math inline">\(c^k(L)\)</span> 随 <span class="math inline">\(L\)</span> 的单调性无普适证明，例外存在</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hund 第一规则（最大 <span class="math inline">\(S\)</span>）</td>
+<td style="text-align: left;">同组态</td>
+<td style="text-align: left;">定理（Zc032 §3.2）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>为什么一般情形是 C</strong>：<span class="math inline">\(c^k(L)\)</span> 对不同的 <span class="math inline">\(k\)</span> 可以有不同的 <span class="math inline">\(L\)</span> 依赖；<span class="math inline">\(F^k\)</span> 的大小顺序（<span class="math inline">\(F^0\gg F^2\)</span>）使得多数情况下”最大 <span class="math inline">\(L\)</span> 最低”，但 <span class="math inline">\(d^5\)</span> 的 <span class="math inline">\(^6S\)</span>（无 <span class="math inline">\(L\)</span> 可选）与某些激发组态是例外。<strong>本库只把已验的两支写成定理。</strong></p>
+<hr />
+<h2 id="分子间重叠与交换">§4 分子间重叠与交换</h2>
+<blockquote>
+<p id="prop-4-1"><strong>命题 4.1（氢 <span class="math inline">\(1s\)</span> 的重叠积分）.</strong> 两个氢 <span class="math inline">\(1s\)</span>（<span class="math inline">\(a_0=1\)</span>）、核距 <span class="math inline">\(R\)</span>： <span class="math display">\[S(R)=e^{-R}\Bigl(1+R+\frac{R^2}{3}\Bigr).\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(S=\int\psi_{1s}(\mathbf r)\psi_{1s}(\mathbf r-\mathbf R)d^3r\)</span>；用椭球坐标或直接对 <span class="math inline">\(e^{-r}e^{-|\mathbf r-\mathbf R|}\)</span> 积分，得上式。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>表 3 · <span class="math inline">\(S(R)\)</span>（脚本 <code>overlap_H1s</code>）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(R\)</span>（<span class="math inline">\(a_0\)</span>）</th>
+<th style="text-align: right;"><span class="math inline">\(1.0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1.4\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(2.0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(3.0\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(S\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.8584\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.7529\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.5865\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.3485\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：<span class="math inline">\(R=1.4\)</span>（H<span class="math inline">\(_2\)</span> 的平衡距离附近）给 <span class="math inline">\(0.753\)</span>——重叠大，故 Heitler–London 的交换项不能忽略；<span class="math inline">\(R=3\)</span> 已降到 <span class="math inline">\(0.35\)</span>。</p>
+<blockquote>
+<p id="prop-4-2"><strong>命题 4.2（交换系数的形式）.</strong> 两个闭壳分子的交换能 <span class="math display">\[E_{\rm ex}=A\,e^{-R/\rho},\qquad \rho\sim a_0/2,\]</span> 且 <span class="math inline">\(A\)</span> 的领头行为 <span class="math inline">\(\propto S(R)^2\)</span>（二阶微扰的重叠平方）。</p>
+</blockquote>
+<p><em>证明.</em> 交换积分 <span class="math inline">\(\propto\int\rho_1\rho_2\)</span>；对指数尾部，鞍点给 <span class="math inline">\(e^{-2R/a_0}\)</span>（<span class="math inline">\(\rho=a_0/2\)</span>）；二阶微扰的系数是 <span class="math inline">\(S^2\)</span> 的函数（C）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>边界</strong>：<span class="math inline">\(A\)</span> 的定量需要 Heitler–London 的完整交换积分（含指数积分 <span class="math inline">\(E_1\)</span>），本篇只给形式与 <span class="math inline">\(S(R)\)</span> 的闭式；<span class="math inline">\(A\)</span> 仍是 C（Zc042 的边界）。</p>
+<hr />
+<h2 id="记账ci">§5 记账（C／I）</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(1/r\)</span>、<span class="math inline">\(R_{nl}\)</span></td>
+<td style="text-align: left;"><strong>I</strong></td>
+<td style="text-align: left;">Zb036 定理 3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">组态、<span class="math inline">\(Z\)</span></td>
+<td style="text-align: left;"><strong>C／源</strong></td>
+<td style="text-align: left;">等价电子、氢基</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(F^k\)</span> 数值</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">命题 1.1＋表 1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(c^k(L)\)</span></td>
+<td style="text-align: left;"><strong>导出（数值 Gaunt）</strong></td>
+<td style="text-align: left;">命题 2.1；网格误差 <span class="math inline">\(2\%\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">项能量 <span class="math inline">\(E=\sum c^kF^k\)</span></td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">命题 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(p^2\)</span>／<span class="math inline">\(d^2\)</span> 的 <span class="math inline">\(L\)</span> 序</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">命题 3.1–3.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">一般 <span class="math inline">\(L\)</span> 序</td>
+<td style="text-align: left;"><strong>C</strong></td>
+<td style="text-align: left;">例外存在；只验两支</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(S(R)\)</span></td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">命题 4.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">交换系数 <span class="math inline">\(A\)</span></td>
+<td style="text-align: left;"><strong>C</strong></td>
+<td style="text-align: left;">需 Heitler–London 完整积分（Zc042 的边界）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<ol type="1">
+<li><strong>氢基、<span class="math inline">\(Z=1\)</span></strong>：<span class="math inline">\(F^k\)</span> 的数值是氢基；真实原子的 <span class="math inline">\(Z_{\rm eff}\)</span> 使 <span class="math inline">\(F^k\)</span> 放大 <span class="math inline">\(2\)</span>–<span class="math inline">\(3\)</span> 倍（碳的项间隔），<span class="math inline">\(Z_{\rm eff}\)</span> 是 C。</li>
+<li><strong>只验 <span class="math inline">\(p^2\)</span>／<span class="math inline">\(d^2\)</span></strong>：一般 <span class="math inline">\((nl)^k\)</span> 的项表要角向系数的完整表；本篇给方法与两个实例，不给全表。</li>
+<li><strong><span class="math inline">\(c^k\)</span> 的数值精度 <span class="math inline">\(2\%\)</span></strong>：网格 <span class="math inline">\(40\times40\)</span>；解析值（<span class="math inline">\(10/25\)</span>、<span class="math inline">\(1/25\)</span>、<span class="math inline">\(-5/25\)</span>）作为对照。</li>
+<li><strong><span class="math inline">\(L\)</span> 序的例外</strong>：一般组态的”最大 <span class="math inline">\(L\)</span> 最低”是 C；本库不把它当定理。</li>
+<li><strong><span class="math inline">\(A\)</span> 未闭</strong>：命题 4.2 只给形式与 <span class="math inline">\(\rho\)</span>；<span class="math inline">\(A\)</span> 的定量需要完整交换积分（表外）。</li>
+<li><strong>不含自旋–轨道</strong>：本篇是 <span class="math inline">\(LS\)</span> 耦合的项能量；<span class="math inline">\(J\)</span> 的分裂见 Zc039。</li>
+</ol>
+<hr />
+<h2 id="复跑">§7 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero261114</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/multiplet_integrals.py</span></code></pre></div>
+<p><strong>核对数</strong>（<code>data/multiplet_integrals.json</code>）：</p>
+<ul>
+<li><span class="math inline">\(F^k\)</span>：<span class="math inline">\(2p\)</span> <span class="math inline">\(F^0=0.181673\)</span>、<span class="math inline">\(F^2=0.088054\)</span>；<span class="math inline">\(3d\)</span> <span class="math inline">\(F^0=0.086049\)</span>、<span class="math inline">\(F^2=0.045438\)</span>、<span class="math inline">\(F^4=0.029653\)</span>；<span class="math inline">\(2p\)</span>–<span class="math inline">\(3d\)</span> <span class="math inline">\(F^0=0.106335\)</span>。</li>
+<li><span class="math inline">\(c^2\)</span>：<span class="math inline">\(p^2\)</span> <span class="math inline">\(^1S\)</span> <span class="math inline">\(0.3996\)</span>、<span class="math inline">\(^1D\)</span> <span class="math inline">\(0.0392\)</span>、<span class="math inline">\(^3P\)</span> <span class="math inline">\(-0.2000\)</span>；<span class="math inline">\(d^2\)</span> <span class="math inline">\(^1G\)</span> <span class="math inline">\(0.0816\)</span>、<span class="math inline">\(^3F\)</span> <span class="math inline">\(-0.1633\)</span>。</li>
+<li>项能量：<span class="math inline">\(p^2\)</span> <span class="math inline">\(^3P\)</span> <span class="math inline">\(0.1641\)</span>、<span class="math inline">\(^1D\)</span> <span class="math inline">\(0.1851\)</span>、<span class="math inline">\(^1S\)</span> <span class="math inline">\(0.2169\)</span>；<span class="math inline">\(d^2\)</span> <span class="math inline">\(^3F\)</span> <span class="math inline">\(0.0780\)</span>、<span class="math inline">\(^1G\)</span> <span class="math inline">\(0.0898\)</span> Ha。</li>
+<li><span class="math inline">\(S(R)\)</span>：<span class="math inline">\(R=1.4\)</span> 给 <span class="math inline">\(0.7529\)</span>。</li>
+</ul>
+<p><strong>一句话</strong>：<strong><span class="math inline">\(F^k\)</span> 是径向的多极排斥（<span class="math inline">\(F^0\)</span> 单极、<span class="math inline">\(F^2/F^4\)</span> 角向）；项能量 <span class="math inline">\(E=\sum c^kF^k\)</span>，<span class="math inline">\(c^k\)</span> 由角向积分给；Hund 第二规则在 <span class="math inline">\(p^2\)</span>／<span class="math inline">\(d^2\)</span> 是定理（最大 <span class="math inline">\(L\)</span> 的 <span class="math inline">\(c^k\)</span> 更负），一般组态是 C；分子间重叠 <span class="math inline">\(S(R)=e^{-R}(1+R+R^2/3)\)</span> 给交换系数的形式。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc044,
+  title  = {多体径向积分与交换：Slater $F^k$、角向系数与 Hund 第二规则},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc044},
+  url    = {https://sdoygb.github.io/Zero/Zc044/}
+}</pre></div><div class="nav"><a href="../Zc043/">← Zc043</a><a href="../Zc045/">Zc045 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

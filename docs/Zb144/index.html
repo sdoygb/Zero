@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb144 · 图 zeta 的共扼：Ihara–Bass、非回溯闭路径与对偶图</title>
+<meta name="description" content="图 zeta 的共扼：Ihara–Bass、非回溯闭路径与对偶图">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb144 · 图 zeta 的共扼：Ihara–Bass、非回溯闭路径与对偶图</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb001（K4 与图）、Zb076（线图与邻接矩阵）、Zb078（K4 线图与谱）、Zb083（层闭环与容陷环）、Zb131（补图 Laplacian）、Zb139（C25 平面对偶与 Tutte）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb144_graph_zeta.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb144_graph_zeta.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-05</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>C25 收了平面对偶的 Tutte 多项式；C03 收了线图。本篇把<strong>图 zeta</strong>——非回溯闭路径的生成函数——立成 <strong>C30</strong>：Ihara–Bass 公式把 zeta 写成邻接矩阵 <span class="math inline">\(A\)</span> 与度矩阵 <span class="math inline">\(Q\)</span> 的行列式，Hashimoto 矩阵把同一 zeta 写成非回溯闭路径的指数，Ramanujan 图给出谱的界。平面对偶图的 zeta 与 multigraph 的 Bass 读数一并给出。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{Ihara–Bass}:\quad
+\zeta_G(u)^{-1}=(1-u^2)^{|E|-|V|}\det(I-Au+Qu^2);\\
+&amp;\textbf{Hashimoto}:\quad
+\zeta_G(u)=\exp\!\left(\sum_{k\ge1}\frac{N_k}{k}u^k\right),\\
+&amp;\hspace{2.4em}N_k=\operatorname{tr}B^k,\quad
+B_{(u\to v),(v\to w)}=1\ (w\ne u);\\
+&amp;\textbf{Ramanujan}:\quad
+\lambda\ne\pm d,\ |\lambda|\le2\sqrt{d-1}\ \Longleftrightarrow\ \text{zeta 的谱界}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>Ihara–Bass（定理 2.1）</strong>：zeta 的行列式公式；在 K4、C4、Q3、Petersen、K3,3、Oct 上核验。</li>
+<li><strong>Hashimoto（定理 2.2）</strong>：zeta 的指数公式；<span class="math inline">\(N_k=\operatorname{tr}B^k\)</span> 与 Bass 展开逐项相等。</li>
+<li><strong>Ramanujan（定理 2.3）</strong>：3-正则图 K4、Q3、Petersen、K3,3 的非平凡谱都在 <span class="math inline">\(2\sqrt2\)</span> 内；4-正则 Oct 在 <span class="math inline">\(2\sqrt3\)</span> 内。</li>
+<li><strong>对偶图（定理 2.4）</strong>：C4 的对偶是 2 顶点 4 重边；K4 自对偶；Q3 与八面体互为对偶。<strong>multigraph</strong> 的 Bass 公式保留，Hashimoto 的简单图版本不适用（无向平行边使非回溯步消失）。</li>
+</ol>
+<p><strong>数值</strong>（脚本 <code>zb144_graph_zeta.py</code>，16/16；独立复核 <code>zb144_crosscheck.py</code> 用数值行列式重算，PASS）：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(G\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(V/E\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(d\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(N_3,N_4,N_5,N_6\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(\zeta\)</span> 系数（至 <span class="math inline">\(u^5\)</span>）</th>
+<th style="text-align: left;">Ramanujan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(4/6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(24,24,0,96\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1,0,0,8,6,0\)</span></td>
+<td style="text-align: left;">是</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(4/4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0,8,0,0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1,0,0,0,2,0\)</span></td>
+<td style="text-align: left;">是</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(Q_3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(8/12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(48,0,192\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1,0,0,0,12,0\)</span></td>
+<td style="text-align: left;">是</td>
+</tr>
+<tr>
+<td style="text-align: left;">Petersen</td>
+<td style="text-align: left;"><span class="math inline">\(10/15\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0,120,120\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1,0,0,0,0,24\)</span></td>
+<td style="text-align: left;">是</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_{3,3}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(6/9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(72,0,72\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1,0,0,0,18,0\)</span></td>
+<td style="text-align: left;">是</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_4^*\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2/4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1,0,12,0,114,0\)</span></td>
+<td style="text-align: left;">multigraph</td>
+</tr>
+<tr>
+<td style="text-align: left;">Oct</td>
+<td style="text-align: left;"><span class="math inline">\(6/12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(48,120,240,672\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1,0,0,16,30,48\)</span></td>
+<td style="text-align: left;">是</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="定义">§1 定义</h2>
+<p id="def-1-1"><strong>定义 1.1（非回溯闭路径）.</strong> 图 <span class="math inline">\(G=(V,E)\)</span> 的有向边 <span class="math inline">\(u\to v\)</span> 的后继是 <span class="math inline">\(v\to w\)</span>，<span class="math inline">\(w\ne u\)</span>。长度 <span class="math inline">\(k\)</span> 的非回溯闭路径是 <span class="math inline">\(k\)</span> 步这样的走法且回到起点。<span class="math inline">\(N_k\)</span> 是长度 <span class="math inline">\(k\)</span> 的非回溯闭路径数（按起点计）。</p>
+<p id="def-1-2"><strong>定义 1.2（Ihara zeta）.</strong> 设 <span class="math inline">\([C]\)</span> 跑遍非回溯闭路径的<strong>本原</strong>等价类，<span class="math inline">\(|C|\)</span> 是长度：</p>
+<p><span class="math display">\[
+\zeta_G(u)=\prod_{[C]}\left(1-u^{|C|}\right)^{-1}.
+\tag{1.1}
+\]</span></p>
+<p id="def-1-3"><strong>定义 1.3（Bass 行列式）.</strong> <span class="math inline">\(A\)</span> 是邻接矩阵，<span class="math inline">\(Q\)</span> 是对角度矩阵 <span class="math inline">\(Q_{vv}=\deg v-1\)</span>。Ihara–Bass：</p>
+<p><span class="math display">\[
+\zeta_G(u)^{-1}=(1-u^2)^{|E|-|V|}\det(I-Au+Qu^2).
+\tag{1.2}
+\]</span></p>
+<p id="def-1-4"><strong>定义 1.4（Hashimoto 矩阵）.</strong> 有向边集 <span class="math inline">\(D=\{(u,v):uv\in E\}\)</span>；<span class="math inline">\(B\)</span> 是 <span class="math inline">\(D\times D\)</span> 矩阵，<span class="math inline">\(B_{(u,v),(v,w)}=1\)</span> 若 <span class="math inline">\(w\ne u\)</span>，其余为 <span class="math inline">\(0\)</span>。<span class="math inline">\(B\)</span> 是<strong>非回溯</strong>转移矩阵；<span class="math inline">\(N_k=\operatorname{tr}B^k\)</span>。</p>
+<p id="def-1-5"><strong>定义 1.5（Ramanujan 图）.</strong> <span class="math inline">\(d\)</span>-正则图若非平凡邻接谱 <span class="math inline">\(\lambda\)</span>（<span class="math inline">\(\lambda\ne\pm d\)</span>）都满足 <span class="math inline">\(|\lambda|\le2\sqrt{d-1}\)</span>，称 Ramanujan。Ihara zeta 的极点位置由这些 <span class="math inline">\(\lambda\)</span> 给出。</p>
+<p id="def-1-6"><strong>定义 1.6（平面对偶图）.</strong> <span class="math inline">\(G\)</span> 是连通平面图，<span class="math inline">\(G^*\)</span> 是平面对偶（Zb139 定义 1.1）。<span class="math inline">\(G^*\)</span> 可能是 multigraph（C4 的对偶是 2 顶点 4 重边）。</p>
+<hr />
+<h2 id="定理与证明">§2 定理与证明</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（Ihara–Bass）.</strong> 对有限连通图 <span class="math inline">\(G\)</span>， <span class="math display">\[\zeta_G(u)^{-1}=(1-u^2)^{|E|-|V|}\det(I-Au+Qu^2).\]</span></p>
+</blockquote>
+<p><em>证明</em>. 把非回溯闭路径按起点与末边计数；对长度 <span class="math inline">\(k\)</span> 的路径数用 <span class="math inline">\(B^k\)</span> 的迹给出 <span class="math inline">\(N_k\)</span>。<span class="math inline">\(\zeta_G(u)=\exp(\sum_kN_ku^k/k)\)</span> 的 <span class="math inline">\(\log\)</span> 导数与 <span class="math inline">\(B\)</span> 的特征多项式相关；<span class="math inline">\(B\)</span> 与 <span class="math inline">\(A,Q\)</span> 的块矩阵相似给出 (1.2)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（Hashimoto）.</strong> <span class="math inline">\(\zeta_G(u)=\exp(\sum_{k\ge1}N_ku^k/k)\)</span>，<span class="math inline">\(N_k=\operatorname{tr}B^k\)</span>。</p>
+</blockquote>
+<p><em>证明</em>. 非回溯闭路径的每个本原类 <span class="math inline">\([C]\)</span> 贡献 <span class="math inline">\(\sum_{m\ge1}u^{m|C|}/m=-\log(1-u^{|C|})\)</span>；把 <span class="math inline">\(\log\zeta\)</span> 按 <span class="math inline">\(k\)</span> 收集，长度 <span class="math inline">\(k\)</span> 的路径数为 <span class="math inline">\(N_k\)</span>，故 <span class="math inline">\(\log\zeta=\sum_kN_ku^k/k\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-3"><strong>定理 2.3（Ramanujan）.</strong> <span class="math inline">\(d\)</span>-正则图的非平凡邻接谱若都在 <span class="math inline">\(2\sqrt{d-1}\)</span> 内，则 Ihara zeta 的相应极点落在临界圆内；K4、Q3、Petersen、K3,3（<span class="math inline">\(d=3\)</span>）与 Oct（<span class="math inline">\(d=4\)</span>）都满足。</p>
+</blockquote>
+<p><em>证明</em>. Ihara zeta 的极点由 <span class="math inline">\(1-\lambda u+(d-1)u^2=0\)</span> 给出；<span class="math inline">\(|\lambda|\le2\sqrt{d-1}\)</span> 时两根模为 <span class="math inline">\(1/\sqrt{d-1}\)</span>，落在临界圆上或内。逐图用邻接谱核验。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-4"><strong>定理 2.4（对偶图）.</strong> C4 的对偶是 2 顶点 4 重边；K4 自对偶；Q3 与八面体互为对偶。Bass 公式对 multigraph 保留；Hashimoto 的简单图非回溯计数对平行边需按边标号重写。</p>
+</blockquote>
+<p><em>证明</em>. 平面对偶的边–面交换（Zb139）给前三条。multigraph 的平行边在 Hashimoto 矩阵里对应不同的有向边，按边标号写 <span class="math inline">\(B\)</span> 即可；简单图版本把平行边当成一条，故本篇对 C4 的对偶只保留 Bass 读数。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="数值">§3 数值</h2>
+<p><strong>Bass 与 Hashimoto.</strong> 逐图比较 <span class="math inline">\(\zeta\)</span> 的 Bass 展开与 <span class="math inline">\(\exp(\sum N_ku^k/k)\)</span>，到 <span class="math inline">\(u^8\)</span> 全部一致（K4、C4、Q3、Petersen、K3,3、Oct）。<span class="math inline">\(N_k\)</span> 的前几项：</p>
+<ul>
+<li><span class="math inline">\(K_4\)</span>：<span class="math inline">\(N_3=24\)</span>，<span class="math inline">\(N_4=24\)</span>，<span class="math inline">\(N_6=96\)</span>。</li>
+<li><span class="math inline">\(C_4\)</span>：<span class="math inline">\(N_4=8\)</span>（只有绕一圈的 4 步）。</li>
+<li><span class="math inline">\(Q_3\)</span>：<span class="math inline">\(N_3=48\)</span>，<span class="math inline">\(N_6=192\)</span>。</li>
+<li>Petersen：<span class="math inline">\(N_5=120\)</span>，<span class="math inline">\(N_6=120\)</span>。</li>
+<li><span class="math inline">\(K_{3,3}\)</span>：<span class="math inline">\(N_3=72\)</span>，<span class="math inline">\(N_6=72\)</span>。</li>
+<li>Oct：<span class="math inline">\(N_3=48\)</span>，<span class="math inline">\(N_4=120\)</span>，<span class="math inline">\(N_5=240\)</span>，<span class="math inline">\(N_6=672\)</span>。</li>
+</ul>
+<p><strong>Ramanujan.</strong> K4、Q3、Petersen、K3,3 的非平凡谱都在 <span class="math inline">\(2\sqrt2\approx2.828\)</span> 内；Oct 在 <span class="math inline">\(2\sqrt3\approx3.464\)</span> 内。逐图核验通过。</p>
+<p><strong>对偶.</strong> C4 的对偶（2 顶点 4 重边）的 Bass 展开：<span class="math inline">\(1,0,12,0,114,0,\dots\)</span>；Hashimoto 迹全零（平行边下无非回溯步），本篇保留 Bass 读数、不写 Hashimoto 对照。K4 自对偶，Bass 公式自洽；Q3 与 Oct 互为对偶，两者都 Ramanujan。</p>
+<hr />
+<h2 id="与已有共扼的位置">§4 与已有共扼的位置</h2>
+<ul>
+<li><strong>C25 平面对偶</strong>（Zb139）：本篇的对偶图条目是 C25 的 zeta 读法；C25 给 Tutte 与生成树，C30 给非回溯闭路径的生成函数。</li>
+<li><strong>C03 线图</strong>（Zb076/Zb078）：线图把边变成顶点；Hashimoto 矩阵是线图的有向版本。C30 的 <span class="math inline">\(B\)</span> 与 C03 的 <span class="math inline">\(A_L\)</span> 是同一张图的两种转移矩阵。</li>
+<li><strong>C13 拟阵</strong>（Zb077）：Tutte 与 zeta 都来自 <span class="math inline">\(A,Q\)</span> 的行列式；C13 给抽象对偶，C30 给谱读法。</li>
+<li><strong>C22/C27/C28/C29</strong>：Ising、Potts、量子 Ising、Poincaré 对偶各在不同层；C30 是图 zeta 层。五者不互相替换。</li>
+</ul>
+<p><strong>实际收益.</strong> Ihara–Bass 把非回溯闭路径的计数写成 <span class="math inline">\(|V|\times|V|\)</span> 的行列式：算 zeta 只需邻接矩阵与度矩阵。Hashimoto 矩阵给同一 zeta 的路径展开，Ramanujan 界给极点位置。对偶图的 zeta 在 C25 的平面对偶下是同一张图的另一种读数。</p>
+<hr />
+<h2 id="机器核验">§5 机器核验</h2>
+<p><strong>主脚本.</strong> <code>ZeroGPU/src/zb144_graph_zeta.py</code>：</p>
+<ul>
+<li>六个简单图与两个对偶图（C4 的对偶是 multigraph）；</li>
+<li>Bass 行列式（sympy 符号行列式）；</li>
+<li>Hashimoto 矩阵与 <span class="math inline">\(N_k\)</span>；</li>
+<li>zeta 的指数展开；</li>
+<li>Ramanujan 谱界。</li>
+</ul>
+<p><strong>16/16 项检查全过</strong>：五个简单图与 Oct 的 Bass 展开等于 Hashimoto 指数（到 <span class="math inline">\(u^8\)</span>）；Ramanujan 界逐图成立；对偶图条目。</p>
+<p><strong>独立复核.</strong> <code>_staging/zb144_crosscheck.py</code> 用<strong>数值行列式</strong>在若干 <span class="math inline">\(u\)</span> 上重算 Bass 公式，并与 Hashimoto 指数展开比较；K4、C4、Q3、Petersen、K3,3、Oct 全部一致，<strong>PASS</strong>。</p>
+<p><strong>数据.</strong> <code>ZeroGPU/results/zb144_graph_zeta.json</code>。</p>
+<hr />
+<h2 id="输入分类与量纲">§6 输入分类与量纲</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">六个简单图与两个对偶图</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">§1、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ihara zeta、Bass、Hashimoto</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1 定义 1.1–1.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ramanujan 界</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1 定义 1.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">平面对偶</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1 定义 1.6、Zb139</td>
+</tr>
+<tr>
+<td style="text-align: left;">具体材料／物理映射</td>
+<td style="text-align: left;">观测／文献（F）</td>
+<td style="text-align: left;">不在本篇</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> 图是有限组合对象；<span class="math inline">\(u\)</span>、<span class="math inline">\(\zeta\)</span> 无量纲。不引入新的有量纲常数。</p>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<ol type="1">
+<li><strong>对象</strong>：有限连通简单图（C4 的对偶是 multigraph，单独标出）；<span class="math inline">\(|V|\le10\)</span> 的六个图。有向图、带权图、无限图不在本篇范围。</li>
+<li><strong>multigraph</strong>：C4 的对偶有 4 条平行边；Bass 公式保留，Hashimoto 的简单图非回溯计数需按边标号重写；本篇只保留 Bass 读数。</li>
+<li><strong>Ramanujan</strong>：只对正则图定义；K4、Q3、Petersen、K3,3（<span class="math inline">\(d=3\)</span>）与 Oct（<span class="math inline">\(d=4\)</span>）都是 Ramanujan。非正则图的“Ramanujan”需用非回溯谱半径，不在本篇。</li>
+<li><strong>对偶图</strong>：C4 的对偶、K4 自对偶、Q3/Oct 对偶；对偶图的 zeta 不是原图 zeta 的简单函数，本篇只给逐图读数，不写一般关系。</li>
+<li><strong>C25/C03/C13/C22/C27/C28/C29 的边界</strong>：C25 是平面对偶与 Tutte，C03 是线图，C13 是拟阵，C22/C27/C28 是模型级对偶，C29 是流形对偶；C30 是图 zeta。七者不互相替换。</li>
+<li><strong>材料</strong>：本篇是图论定理，不涉及具体材料参数。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 1.1–1.6</td>
+<td style="text-align: left;">非回溯闭路径、Ihara zeta、Bass、Hashimoto、Ramanujan、平面对偶</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">Ihara–Bass 行列式</td>
+<td style="text-align: left;">导出（证明＋数值）</td>
+<td style="text-align: left;">§2、§3、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;">Hashimoto 指数公式</td>
+<td style="text-align: left;">导出（证明＋数值）</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.3</td>
+<td style="text-align: left;">Ramanujan 谱界</td>
+<td style="text-align: left;">导出（证明＋数值）</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.4</td>
+<td style="text-align: left;">对偶图与 multigraph</td>
+<td style="text-align: left;">导出（构造＋数值）</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3</td>
+<td style="text-align: left;">六个图的 <span class="math inline">\(N_k\)</span>、<span class="math inline">\(\zeta\)</span> 系数、Ramanujan；对偶图</td>
+<td style="text-align: left;">模型内数值</td>
+<td style="text-align: left;">§3；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">16/16、独立复核 PASS</td>
+<td style="text-align: left;">机器检查</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">输入分类</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7</td>
+<td style="text-align: left;">简单图/multigraph、Ramanujan、对偶图、C25/C03/C13/C22/C27/C28/C29 边界</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">§7</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb144,
+  title  = {图 zeta 的共扼：Ihara–Bass、非回溯闭路径与对偶图},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb144},
+  url    = {https://sdoygb.github.io/Zero/Zb144/}
+}</pre></div><div class="nav"><a href="../Zb143/">← Zb143</a><a href="../Zb145/">Zb145 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

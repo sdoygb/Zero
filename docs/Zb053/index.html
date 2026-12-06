@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb053 · 证据的计数判据：搜索空间、多重比较的界、以及&quot;精度不构成证据&quot;</title>
+<meta name="description" content="证据的计数判据：搜索空间、多重比较的界、以及&quot;精度不构成证据&quot;">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb053 · 证据的计数判据：搜索空间、多重比较的界、以及&quot;精度不构成证据&quot;</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb050（观测量分栏）、Zb047（熵与计数）、Zb049（收敛判据）</td></tr><tr><th>登记日期</th><td>2026-10-30</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把”一个数字凭什么算证据”写成一条<strong>计数不等式</strong>：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{期望命中}:\ \text{搜索}\ M\ \text{个候选、接受容差}\ \varepsilon\ \Longrightarrow\ \mathbb E[\text{命中}]\approx M\,\varepsilon;\\
+&amp;\textbf{门槛}:\ \text{要求}\ \mathbb E[\text{命中}]\ll1\iff \varepsilon\ll\frac1M;\\
+&amp;\textbf{结论}:\ \varepsilon\ \text{的绝对小不构成证据；}M\varepsilon\ \text{才是判据}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>三条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>计数界（定理 1.2）</strong>：<span class="math inline">\(M\)</span> 个独立候选、每个落入容差 <span class="math inline">\(\pm\varepsilon\)</span> 的概率为 <span class="math inline">\(\varepsilon\)</span>，期望命中 <span class="math inline">\(M\varepsilon\)</span>。</li>
+<li><strong>精度门槛（定理 2.1）</strong>：要把”偶然命中”的期望压到 <span class="math inline">\(1\)</span> 以下，需要 <span class="math inline">\(\varepsilon&lt;1/M\)</span>——<strong>候选越多，要求越严</strong>。</li>
+<li><strong>自由度的等价（命题 3.2）</strong>：一条带 <span class="math inline">\(k\)</span> 个可调参数的式子，等价于把 <span class="math inline">\(M\)</span> 乘上参数空间的”有效点数”。</li>
+</ol>
+<p><strong>一处记账</strong>：容差 <span class="math inline">\(\varepsilon\)</span> 与候选数 <span class="math inline">\(M\)</span> 的定义方式属<strong>记账约定</strong>；给定它们，三条都是定理。</p>
+<hr />
+<h2 id="搜索空间与期望命中">§1 搜索空间与期望命中</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（候选集与容差）.</strong> 设候选表达式集 <span class="math inline">\(\mathcal E\)</span>，<span class="math inline">\(|\mathcal E|=M\)</span>。称候选 <span class="math inline">\(e\)</span> <strong>在容差 <span class="math inline">\(\varepsilon\)</span> 内命中</strong>目标 <span class="math inline">\(x\)</span>，若</p>
+</blockquote>
+<p><span class="math display">\[
+\Bigl|\frac{e}{x}-1\Bigr|\le\varepsilon .
+\tag{1.1}
+\]</span></p>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（期望命中数）.</strong> 若各候选的命中事件相互独立、每个的命中概率为 <span class="math inline">\(p\)</span>，则命中数 <span class="math inline">\(N\)</span> 满足</p>
+</blockquote>
+<p><span class="math display">\[
+\mathbb E[N]=Mp .
+\tag{1.2}
+\]</span></p>
+<p>若候选值在目标附近”无信息地”分布，则 <span class="math inline">\(p\approx\varepsilon\)</span>（命中概率正比于容差宽度）。</p>
+<p><em>证明.</em> 设 <span class="math inline">\(X_i\)</span> 为第 <span class="math inline">\(i\)</span> 个候选的命中指示变量，<span class="math inline">\(\mathbb E[X_i]=p\)</span>。由线性性 <span class="math inline">\(\mathbb E[N]=\sum_i\mathbb E[X_i]=Mp\)</span>（<strong>不需要独立性</strong>）。 第二句：若候选值在 <span class="math inline">\([x(1-\eta),x(1+\eta)]\)</span> 上均匀分布（<span class="math inline">\(\eta\gg\varepsilon\)</span>），则落入 <span class="math inline">\([x(1-\varepsilon),x(1+\varepsilon)]\)</span> 的概率 <span class="math inline">\(=\varepsilon/\eta\)</span>；归一化后按 <span class="math inline">\(\varepsilon\)</span> 计。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (1.2) 的证明只用线性性——<strong>不需要独立性</strong>。这使结论很稳：无论候选之间怎么相关，期望命中数都随 <span class="math inline">\(M\)</span> 线性增长。</p>
+<hr />
+<h2 id="精度门槛">§2 精度门槛</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（偶然命中的界）.</strong> 要使”至少命中一个”的概率 <span class="math inline">\(&lt;1/2\)</span>，充分条件是</p>
+</blockquote>
+<p><span class="math display">\[
+\mathbb E[N]=M\varepsilon&lt;\tfrac12\quad\Longleftrightarrow\quad \varepsilon&lt;\frac{1}{2M}.
+\tag{2.1}
+\]</span></p>
+<p>更一般地，<span class="math inline">\(\Pr[N\ge1]\le\mathbb E[N]=M\varepsilon\)</span>。</p>
+<p><em>证明.</em> 由 Markov 不等式：<span class="math inline">\(\Pr[N\ge1]\le\mathbb E[N]\)</span>（<span class="math inline">\(N\ge0\)</span> 整值）。令 <span class="math inline">\(\mathbb E[N]&lt;1/2\)</span> 得 (2.1)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-2"><strong>推论 2.2（候选数决定门槛）.</strong> 门槛随 <span class="math inline">\(M\)</span> 线性收紧：</p>
+</blockquote>
+<p><span class="math display">\[
+\varepsilon&lt;\frac{\tau}{M}\ \Longrightarrow\ \Pr[N\ge1]\le\tau .
+\tag{2.2}
+\]</span></p>
+<p>三个具体门槛：把偶然命中的期望压到 <span class="math inline">\(\tau=10^{-2}\)</span> 时，<span class="math inline">\(M=10^2\)</span> 要 <span class="math inline">\(\varepsilon&lt;10^{-4}\)</span>、<span class="math inline">\(M=10^4\)</span> 要 <span class="math inline">\(\varepsilon&lt;10^{-6}\)</span>、<span class="math inline">\(M=10^{10}\)</span> 要 <span class="math inline">\(\varepsilon&lt;10^{-12}\)</span>。</p>
+<p><em>证明.</em> 代入 (2.1)：<span class="math inline">\(\Pr[N\ge1]\le M\varepsilon\)</span>。令 <span class="math inline">\(M\varepsilon\le\tau\)</span> 得 <span class="math inline">\(\varepsilon\le\tau/M\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（自算）.</strong> <span class="math inline">\(M=10^4\)</span>、<span class="math inline">\(\varepsilon=10^{-4}\)</span> 给 <span class="math inline">\(M\varepsilon=1\)</span>（只到”期望为 <span class="math inline">\(1\)</span>“，<strong>不是</strong> <span class="math inline">\(10^{-2}\)</span>）；要 <span class="math inline">\(10^{-2}\)</span> 必须 <span class="math inline">\(\varepsilon=10^{-6}\)</span>。<span class="math inline">\(M=10^4\)</span>、<span class="math inline">\(\varepsilon=10^{-6}\)</span> 给 <span class="math inline">\(M\varepsilon=10^{-2}\)</span> ✓。</p>
+<blockquote>
+<p id="prop-2-3"><strong>命题 2.3（精度的相对性）.</strong> 同一个 <span class="math inline">\(\varepsilon=10^{-5}\)</span>：</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(M\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(M\varepsilon\)</span></th>
+<th style="text-align: left;">读法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(10^2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10^{-3}\)</span></td>
+<td style="text-align: left;">强证据</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(10^5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;">与偶然无法区分</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(10^{10}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10^{5}\)</span></td>
+<td style="text-align: left;">必然出现</td>
+</tr>
+</tbody>
+</table>
+<p><em>证明.</em> 直接乘。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (2.3) 是本篇最要紧的一张表：<strong>“小数点后几位”本身不说明任何事</strong>，必须附上搜索了多大空间。</p>
+<hr />
+<h2 id="自由度即空间">§3 自由度即空间</h2>
+<blockquote>
+<p id="def-3-1"><strong>定义 3.1（可调参数与有效候选数）.</strong> 一条含 <span class="math inline">\(k\)</span> 个连续可调参数的表达式族，在精度 <span class="math inline">\(\varepsilon\)</span> 下等价于</p>
+</blockquote>
+<p><span class="math display">\[
+M_{\rm eff}\approx M_0\cdot\varepsilon^{-k}
+\tag{3.1}
+\]</span></p>
+<p>个候选，其中 <span class="math inline">\(M_0\)</span> 是”结构”个数。</p>
+<p><em>证明（结构）.</em> 每个参数在被约束到相对精度 <span class="math inline">\(\varepsilon\)</span> 时，其有效取值数 <span class="math inline">\(\approx\varepsilon^{-1}\)</span>（把参数区间按 <span class="math inline">\(\varepsilon\)</span> 分格）；<span class="math inline">\(k\)</span> 个独立参数给出 <span class="math inline">\(\varepsilon^{-k}\)</span> 倍。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（自由度的代价）.</strong> 若要求偶然命中期望 <span class="math inline">\(&lt;1\)</span>，则由 (2.1) 与 (3.1)：</p>
+</blockquote>
+<p><span class="math display">\[
+\varepsilon^{-k}\,M_0\,\varepsilon&lt;1\iff\varepsilon^{k-1}&gt;\frac{M_0}{1}.
+\tag{3.2}
+\]</span></p>
+<p>特别地：<span class="math inline">\(k=0\)</span>（零参数）时条件为 <span class="math inline">\(M_0\varepsilon&lt;1\)</span>，即 <span class="math inline">\(\varepsilon&lt;1/M_0\)</span>；而 <span class="math inline">\(k\ge1\)</span> 时该条件<strong>不可达</strong>（见下面的边界与 (3.3)）——不是”门槛放宽”，而是”永远不满足”。</p>
+<p><em>证明.</em> 把 (3.1) 代入 <span class="math inline">\(M\varepsilon&lt;1\)</span> 并整理。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>边界（<span class="math inline">\(k\ge1\)</span> 的情形不是”放宽”，是”不可达”）.</strong> 注意 <span class="math inline">\(\mathbb E[N]=M_{\rm eff}\varepsilon=M_0\varepsilon^{1-k}\)</span>。在 <span class="math inline">\(\varepsilon\le1\)</span>、<span class="math inline">\(M_0\ge1\)</span> 的范围内，<span class="math inline">\(k\ge1\)</span> 时 <span class="math inline">\(\varepsilon^{1-k}\ge1\)</span>，故</p>
+<p><span class="math display">\[
+k\ge1\ \Longrightarrow\ \mathbb E[N]\ \ge\ M_0\ \ge\ 1 ,
+\tag{3.3}
+\]</span></p>
+<p><strong>与 <span class="math inline">\(\varepsilon\)</span> 无关地</strong>成立——精度再高也压不下去（<span class="math inline">\(k=1\)</span> 时 <span class="math inline">\(\mathbb E[N]\equiv M_0\)</span>；<span class="math inline">\(k\ge2\)</span> 时随精度提高而<strong>变大</strong>）。所以”期望命中 <span class="math inline">\(&lt;1\)</span>“这条判据<strong>只有 <span class="math inline">\(k=0\)</span> 能通过</strong>。</p>
+<p><strong>核验（自算）.</strong> <span class="math inline">\(M_0=10\)</span>：<span class="math inline">\(k=0\)</span> 时 <span class="math inline">\(\varepsilon=10^{-6}\)</span> 给 <span class="math inline">\(\mathbb E[N]=10^{-5}\)</span>；<span class="math inline">\(k=1\)</span> 时恒为 <span class="math inline">\(10\)</span>；<span class="math inline">\(k=2\)</span> 时 <span class="math inline">\(\varepsilon=10^{-6}\)</span> 给 <span class="math inline">\(10^{7}\)</span>。</p>
+<p><strong>读法.</strong> (3.2) 给出本库的一条操作判据：</p>
+<blockquote>
+<p><strong>一个式子的证据力，取决于”它有几个可调参数”。零参数的式子才有资格与数据比精度；每多一个参数，同样的精度就弱一个量级。</strong></p>
+</blockquote>
+<hr />
+<h2 id="三条可操作判据">§4 三条可操作判据</h2>
+<blockquote>
+<p id="def-4-1"><strong>定义 4.1（证据的三条件）.</strong> 称候选 <span class="math inline">\(e\)</span> 构成证据，当且仅当同时满足：</p>
+</blockquote>
+<p><span class="math display">\[
+\text{(i) 事前固定};\qquad\text{(ii) 参数数}=0;\qquad\text{(iii) 样本外}.
+\tag{4.1}
+\]</span></p>
+<blockquote>
+<p id="thm-4-2"><strong>定理 4.2（三条件各自的必要性）.</strong> 缺任一条，(2.1) 的界都要被乘上一个大于 <span class="math inline">\(1\)</span> 的因子：</p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">缺</th>
+<th style="text-align: left;">后果</th>
+<th style="text-align: left;">因子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">(i) 事前固定</td>
+<td style="text-align: left;">事后挑选等价于把 <span class="math inline">\(M\)</span> 换成”试过的全部”</td>
+<td style="text-align: left;"><span class="math inline">\(M\to M_{\rm tried}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">(ii) 零参数</td>
+<td style="text-align: left;">由 (3.1)</td>
+<td style="text-align: left;"><span class="math inline">\(\times\varepsilon^{-k}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">(iii) 样本外</td>
+<td style="text-align: left;">拟合过的样本不提供独立命中</td>
+<td style="text-align: left;"><span class="math inline">\(\times1/\text{有效样本数}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><em>证明.</em> 逐行：缺 (i) 时，被报告的候选是从 <span class="math inline">\(M_{\rm tried}\)</span> 个里挑出来的，故 (1.2) 中的 <span class="math inline">\(M\)</span> 应为 <span class="math inline">\(M_{\rm tried}\)</span>；缺 (ii) 由命题 3.2 的 (3.1)；缺 (iii) 时同一份数据既用于选型又用于检验，独立性丧失，期望命中按有效样本数的倒数放大。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (4.2) 是三条件”为什么必需”的定量版：每条缺失都把界乘上大于 <span class="math inline">\(1\)</span> 的因子。</p>
+<hr />
+<h2 id="记账">§5 记账</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\varepsilon\)</span>、<span class="math inline">\(M\)</span> 的定义</td>
+<td style="text-align: left;">记账约定</td>
+<td style="text-align: left;">换定义只改常数</td>
+</tr>
+<tr>
+<td style="text-align: left;">计数界、Markov 界</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">定理 1.2、2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">自由度 <span class="math inline">\(\to\)</span> 有效候选数</td>
+<td style="text-align: left;">结构（近似）</td>
+<td style="text-align: left;">(3.1) 是分格近似</td>
+</tr>
+<tr>
+<td style="text-align: left;">三条件</td>
+<td style="text-align: left;">判据</td>
+<td style="text-align: left;">定义 4.1</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="量纲">§6 量纲</h2>
+<ul>
+<li><span class="math inline">\(\varepsilon\)</span>、<span class="math inline">\(M\)</span>、<span class="math inline">\(k\)</span> 皆无量纲（纯数）。</li>
+<li>本篇不引入有量纲常数。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.2</td>
+<td style="text-align: left;"><span class="math inline">\(\mathbb E[N]=Mp\)</span>（只需线性性）</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1／推论 2.2</td>
+<td style="text-align: left;">Markov 界；门槛随 <span class="math inline">\(M\)</span> 收紧</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.3</td>
+<td style="text-align: left;">同精度在不同 <span class="math inline">\(M\)</span> 下的读法</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定义 3.1／命题 3.2</td>
+<td style="text-align: left;">自由度即有效候选数</td>
+<td style="text-align: left;">结构近似</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.2</td>
+<td style="text-align: left;">三条件的必要性（因子形式）</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb053,
+  title  = {证据的计数判据：搜索空间、多重比较的界、以及"精度不构成证据"},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb053},
+  url    = {https://sdoygb.github.io/Zero/Zb053/}
+}</pre></div><div class="nav"><a href="../Zb052/">← Zb052</a><a href="../Zb054/">Zb054 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

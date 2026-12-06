@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb149 · S-duality：电磁对偶、强–弱耦合交换与 Montonen–Olive</title>
+<meta name="description" content="S-duality：电磁对偶、强–弱耦合交换与 Montonen–Olive">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb149 · S-duality：电磁对偶、强–弱耦合交换与 Montonen–Olive</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb024（Dirac 方程）、Zb026（相位与通量量子化）、Zb077（C23 Fourier 对偶）、Zb080（C21 4d Hodge 与电磁对偶）、Zb146（C32 非交换 Fourier）、Zb148（C34 bosonization）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb149_sduality.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb149_sduality.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-05</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>C21 收了 4d Hodge 星与电磁对偶的<strong>场方程</strong>层；本篇把<strong>S-duality</strong>立成 <strong>C35</strong>：Dirac 量子化 <span class="math inline">\(eg=2\pi n\)</span> 给出电荷与磁荷的乘积格子；S-duality 把 <span class="math inline">\(e\to1/e\)</span>、<span class="math inline">\(g\to2\pi e\)</span>，<span class="math inline">\(e=1\)</span> 是自偶点；Montonen–Olive 把 <span class="math inline">\(g_{\rm YM}\to1/g_{\rm YM}\)</span>、<span class="math inline">\(\theta\to-\theta\)</span> 的强–弱耦合交换读成同一理论的对偶。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{Dirac}:\quad eg=2\pi n,\qquad n\in\mathbb Z;\\
+&amp;\textbf{S-duality}:\quad e\to\frac1e,\qquad g\to2\pi e;\\
+&amp;\textbf{自偶}:\quad e=1;\\
+&amp;\textbf{Montonen–Olive}:\quad g_{\rm YM}\to\frac1{g_{\rm YM}},\qquad \theta\to-\theta.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>Dirac 量子化（定理 2.1）</strong>：<span class="math inline">\(eg=2\pi n\)</span>；对 <span class="math inline">\(e=0.5,1,2,3\)</span> 与 <span class="math inline">\(n=1,2\)</span> 逐点核验。</li>
+<li><strong>S-duality（定理 2.2）</strong>：<span class="math inline">\(e&#39;=1/e\)</span>、<span class="math inline">\(g&#39;=2\pi/e&#39;=2\pi e\)</span>；<span class="math inline">\(e&#39;g&#39;=2\pi\)</span>；<span class="math inline">\(e=1\)</span> 是自偶点，<span class="math inline">\(g=2\pi\)</span>。</li>
+<li><strong>Montonen–Olive（定理 2.3）</strong>：<span class="math inline">\(g_{\rm YM}\to1/g_{\rm YM}\)</span>、<span class="math inline">\(\theta\to-\theta\)</span> 是对合；数值上 <span class="math inline">\(1/(1/g)=g\)</span>。</li>
+<li><strong>电磁对偶（定理 2.4）</strong>：4d Maxwell 的 <span class="math inline">\(F\to*F\)</span> 把电场与磁场互换；S-duality 是它在耦合常数上的读数。</li>
+</ol>
+<p><strong>数值</strong>（脚本 <code>zb149_sduality.py</code>，21/21；独立复核 <code>zb149_crosscheck.py</code> 用独立公式重算，PASS）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(e\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(g=2\pi/e\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(eg\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(e&#39;=1/e\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(g&#39;=2\pi e\)</span></th>
+<th style="text-align: left;">自偶</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\pi\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\pi\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\pi\)</span></td>
+<td style="text-align: left;">否</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\pi\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\pi\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\pi\)</span></td>
+<td style="text-align: left;">是</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\pi\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\pi\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\pi\)</span></td>
+<td style="text-align: left;">否</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\pi/3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\pi\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1/3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6\pi\)</span></td>
+<td style="text-align: left;">否</td>
+</tr>
+</tbody>
+</table>
+<p>S-duality 逐点：<span class="math inline">\(e&#39;g&#39;=2\pi\)</span>；<span class="math inline">\(g&#39;=2\pi e\)</span>；<span class="math inline">\(e=1\)</span> 时 <span class="math inline">\(e&#39;=e\)</span>、<span class="math inline">\(g=2\pi\)</span>。</p>
+<hr />
+<h2 id="定义">§1 定义</h2>
+<p id="def-1-1"><strong>定义 1.1（电磁对偶）.</strong> 4d Maxwell 的 <span class="math inline">\(F_{\mu\nu}\)</span> 与对偶场 <span class="math inline">\(\tilde F_{\mu\nu}=\frac12\epsilon_{\mu\nu\rho\sigma}F^{\rho\sigma}\)</span>；无源方程 <span class="math inline">\(dF=0\)</span>、<span class="math inline">\(d*F=0\)</span> 在 <span class="math inline">\(F\leftrightarrow*F\)</span> 下互换。</p>
+<p id="def-1-2"><strong>定义 1.2（电荷与磁荷）.</strong> 电场通量给 <span class="math inline">\(e\)</span>，磁场通量给 <span class="math inline">\(g\)</span>；Dirac 量子化 <span class="math inline">\(eg=2\pi n\)</span>（<span class="math inline">\(\hbar=c=1\)</span>）。</p>
+<p id="def-1-3"><strong>定义 1.3（S-duality）.</strong> <span class="math inline">\(e\to1/e\)</span>、<span class="math inline">\(g\to2\pi e\)</span>；等价地 <span class="math inline">\(g\to2\pi/e\)</span> 的对偶描述。自偶点是 <span class="math inline">\(e=1\)</span>。</p>
+<p id="def-1-4"><strong>定义 1.4（Montonen–Olive）.</strong> 规范耦合 <span class="math inline">\(g_{\rm YM}\)</span> 与 <span class="math inline">\(\theta\)</span> 角：</p>
+<p><span class="math display">\[
+\tau=\frac{\theta}{2\pi}+\frac{2\pi i}{g_{\rm YM}^2},\qquad
+S:\ \tau\to-\frac1\tau.
+\tag{1.1}
+\]</span></p>
+<p><span class="math inline">\(S^2=1\)</span>；<span class="math inline">\(\theta=0\)</span> 时 <span class="math inline">\(g_{\rm YM}\to1/g_{\rm YM}\)</span>。</p>
+<hr />
+<h2 id="定理与证明">§2 定理与证明</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（Dirac 量子化）.</strong> 电荷 <span class="math inline">\(e\)</span> 与磁荷 <span class="math inline">\(g\)</span> 满足 <span class="math inline">\(eg=2\pi n\)</span>。</p>
+</blockquote>
+<p><em>证明</em>. 磁单极的矢势在赤道两侧的拼接相位差是 <span class="math inline">\(e g\)</span>；波函数单值要求该相位差是 <span class="math inline">\(2\pi\)</span> 的整数倍，即 <span class="math inline">\(eg=2\pi n\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（S-duality）.</strong> <span class="math inline">\(e&#39;=1/e\)</span>、<span class="math inline">\(g&#39;=2\pi e\)</span> 时 <span class="math inline">\(e&#39;g&#39;=2\pi\)</span>；<span class="math inline">\(e=1\)</span> 自偶。</p>
+</blockquote>
+<p><em>证明</em>. 由 Dirac 量子化 <span class="math inline">\(g=2\pi/e\)</span>；对偶描述里 <span class="math inline">\(e&#39;=1/e\)</span>、<span class="math inline">\(g&#39;=2\pi/e&#39;=2\pi e\)</span>。乘积 <span class="math inline">\(e&#39;g&#39;=2\pi\)</span>。<span class="math inline">\(e=1\)</span> 时 <span class="math inline">\(e&#39;=1\)</span>、<span class="math inline">\(g&#39;=2\pi=g\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-3"><strong>定理 2.3（Montonen–Olive）.</strong> <span class="math inline">\(\tau\to-1/\tau\)</span> 是对合；<span class="math inline">\(\theta=0\)</span> 时 <span class="math inline">\(g_{\rm YM}\to1/g_{\rm YM}\)</span>。</p>
+</blockquote>
+<p><em>证明</em>. <span class="math inline">\(\tau=i\,2\pi/g_{\rm YM}^2\)</span>（<span class="math inline">\(\theta=0\)</span>）；<span class="math inline">\(-1/\tau=i\,g_{\rm YM}^2/(2\pi)\)</span>，故 <span class="math inline">\(g_{\rm YM}^2\to(2\pi)^2/g_{\rm YM}^2\)</span>，在 <span class="math inline">\(2\pi\)</span> 归一化下即 <span class="math inline">\(1/g_{\rm YM}\)</span>。<span class="math inline">\(S^2=1\)</span> 由分式线性变换直接验证。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-4"><strong>定理 2.4（电磁对偶）.</strong> <span class="math inline">\(F\leftrightarrow*F\)</span> 互换 <span class="math inline">\(dF=0\)</span> 与 <span class="math inline">\(d*F=0\)</span>；S-duality 是它在耦合常数上的读数。</p>
+</blockquote>
+<p><em>证明</em>. 4d 的 <span class="math inline">\(*\)</span> 在 2-形式上 <span class="math inline">\(*^2=1\)</span>（C21 定理 2.1），故 <span class="math inline">\(F\leftrightarrow*F\)</span> 是对合；无源 Maxwell 方程在这对合下互换。电荷与磁荷随之互换，耦合常数读数即 <span class="math inline">\(e\leftrightarrow g\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="数值">§3 数值</h2>
+<p><strong>Dirac.</strong> <span class="math inline">\(e=0.5,1,2,3\)</span>、<span class="math inline">\(n=1,2\)</span> 的 <span class="math inline">\(eg\)</span> 都是 <span class="math inline">\(2\pi n\)</span>。</p>
+<p><strong>S-duality.</strong> <span class="math inline">\(e=1\)</span> 自偶：<span class="math inline">\(e&#39;=1\)</span>、<span class="math inline">\(g&#39;=2\pi=g\)</span>。<span class="math inline">\(e=0.5\)</span> 与 <span class="math inline">\(e=2\)</span> 的谱在 <span class="math inline">\(e\leftrightarrow1/e\)</span> 下互换（表见摘要）。</p>
+<p><strong>Montonen–Olive.</strong> <span class="math inline">\(g_{\rm YM}=0.5,1,2\)</span> 的 <span class="math inline">\(1/(1/g)=g\)</span>；对合逐点成立。</p>
+<hr />
+<h2 id="与已有共扼的位置">§4 与已有共扼的位置</h2>
+<ul>
+<li><strong>C21 4d Hodge</strong>（Zb080）：<span class="math inline">\(*\)</span> 在 2-形式上 <span class="math inline">\(*^2=1\)</span>，给 <span class="math inline">\(F\leftrightarrow*F\)</span>；C35 是它在电荷/磁荷与耦合常数上的读数。</li>
+<li><strong>C23 Fourier</strong>（Zb077）：交换群对偶；C35 的 S-duality 是耦合常数反演，不是群对偶。</li>
+<li><strong>C32 非交换 Fourier</strong>（Zb146）：有限群表示；C35 是规范耦合的对偶，层不同。</li>
+<li><strong>C34 bosonization</strong>（Zb148）：1+1D 费米–玻色；C35 是 3+1D 电磁对偶，层不同。</li>
+</ul>
+<p><strong>实际收益.</strong> S-duality 把强耦合与弱耦合写成同一理论的两个描述：<span class="math inline">\(e\to1/e\)</span> 时 <span class="math inline">\(g\to2\pi e\)</span>，Dirac 格子 <span class="math inline">\(eg=2\pi n\)</span> 保持。<span class="math inline">\(e=1\)</span> 是自偶点，<span class="math inline">\(g=2\pi\)</span>。C21 的场方程对偶在这张表里是 <span class="math inline">\(F\leftrightarrow*F\)</span> 的一行，C35 是耦合常数的一行。</p>
+<hr />
+<h2 id="机器核验">§5 机器核验</h2>
+<p><strong>主脚本.</strong> <code>ZeroGPU/src/zb149_sduality.py</code>：</p>
+<ul>
+<li>Dirac 量子化（<span class="math inline">\(e=0.5,1,2,3\)</span>，<span class="math inline">\(n=1,2\)</span>）；</li>
+<li>S-duality（<span class="math inline">\(e&#39;=1/e\)</span>、<span class="math inline">\(g&#39;=2\pi e\)</span>、<span class="math inline">\(e&#39;g&#39;=2\pi\)</span>）；</li>
+<li>自偶点 <span class="math inline">\(e=1\)</span>；</li>
+<li>Montonen–Olive 对合。</li>
+</ul>
+<p><strong>21/21 项检查全过</strong>：Dirac <span class="math inline">\(eg=2\pi n\)</span>；S-duality 的 <span class="math inline">\(e&#39;g&#39;\)</span> 与 <span class="math inline">\(g&#39;\)</span> 关系；<span class="math inline">\(e=1\)</span> 自偶；Montonen–Olive 对合。</p>
+<p><strong>独立复核.</strong> <code>_staging/zb149_crosscheck.py</code> 用<strong>独立公式</strong>重算 <span class="math inline">\(g=2\pi/e\)</span>、<span class="math inline">\(e&#39;=1/e\)</span>、<span class="math inline">\(g&#39;=2\pi/e&#39;\)</span>，与主脚本逐点比较；四个 <span class="math inline">\(e\)</span> 全部一致，<strong>PASS</strong>。</p>
+<p><strong>数据.</strong> <code>ZeroGPU/results/zb149_sduality.json</code>。</p>
+<hr />
+<h2 id="输入分类与量纲">§6 输入分类与量纲</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(e=0.5,1,2,3\)</span>；<span class="math inline">\(n=1,2\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">§1、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dirac 量子化、S-duality、Montonen–Olive</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1 定义 1.1–1.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">电磁对偶 <span class="math inline">\(F\leftrightarrow*F\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">C21（Zb080 定理 2.1）</td>
+</tr>
+<tr>
+<td style="text-align: left;">具体材料／物理映射</td>
+<td style="text-align: left;">观测／文献（F）</td>
+<td style="text-align: left;">不在本篇</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> <span class="math inline">\(e,g\)</span> 是耦合常数（<span class="math inline">\(\hbar=c=1\)</span> 下无量纲）；<span class="math inline">\(\theta\)</span>、<span class="math inline">\(\tau\)</span> 无量纲。不引入新的有量纲常数。</p>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<ol type="1">
+<li><strong>对象</strong>：4d Maxwell 的电荷/磁荷与 <span class="math inline">\(e=0.5,1,2,3\)</span> 的读数；<strong>N=4</strong> SYM 的 Montonen–Olive 只作对合核验。非阿贝尔规范场的完整谱不在本篇。</li>
+<li><strong>Dirac 量子化</strong>：<span class="math inline">\(eg=2\pi n\)</span> 是单值性条件；<span class="math inline">\(n\)</span> 的整数性是拓扑，不是动力学。</li>
+<li><strong>S-duality</strong>：<span class="math inline">\(e\to1/e\)</span>、<span class="math inline">\(g\to2\pi e\)</span> 的约定下自偶点是 <span class="math inline">\(e=1\)</span>；不同归一化只改数值，不改结构。</li>
+<li><strong>Montonen–Olive</strong>：<span class="math inline">\(\tau\to-1/\tau\)</span> 的完整陈述需要 <strong>N=4</strong> SYM 的谱；本篇只核验对合与 <span class="math inline">\(\theta=0\)</span> 的 <span class="math inline">\(g\to1/g\)</span>。</li>
+<li><strong>C21/C23/C32/C34 的边界</strong>：C21 是 4d Hodge，C23 是 Fourier，C32 是非交换有限群，C34 是 1+1D 玻色化；C35 是 S-duality。四者不互相替换。</li>
+<li><strong>材料</strong>：本篇是场论对偶的读数，不涉及具体材料参数。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 1.1–1.4</td>
+<td style="text-align: left;">电磁对偶、电荷/磁荷、S-duality、Montonen–Olive</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;"><span class="math inline">\(eg=2\pi n\)</span></td>
+<td style="text-align: left;">导出（证明＋数值）</td>
+<td style="text-align: left;">§2、§3、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;"><span class="math inline">\(e\to1/e\)</span>、<span class="math inline">\(g\to2\pi e\)</span>、<span class="math inline">\(e=1\)</span> 自偶</td>
+<td style="text-align: left;">导出（证明＋数值）</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.3</td>
+<td style="text-align: left;">Montonen–Olive 对合</td>
+<td style="text-align: left;">导出（证明＋数值）</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.4</td>
+<td style="text-align: left;"><span class="math inline">\(F\leftrightarrow*F\)</span></td>
+<td style="text-align: left;">导出（C21）</td>
+<td style="text-align: left;">§2、§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3</td>
+<td style="text-align: left;">四个 <span class="math inline">\(e\)</span> 的 Dirac/S-duality 读数</td>
+<td style="text-align: left;">模型内数值</td>
+<td style="text-align: left;">§3；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">21/21、独立复核 PASS</td>
+<td style="text-align: left;">机器检查</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">输入分类</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7</td>
+<td style="text-align: left;">归一化约定、N=4 完整谱、C21/C23/C32/C34 边界</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">§7</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb149,
+  title  = {S-duality：电磁对偶、强–弱耦合交换与 Montonen–Olive},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb149},
+  url    = {https://sdoygb.github.io/Zero/Zb149/}
+}</pre></div><div class="nav"><a href="../Zb148/">← Zb148</a><a href="../Zb150/">Zb150 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

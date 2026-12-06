@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb018 · 运动学：态、可观测量与读出计数——Born 比值不是新公理</title>
+<meta name="description" content="运动学：态、可观测量与读出计数——Born 比值不是新公理">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb018 · 运动学：态、可观测量与读出计数——Born 比值不是新公理</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb001（两条公理：零不停留、不设概率）、Zb003（层与词层）、Zb007（模流与内禀频率）</td></tr><tr><th>登记日期</th><td>2026-10-30</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇建立量子运动学，并把”概率”的位置说清：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{可观测量}:\ \text{自伴算子}\ A=A^\ast\ \text{（有限维、实谱）};\\
+&amp;\textbf{读出计数}:\ N_k=\operatorname{tr}(\rho P_k);\\
+&amp;\textbf{Born 比值}:\ p_k=\frac{\operatorname{tr}(\rho P_k)}{\operatorname{tr}\rho}=\operatorname{tr}(\rho P_k)\quad(\operatorname{tr}\rho=1);\\
+&amp;\textbf{记账}:\ p_k\ \text{是}\textbf{计数比}，\text{由公理②（不设概率）留给} \text{读出}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>谱定理（定理 1.2）</strong>：有限维自伴算子有实谱与正交本征基，可观测量的”读数”因此是实数。</li>
+<li><strong>Born 比值定理（定理 2.2）</strong>：把读数定义为 <span class="math inline">\(\operatorname{tr}(\rho P_k)\)</span> 后，比值自动非负、归一、对正交分解可加——<strong>不需要额外公设</strong>。</li>
+<li><strong>纯态的两次方（定理 5.1）</strong>：<span class="math inline">\(\rho=\lvert\psi\rangle\langle\psi\rvert\)</span> 时 <span class="math inline">\(p_k=\lvert\langle k\rvert\psi\rangle\rvert^2\)</span>，即”振幅的模方”由迹的定义直接给出。</li>
+<li><strong>概率从计数测度来（定理 3.1／推论 3.2）</strong>：均匀计数测度在<strong>任意</strong>粗粒化下的推前是概率测度（非负、归一、可加，三行证完）。取”层高”这一粗粒化，推前恰是 Zb047 的层权重 <span class="math inline">\(w_h\)</span>——故<strong>概率不是公设，是推前</strong>。</li>
+</ol>
+<p><strong>一处记账</strong>：把”读出”实现为投影 <span class="math inline">\(P_k\)</span> 上的迹，是<strong>结构选择（I）</strong>；它的后果（非负、归一、可加）是定理。</p>
+<hr />
+<h2 id="态与可观测量">§1 态与可观测量</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（有限维量子系统）.</strong> 系统由一个复 Hilbert 空间 <span class="math inline">\(\mathcal H=\mathbb C^n\)</span> 描述。</p>
+</blockquote>
+<ul>
+<li><strong>态</strong>：<span class="math inline">\(\rho\in M_n(\mathbb C)\)</span>，满足 <span class="math inline">\(\rho=\rho^\ast\)</span>、<span class="math inline">\(\rho\ge0\)</span>（半正定）、<span class="math inline">\(\operatorname{tr}\rho=1\)</span>。</li>
+<li><strong>可观测量</strong>：自伴算子 <span class="math inline">\(A=A^\ast\)</span>。</li>
+<li><strong>纯态</strong>：<span class="math inline">\(\rho^2=\rho\)</span> 的态；此时 <span class="math inline">\(\rho=\lvert\psi\rangle\langle\psi\rvert\)</span> 对某个单位向量 <span class="math inline">\(\psi\)</span>。</li>
+</ul>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（谱定理，有限维）.</strong> 自伴 <span class="math inline">\(A\)</span> 有分解</p>
+</blockquote>
+<p><span class="math display">\[
+A=\sum_{k}\lambda_k P_k,\qquad \lambda_k\in\mathbb R,\qquad P_kP_{k&#39;}=\delta_{kk&#39;}P_k,\qquad \sum_kP_k=I .
+\tag{1.1}
+\]</span></p>
+<p><em>证明.</em> 有限维复空间上的自伴算子有本征值：特征多项式在 <span class="math inline">\(\mathbb C\)</span> 上有根，设 <span class="math inline">\(A\psi=\lambda\psi\)</span>，则 <span class="math inline">\(\lambda\|\psi\|^2=\langle\psi,A\psi\rangle=\overline{\langle A\psi,\psi\rangle}=\bar\lambda\|\psi\|^2\)</span>，故 <span class="math inline">\(\lambda\in\mathbb R\)</span>。不同本征值的本征子空间互相正交：<span class="math inline">\((\lambda-\lambda&#39;)\langle u,v\rangle=\langle Au,v\rangle-\langle u,Av\rangle=0\)</span>。取各子空间的正交基即得 (1.1)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 可观测量的”读数”是实数，这一点由自伴性给出（不是由公设加上的）。</p>
+<hr />
+<h2 id="读出与-born-比值">§2 读出与 Born 比值</h2>
+<blockquote>
+<p><strong>结构选择（I）（读出）.</strong> 对可观测量的谱分解 (1.1)，<strong>读出</strong>定义为：给定量子态 <span class="math inline">\(\rho\)</span>，第 <span class="math inline">\(k\)</span> 个结果的出现<strong>计数</strong>是</p>
+</blockquote>
+<p><span class="math display">\[
+N_k(\rho):=\operatorname{tr}(\rho P_k).
+\tag{2.1}
+\]</span></p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（Born 比值）.</strong> 记 <span class="math inline">\(N:=\sum_kN_k(\rho)\)</span>。则</p>
+</blockquote>
+<p><span class="math display">\[
+p_k:=\frac{N_k}{N}=\operatorname{tr}(\rho P_k),\qquad p_k\ge0,\qquad \sum_kp_k=1,\qquad p_k+p_{k&#39;}=p_{k\cup k&#39;},
+\tag{2.2}
+\]</span></p>
+<p>其中最后一条指 <span class="math inline">\(P_k+P_{k&#39;}\)</span> 仍是投影时的合并读数。</p>
+<p><em>证明.</em> <strong>归一</strong>：<span class="math inline">\(\sum_kN_k=\sum_k\operatorname{tr}(\rho P_k)=\operatorname{tr}\bigl(\rho\sum_kP_k\bigr)=\operatorname{tr}(\rho I)=\operatorname{tr}\rho=1\)</span>，故 <span class="math inline">\(N=1\)</span>、<span class="math inline">\(p_k=N_k\)</span>。 <strong>非负</strong>：<span class="math inline">\(\rho\ge0\)</span> 与 <span class="math inline">\(P_k\ge0\)</span> 给出 <span class="math inline">\(\rho^{1/2}P_k\rho^{1/2}\ge0\)</span>，故 <span class="math inline">\(\operatorname{tr}(\rho P_k)=\operatorname{tr}(\rho^{1/2}P_k\rho^{1/2})\ge0\)</span>。 <strong>可加</strong>：若 <span class="math inline">\(P_kP_{k&#39;}=0\)</span>，则 <span class="math inline">\(P_k+P_{k&#39;}\)</span> 是到直和的投影，<span class="math inline">\(\operatorname{tr}(\rho(P_k+P_{k&#39;}))=\operatorname{tr}(\rho P_k)+\operatorname{tr}(\rho P_{k&#39;})\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 三条性质都由 <span class="math inline">\(\operatorname{tr}\)</span> 的线性与 <span class="math inline">\(\rho\)</span> 的半正定性给出。<strong>没有第三条公理</strong>说”概率等于迹的模方”——那正是 (2.1) 的定义加上 (2.2) 的推论。</p>
+<hr />
+<h3 id="gleason-的维度门槛2d-反例">2.5 Gleason 的维度门槛：2D 反例</h3>
+<p>Gleason 定理的结论（<span class="math inline">\(\dim\ge3\)</span> 时，投影格上的测度由密度矩阵诱导）在 <span class="math inline">\(\dim=2\)</span> 不成立。 取 <span class="math display">\[
+f(\theta):=\frac{1+\cos6\theta}{2}.
+\tag{2.3}
+\]</span> 则：</p>
+<ol type="1">
+<li><span class="math inline">\(f(\theta)\ge0\)</span>；</li>
+<li><span class="math inline">\(f(\theta)+f(\theta+\pi/2)=1\)</span>（归一）；</li>
+<li>不存在 <span class="math inline">\(a,b,c\in\mathbb R\)</span> 使 <span class="math inline">\(f(\theta)=a+b\cos2\theta+c\sin2\theta\)</span> 对一切 <span class="math inline">\(\theta\)</span> 成立。</li>
+</ol>
+<p>第 3 条是关键：<span class="math inline">\(f\)</span> 含频率 <span class="math inline">\(6\)</span>，而 <span class="math inline">\(\operatorname{span}\{1,\cos2\theta,\sin2\theta\}\)</span> 只含频率 <span class="math inline">\(0,2\)</span>； 在 <span class="math inline">\((0,2\pi)\)</span> 上 <span class="math inline">\(\cos6\theta\)</span> 与 <span class="math inline">\(1,\cos2\theta,\sin2\theta\)</span> 都正交，故 <span class="math display">\[
+\int_0^{2\pi}f(\theta)\cos6\theta\,d\theta=\frac\pi2\ne0,
+\]</span> 而任何 <span class="math inline">\(a+b\cos2\theta+c\sin2\theta\)</span> 乘 <span class="math inline">\(\cos6\theta\)</span> 的积分都为 <span class="math inline">\(0\)</span>，矛盾。</p>
+<p><strong>读法.</strong> 2D 的 Born 比值必须由迹定义（定理 2.2）给出；Gleason 的唯一性论证只在 <span class="math inline">\(\dim\ge3\)</span> 可用。 这不是 Born 规则的例外，而是「Gleason 的前提在 2D 不成立」的边界。</p>
+<p><strong>Lean 指针</strong>：<code>Zero/Zb018_Gleason.lean</code>，主定理 <code>zb018_gleason_f_nonneg</code>、 <code>zb018_gleason_f_add</code>、<code>zb018_gleason_not_state_induced</code>。</p>
+<hr />
+<h2 id="计数测度的推前概率从哪里来">§3 计数测度的推前：概率从哪里来</h2>
+<p>公理②说”不设概率”。本节说明<strong>概率从哪来</strong>：它是<strong>计数测度的推前</strong>。</p>
+<blockquote>
+<p id="def-3-0"><strong>定义 3.0（计数测度）.</strong> 在有限集 <span class="math inline">\(\mathcal W\)</span> 上取</p>
+</blockquote>
+<p><span class="math display">\[
+\mu(A):=\frac{|A|}{|\mathcal W|}.
+\tag{3.1}
+\]</span></p>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（推前是概率测度）.</strong> 设 <span class="math inline">\(\pi:\mathcal W\to\mathcal E\)</span> 是任意<strong>粗粒化</strong>（把微观对象映到可观测事件）。则推前</p>
+</blockquote>
+<p><span class="math display">\[
+p:=\mu\circ\pi^{-1},\qquad p(E)=\frac{|\pi^{-1}(E)|}{|\mathcal W|}
+\tag{3.2}
+\]</span></p>
+<p>是 <span class="math inline">\(\mathcal E\)</span> 上的<strong>概率测度</strong>。</p>
+<p><em>证明.</em> 三条逐项：<strong>非负</strong> <span class="math inline">\(p(E)=\mu(\pi^{-1}E)\ge0\)</span>；<strong>归一</strong> <span class="math inline">\(p(\mathcal E)=\mu(\mathcal W)=1\)</span>；<strong>可加</strong> 对不交并 <span class="math inline">\(E\sqcup F\)</span> 有 <span class="math inline">\(\pi^{-1}(E\sqcup F)=\pi^{-1}E\sqcup\pi^{-1}F\)</span>，而 <span class="math inline">\(\mu\)</span> 可加。<span class="math inline">\(\blacksquare\)</span></p>
+<p><span class="math display">\[
+\boxed{\;\text{概率不需要作为公设引入};\ \text{它是计数测度在粗粒化下的}\textbf{推前}.\;}
+\]</span></p>
+<blockquote>
+<p id="cor-3-2"><strong>推论 3.2（层权重就是概率）.</strong> 取粗粒化 <span class="math inline">\(\pi(w)=h(w)\)</span>（层高，见 Zb047 §4 的定义 4.0），则</p>
+</blockquote>
+<p><span class="math display">\[
+p(h)=\frac{b_h}{|\mathcal W_L|}=w_h .
+\tag{3.3}
+\]</span></p>
+<p><em>证明.</em> 代入 (3.2)：<span class="math inline">\(\pi^{-1}(h)=\mathcal W_h\)</span>，故 <span class="math inline">\(p(h)=|\mathcal W_h|/|\mathcal W_L|=b_h/|\mathcal W_L|\)</span>，正是 Zb047 定义 4.0 的层权重。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（<span class="math inline">\(L=4\)</span>）.</strong> <span class="math inline">\(|\mathcal W_4|=\binom42=6\)</span>；层词数 <span class="math inline">\((b_1,b_2)=(4,2)\)</span>，故 <span class="math inline">\(p=(2/3,1/3)\)</span>，和为 <span class="math inline">\(1\)</span>。</p>
+<p><strong>读法（这条把三件事接上）.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">对象</th>
+<th style="text-align: left;">它是什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">计数测度 <span class="math inline">\(\mu\)</span></td>
+<td style="text-align: left;">公理②允许的<strong>唯一</strong>测度（均匀计数）</td>
+</tr>
+<tr>
+<td style="text-align: left;">推前 <span class="math inline">\(p=\mu\circ\pi^{-1}\)</span></td>
+<td style="text-align: left;"><strong>概率测度</strong>——不需要额外公设</td>
+</tr>
+<tr>
+<td style="text-align: left;">层权重 <span class="math inline">\(w_h\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(p\)</span> 在”层高”这个粗粒化下的值</td>
+</tr>
+</tbody>
+</table>
+<p>故本库的”概率”有两个层次：</p>
+<ol type="1">
+<li><strong>读出比</strong> <span class="math inline">\(p_k=\operatorname{tr}(\rho P_k)\)</span>（定理 2.2）——这是<strong>态</strong>给的概率；</li>
+<li><strong>计数推前</strong> <span class="math inline">\(p(E)=\mu(\pi^{-1}E)\)</span>（定理 3.1）——这是<strong>测度</strong>给的概率。</li>
+</ol>
+<p>两者都从已经有的东西里算出来，都不需要把”概率”当作基本概念。</p>
+<p><strong>边界.</strong> 本节不涉及”为什么观测到的频率趋近 <span class="math inline">\(p\)</span>“——那要引大数定律（§6）。</p>
+<hr />
+<h2 id="与公理②的关系">§4 与公理②的关系</h2>
+<p>公理②说”不设概率”。本篇的处理是：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">层</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">动力学</td>
+<td style="text-align: left;">幺正演化（确定性的）</td>
+<td style="text-align: left;">定理（见下篇）</td>
+</tr>
+<tr>
+<td style="text-align: left;">读出</td>
+<td style="text-align: left;">投影 <span class="math inline">\(P_k\)</span> 上的迹计数 (2.1)</td>
+<td style="text-align: left;">结构选择（I）</td>
+</tr>
+<tr>
+<td style="text-align: left;">比值</td>
+<td style="text-align: left;"><span class="math inline">\(p_k=\operatorname{tr}(\rho P_k)\)</span></td>
+<td style="text-align: left;"><strong>定理</strong> 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">频率解释</td>
+<td style="text-align: left;">大量独立读出的相对频率趋近 <span class="math inline">\(p_k\)</span></td>
+<td style="text-align: left;">定理（大数定律，§4）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p id="prop-4-1"><strong>命题 4.1（比值与公理的分工）.</strong> 公理②禁止的是”把概率当作基本的、不可再解释的东西”；它允许”计数比”存在。(2.2) 的 <span class="math inline">\(p_k\)</span> 是计数比，其地位与掷骰子的相对频率相同。</p>
+</blockquote>
+<p><em>证明.</em> 结构选择（读出）(2.1) 与定理 2.2 只用到迹与半正定性，未引入任何概率测度或随机跳变。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="纯态两次方的来源">§5 纯态：两次方的来源</h2>
+<blockquote>
+<p id="thm-5-1"><strong>定理 5.1（纯态）.</strong> 若 <span class="math inline">\(\rho=\lvert\psi\rangle\langle\psi\rvert\)</span>（<span class="math inline">\(\|\psi\|=1\)</span>），则对任意投影 <span class="math inline">\(P_k\)</span>：</p>
+</blockquote>
+<p><span class="math display">\[
+p_k=\operatorname{tr}(\rho P_k)=\langle\psi\rvert P_k\lvert\psi\rangle .
+\tag{4.1}
+\]</span></p>
+<p>若进一步 <span class="math inline">\(P_k=\lvert k\rangle\langle k\rvert\)</span> 是某个正交基的投影，则</p>
+<p><span class="math display">\[
+p_k=\lvert\langle k\rvert\psi\rangle\rvert^2 .
+\tag{4.2}
+\]</span></p>
+<p><em>证明.</em> 用迹的循环性：<span class="math inline">\(\operatorname{tr}(\lvert\psi\rangle\langle\psi\rvert P_k)=\operatorname{tr}(\langle\psi\rvert P_k\lvert\psi\rangle)=\langle\psi\rvert P_k\lvert\psi\rangle\)</span>（内积是标量，迹等于它自身）。取 <span class="math inline">\(P_k=\lvert k\rangle\langle k\rvert\)</span> 得 <span class="math inline">\(\langle\psi\rvert k\rangle\langle k\rvert\psi\rangle=\lvert\langle k\rvert\psi\rangle\rvert^2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> “振幅的模方”是<strong>算子迹</strong>的直接结果，不是独立公设。这也解释了为什么 <span class="math inline">\(p_k\)</span> 必须是非负的：它是 <span class="math inline">\(\langle\psi\rvert P_k\lvert\psi\rangle\)</span>，一个半正定二次型。</p>
+<hr />
+<h2 id="频率趋近引用">§6 频率趋近（引用）</h2>
+<p>大量<strong>独立</strong>读出的相对频率趋近 <span class="math inline">\(p_k\)</span>，这是概率论的大数定律（外部定理）。它的前提是”读出彼此独立”，这在本库是<strong>结构选择（I）</strong>：把每次读出当作同分布且互不影响。</p>
+<p><strong>读法.</strong> 大数定律把”计数比”与”观测到的频率”接起来；本库不为它付新的物理公设。</p>
+<hr />
+<h2 id="量纲">§7 量纲</h2>
+<ul>
+<li><span class="math inline">\(\rho\)</span>、<span class="math inline">\(P_k\)</span>、<span class="math inline">\(A\)</span> 无量纲。</li>
+<li>本征值 <span class="math inline">\(\lambda_k\)</span> 的量纲由具体可观测量决定。</li>
+<li>本篇不引入有量纲常数。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.2</td>
+<td style="text-align: left;">有限维谱定理</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;">Born 比值：非负、归一、可加</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.1／推论 3.2</td>
+<td style="text-align: left;">计数测度的推前是概率测度；层权重就是概率</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.1</td>
+<td style="text-align: left;">计数比与公理②的分工</td>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 5.1</td>
+<td style="text-align: left;">纯态 ⟹ 模方</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">频率趋近引大数定律</td>
+<td style="text-align: left;">引用＋(I)</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.5</td>
+<td style="text-align: left;">2D Gleason 反例：<span class="math inline">\(f=(1+\cos6\theta)/2\)</span> 非态诱导</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2.5</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb018,
+  title  = {运动学：态、可观测量与读出计数——Born 比值不是新公理},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb018},
+  url    = {https://sdoygb.github.io/Zero/Zb018/}
+}</pre></div><div class="nav"><a href="../Zb017/">← Zb017</a><a href="../Zb019/">Zb019 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

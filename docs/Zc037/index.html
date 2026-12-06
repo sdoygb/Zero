@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc037 · 谱图反演的纤维收缩：碎片与切口、必要条件分层、同层相遇</title>
+<meta name="description" content="谱图反演的纤维收缩：碎片与切口、必要条件分层、同层相遇">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc037 · 谱图反演的纤维收缩：碎片与切口、必要条件分层、同层相遇</h1><h2 id="摘要">摘要</h2>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{可解}:\ \text{唯一反演}\iff f\ \text{单射};\quad \text{否则最优结果是纤维内选代表};\\
+&amp;\textbf{分解}:\ \mathcal D_B(\Gamma)=\bigl(\{C_1,\dots,C_k\},\ B\bigr);\quad \text{只留碎片}\Rightarrow\text{不可逆},\ \text{带切口}\Rightarrow\text{可重建};\\
+&amp;\textbf{过滤}:\ C_{k+1}=C_k\cap\{c:P(c)\},\quad \text{单调收缩（只能变小）};\\
+&amp;\textbf{分层}:\ \text{粗层必要条件（无损、可硬删）}\ |\ \text{细层打分（有损、只排序）};\\
+&amp;\textbf{相遇}:\ \text{同一个 } f_\ell \text{ 才可比；交集收缩，笛卡尔积不收缩}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条正面结果</strong></p>
+<ol type="1">
+<li><strong>分解的无损条件（命题 2.3）</strong>：给定<strong>碎片集</strong>与<strong>带端点的切口集</strong>，原图可重建，模去各碎片的内部自同构；只给碎片集则不可重建（命题 2.2 的反例）。</li>
+<li><strong>过滤的单调性（命题 3.2）</strong>：交集运算使候选集单调收缩；收缩比 <span class="math inline">\(\rho_k=\lvert C_0\rvert/\lvert C_k\rvert\)</span> 单调不减。</li>
+<li><strong>必要条件过滤无损（命题 3.4）</strong>：判据者是真解的必要条件，则 <span class="math inline">\(\mathrm{recall}=1\)</span> 有保证；故”可以在粗层硬删”是可证的，不是约定。</li>
+<li><strong>同层相遇（命题 5.2–5.4）</strong>：两端映到同一粗空间才有非空交集；交集收缩而笛卡尔积不收缩；空集有二义，须可区分。</li>
+</ol>
+<p><strong>一句话</strong>：<strong>反演不靠动力学，靠单射；能保证的是纤维收缩（粗层无损）与置信度（纤维大小），不能保证的是唯一与 top-1。</strong></p>
+<hr />
+<h2 id="正向映射与纤维">§1 正向映射与纤维</h2>
+<blockquote>
+<p><strong>本篇用到的分子表达</strong>：<span class="math inline">\(\mathfrak M\)</span> 的七格、每格的唯一读数、以及七个格间运算见 <strong>Zc038</strong>（定义 1.1、表 1、表 2、命题 2.1）。本篇只用其中两处：<span class="math inline">\(\mathcal F\)</span>（碎片与切口，定义 2.1）与 <span class="math inline">\(\mathrm{Score}\)</span>（式 6.1）。</p>
+</blockquote>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（正向映射）.</strong> 记 <span class="math inline">\(\mathcal S\)</span> 为分子结构（带元素标签的图，Zb092 定义 1.1 的形式），<span class="math inline">\(\mathcal Y\)</span> 为谱图。正向映射 <span class="math display">\[f:\mathcal S\to\mathcal Y,\qquad f=\text{碎裂}\circ\text{电离}\circ\text{测量}.\]</span> 对 <span class="math inline">\(y\in\mathcal Y\)</span>，其<strong>纤维</strong> <span class="math inline">\(f^{-1}(y):=\{s\in\mathcal S: f(s)=y\}\)</span>。</p>
+</blockquote>
+<blockquote>
+<p id="prop-1-2"><strong>命题 1.2（唯一反演 <span class="math inline">\(\iff\)</span> 单射）.</strong> 存在 <span class="math inline">\(g:\mathcal Y\to\mathcal S\)</span> 使 <span class="math inline">\(g\circ f=\mathrm{id}_{\mathcal S}\)</span> 当且仅当 <span class="math inline">\(f\)</span> 单射。</p>
+</blockquote>
+<p><em>证明.</em> 若 <span class="math inline">\(f(s_1)=f(s_2)=y\)</span>、<span class="math inline">\(s_1\ne s_2\)</span>，则 <span class="math inline">\(g(y)\)</span> 至多等于其中之一，另一个不满足 <span class="math inline">\(g\circ f=\mathrm{id}\)</span>。反之 <span class="math inline">\(f\)</span> 单射时，取 <span class="math inline">\(g(y)\)</span> 为 <span class="math inline">\(f^{-1}(y)\)</span> 的唯一元即得。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-1-3"><strong>推论 1.3（最优可达结果是选代表）.</strong> 对任一 <span class="math inline">\(y\)</span>，可达到的最好结果是<strong>在 <span class="math inline">\(f^{-1}(y)\)</span> 里选一个代表</strong>；“恢复真结构”可实现 <span class="math inline">\(\iff\)</span> 该结构所在纤维是单元素。</p>
+</blockquote>
+<p><strong>纤维非空的三处来源（均为构造层，不属于本框架的定理）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">来源</th>
+<th style="text-align: left;">机制</th>
+<th style="text-align: left;">后果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">同分异构单元</td>
+<td style="text-align: left;">质量相同而结构不同（元素表内事实，C）</td>
+<td style="text-align: left;">质量串相同</td>
+</tr>
+<tr>
+<td style="text-align: left;">同质量排列</td>
+<td style="text-align: left;">单元顺序不同</td>
+<td style="text-align: left;">需靠切口模式分辨</td>
+</tr>
+<tr>
+<td style="text-align: left;">缺峰与噪声</td>
+<td style="text-align: left;">碎裂不全、峰强随仪器变</td>
+<td style="text-align: left;"><span class="math inline">\(f\)</span> 不是函数，是关系</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 推论 1.3 把题目从”求 <span class="math inline">\(g\)</span>“改成”求 <span class="math inline">\(f^{-1}(y)\)</span> 并报出 <span class="math inline">\(\lvert f^{-1}(y)\rvert\)</span>“。前者不可能（命题 1.2），后者可做。</p>
+<hr />
+<h2 id="分解必须带切口">§2 分解必须带切口</h2>
+<p>反演的可操作形式是”把结构拆开、把碎片与谱对齐”。本节给这个动作的准确定义，并证明<strong>只留碎片会不可逆</strong>。</p>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（带切口的分解）.</strong> 设 <span class="math inline">\(\Gamma=(V,E)\)</span> 为分子图（Zb092 定义 1.1），<span class="math inline">\(B\subseteq E\)</span> 为<strong>切口集</strong>（被断开的键集）。令 <span class="math inline">\(\Gamma\setminus B\)</span> 的连通块为 <span class="math inline">\(C_1,\dots,C_k\)</span>（<strong>碎片</strong>，含各自顶点与内部边）。定义 <span class="math display">\[\mathcal D_B(\Gamma):=\bigl(\{C_1,\dots,C_k\},\ B\bigr).\]</span> <strong>术语说明</strong>：本节的”切口”是<strong>边集</strong>，与 Zb074 定义 5.1 的”端口”（子系统边界上的一块）<strong>不是同一个对象</strong>，两词不混用。</p>
+</blockquote>
+<blockquote>
+<p id="prop-2-2"><strong>命题 2.2（只留碎片集非单射）.</strong> 映射 <span class="math inline">\(\Gamma\mapsto\{C_1,\dots,C_k\}\)</span>（不带 <span class="math inline">\(B\)</span>）不是单射。</p>
+</blockquote>
+<p><em>证明.</em> 取环 <span class="math inline">\(C_n\)</span>（<span class="math inline">\(n\ge4\)</span>），取两个不同的单边切口 <span class="math inline">\(B_1=\{e_1\}\)</span>、<span class="math inline">\(B_2=\{e_2\}\)</span>。两种情形下 <span class="math inline">\(\Gamma\setminus B\)</span> 都是一条含 <span class="math inline">\(n-1\)</span> 条边的路径，作为无标号图同构，故碎片集相同；而 <span class="math inline">\(B_1\ne B_2\)</span>。两个不同原图映到同一碎片集，故非单射（更准确地说：碎片集不能确定 <span class="math inline">\(B\)</span>，从而不能确定 <span class="math inline">\(\Gamma\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-3"><strong>命题 2.3（带切口的分解不含量损失）.</strong> 设碎片集按<strong>带顶点标签的子图</strong>给出，切口集 <span class="math inline">\(B\)</span> 按<strong>带两端点</strong>的边集给出。则 <span class="math display">\[V=\bigcup_i V(C_i),\qquad E=\Bigl(\bigcup_i E(C_i)\Bigr)\cup B,\]</span> 故 <span class="math inline">\(\Gamma\)</span> 由 <span class="math inline">\(\mathcal D_B(\Gamma)\)</span> 唯一重建；若碎片只按同构类给出，则自由度为 <span class="math inline">\(\prod_i\lvert\operatorname{Aut}(C_i)\rvert\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\Gamma\setminus B\)</span> 的边正是各碎片的内部边，故 <span class="math inline">\(\bigcup_iE(C_i)=E\setminus B\)</span>；加上 <span class="math inline">\(B\)</span> 得 <span class="math inline">\(E\)</span>。顶点集由边集确定。若碎片只给同构类，则每个碎片可独立施加自同构而 <span class="math inline">\(\mathcal D_B\)</span> 不变，自由度相乘。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（这一节的全部要点）.</strong> <strong>“打碎”要无损，必须记切口；只记碎片，信息就断在”谁连谁”这一格上。</strong> 而”哪个小碎片属于哪个大结构”恰恰就是”谁连谁”的问题——所以分解的输出必须是<strong>二元组</strong>，不是碎片集单独一个。</p>
+<p><strong>与 Zc036 的接口.</strong> 切口集与碎片集的对应由 Zc036 定理 4.1 给出：断<strong>桥</strong>使连通块 <span class="math inline">\(+1\)</span> 而 <span class="math inline">\(\beta_1\)</span> 不变；断<strong>环边</strong>只使 <span class="math inline">\(\beta_1-1\)</span> 而连通块不变。故由 (<span class="math inline">\(\Delta\)</span> 连通块数, <span class="math inline">\(\Delta\beta_1\)</span>) 可部分读出切口落在桥还是环边上。</p>
+<hr />
+<h2 id="两个运算过滤与重排">§3 两个运算：过滤与重排</h2>
+<blockquote>
+<p id="def-3-1"><strong>定义 3.1（过滤与重排）.</strong> 设候选集 <span class="math inline">\(C\subseteq\mathcal S\)</span>，判据 <span class="math inline">\(P:\mathcal S\to\{0,1\}\)</span>，打分 <span class="math inline">\(\phi:\mathcal S\to\mathbb R\)</span>。 <strong>过滤</strong>：<span class="math inline">\(C\mapsto C\cap\{c:P(c)=1\}\)</span>。<strong>重排</strong>：<span class="math inline">\(\operatorname{rank}(c)=\sum_iw_i\phi_i(c)\)</span>，集合不变。</p>
+</blockquote>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（过滤单调收缩）.</strong> 记 <span class="math inline">\(C_0\)</span> 为初始候选集，<span class="math inline">\(C_{k+1}=C_k\cap\{c:P_k(c)=1\}\)</span>。则 <span class="math inline">\(C_{k+1}\subseteq C_k\)</span>，且 <span class="math display">\[\rho_k:=\frac{\lvert C_0\rvert}{\lvert C_k\rvert}\ \text{单调不减},\qquad \rho_k&lt;\rho_{k-1}\iff P_{k-1}\ \text{切掉了元素}.\]</span></p>
+</blockquote>
+<p><em>证明.</em> 交集的定义给出 <span class="math inline">\(C_{k+1}\subseteq C_k\)</span>，故 <span class="math inline">\(\lvert C_{k+1}\rvert\le\lvert C_k\rvert\)</span>，比值单调不减；取等当且仅当 <span class="math inline">\(P_{k-1}\)</span> 在 <span class="math inline">\(C_{k-1}\)</span> 上恒为 <span class="math inline">\(1\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-3"><strong>命题 3.3（重排只改序）.</strong> 重排不改变 <span class="math inline">\(C\)</span>，只改变其上的序；故它只能改变 top-<span class="math inline">\(k\)</span> 命中，不能改变 <span class="math inline">\(\rho\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\operatorname{rank}\)</span> 是 <span class="math inline">\(C\)</span> 上的实值函数，不删元素。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 两个运算分工严格：<strong>过滤管”范围”，重排管”命中”</strong>。只做过滤则范围缩小而 top-1 不变；只做重排则序变了而搜索空间不变。任何”提升 top-1”的主张，只能由重排承担。</p>
+<blockquote>
+<p id="prop-3-4"><strong>命题 3.4（必要条件过滤无损）.</strong> 设 <span class="math inline">\(s^\ast\in\mathcal S\)</span> 为真结构，<span class="math inline">\(P\)</span> 满足 <span class="math inline">\(P(s^\ast)=1\)</span>（即 <span class="math inline">\(P\)</span> 是真解的必要条件）。则对任意 <span class="math inline">\(k\)</span>，<span class="math inline">\(s^\ast\in C_k\)</span>，故 <span class="math inline">\(\mathrm{recall}=1\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 归纳：<span class="math inline">\(s^\ast\in C_0\)</span>；若 <span class="math inline">\(s^\ast\in C_k\)</span> 且 <span class="math inline">\(P(s^\ast)=1\)</span>，则 <span class="math inline">\(s^\ast\in C_{k+1}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 命题 3.4 是”粗层可以硬删”的全部依据：<strong>只要判据是真解的必要条件，删多少都不损失 recall</strong>。反过来，判据若不是必要条件，硬删就可能删掉真解——见 §4 的分层表与 §7 的开放项。</p>
+<hr />
+<h2 id="三层判据必要与充分的分工">§4 三层判据：必要与充分的分工</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">层</th>
+<th style="text-align: left;">判据</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">无损性</th>
+<th style="text-align: left;">可否硬删</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">粗</td>
+<td style="text-align: left;">元素与原子数守恒、总质量、价闭合、不饱和度、单键数奇偶</td>
+<td style="text-align: left;"><strong>必要条件</strong></td>
+<td style="text-align: left;"><strong>无损</strong></td>
+<td style="text-align: left;"><strong>可以</strong></td>
+<td style="text-align: left;">Zb003 命题 2.3；Zb092 定义 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">中</td>
+<td style="text-align: left;">断桥 <span class="math inline">\(\Rightarrow\)</span> 连通块 <span class="math inline">\(+1\)</span>、<span class="math inline">\(\beta_1\)</span> 不变；断环边 <span class="math inline">\(\Rightarrow\)</span> <span class="math inline">\(\beta_1-1\)</span>、连通块不变</td>
+<td style="text-align: left;">图论恒等式（<strong>一次断裂层</strong>）</td>
+<td style="text-align: left;">该层无损</td>
+<td style="text-align: left;">仅该层可以</td>
+<td style="text-align: left;">Zc036 定理 4.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">细</td>
+<td style="text-align: left;">键深 <span class="math inline">\(D_{ij}=2p_{ij}\lvert\beta_{ij}\rvert\)</span>；电荷位点 <span class="math inline">\(\arg\max_vP_{vv}\)</span>；分支比</td>
+<td style="text-align: left;"><strong>充分性打分</strong></td>
+<td style="text-align: left;"><strong>有损</strong></td>
+<td style="text-align: left;"><strong>只能软打分</strong></td>
+<td style="text-align: left;">Zc036 定理 1.1／1.2、命题 5.1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 这张表就是”哪个判据可以当刀、哪个只能当尺”的判据。<strong>把细层判据当必要条件硬删，会把真解一起删掉</strong>——“只有断桥产生独立碎片”推广成”碎片只来自桥的断裂”，正是这类错误的形状。</p>
+<blockquote>
+<p><strong>开放（背靠 Zb043 命题 1.3；一次检验记录见 <code>notes/定论_两层都按定理改反而更差_20261122.md</code>）</strong> “多次断裂下桥约束有害”这一否定结论<strong>只完成一次检验</strong>，按本项目纪律尚未落为否定；在两次非同一角度的重验完成之前，本条<strong>不作依据</strong>使用。可用的只是”一次断裂层”（Zc036 定理 4.1）。</p>
+</blockquote>
+<hr />
+<h2 id="同层相遇">§5 同层相遇</h2>
+<blockquote>
+<p id="def-5-1"><strong>定义 5.1（公共分解树）.</strong> 取分辨率序列 <span class="math inline">\(\ell=1,\dots,L\)</span>，每层一个粗粒化 <span class="math inline">\(f_\ell\)</span>（如：原子 → 官能团 → 环系 → 残基 → 片段），并要求 <span class="math inline">\(f_{\ell}\)</span> 对<strong>结构、谱、碎片集</strong>三者用<strong>同一套</strong>定义。称 <span class="math inline">\(\{f_\ell\}\)</span> 为公共分解树。</p>
+</blockquote>
+<blockquote>
+<p id="prop-5-2"><strong>命题 5.2（同一 <span class="math inline">\(f\)</span> 才有非空交集）.</strong> 设大结构在层 <span class="math inline">\(\ell\)</span> 的分解为 <span class="math inline">\(C^{\rm big}_\ell\)</span>、谱在层 <span class="math inline">\(\ell\)</span> 的分解为 <span class="math inline">\(C^{\rm y}_\ell\)</span>。若两层用不同的 <span class="math inline">\(f\)</span>，则 <span class="math inline">\(C^{\rm big}_\ell\cap C^{\rm y}_\ell=\varnothing\)</span> 可实现。</p>
+</blockquote>
+<p><em>证明.</em> 取两种分辨率不同的粗粒化：<span class="math inline">\(f\)</span> 把碳骨架分到”环系”，<span class="math inline">\(f&#39;\)</span> 分到”原子团”。存在大结构在 <span class="math inline">\(f\)</span> 下只有 1 个碎片、在 <span class="math inline">\(f&#39;\)</span> 下有多个碎片；谱反之。两者的像集可无公共元。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-5-3"><strong>命题 5.3（笛卡尔积不收缩）.</strong> 设两端候选集分别为 <span class="math inline">\(C^{\rm big}\)</span>、<span class="math inline">\(C^{\rm y}\)</span>，则 <span class="math display">\[\lvert C^{\rm big}\times C^{\rm y}\rvert=\lvert C^{\rm big}\rvert\cdot\lvert C^{\rm y}\rvert,\]</span> 故”两端都分解”本身不缩小范围；收缩只发生在<strong>交集</strong> <span class="math inline">\(C^{\rm big}\cap C^{\rm y}\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 基数乘法。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-5-4"><strong>命题 5.4（空集的二义）.</strong> <span class="math inline">\(\lvert C^{\rm big}_\ell\cap C^{\rm y}_\ell\rvert=0\)</span> 有两个互不相同的成因：<strong>(a)</strong> 真结构不在候选集内；<strong>(b)</strong> 两端的 <span class="math inline">\(f_\ell\)</span> 未对齐。二者不可由交集为空本身区分。</p>
+</blockquote>
+<p><em>证明.</em> 两种成因给出同一个可观测（交集为空），故不可由该观测区分；区分需另加检验。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（区分判据）.</strong> 取若干<strong>已知正例</strong>（谱与结构同源可核），对其跑同一 <span class="math inline">\(f_\ell\)</span>：若正例的交集也空，则成因是 (b)（<span class="math inline">\(f\)</span> 未对齐）；若正例交集非空而目标样本空，则成因是 (a)。<strong>没有这一步，就会把实现错误读成信息不足。</strong></p>
+<hr />
+<h2 id="打分形式">§6 打分形式</h2>
+<p>在层 <span class="math inline">\(\ell\)</span> 上，对候选 <span class="math inline">\(c\)</span> 与谱 <span class="math inline">\(y\)</span> 的打分取</p>
+<p><span class="math display">\[
+\operatorname{score}(c\mid y)=\sum_{F\subseteq y}\ \sum_{ij\in B_F}\Bigl(w_1D_{ij}+w_2\,\mathbb 1[\text{桥}]-w_3\,\mathbb 1[\text{电荷不在}\arg\max_vP_{vv}\text{ 所在块}]\Bigr)
+\tag{6.1}
+\]</span></p>
+<p>其中 <span class="math inline">\(B_F\)</span> 为解释碎片 <span class="math inline">\(F\)</span> 所需的切口集（定义 2.1），<span class="math inline">\(D_{ij}\)</span>、<span class="math inline">\(P_{vv}\)</span> 由 Zc036 定义 1.1 与命题 5.1 给。</p>
+<p><strong>读法.</strong> 式 (6.1) 把正向链的<strong>中间读数</strong>（键级、键深、电荷位点）当候选特征——这是”反向用正向”的全部内容，不含新定理。<strong>权重 <span class="math inline">\(\{w_i\}\)</span> 属 C</strong>：从数据学，不由定理给。这与”按定理硬改”的差别是：硬改把判据当必要条件（命题 3.4 不适用），打分只把判据当序。</p>
+<hr />
+<h2 id="容量与多轮">§7 容量与多轮</h2>
+<blockquote>
+<p><strong>引理（容量）.</strong> 经一轮粗粒化—重播种，<span class="math inline">\(\lvert(g\circ f)(X)\rvert\le\lvert Y\rvert\)</span>（Zb043 定理 2.2）；连做 <span class="math inline">\(n\)</span> 轮，可分辨状态数单调不增（Zb085 定理 5.1）。</p>
+</blockquote>
+<p><strong>读法（适用范围的界定）.</strong> 引理说的是<strong>粗粒化</strong>（<span class="math inline">\(f\)</span> 满射到 <span class="math inline">\(Y\)</span>）之后的可分辨状态；本节的”继续分解”是<strong>细分</strong>（把结构拆成更小的碎片），方向与 <span class="math inline">\(f\)</span> 相反。<strong>库内没有”细分单调性”的定理</strong>，故”把结构分得更细会带来更多分辨力”这一句在本框架内<strong>未导出</strong>，写作开放。</p>
+<hr />
+<h2 id="边界">§8 边界</h2>
+<ol type="1">
+<li><strong>输入分类</strong>：分子式→候选图族＝<strong>I</strong>；键级权重＝<strong>I</strong>；杂原子填充数＝<strong>I</strong>；<span class="math inline">\(N_{\rm eff}\)</span>、<span class="math inline">\(E_{\rm soft}\)</span>＝<strong>C</strong>；<span class="math inline">\(\theta\)</span>＝<strong>初值·边界（C）</strong>；<span class="math inline">\(\{w_i\}\)</span>＝<strong>C</strong>；谱图与标签＝<strong>数据来源（C）</strong>。</li>
+<li><strong>不主张</strong>：唯一可解；top-1 一定提升；具体分数；“分子因果动力学可以从碎片推出大分子”。</li>
+<li><strong>未导出／开放</strong>：(a) 多次断裂下桥约束的行为（§4 开放项，一次检验）；(b) 细分的单调性（§7）；(c) 式 (6.1) 的权重取值；(d) 公共分解树的层数 <span class="math inline">\(L\)</span> 与层间距（I）。</li>
+<li><strong>术语</strong>：本节的”切口”（边集）与 Zb074 的”端口”（子系统边界）不是同一对象；“碎片”指连通块，不是”片段”的同义语。</li>
+<li><strong>实测读数的位置</strong>：Zc036 的 top-1 读数（只切桥 <span class="math inline">\(59.9\%\)</span>、切所有单键 <span class="math inline">\(44.1\%\)</span>、随机同数键 <span class="math inline">\(43.5\%\)</span>、只切非桥 <span class="math inline">\(0.3\%\)</span>）住 Zc036 正文；本篇不重述其口径。</li>
+</ol>
+<hr />
+<h2 id="判据表">§9 判据表</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th style="text-align: left;">断言</th>
+<th style="text-align: left;">判据</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">唯一反演 <span class="math inline">\(\iff\)</span> 单射</td>
+<td style="text-align: left;">命题 1.2</td>
+<td style="text-align: left;">集合论</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">最优结果是纤维内选代表</td>
+<td style="text-align: left;">推论 1.3</td>
+<td style="text-align: left;">命题 1.2</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">只留碎片集不可逆</td>
+<td style="text-align: left;">命题 2.2</td>
+<td style="text-align: left;">环上两个单边切口的反例</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">碎片＋切口可重建原图</td>
+<td style="text-align: left;">命题 2.3</td>
+<td style="text-align: left;"><span class="math inline">\(\Gamma\setminus B\)</span> 的连通块性质</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">过滤单调收缩</td>
+<td style="text-align: left;">命题 3.2</td>
+<td style="text-align: left;">交集定义</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">重排只改序</td>
+<td style="text-align: left;">命题 3.3</td>
+<td style="text-align: left;">打分不删元素</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: left;">必要条件过滤无损</td>
+<td style="text-align: left;">命题 3.4</td>
+<td style="text-align: left;">归纳</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: left;">断桥／断环边的效应</td>
+<td style="text-align: left;">Zc036 定理 4.1</td>
+<td style="text-align: left;">图论恒等式</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: left;">不同 <span class="math inline">\(f\)</span> 可给空交集</td>
+<td style="text-align: left;">命题 5.2</td>
+<td style="text-align: left;">构造</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: left;">笛卡尔积不收缩</td>
+<td style="text-align: left;">命题 5.3</td>
+<td style="text-align: left;">基数乘法</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td style="text-align: left;">空集二义不可由本身区分</td>
+<td style="text-align: left;">命题 5.4</td>
+<td style="text-align: left;">同一观测对应两因</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: left;">多轮粗粒化不增可分辨</td>
+<td style="text-align: left;">Zb085 定理 5.1</td>
+<td style="text-align: left;">引用</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td style="text-align: left;">细分单调性</td>
+<td style="text-align: left;"><strong>开放</strong></td>
+<td style="text-align: left;">库内无此定理</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="一句话">§10 一句话</h2>
+<p><strong>能把这件事做对的部分是三件：把分解写成”碎片＋切口”（命题 2.3）；把过滤按必要条件分层，只在粗层硬删（命题 3.4）；把两端映到同一棵公共分解树上求交，而不是求笛卡尔积（命题 5.2、5.3）。做不到的部分是一件：唯一与 top-1——前者由命题 1.2 排除，后者只能靠重排，而重排的实证只到”一次断裂层”（Zc036 定理 4.1）。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc037,
+  title  = {谱图反演的纤维收缩：碎片与切口、必要条件分层、同层相遇},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc037},
+  url    = {https://sdoygb.github.io/Zero/Zc037/}
+}</pre></div><div class="nav"><a href="../Zc036/">← Zc036</a><a href="../Zc038/">Zc038 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

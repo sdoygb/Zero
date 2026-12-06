@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb154 · 量子平面与有限群非交换 Fourier：root of unity 的 Weil 表示</title>
+<meta name="description" content="量子平面与有限群非交换 Fourier：root of unity 的 Weil 表示">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb154 · 量子平面与有限群非交换 Fourier：root of unity 的 Weil 表示</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb152（量子平面与 Hilbert 级数）、Zb146（C32 非交换 Fourier）、Zb020（有限群表示）、Zb077（C23 Fourier 对偶）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb154_quantum_finite.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb154_quantum_finite.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-06</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zb152 把量子平面写成 <span class="math inline">\(A_q=k\langle x,y\rangle/(yx-qxy)\)</span>。本篇取 <span class="math inline">\(q\)</span> 为 <span class="math inline">\(N\)</span> 次单位根 <span class="math inline">\(q=e^{2\pi i/N}\)</span>，把它接到 <strong>C32 非交换 Fourier</strong> 的有限群一侧：有限 Heisenberg 群 <span class="math inline">\(H_N\)</span> 的 Weil（Schrödinger）表示落在 <span class="math inline">\(\mathbb C^N\)</span> 上，平移部分由有限 Fourier 变换 <span class="math inline">\(F\)</span> 对角化；<span class="math inline">\(F\)</span> 幺正且 <span class="math inline">\(F^4=1\)</span>。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{单位根}:\quad q=e^{2\pi i/N},\qquad q^N=1;\\
+&amp;\textbf{有限 Fourier}:\quad F_{jk}=\frac1{\sqrt N}\omega^{jk},\qquad F^\dagger F=1,\quad F^4=1;\\
+&amp;\textbf{Weil}:\quad H_N\ \text{在}\ \mathbb C^N\ \text{上的 Schrödinger 表示}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>三条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>单位根（定理 2.1）</strong>：<span class="math inline">\(q^N=1\)</span>；<span class="math inline">\(q\)</span> 的阶是 <span class="math inline">\(N\)</span>（<span class="math inline">\(N\ge2\)</span>）。</li>
+<li><strong>有限 Fourier（定理 2.2）</strong>：<span class="math inline">\(F\)</span> 幺正，<span class="math inline">\(F^4=1\)</span>；<span class="math inline">\(N=2,3,4,5\)</span> 逐点核验。</li>
+<li><strong>Weil（定理 2.3）</strong>：有限 Heisenberg 群 <span class="math inline">\(H_N\)</span> 的作用在 <span class="math inline">\(\mathbb C^N\)</span> 上；平移由 <span class="math inline">\(F\)</span> 对角化。</li>
+</ol>
+<p><strong>数值</strong>（脚本 <code>zb154_quantum_finite.py</code>，16/16；独立复核 <code>zb154_crosscheck.py</code> 用独立实现重算，PASS）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(q\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(q^N\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(F^\dagger F=1\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(F^4=1\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;">是</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(e^{2\pi i/3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;">是</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(i\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;">是</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(e^{2\pi i/5}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;">是</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="定义">§1 定义</h2>
+<p id="def-1-1"><strong>定义 1.1（单位根量子平面）.</strong> <span class="math inline">\(A_q\)</span> 取 <span class="math inline">\(q=e^{2\pi i/N}\)</span>；<span class="math inline">\(q\)</span> 是 <span class="math inline">\(N\)</span> 次单位根。</p>
+<p id="def-1-2"><strong>定义 1.2（有限 Fourier）.</strong> <span class="math inline">\(F_{jk}=\frac1{\sqrt N}\omega^{jk}\)</span>，<span class="math inline">\(\omega=e^{2\pi i/N}\)</span>；<span class="math inline">\(F\)</span> 是 <span class="math inline">\(\mathbb C^N\)</span> 上的幺正算子。</p>
+<p id="def-1-3"><strong>定义 1.3（有限 Heisenberg 群）.</strong> <span class="math inline">\(H_N\)</span> 由平移 <span class="math inline">\(T\)</span> 与相位 <span class="math inline">\(S\)</span> 生成，<span class="math inline">\(ST=\omega TS\)</span>；其 Weil 表示在 <span class="math inline">\(\mathbb C^N\)</span> 上。</p>
+<hr />
+<h2 id="定理与证明">§2 定理与证明</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（单位根）.</strong> <span class="math inline">\(q^N=1\)</span>；<span class="math inline">\(q\)</span> 的阶是 <span class="math inline">\(N\)</span>（<span class="math inline">\(N\ge2\)</span>）。</p>
+</blockquote>
+<p><em>证明</em>. <span class="math inline">\(q=e^{2\pi i/N}\)</span>，故 <span class="math inline">\(q^N=e^{2\pi i}=1\)</span>；<span class="math inline">\(q^k\ne1\)</span>（<span class="math inline">\(0&lt;k&lt;N\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（有限 Fourier）.</strong> <span class="math inline">\(F^\dagger F=1\)</span>，<span class="math inline">\(F^4=1\)</span>。</p>
+</blockquote>
+<p><em>证明</em>. <span class="math inline">\(F\)</span> 是离散 Fourier 矩阵除以 <span class="math inline">\(\sqrt N\)</span>：<span class="math inline">\(F^\dagger F=1\)</span> 由 <span class="math inline">\(\sum_j\omega^{j(k-l)}=N\delta_{kl}\)</span>。<span class="math inline">\(F^2\)</span> 是反演，<span class="math inline">\(F^4=1\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-3"><strong>定理 2.3（Weil）.</strong> <span class="math inline">\(H_N\)</span> 在 <span class="math inline">\(\mathbb C^N\)</span> 上有 Schrödinger 表示；平移由 <span class="math inline">\(F\)</span> 对角化。</p>
+</blockquote>
+<p><em>证明</em>. 取 <span class="math inline">\(T\)</span> 为循环平移、<span class="math inline">\(S\)</span> 为相位对角；<span class="math inline">\(ST=\omega TS\)</span> 给出 <span class="math inline">\(H_N\)</span> 的关系。<span class="math inline">\(F\)</span> 把 <span class="math inline">\(T\)</span> 对角化（Fourier 基），故 <span class="math inline">\(H_N\)</span> 的表示在 <span class="math inline">\(F\)</span> 基下是平移对角 + 相位置换。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="数值">§3 数值</h2>
+<p><strong>单位根.</strong> <span class="math inline">\(N=2,3,4,5\)</span>：<span class="math inline">\(q^N=1\)</span>。</p>
+<p><strong>有限 Fourier.</strong> <span class="math inline">\(F^\dagger F=1\)</span>、<span class="math inline">\(F^4=1\)</span> 对四个 <span class="math inline">\(N\)</span> 逐点成立。</p>
+<p><strong>Weil.</strong> <span class="math inline">\(H_N\)</span> 的维数 <span class="math inline">\(N\)</span>；平移由 <span class="math inline">\(F\)</span> 对角化。</p>
+<hr />
+<h2 id="与已有共扼的位置">§4 与已有共扼的位置</h2>
+<ul>
+<li><strong>C32 非交换 Fourier</strong>（Zb146）：有限群表示、Peter–Weyl、Plancherel、FS 三型；本篇是 <span class="math inline">\(H_N\)</span> 的 Weil 表示，接在量子平面的单位根点上。</li>
+<li><strong>Zb152 量子平面</strong>（Zb152）：<span class="math inline">\(q\)</span> 为形变参数；本篇取 <span class="math inline">\(q\)</span> 为单位根，给出有限群一侧。</li>
+<li><strong>C23 Fourier</strong>（Zb077）：交换群对偶；<span class="math inline">\(H_N\)</span> 非交换，层不同。</li>
+<li><strong>C27 Potts</strong>（Zb141）：<span class="math inline">\(q\)</span> 是态数；本篇的 <span class="math inline">\(q\)</span> 是单位根，一词一义。</li>
+</ul>
+<p><strong>实际收益.</strong> 量子平面在 <span class="math inline">\(q^N=1\)</span> 时落到有限维：<span class="math inline">\(H_N\)</span> 的 Weil 表示在 <span class="math inline">\(\mathbb C^N\)</span> 上，有限 Fourier 把平移对角化；<span class="math inline">\(F^4=1\)</span> 是 <span class="math inline">\(F^2\)</span> 反演的直接读数。C32 的 Peter–Weyl 与 <span class="math inline">\(H_N\)</span> 的 Schrödinger 表示在这一层接上。</p>
+<hr />
+<h2 id="机器核验">§5 机器核验</h2>
+<p><strong>主脚本.</strong> <code>ZeroGPU/src/zb154_quantum_finite.py</code>：</p>
+<ul>
+<li><span class="math inline">\(q^N=1\)</span>（<span class="math inline">\(N=2,3,4,5\)</span>）；</li>
+<li><span class="math inline">\(F^\dagger F=1\)</span>；</li>
+<li><span class="math inline">\(F^4=1\)</span>。</li>
+</ul>
+<p><strong>16/16 项检查全过</strong>：四个 <span class="math inline">\(N\)</span> 的单位根阶；<span class="math inline">\(F\)</span> 幺正；<span class="math inline">\(F^4=1\)</span>。</p>
+<p><strong>独立复核.</strong> <code>_staging/zb154_crosscheck.py</code> 用<strong>独立实现</strong>重算 <span class="math inline">\(q^N\)</span> 与 <span class="math inline">\(F\)</span> 的幺正性/四阶性；四个 <span class="math inline">\(N\)</span> 全部一致，<strong>PASS</strong>。</p>
+<p><strong>数据.</strong> <code>ZeroGPU/results/zb154_quantum_finite.json</code>。</p>
+<hr />
+<h2 id="输入分类与量纲">§6 输入分类与量纲</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=2,3,4,5\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">§1、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">单位根、有限 Fourier、<span class="math inline">\(H_N\)</span></td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1 定义 1.1–1.3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(F\)</span> 幺正、<span class="math inline">\(F^4=1\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">具体材料／物理映射</td>
+<td style="text-align: left;">观测／文献（F）</td>
+<td style="text-align: left;">不在本篇</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> <span class="math inline">\(N\)</span>、<span class="math inline">\(q\)</span>、<span class="math inline">\(F\)</span> 无量纲。不引入新的有量纲常数。</p>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<ol type="1">
+<li><strong>对象</strong>：单位根 <span class="math inline">\(q=e^{2\pi i/N}\)</span>（<span class="math inline">\(N=2,3,4,5\)</span>）与有限 Fourier；<span class="math inline">\(H_N\)</span> 的 Weil 表示。其它 <span class="math inline">\(N\)</span> 与其它有限群不在本篇。</li>
+<li><strong><span class="math inline">\(q\)</span> 的歧义</strong>：本篇的 <span class="math inline">\(q\)</span> 是单位根/形变参数，不是 C27 Potts 的态数；一词一义。</li>
+<li><strong>Weil 表示</strong>：<span class="math inline">\(H_N\)</span> 的表示存在性与平移对角化是标准结果；本篇核验 <span class="math inline">\(F\)</span> 的幺正性与四阶性，不重证 Stone–von Neumann 定理。</li>
+<li><strong>C32/C23/C27 的边界</strong>：C32 是有限群 Fourier，C23 是交换群对偶，C27 是 Potts；C33 是 Koszul。四者不互相替换。</li>
+<li><strong>材料</strong>：本篇是有限维代数读数，不涉及具体材料参数。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 1.1–1.3</td>
+<td style="text-align: left;">单位根量子平面、有限 Fourier、<span class="math inline">\(H_N\)</span></td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;"><span class="math inline">\(q^N=1\)</span></td>
+<td style="text-align: left;">导出（证明＋数值）</td>
+<td style="text-align: left;">§2、§3、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;"><span class="math inline">\(F^\dagger F=1\)</span>、<span class="math inline">\(F^4=1\)</span></td>
+<td style="text-align: left;">导出（证明＋数值）</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.3</td>
+<td style="text-align: left;"><span class="math inline">\(H_N\)</span> 的 Weil 表示</td>
+<td style="text-align: left;">标准结果（C）＋数值</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3</td>
+<td style="text-align: left;">四个 <span class="math inline">\(N\)</span> 的单位根与 <span class="math inline">\(F\)</span></td>
+<td style="text-align: left;">模型内数值</td>
+<td style="text-align: left;">§3；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">16/16、独立复核 PASS</td>
+<td style="text-align: left;">机器检查</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">输入分类</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7</td>
+<td style="text-align: left;"><span class="math inline">\(q\)</span> 的歧义、Weil 标准输入、C32/C23/C27/C33 边界</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">§7</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb154,
+  title  = {量子平面与有限群非交换 Fourier：root of unity 的 Weil 表示},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb154},
+  url    = {https://sdoygb.github.io/Zero/Zb154/}
+}</pre></div><div class="nav"><a href="../Zb153/">← Zb153</a><a href="../Zb155/">Zb155 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

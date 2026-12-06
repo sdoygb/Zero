@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zs006 · 战争与和平：两态统计是读出层</title>
+<meta name="description" content="战争与和平：两态统计是读出层">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zs006 · 战争与和平：两态统计是读出层</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zs001（三本账）、Zs002（记录只增）、Zb001（不设概率）、Zb043（容量）、Zb049（有限引擎、周期化）、Zb053（证据门槛）、Zb074（记录层）、Zb084（因果集合、入档）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`src/zs_core_checks.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`data/zs_core_checks.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-15</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇判「和平—战争两态 Markov」在 Zero 里的档位。结论：它是<strong>读出层</strong>的粗粒化模型，不是 <span class="math inline">\(\mathrm L0/\mathrm L2\)</span> 的定律；它的转移率是观测标定（F），它的「无记忆」是模型假设（I），不是 Zero 定理。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{无概率}:\quad \mathrm L0/\mathrm L2\ \text{只有均匀计数测度};\qquad \text{转移率不在}\ \mathrm L0/\mathrm L2;\\
+&amp;\textbf{结构约束}:\quad \text{有限引擎周期}\le\lvert X\rvert;\qquad \text{记录只增};\qquad \text{容量不增};\\
+&amp;\textbf{两态模型}:\quad \text{是}\ \mathrm R\ \text{层的商模型};\qquad \text{Markov 性是假设（I）};\\
+&amp;\textbf{可检验}:\quad \text{率是 F};\qquad \text{窗口是 C};\qquad \text{「无记忆」不是定理}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>无概率（命题 1）</strong>：Zero 的 <span class="math inline">\(\mathrm L0/\mathrm L2\)</span> 不设概率；两态模型的转移概率只能是读出层的权重或拟合。</li>
+<li><strong>结构约束（定理 2）</strong>：任何作为有限引擎商的模型都必须满足：周期 <span class="math inline">\(\le\lvert X\rvert\)</span>（Zb049 定理 1.2）、记录只增（Zb074 命题 1.2）、容量不增（Zb043 定理 2.2）。</li>
+<li><strong>「无记忆」是假设（推论 3）</strong>：两态 Markov 的「无记忆」是模型选择（I），不是由舞台推出的；它不能在 Zero 内被证明，也不能被证伪为「舞台的性质」。</li>
+<li><strong>窗口是 C/F（命题 4）</strong>：具体年份窗口要成为可检验命题，必须给出候选数 <span class="math inline">\(M\)</span> 与容差 <span class="math inline">\(\varepsilon\)</span>（Zb053）；否则只是拟合。</li>
+</ol>
+<p><strong>一处记账</strong>：把「和平/战争」读成两态是<strong>结构选择（I）</strong>；给定这个粗粒化，转移率是 <strong>F</strong>，Markov 性是 <strong>I</strong>。</p>
+<hr />
+<h2 id="两态模型的对象与层">§1 两态模型的对象与层</h2>
+<p>设两态 <span class="math inline">\(s\in\{\text{和平},\text{战争}\}\)</span>，转移矩阵 <span class="math inline">\(P\)</span>。在 Zero 的层链里：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">对象</th>
+<th style="text-align: left;">层</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">事件、冲突、停火</td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm L2\)</span> 的事件集</td>
+<td style="text-align: left;">Zb084 定义 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">记录（伤亡、条约、合法性）</td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm L1&#39;\)</span> 的闭合计数</td>
+<td style="text-align: left;">Zb074 定义 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">两态标签</td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm R\)</span> 的粗粒化读出</td>
+<td style="text-align: left;">Zb003 定义 1.1、Zb043 定义 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">转移率 <span class="math inline">\(\lambda_b,\lambda_r\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm R\)</span> 的拟合参数</td>
+<td style="text-align: left;">本篇命题 1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>词表（本篇只此一义）</strong>：<strong>两态模型</strong>＝把事件集粗粒化为「和平/战争」两个读出值的模型；<strong>转移率</strong>＝两态之间的拟合速率；<strong>无记忆</strong>＝两态模型的 Markov 假设。</p>
+<hr />
+<h2 id="无概率">§2 无概率</h2>
+<blockquote>
+<p id="prop-1"><strong>命题 1（转移率不在 <span class="math inline">\(\mathrm L0/\mathrm L2\)</span>）.</strong> Zero 的 <span class="math inline">\(\mathrm L0/\mathrm L2\)</span> 只有均匀计数测度（Zb001 命题 1.2）；两态模型的转移概率 <span class="math inline">\(P(s&#39;\mid s)\)</span> 不在 <span class="math inline">\(\mathrm L0/\mathrm L2\)</span>，只能属于 <span class="math inline">\(\mathrm R\)</span> 层。</p>
+</blockquote>
+<p><em>证明.</em> 由 Zb001 命题 1.2，满足「不设概率」的测度只能是均匀计数测度；转移概率需要一个非均匀的权重，故不在 <span class="math inline">\(\mathrm L0/\mathrm L2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-1-1"><strong>推论 1.1（率是 F）.</strong> 转移率 <span class="math inline">\(\lambda_b,\lambda_r\)</span> 只能由数据标定，档位是 <strong>F</strong>；它们不是由舞台或公理推出的数。</p>
+</blockquote>
+<p><em>证明.</em> 由命题 1，率不在 <span class="math inline">\(\mathrm L0/\mathrm L2\)</span>；它们只能来自 <span class="math inline">\(\mathrm R\)</span> 层的拟合，即 F。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 两态模型可以很好用，但它的率不是 Zero 定理。把 <span class="math inline">\(\lambda_b=0.06\)</span>、<span class="math inline">\(\lambda_r=0.19\)</span> 之类的数写成「Zero 推出」是层错位；写成「数据标定」才是正确的档位。</p>
+<hr />
+<h2 id="结构约束">§3 结构约束</h2>
+<blockquote>
+<p id="thm-2"><strong>定理 2（商模型的三条约束）.</strong> 若两态模型是某个有限引擎的商（即两态标签由引擎状态经粗粒化 <span class="math inline">\(f\)</span> 给出），则它必须满足： (a) 周期 <span class="math inline">\(\le\lvert X\rvert\)</span>（Zb049 定理 1.2）； (b) 记录只增（Zb074 命题 1.2）； (c) 容量不增（Zb043 定理 2.2）。</p>
+</blockquote>
+<p><em>证明.</em> (a) 见 Zb049 定理 1.2：有限状态上的每条轨道在 <span class="math inline">\(N\)</span> 步内进入周期，周期 <span class="math inline">\(\le N\)</span>。(b) 见 Zb074 命题 1.2。(c) 见 Zb043 定理 2.2。两态模型作为商，继承这三条。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-1"><strong>推论 2.1（两态模型不能违反的）.</strong> 一个两态模型若给出「周期 60 年且无外部时钟」，则它必须对应一个 <span class="math inline">\(\lvert X\rvert\ge60\)</span> 的引擎；若给出「记录可以衰减」，则它与记录只增冲突（Zs002 定理 2.1）；若给出「循环产生新可分辨状态」，则它与容量不增冲突。</p>
+</blockquote>
+<p><em>证明.</em> 由定理 2 的三条逐条对照。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-3"><strong>推论 3（无记忆是假设）.</strong> 两态 Markov 的「无记忆」是模型选择（I）；它不是由舞台推出的性质，也不能在 Zero 内被证明或证伪为「舞台的性质」。</p>
+</blockquote>
+<p><em>证明.</em> 无记忆是转移概率满足 <span class="math inline">\(P(s_{t+1}\mid s_t,\dots)=P(s_{t+1}\mid s_t)\)</span> 的假设；它不在定理 2 的三条约束内，故只能是 I。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 两态模型可以作为读出层的<strong>现象学模型</strong>；它的「无记忆」是一个假设，不是 Zero 的结论。把它当「战争无记忆」的定理，是把读出层的模型选择当成了舞台的性质。</p>
+<hr />
+<h2 id="窗口与证据">§4 窗口与证据</h2>
+<blockquote>
+<p id="prop-4"><strong>命题 4（窗口是 C/F）.</strong> 「某个具体年份窗口是操作窗口」若要成为可检验命题，必须给出候选数 <span class="math inline">\(M\)</span> 与容差 <span class="math inline">\(\varepsilon\)</span>，使 <span class="math inline">\(M\varepsilon\ll1\)</span>（Zb053 定理 1.2、2.1）；否则它只是读出层的拟合（F）或具名条件（C）。</p>
+</blockquote>
+<p><em>证明.</em> 由 Zb053 定理 1.2（期望命中 <span class="math inline">\(M\varepsilon\)</span>）与定理 2.1（精度门槛 <span class="math inline">\(\varepsilon&lt;1/M\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 两态模型可以给出「窗口」的拟合，但不能给出「窗口」的定理。要把它变成可检验命题，必须写明候选集、容差与样本内外划分（Zs005 的三步）。</p>
+<hr />
+<h2 id="判据表">§5 判据表</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">声明</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">有限引擎周期 <span class="math inline">\(\le\lvert X\rvert\)</span></td>
+<td style="text-align: left;"><strong>P</strong></td>
+<td style="text-align: left;">Zb049 定理 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">记录只增</td>
+<td style="text-align: left;"><strong>P</strong></td>
+<td style="text-align: left;">Zb074 命题 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">容量不增</td>
+<td style="text-align: left;"><strong>P</strong></td>
+<td style="text-align: left;">Zb043 定理 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">两态转移率 <span class="math inline">\(\lambda_b,\lambda_r\)</span></td>
+<td style="text-align: left;"><strong>F</strong></td>
+<td style="text-align: left;">本篇命题 1、推论 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">两态 Markov 的无记忆</td>
+<td style="text-align: left;"><strong>I</strong></td>
+<td style="text-align: left;">本篇推论 3</td>
+</tr>
+<tr>
+<td style="text-align: left;">具体年份窗口</td>
+<td style="text-align: left;"><strong>C/F</strong></td>
+<td style="text-align: left;">本篇命题 4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 六行里只有前三行是 Zero 定理；后三行是读出层的模型与标定。把后三行写成定理，是「战争与和平」研究里最常见的层错位。</p>
+<hr />
+<h2 id="边界与记账">§6 边界与记账</h2>
+<ol type="1">
+<li><strong>具名条件（C）</strong>：两态粗粒化的阈值；具体年份窗口；转移率的先验。</li>
+<li><strong>结构选择（I）</strong>：把事件集粗粒化为两态；Markov 假设；读出。</li>
+<li><strong>观测（F）</strong>：<span class="math inline">\(\lambda_b,\lambda_r\)</span>、冲突计数、停火计数。</li>
+<li><strong>退役（R）</strong>：把「无记忆泊松破缺」当 Zero 定理；把两态率当舞台常数；把窗口当定理。</li>
+<li><strong>开放（背靠 Zb049 定理 1.2）</strong>：具体冲突过程的状态集与引擎；这是 I，不是定理。</li>
+</ol>
+<hr />
+<h2 id="参考文献">参考文献</h2>
+<ul>
+<li>Zs001：三本账、零和判据</li>
+<li>Zs002：记录只增（定理 2.1）</li>
+<li>Zb001：不设概率、测度唯一（命题 1.2）</li>
+<li>Zb043：容量（定理 2.2）</li>
+<li>Zb049：周期化（定理 1.2）</li>
+<li>Zb053：证据门槛（定理 1.2、2.1）</li>
+<li>Zb074：记录只增（命题 1.2）</li>
+<li>Zb084：事件集（定义 2.1）</li>
+</ul>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zs006,
+  title  = {战争与和平：两态统计是读出层},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zs006},
+  url    = {https://sdoygb.github.io/Zero/Zs006/}
+}</pre></div><div class="nav"><a href="../Zs005/">← Zs005</a><a href="../Zs008/">Zs008 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

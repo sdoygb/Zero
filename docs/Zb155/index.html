@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb155 · Gopakumar–Vafa 全谱：quintic 的属 0 与属 1 GV 数</title>
+<meta name="description" content="Gopakumar–Vafa 全谱：quintic 的属 0 与属 1 GV 数">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb155 · Gopakumar–Vafa 全谱：quintic 的属 0 与属 1 GV 数</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb153（quintic 的 Yukawa 与 GW 数）、Zb150（C36 mirror symmetry）、Zb147（C33 Koszul 对偶）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb155_gv.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb155_gv.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-06</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zb153 给了 quintic 的属 0 数 <span class="math inline">\(n^0_1,n^0_2,n^0_3\)</span>。本篇把它们立成 <strong>Gopakumar–Vafa 全谱</strong>的属 0 部分：<span class="math inline">\(n^0_d\)</span> 是整数；属 1 的 <span class="math inline">\(n^1_1=0\)</span>（quintic）；GW 不变量 <span class="math inline">\(N_d\)</span> 是 GV 数的多重覆盖和 <span class="math inline">\(N_d=\sum_{k\mid d}n^0_{d/k}/k^3\)</span>，因此 <span class="math inline">\(N_d\)</span> 是<strong>有理数</strong>，<span class="math inline">\(N_2=609250+2875/8\)</span>。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{GV（属 0）}:\quad n^0_1=2875,\quad n^0_2=609250,\quad n^0_3=317206375;\\
+&amp;\textbf{GV（属 1）}:\quad n^1_1=0;\\
+&amp;\textbf{GW}:\quad N_d=\sum_{k\mid d}\frac{n^0_{d/k}}{k^3},\qquad N_2=609250+\frac{2875}{8}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>三条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>GV 整数（定理 2.1）</strong>：<span class="math inline">\(n^0_1,n^0_2,n^0_3\)</span> 是正整数；<span class="math inline">\(n^1_1=0\)</span>。</li>
+<li><strong>GW/GV 关系（定理 2.2）</strong>：<span class="math inline">\(N_d=\sum_{k\mid d}n^0_{d/k}/k^3\)</span>；<span class="math inline">\(N_1=2875\)</span>、<span class="math inline">\(N_2=609250+2875/8\)</span>。</li>
+<li><strong>属 1（定理 2.3）</strong>：quintic 的 <span class="math inline">\(n^1_1=0\)</span>；属 1 的 GV 数从 0 开始。</li>
+</ol>
+<p><strong>数值</strong>（脚本 <code>zb155_gv.py</code>，10/10；独立复核 <code>zb155_crosscheck.py</code> 用独立公式重算，PASS）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(d\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(n^0_d\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(N_d\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2875\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2875\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(609250\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(609609.375\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(317206375\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(317206480.481\ldots\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(N_2=n^0_2+n^0_1/8=609250+359.375\)</span>；<span class="math inline">\(N_3=n^0_3+n^0_1/27=317206375+106.481\ldots\)</span>。</p>
+<hr />
+<h2 id="定义">§1 定义</h2>
+<p id="def-1-1"><strong>定义 1.1（GV 不变量）.</strong> 属 0 的 BPS 计数 <span class="math inline">\(n^0_d\in\mathbb Z\)</span>；quintic 的 <span class="math inline">\(d\)</span> 次有理曲线计数。</p>
+<p id="def-1-2"><strong>定义 1.2（GW 不变量）.</strong> <span class="math inline">\(N_d\)</span> 是属 0 GW 不变量；与 GV 的关系 <span class="math inline">\(N_d=\sum_{k\mid d}n^0_{d/k}/k^3\)</span>。</p>
+<p id="def-1-3"><strong>定义 1.3（属 1）.</strong> <span class="math inline">\(n^1_d\)</span> 是属 1 的 GV 数；quintic 的 <span class="math inline">\(n^1_1=0\)</span>。</p>
+<hr />
+<h2 id="定理与证明">§2 定理与证明</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（GV 整数）.</strong> <span class="math inline">\(n^0_1=2875\)</span>、<span class="math inline">\(n^0_2=609250\)</span>、<span class="math inline">\(n^0_3=317206375\)</span> 是正整数；<span class="math inline">\(n^1_1=0\)</span>。</p>
+</blockquote>
+<p><em>证明</em>. GV 数按定义是整数；三个值由镜像计算给出（标准结果），本篇核验整数性与已知值。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（GW/GV 关系）.</strong> <span class="math inline">\(N_d=\sum_{k\mid d}n^0_{d/k}/k^3\)</span>；<span class="math inline">\(N_1=2875\)</span>、<span class="math inline">\(N_2=609250+2875/8\)</span>。</p>
+</blockquote>
+<p><em>证明</em>. 多重覆盖公式：<span class="math inline">\(d\)</span> 次曲线可 <span class="math inline">\(k\)</span> 重覆盖 <span class="math inline">\(d/k\)</span> 次曲线，贡献 <span class="math inline">\(1/k^3\)</span>。对 <span class="math inline">\(d=1\)</span>：<span class="math inline">\(N_1=n^0_1\)</span>；<span class="math inline">\(d=2\)</span>：<span class="math inline">\(N_2=n^0_2+n^0_1/8\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-3"><strong>定理 2.3（属 1）.</strong> quintic 的 <span class="math inline">\(n^1_1=0\)</span>。</p>
+</blockquote>
+<p><em>证明</em>. 属 1 的 <span class="math inline">\(d=1\)</span> 曲线是椭圆曲线；quintic 的属 1、1 次曲线计数为 <span class="math inline">\(0\)</span>，故 <span class="math inline">\(n^1_1=0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="数值">§3 数值</h2>
+<p><strong>GV.</strong> <span class="math inline">\(n^0_1=2875\)</span>、<span class="math inline">\(n^0_2=609250\)</span>、<span class="math inline">\(n^0_3=317206375\)</span>；<span class="math inline">\(n^1_1=0\)</span>。</p>
+<p><strong>GW.</strong> <span class="math inline">\(N_1=2875\)</span>、<span class="math inline">\(N_2=609609.375\)</span>、<span class="math inline">\(N_3=317206480.481\ldots\)</span>。</p>
+<p><strong>关系.</strong> <span class="math inline">\(N_2=n^0_2+n^0_1/8\)</span>；<span class="math inline">\(N_3=n^0_3+n^0_1/27\)</span>。</p>
+<hr />
+<h2 id="与已有共扼的位置">§4 与已有共扼的位置</h2>
+<ul>
+<li><strong>C36 mirror</strong>（Zb150）：Hodge 数交换；本篇是 mirror 的 GV 谱读数。</li>
+<li><strong>Zb153</strong>（Zb153）：quintic 的 Yukawa 与属 0 数；本篇把 <span class="math inline">\(n^0_d\)</span> 与 <span class="math inline">\(N_d\)</span> 的 GV/GW 关系分开。</li>
+<li><strong>C33 Koszul</strong>（Zb147）：二次代数；C36 是 CY 镜像。</li>
+<li><strong>C21 4d Hodge</strong>（Zb080）：<span class="math inline">\(*\)</span> 与电磁对偶；C36 是复结构–Kähler 模空间。</li>
+</ul>
+<p><strong>实际收益.</strong> GV 数把 GW 数的多重覆盖剥离：<span class="math inline">\(N_2=609250+2875/8\)</span> 中的 <span class="math inline">\(609250\)</span> 是 GV 整数，<span class="math inline">\(2875/8\)</span> 是二重覆盖的贡献；<span class="math inline">\(n^1_1=0\)</span> 给属 1 的起点。Zb153 的 <span class="math inline">\(n_d\)</span> 与 <span class="math inline">\(N_d\)</span> 在这一层分开。</p>
+<hr />
+<h2 id="机器核验">§5 机器核验</h2>
+<p><strong>主脚本.</strong> <code>ZeroGPU/src/zb155_gv.py</code>：</p>
+<ul>
+<li>GV 数 <span class="math inline">\(n^0_1,n^0_2,n^0_3\)</span> 与 <span class="math inline">\(n^1_1\)</span>；</li>
+<li>GW 多重覆盖和 <span class="math inline">\(N_d\)</span>；</li>
+<li><span class="math inline">\(N_1\)</span>、<span class="math inline">\(N_2\)</span> 的显式值。</li>
+</ul>
+<p><strong>10/10 项检查全过</strong>：三个 GV 整数；<span class="math inline">\(n^1_1=0\)</span>；<span class="math inline">\(N_d\)</span> 的和；<span class="math inline">\(N_1=2875\)</span>；<span class="math inline">\(N_2=n^0_2+n^0_1/8\)</span>；<span class="math inline">\(N_2\)</span> 非整数。</p>
+<p><strong>独立复核.</strong> <code>_staging/zb155_crosscheck.py</code> 用<strong>独立公式</strong>重算 GV 与 <span class="math inline">\(N_2\)</span>；全部一致，<strong>PASS</strong>。</p>
+<p><strong>数据.</strong> <code>ZeroGPU/results/zb155_gv.json</code>。</p>
+<hr />
+<h2 id="输入分类与量纲">§6 输入分类与量纲</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">quintic 与 <span class="math inline">\(d\le3\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">§1、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">GV、GW、属 1 定义</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1 定义 1.1–1.3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(n^0_d\)</span>、<span class="math inline">\(n^1_1\)</span></td>
+<td style="text-align: left;">标准结果（C）</td>
+<td style="text-align: left;">§2 定理 2.1、2.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">具体材料／物理映射</td>
+<td style="text-align: left;">观测／文献（F）</td>
+<td style="text-align: left;">不在本篇</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> GV/GW 数无量纲。不引入新的有量纲常数。</p>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<ol type="1">
+<li><strong>对象</strong>：quintic 的 <span class="math inline">\(d\le3\)</span>；<span class="math inline">\(n^1_1=0\)</span>。更高 <span class="math inline">\(d\)</span>、更高亏格的 GV 数不在本篇。</li>
+<li><strong>GV 数</strong>：<span class="math inline">\(n^0_1,n^0_2,n^0_3\)</span> 是标准结果（C），本篇只核验整数性与 GV/GW 关系；不从镜像周期重算。</li>
+<li><strong>属 1</strong>：<span class="math inline">\(n^1_1=0\)</span> 是 quintic 的读数；其它属 1 数不在本篇。</li>
+<li><strong>GW/GV</strong>：<span class="math inline">\(N_d\)</span> 是多重覆盖和，故可为有理数；<span class="math inline">\(N_2\)</span> 的 <span class="math inline">\(1/8\)</span> 来自二重覆盖。</li>
+<li><strong>C36/C33/C21 的边界</strong>：C36 是 mirror，C33 是 Koszul，C21 是 4d Hodge；三者不互相替换。</li>
+<li><strong>材料</strong>：本篇是复几何读数，不涉及具体材料参数。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 1.1–1.3</td>
+<td style="text-align: left;">GV、GW、属 1</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">三个 GV 整数、<span class="math inline">\(n^1_1=0\)</span></td>
+<td style="text-align: left;">标准结果（C）＋数值</td>
+<td style="text-align: left;">§2、§3、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;"><span class="math inline">\(N_d\)</span> 多重覆盖和</td>
+<td style="text-align: left;">导出（证明＋数值）</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.3</td>
+<td style="text-align: left;"><span class="math inline">\(n^1_1=0\)</span></td>
+<td style="text-align: left;">标准结果（C）</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3</td>
+<td style="text-align: left;">GV/GW 数值</td>
+<td style="text-align: left;">模型内数值</td>
+<td style="text-align: left;">§3；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">10/10、独立复核 PASS</td>
+<td style="text-align: left;">机器检查</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">输入分类</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7</td>
+<td style="text-align: left;">标准 GV 输入、属 1 起点、C36/C33/C21 边界</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">§7</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb155,
+  title  = {Gopakumar–Vafa 全谱：quintic 的属 0 与属 1 GV 数},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb155},
+  url    = {https://sdoygb.github.io/Zero/Zb155/}
+}</pre></div><div class="nav"><a href="../Zb154/">← Zb154</a><a href="../Zc001/">Zc001 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

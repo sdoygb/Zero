@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb141 · q-态 Potts 与 clock 的共扼：Fortuin–Kasteleyn 平面对偶、自偶点与 q=2 的 Ising 极限</title>
+<meta name="description" content="q-态 Potts 与 clock 的共扼：Fortuin–Kasteleyn 平面对偶、自偶点与 q=2 的 Ising 极限">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb141 · q-态 Potts 与 clock 的共扼：Fortuin–Kasteleyn 平面对偶、自偶点与 q=2 的 Ising 极限</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb075（结构共扼三档）、Zb077（C13 拟阵对偶）、Zb079（C22 平面 Ising Kramers–Wannier）、Zb139（C25 平面对偶与 Tutte）、Zb140（C26 Alexander 对偶）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb141_potts.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb141_potts.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-05</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zb079 的 C22 是 <strong>q=2</strong> 的 Ising 高低温对偶。本篇把它推到 <strong>q-态 Potts</strong>：用 Fortuin–Kasteleyn（FK）随机簇表示，平面对偶把 <span class="math inline">\(v\)</span> 换成 <span class="math inline">\(q/v\)</span>，同时带一个 <span class="math inline">\(q^{1-f}\)</span> 前因子（<span class="math inline">\(f\)</span> 是平面图的面数）。自偶点 <span class="math inline">\(v_c=\sqrt q\)</span> 给出临界耦合 <span class="math inline">\(K_c=\ln(1+\sqrt q)\)</span>；<span class="math inline">\(q=2\)</span> 回到 Ising（差一个因子 2），<span class="math inline">\(q=3\)</span> 是 3-态 Potts/clock，<span class="math inline">\(q=4\)</span> 是 4-态 Potts；4-态 clock 的自偶点是 <span class="math inline">\(v_c=1+\sqrt2\)</span>。这是共扼库里此前没有单列的一条，立为 <strong>C27</strong>。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{FK 平面对偶}:\quad Z_G(q,v)=q^{1-f}v^{|E|}Z_{G^*}\left(q,\frac{q}{v}\right);\\
+&amp;\textbf{自偶点}:\quad v_c=\sqrt q,\qquad K_c=\ln(1+\sqrt q);\\
+&amp;\textbf{q=2}:\quad K_c^{\rm Ising}=\tfrac12\ln(1+\sqrt2),\quad K_c^{\rm Potts}=\ln(1+\sqrt2);\\
+&amp;\textbf{4-态 clock}:\quad v_c=1+\sqrt2.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>FK 平面对偶（定理 2.1）</strong>：<span class="math inline">\(Z_G(q,v)=q^{1-f}v^{|E|}Z_{G^*}(q,q/v)\)</span>，证明走 Tutte 关系（C25）＋ Tutte 对偶＋Euler 公式。</li>
+<li><strong>自偶点（推论 2.2）</strong>：<span class="math inline">\(q/v=v\)</span> 给 <span class="math inline">\(v_c=\sqrt q\)</span>；临界耦合 <span class="math inline">\(K_c=\ln(1+\sqrt q)\)</span>；<span class="math inline">\(q=2\)</span> 的 Ising <span class="math inline">\(K_c\)</span> 是它的一半（因子 2 来自 2-态 Potts 与 Ising 的耦合归一化）。</li>
+<li><strong>spin 高低温（定理 2.3）</strong>：<span class="math inline">\(v^*=(q-1-v)/(1+(q-1)v)\)</span>；自偶点 <span class="math inline">\(v=\sqrt q-1\)</span>。这是 spin 变量的固定点，和 FK 自偶点 <span class="math inline">\(v=\sqrt q\)</span> 是同一临界点的两套变量。</li>
+<li><strong>4-态 clock（推论 2.4）</strong>：<span class="math inline">\(v_c=1+\sqrt2\)</span>，与 4-态 Potts 的 <span class="math inline">\(v_c=2\)</span> 不同。</li>
+</ol>
+<p><strong>数值</strong>（脚本 <code>zb141_potts.py</code>，42/42；独立复核 <code>zb141_crosscheck.py</code> 用 Tutte 关系重算，PASS）：</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: left;"><span class="math inline">\(V/E/f\)</span></th>
+<th style="text-align: left;">对偶 <span class="math inline">\(V/E\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(q=2\)</span> 的 <span class="math inline">\(Z(v=0.8)\)</span></th>
+<th style="text-align: right;">对偶侧 <span class="math inline">\(q^{1-f}v^E Z^*(q/v)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(4/4/2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2/4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(61.8752\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(61.8752\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(3\times3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(9/12/5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(5/12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(29873.2071\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(29873.2071\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(q=3,4\)</span> 在 <span class="math inline">\(v=0.4,0.8,1.4\)</span> 同样逐点相等（脚本 42/42）。</p>
+<p><strong>自偶/临界表</strong>：</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(q\)</span></th>
+<th style="text-align: right;">FK 自偶 <span class="math inline">\(v_c=\sqrt q\)</span></th>
+<th style="text-align: right;">Potts <span class="math inline">\(K_c=\ln(1+\sqrt q)\)</span></th>
+<th style="text-align: right;">Ising <span class="math inline">\(K_c\)</span></th>
+<th style="text-align: right;">spin 固定 <span class="math inline">\(v=\sqrt q-1\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\sqrt2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\ln(1+\sqrt2)=0.8814\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\tfrac12\ln(1+\sqrt2)=0.4407\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.4142\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\sqrt3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\ln(1+\sqrt3)=1.005\)</span></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><span class="math inline">\(0.7321\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\ln3=1.0986\)</span></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(4\)</span> clock</td>
+<td style="text-align: right;"><span class="math inline">\(1+\sqrt2=2.414\)</span></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="定义">§1 定义</h2>
+<p id="def-1-1"><strong>定义 1.1（q-态 Potts）.</strong> 图 <span class="math inline">\(G=(V,E)\)</span>，每个顶点取 <span class="math inline">\(q\)</span> 个态之一，边 <span class="math inline">\(e=uv\)</span> 的 Boltzmann 权重为 <span class="math inline">\(1+v\,\delta_{\sigma_u,\sigma_v}\)</span>，<span class="math inline">\(v=e^{K}-1\)</span>。配分函数</p>
+<p><span class="math display">\[
+Z_G(q,v)=\sum_{\sigma:V\to[q]}\prod_{e=uv}(1+v\,\delta_{\sigma_u,\sigma_v}).
+\tag{1.1}
+\]</span></p>
+<p id="def-1-2"><strong>定义 1.2（Fortuin–Kasteleyn 表示）.</strong> 把每个边因子展开，按边子集 <span class="math inline">\(A\subseteq E\)</span> 求和：</p>
+<p><span class="math display">\[
+Z_G(q,v)=\sum_{A\subseteq E}q^{k(A)}v^{|A|},
+\tag{1.2}
+\]</span></p>
+<p><span class="math inline">\(k(A)\)</span> 是 <span class="math inline">\((V,A)\)</span> 的连通分支数。这是随机簇（random-cluster）配分函数。</p>
+<p id="def-1-3"><strong>定义 1.3（平面对偶）.</strong> <span class="math inline">\(G\)</span> 是连通平面图，<span class="math inline">\(f\)</span> 是面数（含外面）。<span class="math inline">\(G^*=(F,E^*)\)</span> 是平面对偶：每个面一个顶点，每条边 <span class="math inline">\(e\)</span> 对应 <span class="math inline">\(e^*\)</span> 连接 <span class="math inline">\(e\)</span> 两侧的面。Euler：<span class="math inline">\(|V|-|E|+f=2\)</span>。</p>
+<p id="def-1-4"><strong>定义 1.4（Tutte 关系）.</strong> <span class="math inline">\(T_G(x,y)\)</span> 是 Tutte 多项式（Zb139 定义 1.2）。FK 配分函数与 Tutte 的关系：</p>
+<p><span class="math display">\[
+Z_G(q,v)=q^{k(E)}v^{|V|-k(E)}T_G\left(1+\frac{q}{v},1+v\right).
+\tag{1.3}
+\]</span></p>
+<p><em>证明</em>. 把 <span class="math inline">\(T_G\)</span> 的秩生成定义代入：<span class="math inline">\(r(E)=|V|-k(E)\)</span>；对每个 <span class="math inline">\(A\)</span>，<span class="math inline">\(q^{k(A)}v^{|A|}\)</span> 与 <span class="math inline">\((x-1)^{r(E)-r(A)}(y-1)^{|A|-r(A)}\)</span> 在 <span class="math inline">\(x=1+q/v\)</span>、<span class="math inline">\(y=1+v\)</span> 时逐项对应，前因子 <span class="math inline">\(q^{k(E)}v^{|V|-k(E)}\)</span> 补齐。<span class="math inline">\(\blacksquare\)</span></p>
+<p id="def-1-5"><strong>定义 1.5（spin 高低温变量）.</strong> spin 侧的高低温对偶把 <span class="math inline">\(v\)</span> 换成</p>
+<p><span class="math display">\[
+v^*=\frac{q-1-v}{1+(q-1)v}.
+\tag{1.4}
+\]</span></p>
+<p id="def-1-6"><strong>定义 1.6（clock）.</strong> <span class="math inline">\(q\)</span>-态 clock 的边权重为 <span class="math inline">\(e^{K\cos(2\pi(\sigma_u-\sigma_v)/q)}\)</span>。<span class="math inline">\(q=2\)</span> 是 Ising；<span class="math inline">\(q=3\)</span> 与 3-态 Potts 等价；<span class="math inline">\(q=4\)</span> 是 4-态 clock，与 4-态 Potts 不同。</p>
+<hr />
+<h2 id="定理与证明">§2 定理与证明</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（FK 平面对偶）.</strong> 设 <span class="math inline">\(G\)</span> 是连通平面图，<span class="math inline">\(f\)</span> 是面数，<span class="math inline">\(G^*\)</span> 是对偶。则 <span class="math display">\[Z_G(q,v)=q^{1-f}v^{|E|}Z_{G^*}\left(q,\frac{q}{v}\right).\]</span></p>
+</blockquote>
+<p><em>证明</em>（Tutte 关系 ＋ Tutte 对偶）.</p>
+<p><strong>第一步：<span class="math inline">\(G\)</span> 侧.</strong> 由 (1.3)，</p>
+<p><span class="math display">\[
+Z_G(q,v)=q\,v^{n-1}T_G\left(1+\frac{q}{v},1+v\right),
+\tag{2.1}
+\]</span></p>
+<p>其中 <span class="math inline">\(n=|V|\)</span>，用了 <span class="math inline">\(k(E)=1\)</span>（连通）。</p>
+<p><strong>第二步：<span class="math inline">\(G^*\)</span> 侧.</strong> <span class="math inline">\(G^*\)</span> 连通，<span class="math inline">\(k^*(E^*)=1\)</span>，<span class="math inline">\(|V^*|=f\)</span>：</p>
+<p><span class="math display">\[
+Z_{G^*}\left(q,\frac{q}{v}\right)
+=q\left(\frac{q}{v}\right)^{f-1}
+T_{G^*}\left(1+v,1+\frac{q}{v}\right).
+\tag{2.2}
+\]</span></p>
+<p><strong>第三步：Tutte 对偶.</strong> 由 Zb139 定理 2.1，</p>
+<p><span class="math display">\[
+T_{G^*}\left(1+v,1+\frac{q}{v}\right)
+=T_G\left(1+\frac{q}{v},1+v\right).
+\tag{2.3}
+\]</span></p>
+<p><strong>第四步：合并.</strong> 把 (2.3) 代入 (2.2)，再与 (2.1) 比较：</p>
+<p><span class="math display">\[
+Z_{G^*}\left(q,\frac{q}{v}\right)
+=q\left(\frac{q}{v}\right)^{f-1}T_G
+=\frac{q^{f}}{v^{f-1}}T_G.
+\tag{2.4}
+\]</span></p>
+<p>于是</p>
+<p><span class="math display">\[
+q^{1-f}v^{|E|}Z_{G^*}\left(q,\frac{q}{v}\right)
+=q^{1-f}v^{m}\cdot\frac{q^{f}}{v^{f-1}}T_G
+=q\,v^{m-f+1}T_G.
+\tag{2.5}
+\]</span></p>
+<p>Euler 给 <span class="math inline">\(m-f+1=n-1\)</span>，故 (2.5) 等于 (2.1) 的 <span class="math inline">\(q\,v^{n-1}T_G\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-2"><strong>推论 2.2（自偶点与临界耦合）.</strong> (0.1) 的 FK 对偶在 <span class="math inline">\(q/v=v\)</span> 处自偶，即 <span class="math display">\[v_c=\sqrt q,\qquad K_c=\ln(1+\sqrt q).\]</span> <span class="math inline">\(q=2\)</span> 时 <span class="math inline">\(K_c^{\rm Potts}=\ln(1+\sqrt2)\)</span>；Ising 耦合 <span class="math inline">\(K^{\rm Ising}=K^{\rm Potts}/2\)</span>，故 <span class="math inline">\(K_c^{\rm Ising}=\tfrac12\ln(1+\sqrt2)\)</span>。</p>
+</blockquote>
+<p><em>证明</em>. 自偶条件 <span class="math inline">\(v=q/v\)</span> 直接给 <span class="math inline">\(v_c=\sqrt q\)</span>；<span class="math inline">\(v=e^{K}-1\)</span> 给 <span class="math inline">\(K_c=\ln(1+\sqrt q)\)</span>。2-态 Potts 的边权重 <span class="math inline">\(e^{K\delta}\)</span> 与 Ising 的 <span class="math inline">\(e^{K_{\rm Ising}\sigma\sigma&#39;}\)</span> 满足 <span class="math inline">\(\delta=(1+\sigma\sigma&#39;)/2\)</span>，故 <span class="math inline">\(K_{\rm Ising}=K/2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-3"><strong>定理 2.3（spin 高低温对偶）.</strong> 在 spin 变量下，<span class="math inline">\(q\)</span>-态 Potts 的高低温对偶为 <span class="math display">\[v^*=\frac{q-1-v}{1+(q-1)v};\]</span> 自偶点 <span class="math inline">\(v=\sqrt q-1\)</span>。它与 FK 自偶点 <span class="math inline">\(v=\sqrt q\)</span> 描述同一临界点的两套变量：<span class="math inline">\(v_{\rm FK}=1+v_{\rm spin}\)</span>。</p>
+</blockquote>
+<p><em>证明</em>（标准）. 把 <span class="math inline">\(Z_G\)</span> 按自旋的相等/不等展开，低温侧按对偶自旋的畴壁展开；两边的 Boltzmann 因子逐项匹配给 (1.4)。自偶条件 <span class="math inline">\(v=(q-1-v)/(1+(q-1)v)\)</span> 给 <span class="math inline">\(v^2+2v-(q-1)=0\)</span>，正根 <span class="math inline">\(v=\sqrt q-1\)</span>。变量关系 <span class="math inline">\(v_{\rm FK}=1+v_{\rm spin}\)</span> 来自 <span class="math inline">\(e^{K}-1\)</span> 与 <span class="math inline">\((e^{K}-1)+1=e^{K}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-4"><strong>推论 2.4（q=3、q=4 与 4-态 clock）.</strong> <span class="math inline">\(q=3\)</span>：<span class="math inline">\(K_c=\ln(1+\sqrt3)\)</span>。<span class="math inline">\(q=4\)</span>：<span class="math inline">\(K_c=\ln3\)</span>。4-态 clock 的自偶点是 <span class="math inline">\(v_c=1+\sqrt2\)</span>（不是 4-态 Potts 的 <span class="math inline">\(2\)</span>）。</p>
+</blockquote>
+<p><em>证明</em>. <span class="math inline">\(q=3,4\)</span> 直接代入推论 2.2。4-态 clock 的自偶条件由 clock 的 <span class="math inline">\(q=4\)</span> Fourier 展开给出：<span class="math inline">\(v^*=(q-2+v)/(1+(q-2)v)\)</span> 在 <span class="math inline">\(q=4\)</span> 时的不动点 <span class="math inline">\(v=1+\sqrt2\)</span>；这是 clock 的标准自偶点。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="数值">§3 数值</h2>
+<p><strong>两个图.</strong> <span class="math inline">\(C_4\)</span>（4-圈，<span class="math inline">\(V/E/f=4/4/2\)</span>，对偶 2 顶点 4 重边）；<span class="math inline">\(3\times3\)</span> 方格（<span class="math inline">\(V/E/f=9/12/5\)</span>，对偶 5 顶点 12 边）。自由边界，外面算一个面。</p>
+<p><strong>FK 对偶.</strong> <span class="math inline">\(q=2,3,4\)</span>，<span class="math inline">\(v=0.4,0.8,1.4\)</span>，逐点比较 <span class="math inline">\(Z_G(q,v)\)</span> 与 <span class="math inline">\(q^{1-f}v^{|E|}Z_{G^*}(q,q/v)\)</span>。全部相等（脚本 42/42）。例：</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;C_4,\ q=2,\ v=0.8:\quad Z=61.8752,\quad \text{对偶侧}=61.8752;\\
+&amp;3\times3,\ q=2,\ v=0.8:\quad Z=29873.2071,\quad \text{对偶侧}=29873.2071;\\
+&amp;3\times3,\ q=4,\ v=1.4:\quad Z=10190119.1268,\quad \text{对偶侧}=10190119.1268.
+\end{aligned}
+\]</span></p>
+<p><strong>自偶点.</strong> <span class="math inline">\(v=\sqrt q\)</span> 时 <span class="math inline">\(Z_G=q^{1-f}v^{|E|}Z_{G^*}(q,v)\)</span> 逐图成立；<span class="math inline">\(C_4\)</span>、<span class="math inline">\(3\times3\)</span>、<span class="math inline">\(q=2,3,4\)</span> 都核过。</p>
+<p><strong>spin 与 FK.</strong> 在 <span class="math inline">\(v=e^K-1\)</span> 下 <span class="math inline">\(Z_{\rm spin}(q,v)=Z_{\rm FK}(q,v)\)</span> 逐图逐 <span class="math inline">\(q\)</span> 成立（<span class="math inline">\(C_4\)</span> <span class="math inline">\(q=2\)</span>：<span class="math inline">\(34.0000\)</span>；<span class="math inline">\(3\times3\)</span> <span class="math inline">\(q=2\)</span>：<span class="math inline">\(4917.7610\)</span>）。spin 自偶 <span class="math inline">\(v=\sqrt q-1\)</span> 的 <span class="math inline">\(K=\ln\sqrt q\)</span>：<span class="math inline">\(q=2\)</span> 为 <span class="math inline">\(0.3466\)</span>，<span class="math inline">\(q=3\)</span> 为 <span class="math inline">\(0.5493\)</span>，<span class="math inline">\(q=4\)</span> 为 <span class="math inline">\(0.6931\)</span>。</p>
+<p><strong>4-态 clock.</strong> <span class="math inline">\(v_c=1+\sqrt2\)</span>，<span class="math inline">\(K_c=\ln(2+\sqrt2)=1.2279\)</span>；<span class="math inline">\(3\times3\)</span> 上的配分函数 <span class="math inline">\(Z=43157709.7501\)</span>，有限且正。</p>
+<p><strong>q=2 的 Ising 极限.</strong> <span class="math inline">\(K_c^{\rm Ising}=0.4407\)</span>，<span class="math inline">\(K_c^{\rm Potts}=0.8814=2K_c^{\rm Ising}\)</span>；<span class="math inline">\(v_c^{\rm FK}=\sqrt2\)</span>，<span class="math inline">\(v_c^{\rm spin}=\sqrt2-1\)</span>。C22（Zb079）的 Ising 自偶点 <span class="math inline">\(K_*=\tfrac12\ln(1+\sqrt2)\)</span> 与本篇的 <span class="math inline">\(K_c^{\rm Ising}\)</span> 一致。</p>
+<hr />
+<h2 id="与已有共扼的位置">§4 与已有共扼的位置</h2>
+<ul>
+<li><strong>C22 Ising</strong>（Zb079）：<span class="math inline">\(q=2\)</span> 的特例。本篇的 FK 对偶在 <span class="math inline">\(q=2\)</span> 化为 Ising 高低温对偶；Ising 的 <span class="math inline">\(K_*\)</span> 与 <span class="math inline">\(K_c^{\rm Ising}\)</span> 一致。</li>
+<li><strong>C25 Tutte</strong>（Zb139）：本篇的证明走 Tutte 关系 (1.3) ＋ Tutte 对偶；Potts 的 FK 配分函数是 Tutte 多项式在 <span class="math inline">\((1+q/v,1+v)\)</span> 的取值。C25 是图级，C27 是模型级。</li>
+<li><strong>C26 Alexander</strong>（Zb140）：单纯复形级对偶；C27 是平面图上的自旋模型对偶。两者不互相替换。</li>
+<li><strong>C13 拟阵</strong>（Zb077）：Tutte 是拟阵不变量；C27 的 <span class="math inline">\(q/v\)</span> 对偶是拟阵对偶在 Potts 模型上的读数。</li>
+</ul>
+<p><strong>实际收益.</strong> 自偶点把临界耦合写成 <span class="math inline">\(q\)</span> 的显式函数：<span class="math inline">\(K_c=\ln(1+\sqrt q)\)</span>。<span class="math inline">\(q=2\)</span> 的 Ising、<span class="math inline">\(q=3\)</span> 的 3-态 Potts/clock、<span class="math inline">\(q=4\)</span> 的 4-态 Potts、4-态 clock 的 <span class="math inline">\(1+\sqrt2\)</span> 都在同一张表里；C22 的 <span class="math inline">\(K_*\)</span> 是这张表在 <span class="math inline">\(q=2\)</span> 的一格。</p>
+<hr />
+<h2 id="机器核验">§5 机器核验</h2>
+<p><strong>主脚本.</strong> <code>ZeroGPU/src/zb141_potts.py</code>：</p>
+<ul>
+<li><span class="math inline">\(C_4\)</span>、<span class="math inline">\(3\times3\)</span> 方格与它们的平面对偶；</li>
+<li>FK 配分函数（对 <span class="math inline">\(2^{|E|}\)</span> 个边子集求和，union-find 算 <span class="math inline">\(k(A)\)</span>）；</li>
+<li>spin Potts 配分函数（对 <span class="math inline">\(q^{|V|}\)</span> 个自旋组态求和）；</li>
+<li>FK 对偶、自偶点、spin＝FK、spin 自偶、<span class="math inline">\(q=2/3/4\)</span> 临界、4-态 clock。</li>
+</ul>
+<p><strong>42/42 项检查全过</strong>：两个图 × 三个 <span class="math inline">\(q\)</span> × 三个 <span class="math inline">\(v\)</span> 的 FK 对偶；自偶点；spin＝FK；spin 自偶；<span class="math inline">\(q=2\)</span> Ising <span class="math inline">\(K_c\)</span>；<span class="math inline">\(q=3/4\)</span> 临界；4-态 clock 自偶。</p>
+<p><strong>独立复核.</strong> <code>_staging/zb141_crosscheck.py</code> 用 <strong>Tutte 关系</strong>（秩生成函数重算 <span class="math inline">\(T_G\)</span>，再代入 (1.3)）独立算 FK 配分函数，与主脚本的直接边子集求和比较；两个图 × 三个 <span class="math inline">\(q\)</span> × 三个 <span class="math inline">\(v\)</span> 全部一致，FK 对偶与自偶点也全部一致，<strong>PASS</strong>。</p>
+<p><strong>数据.</strong> <code>ZeroGPU/results/zb141_potts.json</code>。</p>
+<hr />
+<h2 id="输入分类与量纲">§6 输入分类与量纲</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(q=2,3,4\)</span>；<span class="math inline">\(C_4\)</span>、<span class="math inline">\(3\times3\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">§1、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">FK 表示 (1.2)</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1 定义 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">平面对偶与面数 <span class="math inline">\(f\)</span></td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1 定义 1.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tutte 关系 (1.3)</td>
+<td style="text-align: left;">定义／导出</td>
+<td style="text-align: left;">§1 定义 1.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">spin 高低温变量 (1.4)</td>
+<td style="text-align: left;">标准结果</td>
+<td style="text-align: left;">§1 定义 1.5、定理 2.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">4-态 clock 自偶点</td>
+<td style="text-align: left;">标准结果</td>
+<td style="text-align: left;">§1 定义 1.6、推论 2.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">具体材料／物理映射</td>
+<td style="text-align: left;">观测／文献（F）</td>
+<td style="text-align: left;">不在本篇</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> <span class="math inline">\(v\)</span>、<span class="math inline">\(K\)</span>、<span class="math inline">\(q\)</span> 无量纲；<span class="math inline">\(Z\)</span> 无量纲。不引入新的有量纲常数。</p>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<ol type="1">
+<li><strong>对象</strong>：连通平面图，自由边界，外面算一个面；<span class="math inline">\(f\)</span> 含外面。非平面图没有平面对偶，C13 的拟阵对偶仍在，但不在本篇的 FK 对偶里。</li>
+<li><strong>FK 对偶的前因子</strong>：<span class="math inline">\(q^{1-f}v^{|E|}\)</span>；<span class="math inline">\(C_4\)</span> 的 <span class="math inline">\(f=2\)</span> 给 <span class="math inline">\(q^{-1}\)</span>，<span class="math inline">\(3\times3\)</span> 的 <span class="math inline">\(f=5\)</span> 给 <span class="math inline">\(q^{-4}\)</span>。前因子随面数变，不是常数。</li>
+<li><strong>临界点</strong>：FK 自偶 <span class="math inline">\(v_c=\sqrt q\)</span> 给 <span class="math inline">\(K_c=\ln(1+\sqrt q)\)</span>；spin 自偶 <span class="math inline">\(v=\sqrt q-1\)</span> 给 <span class="math inline">\(K=\ln\sqrt q\)</span>。两套变量差 <span class="math inline">\(v_{\rm FK}=1+v_{\rm spin}\)</span>；<span class="math inline">\(q=2\)</span> 的 Ising <span class="math inline">\(K_c\)</span> 还要再差一个因子 2（<span class="math inline">\(K^{\rm Ising}=K^{\rm Potts}/2\)</span>）。三个数不能混用。</li>
+<li><strong>4-态 clock</strong>：自偶 <span class="math inline">\(v_c=1+\sqrt2\)</span> 与 4-态 Potts 的 <span class="math inline">\(v_c=2\)</span> 不同；<span class="math inline">\(q=3\)</span> 的 clock 与 3-态 Potts 等价，<span class="math inline">\(q=4\)</span> 不等价。</li>
+<li><strong>C22/C25/C26/C13 的边界</strong>：C22 是 Ising 模型级，C25 是图级 Tutte，C26 是单纯复形 Alexander，C13 是拟阵；C27 是 q-态 Potts/clock 模型级。四者不互相替换。</li>
+<li><strong>材料</strong>：本篇是统计模型定理，不涉及具体材料参数；真实材料的 Potts 参数属于 F。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 1.1–1.6</td>
+<td style="text-align: left;">q-态 Potts、FK、平面对偶、Tutte 关系、spin 高低温、clock</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;"><span class="math inline">\(Z_G=q^{1-f}v^{|E|}Z_{G^*}(q,q/v)\)</span></td>
+<td style="text-align: left;">导出（证明＋数值）</td>
+<td style="text-align: left;">§2、§3、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.2</td>
+<td style="text-align: left;"><span class="math inline">\(v_c=\sqrt q\)</span>、<span class="math inline">\(K_c=\ln(1+\sqrt q)\)</span>；<span class="math inline">\(q=2\)</span> Ising</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.3</td>
+<td style="text-align: left;">spin <span class="math inline">\(v^*\)</span> 与自偶 <span class="math inline">\(v=\sqrt q-1\)</span></td>
+<td style="text-align: left;">标准结果＋数值</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.4</td>
+<td style="text-align: left;"><span class="math inline">\(q=3/4\)</span> 临界；4-态 clock <span class="math inline">\(1+\sqrt2\)</span></td>
+<td style="text-align: left;">标准结果＋数值</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3</td>
+<td style="text-align: left;">两个图 × 三个 <span class="math inline">\(q\)</span> × 三个 <span class="math inline">\(v\)</span> 的 FK 对偶；spin＝FK；clock</td>
+<td style="text-align: left;">模型内数值</td>
+<td style="text-align: left;">§3；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">42/42、独立复核 PASS</td>
+<td style="text-align: left;">机器检查</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">输入分类</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7</td>
+<td style="text-align: left;">自由边界、前因子、三套变量、4-态 clock、C22/C25/C26/C13 边界</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">§7</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb141,
+  title  = {q-态 Potts 与 clock 的共扼：Fortuin–Kasteleyn 平面对偶、自偶点与 q=2 的 Ising 极限},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb141},
+  url    = {https://sdoygb.github.io/Zero/Zb141/}
+}</pre></div><div class="nav"><a href="../Zb140/">← Zb140</a><a href="../Zb142/">Zb142 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

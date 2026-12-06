@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb009 · 度量构造：闭环计数、截断后的局域性、Lovelock 的适用前提</title>
+<meta name="description" content="度量构造：闭环计数、截断后的局域性、Lovelock 的适用前提">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb009 · 度量构造：闭环计数、截断后的局域性、Lovelock 的适用前提</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb004（整数可达、流）、Zb006（舞台）、Zb008（代数骨架：度规反解与两导数族）</td></tr><tr><th>登记日期</th><td>2026-10-30</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇给出<strong>边权的来源</strong>，并把它与 Lovelock 的前提逐条对齐：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{闭环计数}:\ N^{(k)}_{ij}=k\,(A^{k-1})_{ij}\ (i\sim j);\\
+&amp;\textbf{局域性}:\ w^{(k)}_{ij}\ \text{只依赖距离}\le k-1\ \text{的邻域（精确）};\\
+&amp;\textbf{大 }k\ \textbf{极限}:\ w^{(k)}\propto\phi_i\phi_jA_{ij}\ (\phi=\text{Perron 向量});\\
+&amp;\textbf{代价}:\ \text{截断换回局域性，但权重依赖}\ k .
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>三条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>计数公式（定理 1.2）</strong>：长度 <span class="math inline">\(k\)</span> 的闭游走对边 <span class="math inline">\((i,j)\)</span> 的总穿越数有闭式。</li>
+<li><strong>截断权的支撑半径（定理 3.2）</strong>：<span class="math inline">\(w^{(k)}_{ij}\)</span> 只由 <span class="math inline">\(i,j\)</span> 的 <span class="math inline">\(k-1\)</span> 邻域决定——这是<strong>精确</strong>的局域性，不是近似。</li>
+<li><strong>大 <span class="math inline">\(k\)</span> 极限（命题 2.2）</strong>：归一化后权趋于乘积形式 <span class="math inline">\(\phi_i\phi_jA_{ij}\)</span>，其 <span class="math inline">\(\phi\)</span> 是整张图的全局量。</li>
+</ol>
+<p><strong>两处记账</strong>：截断尺度 <span class="math inline">\(k\)</span> 是<strong>结构选择（I）</strong>；把 <span class="math inline">\(k\)</span> 取为词长 <span class="math inline">\(L\)</span> 需要一条<strong>具名条件（C）</strong>（见 §5）。</p>
+<hr />
+<h2 id="闭游走计数">§1 闭游走计数</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（舞台邻接与闭游走）.</strong> 取舞台 <span class="math inline">\(\Gamma\)</span> 的邻接矩阵 <span class="math inline">\(A\)</span>（<span class="math inline">\(A_{ij}=1\)</span> 当且仅当 <span class="math inline">\(i\sim j\)</span>）；顶点按下标 <span class="math inline">\(0,1,\dots\)</span> 编号，§4 的表格用这一约定。长度 <span class="math inline">\(k\)</span> 的<strong>闭游走</strong>是顶点序列 <span class="math inline">\(i_0,i_1,\dots,i_k=i_0\)</span> 且每步相邻。记 <span class="math inline">\(N^{(k)}_{ij}\)</span> 为长度 <span class="math inline">\(k\)</span> 的全部闭游走中，<strong>沿定向 <span class="math inline">\(i\to j\)</span></strong> 穿越的<strong>总次数</strong>（有序计数；无向计数是它的两倍，二者只差一个公共因子）。</p>
+</blockquote>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（计数闭式）.</strong></p>
+</blockquote>
+<p><span class="math display">\[
+N^{(k)}_{ij}=k\,(A^{k-1})_{ij}
+\qquad\Bigl(\text{对 }(i,j)\in E；\ (i,j)\notin E\ \text{时 }N^{(k)}_{ij}=0\Bigr).
+\tag{1.1}
+\]</span></p>
+<p><em>证明.</em> 固定位置 <span class="math inline">\(s\in\{1,\dots,k\}\)</span>，统计”第 <span class="math inline">\(s\)</span> 步恰为 <span class="math inline">\(i\to j\)</span>“的闭游走数：第 <span class="math inline">\(s\)</span> 步一旦定为 <span class="math inline">\(i\to j\)</span>，余下 <span class="math inline">\(k-1\)</span> 步须从 <span class="math inline">\(j\)</span> 走回 <span class="math inline">\(i\)</span>，数目为 <span class="math inline">\((A^{k-1})_{ji}=(A^{k-1})_{ij}\)</span>（<span class="math inline">\(A\)</span> 对称）。故每个位置贡献 <span class="math inline">\((A^{k-1})_{ij}\)</span>；对 <span class="math inline">\(k\)</span> 个位置求和得 <span class="math inline">\(k(A^{k-1})_{ij}\)</span>。</p>
+<p>（“第 <span class="math inline">\(s\)</span> 步为 <span class="math inline">\(i\to j\)</span>”本身已蕴含 <span class="math inline">\(i\sim j\)</span>，故<strong>无需</strong>再乘 <span class="math inline">\(A_{ij}\)</span>；在简单图上 <span class="math inline">\(A_{ij}=1\)</span>，两种写法同值。）</p>
+<p><span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 权重的来源只有三样：邻接（补偿移动）、闭合（回到起点）、计数（每条游走算一次）。这一步<strong>不含可调参数</strong>。</p>
+<hr />
+<h2 id="大-k-极限乘积形式">§2 大 <span class="math inline">\(k\)</span> 极限：乘积形式</h2>
+<blockquote>
+<p><strong>引用（Perron–Frobenius）.</strong> 对连通图的邻接矩阵 <span class="math inline">\(A\)</span>（非负、不可约），存在唯一的正本征向量 <span class="math inline">\(\phi\)</span>（<span class="math inline">\(\phi_i&gt;0\)</span>）与正的本征值 <span class="math inline">\(\lambda_1\)</span>，且 <span class="math inline">\(\lambda_1\ge|\lambda|\)</span> 对一切本征值成立；并且</p>
+</blockquote>
+<p><span class="math display">\[
+\bigl(A^{m}\bigr)_{ij}=\lambda_1^{\,m}\cdot\frac{\phi_i\phi_j}{\|\phi\|^2}\Bigl(1+O\bigl((\lambda_2/\lambda_1)^m\bigr)\Bigr).
+\tag{2.1}
+\]</span></p>
+<p><em>证明（引用）.</em> Perron–Frobenius 定理与谱分解。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>边界（二部图上的奇偶振荡）.</strong> 上式要求 <span class="math inline">\(|\lambda_2|&lt;\lambda_1\)</span>。<strong>二部图</strong>（方格、偶环）的谱关于原点对称，<span class="math inline">\(-\lambda_1\)</span> 也是本征值，故 <span class="math inline">\(|\lambda_2/\lambda_1|=1\)</span>、上式在 <span class="math inline">\(m\to\infty\)</span> 时无内容。此时收敛只在<strong>偶数步</strong>子列上成立：两步合成后 <span class="math inline">\(A^2\)</span> 的谱非负、<span class="math inline">\(\lambda_2(A^2)&lt;\lambda_1(A^2)\)</span>，故 <span class="math inline">\(m\)</span> 为偶数时 (2.1) 成立；<span class="math inline">\(m\)</span> 为奇数时 <span class="math inline">\((A^m)_{ij}=0\)</span>（二部图上奇长游走不存在）。这与 §5 的”奇数步闭游走为零”是同一件事。</p>
+<blockquote>
+<p id="prop-2-2"><strong>命题 2.2（极限权是乘积形式）.</strong> 把 (1.1) 归一化，<span class="math inline">\(k\)</span> 大时</p>
+</blockquote>
+<p><span class="math display">\[
+\widehat w_{ij}\ \propto\ \phi_i\,\phi_j\,A_{ij}.
+\tag{2.2}
+\]</span></p>
+<p><em>证明.</em> 由 (2.1)，<span class="math inline">\((A^{k-1})_{ij}\)</span> 的主导项是 <span class="math inline">\(\lambda_1^{k-1}\phi_i\phi_j/\|\phi\|^2\)</span>，对每条边是同一个因子 <span class="math inline">\(\lambda_1^{k-1}/\|\phi\|^2\)</span>。乘以 <span class="math inline">\(kA_{ij}\)</span> 并归一化，公共因子被约去，剩下 <span class="math inline">\(\phi_i\phi_jA_{ij}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> <span class="math inline">\(\phi\)</span> 是<strong>整张图</strong>的量：改一处远端，<span class="math inline">\(\phi\)</span> 就会变，故 (2.2) 的权是<strong>全局</strong>的。这一点在 §3 会被”截断”修掉。</p>
+<hr />
+<h2 id="截断精确的局域性">§3 截断：精确的局域性</h2>
+<blockquote>
+<p id="def-3-1"><strong>定义 3.1（截断权）.</strong> 把 (1.1) 的和截到长度 <span class="math inline">\(k\)</span>：</p>
+</blockquote>
+<p><span class="math display">\[
+w^{(k)}_{ij}:=\sum_{m=2}^{k}m\,(A^{m-1})_{ij}
+\qquad\Bigl(\text{等价地逐边乘 }A_{ij}\text{：简单图上同值}\Bigr).
+\tag{3.1}
+\]</span></p>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（支撑半径）.</strong> 设简单图（无自环、无重边），则</p>
+</blockquote>
+<p><span class="math display">\[
+(A^{m})_{ij}\ne0\ \Longrightarrow\ \operatorname{dist}(i,j)\le m .
+\tag{3.2}
+\]</span></p>
+<p><em>证明.</em> 长度为 <span class="math inline">\(m\)</span> 的走道给出 <span class="math inline">\(i\)</span> 到 <span class="math inline">\(j\)</span> 的一条长度 <span class="math inline">\(m\)</span> 的路径，故最短路长度不超过 <span class="math inline">\(m\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-3-3"><strong>推论 3.3（截断权的局域性）.</strong> <span class="math inline">\(w^{(k)}_{ij}\)</span> 只依赖 <span class="math inline">\(i,j\)</span> 在距离 <span class="math inline">\(k-1\)</span> 以内的邻域。</p>
+</blockquote>
+<p><em>证明.</em> 由 (3.1)，<span class="math inline">\(w^{(k)}_{ij}\)</span> 只用到 <span class="math inline">\((A^{m-1})_{ij}\)</span>（<span class="math inline">\(m\le k\)</span>，即指数 <span class="math inline">\(\le k-1\)</span>）；由定理 3.2，这些数在 <span class="math inline">\(\operatorname{dist}(i,j)&gt;k-1\)</span> 时全为零，其非零值只由 <span class="math inline">\(i,j\)</span> 的 <span class="math inline">\(k-1\)</span> 邻域内的走道决定。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-4"><strong>命题 3.4（数值：远端改动不改变中部权重）.</strong> 取 <span class="math inline">\(N=80\)</span> 的路径图，在中部边 <span class="math inline">\((40,41)\)</span> 处比较”原图”与”加远端边 <span class="math inline">\((0,79)\)</span> 后的图”：</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(k\)</span></th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">8</th>
+<th style="text-align: right;">16</th>
+<th style="text-align: right;">32</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(w^{(k)}_{40,41}\)</span> 的变化</td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><em>证明.</em> 数值：三种 <span class="math inline">\(k\)</span> 下两图的 <span class="math inline">\(w^{(k)}_{40,41}\)</span> 逐位相同（变化 <span class="math inline">\(0.000\times10^{0}\)</span>）。与推论 3.3 一致——中点到远端端点的距离为 <span class="math inline">\(40&gt;k-1\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 截断把”全局依赖”换成了”精确的 <span class="math inline">\(k\)</span> 邻域依赖”。这是本篇的主要结构结果。</p>
+<hr />
+<h2 id="代价权重依赖截断">§4 代价：权重依赖截断</h2>
+<blockquote>
+<p id="prop-4-1"><strong>命题 4.1（截断改变形状）.</strong> 在 <span class="math inline">\(N=80\)</span> 的路径图上，边权比随截断变化：</p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(k\)</span></th>
+<th style="text-align: right;">8</th>
+<th style="text-align: right;">16</th>
+<th style="text-align: right;">32</th>
+<th style="text-align: right;">64</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(w^{(k)}_{1,2}/w^{(k)}_{38,39}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.8249\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.5493\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.3194\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.1728\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><em>证明.</em> 按 (3.1) 逐 <span class="math inline">\(k\)</span> 数值计算（见上表）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 局域性不是免费的：截断掉高阶游走后，“边权之比”随 <span class="math inline">\(k\)</span> 单调下降。<span class="math inline">\(k\to\infty\)</span> 回到 §2 的全局乘积形式。<strong>故”局域”与”与尺度无关”不能同时取到</strong>——这是这一步引入的唯一剩余自由度。</p>
+<hr />
+<h2 id="反解从边权回到局部标度场">§5 反解：从边权回到局部标度场</h2>
+<p>§1–§4 都是”给定舞台算边权”。本节走<strong>反方向</strong>：给定边权，能不能唯一地反解出局部标度场 <span class="math inline">\(c(x)\)</span>？这是”把边权读成几何”这一步的适定性问题。</p>
+<blockquote>
+<p id="def-5-0"><strong>定义 5.0（权重的形状）.</strong> 设沿边 <span class="math inline">\(e\)</span> 的局部标度为 <span class="math inline">\(c_e&gt;0\)</span>。由计数公式的形状，边权可写成</p>
+</blockquote>
+<p><span class="math display">\[
+w_e=P(c_e)=c_e^2\,R(c_e^2)\quad(\text{截断 }k\ge2),
+\tag{5.1}
+\]</span></p>
+<p>其中 <span class="math inline">\(R\)</span> 是幂级数。<span class="math inline">\(c^2\)</span> 出现在外面，是因为<strong>二部图上奇数长的游走数为零</strong>（奇偶交替），故 <span class="math inline">\(W(\text{偶})=0\)</span>，<span class="math inline">\(P\)</span> 的最低次项是 <span class="math inline">\(c^2\)</span>。</p>
+<p><em>证明.</em> 二部图的邻接矩阵满足 <span class="math inline">\(A^2\)</span> 只连同类点、<span class="math inline">\(A^{\text{奇}}\)</span> 只连异类点。计数按长度分层，故幂级数只含偶次项；提出 <span class="math inline">\(c^2\)</span> 后剩下的 <span class="math inline">\(R\)</span> 以 <span class="math inline">\(c^2\)</span> 为变量。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-5-1"><strong>定理 5.1（反解唯一且稳定）.</strong> 若在 <span class="math inline">\(u=c^2&gt;0\)</span> 上 <span class="math inline">\(R(u)&gt;0\)</span>、<span class="math inline">\(R&#39;(u)&gt;0\)</span>，则 <span class="math inline">\(P\)</span> 是 <span class="math inline">\([0,\infty)\to[0,\infty)\)</span> 的严格递增双射；反解的条件数为</p>
+</blockquote>
+<p><span class="math display">\[
+\kappa_{\rm inv}:=\frac{d\ln c}{d\ln w}
+=\frac{1}{2\bigl(1+uR&#39;(u)/R(u)\bigr)}\ \le\ \frac12 ,
+\tag{5.2}
+\]</span></p>
+<p>等号当且仅当 <span class="math inline">\(R\)</span> 为常数。</p>
+<p><em>证明.</em> 连乘分解。由 <span class="math inline">\(w=uR(u)\)</span>：</p>
+<p><span class="math display">\[
+\frac{d\ln w}{d\ln u}=\frac{u}{w}\cdot\frac{dw}{du}=\frac{u(R+uR&#39;)}{uR}=1+\frac{uR&#39;}{R}.
+\]</span></p>
+<p>由 <span class="math inline">\(u=c^2\)</span>：<span class="math inline">\(\dfrac{d\ln u}{d\ln c}=2\)</span>。两者相乘得</p>
+<p><span class="math display">\[
+\frac{d\ln w}{d\ln c}=2\Bigl(1+\frac{uR&#39;}{R}\Bigr),
+\qquad\text{故}\qquad
+\kappa_{\rm inv}=\frac{d\ln c}{d\ln w}=\frac{1}{2\bigl(1+uR&#39;/R\bigr)} .
+\]</span></p>
+<p>由 <span class="math inline">\(R&gt;0\)</span>、<span class="math inline">\(R&#39;\ge0\)</span>：分母 <span class="math inline">\(\ge2\)</span>，故 <span class="math inline">\(\kappa_{\rm inv}\le1/2\)</span>；<span class="math inline">\(R&#39;\equiv0\)</span> 时取等。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（<span class="math inline">\(R(u)=1+u\)</span>）.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(u=c^2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\kappa_{\rm inv}\)</span> 公式</th>
+<th style="text-align: right;">数值弹性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.37500000\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.37500000\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(1.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.33333333\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.33333333\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.28571429\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.28571428\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(10.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.26190476\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.26190476\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(R\equiv1\)</span>（纯 <span class="math inline">\(c^2\)</span>）时 <span class="math inline">\(\kappa_{\rm inv}\equiv1/2\)</span>，对上界取等。</p>
+<p><strong>读法（这一步的代数侧与几何侧分开）.</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">环节</th>
+<th style="text-align: left;">结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">代数：<span class="math inline">\(w\mapsto c\)</span></td>
+<td style="text-align: left;"><strong>唯一</strong>，且条件数 <span class="math inline">\(\le\frac12\)</span>（不放大相对误差）</td>
+</tr>
+<tr>
+<td style="text-align: left;">几何：<span class="math inline">\(c\)</span> 是什么</td>
+<td style="text-align: left;">一个<strong>局部标度场</strong>，它的光滑性是另一笔账</td>
+</tr>
+</tbody>
+</table>
+<p>故”把边权读成几何”这一步在代数上<strong>没有问题</strong>：反解是单射且不放大误差。真正的内容全在”<span class="math inline">\(c(x)\)</span> 有多光滑”——那是连续极限那一节（Zb010）的事。</p>
+<hr />
+<h2 id="记账">§6 记账</h2>
+<blockquote>
+<p><strong>结构选择（I）（截断尺度）.</strong> (3.1) 中的 <span class="math inline">\(k\)</span> 是<strong>结构选择</strong>：本库的公理与零和结构对它不作声，取定一个 <span class="math inline">\(k\)</span> 就是给一个额外对象。<span class="math inline">\(k\to\infty\)</span> 时回到 §2 的全局形式，故全局形式可以看作”<span class="math inline">\(k\)</span> 取到无穷”的那一支。</p>
+</blockquote>
+<blockquote>
+<p><strong>具名条件（C）（<span class="math inline">\(k\)</span> 取词长）.</strong> 若把 <span class="math inline">\(k\)</span> 取为闭词长 <span class="math inline">\(L\)</span>（Zb001 的”一步”的界），需要一条前提：<strong>长度超过 <span class="math inline">\(L\)</span> 的闭游走不对应可实现的历史</strong>。给定这条前提，<span class="math inline">\(k=L\)</span> 被确定；不给，则 <span class="math inline">\(k\)</span> 可取任意值。</p>
+</blockquote>
+<p><strong>为什么 <span class="math inline">\(k=L\)</span> 是一个合理的选择（三条理由，均为记账而非推导）</strong>：</p>
+<ol type="1">
+<li><span class="math inline">\(k&gt;L\)</span> 会数到<strong>不可实现</strong>的闭游走（超过词长的历史不存在）；</li>
+<li><span class="math inline">\(k&lt;L\)</span> 会漏掉<strong>可实现</strong>的闭游走（长度朝 <span class="math inline">\(L\)</span> 的历史）；</li>
+<li><span class="math inline">\(L\)</span> 是无量纲的步数，故 <span class="math inline">\(k=L\)</span> 不引入新的有量纲常数。</li>
+</ol>
+<hr />
+<h2 id="与-lovelock-前提的对齐">§7 与 Lovelock 前提的对齐</h2>
+<p>Lovelock（Zb008 §11）要求：<span class="math inline">\(E_{ab}\)</span> 由 <span class="math inline">\(g\)</span> 及其不超过二阶导数构成。这一步需要区分<strong>两件事</strong>：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">记号</th>
+<th style="text-align: left;">含义</th>
+<th style="text-align: left;">在本篇的状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((L)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(E_{ab}\)</span> 是 <span class="math inline">\(g\)</span> 的有限阶局部泛函</td>
+<td style="text-align: left;"><strong>自动成立</strong>：无论 <span class="math inline">\(g\)</span> 从哪来，只要写成 <span class="math inline">\(\mathcal E(g,\partial g,\partial^2g)\)</span> 就满足</td>
+</tr>
+<tr>
+<td style="text-align: left;">二阶、线性</td>
+<td style="text-align: left;">Lovelock 的另外两条前提</td>
+<td style="text-align: left;"><strong>Zb008 §10 已导出</strong>（由舞台对称性与二次型），不必再核对</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((L&#39;)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(g\)</span> 由数据<strong>局域地</strong>决定</td>
+<td style="text-align: left;">只在<strong>有限截断</strong>下成立（推论 3.3）</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[
+\boxed{\;\text{路线「全局权重」满足 }(L)\text{ 但不满足 }(L&#39;);\quad \text{截断权重两者都满足，代价是多一个 }k .\;}
+\tag{6.1}
+\]</span></p>
+<p><strong>读法.</strong> 这条区分是必要的：把 <span class="math inline">\((L)\)</span> 与 <span class="math inline">\((L&#39;)\)</span> 混成一件事，会误以为”全局权重”推不出 Lovelock——其实 Lovelock 用的是 <span class="math inline">\((L)\)</span>，而问题出在 <span class="math inline">\((L&#39;)\)</span>。</p>
+<hr />
+<h2 id="量纲">§8 量纲</h2>
+<ul>
+<li><span class="math inline">\(A\)</span> 无量纲；<span class="math inline">\(\phi\)</span> 无量纲（可归一到 <span class="math inline">\(\|\phi\|=1\)</span>）。</li>
+<li><span class="math inline">\(w^{(k)}\)</span>：无量纲（计数之比）。</li>
+<li><span class="math inline">\(k\)</span>、<span class="math inline">\(L\)</span>：无量纲步数。</li>
+<li>本篇不引入任何有量纲常数。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.2</td>
+<td style="text-align: left;">闭游走计数闭式（<span class="math inline">\(k(A^{k-1})_{ij}\)</span>，有向计数）</td>
+<td style="text-align: left;">导出＋暴力枚举</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.2</td>
+<td style="text-align: left;">大 <span class="math inline">\(k\)</span> 极限 <span class="math inline">\(=\phi_i\phi_jA_{ij}\)</span></td>
+<td style="text-align: left;">导出（引 Perron–Frobenius）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.2／推论 3.3</td>
+<td style="text-align: left;"><span class="math inline">\(A^m\)</span> 支撑半径 ⟹ 截断权局域</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.4</td>
+<td style="text-align: left;">远端改动不改变中部权重（<span class="math inline">\(k=4,8,16,32\)</span>）</td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.1</td>
+<td style="text-align: left;">权重比随 <span class="math inline">\(k\)</span> 变化</td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;"><span class="math inline">\(k\)</span> 是结构选择（I）；<span class="math inline">\(k=L\)</span> 需具名条件（C）</td>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7</td>
+<td style="text-align: left;"><span class="math inline">\((L)\)</span> 与 <span class="math inline">\((L&#39;)\)</span> 的区分</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§7</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb009,
+  title  = {度量构造：闭环计数、截断后的局域性、Lovelock 的适用前提},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb009},
+  url    = {https://sdoygb.github.io/Zero/Zb009/}
+}</pre></div><div class="nav"><a href="../Zb008/">← Zb008</a><a href="../Zb010/">Zb010 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

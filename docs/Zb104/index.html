@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb104 · 最简时空的因果骨架：1+1 维锥序、物质世界线与共形几何</title>
+<meta name="description" content="最简时空的因果骨架：1+1 维锥序、物质世界线与共形几何">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb104 · 最简时空的因果骨架：1+1 维锥序、物质世界线与共形几何</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb001（公理与单位）、Zb003（层表与运动）、Zb005（色散与唯一锚）、Zb010（支撑锥）、Zb015（ADM 与 lapse）、Zb071（因果偏序）、Zb084（因果集合的归属）、Zb095（锥先于光）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb104_causal_spacetime.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb104_causal_spacetime.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-23</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇补一处缺口：库里已有因果偏序（Zb071 定义 1.2）与支撑锥（Zb010 定理 2.2），但前者用「恰 <span class="math inline">\(k\)</span> 步可达」定义，是微观光速序；后者是传播性质；两者都没有把「时空的每一点都有因果过去与未来」写成时空自身的骨架，也没有写物质在其中的位置。本篇从最简单的时空开始：1+1 维平直离散时空 <span class="math inline">\(\mathrm S_1=(\mathbb Z^2,\prec)\)</span>，<span class="math inline">\(\prec\)</span> 由光锥给出。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{锥序}:\ (x,t)\prec(y,s)\iff s&gt;t\ \text{且}\ |y-x|\le s-t;\\
+&amp;\textbf{零坐标}:\ p=t+x,\ q=t-x,\qquad \prec\ \text{就是}\ (p,q)\ \text{上的积序};\\
+&amp;\textbf{局部锥}:\ \text{每点恰有 }3\text{ 个直接后继（}1\text{ 个类时}+2\text{ 个零）};\\
+&amp;\textbf{物质}:\ \text{世界线}=\text{链};\qquad \prec\ =\ \text{所有可能世界线的可达关系};\\
+&amp;\textbf{几何}:\ \text{锥序决定共形类};\qquad \text{尺度由计数/格距给（读法）}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>六条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>零坐标（定理 2.2）</strong>：在 <span class="math inline">\(p=t+x\)</span>、<span class="math inline">\(q=t-x\)</span> 下，锥序就是积序 <span class="math inline">\(p\le p&#39;\)</span>、<span class="math inline">\(q\le q&#39;\)</span>；由此 <span class="math inline">\(\prec\)</span> 是严格偏序（推论 2.3）。</li>
+<li><strong>处处有锥（命题 2.4–2.6）</strong>：每点恰有 <span class="math inline">\(3\)</span> 个覆盖后继；过去与未来无限；任意时间隔 <span class="math inline">\(\ge2\)</span> 的因果对之间有中间事件。<span class="math inline">\(\prec\)</span> 不是全序：存在类空对。</li>
+<li><strong>与 Zb071 的关系（命题 2.7）</strong>：微观「恰 <span class="math inline">\(k\)</span> 步可达」是 <span class="math inline">\(\prec\)</span> 的子关系；<span class="math inline">\(\prec\)</span> 是它的宏观锥包，多出的恰是「慢于 <span class="math inline">\(c\)</span>」的类时对。</li>
+<li><strong>物质（定理 3.3、命题 3.5）</strong>：每条世界线是链；锥序恰是所有可能世界线的可达关系。但环境锥序不是实际物质链的传递闭包（显式反例），故物质是因果的占据者，不是锥的制造者。</li>
+<li><strong>几何（命题 4.1、定理 4.2、命题 4.3）</strong>：序决定零线，从而决定每点的零方向与 1+1 维的共形类；整体尺度不由序给（命题 4.3）；「由计数/格距给」是读法（§4.3、§7）。</li>
+<li><strong>对照 GR（§5）</strong>：GR 把因果结构放进度规；本篇把度规的共形类放进因果。依赖方向相反，这是「时空基础全面体现因果」的准确版。</li>
+</ol>
+<p><strong>一句话</strong>：<strong>时空 = 事件集 ＋ 因果序 ＋ 计数；因果序是处处定义的骨架，共形类由它给，尺度由计数给（读法）；物质沿骨架排列，而不是另造一副骨架。</strong></p>
+<hr />
+<h2 id="缺口在哪">§1 缺口在哪</h2>
+<p>先把已有的四块与它们各自的覆盖范围分开：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">已有</th>
+<th style="text-align: left;">覆盖什么</th>
+<th style="text-align: left;">没覆盖什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Zb010 定理 2.2（支撑锥）</td>
+<td style="text-align: left;"><span class="math inline">\(n\)</span> 步最近邻传输的支撑落在 <span class="math inline">\([-n,n]\)</span> 内</td>
+<td style="text-align: left;">锥是<strong>传播</strong>的性质；不是时空每点上的序</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb071 定义 1.2、命题 2.2</td>
+<td style="text-align: left;"><span class="math inline">\((v,n)\prec(w,m)\)</span> 在 <span class="math inline">\(V\times\mathbb N\)</span> 上是严格偏序</td>
+<td style="text-align: left;">定义用「<strong>恰</strong> <span class="math inline">\(m-n\)</span> 步可达」；有奇偶性限制；没有把 <span class="math inline">\(V\times\mathbb Z\)</span> 整体当时空</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb084 定理 2.2（归属）</td>
+<td style="text-align: left;">任意非空事件集 <span class="math inline">\(E\)</span> 继承 <span class="math inline">\(\prec\)</span>，仍是严格偏序</td>
+<td style="text-align: left;">只把 <span class="math inline">\(\prec\)</span> 用在事件集上；物质与几何没有写</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb095 命题 3.1（锥先于光）</td>
+<td style="text-align: left;">极限速度由锥给，不由色散给</td>
+<td style="text-align: left;">只到「光沿锥走」；未到「每点有锥」</td>
+</tr>
+</tbody>
+</table>
+<p><strong>三件缺</strong>：</p>
+<ol type="1">
+<li><strong>宏观锥序</strong>：Zb071 的「恰 <span class="math inline">\(k\)</span> 步可达」只收与 <span class="math inline">\(k\)</span> 同奇偶的位移；一个慢于 <span class="math inline">\(c\)</span> 的物体（或粗粒化后的静止物体）不在这个关系里。需要允许 <span class="math inline">\(|y-x|&lt;s-t\)</span> 的锥序。</li>
+<li><strong>整体时空</strong>：把 <span class="math inline">\(\mathbb Z^2\)</span> 整体当作一个偏序集，而不是只对某个事件子集取限制。这样「每一点都有过去与未来」才是一句关于时空的话，而不是关于某个系统的事件集的话。</li>
+<li><strong>物质与几何</strong>：世界线是什么、任意多物体的并是什么、序与度规的哪一部分对应。三件都要写，否则「物质也产生因果」没有判据。</li>
+</ol>
+<p><strong>为什么从 1+1 维开始</strong>：在 1+1 维，光锥恰好是零坐标下的坐标象限，锥序就是积序；所有定理可以手算并可穷举核验。<span class="math inline">\(3+1\)</span> 维的对应物（Malament 型定理）是外部已知结果，本篇不搬；<span class="math inline">\(3+1\)</span> 维的离散版本篇不证（§8 边界 1）。</p>
+<hr />
+<h2 id="最简时空与锥序">§2 最简时空与锥序</h2>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（最简时空 <span class="math inline">\(\mathrm S_1\)</span>）.</strong> 事件集 <span class="math inline">\(E=\mathbb Z^2\)</span>，事件记 <span class="math inline">\((x,t)\)</span>（<span class="math inline">\(x\)</span> 空间格点、<span class="math inline">\(t\)</span> 步指标）。取格点单位 <span class="math inline">\(c=1\)</span>（一步一格），定义 <span class="math display">\[
+(x,t)\prec(y,s)\iff s&gt;t\ \text{且}\ |y-x|\le s-t .
+\tag{2.1}
+\]</span> 称 <span class="math inline">\(\mathrm S_1=(E,\prec)\)</span> 为<strong>最简时空</strong>。</p>
+</blockquote>
+<p><strong>记账.</strong> <span class="math inline">\(c=1\)</span> 不是数值选择：<span class="math inline">\(c\)</span> 是「长度单位 ÷ 时间单位」（Zb005 推论 4.7），格点单位把它取成 <span class="math inline">\(1\)</span>。物理上恢复单位时 <span class="math inline">\(|y-x|\le c\,(s-t)\)</span>，<span class="math inline">\(c\)</span> 仍由 Zb001 §5 的量纲记账给。格距 <span class="math inline">\(a\)</span> 是外部锚（Zb005 §4），本篇不取数值。时间取 <span class="math inline">\(\mathbb Z\)</span>（双向）是最简时空的读法；限制到 <span class="math inline">\(t\in\mathbb N\)</span> 时偏序结论全部保留（§8 边界 3）。</p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（零坐标：锥序就是积序）.</strong> 令 <span class="math display">\[
+p=t+x,\qquad q=t-x .
+\tag{2.2}
+\]</span> 则 <span class="math display">\[
+(x,t)\prec(y,s)\iff p\le p&#39;\ \text{且}\ q\le q&#39;\ \text{且}\ (p,q)\ne(p&#39;,q&#39;),
+\tag{2.3}
+\]</span> 其中 <span class="math inline">\(p&#39;=s+y\)</span>、<span class="math inline">\(q&#39;=s-y\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 把 <span class="math inline">\(s-t\ge|y-x|\)</span> 拆成两个不等式： <span class="math display">\[
+s-t\ge y-x\iff (s+y)-(t+x)=p&#39;-p\ge0,
+\]</span> <span class="math display">\[
+s-t\ge -(y-x)\iff (s-y)-(t-x)=q&#39;-q\ge0.
+\]</span> 两式相加给 <span class="math inline">\(2(s-t)=(p&#39;-p)+(q&#39;-q)\ge0\)</span>；等号当且仅当 <span class="math inline">\(p&#39;=p\)</span> 且 <span class="math inline">\(q&#39;=q\)</span>，即 <span class="math inline">\((y,s)=(x,t)\)</span>，被 (2.3) 的严格条款排除。故 <span class="math inline">\(s&gt;t\)</span> 自动成立。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-3"><strong>推论 2.3（严格偏序）.</strong> <span class="math inline">\(\prec\)</span> 在 <span class="math inline">\(E\)</span> 上非自反、传递、反对称。</p>
+</blockquote>
+<p><em>证明.</em> <strong>非自反</strong>：<span class="math inline">\((p,q)\ne(p,q)\)</span> 不成立。<strong>传递</strong>：<span class="math inline">\(p\le p&#39;\le p&#39;&#39;\)</span>、<span class="math inline">\(q\le q&#39;\le q&#39;&#39;\)</span>；若首尾相同则三项全同，与严格条款矛盾。<strong>反对称</strong>：若两个方向都成立，则 <span class="math inline">\(p=p&#39;\)</span>、<span class="math inline">\(q=q&#39;\)</span>，即同一事件，与严格条款矛盾。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 A、B）.</strong> 窗 <span class="math inline">\(L=5\)</span>、<span class="math inline">\(T=7\)</span>（<span class="math inline">\(88\)</span> 个事件）：非自反／反对称／传递在 <span class="math inline">\(88^3=681472\)</span> 个三元组上全过；零坐标等价在 <span class="math inline">\(88^2=7744\)</span> 对上全部一致。见 §6。</p>
+<p><strong>读法.</strong> 定理 2.2 是整篇的枢纽：它把「光锥」翻译成「两个独立坐标上的单调性」。于是因果问题变成积序问题，而积序的每一条性质都可以手算。</p>
+<blockquote>
+<p id="prop-2-4"><strong>命题 2.4（每点恰有 <span class="math inline">\(3\)</span> 个直接后继）.</strong> 对 <span class="math inline">\(e=(x,t)\)</span>，满足 <span class="math inline">\(e\prec f\)</span> 且不存在 <span class="math inline">\(g\)</span> 使 <span class="math inline">\(e\prec g\prec f\)</span> 的 <span class="math inline">\(f\)</span> 恰为 <span class="math display">\[
+(x-1,t+1),\quad (x,t+1),\quad (x+1,t+1).
+\tag{2.4}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 设 <span class="math inline">\(f=(y,s)\)</span>、<span class="math inline">\(k=s-t\)</span>。若 <span class="math inline">\(k\ge2\)</span>：当 <span class="math inline">\(|y-x|\le1\)</span> 时取 <span class="math inline">\(g=(y,t+1)\)</span>，则 <span class="math inline">\(e\prec g\)</span>（<span class="math inline">\(|y-x|\le1\)</span>）且 <span class="math inline">\(g\prec f\)</span>（<span class="math inline">\(|y-y|=0\le k-1\)</span>）；当 <span class="math inline">\(|y-x|\ge2\)</span> 时取 <span class="math inline">\(g=(x+\operatorname{sgn}(y-x),t+1)\)</span>，则 <span class="math inline">\(e\prec g\)</span>（<span class="math inline">\(1\le1\)</span>）且 <span class="math inline">\(g\prec f\)</span>（<span class="math inline">\(|y-x|-1\le k-1\)</span>，因 <span class="math inline">\(|y-x|\le k\)</span>）。两种情形都给出中间事件，故 <span class="math inline">\(f\)</span> 不是覆盖后继。若 <span class="math inline">\(k=1\)</span>，则 <span class="math inline">\(|y-x|\le1\)</span> 恰给 (2.4) 的三点；又整数时间没有 <span class="math inline">\(t&lt;u&lt;t+1\)</span>，故没有中间事件。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这三点就是<strong>局部光锥</strong>：<span class="math inline">\(1\)</span> 个类时方向（<span class="math inline">\(\Delta x=0\)</span>）加 <span class="math inline">\(2\)</span> 个零方向（<span class="math inline">\(\Delta x=\pm1\)</span>）。在 <span class="math inline">\(d\)</span> 维空间里同一个计数给 <span class="math inline">\(2d+1\)</span>；<span class="math inline">\(d=1\)</span> 时是 <span class="math inline">\(3\)</span>。</p>
+<blockquote>
+<p id="prop-2-5"><strong>命题 2.5（处处有因果，但不是全序）.</strong> 对每个 <span class="math inline">\(e=(x,t)\)</span>：过去与未来都无限；且存在与 <span class="math inline">\(e\)</span> 不可比的事件。</p>
+</blockquote>
+<p><em>证明.</em> 对 <span class="math inline">\(k\ge1\)</span>，<span class="math inline">\((x,t-k)\prec(x,t)\prec(x,t+k)\)</span>：<span class="math inline">\(|0|\le k\)</span> 两次。故过去、未来各含无穷多事件。另一方面 <span class="math inline">\((x+1,t)\)</span> 与 <span class="math inline">\(e\)</span> 不可比：<span class="math inline">\(|1|\le0\)</span> 不成立，反向又要求 <span class="math inline">\(t&gt;t\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 「时空里充满了因果关系」的精确版是这两条：<strong>每点都有非空（无限）的过去与未来</strong>；<strong>但并非任意两点都可比</strong>。前者说没有因果孤岛，后者说因果不是全序——类空间隔是结构的一部分，不是缺陷。</p>
+<blockquote>
+<p id="prop-2-6"><strong>命题 2.6（区间非空 <span class="math inline">\(\iff\)</span> 时间隔 <span class="math inline">\(\ge2\)</span>）.</strong> 设 <span class="math inline">\(e\prec f\)</span>。开区间 <span class="math display">\[
+I(e,f):=\{g:e\prec g\prec f\}
+\tag{2.5}
+\]</span> 非空当且仅当 <span class="math inline">\(t_f-t_e\ge2\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 若 <span class="math inline">\(t_f-t_e=1\)</span>：任何 <span class="math inline">\(g=(z,u)\)</span> 要满足 <span class="math inline">\(t_e&lt;u&lt;t_f\)</span>，但相邻整数之间没有整数 <span class="math inline">\(u\)</span>，故 <span class="math inline">\(I=\varnothing\)</span>。若 <span class="math inline">\(t_f-t_e\ge2\)</span>：命题 2.4 证明中的 <span class="math inline">\(g\)</span> 满足 <span class="math inline">\(u=t_e+1\)</span>，且 <span class="math inline">\(t_e&lt;t_e+1&lt;t_f\)</span>，故 <span class="math inline">\(g\in I\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 离散时空的因果不是「有空隙」：除了一步覆盖对之外，任意因果对之间都夹着事件。Hasse 图就是光锥；「填满」指的是这个，而不是「全序」。</p>
+<blockquote>
+<p id="prop-2-7"><strong>命题 2.7（与 Zb071 微观序的关系）.</strong> 记 <span class="math inline">\(\prec_{\rm ex}\)</span> 为 Zb071 的「恰 <span class="math inline">\(k\)</span> 步可达」： <span class="math display">\[
+(x,t)\prec_{\rm ex}(y,s)\iff s&gt;t,\ |y-x|\le s-t,\ s-t-|y-x|\ \text{为偶数}.
+\tag{2.6}
+\]</span> 则 <span class="math inline">\(\prec_{\rm ex}\subseteq\prec\)</span>，且 <span class="math display">\[
+\prec\setminus\prec_{\rm ex}
+=\{(e,f):t_f&gt;t_e,\ |y-x|&lt;t_f-t_e,\ t_f-t_e-|y-x|\ \text{为奇数}\}.
+\tag{2.7}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 记 <span class="math inline">\(d=y-x\)</span>、<span class="math inline">\(k=s-t\)</span>。在 <span class="math inline">\(\mathbb Z\)</span> 上走 <span class="math inline">\(k\)</span> 步、每步 <span class="math inline">\(\pm1\)</span>，净位移必为 <span class="math inline">\(k-2r\)</span>（<span class="math inline">\(r\)</span> 为向左步数），故 <span class="math inline">\(|y-x|\le k\)</span> 且 <span class="math inline">\(k-|y-x|\)</span> 为偶数；反过来，给定这样的位移，取 <span class="math inline">\((k+d)/2\)</span> 步向右、<span class="math inline">\((k-d)/2\)</span> 步向左即可实现。故 (2.6) 恰是精确可达。<span class="math inline">\(\prec_{\rm ex}\subseteq\prec\)</span> 由定义直接读出。若 <span class="math inline">\(k-|d|\)</span> 为奇数，则 <span class="math inline">\(k-|d|\ge1\)</span>，故 <span class="math inline">\(k&gt;|d|\)</span>，即该对是严格类时的；反过来，严格类时且 <span class="math inline">\(k-|d|\)</span> 为奇数的对不在 (2.6) 里。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 两个序差在「慢于 <span class="math inline">\(c\)</span>」的那一档：<span class="math inline">\(\prec_{\rm ex}\)</span> 只收与步数同奇偶的位移，<span class="math inline">\(\prec\)</span> 把所有 <span class="math inline">\(|y-x|&lt;s-t\)</span> 的对都收进来。物理上，慢于 <span class="math inline">\(c\)</span> 的物体在格点上走的是「之」字（两步行一步），粗粒化后就是停留；把停留读成一步是<strong>结构选择（I）</strong>。所以 <span class="math inline">\(\prec\)</span> 是宏观锥序，<span class="math inline">\(\prec_{\rm ex}\)</span> 是微观光速序。</p>
+<hr />
+<h2 id="物质世界线链与谁制造锥">§3 物质：世界线、链与「谁制造锥」</h2>
+<blockquote>
+<p id="def-3-1"><strong>定义 3.1（世界线）.</strong> 世界线是映射 <span class="math display">\[
+\gamma:I\to\mathbb Z^2,\qquad n\mapsto\bigl(x(n),n\bigr),
+\tag{3.1}
+\]</span> <span class="math inline">\(I\subseteq\mathbb Z\)</span> 是时间区间，且相邻两步满足 <span class="math inline">\(|x(n+1)-x(n)|\le1\)</span>。 若每步 <span class="math inline">\(|x(n+1)-x(n)|=0\)</span> 称<strong>类时</strong>，<span class="math inline">\(=1\)</span> 称<strong>零</strong>（光速）。 一个<strong>物体</strong>取一条世界线；延展物体（尘埃团、恒星、人）读作一束世界线——这是读法，不是新定理。 粒子、尘埃、恒星、人在这一层的因果地位相同：每个体元都只是 <span class="math inline">\(\mathbb Z^2\)</span> 中的一条链；差别在内部结构（Zb084 §6.1：人不被另立）。</p>
+</blockquote>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（世界线是链）.</strong> 对世界线 <span class="math inline">\(\gamma\)</span> 与 <span class="math inline">\(n&lt;m\)</span>， <span class="math display">\[
+|x(m)-x(n)|\le m-n,\qquad\text{故}\ \gamma(n)\prec\gamma(m).
+\tag{3.2}
+\]</span> 即 <span class="math inline">\(\gamma(I)\)</span> 在 <span class="math inline">\(\prec\)</span> 下是全序（一条链）。</p>
+</blockquote>
+<p><em>证明.</em> 逐段三角不等式： <span class="math inline">\(|x(m)-x(n)|\le\sum_{i=n}^{m-1}|x(i+1)-x(i)|\le m-n\)</span>。 时间严格推进 <span class="math inline">\(m&gt;n\)</span>，故 <span class="math inline">\(\gamma(n)\prec\gamma(m)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 E）.</strong> <span class="math inline">\(2000\)</span> 条随机世界线（步长 <span class="math inline">\(-1/0/1\)</span>，<span class="math inline">\(T=7\)</span>）全部是链；类时步 <span class="math inline">\(4606\)</span>、零步 <span class="math inline">\(9394\)</span>（均匀取三步长，比例约 <span class="math inline">\(1:2\)</span>）。</p>
+<blockquote>
+<p id="thm-3-3"><strong>定理 3.3（锥序 <span class="math inline">\(=\)</span> 所有可能世界线的可达关系）.</strong> 对任意 <span class="math inline">\(e,f\in\mathbb Z^2\)</span>： <span class="math display">\[
+e\prec f\iff \text{存在世界线 }\gamma\text{ 使 }\gamma(t_e)=e,\ \gamma(t_f)=f.
+\tag{3.3}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> <strong>（<span class="math inline">\(\Leftarrow\)</span>）</strong> 若世界线连接 <span class="math inline">\(e=(x,t)\)</span> 与 <span class="math inline">\(f=(y,s)\)</span>，由 (3.2) 得 <span class="math inline">\(|y-x|\le s-t\)</span>，且 <span class="math inline">\(s&gt;t\)</span>，故 <span class="math inline">\(e\prec f\)</span>。 <strong>（<span class="math inline">\(\Rightarrow\)</span>）</strong> 设 <span class="math inline">\(e\prec f\)</span>，记 <span class="math inline">\(d=y-x\)</span>、<span class="math inline">\(k=s-t\ge|d|\)</span>。定义 <span class="math display">\[
+x(u)=x+\operatorname{sgn}(d)\cdot\min\bigl(u-t,\ |d|\bigr),\qquad u=t,t+1,\dots,s
+\]</span> （<span class="math inline">\(d=0\)</span> 时取 <span class="math inline">\(x(u)=x\)</span>）。相邻一步的改变是 <span class="math inline">\(0\)</span> 或 <span class="math inline">\(\pm1\)</span>，且 <span class="math inline">\(x(s)=x+d=y\)</span>；故这是一条从 <span class="math inline">\(e\)</span> 到 <span class="math inline">\(f\)</span> 的世界线。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（「物质产生因果」的精确版）.</strong> 定理 3.3 说：<strong>锥序就是「某条可能的世界线能走通」这个关系</strong>。于是「时空充满因果」= 每点都在某条可能世界线上；「物质产生因果」= 因果序是所有可能世界线的并。注意「可能」二字：它是全部可能轨迹的并，不是实际存在的那几条（命题 3.5）。</p>
+<blockquote>
+<p id="prop-3-4"><strong>命题 3.4（任意家族世界线的并仍是偏序）.</strong> 设 <span class="math inline">\(\{\gamma_a\}\)</span> 是一族世界线，<span class="math inline">\(E=\bigcup_a\gamma_a(I_a)\)</span>。则 <span class="math inline">\((E,\prec|_E)\)</span> 是严格偏序；各条链关系都是它的子关系，且两条不同世界线上的事件可比当且仅当其中一个落在另一个的锥内。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(E\subseteq\mathbb Z^2\)</span>，而严格偏序限制到子集仍是严格偏序（Zb084 定理 2.2 的证明只用限制，不用事件集的其它结构）。每条 <span class="math inline">\(\gamma_a(I_a)\)</span> 是链（命题 3.2），其链关系是 <span class="math inline">\(\prec|_E\)</span> 在该链上的限制，故是子关系；跨体可比性按 <span class="math inline">\(\prec\)</span> 的定义逐对判定。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 G）.</strong> 两条静止世界线 <span class="math inline">\(A=\{x=0\}\)</span>、<span class="math inline">\(B=\{x=2\}\)</span> 的并（<span class="math inline">\(16\)</span> 个事件）仍是偏序；<span class="math inline">\((0,0)\)</span> 与 <span class="math inline">\((2,0)\)</span> 是类空对；并上不可比对 <span class="math inline">\(22\)</span> 个。</p>
+<blockquote>
+<p id="prop-3-5"><strong>命题 3.5（环境锥序 <span class="math inline">\(\ne\)</span> 实际物质链的传递闭包）.</strong> 取两条静止世界线 <span class="math display">\[
+A=\{(0,t):0\le t\le T\},\qquad B=\{(2,t):0\le t\le T\}.
+\tag{3.4}
+\]</span> 令 <span class="math inline">\(e=(0,0)\)</span>、<span class="math inline">\(f=(2,2)\)</span>。则在环境锥序里 <span class="math inline">\(e\prec f\)</span>，但 <span class="math inline">\((e,f)\)</span> 不在「<span class="math inline">\(A\)</span> 的链关系 <span class="math inline">\(\cup\)</span> <span class="math inline">\(B\)</span> 的链关系」的传递闭包里。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(e\prec f\)</span>：<span class="math inline">\(|2-0|=2\le2\)</span>。<span class="math inline">\(A\)</span> 的链关系只连接 <span class="math inline">\(A\)</span> 内的事件，<span class="math inline">\(B\)</span> 的链关系只连接 <span class="math inline">\(B\)</span> 内的事件；两者没有公共事件，也没有跨体关系，故其传递闭包仍是两条链的并。<span class="math inline">\(e\in A\)</span>、<span class="math inline">\(f\in B\)</span>，故 <span class="math inline">\((e,f)\)</span> 不在其中。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（必须一并写的那一支）.</strong> 这条反例排除了「实际物质链生成环境锥序」的读法：锥序把 <span class="math inline">\(A\)</span> 的 <span class="math inline">\((0,0)\)</span> 与 <span class="math inline">\(B\)</span> 的 <span class="math inline">\((2,2)\)</span> 判为可比，尽管没有任何一条实际物质链把二者连起来。<strong>锥先于物质</strong>（Zb095 命题 3.1 的同一条读法）：物质是锥的占据者与记录者，不是锥的制造者。把「物质产生因果」读成定理 3.3 的「所有可能世界线之并」才成立；读成「实际物体造出锥」则不成立。</p>
+<hr />
+<h2 id="从序到几何">§4 从序到几何</h2>
+<h3 id="序决定零线">4.1 序决定零线</h3>
+<blockquote>
+<p id="prop-4-1"><strong>命题 4.1（零线是序可定义的）.</strong> 称链 <span class="math inline">\(L\subseteq E\)</span> 为<strong>零线</strong>，若 <span class="math inline">\(L\)</span> 是极大链，且对任意 <span class="math inline">\(u,v\in L\)</span>、<span class="math inline">\(u\prec v\)</span>，区间 <span class="math inline">\([u,v]=\{g\in E:u\preceq g\preceq v\}\)</span> 是链（<span class="math inline">\(u\preceq g\)</span> 指 <span class="math inline">\(u=g\)</span> 或 <span class="math inline">\(u\prec g\)</span>）。则 <span class="math inline">\(L\)</span> 是零线当且仅当 <span class="math inline">\(L\)</span> 是 <span class="math inline">\(p=\text{常数}\)</span> 或 <span class="math inline">\(q=\text{常数}\)</span> 的一条坐标线。</p>
+</blockquote>
+<p><em>证明.</em> 在零坐标下，<span class="math inline">\(E=\mathbb Z^2\)</span> 对应奇偶子格 <span class="math inline">\(\{(p,q):p\equiv q\pmod2\}\)</span>。<span class="math inline">\(E\)</span> 上的覆盖有三类： <span class="math display">\[
+(p,q)\to(p+2,q),\qquad (p,q)\to(p,q+2),\qquad (p,q)\to(p+1,q+1),
+\]</span> 分别对应 <span class="math inline">\((x+1,t+1)\)</span>、<span class="math inline">\((x-1,t+1)\)</span>、<span class="math inline">\((x,t+1)\)</span>。 <strong>（<span class="math inline">\(\Leftarrow\)</span>）</strong> <span class="math inline">\(p=\text{常数}\)</span> 的坐标线在 <span class="math inline">\(E\)</span> 上 <span class="math inline">\(q\)</span> 每次加 <span class="math inline">\(2\)</span>，是极大链，区间是线段（全序），故是零线；<span class="math inline">\(q=\text{常数}\)</span> 同理。 <strong>（<span class="math inline">\(\Rightarrow\)</span>）</strong> 极大链的相邻元素必是覆盖：若相邻的 <span class="math inline">\(u\prec v\)</span> 不是覆盖，取 <span class="math inline">\(u\prec g\prec v\)</span>；链中任一其它元素 <span class="math inline">\(w\)</span> 必满足 <span class="math inline">\(w\preceq u\)</span> 或 <span class="math inline">\(v\preceq w\)</span>，故 <span class="math inline">\(w\prec g\)</span> 或 <span class="math inline">\(g\prec w\)</span>，即 <span class="math inline">\(g\)</span> 可与链中所有元素比较，可插入，与极大性矛盾。于是每一步是上述三类覆盖之一。 若 <span class="math inline">\(L\)</span> 含至少两类步，在交界处取相邻三步 <span class="math inline">\(u\prec v\prec w\)</span>，两步方向不同。逐类检查：<span class="math inline">\(+2p\)</span> 后接 <span class="math inline">\(+2q\)</span> 时，<span class="math inline">\([u,w]\)</span> 含 <span class="math inline">\((p+2,q)\)</span> 与 <span class="math inline">\((p,q+2)\)</span>；<span class="math inline">\(+2p\)</span> 后接 <span class="math inline">\(+(1,1)\)</span> 时，<span class="math inline">\([u,w]\)</span> 含 <span class="math inline">\((p+2,q)\)</span> 与 <span class="math inline">\((p+1,q+1)\)</span>；<span class="math inline">\(+(1,1)\)</span> 后接 <span class="math inline">\(+2p\)</span> 时，<span class="math inline">\([u,w]\)</span> 含 <span class="math inline">\((p+1,q+1)\)</span> 与 <span class="math inline">\((p+2,q)\)</span>；其余方向对称。每一对都不可比，故 <span class="math inline">\([u,w]\)</span> 不是链。若 <span class="math inline">\(L\)</span> 只含 <span class="math inline">\(+(1,1)\)</span> 步，则它是 <span class="math inline">\(p-q=\text{常数}\)</span> 的类时线；相邻三步的区间含 <span class="math inline">\((p+2,q)\)</span> 与 <span class="math inline">\((p,q+2)\)</span>，不可比，故也不是零线。所以零线只能全用 <span class="math inline">\(+2p\)</span> 或全用 <span class="math inline">\(+2q\)</span>，即坐标线。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 C、H、J）.</strong> 判据 C 在每个内点给出三类覆盖 <span class="math inline">\((x-1,t+1),(x,t+1),(x+1,t+1)\)</span>，与证明中的三类一致；判据 H 给平移（偶平移，保持物理子格）与交换 <span class="math inline">\((p,q)\mapsto(q,p)\)</span> 都保序，<span class="math inline">\(3\times3\)</span> 物理方格（<span class="math inline">\((x,t)\)</span> 的 <span class="math inline">\(9\)</span> 个事件）上的序自同构穷举只有 <span class="math inline">\(2\)</span> 个（恒等与 <span class="math inline">\(x\mapsto-x\)</span>）；判据 J 在同一方格里枚举 <span class="math inline">\(17\)</span> 条极大链，满足「区间是链」的零线恰 <span class="math inline">\(2\)</span> 条，正是两条对角坐标线。</p>
+<p><strong>读法.</strong> 零线是光走的线；命题 4.1 说它完全由序（覆盖＋区间）定义，不靠外部坐标。交换 <span class="math inline">\(p\leftrightarrow q\)</span> 对应 <span class="math inline">\(x\mapsto-x\)</span>（空间反射），不改变共形类。</p>
+<h3 id="序决定共形类">4.2 序决定共形类</h3>
+<blockquote>
+<p id="thm-4-2"><strong>定理 4.2（1+1 维：因果序 <span class="math inline">\(\iff\)</span> 共形类）.</strong> 在同一个坐标卡内，两个 1+1 维 Lorentz 度规有相同的因果序，当且仅当它们共形相关： <span class="math display">\[
+g&#39;=\Omega^2 g,\qquad \Omega&gt;0 .
+\tag{4.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 第一步是局部事实：因果序决定每点的未来锥 <span class="math inline">\(J^+(e)=\{f:e=f\ \text{或}\ e\prec f\}\)</span>。在 <span class="math inline">\(e\)</span> 的正规坐标中，<span class="math inline">\(J^+(e)\)</span> 在 <span class="math inline">\(e\)</span> 的邻域内就是 <span class="math inline">\(\{v:\eta(v,v)\le0,\ v^0\ge0\}\)</span> 在指数映射下的像；指数映射在 <span class="math inline">\(e\)</span> 处是局部微分同胚，故 <span class="math inline">\(J^+(e)\)</span> 的边界就是零锥，因果序逐点给出两个零方向（这是 1+1 维 Malament 型结果的标准局部论证）。第二步：1+1 维的 Lorentz 度规可在零坐标下写成 <span class="math display">\[
+ds^2=-\Omega^2\,dp\,dq ,
+\tag{4.2}
+\]</span> 其零线正是 <span class="math inline">\(p=\text{常数}\)</span> 与 <span class="math inline">\(q=\text{常数}\)</span>；给定两族零线，度规只剩一个正的共形因子 <span class="math inline">\(\Omega^2\)</span>，故共形类恰好由这两族零线给定。反过来，共形变换不改变零线，故不改变锥，也不改变因果序。离散版由命题 4.1 给出：零线在 <span class="math inline">\(\mathbb Z^2\)</span> 上是序可定义的。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 「序 <span class="math inline">\(\to\)</span> 共形类」是 1+1 维的定理；<span class="math inline">\(3+1\)</span> 维的对应命题是 Malament 定理（因果结构决定共形类），属外部已知结果，本篇不搬。<span class="math inline">\(1+1\)</span> 维的特殊之处是共形类只有两族零线，没有 <span class="math inline">\(3+1\)</span> 维的额外自由度。</p>
+<h3 id="序不给尺度">4.3 序不给尺度</h3>
+<blockquote>
+<p id="prop-4-3"><strong>命题 4.3（尺度不由序给）.</strong> 对整数 <span class="math inline">\(k\ge1\)</span>，整体放大 <span class="math display">\[
+(x,t)\mapsto(kx,kt)
+\tag{4.3}
+\]</span> 保序；非均匀放大 <span class="math inline">\((x,t)\mapsto(2x,t)\)</span> 不保序。故序只给「哪两族线是零线」，不给沿线的事件密度。</p>
+</blockquote>
+<p><em>证明.</em> 整体放大：<span class="math inline">\(|k(y-x)|\le k(s-t)\iff|y-x|\le s-t\)</span>。非均匀放大：<span class="math inline">\((0,0)\prec(1,1)\)</span>（零间隔），但 <span class="math inline">\((0,0)\not\prec(2,1)\)</span>（<span class="math inline">\(|2|&gt;1\)</span>）。整体放大的像落在子格 <span class="math inline">\(k\mathbb Z^2\)</span> 上，事件密度变为 <span class="math inline">\(1/k^2\)</span>，而序关系逐对不变；故密度不是序的函数。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 I）.</strong> <span class="math inline">\(k=2,3\)</span> 的整体放大在窗内逐对保序；非均匀放大在 <span class="math inline">\((0,0)\prec(1,1)\)</span> 上破序。</p>
+<p><strong>读法（与 Zb015 的 lapse 对接）.</strong> Zb015 命题 3.2 已把 ADM 的 lapse 认成局部格距：<span class="math inline">\(N(x)=a(x)/a_0\)</span>。在 1+1 维，<span class="math inline">\(N\)</span> 就是共形因子 <span class="math inline">\(\Omega\)</span> 的离散对应物。于是三件套的分工是：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">成分</th>
+<th style="text-align: left;">给什么</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">事件集 <span class="math inline">\(E\)</span></td>
+<td style="text-align: left;">谁与谁相邻、有多少事件</td>
+<td style="text-align: left;">舞台（结构选择 I）</td>
+</tr>
+<tr>
+<td style="text-align: left;">因果序 <span class="math inline">\(\prec\)</span></td>
+<td style="text-align: left;">共形类（两族零线）</td>
+<td style="text-align: left;">定理 4.2、命题 4.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">计数测度</td>
+<td style="text-align: left;">尺度（共形因子／lapse）</td>
+<td style="text-align: left;">命题 4.3；Zb015 命题 3.2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 这就是「序＋计数＝几何」在 Zero 里的版本：不是把「序＋计数」当公设（因果集纲领的做法），而是序由舞台的锥给出、计数由步指标给出，两者都是库内已有的对象。<strong>注意命题 4.3 只证「序不给尺度」</strong>；「计数给尺度」是把计数测度读成共形因子／lapse 的读法（§7 按「读法」记账），不是又一条定理。</p>
+<hr />
+<h2 id="与广义相对论的对照">§5 与广义相对论的对照</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">广义相对论</th>
+<th style="text-align: left;">本篇的最简时空</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">因果结构的载体</td>
+<td style="text-align: left;">度规 <span class="math inline">\(g\)</span> 的零锥</td>
+<td style="text-align: left;">舞台上的锥序 <span class="math inline">\(\prec\)</span>（定义 2.1）</td>
+</tr>
+<tr>
+<td style="text-align: left;">谁更基本</td>
+<td style="text-align: left;">度规是基本场；零锥是它的性质</td>
+<td style="text-align: left;">锥序是基本的；度规的<strong>共形类</strong>是它的性质（定理 4.2）</td>
+</tr>
+<tr>
+<td style="text-align: left;">光</td>
+<td style="text-align: left;">零测地线</td>
+<td style="text-align: left;">贴着锥的零世界线（Zb095 命题 3.1）</td>
+</tr>
+<tr>
+<td style="text-align: left;">物质</td>
+<td style="text-align: left;">源；通过 Einstein 方程改度规</td>
+<td style="text-align: left;">世界线是链，占据锥序（定理 3.3）；本篇不改锥</td>
+</tr>
+<tr>
+<td style="text-align: left;">时间</td>
+<td style="text-align: left;">坐标／切片</td>
+<td style="text-align: left;">步指标 <span class="math inline">\(t\)</span>；切片是结构选择（Zb015 §1）</td>
+</tr>
+<tr>
+<td style="text-align: left;">尺度</td>
+<td style="text-align: left;">度规的共形因子</td>
+<td style="text-align: left;">计数／局部格距（lapse，Zb015 命题 3.2）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（依赖方向）.</strong> GR 的记账是「度规 <span class="math inline">\(\to\)</span> 零锥 <span class="math inline">\(\to\)</span> 因果」；本篇的记账是「锥序 <span class="math inline">\(\to\)</span> 共形类 <span class="math inline">\(\to\)</span> 度规的共形部分」。两边在长波极限上给同一套因果读法，但<strong>谁承担因果</strong>这一格相反。GR 并非「错」，它把因果放在度规里；本篇补的是另一半：把因果放到时空的骨架上，让度规的共形类成为后果。</p>
+<p><strong>物质的位置.</strong> GR 里物质通过 Einstein 方程改变度规，从而改变零锥；本篇的最简时空是固定背景，物质只占据锥、不改锥。Zb012 定理 1.2 只给源 <span class="math inline">\(\to\)</span> 势（<span class="math inline">\(L\varphi=-x\)</span>），源 <span class="math inline">\(\to\)</span> 锥不在本篇。所以本篇给的是<strong>背景因果</strong>的完整版；<strong>动态因果</strong>是下一层。本篇不引入新的可观测数：它给出的锥与 Zb095 命题 9.3 的短波色散判据共用同一个舞台锥，可区分格仍在色散那一侧。</p>
+<p><strong>三条可核对的判据</strong>：</p>
+<ol type="1">
+<li><strong>局部锥的方向数</strong>：每点覆盖后继数 <span class="math inline">\(=2d+1\)</span>；<span class="math inline">\(d=1\)</span> 给 <span class="math inline">\(3\)</span>，<span class="math inline">\(d=3\)</span> 给 <span class="math inline">\(7\)</span>。若某离散模型的覆盖数不是这个，它就不是最简时空的局部锥。</li>
+<li><strong>类空对的存在</strong>：<span class="math inline">\(\prec\)</span> 不是全序；若某模型宣称「任意两点都可比」，它把类空间隔读掉了。</li>
+<li><strong>共形不变性</strong>：任何 <span class="math inline">\(\Omega&gt;0\)</span> 的共形因子都不改变 <span class="math inline">\(\prec\)</span>；若某读数声称只凭因果序看出尺度，它把计数当成了序。</li>
+</ol>
+<hr />
+<h2 id="机器核验">§6 机器核验</h2>
+<p><strong>脚本与数据.</strong> <code>ZeroGPU/src/zb104_causal_spacetime.py</code>；结果 <code>ZeroGPU/results/zb104_causal_spacetime.json</code>。窗 <span class="math inline">\(L=5\)</span>、<span class="math inline">\(T=7\)</span>，共 <span class="math inline">\(88\)</span> 个事件。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判据</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">读数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A 偏序</td>
+<td style="text-align: left;">非自反／反对称／传递（穷举三元组）</td>
+<td style="text-align: left;"><span class="math inline">\(88^3=681472\)</span> 全过</td>
+</tr>
+<tr>
+<td style="text-align: left;">B 零坐标</td>
+<td style="text-align: left;"><span class="math inline">\(\prec\)</span> 与积序逐对比较</td>
+<td style="text-align: left;"><span class="math inline">\(7744/7744\)</span> 一致</td>
+</tr>
+<tr>
+<td style="text-align: left;">C 覆盖</td>
+<td style="text-align: left;">内点覆盖后继 <span class="math inline">\(=\{(x-1,t+1),(x,t+1),(x+1,t+1)\}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(63/63\)</span> 个内点恰 <span class="math inline">\(3\)</span> 个；边界 <span class="math inline">\(\le3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">D 区间</td>
+<td style="text-align: left;">开区间非空 <span class="math inline">\(\iff\)</span> 时间隔 <span class="math inline">\(\ge2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1736\)</span> 个因果对；<span class="math inline">\(1519\)</span> 个隔 <span class="math inline">\(\ge2\)</span> 全部有中间事件；<span class="math inline">\(217\)</span> 个隔 <span class="math inline">\(=1\)</span> 全部为空</td>
+</tr>
+<tr>
+<td style="text-align: left;">E 世界线</td>
+<td style="text-align: left;">随机走步的像全序</td>
+<td style="text-align: left;"><span class="math inline">\(2000/2000\)</span> 是链；类时步 <span class="math inline">\(4606\)</span>、零步 <span class="math inline">\(9394\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">F 生成</td>
+<td style="text-align: left;">每个因果对有见证世界线；反向世界线两端可比</td>
+<td style="text-align: left;"><span class="math inline">\(1736/1736\)</span>；反向 <span class="math inline">\(500/500\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">G 物质并</td>
+<td style="text-align: left;">两族世界线的并是偏序；跨体类空对；环境锥序 <span class="math inline">\(\ne\)</span> 物质链闭包</td>
+<td style="text-align: left;">偏序真；<span class="math inline">\((0,0)\)</span> 与 <span class="math inline">\((2,0)\)</span> 类空；反例 <span class="math inline">\(e=(0,0)\)</span>、<span class="math inline">\(f=(2,2)\)</span>：环境锥序真、物质闭包假</td>
+</tr>
+<tr>
+<td style="text-align: left;">H 对称</td>
+<td style="text-align: left;">平移与交换保序；<span class="math inline">\(3\times3\)</span> 物理方格的序自同构</td>
+<td style="text-align: left;">两者真；自同构 <span class="math inline">\(2\)</span> 个</td>
+</tr>
+<tr>
+<td style="text-align: left;">I 尺度</td>
+<td style="text-align: left;">整体放大保序；非均匀放大破序</td>
+<td style="text-align: left;"><span class="math inline">\(k=2,3\)</span> 真；<span class="math inline">\((0,0)\prec(1,1)\not\Rightarrow(0,0)\prec(2,1)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">J 零线</td>
+<td style="text-align: left;"><span class="math inline">\(3\times3\)</span> 物理方格里的极大链与零线枚举</td>
+<td style="text-align: left;"><span class="math inline">\(17\)</span> 条极大链，零线 <span class="math inline">\(2\)</span> 条（两条对角坐标线）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>独立复核.</strong> 判据 B 是判据 A 的独立代数路径（积序 vs 直接锥定义）；判据 D 用两条路径（构造见证点 ＋ 窗内穷举）；判据 F 用两条路径（构造见证世界线 ＋ 随机世界线反向检查）。三条关键结论各有两条独立读数。</p>
+<p><strong>形式化状态.</strong> 本篇定理未附 kernel 证明；机器核验为脚本穷举（有限窗），不是 Lean 定理。</p>
+<hr />
+<h2 id="记账与量纲">§7 记账与量纲</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">舞台 <span class="math inline">\(\mathbb Z^2\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb006 §4；Zb071 定义 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(c=1\)</span>（格点单位）</td>
+<td style="text-align: left;">单位（锚）</td>
+<td style="text-align: left;">Zb005 推论 4.7；Zb001 §5</td>
+</tr>
+<tr>
+<td style="text-align: left;">格距 <span class="math inline">\(a\)</span></td>
+<td style="text-align: left;">外部锚</td>
+<td style="text-align: left;">Zb005 §4；本篇不取数值</td>
+</tr>
+<tr>
+<td style="text-align: left;">时间取 <span class="math inline">\(t\in\mathbb Z\)</span></td>
+<td style="text-align: left;">读法／结构选择（I）</td>
+<td style="text-align: left;">§2；限制到 <span class="math inline">\(\mathbb N\)</span> 保偏序（§8 边界 3）</td>
+</tr>
+<tr>
+<td style="text-align: left;">锥序 (2.1)</td>
+<td style="text-align: left;">定义（构造）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">世界线 (3.1)</td>
+<td style="text-align: left;">定义（构造）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">「慢于 <span class="math inline">\(c\)</span> 的走法读成停留」</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">命题 2.7 的读法</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\prec\)</span> 是严格偏序</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">推论 2.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">每点 <span class="math inline">\(3\)</span> 个覆盖后继</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">命题 2.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">区间非空判据</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">命题 2.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">锥序 <span class="math inline">\(=\)</span> 所有可能世界线之并</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">定理 3.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">环境锥序 <span class="math inline">\(\ne\)</span> 实际物质链闭包</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">命题 3.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">序决定共形类</td>
+<td style="text-align: left;">定理（1+1 维）</td>
+<td style="text-align: left;">命题 4.1、定理 4.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">尺度由计数给</td>
+<td style="text-align: left;">读法（命题 4.3 只证「序不给尺度」）</td>
+<td style="text-align: left;">命题 4.3；Zb015 命题 3.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">物质分布</td>
+<td style="text-align: left;">初值／边界</td>
+<td style="text-align: left;">定义 2.1（<span class="math inline">\(\prec\)</span> 只由舞台给）；命题 3.5 的反例说明实际链不生成 <span class="math inline">\(\prec\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">GR 对照</td>
+<td style="text-align: left;">读法</td>
+<td style="text-align: left;">§5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> <span class="math inline">\(x,t,p,q,k,d\)</span> 都是格点计数，无量纲；本篇不引入任何有量纲常数。物理长度与时间由 <span class="math inline">\(a\)</span> 与 <span class="math inline">\(c\)</span> 换算（Zb005 §4），<span class="math inline">\(a\)</span> 的数值不在本篇。</p>
+<hr />
+<h2 id="边界">§8 边界</h2>
+<ol type="1">
+<li><strong>只做 1+1 维、平直、离散.</strong> <span class="math inline">\(3+1\)</span> 维的对应命题是 Malament 定理（外部已知结果）；<span class="math inline">\(3+1\)</span> 维的离散版本篇不证。事件集取 <span class="math inline">\(\mathbb Z^2\)</span>（双向无限）是理想化；有限窗内边界点的过去／未来被截断，命题 2.5 的「无限」只对整条 <span class="math inline">\(\mathbb Z\)</span> 成立（§6 的核验用窗内点，边界另计）。</li>
+<li><strong>不改锥.</strong> 本篇的最简时空是固定背景：物质占据锥、不改锥。Zb012 定理 1.2 只给源 <span class="math inline">\(\to\)</span> 势；源 <span class="math inline">\(\to\)</span> 锥不在本篇。动态因果不在本篇。</li>
+<li><strong>时间取双向 <span class="math inline">\(\mathbb Z\)</span>.</strong> 限制到 <span class="math inline">\(t\in\mathbb N\)</span> 时，推论 2.3、命题 2.4–2.6 的偏序部分全部保留，但「过去无限」不成立（有起点）。这与 Zb003 的 L1 只增不冲突：L1 是记录层，<span class="math inline">\(t\)</span> 是 L2 舞台的步指标，两者不同层。</li>
+<li><strong>「物质产生因果」只在定理 3.3 的意义上成立.</strong> 实际物体的链不生成环境锥序（命题 3.5）；把「可能世界线之并」读成「实际物体造锥」是过度读法。</li>
+<li><strong>离散层面的对称更窄.</strong> 命题 4.1 只把零线定到坐标线；<span class="math inline">\(3\times3\)</span> 物理方格上的序自同构穷举为 <span class="math inline">\(2\)</span> 个（恒等与 <span class="math inline">\(x\mapsto-x\)</span>），与「离散层面只剩平移与交换」一致。连续 1+1 维的共形群是两族任意单调重参数化；多出来的变换只在连续极限出现，本篇不证极限。</li>
+<li><strong>尺度是外部锚.</strong> 格距 <span class="math inline">\(a\)</span> 不由序给出，也不由本篇的计数给出数值；它是 Zb005 §4 的外部锚。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 2.1</td>
+<td style="text-align: left;">最简时空 <span class="math inline">\(\mathrm S_1=(\mathbb Z^2,\prec)\)</span></td>
+<td style="text-align: left;">定义（构造）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;">零坐标下锥序 <span class="math inline">\(=\)</span> 积序</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.3</td>
+<td style="text-align: left;"><span class="math inline">\(\prec\)</span> 是严格偏序</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2 证明；判据 A、B</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.4</td>
+<td style="text-align: left;">每点恰 <span class="math inline">\(3\)</span> 个覆盖后继</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2 证明；判据 C</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.5</td>
+<td style="text-align: left;">过去未来无限；存在类空对</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.6</td>
+<td style="text-align: left;">区间非空 <span class="math inline">\(\iff\)</span> 时间隔 <span class="math inline">\(\ge2\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2 证明；判据 D</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.7</td>
+<td style="text-align: left;"><span class="math inline">\(\prec_{\rm ex}\subseteq\prec\)</span>，差集 (2.7)</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">定义 3.1</td>
+<td style="text-align: left;">世界线；类时／零</td>
+<td style="text-align: left;">定义（构造）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.2</td>
+<td style="text-align: left;">世界线是链</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3 证明；判据 E</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.3</td>
+<td style="text-align: left;">锥序 <span class="math inline">\(=\)</span> 所有可能世界线之并</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3 证明；判据 F</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.4</td>
+<td style="text-align: left;">任意家族世界线的并是偏序</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3 证明；判据 G</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.5</td>
+<td style="text-align: left;">环境锥序 <span class="math inline">\(\ne\)</span> 物质链闭包</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3 证明；判据 G</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.1</td>
+<td style="text-align: left;">零线是序可定义的</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4.1 证明；判据 H、J</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.2</td>
+<td style="text-align: left;">1+1 维因果序 <span class="math inline">\(\iff\)</span> 共形类</td>
+<td style="text-align: left;">导出（1+1 维；标准局部事实＋命题 4.1 离散版）</td>
+<td style="text-align: left;">§4.2 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.3</td>
+<td style="text-align: left;">尺度不由序给</td>
+<td style="text-align: left;">导出（只证「不由序给」）</td>
+<td style="text-align: left;">§4.3 证明；判据 I</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">与 GR 的对照</td>
+<td style="text-align: left;">读法</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">脚本、数据、独立复核</td>
+<td style="text-align: left;">机器检查</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;">§7</td>
+</tr>
+<tr>
+<td style="text-align: left;">§8</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;">§8</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb104,
+  title  = {最简时空的因果骨架：1+1 维锥序、物质世界线与共形几何},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb104},
+  url    = {https://sdoygb.github.io/Zero/Zb104/}
+}</pre></div><div class="nav"><a href="../Zb103/">← Zb103</a><a href="../Zb105/">Zb105 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

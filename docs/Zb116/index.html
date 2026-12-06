@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb116 · 因果集合嵌入时空背景的序维数判据：1+1 维门槛与标准三维反例</title>
+<meta name="description" content="因果集合嵌入时空背景的序维数判据：1+1 维门槛与标准三维反例">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb116 · 因果集合嵌入时空背景的序维数判据：1+1 维门槛与标准三维反例</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb071（因果偏序）、Zb084（因果集合的归属）、Zb104（最简时空的锥序骨架、1+1 维锥序＝积序）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb116_dim2_check.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb116_dim2_check.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-24</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>「人的因果集合能不能被时空背景容纳」是一个序论问题。本篇把它落成序维数判据：1+1 维最简时空的锥序在零坐标下是 <strong>2 维积序</strong>（Zb104 定理 2.2），故一个有限因果集合能保序嵌入 1+1 维背景，<strong>当且仅当它的序维数 <span class="math inline">\(\le2\)</span></strong>（定理 2.1）。标准三维反例 <span class="math inline">\(S_3\)</span>（6 元素）没有到 2 维积序的序嵌入（定理 3.2，篇内自足证明）。两条读数：<strong>“词”的结构（有限条链的并）序维数 <span class="math inline">\(\le2\)</span>，1+1 维背景够用</strong>（命题 4.2）；<strong>若人的因果集合含 <span class="math inline">\(S_3\)</span> 型子结构，1+1 维背景容纳不了它</strong>（推论 4.1）。<strong>两条推进</strong>：任意有限因果集合都有维数 <span class="math inline">\(\le n!\)</span> 的<strong>积序舞台</strong>容纳（定理 4.5）；<span class="math inline">\(\dim\le2\)</span> 有有限判定程序、<span class="math inline">\(\dim\ge3\)</span> 有 <span class="math inline">\(S_3\)</span> 型可枚举下界（判据 4.7、4.8），脚本核验 D1–D4。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{积序}:\quad (x,t)\prec(y,s)\iff p\le p&#39;\ \text{且}\ q\le q&#39;\ \text{（且不等）},\quad p=t+x,\ q=t-x;\\
+&amp;\textbf{判据}:\quad C\ \text{可嵌入}\ \mathrm S_1\iff\dim(C)\le2\quad(\text{定理 2.3});\\
+&amp;\textbf{反例}:\quad \dim(S_3)=3\quad(\text{定理 3.2});\\
+&amp;\textbf{词}:\quad \text{有限条链的并}\ \dim\le2\quad(\text{命题 4.2}).
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<hr />
+<h2 id="一对象">一、对象</h2>
+<h3 id="维最简时空与锥序">1.1 1+1 维最简时空与锥序</h3>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（最简时空，Zb104 定义 2.1）.</strong> 事件集 <span class="math inline">\(E=\mathbb Z^2\)</span>，事件记 <span class="math inline">\((x,t)\)</span>，取格点单位 <span class="math inline">\(c=1\)</span>，定义 <span class="math display">\[(x,t)\prec(y,s)\iff s&gt;t\ \text{且}\ |y-x|\le s-t.\]</span></p>
+</blockquote>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（零坐标，Zb104 定理 2.2）.</strong> 令 <span class="math inline">\(p=t+x\)</span>、<span class="math inline">\(q=t-x\)</span>。则 <span class="math display">\[(x,t)\prec(y,s)\iff p\le p&#39;\ \text{且}\ q\le q&#39;\ \text{且}\ (p,q)\ne(p&#39;,q&#39;).\]</span></p>
+<p>证明：<span class="math inline">\(s-t\ge|y-x|\)</span> 拆成 <span class="math inline">\(p&#39;-p\ge0\)</span> 与 <span class="math inline">\(q&#39;-q\ge0\)</span>；两式相加给 <span class="math inline">\(2(s-t)\ge0\)</span>，等号仅当 <span class="math inline">\((y,s)=(x,t)\)</span>，被严格条款排除。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<p><strong>读法</strong>：1+1 维的锥序就是 <span class="math inline">\((p,q)\)</span> 上的<strong>积序</strong>——这是整篇的枢纽。</p>
+<h3 id="嵌入与序维数">1.2 嵌入与序维数</h3>
+<blockquote>
+<p id="def-1-3"><strong>定义 1.3（序嵌入）.</strong> 设 <span class="math inline">\(P,Q\)</span> 是偏序集。称单射 <span class="math inline">\(\varphi:P\to Q\)</span> 是<strong>序嵌入</strong>，若对任意 <span class="math inline">\(x,y\in P\)</span>， <span class="math display">\[x\prec y\iff\varphi(x)\prec\varphi(y).\]</span></p>
+</blockquote>
+<blockquote>
+<p id="def-1-4"><strong>定义 1.4（线性扩展与序维数，外部成熟定义）.</strong> 全序 <span class="math inline">\(L\)</span> 是 <span class="math inline">\(P\)</span> 的<strong>线性扩展</strong>，若 <span class="math inline">\(x\prec y\Rightarrow x&lt;_L y\)</span>。<span class="math inline">\(P\)</span> 的<strong>序维数</strong> <span class="math inline">\(\dim(P)\)</span> 是最小的 <span class="math inline">\(k\)</span>，使存在 <span class="math inline">\(k\)</span> 个线性扩展 <span class="math inline">\(L_1,\dots,L_k\)</span>，满足 <span class="math display">\[x\prec y\iff x&lt;_{L_1}y\ \text{且}\ \cdots\ \text{且}\ x&lt;_{L_k}y .\]</span> （Dushnik–Miller 序维数；<span class="math inline">\(\dim(P)\le|P|\)</span>。）</p>
+</blockquote>
+<hr />
+<h2 id="二嵌入判据">二、嵌入判据</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（嵌入判据）.</strong> 有限偏序 <span class="math inline">\(P\)</span> 可序嵌入 <span class="math inline">\((\mathbb Z^2,\prec)\)</span> 当且仅当 <span class="math inline">\(\dim(P)\le2\)</span>。</p>
+<p>证明： <strong>(⟹)</strong> 设 <span class="math inline">\(\varphi:P\to\mathbb Z^2\)</span> 是序嵌入。定义两个全序：<span class="math inline">\(L_1\)</span> 按 <span class="math inline">\((p,q)\)</span> 字典序（<span class="math inline">\(p\)</span> 小在前，<span class="math inline">\(p\)</span> 相等按 <span class="math inline">\(q\)</span>），<span class="math inline">\(L_2\)</span> 按 <span class="math inline">\((q,p)\)</span> 字典序。对 <span class="math inline">\(x\ne y\)</span>： · 若 <span class="math inline">\(x\prec y\)</span>，积序给 <span class="math inline">\(p(x)\le p(y)\)</span>、<span class="math inline">\(q(x)\le q(y)\)</span> 且至少一个严格，故 <span class="math inline">\(x&lt;_{L_1}y\)</span>、<span class="math inline">\(x&lt;_{L_2}y\)</span>； · 反之若 <span class="math inline">\(x&lt;_{L_1}y\)</span> 且 <span class="math inline">\(x&lt;_{L_2}y\)</span>：<span class="math inline">\(x&lt;_{L_1}y\)</span> 给 <span class="math inline">\(p(x)&lt;p(y)\)</span>，或 <span class="math inline">\(p(x)=p(y)\)</span> 且 <span class="math inline">\(q(x)&lt;q(y)\)</span>；<span class="math inline">\(x&lt;_{L_2}y\)</span> 给 <span class="math inline">\(q(x)&lt;q(y)\)</span>，或 <span class="math inline">\(q(x)=q(y)\)</span> 且 <span class="math inline">\(p(x)&lt;p(y)\)</span>。两种情形都使 <span class="math inline">\(\varphi(x)\)</span> 与 <span class="math inline">\(\varphi(y)\)</span> 在积序下可比且 <span class="math inline">\(\varphi(x)\prec\varphi(y)\)</span>；由序嵌入的反射性得 <span class="math inline">\(x\prec y\)</span>。 故 <span class="math inline">\(x\prec y\iff x&lt;_{L_1}y\)</span> 且 <span class="math inline">\(x&lt;_{L_2}y\)</span>，即 <span class="math inline">\(\dim(P)\le2\)</span>。 <strong>(⟸)</strong> 设 <span class="math inline">\(L_1,L_2\)</span> 实现 <span class="math inline">\(P\)</span> 的序（定义 1.4 的 <span class="math inline">\(k=2\)</span>）。定义 <span class="math display">\[\varphi(x):=\bigl(\operatorname{rank}_{L_1}(x),\ \operatorname{rank}_{L_2}(x)\bigr)\in\mathbb Z^2 .\]</span> 若 <span class="math inline">\(x\prec y\)</span>：在 <span class="math inline">\(L_1\)</span>、<span class="math inline">\(L_2\)</span> 中 <span class="math inline">\(x\)</span> 都在 <span class="math inline">\(y\)</span> 前，两个 rank 严格小，积序给 <span class="math inline">\(\varphi(x)\prec\varphi(y)\)</span>。反之若 <span class="math inline">\(\varphi(x)\le\varphi(y)\)</span> 且 <span class="math inline">\(x\ne y\)</span>：两个 rank 都 <span class="math inline">\(\le\)</span> 且至少一个严格；rank 是双射，一个 rank 相等会给出 <span class="math inline">\(x=y\)</span>，矛盾；故两个都严格，即 <span class="math inline">\(x&lt;_{L_1}y\)</span>、<span class="math inline">\(x&lt;_{L_2}y\)</span>，从而 <span class="math inline">\(x\prec y\)</span>。故 <span class="math inline">\(\varphi\)</span> 是序嵌入。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<p><strong>读法</strong>：1+1 维背景的”容纳能力”恰好是<strong>序维数 2</strong>。这是一条判据，不是比喻：能不能放进去，由 <span class="math inline">\(C\)</span> 的序维数决定。</p>
+<hr />
+<h2 id="三标准三维反例">三、标准三维反例</h2>
+<blockquote>
+<p id="def-3-1"><strong>定义 3.1（标准例 <span class="math inline">\(S_3\)</span>）.</strong> 元素 <span class="math inline">\(\{a_1,a_2,a_3,b_1,b_2,b_3\}\)</span>；关系 <span class="math display">\[a_i\prec b_j\iff i\ne j;\qquad a_i\ \text{之间不可比},\quad b_j\ \text{之间不可比}.\]</span></p>
+</blockquote>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（<span class="math inline">\(S_3\)</span> 的序维数为 3）.</strong> <span class="math inline">\(\dim(S_3)=3\)</span>；等价地，<span class="math inline">\(S_3\)</span> 与 2 维积序之间没有序嵌入。</p>
+<p>证明： <strong>(i) <span class="math inline">\(\dim(S_3)\le3\)</span>.</strong> 取三个显式线性扩展（位置 1 最早）： <span class="math display">\[L_1:\ a_1&lt;a_2&lt;b_3&lt;a_3&lt;b_2&lt;b_1,\qquad
+L_2:\ a_2&lt;a_3&lt;b_1&lt;a_1&lt;b_3&lt;b_2,\qquad
+L_3:\ a_3&lt;a_1&lt;b_2&lt;a_2&lt;b_1&lt;b_3 .\]</span> 两条检查： · <strong>是线性扩展</strong>：<span class="math inline">\(S_3\)</span> 的六条关系在三个 <span class="math inline">\(L\)</span> 中逐一成立。<span class="math inline">\(L_1\)</span>：<span class="math inline">\(a_1&lt;b_2\)</span>（1&lt;5）、<span class="math inline">\(a_1&lt;b_3\)</span>（1&lt;3）、<span class="math inline">\(a_2&lt;b_1\)</span>（2&lt;6）、<span class="math inline">\(a_2&lt;b_3\)</span>（2&lt;3）、<span class="math inline">\(a_3&lt;b_1\)</span>（4&lt;6）、<span class="math inline">\(a_3&lt;b_2\)</span>（4&lt;5）。<span class="math inline">\(L_2\)</span>：<span class="math inline">\(a_2&lt;b_1\)</span>（1&lt;3）、<span class="math inline">\(a_2&lt;b_3\)</span>（1&lt;5）、<span class="math inline">\(a_3&lt;b_1\)</span>（2&lt;3）、<span class="math inline">\(a_3&lt;b_2\)</span>（2&lt;6）、<span class="math inline">\(a_1&lt;b_2\)</span>（4&lt;6）、<span class="math inline">\(a_1&lt;b_3\)</span>（4&lt;5）。<span class="math inline">\(L_3\)</span>：<span class="math inline">\(a_3&lt;b_1\)</span>（1&lt;5）、<span class="math inline">\(a_3&lt;b_2\)</span>（1&lt;3）、<span class="math inline">\(a_1&lt;b_2\)</span>（2&lt;3）、<span class="math inline">\(a_1&lt;b_3\)</span>（2&lt;6）、<span class="math inline">\(a_2&lt;b_1\)</span>（4&lt;5）、<span class="math inline">\(a_2&lt;b_3\)</span>（4&lt;6）。 · <strong>交恰为 <span class="math inline">\(S_3\)</span></strong>：九个不可比对各自在某个 <span class="math inline">\(L\)</span> 中被反置。<span class="math inline">\((a_i,b_i)\)</span>：<span class="math inline">\(L_2\)</span> 中 <span class="math inline">\(b_1(3)&lt;a_1(4)\)</span>；<span class="math inline">\(L_3\)</span> 中 <span class="math inline">\(b_2(3)&lt;a_2(4)\)</span>；<span class="math inline">\(L_1\)</span> 中 <span class="math inline">\(b_3(3)&lt;a_3(4)\)</span>。同类 <span class="math inline">\(a\)</span>：<span class="math inline">\(L_2\)</span> 中 <span class="math inline">\(a_2(1)&lt;a_1(4)\)</span>、<span class="math inline">\(L_3\)</span> 中 <span class="math inline">\(a_3(1)&lt;a_1(2)\)</span>、<span class="math inline">\(L_3\)</span> 中 <span class="math inline">\(a_3(1)&lt;a_2(4)\)</span>（分别反置 <span class="math inline">\(a_1a_2\)</span>、<span class="math inline">\(a_1a_3\)</span>、<span class="math inline">\(a_2a_3\)</span>）。同类 <span class="math inline">\(b\)</span>：<span class="math inline">\(L_2\)</span> 中 <span class="math inline">\(b_1(3)&lt;b_2(6)\)</span>、<span class="math inline">\(L_1\)</span> 中 <span class="math inline">\(b_3(3)&lt;b_1(6)\)</span>、<span class="math inline">\(L_3\)</span> 中 <span class="math inline">\(b_2(3)&lt;b_3(6)\)</span>（分别反置 <span class="math inline">\(b_1b_2\)</span>、<span class="math inline">\(b_1b_3\)</span>、<span class="math inline">\(b_2b_3\)</span>）。故三个扩展的交恰是 <span class="math inline">\(S_3\)</span> 的序，<span class="math inline">\(\dim(S_3)\le3\)</span>。 <strong>(ii) <span class="math inline">\(\dim(S_3)\ge3\)</span>.</strong> 反设存在序嵌入 <span class="math inline">\(\varphi:S_3\to\mathbb Z^2\)</span>，记 <span class="math inline">\(p,q\)</span> 为两坐标。对每个 <span class="math inline">\(i\)</span>：<span class="math inline">\(a_i\)</span> 与 <span class="math inline">\(b_i\)</span> 不可比，故在积序中 <span class="math inline">\(\varphi(a_i)\)</span> 与 <span class="math inline">\(\varphi(b_i)\)</span> 不可比：<span class="math inline">\(p(a_i)\ne p(b_i)\)</span>、<span class="math inline">\(q(a_i)\ne q(b_i)\)</span>，且两坐标的大小方向相反。记 <span class="math display">\[\sigma_i:=\operatorname{sign}\bigl(p(a_i)-p(b_i)\bigr)\in\{+,-\}.\]</span> 三个 <span class="math inline">\(i\)</span>、两种符号，鸽笼给 <span class="math inline">\(i\ne j\)</span> 使 <span class="math inline">\(\sigma_i=\sigma_j\)</span>。设同为 <span class="math inline">\(+\)</span>： · <span class="math inline">\(a_i\prec b_j\)</span> 给 <span class="math inline">\(p(a_i)\le p(b_j)\)</span>；<span class="math inline">\(\sigma_j=+\)</span> 给 <span class="math inline">\(p(b_j)&lt;p(a_j)\)</span>。故 <span class="math inline">\(p(a_i)&lt;p(a_j)\)</span>。 · <span class="math inline">\(a_j\prec b_i\)</span> 给 <span class="math inline">\(p(a_j)\le p(b_i)\)</span>；<span class="math inline">\(\sigma_i=+\)</span> 给 <span class="math inline">\(p(b_i)&lt;p(a_i)\)</span>。故 <span class="math inline">\(p(a_j)&lt;p(a_i)\)</span>。 两式矛盾。同为 <span class="math inline">\(-\)</span> 时对 <span class="math inline">\(q\)</span> 坐标重复同一论证（<span class="math inline">\(q\)</span> 方向与 <span class="math inline">\(p\)</span> 相反：<span class="math inline">\(q(a_i)&gt;q(b_i)\)</span>、<span class="math inline">\(q(a_j)&gt;q(b_j)\)</span>，而 <span class="math inline">\(a_i\prec b_j\)</span> 给 <span class="math inline">\(q(a_i)\le q(b_j)\)</span>、<span class="math inline">\(a_j\prec b_i\)</span> 给 <span class="math inline">\(q(a_j)\le q(b_i)\)</span>，得 <span class="math inline">\(q(a_j)&lt;q(b_j)&lt;q(a_i)\)</span> 与 <span class="math inline">\(q(a_i)&lt;q(b_i)&lt;q(a_j)\)</span> 的矛盾）。故序嵌入不存在，<span class="math inline">\(\dim(S_3)&gt;2\)</span>；结合 (i) 得 <span class="math inline">\(\dim(S_3)=3\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<p><strong>读法</strong>：<span class="math inline">\(S_3\)</span> 的 3 维性只用 <span class="math inline">\(p\)</span> 坐标与鸽笼就能自足证明；不需要搬外部的序维数定理。</p>
+<blockquote>
+<p id="cor-3-3"><strong>推论 3.3（<span class="math inline">\(S_3\)</span> 与 1+1 维背景）.</strong> <span class="math inline">\(S_3\)</span> 没有到 1+1 维最简时空锥序的序嵌入。</p>
+<p>证明：由定理 1.2，1+1 维锥序是 2 维积序；定理 2.1 给”可嵌入 <span class="math inline">\(\iff\dim\le2\)</span>“；定理 3.2 给 <span class="math inline">\(\dim(S_3)=3&gt;2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<hr />
+<h2 id="四对因果集合的读数">四、对因果集合的读数</h2>
+<blockquote>
+<p id="cor-4-1"><strong>推论 4.1（<span class="math inline">\(S_3\)</span> 型子结构装不进 1+1 维背景）.</strong> 设因果集合 <span class="math inline">\(C=(E,\prec\!\mid_E)\)</span> 含一个 6 元素子集，它与 <span class="math inline">\(S_3\)</span> 序同构。则 <span class="math inline">\(C\)</span> 没有到 1+1 维背景的序嵌入。</p>
+<p>证明：若 <span class="math inline">\(C\)</span> 有序嵌入 <span class="math inline">\(\varphi\)</span>，则 <span class="math inline">\(\varphi\)</span> 限制到该子集给出 <span class="math inline">\(S_3\)</span> 的序嵌入，与推论 3.3 矛盾。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<blockquote>
+<p id="prop-4-2"><strong>命题 4.2（链的并的序维数 <span class="math inline">\(\le2\)</span>）.</strong> 设 <span class="math inline">\(P\)</span> 是有限条两两不相交的链的并（不同链的元素不可比）。则 <span class="math inline">\(\dim(P)\le2\)</span>，故 <span class="math inline">\(P\)</span> 可序嵌入 1+1 维最简时空。</p>
+<p>证明：设链 <span class="math inline">\(C_1,\dots,C_m\)</span>，<span class="math inline">\(C_i\)</span> 内按链序记 <span class="math inline">\(c_{i,1}\prec c_{i,2}\prec\cdots\)</span>。取两个线性扩展：<span class="math inline">\(L_1\)</span> 按（链号，链内位置）字典序；<span class="math inline">\(L_2\)</span> 按（链号倒序，链内位置正序）字典序。同链：两个扩展都保链内序，交给链内关系。异链 <span class="math inline">\(i&lt;j\)</span>：<span class="math inline">\(L_1\)</span> 判 <span class="math inline">\(C_i\)</span> 在 <span class="math inline">\(C_j\)</span> 前，<span class="math inline">\(L_2\)</span> 判 <span class="math inline">\(C_j\)</span> 在 <span class="math inline">\(C_i\)</span> 前，故交不判可比。于是交恰为 <span class="math inline">\(P\)</span> 的序，<span class="math inline">\(\dim(P)\le2\)</span>；由定理 2.1 得序嵌入。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<p><strong>读法</strong>：<strong>“词”的结构正是链的并</strong>（每条闭合词／世界线是一条链，Zb104 命题 3.2、定理 3.3）：有限条词都装得进 1+1 维背景。装不进去的是<strong>有跨链选择性关系</strong>的结构——<span class="math inline">\(S_3\)</span> 型（<span class="math inline">\(a_i\)</span> 只与”别的链”的 <span class="math inline">\(b_j\)</span> 可比）。</p>
+<blockquote>
+<p id="cor-4-3"><strong>推论 4.3（序维数是数据）.</strong> 人的因果集合 <span class="math inline">\(C_B=(E_B,\prec\!\mid_{E_B})\)</span> 的序维数由其事件结构决定，不是一个常数；它是否 <span class="math inline">\(\le2\)</span> 需按具体 <span class="math inline">\(C_B\)</span> 判。<strong>归属</strong>：给定事件集，判定有有限程序（判据 4.7）与可枚举下界（判据 4.8）；从记录提取偏序骨架是测量侧（Zb084 定义 2.1）。</p>
+</blockquote>
+<h3 id="高维容纳问题一的库内闭合">4.4 高维容纳（问题一的库内闭合）</h3>
+<blockquote>
+<p id="lem-4-4"><strong>引理 4.4（不可比对可由线性扩展分开）.</strong> 设 <span class="math inline">\(x,y\)</span> 是有限偏序 <span class="math inline">\(P\)</span> 的不可比对。则存在 <span class="math inline">\(P\)</span> 的线性扩展 <span class="math inline">\(L_1,L_2\)</span>，使 <span class="math inline">\(x&lt;_{L_1}y\)</span> 且 <span class="math inline">\(y&lt;_{L_2}x\)</span>。</p>
+<p>证明：取 <span class="math inline">\(P_1=P\cup\{x&lt;y\}\)</span> 的传递闭包。若 <span class="math inline">\(P_1\)</span> 有环，则环含 <span class="math inline">\(x&lt;y\)</span>，即 <span class="math inline">\(P\)</span> 中有 <span class="math inline">\(y\le x\)</span>，与不可比矛盾；故 <span class="math inline">\(P_1\)</span> 是偏序，由有限偏序可拓扑排序得线性扩展 <span class="math inline">\(L_1\)</span>（保留 <span class="math inline">\(x&lt;y\)</span>）。同法由 <span class="math inline">\(P\cup\{y&lt;x\}\)</span> 得 <span class="math inline">\(L_2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<blockquote>
+<p id="thm-4-5"><strong>定理 4.5（高维容纳）.</strong> 设 <span class="math inline">\(P\)</span> 是有限偏序，<span class="math inline">\(\mathcal L\)</span> 是其全部线性扩展。则 <span class="math display">\[\varphi(x):=\bigl(\operatorname{rank}_L(x)\bigr)_{L\in\mathcal L}\in\mathbb Z^{|\mathcal L|}\]</span> 是 <span class="math inline">\(P\)</span> 到 <span class="math inline">\(|\mathcal L|\)</span> 维积序的序嵌入；<span class="math inline">\(|\mathcal L|\le n!\)</span>（<span class="math inline">\(n=|P|\)</span>）。</p>
+<p>证明：若 <span class="math inline">\(x\prec y\)</span>，每个线性扩展都保留 <span class="math inline">\(x&lt;y\)</span>，所有 rank 严格小，积序给 <span class="math inline">\(\varphi(x)\prec\varphi(y)\)</span>。反之若两个坐标都 <span class="math inline">\(\le\)</span> 且 <span class="math inline">\(x\ne y\)</span>：rank 是双射，若某坐标相等则 <span class="math inline">\(x=y\)</span>，矛盾；故所有坐标严格，即对每个 <span class="math inline">\(L\)</span> 有 <span class="math inline">\(x&lt;_L y\)</span>。若 <span class="math inline">\(x,y\)</span> 不可比，引理 4.4 给一个 <span class="math inline">\(L_2\)</span> 判 <span class="math inline">\(y&lt;x\)</span>，故「所有 <span class="math inline">\(L\)</span> 都判 <span class="math inline">\(x&lt;y\)</span>」不成立。于是积序可比当且仅当 <span class="math inline">\(x\prec y\)</span>。<span class="math inline">\(|\mathcal L|\le n!\)</span> 由线性扩展是排列的子集给出。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<blockquote>
+<p id="cor-4-6"><strong>推论 4.6（任意有限因果集合的高维容纳）.</strong> 任意有限因果集合 <span class="math inline">\(C_B\)</span>（<span class="math inline">\(|E_B|=n\)</span>）可序嵌入维数 <span class="math inline">\(\le n!\)</span> 的积序舞台。</p>
+<p>证明：<span class="math inline">\(C_B\)</span> 是有限偏序（Zb084 定理 2.2）；套用定理 4.5。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<p><strong>读法（问题一的闭合）</strong>：1+1 维背景的门槛是 <span class="math inline">\(\dim\le2\)</span>（定理 2.1）；任何有限因果集合都有足够高维的<strong>积序舞台</strong>容纳它（定理 4.5，上界 <span class="math inline">\(n!\)</span>）。所以「要容纳所有人的全史，需要更高维的舞台」精确化为：<strong>维数 <span class="math inline">\(\ge\dim(C_B)\)</span> 的积序舞台</strong>，且 <span class="math inline">\(\dim(C_B)\le n!\)</span> 保证这样的舞台存在。<strong>Minkowski 高维</strong>是否够，属外部问题，不在库内（开放，背靠 Zb104 §8 边界 1）。</p>
+<h3 id="序维数判据问题二的闭合">4.5 序维数判据（问题二的闭合）</h3>
+<blockquote>
+<p id="crit-4-7"><strong>判据 4.7（<span class="math inline">\(\dim\le2\)</span> 的判定程序）.</strong> 对有限偏序 <span class="math inline">\(P\)</span>：枚举全部线性扩展（<span class="math inline">\(\le n!\)</span> 个）；枚举其对 <span class="math inline">\((L_1,L_2)\)</span>；检验 <span class="math inline">\(x\prec y\iff x&lt;_{L_1}y\)</span> 且 <span class="math inline">\(x&lt;_{L_2}y\)</span>。存在一对即为 <span class="math inline">\(\dim(P)\le2\)</span>，并由 <span class="math inline">\((L_1,L_2)\)</span> 的 rank 构造给出 <span class="math inline">\((\mathbb Z^2,\prec)\)</span> 的序嵌入。</p>
+<p>判定性：枚举有限、程序终止；复杂度 <span class="math inline">\(O((n!)^2n^2)\)</span>。<span class="math inline">\(n\le6\)</span> 时脚本实测 <span class="math inline">\(&lt;0.1\)</span> s。</p>
+</blockquote>
+<blockquote>
+<p id="crit-4-8"><strong>判据 4.8（下界：<span class="math inline">\(S_3\)</span> 型子结构）.</strong> 若 <span class="math inline">\(C_B\)</span> 含 <span class="math inline">\(S_3\)</span> 型 6 元素子结构（<span class="math inline">\(a_i\prec b_j\iff i\ne j\)</span>，同类不可比），则 <span class="math inline">\(\dim(C_B)\ge3\)</span>，1+1 维背景容纳不了它；检测是 <span class="math inline">\(O(n^6)\)</span> 的六元组枚举（或按链分解的启发式）。</p>
+<p>证明：定理 3.2 的逆否（<span class="math inline">\(S_3\)</span> 嵌不进 2 维积序）与子结构嵌入的传递性（推论 4.1）。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<p><strong>机器核验（判据 D1–D4）</strong>：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判据</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">读数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">D1</td>
+<td style="text-align: left;"><span class="math inline">\(S_3\)</span>：枚举全部线性扩展对</td>
+<td style="text-align: left;">48 个扩展，无见证对，<span class="math inline">\(\dim=3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">D2</td>
+<td style="text-align: left;">链并 <span class="math inline">\(2\times3\)</span></td>
+<td style="text-align: left;">20 个扩展，见证对存在，嵌入逐对验证</td>
+</tr>
+<tr>
+<td style="text-align: left;">D2</td>
+<td style="text-align: left;">链并 <span class="math inline">\(3\times2\)</span></td>
+<td style="text-align: left;">90 个扩展，见证对存在，嵌入逐对验证</td>
+</tr>
+<tr>
+<td style="text-align: left;">D3</td>
+<td style="text-align: left;">随机偏序 <span class="math inline">\(n=4,5\)</span>（24 试）</td>
+<td style="text-align: left;">23 个 <span class="math inline">\(\dim\le2\)</span>，1 个 <span class="math inline">\(\dim\ge3\)</span>；嵌入全部验证</td>
+</tr>
+<tr>
+<td style="text-align: left;">D4</td>
+<td style="text-align: left;">定理 2.1 双向</td>
+<td style="text-align: left;">成立</td>
+</tr>
+</tbody>
+</table>
+<p><strong>脚本与数据</strong>：<code>ZeroGPU/src/zb116_dim2_check.py</code>；<code>ZeroGPU/results/zb116_dim2_check.json</code>。</p>
+<p><strong>读法（问题二的闭合）</strong>：序维数不再是黑箱——给定 <span class="math inline">\(C_B\)</span> 的偏序骨架，<span class="math inline">\(\dim\le2\)</span> 有有限判定程序（判据 4.7），<span class="math inline">\(\dim\ge3\)</span> 有可枚举下界（判据 4.8）。把判据接到真实记录上，需要先从事件集提取偏序骨架（Zb084 定义 2.1，测量侧）。</p>
+<hr />
+<h2 id="五边界">五、边界</h2>
+<ol type="1">
+<li><strong>只做 1+1 维（锥序＝2 维积序）</strong>：<span class="math inline">\(3+1\)</span> 维 Minkowski 的对应命题（Malament 型、高维锥序的序维数）不在本篇；<strong>库内版本（高维积序舞台）已由定理 4.5 闭合</strong>；Minkowski 高维属开放（背靠 Zb104 §8 边界 1）。</li>
+<li><strong>外部成熟框架只作定义</strong>：序维数（Dushnik–Miller）与”任意有限偏序可嵌入 <span class="math inline">\(\mathbb R^{\dim}\)</span> 的积序”是外部定义与已知结果；本篇只用定义 1.4 与定理 2.1 的构造。</li>
+<li><strong>嵌入不回答牵引</strong>：本篇只判”能否嵌入背景”，不判”嵌入后是否随流移动”；后者需要背景流 <span class="math inline">\(v\)</span>（Zb115 定义 3.2，属新引擎 I）。</li>
+<li><strong>序嵌入与保序映射</strong>：本篇用”<span class="math inline">\(\iff\)</span>“的序嵌入（结构保留）；只有单侧保序（<span class="math inline">\(\Rightarrow\)</span>）时结论更弱，不在本篇。</li>
+</ol>
+<hr />
+<h2 id="六记账与量纲">六、记账与量纲</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">舞台 <span class="math inline">\(\mathbb Z^2\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb104 §7</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(c=1\)</span>（格点单位）</td>
+<td style="text-align: left;">单位（锚）</td>
+<td style="text-align: left;">Zb005 推论 4.7</td>
+</tr>
+<tr>
+<td style="text-align: left;">锥序 (1.1)</td>
+<td style="text-align: left;">定义（构造）</td>
+<td style="text-align: left;">Zb104 定义 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">序维数、线性扩展</td>
+<td style="text-align: left;">外部成熟定义</td>
+<td style="text-align: left;">Dushnik–Miller</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1、3.2、命题 4.2</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">本篇证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">嵌入的存在与 <span class="math inline">\(\dim\)</span></td>
+<td style="text-align: left;">序论事实</td>
+<td style="text-align: left;">§2–§4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲</strong>：<span class="math inline">\(p,q,x,t\)</span> 都是格点计数，无量纲；本篇不引入有量纲常数。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 1.1</td>
+<td style="text-align: left;">最简时空与锥序</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">Zb104 定义 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 1.2</td>
+<td style="text-align: left;">零坐标：锥序＝积序</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb104 定理 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定义 1.3</td>
+<td style="text-align: left;">序嵌入</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定义 1.4</td>
+<td style="text-align: left;">线性扩展与序维数</td>
+<td style="text-align: left;">外部定义</td>
+<td style="text-align: left;">Dushnik–Miller</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">嵌入判据 <span class="math inline">\(\iff\dim\le2\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">定义 3.1</td>
+<td style="text-align: left;">标准例 <span class="math inline">\(S_3\)</span></td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.2</td>
+<td style="text-align: left;"><span class="math inline">\(\dim(S_3)=3\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 3.3</td>
+<td style="text-align: left;"><span class="math inline">\(S_3\)</span> 不进 1+1 维</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">定理 1.2、2.1、3.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 4.1</td>
+<td style="text-align: left;"><span class="math inline">\(S_3\)</span> 型子结构装不进</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">推论 3.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.2</td>
+<td style="text-align: left;">链的并 <span class="math inline">\(\dim\le2\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 4.3</td>
+<td style="text-align: left;">序维数是数据；判定属条件闭合</td>
+<td style="text-align: left;">条件闭合</td>
+<td style="text-align: left;">§4.4–§4.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">引理 4.4</td>
+<td style="text-align: left;">不可比对可由线性扩展分开</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.5</td>
+<td style="text-align: left;">高维容纳（积序舞台，<span class="math inline">\(\le n!\)</span> 维）</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 4.6</td>
+<td style="text-align: left;">任意有限 <span class="math inline">\(C_B\)</span> 高维容纳</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">判据 4.7</td>
+<td style="text-align: left;"><span class="math inline">\(\dim\le2\)</span> 的有限判定程序</td>
+<td style="text-align: left;">协议</td>
+<td style="text-align: left;">§4.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">判据 4.8</td>
+<td style="text-align: left;"><span class="math inline">\(S_3\)</span> 型下界判据</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">D1–D4</td>
+<td style="text-align: left;">脚本核验</td>
+<td style="text-align: left;">机器检查</td>
+<td style="text-align: left;">§4.5；<code>zb116_dim2_check.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">记账与量纲</td>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;">§6</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb116,
+  title  = {因果集合嵌入时空背景的序维数判据：1+1 维门槛与标准三维反例},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb116},
+  url    = {https://sdoygb.github.io/Zero/Zb116/}
+}</pre></div><div class="nav"><a href="../Zb115/">← Zb115</a><a href="../Zb117/">Zb117 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

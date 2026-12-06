@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zd022 · 两矩够不够：全谱 Eliashberg 对 Allen–Dynes 的检验</title>
+<meta name="description" content="两矩够不够：全谱 Eliashberg 对 Allen–Dynes 的检验">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zd022 · 两矩够不够：全谱 Eliashberg 对 Allen–Dynes 的检验</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（检验篇）</td></tr><tr><th>前置</th><td>Zd002（$T_c$ 的两矩形式）、Zd003（窗口）、Zd015（稳定性）、Zb037（能隙方程）、Zb072 §11（$\alpha^2F$、$\lambda$、$\omega_{\log}$、Allen–Dynes）</td></tr><tr><th>关联脚本</th><td><details><summary>3 项</summary><div>`src/eliashberg_full.py`、`src/eliashberg_clean.py`、`src/eliashberg_stats.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>3 项</summary><div>`data/eliashberg_full.json`、`data/eliashberg_clean.json`、`data/eliashberg_stats.json`；谱来自 Zero 库 `_staging/材料库/jarvis_epc_data_figshare_1058.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-22</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zd002／Zd003 的 <span class="math inline">\(T_c\)</span> 只用 <span class="math inline">\(\alpha^2F\)</span> 的两个矩 <span class="math inline">\((\lambda,\omega_{\log})\)</span>。本篇用库里的<strong>完整</strong> <span class="math inline">\(\alpha^2F\)</span> 解线性化 Eliashberg，与同一 <span class="math inline">\((\lambda,\omega_{\log},\mu^*)\)</span> 的两矩公式比：</p>
+<p><span class="math display">\[
+R\equiv\frac{T_c^{\rm full}}{T_c^{\rm AD}},\qquad
+\text{谱形效应}\equiv\frac{R}{R_{\rm Debye}(\lambda)} .
+\]</span></p>
+<p>分母 <span class="math inline">\(R_{\rm Debye}(\lambda)\)</span> 是同 <span class="math inline">\((\lambda,\omega_{\log})\)</span> 的 Debye 谱的比值——两矩公式本身的拟合偏差被基线吸收，剩下的是谱形效应。</p>
+<p><strong>三条结果</strong>：</p>
+<ol type="1">
+<li><strong>稳定谱上两矩够用</strong>：<span class="math inline">\(499\)</span> 条干净谱（稳定、无虚频、矩与库值一致）里 <span class="math inline">\(184\)</span> 条 <span class="math inline">\(T_c^{\rm AD}&gt;1\ \mathrm K\)</span> 进统计；谱形效应中位 <span class="math inline">\(0.999\)</span>、四分位 <span class="math inline">\([0.975,1.018]\)</span>，<span class="math inline">\(\lambda=0.3\)</span>–<span class="math inline">\(1.5\)</span> 各段都在 <span class="math inline">\(\pm3\%\)</span> 内。</li>
+<li><strong>窗口段（<span class="math inline">\(\lambda&gt;1.5\)</span>）在本库没有稳定谱可测</strong>：<span class="math inline">\(\lambda&gt;1.5\)</span> 的 <span class="math inline">\(190\)</span> 条谱里，稳定且无虚频的只有 <span class="math inline">\(3\)</span> 条（<span class="math inline">\(\lambda\)</span> 最大 <span class="math inline">\(2.19\)</span>）。故”两矩在窗口段准不准”<strong>不能用本库数据回答</strong>——这是数据的天花板。</li>
+<li><strong>不稳定谱的尾部</strong>（进统计的 <span class="math inline">\(18\)</span> 条，<span class="math inline">\(\lambda&gt;1.5\)</span>）给 <span class="math inline">\(1.5\times\)</span> 的谱形效应——方向与”AD 在强耦合端是外推”一致，但这些谱对应的晶格动力学不稳定，不能当材料读数。</li>
+</ol>
+<p><strong>一条判定</strong>：两矩形式在<strong>稳定谱</strong>的 <span class="math inline">\(\lambda&lt;1.5\)</span> 段是已验证的（偏差 <span class="math inline">\(\lesssim3\%\)</span>）；窗口段（<span class="math inline">\(\lambda=2\)</span>–<span class="math inline">\(5\)</span>）无论从材料还是从谱上都还没有样本，它的”AD 内”标签应保留，不能升级为”已验证”。</p>
+<hr />
+<h2 id="方程与口径">§1 方程与口径</h2>
+<p>各向同性、线性化（<span class="math inline">\(T_c\)</span> 处 <span class="math inline">\(\Delta\to0\)</span>）：</p>
+<p><span class="math display">\[
+Z_n=1+\frac{\pi T}{\omega_n}\sum_m\lambda(m-n)\,{\rm sgn}\,\omega_m,\qquad
+\Delta_nZ_n=\pi T\sum_m\bigl[\lambda(m-n)-\mu^*\bigr]\frac{\Delta_m}{\lvert\omega_m\rvert},
+\tag{1.1}
+\]</span></p>
+<p><span class="math inline">\(\omega_n=(2n+1)\pi T\)</span>，<span class="math inline">\(\lambda(m-n)=\int 2\omega\,\alpha^2F(\omega)/[\omega^2+(\omega_m-\omega_n)^2]\,d\omega\)</span>。<span class="math inline">\(T_c\)</span> 是”矩阵 <span class="math inline">\(A={\rm diag}(\pi T/Z)(L-\mu^*){\rm diag}(1/\lvert\omega\rvert)\)</span> 的最大本征值 <span class="math inline">\(=1\)</span>“的温度。</p>
+<p><strong>口径</strong>：<span class="math inline">\(\mu^*=0.10\)</span>（两式同用）；<span class="math inline">\(N=150\)</span> 个 Matsubara 频率；<span class="math inline">\(T\ge0.5\ \mathrm K\)</span>（低于此记为下界）；<span class="math inline">\(\omega_{\rm cut}^{\mu^*}=10\omega_{\max}\)</span>；<span class="math inline">\(\alpha^2F\)</span> 用库数组（meV）。</p>
+<p><strong>基线与校核</strong>：同 <span class="math inline">\((\lambda,\omega_{\log})\)</span> 的 Debye 谱 <span class="math inline">\(R_{\rm Debye}=1.27/1.17/1.29\)</span>（<span class="math inline">\(\lambda=0.5/1/2\)</span>）——AD 拟合本身的剖面，被 <span class="math inline">\(R/R_{\rm Debye}\)</span> 吸收。求解器用<strong>常数核＋尖锐 cutoff 的 BCS 极限</strong>校核：<span class="math inline">\(2.70\ \mathrm K\)</span> 对 <span class="math inline">\(1.134\,\omega_c e^{-1/\lambda}=2.66\ \mathrm K\)</span>（<span class="math inline">\(+1.6\%\)</span>，Zb072 命题 11.3′）。</p>
+<hr />
+<h2 id="样本为什么不是-1058-条">§2 样本：为什么不是 1058 条</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">步</th>
+<th style="text-align: right;">剩余</th>
+<th style="text-align: left;">去掉</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">源（库的 <span class="math inline">\(\alpha^2F\)</span> 数组）</td>
+<td style="text-align: right;"><span class="math inline">\(1058\)</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">稳定（<code>stability == stable</code>）</td>
+<td style="text-align: right;"><span class="math inline">\(626\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(432\)</span> 条不稳定</td>
+</tr>
+<tr>
+<td style="text-align: left;">无虚频（无负频 <span class="math inline">\(\alpha^2F\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(539\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(87\)</span> 条含虚声子</td>
+</tr>
+<tr>
+<td style="text-align: left;">矩一致（由谱重算的 <span class="math inline">\(\lambda\)</span> 与库值差 <span class="math inline">\(&lt;10\%\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(499\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(8\)</span> 条坏数据＋<span class="math inline">\(32\)</span> 条矩不一致</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(T_c^{\rm AD}&gt;1\ \mathrm K\)</span>（进统计）</td>
+<td style="text-align: right;"><span class="math inline">\(184\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(315\)</span> 条 <span class="math inline">\(T_c\)</span> 太低（求解器下限）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（一条修正）.</strong> <span class="math inline">\(369\)</span> 条”矩不一致”里 <span class="math inline">\(89\%\)</span> 含负频（虚声子）、<span class="math inline">\(80\%\)</span> 的 <code>stability</code> 是 unstable——不是归一不同，是<strong>谱本身不干净</strong>。故正确做法不是”对齐归一”，是<strong>先按稳定性筛</strong>；筛完只剩 <span class="math inline">\(32\)</span> 条矩不一致（<span class="math inline">\(6\%\)</span>）。</p>
+<p><strong><span class="math inline">\(\lambda&gt;1.5\)</span> 的分布（关键）</strong>：库的 <span class="math inline">\(190\)</span> 条 <span class="math inline">\(\lambda&gt;1.5\)</span> 谱里，稳定且无虚频的只有 <span class="math inline">\(3\)</span> 条（<span class="math inline">\(\lambda\)</span> 最大 <span class="math inline">\(2.19\)</span>）；<span class="math inline">\(\lambda&gt;2\)</span> 的 <span class="math inline">\(131\)</span> 条里也是 <span class="math inline">\(2\)</span> 条。高 <span class="math inline">\(\lambda\)</span> 与动力学不稳定在本库里几乎重合——这与 Zd015 的”稳定的高 <span class="math inline">\(\lambda\)</span> 全软”是同一件事。</p>
+<hr />
+<h2 id="结果">§3 结果</h2>
+<p><strong>干净样本（<span class="math inline">\(184\)</span> 条）</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(\lambda\)</span> 段</th>
+<th style="text-align: right;"><span class="math inline">\(n\)</span></th>
+<th style="text-align: right;">谱形效应中位</th>
+<th style="text-align: right;">四分位</th>
+<th style="text-align: right;">最小／最大</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(0.3\)</span>–<span class="math inline">\(0.6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(123\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.005\)</span></td>
+<td style="text-align: right;"><span class="math inline">\([0.974,1.025]\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.88/1.06\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(0.6\)</span>–<span class="math inline">\(1.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(47\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.995\)</span></td>
+<td style="text-align: right;"><span class="math inline">\([0.977,1.007]\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.88/1.02\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(1.0\)</span>–<span class="math inline">\(1.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.983\)</span></td>
+<td style="text-align: right;"><span class="math inline">\([0.981,0.988]\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.97/1.02\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(1.5\)</span>–<span class="math inline">\(5.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.972\)</span></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><span class="math inline">\(0.97/0.97\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>对照（全谱，含不稳定，<span class="math inline">\(293\)</span> 条）</strong>：<span class="math inline">\(\lambda&gt;1.5\)</span> 段 <span class="math inline">\(n=18\)</span>、中位 <span class="math inline">\(1.51\)</span>、四分位 <span class="math inline">\([1.17,1.63]\)</span>——即第 3 条结果里的 <span class="math inline">\(1.5\times\)</span>。</p>
+<p><strong>读法.</strong> 干净样本上，谱形效应在 <span class="math inline">\(\lambda=0.3\)</span>–<span class="math inline">\(1.5\)</span> 的所有段都贴着 <span class="math inline">\(1\)</span>，散布 <span class="math inline">\(\pm3\%\)</span>——两矩公式对稳定谱是好描述。<span class="math inline">\(1.5\times\)</span> 只出现在含不稳定谱的样本里：那些谱有低频软模，<span class="math inline">\(\omega_{\log}\)</span> 被拉低，两矩把它们压成一个数必然失真。</p>
+<hr />
+<h2 id="判定">§4 判定</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">问题</th>
+<th style="text-align: left;">答案</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">两矩在 <span class="math inline">\(\lambda&lt;1.5\)</span>（稳定谱）够吗？</td>
+<td style="text-align: left;">够：中位 <span class="math inline">\(\lesssim1\%\)</span>、四分位 <span class="math inline">\(\pm3\%\)</span></td>
+<td style="text-align: left;">数值（<span class="math inline">\(184\)</span> 条）</td>
+</tr>
+<tr>
+<td style="text-align: left;">在 <span class="math inline">\(\lambda&gt;1.5\)</span> 够吗？</td>
+<td style="text-align: left;"><strong>本库没有稳定谱可测</strong>：<span class="math inline">\(190\)</span> 条里 <span class="math inline">\(3\)</span> 条稳定</td>
+<td style="text-align: left;">数据的天花板</td>
+</tr>
+<tr>
+<td style="text-align: left;">不稳定谱上的 <span class="math inline">\(1.5\times\)</span> 说明什么？</td>
+<td style="text-align: left;">那种谱不可实现；不能当窗口段的修正</td>
+<td style="text-align: left;">边界</td>
+</tr>
+<tr>
+<td style="text-align: left;">窗口（<span class="math inline">\(\lambda=2\)</span>–<span class="math inline">\(5\)</span>）的标签？</td>
+<td style="text-align: left;">仍是”AD 内”，不能升级为”已验证”</td>
+<td style="text-align: left;">判定</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 这条把 Zd003 的窗口标定得更实：<span class="math inline">\(\lambda&lt;1.5\)</span> 的支撑是硬的（<span class="math inline">\(\lesssim3\%\)</span>）；窗口段既没有稳定材料（Zd003／Zd015）也没有稳定谱（本篇），两层缺口是同一件事的两面。</p>
+<hr />
+<h2 id="边界">§5 边界</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(\mu^*\)</span> 固定 <span class="math inline">\(0.1\)</span></strong>：两式同用，<span class="math inline">\(\mu^*\)</span> 的口径差不进比较；<span class="math inline">\(\mu^*\)</span> 的绝对标定另有 <span class="math inline">\(20\%\)</span>–<span class="math inline">\(40\%\)</span> 的不确定（Zd002 边界）。 1′. <strong>基线 <span class="math inline">\(R_{\rm Debye}\)</span> 只依赖 <span class="math inline">\(\lambda\)</span></strong>：在 <span class="math inline">\(\omega_{\log}=150\)</span>–<span class="math inline">\(900\ \mathrm K\)</span> 四点上给同一组 <span class="math inline">\(1.40/1.28/1.20/1.17/1.17\)</span>（<span class="math inline">\(\lambda=0.5\)</span>–<span class="math inline">\(1.5\)</span>），与 <span class="math inline">\(\omega\)</span> 无关（<code>notes/2026-11-23_验证_前20材料.md</code> §3）；故基线可写成单变量 <span class="math inline">\(c(\lambda)\)</span>。</li>
+<li><strong>求解器只在 Debye 基线上定标</strong>：绝对精度靠”BCS 极限 <span class="math inline">\(+1.6\%\)</span> + Debye 剖面被基线吸收”两条；不声称绝对 <span class="math inline">\(T_c\)</span> 准到 <span class="math inline">\(10\%\)</span>。</li>
+<li><strong><span class="math inline">\(T\ge0.5\ \mathrm K\)</span></strong>：更低的 <span class="math inline">\(T_c\)</span> 只有上界；<span class="math inline">\(T_c^{\rm AD}&lt;1\ \mathrm K\)</span> 不进统计。</li>
+<li><strong><span class="math inline">\(32\)</span> 条矩不一致</strong>（占稳定谱 <span class="math inline">\(6\%\)</span>）未进干净样本：库的 <span class="math inline">\(\lambda\)</span> 与数组的归一在这批上仍对不齐，原因未查清。</li>
+<li><strong><span class="math inline">\(1.5\times\)</span> 的样本</strong>是含不稳定谱的 <span class="math inline">\(18\)</span> 条：方向可记，数值不可当窗口段的修正。</li>
+</ol>
+<hr />
+<h2 id="复跑">复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero261117</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/eliashberg_clean.py     <span class="co"># 干净样本，约 8 分钟</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/eliashberg_stats.py     <span class="co"># 全谱统计与 Debye 基线</span></span></code></pre></div>
+<p><strong>核对数</strong>：<span class="math inline">\(1058\to626\to539\to499\to184\)</span>；谱形效应中位 <span class="math inline">\(0.999\)</span>、四分位 <span class="math inline">\([0.975,1.018]\)</span>；<span class="math inline">\(\lambda&gt;1.5\)</span> 的 <span class="math inline">\(190\)</span> 条里稳定 <span class="math inline">\(3\)</span> 条；BCS 自检 <span class="math inline">\(+1.6\%\)</span>。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">§1 方程</td>
+<td style="text-align: left;">线性化 Eliashberg</td>
+<td style="text-align: left;">定理（标准形式）</td>
+<td style="text-align: left;">Zb072 §11.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§1 基线</td>
+<td style="text-align: left;">Debye 剖面 <span class="math inline">\(1.27/1.17/1.29\)</span>；BCS 自检 <span class="math inline">\(+1.6\%\)</span></td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§2 表</td>
+<td style="text-align: left;">样本的四步筛</td>
+<td style="text-align: left;">数据</td>
+<td style="text-align: left;"><code>eliashberg_clean.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">§3 表</td>
+<td style="text-align: left;">干净样本的谱形效应</td>
+<td style="text-align: left;">数值（<span class="math inline">\(184\)</span> 条）</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4 判定</td>
+<td style="text-align: left;">两矩的适用区与窗口的标签</td>
+<td style="text-align: left;">数值＋数据天花板</td>
+<td style="text-align: left;">§2–§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5 边界</td>
+<td style="text-align: left;">五条</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zd022,
+  title  = {两矩够不够：全谱 Eliashberg 对 Allen–Dynes 的检验},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zd022},
+  url    = {https://sdoygb.github.io/Zero/Zd022/}
+}</pre></div><div class="nav"><a href="../Zd021/">← Zd021</a><a href="../Zd023/">Zd023 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

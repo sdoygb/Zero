@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb003 · 层与词层：四层指标、词与闭合、维数字典</title>
+<meta name="description" content="层与词层：四层指标、词与闭合、维数字典">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb003 · 层与词层：四层指标、词与闭合、维数字典</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（构造篇）</td></tr><tr><th>前置</th><td>Zb001（公理、零＝$\ker L$、场＝零和超平面）、Zb002（力的正交分解、约束力）</td></tr><tr><th>登记日期</th><td>2026-10-30</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇立三件基础对象，后面每一块都要用：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{四层}:\ \mathrm{L0}\ \text{公理与重数};\ \mathrm{L1}\ \text{词（只增）};\ \mathrm{L1}&#39;\ \text{闭合类};\ \mathrm{L2}\ \text{演化};\ \text{读出面}\ \mathrm{R}\ \text{不是层};\\
+&amp;\textbf{词与闭合}:\ \text{闭合}\iff d_w=0\ (\text{每点入出相等});\\
+&amp;\textbf{维数字典}:\ D=m-1;\qquad \text{闭合}=\text{运动的计数读法}\iff m=4 .
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>七条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>零和恒等式（命题 2.2）</strong>：任何词的散度逐分量求和为零。</li>
+<li><strong>闭合判据（命题 2.3）</strong>：词闭合 ⟺ 散度为零 ⟺ 它是若干闭合圈之和。</li>
+<li><strong>闭合词的计数（定理 3.1／3.2／推论 3.3）</strong>：<span class="math inline">\(|\mathcal W_{2m}|=\binom{2m}m\)</span>；首达数 <span class="math inline">\(f(m)=2\,\mathrm{Catalan}(m-1)\)</span>；且 <span class="math inline">\(v_2(f(m))=\operatorname{popcount}(m)\)</span>——一个可枚举验证的数论性质。</li>
+<li><strong>类数的 Burnside 公式（定理 3.5）</strong>：<span class="math inline">\(K(L)=\frac1L\sum_{d\mid L/2}\varphi(d)\binom{L/d}{L/(2d)}\)</span>，给 <span class="math inline">\(1,2,4,10,26,80,246\)</span>（<span class="math inline">\(L=2\ldots14\)</span>，与枚举逐项相同）。参与比 <span class="math inline">\(q_L\)</span> 是精确有理数（<span class="math inline">\(q_4=\frac59\)</span>、<span class="math inline">\(q_6=\frac7{25}\)</span>……），且 <span class="math inline">\(\frac1K\le q_L\le\frac L{N_L}\le\frac3{10}\)</span>（<span class="math inline">\(L\ge6\)</span>）。镜像改变参与比：<span class="math inline">\(q&#39;_L=q_L\iff L\le4\)</span>。</li>
+<li><strong>维数字典（定理 4.2）</strong>：给定三条计数条件，空间维数唯一地是 <span class="math inline">\(D=m-1\)</span>。</li>
+<li><strong>输出的可数性（定理 5.2）</strong>：本库能给出的数值输出至多可数，故逐点取值的连续函数不在其中。</li>
+<li><strong>通道数的确定（定理 4.4）</strong>：若把”闭合回路的自由度＝运动的自由度”作为计数读法，则 <span class="math inline">\(m=4\)</span>，于是 <span class="math inline">\(D=3\)</span>、局部舞台为 <span class="math inline">\(K_4\)</span>。</li>
+</ol>
+<p><strong>边界</strong>：本篇<strong>不给</strong>词长 <span class="math inline">\(L\)</span> 的取值。<span class="math inline">\(L\)</span> 由读出要求给出，那需要另一套对象（窗口与峰位），不在本篇范围。</p>
+<hr />
+<h2 id="四层结构与层纪律">§1 四层结构与层纪律</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（四层）.</strong> 全框架分四层，另有读出面：</p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">层</th>
+<th style="text-align: left;">名称</th>
+<th style="text-align: left;">对象</th>
+<th style="text-align: center;">有自身更新律？</th>
+<th style="text-align: center;">是物理世界？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{L0}\)</span></td>
+<td style="text-align: left;">底层</td>
+<td style="text-align: left;">公理条款；非负整数重数；局域补偿移动</td>
+<td style="text-align: center;"><strong>无</strong></td>
+<td style="text-align: center;">✗</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{L1}\)</span></td>
+<td style="text-align: left;">历史层</td>
+<td style="text-align: left;">精确词；循环次序；双覆盖 <span class="math inline">\(\mathbb Z_2\)</span></td>
+<td style="text-align: center;"><strong>无</strong>（只增、不可逆）</td>
+<td style="text-align: center;">✗</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{L1}&#39;\)</span></td>
+<td style="text-align: left;">闭合类层</td>
+<td style="text-align: left;">闭合类；计数测度；记录与读出</td>
+<td style="text-align: center;"><strong>无</strong></td>
+<td style="text-align: center;">✗</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{L2}\)</span></td>
+<td style="text-align: left;">演化层</td>
+<td style="text-align: left;">活动层：滑动窗、随机步、终端吸收、重播种、容量饱和</td>
+<td style="text-align: center;"><strong>有</strong></td>
+<td style="text-align: center;">✅</td>
+</tr>
+</tbody>
+</table>
+<p>读出面 <span class="math inline">\(\mathrm R\)</span> 是<strong>导出记号集</strong>：它由四个记号组成（测度 <span class="math inline">\(\pi\)</span>、权重 <span class="math inline">\(\omega\)</span>、层高 <span class="math inline">\(K\)</span>、模流 <span class="math inline">\(\sigma_t\)</span>），每个记号都定义为<strong>某一层上</strong>的量，并在记号表里标明所属层。</p>
+<blockquote>
+<p><strong>纪律 1.2（四条，判读规则）.</strong></p>
+</blockquote>
+<ol type="1">
+<li><strong>比较前对齐层</strong>：同一个词在不同层指不同的对象；跨层直接比较没有意义。</li>
+<li><strong>只有 <span class="math inline">\(\mathrm{L2}\)</span> 有更新律</strong>：<span class="math inline">\(\mathrm{L0}\)</span>／<span class="math inline">\(\mathrm{L1}\)</span>／<span class="math inline">\(\mathrm{L1}&#39;\)</span> 的对象不含时间参数，它们的”变化”是 <span class="math inline">\(\mathrm{L2}\)</span> 在写它们。</li>
+<li><strong>只增不可逆</strong>：<span class="math inline">\(\mathrm{L1}\)</span> 的记录只追加；“抹掉记录”属于换层，不是层内操作。</li>
+<li><strong>读出面标层</strong>：<span class="math inline">\(\mathrm R\)</span> 上每个符号都要写明它取自哪一层；读数的含义由那一层的对象定义。</li>
+</ol>
+<hr />
+<h2 id="词与闭合">§2 词与闭合</h2>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（运动与词）.</strong> 一次运动＝沿舞台 <span class="math inline">\(\Gamma=(V,E)\)</span> 的一条有向边走一步。步的序列构成<strong>词</strong> <span class="math inline">\(w=(e_1,\dots,e_n)\)</span>，其中<strong>相邻两步首尾相接</strong>：<span class="math inline">\(e_k\)</span> 的终点是 <span class="math inline">\(e_{k+1}\)</span> 的起点（故词是从 <span class="math inline">\(e_1\)</span> 的起点到 <span class="math inline">\(e_n\)</span> 的终点的一条<strong>轨道</strong>）。词的<strong>散度</strong>逐顶点定义为</p>
+</blockquote>
+<p><span class="math display">\[
+d_w(v):=\#\{\text{进入 }v\}-\#\{\text{离开 }v\}.
+\tag{2.1}
+\]</span></p>
+<blockquote>
+<p id="prop-2-2"><strong>命题 2.2（零和恒等式）.</strong> 对任意词 <span class="math inline">\(w\)</span>：<span class="math inline">\(\displaystyle\sum_{v}d_w(v)=0\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 对步数归纳。<span class="math inline">\(n=0\)</span> 时 <span class="math inline">\(d_w\equiv0\)</span>。设 <span class="math inline">\(n\)</span> 步后成立，追加一步 <span class="math inline">\(u\to v\)</span>：<span class="math inline">\(d_{w&#39;}=d_w+e_v-e_u\)</span>，求和得 <span class="math inline">\(\sum_v d_w(v)+1-1=0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-3"><strong>命题 2.3（闭合判据）.</strong> 以下三句等价：(i) 词回到起点；(ii) <span class="math inline">\(d_w\equiv0\)</span>；(iii) 词是若干有向闭合圈之和。</p>
+</blockquote>
+<p><em>证明.</em> (i)<span class="math inline">\(\Rightarrow\)</span>(ii)：回到起点时每一步的离开对应一次进入，逐顶点计数相消。(ii)<span class="math inline">\(\Rightarrow\)</span>(iii)：把词看作有向边的多重集；<span class="math inline">\(d_w\equiv0\)</span> 使每点入度＝出度，故该多重集分解为若干有向圈。(iii)<span class="math inline">\(\Rightarrow\)</span>(i)：散度对边线性可加。每个有向圈在各顶点满足 <span class="math inline">\(d_C(v)=0\)</span>（进出各一次），故圈之和逐点也有 <span class="math inline">\(d_w\equiv0\)</span>；而 <span class="math inline">\(w\)</span> 是首尾相接的轨道（定义 2.1），逐点平衡即终点等于起点。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 闭合的含义是<strong>逐顶点的平衡</strong> <span class="math inline">\(d_w=0\)</span>，并非”看起来绕回来了”。</p>
+<hr />
+<h2 id="闭合词的计数总数首达卷积互逆">§3 闭合词的计数：总数、首达、卷积互逆</h2>
+<p>§2 给了闭合的判据。本节把<strong>有多少条</strong>这样的词数清。</p>
+<blockquote>
+<p id="def-3-0"><strong>定义 3.0（闭合词集）.</strong> 取一步的取值为 <span class="math inline">\(\pm1\)</span>（前进一步／后退一步）。长度 <span class="math inline">\(L\)</span> 的<strong>闭合词</strong>是净荷为零的词，记</p>
+</blockquote>
+<p><span class="math display">\[
+\mathcal W_L:=\{w\in\{\pm1\}^L:\textstyle\sum_iw_i=0\}.
+\tag{3.1}
+\]</span></p>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（计数）.</strong> 对偶数 <span class="math inline">\(L=2m\)</span>，</p>
+</blockquote>
+<p><span class="math display">\[
+|\mathcal W_{2m}|=\binom{2m}{m};
+\tag{3.2}
+\]</span></p>
+<p><span class="math inline">\(L\)</span> 为奇数时 <span class="math inline">\(\mathcal W_L=\varnothing\)</span>。</p>
+<p><em>证明.</em> 净荷为零 <span class="math inline">\(\iff\)</span> 恰有 <span class="math inline">\(m\)</span> 个 <span class="math inline">\(+1\)</span> 与 <span class="math inline">\(m\)</span> 个 <span class="math inline">\(-1\)</span>；从 <span class="math inline">\(2m\)</span> 个位置里选 <span class="math inline">\(m\)</span> 个放 <span class="math inline">\(+1\)</span>，故 <span class="math inline">\(\binom{2m}m\)</span>。奇数长度无法均分，故空。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>精确值</strong>：<span class="math inline">\(L=2,4,6,8,10,12\)</span> 给 <span class="math inline">\(2,6,20,70,252,924\)</span>。</p>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（首达计数）.</strong> 记 <span class="math inline">\(b(2m)=|\mathcal W_{2m}|\)</span>，<span class="math inline">\(f(m)\)</span> 为<strong>首次</strong>在时刻 <span class="math inline">\(2m\)</span> 返回零的词数（中途不回到零）。则</p>
+</blockquote>
+<p><span class="math display">\[
+\text{(a)}\ b(2m)=\sum_{k=1}^{m}f(k)\,b(2m-2k);\qquad
+\text{(b)}\ f(m)=\frac2m\binom{2m-2}{m-1}=2\,\mathrm{Catalan}(m-1);\qquad
+\text{(c)}\ 2^{v_2(f(m))}\ \big\|\ f(m),\quad v_2(f(m))=\operatorname{popcount}(m).
+\tag{3.3}
+\]</span></p>
+<p><em>证明.</em> <strong>(a)</strong> 每条闭合词有<strong>唯一</strong>的首次返回时刻 <span class="math inline">\(2k\)</span>；在该处切开，前段是首达词（<span class="math inline">\(f(k)\)</span> 种）、后段是任意的闭合词（<span class="math inline">\(b(2m-2k)\)</span> 种）。分解是双射。<strong>(b)</strong> 由取反 <span class="math inline">\(w\mapsto-w\)</span>，首达词成对出现（首步 <span class="math inline">\(+1\)</span> 与 <span class="math inline">\(-1\)</span> 等势），故数首步 <span class="math inline">\(+1\)</span> 的再乘 <span class="math inline">\(2\)</span>；去掉首末两步后，中间是长度 <span class="math inline">\(2m-2\)</span> 的非负 Dyck 路径，其数目为 <span class="math inline">\(\mathrm{Catalan}(m-1)\)</span>。<strong>(c)</strong> 用 Catalan 数的二进赋值公式 <span class="math inline">\(v_2(\mathrm{Catalan}(n))=\operatorname{popcount}(n+1)-1\)</span>，代入 (b) 得 <span class="math inline">\(v_2(f(m))=1+[\operatorname{popcount}(m)-1]=\operatorname{popcount}(m)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（枚举对照）.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(m\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(3\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(4\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(5\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(6\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(f(m)\)</span> 枚举</td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(28\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(84\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(2\,\mathrm{Catalan}(m-1)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(28\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(84\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(v_2(f(m))\)</span> 与 <span class="math inline">\(\operatorname{popcount}(m)\)</span> 在 <span class="math inline">\(m=1,\dots,12\)</span> 上逐项相同。</p>
+<blockquote>
+<p id="cor-3-3"><strong>推论 3.3（卷积互逆）.</strong> 记 <span class="math inline">\(B(x)=\sum_{m\ge0}b(2m)x^m\)</span>、<span class="math inline">\(F(x)=\sum_{m\ge1}f(m)x^m\)</span>，则</p>
+</blockquote>
+<p><span class="math display">\[
+\frac1{B(x)}=1-F(x)\iff B(x)=\frac1{1-F(x)} .
+\tag{3.4}
+\]</span></p>
+<p><em>证明.</em> 把 (a) 对 <span class="math inline">\(m\ge1\)</span> 求和：<span class="math inline">\(B-1=F\cdot B\)</span>，两边除以 <span class="math inline">\(B\)</span> 即得。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（这一节给什么）.</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">结论</th>
+<th style="text-align: left;">用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(|\mathcal W_{2m}|=\binom{2m}m\)</span></td>
+<td style="text-align: left;">闭合词的<strong>总数</strong>（Zb047 §4 的层权重分母就是它）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(f(m)=2\,\mathrm{Catalan}(m-1)\)</span></td>
+<td style="text-align: left;"><strong>首达</strong>计数——“第一次回到零”的路径数</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(v_2(f(m))=\operatorname{popcount}(m)\)</span></td>
+<td style="text-align: left;">一个<strong>数论</strong>性质：首达数恰被 <span class="math inline">\(2^{\operatorname{popcount}(m)}\)</span> 整除</td>
+</tr>
+<tr>
+<td style="text-align: left;">卷积互逆</td>
+<td style="text-align: left;">总数与首达数互为卷积逆；这是 (a) 的生成函数形式</td>
+</tr>
+</tbody>
+</table>
+<p><strong>(c) 的读法</strong>：<span class="math inline">\(f(m)\equiv2\pmod4\)</span> <strong>当且仅当</strong> <span class="math inline">\(m\)</span> 是 <span class="math inline">\(2\)</span> 的幂；一般地整除它的 <span class="math inline">\(2\)</span> 的幂次正是 <span class="math inline">\(m\)</span> 的二进制里 <span class="math inline">\(1\)</span> 的个数。这是本库里少见的<strong>数论性质</strong>，且完全可枚举验证。</p>
+<hr />
+<h2 id="循环平移下的类数一个-burnside-计数">§3.5 循环平移下的类数：一个 Burnside 计数</h2>
+<p>§3 数的是<strong>词</strong>的条数。本节数<strong>类</strong>——把循环平移后的同一个词算作一个。</p>
+<blockquote>
+<p id="def-3-4"><strong>定义 3.4（类数与参与比）.</strong> 循环群 <span class="math inline">\(\mathbb Z_L\)</span> 作用在 <span class="math inline">\(\mathcal W_L\)</span> 上（平移）。记 <span class="math inline">\(K(L)\)</span> 为<strong>等价类</strong>个数。又记类 <span class="math inline">\(c\)</span> 的大小为 <span class="math inline">\(o_c\)</span>，<strong>参与比</strong></p>
+</blockquote>
+<p><span class="math display">\[
+q_L:=\sum_c\Bigl(\frac{o_c}{N_L}\Bigr)^2,\qquad N_L=|\mathcal W_L|=\binom{L}{L/2}.
+\tag{3.5}
+\]</span></p>
+<blockquote>
+<p id="thm-3-5"><strong>定理 3.5（类数的 Burnside 公式）.</strong> 对偶数 <span class="math inline">\(L\)</span>，</p>
+</blockquote>
+<p><span class="math display">\[
+K(L)=\frac1L\sum_{d\mid L/2}\varphi(d)\binom{L/d}{L/(2d)} .
+\tag{3.6}
+\]</span></p>
+<p><em>证明.</em> 用 Burnside 引理：<span class="math inline">\(K(L)=\frac1L\sum_{k=0}^{L-1}\operatorname{Fix}(\mathrm{rot}_k)\)</span>。设 <span class="math inline">\(g=\gcd(k,L)\)</span>，则 <span class="math inline">\(\mathrm{rot}_k\)</span> 的固定词是周期整除 <span class="math inline">\(g\)</span> 的词；平衡约束要求<strong>周期本身为偶数</strong>——判据是 <span class="math inline">\(g\)</span> 偶，不是 <span class="math inline">\(L/g\)</span> 偶（反例：<span class="math inline">\(L=6\)</span>、<span class="math inline">\(k=2\)</span> 给 <span class="math inline">\(g=2\)</span> 偶而 <span class="math inline">\(L/g=3\)</span> 奇，该旋转确有 <span class="math inline">\(2\)</span> 个不动词）。按 <span class="math inline">\(d=g/2\)</span> 求和即得 (3.6)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（枚举对照）.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(L\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(4\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(6\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(8\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(10\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(12\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(14\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K(L)\)</span> 公式</td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(26\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(80\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(246\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K(L)\)</span> 枚举</td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(26\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(80\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(246\)</span></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p id="prop-3-6"><strong>命题 3.6（参与比的精确值）.</strong></p>
+</blockquote>
+<p><span class="math display">\[
+q_2=1,\quad q_4=\frac59,\quad q_6=\frac7{25},\quad q_8=\frac{19}{175},\quad q_{10}=\frac{313}{7938},\quad q_{12}=\frac{683}{53361}.
+\tag{3.7}
+\]</span></p>
+<p><em>证明（数值）.</em> 按 (3.5) 逐类枚举计算，六项均为精确有理数。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（自算）</strong>：六项与上面逐位相同。</p>
+<blockquote>
+<p id="prop-3-7"><strong>命题 3.7（参与比的两个界）.</strong></p>
+</blockquote>
+<p><span class="math display">\[
+\frac1{K(L)}\le q_L\le\frac{L}{N_L}\le\frac3{10}\qquad(L\ge6);
+\tag{3.8}
+\]</span></p>
+<p><strong>三个等号的条件各不相同</strong>：左边等号当且仅当所有类等大；中间不等号由每类大小 <span class="math inline">\(o_c\le L\)</span> 给出，<strong>取等要求每类大小都等于 <span class="math inline">\(L\)</span></strong>——而交错词的最小周期恒为 <span class="math inline">\(2\)</span>、其类大小为 <span class="math inline">\(2\)</span>，故 <span class="math inline">\(L\ge4\)</span> 时中间不等号<strong>严格</strong>（仅 <span class="math inline">\(L=2\)</span> 取等）；最右 <span class="math inline">\(L/N_L\le\tfrac3{10}\)</span> 在 <span class="math inline">\(L\ge6\)</span> 成立，且当且仅当 <span class="math inline">\(L=6\)</span> 时取等（<span class="math inline">\(L/N_6=6/20=\tfrac3{10}\)</span>）。</p>
+<p><em>证明.</em> 左：Cauchy–Schwarz，<span class="math inline">\(\bigl(\sum_c\omega_c\bigr)^2\le K\sum_c\omega_c^2\)</span>。右：<span class="math inline">\(o_c\le L\)</span> 故 <span class="math inline">\(\sum_c o_c^2\le L\sum_c o_c=L\,N_L\)</span>，两边除以 <span class="math inline">\(N_L^2\)</span> 得 <span class="math inline">\(q_L\le L/N_L\)</span>。末一个不等号：<span class="math inline">\(L/N_L\le3/10\iff\binom{L}{L/2}\ge\frac{10L}{3}\)</span>，在 <span class="math inline">\(L=6\)</span> 取等（<span class="math inline">\(20=20\)</span>）且此后单调。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验</strong>：<span class="math inline">\(L=6\)</span> 时 <span class="math inline">\(q_6=\tfrac7{25}=0.28\)</span>、<span class="math inline">\(L/N_6=0.3\)</span>——中间不等号<strong>严格</strong>（<span class="math inline">\(0.28&lt;0.3\)</span>），只有最右取等；<span class="math inline">\(L=12\)</span> 时 <span class="math inline">\(q=0.0128\)</span>、<span class="math inline">\(L/N=0.01299\)</span>，两处都严格。</p>
+<blockquote>
+<p id="prop-3-8"><strong>命题 3.8（镜像改变参与比）.</strong> 把作用群从循环平移换成<strong>二面体</strong>（再加反射），记新的参与比为 <span class="math inline">\(q&#39;_L\)</span>。则</p>
+</blockquote>
+<p><span class="math display">\[
+q&#39;_L=q_L\iff L\le4;\qquad
+q&#39;_6-q_6=\frac9{50},\quad q&#39;_8-q_8=\frac{64}{1225}.
+\tag{3.9}
+\]</span></p>
+<p><em>证明（数值）.</em> 逐项枚举二面体类后按 (3.5) 计算。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（自算）</strong>：<span class="math inline">\(q&#39;_6=23/50\)</span>、<span class="math inline">\(q_6=7/25\)</span> ⟹ 差 <span class="math inline">\(9/50\)</span> ✓；<span class="math inline">\(q&#39;_8=197/1225\)</span>、<span class="math inline">\(q_8=19/175=133/1225\)</span> ⟹ 差 <span class="math inline">\(64/1225\)</span> ✓。</p>
+<p><strong>读法（这三条说明什么）.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">结论</th>
+<th style="text-align: left;">含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K(L)\)</span> 的 Burnside 公式</td>
+<td style="text-align: left;">类的计数有闭式，不必枚举</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(q_L\)</span> 的精确值</td>
+<td style="text-align: left;">参与比是<strong>有理数</strong>，可精确计算</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(q&#39;_L=q_L\iff L\le4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(L\le4\)</span> 上镜像不改变类结构；<span class="math inline">\(L\ge6\)</span> 起改变</td>
+</tr>
+</tbody>
+</table>
+<p><strong>与 Zb007 命题 4.6 的关系（一处必须点明的重复）</strong>：<span class="math inline">\(q_4=5/9\)</span> ——这又是 <span class="math inline">\(5/9\)</span> 的<strong>一个来源</strong>（参与比）。它与”稳态两支 <span class="math inline">\(2:1\)</span>“给的是同一个数，但<strong>对象不同</strong>（一个是参与比、一个是权重平方和）。这正是 Zb007 命题 4.6 所说的”<span class="math inline">\(5/9\)</span> 不是指纹”的又一处实例。</p>
+<hr />
+<h2 id="维数字典">§4 维数字典</h2>
+<blockquote>
+<p id="def-4-1"><strong>定义 4.1（通道数与空间维数）.</strong> 设局部通道数为 <span class="math inline">\(m\)</span>（每点的邻域方向数），空间维数记为 <span class="math inline">\(D\)</span>。三条计数条件：</p>
+</blockquote>
+<p><span class="math display">\[
+\text{(i)}\ \binom m2-(m-1)=\binom D2;\qquad
+\text{(ii)}\ \operatorname{rank}H_Q=m-1=D;\qquad
+\text{(iii)}\ \deg K_m=m-1=D .
+\tag{4.1}
+\]</span></p>
+<ol type="i">
+<li>读作”每条边一个相位、商掉共形冗余后的维数”；<span class="math inline">\(H_Q=\{x:\sum_v x_v=0\}\)</span> 是零和子空间（Zb001 定理 2.2 的对象）。</li>
+</ol>
+<blockquote>
+<p id="thm-4-2"><strong>定理 4.2（维数字典）.</strong> 三条同时成立 ⟺ <span class="math inline">\(D=m-1\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> (iii) 直接给 <span class="math inline">\(D=m-1\)</span>；(ii) 给 <span class="math inline">\(\operatorname{rank}H_Q=m-1\)</span>，与 (iii) 一致。剩 (i)：在 <span class="math inline">\(D=m-1\)</span> 处它是恒等式</p>
+<p><span class="math display">\[
+\binom m2-(m-1)=\frac{m(m-1)}2-(m-1)=\frac{(m-1)(m-2)}2=\binom{m-1}2=\binom D2 .
+\]</span></p>
+<p>反之若 <span class="math inline">\(D\ne m-1\)</span>，(i) 要求 <span class="math inline">\(\binom D2=\binom{m-1}2\)</span>。<strong>这里用到 <span class="math inline">\(D\ge2\)</span></strong>（因 <span class="math inline">\(m\ge3\)</span>，故 <span class="math inline">\(m-1\ge2\)</span>；而 <span class="math inline">\(D&lt;2\)</span> 时 <span class="math inline">\(\binom D2=0\)</span> 只能配 <span class="math inline">\(m\le2\)</span>）。在 <span class="math inline">\(x\ge2\)</span> 上 <span class="math inline">\(f(x)=\binom x2\)</span> 严格递增（<span class="math inline">\(f(x+1)-f(x)=x&gt;0\)</span>），故该方程在 <span class="math inline">\(D\ge2\)</span> 上解唯一，即 <span class="math inline">\(D=m-1\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-4-3"><strong>命题 4.3（完全图上无歧义）.</strong> 在完全图 <span class="math inline">\(K_m\)</span> 上，(ii) 与 (iii) 给同一个数：<span class="math inline">\(\operatorname{rank}H_Q=m-1=\deg K_m\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(K_m\)</span> 每点与其余 <span class="math inline">\(m-1\)</span> 点相邻，故 <span class="math inline">\(\deg K_m=m-1\)</span>；零和子空间的秩为 <span class="math inline">\(|V|-1=m-1\)</span>（Zb001 定理 2.2）。两者相等。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="通道数由闭合运动的计数读法确定">4.1 通道数由”闭合＝运动”的计数读法确定</h3>
+<blockquote>
+<p><strong>结构选择（I）.</strong> “闭合回路的自由度等于运动的自由度”是一条<strong>计数读法</strong>：把公理①在计数上读成 <span class="math inline">\(\dim\ker B=\dim\operatorname{im}B\)</span>（<span class="math inline">\(B\)</span> 为舞台的定向关联矩阵）。它属于<strong>结构选择</strong>——原则上可选另一条读法。</p>
+</blockquote>
+<blockquote>
+<p id="thm-4-4"><strong>定理 4.4（<span class="math inline">\(m=4\)</span>）.</strong> 在上述结构选择下，<span class="math inline">\(K_m\)</span> 的通道数唯一地是 <span class="math inline">\(m=4\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 对 <span class="math inline">\(K_m\)</span>：边数 <span class="math inline">\(\binom m2\)</span>、顶点数 <span class="math inline">\(m\)</span>、关联矩阵行秩 <span class="math inline">\(m-1\)</span>（连通图），故</p>
+<p><span class="math display">\[
+\dim\operatorname{im}B=m-1,\qquad \dim\ker B=\binom m2-(m-1)=\frac{(m-1)(m-2)}2 .
+\]</span></p>
+<p>读法要求两者相等：<span class="math inline">\(\dfrac{(m-1)(m-2)}2=m-1\)</span>。<span class="math inline">\(m\ge2\)</span> 时约去 <span class="math inline">\(m-1\)</span>，得 <span class="math inline">\(\dfrac{m-2}2=1\)</span>，即 <span class="math inline">\(m=4\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-4-5"><strong>推论 4.5.</strong> <span class="math inline">\(m=4\)</span> 时 <span class="math inline">\(D=3\)</span>（定理 4.2），局部舞台为 <span class="math inline">\(K_4\)</span>（4 顶点、度 3、6 边），轴间夹角</p>
+</blockquote>
+<p><span class="math display">\[
+\cos\theta=-\frac13,\qquad \theta=\arccos\!\Big(-\frac13\Big)=109.4712\ldots^\circ .
+\]</span></p>
+<p><em>证明.</em> <span class="math inline">\(D=m-1=3\)</span> 由定理 4.2。夹角：以重心为原点、四条对角线方向为 <span class="math inline">\(\mathbf u_1,\dots,\mathbf u_4\)</span>，由 <span class="math inline">\(K_4\)</span> 的顶点传递性与 <span class="math inline">\(\sum_i\mathbf u_i=0\)</span> 得两两内积为同一常数 <span class="math inline">\(c\)</span>；又 <span class="math inline">\(0=\|\sum_i\mathbf u_i\|^2=4(1+3c)\)</span>（取单位向量），故 <span class="math inline">\(c=-1/3\)</span>，夹角 <span class="math inline">\(\arccos(-1/3)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 两条要分开记账：<strong>(3.1) 的三条计数给 <span class="math inline">\(D=m-1\)</span>，是定理</strong>；<strong>把”闭合＝运动”接上去才把 <span class="math inline">\(m\)</span> 定到 4，那是结构选择（I）</strong>。</p>
+<hr />
+<h2 id="输出的可数性">§5 输出的可数性</h2>
+<p>本节给出一条关于<strong>框架能输出什么</strong>的计数事实。它是后面几块（舞台的局部标度场、度规的动态自由度）为什么落在”输入”一侧的<strong>共同原因</strong>。</p>
+<blockquote>
+<p id="thm-5-1"><strong>定理 5.1（输入是有限的二元组）.</strong> 本库的结构输入只有两样：词长 <span class="math inline">\(L\)</span> 与舞台图 <span class="math inline">\(\Gamma\)</span>。对固定的 <span class="math inline">\((L,\Gamma)\)</span>，词集是有限的（词长固定、字母表为 <span class="math inline">\(\Gamma\)</span> 的边、闭合判据由命题 2.3 给出）。</p>
+</blockquote>
+<p><em>证明.</em> 词是长度 <span class="math inline">\(L\)</span> 的边的序列，取值于有限集；闭合判据是有限个线性约束。故满足条件的词至多 <span class="math inline">\(|\text{边}|^L\)</span> 个，有限。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-5-2"><strong>定理 5.2（输出至多可数）.</strong> 记 <span class="math inline">\(\mathcal O\)</span> 为本库能给出的全部数值输出之集。则</p>
+</blockquote>
+<p><span class="math display">\[
+|\mathcal O|\ \le\ \aleph_0 .
+\tag{5.1}
+\]</span></p>
+<p><em>证明.</em> 由定理 5.1：对每个 <span class="math inline">\((L,\Gamma)\)</span>，输入是有限的二元组，输出取自一个有限集。可取的 <span class="math inline">\(L\)</span> 是自然数，可取的 <span class="math inline">\(\Gamma\)</span> 是有限候选集。故 <span class="math inline">\(\mathcal O\)</span> 是可数个有限集之并，至多可数。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-5-3"><strong>推论 5.3（逐点取值的连续函数不在输出里）.</strong> 若 <span class="math inline">\(f\)</span> 在一个开集上取不可数个值，则 <span class="math inline">\(f\notin\mathcal O\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 由定理 5.2：<span class="math inline">\(\mathcal O\)</span> 可数；而 <span class="math inline">\(f\)</span> 的值域不可数，故 <span class="math inline">\(f\)</span> 不能是 <span class="math inline">\(\mathcal O\)</span> 的元素。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（这条推论管住哪些对象）.</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">对象</th>
+<th style="text-align: left;">需要什么</th>
+<th style="text-align: left;">在输出里吗</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">局部格距场 <span class="math inline">\(a(x)\)</span>（即 lapse，Zb015 命题 3.2）</td>
+<td style="text-align: left;">位置 <span class="math inline">\(x\)</span> 的连续函数</td>
+<td style="text-align: left;">否</td>
+</tr>
+<tr>
+<td style="text-align: left;">外曲率的 TT 部分 <span class="math inline">\(K^{\rm TT}\)</span>（Zb015 §3）</td>
+<td style="text-align: left;">两个位置函数</td>
+<td style="text-align: left;">否</td>
+</tr>
+<tr>
+<td style="text-align: left;">共形因子 <span class="math inline">\(\Omega^2(x)\)</span></td>
+<td style="text-align: left;">位置函数</td>
+<td style="text-align: left;">否</td>
+</tr>
+</tbody>
+</table>
+<p><strong>记账.</strong> 这三项在库里都以<strong>输入</strong>的身份出现（结构选择 I 或具名条件 C）；定理 5.2 给出它们的<strong>共同原因</strong>：不是”还没算出来”，而是输出的基数不够。</p>
+<hr />
+<h2 id="范围">§6 范围</h2>
+<p>本篇不给词长 <span class="math inline">\(L\)</span>。<span class="math inline">\(L\)</span> 的取值由读出要求给出，需要窗口与峰位这一套对象；故 <span class="math inline">\(L\)</span> 在本库是<strong>已登记的取值约束</strong>，其推导属后续篇。</p>
+<hr />
+<h2 id="量纲">§7 量纲</h2>
+<ul>
+<li><span class="math inline">\(m\)</span>、<span class="math inline">\(D\)</span>、<span class="math inline">\(n\)</span>（步数）是无量纲计数；夹角无量纲。</li>
+<li>本篇不引入任何有量纲常数。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 1.1</td>
+<td style="text-align: left;">四层与读出面</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.2</td>
+<td style="text-align: left;">零和恒等式</td>
+<td style="text-align: left;">归纳</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.3</td>
+<td style="text-align: left;">闭合判据三等价</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.2</td>
+<td style="text-align: left;">维数字典 <span class="math inline">\(D=m-1\)</span> 唯一</td>
+<td style="text-align: left;">单调性</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.3</td>
+<td style="text-align: left;">完全图上两条件同值</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.4</td>
+<td style="text-align: left;"><span class="math inline">\(m=4\)</span>（条件于结构选择 I）</td>
+<td style="text-align: left;">§4.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">不给 <span class="math inline">\(L\)</span></td>
+<td style="text-align: left;">§6</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb003,
+  title  = {层与词层：四层指标、词与闭合、维数字典},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb003},
+  url    = {https://sdoygb.github.io/Zero/Zb003/}
+}</pre></div><div class="nav"><a href="../Zb002/">← Zb002</a><a href="../Zb004/">Zb004 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

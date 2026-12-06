@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb026 · 相位与 $2\pi$：单值性、通量量子化、自旋半整数的 $4\pi$ 周期</title>
+<meta name="description" content="相位与 $2\pi$：单值性、通量量子化、自旋半整数的 $4\pi$ 周期">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb026 · 相位与 $2\pi$：单值性、通量量子化、自旋半整数的 $4\pi$ 周期</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb018（态与相位）、Zb020（自旋）、Zb022（复合）</td></tr><tr><th>登记日期</th><td>2026-10-30</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>相位在本库有三处出现，本篇把它们统一到”<span class="math inline">\(2\pi\)</span> 的整数倍”这一条上：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{单值性}:\ \psi\ \text{单值}\iff\oint\nabla\theta\cdot d\ell=2\pi n\ (n\in\mathbb Z);\\
+&amp;\textbf{通量}:\ \partial_\mu\theta=\tfrac q\hbar A_\mu+\cdots\ \Longrightarrow\ \Phi=\frac{2\pi\hbar}{q}\,n=\frac{h}{q}\,n;\\
+&amp;\textbf{半整数}:\ \text{自旋-}\tfrac12\ \text{绕轴转}\ 2\pi\ \text{给}\ -I,\quad 4\pi\ \text{才给}\ +I .
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>三条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>单值性（定理 1.2）</strong>：绕闭合回路一周相位必须整 <span class="math inline">\(2\pi\)</span> 倍。</li>
+<li><strong>通量量子化（定理 2.2）</strong>：单值性把磁通量锁定为 <span class="math inline">\(h/q\)</span> 的整数倍。</li>
+<li><strong><span class="math inline">\(4\pi\)</span> 周期（定理 3.2）</strong>：自旋-<span class="math inline">\(\frac12\)</span> 的旋转群是 <span class="math inline">\(SU(2)\)</span>，其 <span class="math inline">\(2\pi\)</span> 旋转等于 <span class="math inline">\(-I\)</span>，故态向量需要 <span class="math inline">\(4\pi\)</span>。</li>
+</ol>
+<p><strong>一处记账</strong>：“波函数单值”是<strong>结构选择（I）</strong>（也可以取多值、双值表示）；给定它，三条结论都是定理。</p>
+<hr />
+<h2 id="单值性与-2pi">§1 单值性与 <span class="math inline">\(2\pi\)</span></h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（相位分解）.</strong> 把波函数写成</p>
+</blockquote>
+<p><span class="math display">\[
+\psi(x)=\rho(x)\,e^{i\theta(x)},\qquad \rho\ge0,\ \theta\in\mathbb R .
+\tag{1.1}
+\]</span></p>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（单值性 ⟹ 回路积分是 <span class="math inline">\(2\pi\)</span> 整数倍）.</strong> 设 <span class="math inline">\(\psi\)</span> 在区域内单值且处处非零，<span class="math inline">\(\gamma\)</span> 是区域内一条闭合回路，则</p>
+</blockquote>
+<p><span class="math display">\[
+\oint_\gamma\nabla\theta\cdot d\ell=2\pi n,\qquad n\in\mathbb Z .
+\tag{1.2}
+\]</span></p>
+<p><em>证明.</em> 沿 <span class="math inline">\(\gamma\)</span> 走一周回到起点，<span class="math inline">\(\psi\)</span> 的值必须相同：</p>
+<p><span class="math display">\[
+\rho\,e^{i\theta_{\rm end}}=\rho\,e^{i\theta_{\rm start}}\iff e^{i(\theta_{\rm end}-\theta_{\rm start})}=1\iff\theta_{\rm end}-\theta_{\rm start}=2\pi n .
+\]</span></p>
+<p>而 <span class="math inline">\(\theta_{\rm end}-\theta_{\rm start}=\oint_\gamma\nabla\theta\cdot d\ell\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-1-3"><strong>推论 1.3（<span class="math inline">\(2\pi\)</span> 是相位的周期）.</strong> <span class="math inline">\(\psi\)</span> 与 <span class="math inline">\(e^{i\alpha}\psi\)</span> 描述同一物理态；相位只以模 <span class="math inline">\(2\pi\)</span> 的方式进入。</p>
+</blockquote>
+<p><em>证明.</em> 读出比值为 <span class="math inline">\(\operatorname{tr}(\rho P_k)\)</span>（Zb018 定理 2.2），其中 <span class="math inline">\(\rho=\lvert\psi\rangle\langle\psi\rvert\)</span>；乘以相位不改变 <span class="math inline">\(\rho\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="通量量子化">§2 通量量子化</h2>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（相位与规范场）.</strong> 在电磁场中，相位的梯度含规范势：</p>
+</blockquote>
+<p><span class="math display">\[
+\partial_\mu\theta=\frac q\hbar A_\mu+\partial_\mu\chi,
+\tag{2.1}
+\]</span></p>
+<p>其中 <span class="math inline">\(\chi\)</span> 是任意单值函数（规范自由度）。</p>
+<p><strong>这条式子有一个适用区域，必须写</strong>：(2.1) 是<strong>沿粒子的路径</strong>读的，且路径必须落在 <span class="math inline">\(\psi\ne0\)</span>、相位 <span class="math inline">\(\theta\)</span> 单值的地方。两种典型情形——阿哈罗诺夫–玻姆环（电子在螺线管<strong>外</strong>，所围区域内可以有磁通）；超导体深处（超流速度 <span class="math inline">\(\mathbf v_s=0\)</span>，故 <span class="math inline">\(\nabla\theta=\frac q\hbar\mathbf A\)</span>，而穿透层里 <span class="math inline">\(\mathbf v_s\ne0\)</span>、(2.1) 要加一项 <span class="math inline">\(\frac m\hbar\mathbf v_s\)</span>）。若回路穿过相位不单值的区域，(2.1) 的积分不成立。</p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（通量量子化）.</strong> 若 <span class="math inline">\(\psi\)</span> 单值，则穿过回路 <span class="math inline">\(\gamma\)</span> 所围曲面的磁通量满足</p>
+</blockquote>
+<p><span class="math display">\[
+\Phi:=\oint_\gamma A\cdot d\ell=\frac{2\pi\hbar}{q}\,n=\frac{h}{q}\,n .
+\tag{2.2}
+\]</span></p>
+<p><em>证明.</em> 由 (2.1) 沿回路积分：<span class="math inline">\(\oint\nabla\theta\cdot d\ell=\frac q\hbar\oint A\cdot d\ell+\oint\nabla\chi\cdot d\ell\)</span>。第二项为零（<span class="math inline">\(\chi\)</span> 单值）。由定理 1.2，左边 <span class="math inline">\(=2\pi n\)</span>。故 <span class="math inline">\(\frac q\hbar\Phi=2\pi n\)</span>，即 (2.2)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (2.2) 说明”磁通为什么不连续”：它不是动力学约束，而是<strong>相位单值性</strong>的拓扑后果。<span class="math inline">\(2\pi\)</span> 在这里以 <span class="math inline">\(h/q\)</span> 的形式出现。</p>
+<hr />
+<h2 id="自旋半整数与-4pi">§3 自旋半整数与 <span class="math inline">\(4\pi\)</span></h2>
+<blockquote>
+<p id="def-3-1"><strong>定义 3.1（旋转算子）.</strong> 绕单位轴 <span class="math inline">\(\mathbf n\)</span> 转角 <span class="math inline">\(\varphi\)</span> 的旋转算子（自旋-<span class="math inline">\(j\)</span> 表示）：</p>
+</blockquote>
+<p><span class="math display">\[
+R_{\mathbf n}(\varphi)=e^{-i\varphi\,\mathbf n\cdot\mathbf J/\hbar},\qquad \mathbf J=\frac\hbar2\boldsymbol\sigma\ (j=\tfrac12).
+\tag{3.1}
+\]</span></p>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（自旋-<span class="math inline">\(\frac12\)</span> 的 <span class="math inline">\(4\pi\)</span> 周期）.</strong> 对 <span class="math inline">\(j=\frac12\)</span>：</p>
+</blockquote>
+<p><span class="math display">\[
+R_{\mathbf n}(2\pi)=-I,\qquad R_{\mathbf n}(4\pi)=+I .
+\tag{3.2}
+\]</span></p>
+<p><em>证明.</em> 取 <span class="math inline">\(\mathbf n\)</span> 沿 <span class="math inline">\(z\)</span>，<span class="math inline">\(\mathbf n\cdot\boldsymbol\sigma=\sigma_z=\operatorname{diag}(1,-1)\)</span>。则</p>
+<p><span class="math display">\[
+R_z(\varphi)=e^{-i\varphi\sigma_z/2}=\operatorname{diag}\bigl(e^{-i\varphi/2},e^{+i\varphi/2}\bigr).
+\]</span></p>
+<p>代入 <span class="math inline">\(\varphi=2\pi\)</span>：<span class="math inline">\(\operatorname{diag}(e^{-i\pi},e^{i\pi})=\operatorname{diag}(-1,-1)=-I\)</span>；代入 <span class="math inline">\(\varphi=4\pi\)</span>：<span class="math inline">\(\operatorname{diag}(e^{-2\pi i},e^{2\pi i})=I\)</span>。对任意轴同一计算（<span class="math inline">\(\mathbf n\cdot\boldsymbol\sigma\)</span> 的本征值为 <span class="math inline">\(\pm1\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-3-3"><strong>推论 3.3（<span class="math inline">\(2\pi\)</span> 与 <span class="math inline">\(-1\)</span> 的相容性）.</strong> <span class="math inline">\(R(2\pi)=-I\)</span> 与”<span class="math inline">\(2\pi\)</span> 是恒等”并不矛盾：物理态是射线 <span class="math inline">\(\{\lambda\psi\}\)</span>（推论 1.3），而 <span class="math inline">\(-I\)</span> 与 <span class="math inline">\(+I\)</span> 给出<strong>同一条射线</strong>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\lvert\psi\rangle\)</span> 与 <span class="math inline">\(-\lvert\psi\rangle\)</span> 给同一个 <span class="math inline">\(\rho=\lvert\psi\rangle\langle\psi\rvert\)</span>；由 Zb018 定理 2.2，读出比值相同。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 关键区分：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">层</th>
+<th style="text-align: left;">对象</th>
+<th style="text-align: left;"><span class="math inline">\(2\pi\)</span> 旋转的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">向量（旋量）</td>
+<td style="text-align: left;"><span class="math inline">\(\lvert\psi\rangle\in\mathbb C^2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-I\)</span>：变成负号</td>
+</tr>
+<tr>
+<td style="text-align: left;">射线（物理态）</td>
+<td style="text-align: left;"><span class="math inline">\(\rho=\lvert\psi\rangle\langle\psi\rvert\)</span></td>
+<td style="text-align: left;">不变</td>
+</tr>
+<tr>
+<td style="text-align: left;">整数自旋</td>
+<td style="text-align: left;"><span class="math inline">\(\mathbb C^{2j+1}\)</span>，<span class="math inline">\(j\in\mathbb Z\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(+I\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>半整数的 <span class="math inline">\(-1\)</span> 是<strong>表示</strong>的性质（<span class="math inline">\(SU(2)\to SO(3)\)</span> 是二对一），不是物理态的性质。</p>
+<hr />
+<h2 id="三处-2pi-的统一">§4 三处 <span class="math inline">\(2\pi\)</span> 的统一</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">出现处</th>
+<th style="text-align: left;">形式</th>
+<th style="text-align: left;">来源</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">单值性</td>
+<td style="text-align: left;"><span class="math inline">\(\oint\nabla\theta=2\pi n\)</span></td>
+<td style="text-align: left;">波函数单值</td>
+<td style="text-align: left;">定理（条件于 (I)）</td>
+</tr>
+<tr>
+<td style="text-align: left;">通量</td>
+<td style="text-align: left;"><span class="math inline">\(\Phi=(h/q)n\)</span></td>
+<td style="text-align: left;">单值性 + 规范耦合</td>
+<td style="text-align: left;">定理</td>
+</tr>
+<tr>
+<td style="text-align: left;">自旋</td>
+<td style="text-align: left;"><span class="math inline">\(R(2\pi)=-I\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(SU(2)\)</span> 表示</td>
+<td style="text-align: left;">定理</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 三处的 <span class="math inline">\(2\pi\)</span> 都是”绕一圈回来”的拓扑，不是数值巧合：它们都由<strong>闭合回路的单值性</strong>给出。</p>
+<hr />
+<h2 id="量纲">§5 量纲</h2>
+<ul>
+<li><span class="math inline">\(\theta\)</span>：无量纲（弧度）；<span class="math inline">\(\oint\nabla\theta\)</span>：无量纲。</li>
+<li><span class="math inline">\(\Phi\)</span>：磁通；<span class="math inline">\(h/q\)</span>：磁通的量子。</li>
+<li><span class="math inline">\(J\)</span>、<span class="math inline">\(\hbar\)</span>：作用量。本篇不引入新的有量纲常数（<span class="math inline">\(\hbar\)</span> 与 Zb005 的”每步”同源）。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.2</td>
+<td style="text-align: left;">单值性 ⟹ <span class="math inline">\(2\pi n\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 1.3</td>
+<td style="text-align: left;">相位只以模 <span class="math inline">\(2\pi\)</span> 进入</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;">通量量子化 <span class="math inline">\(h/q\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.2</td>
+<td style="text-align: left;"><span class="math inline">\(R(2\pi)=-I\)</span>，<span class="math inline">\(R(4\pi)=I\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 3.3</td>
+<td style="text-align: left;">射线层面的相容性</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb026,
+  title  = {相位与 $2\pi$：单值性、通量量子化、自旋半整数的 $4\pi$ 周期},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb026},
+  url    = {https://sdoygb.github.io/Zero/Zb026/}
+}</pre></div><div class="nav"><a href="../Zb025/">← Zb025</a><a href="../Zb027/">Zb027 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

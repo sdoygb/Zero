@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc072 · 强关联的可算性：成本账、记录截断与误差</title>
+<meta name="description" content="强关联的可算性：成本账、记录截断与误差">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc072 · 强关联的可算性：成本账、记录截断与误差</h1><hr />
+<h2 id="结论七条">§0 结论（七条）</h2>
+<ol type="1">
+<li><strong>三档缩减都是多项式/常数因子</strong>（§1）：自旋（单态 CSF）<span class="math inline">\(2.3\)</span>–<span class="math inline">\(4.8\)</span> 倍、记录种子选择 <span class="math inline">\(7.3\)</span> 倍（N<span class="math inline">\(_2\)</span> <span class="math inline">\(R=3.0\)</span>）、记录内块构建 <span class="math inline">\(O(s^2)\)</span> 而非 <span class="math inline">\(O(N_r^2)\)</span>；合起来约 <span class="math inline">\(20\)</span>–<span class="math inline">\(35\)</span> 倍——<strong>乘在指数外面</strong>。</li>
+<li><strong>指数墙在记录数</strong>（Zc067 §4）：每轨道 <span class="math inline">\(\ln\approx0.8\)</span>（记录）、<span class="math inline">\(\approx1.07\)</span>（行列式），且依赖 <span class="math inline">\(U\)</span>；库内定理不消除它。</li>
+<li><strong>记录截断的成本-误差</strong>（测量 2.1，oracle 选记录）：<span class="math inline">\(N_2\)</span> <span class="math inline">\(R=3.0\)</span> 上 <span class="math inline">\(m=3\)</span>（<span class="math inline">\(32\)</span> 个行列式）给 <span class="math inline">\(0.31\)</span> mHa；<span class="math inline">\(R=2.0\)</span> 上 <span class="math inline">\(m=50\)</span>（<span class="math inline">\(373\)</span> 个）给 <span class="math inline">\(1.78\)</span> mHa——相对全 FCI 的 <span class="math inline">\(14400\)</span> 个是 <span class="math inline">\(450\times\)</span> / <span class="math inline">\(39\times\)</span> 缩减。</li>
+<li><strong>二阶估计是误差的下界</strong>（测量 2.1）：<span class="math inline">\(|E_2|\)</span> 恒小于真误差，真误差 <span class="math inline">\(/|E_2|\in[1.05,1.43]\)</span>（对角版）、<span class="math inline">\([1.00,1.43]\)</span>（块版），故经验误差条取 <span class="math inline">\(1.5|E_2|\)</span> 覆盖全部测量点。</li>
+<li><strong>块分辨分母不改善</strong>（测量 2.2）：把对角分母换成记录的精确块（Zc069 定理 2.1），<span class="math inline">\(|E_2|\)</span> 与对角版差 <span class="math inline">\(&lt;10\%\)</span>——瓶颈不在分母近似，在二阶截断本身。</li>
+<li><strong>盲选可行，误差条失效</strong>（测量 2.3）：SCF 种子 ＋ 按块分辨 <span class="math inline">\(|\delta E_r|\)</span> 最大者增长（不读 FCI 权重）给 <span class="math inline">\(R=3.0\)</span> 上 <span class="math inline">\(32\)</span> 个行列式到 <span class="math inline">\(0.307\)</span> mHa（与 oracle 的 <span class="math inline">\(0.309\)</span> 几乎相同）；但真误差<span class="math inline">\(/|E_2|\)</span> 到 <span class="math inline">\(7.3\)</span>，<span class="math inline">\(1.5|E_2|\)</span> 不覆盖——变分态把对外耦合用掉了。</li>
+<li><strong>口径审计</strong>（测量 3.1）：引擎拼的 <span class="math inline">\(H\)</span> 与 pyscf 的 <span class="math inline">\(\sigma\)</span> 差一个逐行列式符号相似（谱逐位相同、矩阵元最大差 <span class="math inline">\(0.082256\)</span>）；任何「引擎给向量、pyscf 给 <span class="math inline">\(\sigma\)</span>」的混合计算失效——能量方差出现负值即其症状。</li>
+</ol>
+<hr />
+<h2 id="成本账">§1 成本账</h2>
+<blockquote>
+<p><strong>表 1.1（维数）.</strong> 单态 CSF 维数 <span class="math inline">\(\sum_{(n_d,s)}\binom{L}{n_d}\binom{L-n_d}{s}\dim_0(s)\)</span>，<span class="math inline">\(\dim_0(s)=\binom{s}{s/2}-\binom{s}{s/2-1}\)</span>。</p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">体系</th>
+<th style="text-align: right;"><span class="math inline">\(L\)</span></th>
+<th style="text-align: right;">行列式（<span class="math inline">\(S_z=0\)</span>）</th>
+<th style="text-align: right;">单态 CSF</th>
+<th style="text-align: right;">比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O/STO-3G</td>
+<td style="text-align: right;"><span class="math inline">\(7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(441\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(196\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.25\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">N<span class="math inline">\(_2\)</span>/STO-3G</td>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(14400\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4950\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.91\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O/3-21G</td>
+<td style="text-align: right;"><span class="math inline">\(13\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1656369\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(429429\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.86\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O/cc-pVDZ</td>
+<td style="text-align: right;"><span class="math inline">\(24\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.81\times10^9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.76\times10^8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.80\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Hubbard <span class="math inline">\(L=6/8/10/12\)</span></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><span class="math inline">\(400/4900/63504/853776\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(175/1764/19404/226512\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.3\)</span>–<span class="math inline">\(3.8\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：自旋缩减是<strong>线性增长的对数因子</strong>（<span class="math inline">\(2.3\to4.8\)</span>），不是指数缩减。</p>
+<blockquote>
+<p><strong>表 1.2（三档缩减）</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">缩减</th>
+<th style="text-align: left;">来源</th>
+<th style="text-align: right;">因子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">单态 CSF（只算 <span class="math inline">\(S=0\)</span>）</td>
+<td style="text-align: left;">表 1.1</td>
+<td style="text-align: right;"><span class="math inline">\(2.3\)</span>–<span class="math inline">\(4.8\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">记录种子（只留承载记录的记录）</td>
+<td style="text-align: left;">Zc067 表 1</td>
+<td style="text-align: right;"><span class="math inline">\(7.3\)</span>（N<span class="math inline">\(_2\)</span> <span class="math inline">\(R=3.0\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">块内构建（自旋模型）</td>
+<td style="text-align: left;">Zc069 定理 2.1</td>
+<td style="text-align: right;"><span class="math inline">\(O(N_r^2)\to O(s^2)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">合起来</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: right;"><span class="math inline">\(\sim20\)</span>–<span class="math inline">\(35\)</span>（常数外因子）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定 1.3</strong>：这三档都乘在指数外面；要「像其他体系一样」必须有受控截断，把「近似」变成「带误差条的近似」。</p>
+<hr />
+<h2 id="记录截断与误差">§2 记录截断与误差</h2>
+<h3 id="口径">§2.1 口径</h3>
+<blockquote>
+<p><strong>口径 2.0.</strong> 取前 <span class="math inline">\(m\)</span> 个记录的行列式集 <span class="math inline">\(V\)</span>；<span class="math inline">\(v=|\psi\rangle|_V\)</span> 归一（oracle 版）或 <span class="math inline">\(V\)</span> 内变分基态（盲选版）；<span class="math inline">\(E_V=\langle v|H|v\rangle\)</span>；真误差 <span class="math inline">\(=E_V-E_{\rm FCI}\)</span>；误差估计 <span class="math display">\[E_2=\sum_{D\notin V}\frac{|\langle D|H|v\rangle|^2}{E_V-E_D},\]</span> 块分辨版把分母换成记录的精确块 <span class="math inline">\(H_{rr}\)</span>：<span class="math inline">\(\delta E_r=w_r^T(E_V-H_{rr})^{-1}w_r\)</span>，<span class="math inline">\(w_r=(Hv)|_r\)</span>。</p>
+</blockquote>
+<h3 id="oracle-选记录成本-误差与误差条">§2.2 oracle 选记录（成本-误差与误差条）</h3>
+<blockquote>
+<p id="meas-2-1"><strong>测量 2.1（N<span class="math inline">\(_2\)</span>/STO-3G；<span class="math inline">\(E_{\rm FCI}\)</span>：<span class="math inline">\(R=3.0\)</span> 为 <span class="math inline">\(-107.438491\)</span>、<span class="math inline">\(R=2.0\)</span> 为 <span class="math inline">\(-107.455156\)</span>）</strong></p>
+</blockquote>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(R\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(m\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\lvert V\rvert\)</span></th>
+<th style="text-align: right;">真误差（mHa）</th>
+<th style="text-align: right;"><span class="math inline">\(E_2\)</span>（对角，mHa）</th>
+<th style="text-align: right;"><span class="math inline">\(E_2\)</span>（块，mHa）</th>
+<th style="text-align: right;">真<span class="math inline">\(/|E_2|\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.496\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.340\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.312\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.12\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(32\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.309\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.244\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.255\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.27\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(116\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.137\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.122\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.121\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.12\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(288\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.021\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.020\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.020\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.05\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(104.4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-93.6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-92.2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.12\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(32\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(38.3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-27.6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-29.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.39\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(130\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(18.2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-15.6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-15.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.17\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(166\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12.7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-12.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-11.9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.06\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(50\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(373\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.78\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.58\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.57\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.13\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>： - 成本：<span class="math inline">\(R=3.0\)</span> 用 <span class="math inline">\(32\)</span> 个行列式到 <span class="math inline">\(0.31\)</span> mHa（全 FCI <span class="math inline">\(14400\)</span>，<span class="math inline">\(450\times\)</span>）；<span class="math inline">\(R=2.0\)</span> 用 <span class="math inline">\(373\)</span> 个到 <span class="math inline">\(1.78\)</span> mHa（<span class="math inline">\(39\times\)</span>）。 - 误差条：<span class="math inline">\(|E_2|\)</span> 是真误差的<strong>下界</strong>，真误差<span class="math inline">\(/|E_2|\in[1.05,1.43]\)</span>，故 <span class="math inline">\(1.5|E_2|\)</span> 覆盖全部点（保守因子 <span class="math inline">\(1.5\)</span>）。 - 分母：块分辨与对角差 <span class="math inline">\(&lt;10\%\)</span>——<strong>分母不是瓶颈</strong>。</p>
+<h3 id="盲选去-oracle">§2.3 盲选（去 oracle）</h3>
+<blockquote>
+<p><strong>口径 2.1.</strong> 种子＝SCF 的舞台基占据（<span class="math inline">\(&gt;1.5\)</span> 双占、<span class="math inline">\(0.5\)</span>–<span class="math inline">\(1.5\)</span> 单占）对应的记录；每步：<span class="math inline">\(V\)</span> 内对角化 → 全场一次 <span class="math inline">\(\sigma\)</span> → 对每个 <span class="math inline">\(V\)</span> 外记录算块分辨 <span class="math inline">\(\delta E_r\)</span> → 取 <span class="math inline">\(|\delta E_r|\)</span> 最大者加入。全程不读 FCI 权重。</p>
+</blockquote>
+<blockquote>
+<p id="meas-2-3"><strong>测量 2.3（同一体系）</strong></p>
+</blockquote>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(R\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(m\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\lvert V\rvert\)</span></th>
+<th style="text-align: right;">真误差（mHa）</th>
+<th style="text-align: right;"><span class="math inline">\(E_2\)</span>（mHa）</th>
+<th style="text-align: right;">真<span class="math inline">\(/|E_2|\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.355\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.314\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.03\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(26\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.900\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.256\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.51\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(32\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.307\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.168\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.83\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(72\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.184\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.086\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.13\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(144\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.102\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.033\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.08\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(288\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.011\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.009\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.19\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(90.9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-77.8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.17\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(26\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(66.3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-15.6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.26\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(46\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(59.2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-12.6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.71\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(72\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(23.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-6.97\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.38\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(172\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(14.4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3.85\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.74\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(252\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.72\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.04\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.52\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(30\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(356\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.56\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7.26\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(50\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(452\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.41\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.41\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.82\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>： - 选择器合格：<span class="math inline">\(R=3.0\)</span> 上 <span class="math inline">\(32\)</span> 个行列式到 <span class="math inline">\(0.307\)</span> mHa，与 oracle 的 <span class="math inline">\(0.309\)</span> 几乎相同；<span class="math inline">\(R=2.0\)</span> 上 <span class="math inline">\(452\)</span> 个到 <span class="math inline">\(2.41\)</span>（oracle 同规模 <span class="math inline">\(1.78\)</span>，盲选稍差）。 - 误差条<strong>在盲选口径下失效</strong>：真误差<span class="math inline">\(/|E_2|\)</span> 从 <span class="math inline">\(1.0\)</span> 到 <span class="math inline">\(7.3\)</span>，<span class="math inline">\(1.5|E_2|\)</span> 不覆盖。</p>
+<p><strong>为什么</strong>（判据 2.2）：oracle 用<strong>FCI 限制到 <span class="math inline">\(V\)</span></strong> 的向量——它保留了 FCI 在 <span class="math inline">\(V\)</span> 上的分量，对外耦合没有被压低；盲选用 <strong><span class="math inline">\(V\)</span> 内变分基态</strong>——关联已在 <span class="math inline">\(V\)</span> 内用掉，对外耦合被压低，<span class="math inline">\(|E_2|\)</span> 只占真误差的 <span class="math inline">\(1/7\)</span>–<span class="math inline">\(1\)</span>。<strong>同一条 <span class="math inline">\(E_2\)</span> 公式在两个不同的态上是两个数</strong>：先写清 <span class="math inline">\(v\)</span> 是哪一个态，再谈误差条。</p>
+<hr />
+<h2 id="口径审计两个-h-家族的符号相似">§3 口径审计：两个 <span class="math inline">\(H\)</span> 家族的符号相似</h2>
+<h3 id="测量">§3.1 测量</h3>
+<blockquote>
+<p id="meas-3-1"><strong>测量 3.1（N<span class="math inline">\(_2\)</span> <span class="math inline">\(R=3.0\)</span>，原子记录的 <span class="math inline">\(20\)</span> 个行列式）</strong></p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: left;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\lvert H_{\rm eng}-H_{\rm py}\rvert_{\max}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.082256=2\times0.041119\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">交换元 <span class="math inline">\(H_{\rm eng}[4,5]\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-0.041119\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">交换元 <span class="math inline">\(H_{\rm py}[4,5]\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(+0.041119\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">非零元数</td>
+<td style="text-align: left;"><span class="math inline">\(200\)</span> / <span class="math inline">\(200\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">谱</td>
+<td style="text-align: left;">逐位相同</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定 3.2</strong>：两矩阵的关系是 <span class="math inline">\(H_{\rm eng}=D\,H_{\rm py}\,D\)</span>，<span class="math inline">\(D\)</span> 为逐行列式的 <span class="math inline">\(\pm1\)</span>（在枚举顺序下呈 <span class="math inline">\((-1)^{i+j}\)</span> 棋盘状，那是枚举顺序的副产物）。这样的相似变换保谱、不保向量。</p>
+<p><strong>后果</strong>（判定 3.3）：只用引擎谱或只用 pyscf 的能量不受影响；「引擎给本征向量、pyscf 给 <span class="math inline">\(\sigma\)</span>」的混合计算失效——能量方差出现负值（<span class="math inline">\(-46\)</span>）即其症状：<span class="math inline">\(\|Hv\|^2&lt;e_v^2\)</span>，对厄米算符任何归一化 <span class="math inline">\(v\)</span> 都有 <span class="math inline">\(\langle H^2\rangle-\langle H\rangle^2\ge0\)</span>，负值即两算符不同源的标志。</p>
+<p><strong>受影响</strong>：§2.3 的 <span class="math inline">\(E_2\)</span> 列、能量方差诊断。<strong>不受影响</strong>：§2.2（纯 pyscf）、Zc069 的 <span class="math inline">\(t\)</span> 核验（取绝对值）。</p>
+<p><strong>修法</strong>（未实现，三选一）：单一口径（<span class="math inline">\(V\)</span> 内也用 pyscf <span class="math inline">\(\sigma\)</span>）、符号矩阵 <span class="math inline">\(D\)</span>、或修引擎位约定。</p>
+<hr />
+<h2 id="判定可算性的边界">§4 判定：可算性的边界</h2>
+<ol type="1">
+<li><strong>「全算」不成立</strong>：三档缩减乘在指数外（表 1.2），指数墙在记录数（Zc067 §4）。现有定理不消除它。</li>
+<li><strong>「受控截断」成立</strong>（测量 2.1）：<span class="math inline">\(32\)</span>–<span class="math inline">\(373\)</span> 个行列式带 <span class="math inline">\(0.3\)</span>–<span class="math inline">\(1.8\)</span> mHa 误差，误差条 <span class="math inline">\(1.5|E_2|\)</span> 在 oracle 口径下覆盖全部点。</li>
+<li><strong>盲选可用、误差条待定</strong>（测量 2.3）：选择器给出与 oracle 同量级的成本-误差；误差条在盲选口径下失效，需要重定（经验因子 <span class="math inline">\(\sim8\)</span>）或换诊断量（能量方差——但受 §3 口径问题影响，待修）。</li>
+<li><strong>开放项</strong>（背靠 Zc067 定理 2.1、Zc069 定理 7.1）：记录数的界、盲选口径下的可靠误差条。</li>
+</ol>
+<hr />
+<h2 id="记账">§5 记账</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">三档缩减维数</td>
+<td style="text-align: left;"><strong>导出（组合计数）</strong></td>
+<td style="text-align: left;">表 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">记录截断的 <span class="math inline">\(E_V\)</span>、<span class="math inline">\(E_2\)</span></td>
+<td style="text-align: left;"><strong>测量</strong></td>
+<td style="text-align: left;"><code>src/certified_trunc.py</code>、<code>src/certified_trunc_block.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">盲选</td>
+<td style="text-align: left;"><strong>测量</strong></td>
+<td style="text-align: left;"><code>src/blind_select.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">选择规则、截断口径</td>
+<td style="text-align: left;"><strong>定义（I）</strong></td>
+<td style="text-align: left;">口径 2.0、2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">引擎/pyscf 对比</td>
+<td style="text-align: left;"><strong>测量（审计）</strong></td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">FCI 值</td>
+<td style="text-align: left;"><strong>外部判据</strong></td>
+<td style="text-align: left;">pyscf</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(m\)</span> 的选择在两处不同</strong>：§2.2 用 FCI 权重（oracle），§2.3 用块分辨 <span class="math inline">\(\delta E_r\)</span>（盲选）；两表不可直接比较列。</li>
+<li><strong>误差条是经验的</strong>：<span class="math inline">\(1.5|E_2|\)</span> 只在 <span class="math inline">\(9\)</span> 个 oracle 测量点上成立；盲选口径下不成立（<span class="math inline">\(1.0\)</span>–<span class="math inline">\(7.3\)</span>）。</li>
+<li><strong>块分辨分母不改善</strong>：与对角差 <span class="math inline">\(&lt;10\%\)</span>，说明瓶颈在二阶截断本身，不在分母。</li>
+<li><strong>口径审计只做了一个记录块</strong>：<span class="math inline">\(D\)</span> 的内在形式（掩码的函数或枚举的函数）未判；修复未实现。</li>
+<li><strong>只两体系、一个基组</strong>（N<span class="math inline">\(_2\)</span>/STO-3G）；H<span class="math inline">\(_2\)</span>O 等未跑截断曲线。</li>
+</ol>
+<hr />
+<h2 id="自检">§7 自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">条目</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">表 1.1</td>
+<td style="text-align: left;">三档缩减</td>
+<td style="text-align: left;">导出/测量</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">测量 2.1</td>
+<td style="text-align: left;">oracle 成本-误差</td>
+<td style="text-align: left;">测量</td>
+<td style="text-align: left;"><code>src/certified_trunc.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">测量 2.3</td>
+<td style="text-align: left;">盲选成本-误差</td>
+<td style="text-align: left;">测量</td>
+<td style="text-align: left;"><code>src/blind_select.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">判定 3.2</td>
+<td style="text-align: left;">符号相似</td>
+<td style="text-align: left;">测量＋判定</td>
+<td style="text-align: left;">§3</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="复跑">§8 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/Downloads/Zero261114</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="va">PYTHONPATH</span><span class="op">=</span>/tmp/pyscf-lib <span class="ex">python3</span> src/certified_trunc.py        <span class="co"># 测量 2.1 对角版</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="va">PYTHONPATH</span><span class="op">=</span>/tmp/pyscf-lib <span class="ex">python3</span> src/certified_trunc_block.py  <span class="co"># 测量 2.1 块分辨版</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="va">PYTHONPATH</span><span class="op">=</span>/tmp/pyscf-lib <span class="ex">python3</span> src/blind_select.py           <span class="co"># 测量 2.3 盲选</span></span></code></pre></div>
+<ul>
+<li>数据：<code>data/certified_trunc.json</code>、<code>data/certified_trunc_block.json</code>、<code>data/blind_select.json</code></li>
+<li>对照：Zc067（地板与记录数）、Zc069（自旋模型、<span class="math inline">\(t\)</span>、<span class="math inline">\(\rho\)</span>）</li>
+</ul>
+<p><strong>一句话</strong>：三档缩减（<span class="math inline">\(2.3\)</span>–<span class="math inline">\(4.8\)</span>、<span class="math inline">\(7.3\)</span>、<span class="math inline">\(O(s^2)\)</span>）都乘在指数外；记录截断把 <span class="math inline">\(14400\)</span> 压到 <span class="math inline">\(32\)</span>–<span class="math inline">\(373\)</span> 个行列式而保持 <span class="math inline">\(0.3\)</span>–<span class="math inline">\(1.8\)</span> mHa；误差条 <span class="math inline">\(1.5|E_2|\)</span> 只在 oracle 口径成立，盲选口径下失效——这是「可算」与「可证」之间的缺口。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc072,
+  title  = {强关联的可算性：成本账、记录截断与误差},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc072},
+  url    = {https://sdoygb.github.io/Zero/Zc072/}
+}</pre></div><div class="nav"><a href="../Zc069/">← Zc069</a><a href="../Zc073/">Zc073 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

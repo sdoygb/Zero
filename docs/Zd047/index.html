@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zd047 · 3DSC 前瞻验证：35 式、top-10 中 1/5、高 $T_c$ 端 0</title>
+<meta name="description" content="3DSC 前瞻验证：35 式、top-10 中 1/5、高 $T_c$ 端 0">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zd047 · 3DSC 前瞻验证：35 式、top-10 中 1/5、高 $T_c$ 端 0</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（核查篇）</td></tr><tr><th>前置</th><td>Zd044（3DSC 覆盖）、Zd046（端到端跑）、Zb072 §11（$T_c$）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zd047_3dsc_validation.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zd047_3dsc_validation.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-04</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>把 3DSC 的实测 <span class="math inline">\(T_c\)</span>（<span class="math inline">\(5773\)</span> 条）按组成与本库的 JARVIS 表匹配，得到 <span class="math inline">\(54\)</span> 对、<span class="math inline">\(35\)</span> 个唯一式；按 Zd046 的库存排序（完整 AD，<span class="math inline">\(r=1.17\)</span>）做前瞻验证。三条结果：</p>
+<ol type="1">
+<li><strong>匹配集的高 <span class="math inline">\(T_c\)</span> 端到 <span class="math inline">\(35.8\ \mathrm K\)</span></strong>：唯一式里 <span class="math inline">\(T_c^{\rm meas}\ge10\ \mathrm K\)</span> 的 <span class="math inline">\(5\)</span> 个（<span class="math inline">\(\mathrm{B_2Mg}\)</span>、<span class="math inline">\(\mathrm{CMo}\)</span>、<span class="math inline">\(\mathrm{CNb}\)</span>、<span class="math inline">\(\mathrm{NNb}\)</span>、<span class="math inline">\(\mathrm{NbRu_3}\)</span>），<span class="math inline">\(\ge20\ \mathrm K\)</span> 的 <span class="math inline">\(1\)</span> 个（<span class="math inline">\(\mathrm{B_2Mg}\)</span>），<span class="math inline">\(\ge40\ \mathrm K\)</span> 的 <span class="math inline">\(0\)</span> 个。3DSC 的 <span class="math inline">\(356\)</span> 条 <span class="math inline">\(\ge40\ \mathrm K\)</span> 全在匹配集外。</li>
+<li><strong>top-<span class="math inline">\(k\)</span></strong>：top-10 命中 <span class="math inline">\(1/5\)</span>（<span class="math inline">\(\mathrm{B_2Mg}\)</span>；精确率 <span class="math inline">\(0.100\)</span>、召回 <span class="math inline">\(0.200\)</span>）；top-50 命中 <span class="math inline">\(3/5\)</span>（<span class="math inline">\(\mathrm{B_2Mg}\)</span>、<span class="math inline">\(\mathrm{CNb}\)</span>、<span class="math inline">\(\mathrm{NNb}\)</span>；精确率 <span class="math inline">\(0.060\)</span>、召回 <span class="math inline">\(0.600\)</span>）。<span class="math inline">\(\mathrm{NbRu_3}\)</span> 排 <span class="math inline">\(154\)</span>、<span class="math inline">\(\mathrm{CMo}\)</span> 排 <span class="math inline">\(905\)</span>。</li>
+<li><strong>比值与假阳性</strong>：<span class="math inline">\(\mathrm{Tc_{db}}/\mathrm{Tc_{meas}}\)</span> 中位 <span class="math inline">\(1.275\)</span>、<span class="math inline">\([0.5,2]\)</span> 占 <span class="math inline">\(0.500\)</span>；<span class="math inline">\(\mathrm{Tc_{tab}}/\mathrm{Tc_{meas}}\)</span> 中位 <span class="math inline">\(1.234\)</span>、占 <span class="math inline">\(0.522\)</span>；Zero 链的 <span class="math inline">\(\mathrm{Tc_{zero}}/\mathrm{Tc_{meas}}\)</span> 中位 <span class="math inline">\(0.814\)</span>、占 <span class="math inline">\(0.475\)</span>。假阳性最明显的是 <span class="math inline">\(\mathrm{NZr}\)</span>：排 <span class="math inline">\(6\)</span>（算 <span class="math inline">\(29.18\)</span>）、3DSC 实测 <span class="math inline">\(9.85\)</span>；<span class="math inline">\(\mathrm{OTi}\)</span> 排 <span class="math inline">\(79\)</span>（<span class="math inline">\(12.23\)</span> vs <span class="math inline">\(0.80\)</span>）、<span class="math inline">\(\mathrm{CrV}\)</span> 排 <span class="math inline">\(261\)</span>（<span class="math inline">\(5.60\)</span> vs <span class="math inline">\(0.10\)</span>）。</li>
+</ol>
+<p><strong>一条判定</strong>：3DSC 的前瞻结果与 JARVIS 的 74 对（Zd046）同向但更差——top-10 <span class="math inline">\(1/5\)</span>、top-50 <span class="math inline">\(3/5\)</span>；匹配集最高 <span class="math inline">\(35.8\ \mathrm K\)</span>，<span class="math inline">\(\ge40\ \mathrm K\)</span> 的实测条目全在库存外。<strong>「<span class="math inline">\(\ge40\ \mathrm K\)</span> 的声子候选」在 3DSC 里没有一条能与本库对上</strong>；筛查的高 <span class="math inline">\(T_c\)</span> 端仍是 Zd044 的空集。</p>
+<hr />
+<h2 id="匹配口径">§1 匹配口径</h2>
+<p><strong>3DSC</strong>：<code>3dsc_{train,val,test}.csv</code> 合并 <span class="math inline">\(5773\)</span> 条，<span class="math inline">\(T_c\)</span> 取每条的值；按组成串（元素字母序、计量比一位小数）归一，同一式取中位。JARVIS 表按同样归一匹配，得 <span class="math inline">\(54\)</span> 对（同式多结构会重复）、<span class="math inline">\(35\)</span> 个唯一式。</p>
+<p><strong>排序</strong>：JARVIS 的 <span class="math inline">\(T_c\)</span> 用完整 AD（<span class="math inline">\(\mu^*\)</span> 用表值，<span class="math inline">\(r=1.17\)</span>），与 Zd046 同口径；对每个唯一式取最高排名（最好结构）。</p>
+<p><strong>样本的偏置</strong>：能匹配上的 <span class="math inline">\(35\)</span> 式都是简单二元／三元（<span class="math inline">\(\mathrm{B_2Mg}\)</span>、<span class="math inline">\(\mathrm{NZr}\)</span>、<span class="math inline">\(\mathrm{CNb}\)</span>、<span class="math inline">\(\mathrm{OTi}\)</span>…）；3DSC 的铜氧化物（<span class="math inline">\(\mathrm{Ba_2Ca_2Cu_3Hg_{0.85}Re_{0.15}O_8}\)</span> 等）没有对应的 JARVIS 声子行。所以这 <span class="math inline">\(35\)</span> 式不是 3DSC 的随机样本，而是「两库都有」的子集。</p>
+<hr />
+<h2 id="top-k">§2 top-<span class="math inline">\(k\)</span></h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(k\)</span></th>
+<th style="text-align: right;">命中</th>
+<th style="text-align: right;">精确率</th>
+<th style="text-align: right;">召回</th>
+<th style="text-align: left;">命中的式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.200\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.200\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{B_2Mg}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.100\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.200\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{B_2Mg}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.050\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.200\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{B_2Mg}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(50\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.060\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.600\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{B_2Mg}\)</span>、<span class="math inline">\(\mathrm{CNb}\)</span>、<span class="math inline">\(\mathrm{NNb}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(100\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.030\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.600\)</span></td>
+<td style="text-align: left;">同上</td>
+</tr>
+</tbody>
+</table>
+<p><strong>5 个 <span class="math inline">\(\ge10\ \mathrm K\)</span> 式的名次</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">式</th>
+<th style="text-align: right;">3DSC 实测 (K)</th>
+<th style="text-align: right;">名次</th>
+<th style="text-align: right;">算 <span class="math inline">\(T_c^{\rm high}\)</span> (K)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{B_2Mg}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(35.80\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(30.36\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{NbRu_3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(13.50\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(154\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.95\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{NNb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(13.30\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(32\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(18.23\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{CMo}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(13.10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(905\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.00\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{CNb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(11.60\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(40\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(17.09\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（三条）.</strong></p>
+<ol type="1">
+<li><strong>top-10 只有 <span class="math inline">\(\mathrm{B_2Mg}\)</span></strong>：与 Zd046 的 JARVIS 74 对一致（top-10 <span class="math inline">\(1/13\)</span>）；3DSC 的 5 个阳性里 top-10 只中 1 个。</li>
+<li><strong>top-50 进 <span class="math inline">\(\mathrm{CNb}\)</span>、<span class="math inline">\(\mathrm{NNb}\)</span></strong>：两条都是高 <span class="math inline">\(\omega\)</span>（<span class="math inline">\(285\)</span>、<span class="math inline">\(446\ \mathrm K\)</span>）＋中等 <span class="math inline">\(\lambda\)</span>（<span class="math inline">\(0.88\)</span>、<span class="math inline">\(0.23\)</span>）；<span class="math inline">\(\mathrm{CNb}\)</span> 的算值 <span class="math inline">\(17.09\)</span>、实测 <span class="math inline">\(11.60\)</span>（比 <span class="math inline">\(1.47\)</span>），<span class="math inline">\(\mathrm{NNb}\)</span> 的算值 <span class="math inline">\(18.23\)</span>、实测 <span class="math inline">\(13.30\)</span>（比 <span class="math inline">\(1.37\)</span>）。</li>
+<li><strong><span class="math inline">\(\mathrm{CMo}\)</span> 排 <span class="math inline">\(905\)</span></strong>：算 <span class="math inline">\(T_c\)</span> 为 <span class="math inline">\(0\)</span>（<span class="math inline">\(\lambda=0.34\)</span>、<span class="math inline">\(\omega=402\ \mathrm K\)</span> 的 AD 给 <span class="math inline">\(0\)</span>），实测 <span class="math inline">\(13.10\)</span>。这是低 <span class="math inline">\(\lambda\)</span>／高 <span class="math inline">\(\omega\)</span> 端的又一个漏项。</li>
+</ol>
+<hr />
+<h2 id="比值与假阳性">§3 比值与假阳性</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">口径</th>
+<th style="text-align: right;"><span class="math inline">\(n\)</span></th>
+<th style="text-align: right;">中位（算/实测）</th>
+<th style="text-align: right;"><span class="math inline">\([0.5,2]\)</span></th>
+<th style="text-align: right;"><span class="math inline">\([0.25,4]\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{Tc_{db}}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(46\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.275\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.500\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.761\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{Tc_{tab}}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(46\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.234\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.522\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.739\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{Tc_{zero}}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(40\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.814\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.475\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.575\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>假阳性（算高、实测低）</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">式</th>
+<th style="text-align: right;">实测 (K)</th>
+<th style="text-align: right;">算 <span class="math inline">\(\mathrm{Tc_{db}}\)</span> (K)</th>
+<th style="text-align: right;">名次</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{NZr}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.85\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(29.18\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{OTi}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.80\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12.23\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(79\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{CrV}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.60\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(261\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{MoV}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.11\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(325\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（三条）.</strong></p>
+<ol type="1">
+<li><strong><span class="math inline">\(\mathrm{NZr}\)</span> 是 top-10 的假阳性</strong>：算 <span class="math inline">\(29.18\)</span>、实测 <span class="math inline">\(9.85\)</span>（比 <span class="math inline">\(2.96\)</span>），在 Zd046 的 JARVIS 表里也是「<span class="math inline">\(29.5\)</span> vs <span class="math inline">\(9.85\)</span>」的同一坏条目。协议第 1 段的输入三查（金属性、虚频、单相）就是为这类条目设的。</li>
+<li><strong><span class="math inline">\(\mathrm{OTi}\)</span>／<span class="math inline">\(\mathrm{CrV}\)</span>／<span class="math inline">\(\mathrm{MoV}\)</span> 是「算得高、实测近零」</strong>：<span class="math inline">\(\mathrm{OTi}\)</span> 的 <span class="math inline">\(\lambda=0.92\)</span>、<span class="math inline">\(\omega=192\ \mathrm K\)</span> 给 <span class="math inline">\(12.2\)</span>，实测 <span class="math inline">\(0.8\)</span>；<span class="math inline">\(\mathrm{CrV}\)</span> 的 <span class="math inline">\(\lambda=0.55\)</span>、<span class="math inline">\(\omega=276\ \mathrm K\)</span> 给 <span class="math inline">\(5.6\)</span>，实测 <span class="math inline">\(0.1\)</span>。这类不是强耦合外推问题，是「这个结构在实验里不是那个相」或「<span class="math inline">\(\lambda\)</span> 高估」。</li>
+<li><strong>比值口径</strong>：上表是「算/实测」；2026-11-23 记录的 <code>db3dsc_check</code> 统计是「实测/算」（<span class="math inline">\(0.857\)</span>／<span class="math inline">\(0.815\)</span>），两者互为倒数；<span class="math inline">\([0.5,2]\)</span> 的比例不受方向影响（<span class="math inline">\(0.500\)</span> vs <span class="math inline">\(0.500\)</span>）。</li>
+</ol>
+<hr />
+<h2 id="判定">§4 判定</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">问题</th>
+<th style="text-align: left;">3DSC 的数</th>
+<th style="text-align: left;">读法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">匹配集最大实测？</td>
+<td style="text-align: left;"><span class="math inline">\(35.80\ \mathrm K\)</span>（<span class="math inline">\(\mathrm{B_2Mg}\)</span>）</td>
+<td style="text-align: left;">与 JARVIS 表 <span class="math inline">\(38.55\)</span> 同量级</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\ge40\ \mathrm K\)</span> 的匹配？</td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;">3DSC 的 <span class="math inline">\(356\)</span> 条全在库存外</td>
+</tr>
+<tr>
+<td style="text-align: left;">top-10 命中？</td>
+<td style="text-align: left;"><span class="math inline">\(1/5\)</span>（<span class="math inline">\(\mathrm{B_2Mg}\)</span>）</td>
+<td style="text-align: left;">精确率 <span class="math inline">\(0.100\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">top-50 命中？</td>
+<td style="text-align: left;"><span class="math inline">\(3/5\)</span></td>
+<td style="text-align: left;">精确率 <span class="math inline">\(0.060\)</span>、召回 <span class="math inline">\(0.600\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">假阳性？</td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{NZr}\)</span> 排 <span class="math inline">\(6\)</span>（<span class="math inline">\(29.18\)</span> vs <span class="math inline">\(9.85\)</span>）</td>
+<td style="text-align: left;">输入三查必要</td>
+</tr>
+<tr>
+<td style="text-align: left;">比值的 <span class="math inline">\([0.5,2]\)</span>？</td>
+<td style="text-align: left;"><span class="math inline">\(0.500\)</span>–<span class="math inline">\(0.522\)</span></td>
+<td style="text-align: left;">单点不可信，报带</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定</strong>：3DSC 的前瞻验证与 Zd046 的 JARVIS 前瞻同向——<strong>top-10 只中 <span class="math inline">\(\mathrm{B_2Mg}\)</span>，top-50 中 <span class="math inline">\(3/5\)</span>，<span class="math inline">\(\ge40\ \mathrm K\)</span> 的实测条目没有一条能与本库对上</strong>。筛查的高 <span class="math inline">\(T_c\)</span> 端在 3DSC 上同样是空集；这一结果支持 Zd044／045 的覆盖表，不支持「声子分支能筛高温超导」。</p>
+<hr />
+<h2 id="边界">§5 边界</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(35\)</span> 式是两库的交集</strong>：3DSC 的铜氧化物、铁基大多没有 JARVIS 声子行；匹配集是简单二元／三元，不是随机样本。</li>
+<li><strong>式级匹配</strong>：同一式多结构会重复（<span class="math inline">\(54\)</span> 对／<span class="math inline">\(35\)</span> 式）；名次取最好结构；换结构会动名次。</li>
+<li><strong>3DSC 的 <span class="math inline">\(T_c\)</span> 取式中位</strong>：同一式多条实测取中位（与 <code>db3dsc_check.py</code> 一致）；中位会平滑掉分布。</li>
+<li><strong>比值用库的 <span class="math inline">\(\mathrm{Tc_{db}}\)</span>／<span class="math inline">\(\mathrm{Tc_{tab}}\)</span></strong>：不是完整 AD；完整 AD 的 74 对统计在 Zd046（中位 <span class="math inline">\(1.135\)</span>／<span class="math inline">\(1.165\)</span>）。</li>
+<li><strong><span class="math inline">\(\mathrm{NZr}\)</span> 的坏条目</strong>：JARVIS 表与 3DSC 各有一条「<span class="math inline">\(29.5\)</span> vs <span class="math inline">\(9.85\)</span>」；本篇用它做假阳性例子，不代表全部 <span class="math inline">\(\mathrm{NZr}\)</span> 结构都坏。</li>
+<li><strong>3DSC 的 <span class="math inline">\(\ge40\ \mathrm K\)</span> 条数</strong>：<span class="math inline">\(356\)</span>（Zd044 的计数，含掺杂与同族多条）；匹配集外是「没有对应的 JARVIS 行」，不是「这些材料不存在」。</li>
+</ol>
+<hr />
+<h2 id="复跑">复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zd047_3dsc_validation.py</span></code></pre></div>
+<p><strong>核对数</strong>：<span class="math inline">\(54\)</span> 对／<span class="math inline">\(35\)</span> 式；实测 max <span class="math inline">\(35.80\ \mathrm K\)</span>；<span class="math inline">\(\ge10\)</span> 的 <span class="math inline">\(5\)</span> 式；top-10 <span class="math inline">\(1/5\)</span>、top-50 <span class="math inline">\(3/5\)</span>；<span class="math inline">\(\mathrm{Tc_{db}}/\mathrm{Tc_{meas}}\)</span> 中位 <span class="math inline">\(1.275\)</span>、<span class="math inline">\([0.5,2]\)</span> <span class="math inline">\(0.500\)</span>；<span class="math inline">\(\ge40\ \mathrm K\)</span> 匹配 <span class="math inline">\(0\)</span>。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">§1 口径</td>
+<td style="text-align: left;"><span class="math inline">\(54\)</span> 对／<span class="math inline">\(35\)</span> 式、式级匹配</td>
+<td style="text-align: left;">数据</td>
+<td style="text-align: left;">脚本、<code>db3dsc_check.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">§2 表</td>
+<td style="text-align: left;">top-<span class="math inline">\(k\)</span> 与名次</td>
+<td style="text-align: left;">数据</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3 表</td>
+<td style="text-align: left;">比值与假阳性</td>
+<td style="text-align: left;">数据</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4 表</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§1–§3、Zd044／046／045</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5 边界</td>
+<td style="text-align: left;">六条</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zd047,
+  title  = {3DSC 前瞻验证：35 式、top-10 中 1/5、高 $T_c$ 端 0},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zd047},
+  url    = {https://sdoygb.github.io/Zero/Zd047/}
+}</pre></div><div class="nav"><a href="../Zd046/">← Zd046</a><a href="../Zd048/">Zd048 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb046 · 慢模与重标度：Schur 补、二阶小量、以及快模对慢模的有效作用</title>
+<meta name="description" content="慢模与重标度：Schur 补、二阶小量、以及快模对慢模的有效作用">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb046 · 慢模与重标度：Schur 补、二阶小量、以及快模对慢模的有效作用</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb004（守恒与流）、Zb008（差分能量二次型）、Zb044（选择律）、Zb045（层间闭环）</td></tr><tr><th>登记日期</th><td>2026-10-30</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把”消去快模、留下慢模”写成一次<strong>分块消元</strong>，并算清修正的阶：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{Schur 补}:\ \begin{pmatrix}A&amp;B\\C&amp;D\end{pmatrix}\ \Longrightarrow\ S=A-BD^{-1}C;\\
+&amp;\textbf{无耦合}:\ B=0\ \text{或}\ C=0\ \Longrightarrow\ S=A;\\
+&amp;\textbf{重标度}:\ B=\varepsilon B_0,\ C=\varepsilon C_0\ \Longrightarrow\ S=A-\varepsilon^2B_0D^{-1}C_0 .
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>三条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>消元定理（定理 1.2）</strong>：<span class="math inline">\(D\)</span> 可逆时，慢变量满足 <span class="math inline">\(S\,x_s=b_s-BD^{-1}b_f\)</span>——快模被”积掉”。</li>
+<li><strong>行列式因子化（命题 2.1）</strong>：<span class="math inline">\(\det M=\det D\cdot\det S\)</span>，给出”慢模 ↔︎ 一个行列式因子”的精确对应。</li>
+<li><strong>二阶小量（定理 3.2）</strong>：耦合为 <span class="math inline">\(\varepsilon\)</span> 时，快模对慢模的修正是 <span class="math inline">\(O(\varepsilon^2)\)</span>——<strong>这就是”重标度”的定量内容</strong>。</li>
+</ol>
+<p><strong>一处记账</strong>：「把系统分成快慢两块」是<strong>结构选择（I）</strong>；给定分块，三条都是定理。§4 另给出舞台导纳的<strong>保谱重标度不动点</strong>（数值）：<span class="math inline">\(\mathrm{CV}^*\approx0.49\)</span>，与初值无关。</p>
+<hr />
+<h2 id="分块与消元">§1 分块与消元</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（分块系统）.</strong> 把线性系统写成</p>
+</blockquote>
+<p><span class="math display">\[
+\begin{pmatrix}A&amp;B\\C&amp;D\end{pmatrix}\begin{pmatrix}x_s\\x_f\end{pmatrix}=\begin{pmatrix}b_s\\b_f\end{pmatrix},
+\tag{1.1}
+\]</span></p>
+<p>其中 <span class="math inline">\(x_s\)</span> 是慢变量（<span class="math inline">\(\dim m\)</span>）、<span class="math inline">\(x_f\)</span> 是快变量（<span class="math inline">\(\dim n\)</span>），<span class="math inline">\(A\in M_m\)</span>、<span class="math inline">\(D\in M_n\)</span>。</p>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（Schur 补消元）.</strong> 若 <span class="math inline">\(D\)</span> 可逆，则 (1.1) 等价于</p>
+</blockquote>
+<p><span class="math display">\[
+\bigl(A-BD^{-1}C\bigr)x_s=b_s-BD^{-1}b_f,\qquad x_f=D^{-1}\bigl(b_f-Cx_s\bigr).
+\tag{1.2}
+\]</span></p>
+<p><em>证明.</em> 第二行 <span class="math inline">\(Cx_s+Dx_f=b_f\)</span> 解出 <span class="math inline">\(x_f=D^{-1}(b_f-Cx_s)\)</span>（用到 <span class="math inline">\(D\)</span> 可逆）。代入第一行：</p>
+<p><span class="math display">\[
+Ax_s+B\bigl(D^{-1}(b_f-Cx_s)\bigr)=b_s\iff (A-BD^{-1}C)x_s=b_s-BD^{-1}b_f .
+\]</span></p>
+<p><span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="def-1-3"><strong>定义 1.3（Schur 补）.</strong> 记</p>
+</blockquote>
+<p><span class="math display">\[
+S:=A-BD^{-1}C .
+\tag{1.3}
+\]</span></p>
+<blockquote>
+<p id="prop-1-4"><strong>命题 1.4（无耦合时 <span class="math inline">\(S=A\)</span>）.</strong> 若 <span class="math inline">\(B=0\)</span> 或 <span class="math inline">\(C=0\)</span>，则 <span class="math inline">\(S=A\)</span>：快模对慢模<strong>没有</strong>有效作用。</p>
+</blockquote>
+<p><em>证明.</em> 代入 (1.3)：<span class="math inline">\(BD^{-1}C=0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (1.2) 说明两件事：<strong>慢变量满足一个只含慢变量的方程</strong>（有效方程），而快变量<strong>跟随</strong>慢变量（<span class="math inline">\(x_f\)</span> 由 <span class="math inline">\(x_s\)</span> 决定）。“消去快模”不是丢掉，是把它解出来代回。</p>
+<hr />
+<h2 id="行列式因子化与谱">§2 行列式因子化与谱</h2>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（行列式因子化）.</strong> 若 <span class="math inline">\(D\)</span> 可逆，则</p>
+</blockquote>
+<p><span class="math display">\[
+\det\begin{pmatrix}A&amp;B\\C&amp;D\end{pmatrix}=\det D\cdot\det S .
+\tag{2.1}
+\]</span></p>
+<p><em>证明.</em> 用分块三角分解：</p>
+<p><span class="math display">\[
+\begin{pmatrix}A&amp;B\\C&amp;D\end{pmatrix}
+=\begin{pmatrix}I&amp;BD^{-1}\\0&amp;I\end{pmatrix}\begin{pmatrix}S&amp;0\\C&amp;D\end{pmatrix}.
+\]</span></p>
+<p>右侧第一个因子行列式为 <span class="math inline">\(1\)</span>；第二个因子按分块下三角，行列式 <span class="math inline">\(=\det S\cdot\det D\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-2"><strong>推论 2.2（一个因子只属于慢模）.</strong> 由 (2.1)，整体的行列式分解为”快块”与”慢块”两个因子；慢块的因子恰是 <span class="math inline">\(\det S\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 由 (2.1) 直接读出。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (2.1) 是”快慢分离”的精确形式：<strong>慢模的行为完全由 <span class="math inline">\(S\)</span> 决定</strong>（在行列式层面），快模由 <span class="math inline">\(D\)</span> 决定。这与 Zb044 的直和分解是同一思路的推广（那里 <span class="math inline">\(S=A\)</span>、<span class="math inline">\(B=C=0\)</span>）。</p>
+<hr />
+<h2 id="重标度修正的阶">§3 重标度：修正的阶</h2>
+<blockquote>
+<p id="def-3-1"><strong>定义 3.1（弱耦合）.</strong> 设 <span class="math inline">\(B=\varepsilon B_0\)</span>、<span class="math inline">\(C=\varepsilon C_0\)</span>，其中 <span class="math inline">\(\varepsilon\)</span> 是无量纲小量、<span class="math inline">\(B_0,C_0\)</span> 为 <span class="math inline">\(O(1)\)</span>。</p>
+</blockquote>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（二阶小量）.</strong> 在定义 3.1 下，</p>
+</blockquote>
+<p><span class="math display">\[
+S=A-\varepsilon^2\,B_0D^{-1}C_0 .
+\tag{3.1}
+\]</span></p>
+<p>即：<strong>快模对慢模的修正从 <span class="math inline">\(O(\varepsilon^2)\)</span> 开始</strong>，一阶项为零。</p>
+<p><em>证明.</em> 把 <span class="math inline">\(B=\varepsilon B_0\)</span>、<span class="math inline">\(C=\varepsilon C_0\)</span> 代入 (1.3)：<span class="math inline">\(BD^{-1}C=\varepsilon^2B_0D^{-1}C_0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-3"><strong>命题 3.3（为什么没有一阶项）.</strong> 一阶项为零的代数原因是：<span class="math inline">\(B\)</span> 与 <span class="math inline">\(C\)</span> 各贡献<strong>一个</strong> <span class="math inline">\(\varepsilon\)</span>，而它们必须<strong>同时出现</strong>（一个进、一个出）才能把快模消掉。</p>
+</blockquote>
+<p><em>证明.</em> 消元的每一步都用到乘积 <span class="math inline">\(BD^{-1}C\)</span>：<span class="math inline">\(B\)</span> 是”慢→快”的耦合、<span class="math inline">\(C\)</span> 是”快→慢”的耦合，缺一不可（由命题 1.4）。故阶为 <span class="math inline">\(\varepsilon\cdot\varepsilon\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (3.1) 是”重标度”的定量内容：<strong>慢模看到的有效算子是 <span class="math inline">\(A\)</span> 加上一个二阶修正</strong>。这与 Zb008 的二次型一致——能量是二次的，故耦合也是二次进入。</p>
+<hr />
+<h2 id="保谱重标度舞台的导纳流到一个不动点">§4 保谱重标度：舞台的导纳流到一个不动点</h2>
+<p>前几节处理”消去快模”，本节处理<strong>同一个系统的不同尺度之间如何接</strong>。做法不是几何粗粒化，而是<strong>谱的匹配</strong>。</p>
+<blockquote>
+<p id="def-4-1"><strong>定义 4.1（保谱粗粒化）.</strong> 取路径图、边导纳 <span class="math inline">\(c=(c_1,\dots,c_{N-1})\)</span>。配对相邻顶点 <span class="math inline">\((2i,2i+1)\to i\)</span>，得 <span class="math inline">\(N_c=N/2\)</span> 个顶点的粗图，其导纳 <span class="math inline">\(c&#39;\)</span> 由<strong>归一化低端谱匹配</strong>定出：</p>
+</blockquote>
+<p><span class="math display">\[
+\frac{\lambda_i(\mathsf L(c&#39;))}{\sum_{j\le m}\lambda_j(\mathsf L(c&#39;))}
+=\frac{\lambda_i(\mathsf L(c))}{\sum_{j\le m}\lambda_j(\mathsf L(c))},
+\qquad i=1,\dots,m .
+\tag{4.1}
+\]</span></p>
+<p>归一化消去整体标度，故自由度是 <span class="math inline">\(N_c-1\)</span> 个导纳的<strong>形状</strong>。观测量取变异系数</p>
+<p><span class="math display">\[
+\mathrm{CV}(c):=\frac{\operatorname{std}(c)}{\operatorname{mean}(c)} .
+\tag{4.2}
+\]</span></p>
+<blockquote>
+<p id="prop-4-2"><strong>命题 4.2（方程数＝未知数时的不动点）.</strong> 取 <span class="math inline">\(m=N_c-1\)</span>（方阵）、初始 <span class="math inline">\(N=256\)</span>。两条初值是<strong>一参数族</strong>的两个成员（参数 <span class="math inline">\(\lambda=0.35\)</span> 与 <span class="math inline">\(0.70\)</span>），级 <span class="math inline">\(0\)</span> 的 <span class="math inline">\(\mathrm{CV}\)</span> 分别是 <span class="math inline">\(0.7662\)</span> 与 <span class="math inline">\(1.7942\)</span>（差 <span class="math inline">\(2.3\)</span> 倍）。迭代 (4.1) 给出的 <span class="math inline">\(\mathrm{CV}\)</span> 序列在两级内汇到同一平台：</p>
+</blockquote>
+<p><span class="math display">\[
+\mathrm{CV}^*\approx0.49\quad(\text{两条初值的平台相对差 }5.8\%),\qquad
+\text{后两级摆幅}\le0.09 .
+\tag{4.3}
+\]</span></p>
+<p><em>证明.</em> 这是数值论证： 对每条初值迭代 (4.1)，用非线性最小二乘解出 <span class="math inline">\(c&#39;\)</span>（残差 <span class="math inline">\(\le5\times10^{-5}\)</span>），记录每一级的 <span class="math inline">\(\mathrm{CV}\)</span>。</p>
+<p><strong>两次独立实现的对照</strong>（不同代码路径、不同求解器初值）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">初值 <span class="math inline">\(\mathrm{CV}\)</span></th>
+<th style="text-align: left;">实现 A 的三级序列</th>
+<th style="text-align: left;">实现 B 的三级序列</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.77\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.404\to0.463\to0.485\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.383\to0.465\to0.484\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(1.79\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.584\to0.498\to0.506\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.496\to0.483\to0.529\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>两条实现的末级相差 <span class="math inline">\(0.2\%\)</span> 与 <span class="math inline">\(4.5\%\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>边界（复算需要什么，必须写明）.</strong> 这条的可复现性依赖<strong>三样未在正文给出的东西</strong>：初值的<strong>族</strong>（<span class="math inline">\(\lambda\)</span> 参数化）、初始 <span class="math inline">\(N\)</span>、以及”低端谱”取的是不含零模的 <span class="math inline">\(\lambda_1,\dots,\lambda_m\)</span>。换一套初值族会得到同一个<strong>收缩行为</strong>但不同的平台<strong>数值</strong>——故 <span class="math inline">\(\mathrm{CV}^*\approx0.49\)</span> 是一个实现相关的数，不是普适常数。<strong>实质结论是”两条初值汇到同一平台”这一条（定性的收缩性），不是 <span class="math inline">\(0.49\)</span> 这个数。</strong></p>
+<blockquote>
+<p id="prop-4-3"><strong>命题 4.3（欠定时的不动点是解算器的产物）.</strong> 若取 <span class="math inline">\(m&lt;N_c-1\)</span>（欠定），则同一输入、只换求解器初值，<span class="math inline">\(\mathrm{CV}\)</span> 的<strong>相对散布 <span class="math inline">\(&gt;100\%\)</span></strong>：</p>
+</blockquote>
+<p><span class="math display">\[
+\mathrm{CV}\in\{0.85,\ 0.95,\ 1.34,\ 0.31\}\quad(\text{同一输入，四种初值}).
+\tag{4.4}
+\]</span></p>
+<p><em>证明.</em> 这是数值论证： 欠定时解不唯一，最小二乘返回值依赖初值；四个初值给四个不同的 <span class="math inline">\(\mathrm{CV}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-4-4"><strong>命题 4.4（对照：几何粗粒化没有不动点）.</strong> 若改用<strong>串联等效</strong>合并（严格保电阻、不保谱），<span class="math inline">\(\mathrm{CV}\)</span> 保留初值记忆：</p>
+</blockquote>
+<p><span class="math display">\[
+\mathrm{CV}:\ 0.766\to\cdots\to0.465\qquad\text{对}\qquad 1.794\to\cdots\to0.868 .
+\tag{4.5}
+\]</span></p>
+<p>两条初值到同一级仍相差近两倍，故串联合并不形成不动点。</p>
+<p><em>证明.</em> 这是数值论证： 逐级做 <span class="math inline">\(c_i\mapsto c_{2i}c_{2i+1}/(c_{2i}+c_{2i+1})\)</span>，五级后两条初值的 <span class="math inline">\(\mathrm{CV}\)</span> 仍分离。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="def-4-5"><strong>定义 4.5（场匹配粗粒化）.</strong> 换一条判据：不匹配谱，而要求<strong>粗图上的场再现细图场的配对平均</strong>。给定源 <span class="math inline">\(x\)</span>，解 <span class="math inline">\(L(c)\varphi=x\)</span>，取</p>
+</blockquote>
+<p><span class="math display">\[
+\Phi_I:=\tfrac12\bigl(\varphi_{2I}+\varphi_{2I+1}\bigr)-\overline{\Phi},
+\qquad
+x&#39;_I:=x_{2I}+x_{2I+1},
+\tag{4.6}
+\]</span></p>
+<p>然后解 <span class="math inline">\(L(c&#39;)\Phi=x&#39;\)</span> 求 <span class="math inline">\(c&#39;\)</span>。这个方程对 <span class="math inline">\(c&#39;\)</span> 是<strong>线性</strong>的（<span class="math inline">\(L(c)=\sum_ec_eu_eu_e^{\mathsf T}\)</span>），故可直接解。</p>
+<blockquote>
+<p id="prop-4-6"><strong>命题 4.6（场匹配把舞台抹平）.</strong> 取光滑源（两端注入 <span class="math inline">\(x=e_0-e_{n-1}\)</span>）、初值 <span class="math inline">\(n=128\)</span>、两级不同初值，逐级做 (4.6)：</p>
+</blockquote>
+<p><span class="math display">\[
+\mathrm{CV}:\ 0.297\to0.170\to0.110\to0.052\to0.021 ,
+\qquad
+0.976\to0.624\to0.245\to0.162\to0.081 .
+\tag{4.7}
+\]</span></p>
+<p>两条都<strong>单调趋零</strong>，秩满、导纳全正。故</p>
+<p><span class="math display">\[
+\text{反复场匹配}\ \Longrightarrow\ \mathrm{CV}\to0\quad(\text{均匀导纳}).
+\tag{4.8}
+\]</span></p>
+<p><em>证明.</em> 这是数值论证：逐级解线性系统（残差 <span class="math inline">\(\le10^{-14}\)</span>），记录每级的 <span class="math inline">\(\mathrm{CV}\)</span>；两条初值的 <span class="math inline">\(5\)</span> 级序列都单调下降。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-4-7"><strong>命题 4.7（局域源使粗粒化退化）.</strong> 若源局域（中间两点注入），同一判据给出的解<strong>秩亏</strong>（<span class="math inline">\(8/15\)</span>）并出现<strong>负导纳</strong>：</p>
+</blockquote>
+<p><span class="math display">\[
+\mathrm{rank}=8/15,\qquad \min c&#39;&lt;0 .
+\tag{4.9}
+\]</span></p>
+<p><em>证明.</em> 这是数值论证：局域源的势在细尺度上有结构，粗图无法表示；最小二乘解落在秩亏子空间，导纳失去正性。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（两条判据的分歧，必须记账）.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">判据</th>
+<th style="text-align: left;">不动点</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">谱匹配（(4.1)）</td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{CV}^*\approx0.49\)</span>（非均匀）</td>
+<td style="text-align: left;">命题 4.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">场匹配（(4.6)，光滑源）</td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{CV}=0\)</span>（均匀）</td>
+<td style="text-align: left;">命题 4.6</td>
+</tr>
+</tbody>
+</table>
+<p><strong>两条都自洽的自然判据给出不同的不动点。</strong> 故”舞台的形状”没有被唯一确定——它被约束到<strong>某条判据的不动点</strong>，而判据本身是结构选择（I）。这一条必须先说清，否则”不动点”会被误读成”舞台被唯一解出”。</p>
+<p><strong>读法.</strong> 三条合起来给出一句可操作的话：</p>
+<blockquote>
+<p><strong>舞台的导纳不是自由的——保谱重标度把它拉到 <span class="math inline">\(\mathrm{CV}^*\approx0.49\)</span> 的形状；而这个”拉”依赖谱匹配，不依赖几何串并联。</strong></p>
+</blockquote>
+<p>这是 Zb006 的”舞台是输入”之外的另一种可能：舞台的<strong>形状</strong>由流的不动点定出，只剩整体标度是自由的。</p>
+<hr />
+<h2 id="与相邻篇章的衔接">§5 与相邻篇章的衔接</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">关系</th>
+<th style="text-align: left;">表述</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">与 Zb044（选择）</td>
+<td style="text-align: left;"><span class="math inline">\(B=C=0\)</span> 时 <span class="math inline">\(S=A\)</span>，对应直和分解</td>
+<td style="text-align: left;">命题 1.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">与 Zb045（闭环）</td>
+<td style="text-align: left;">消元后的 <span class="math inline">\(S\)</span> 就是”慢层的有效映射”</td>
+<td style="text-align: left;">定理 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">与 Zb008（能量）</td>
+<td style="text-align: left;"><span class="math inline">\(S\)</span> 是二次型的限制（Schur 补保对称性与半正定性）</td>
+<td style="text-align: left;">见命题 5.1</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p id="prop-5-1"><strong>命题 5.1（Schur 补保持对称与正定）.</strong> 若 <span class="math inline">\(M\)</span> 对称且 <span class="math inline">\(M\succ0\)</span>（整块正定），则 <span class="math inline">\(S\)</span> 对称且 <span class="math inline">\(S\succ0\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 对称：<span class="math inline">\(M\)</span> 对称给 <span class="math inline">\(A=A^{\mathsf T}\)</span>、<span class="math inline">\(D=D^{\mathsf T}\)</span>、<span class="math inline">\(C=B^{\mathsf T}\)</span>，故 <span class="math inline">\(S^{\mathsf T}=A^{\mathsf T}-C^{\mathsf T}D^{-1}B^{\mathsf T}=A-BD^{-1}C=S\)</span>。 正定：对任意非零 <span class="math inline">\(x\)</span>，取 <span class="math inline">\(\binom{x}{y}\)</span> 使 <span class="math inline">\(Cx+Dy=0\)</span>（即 <span class="math inline">\(y=-D^{-1}Cx\)</span>），则</p>
+<p><span class="math display">\[
+0&lt;\binom{x}{y}^{\mathsf T}M\binom{x}{y}=\binom{x}{-D^{-1}Cx}^{\mathsf T}M\binom{x}{-D^{-1}Cx}=x^{\mathsf T}Sx ,
+\]</span></p>
+<p>最后一步是把 <span class="math inline">\(y\)</span> 代入后按块展开（交叉项相消，见定理 1.2 的推导）。故 <span class="math inline">\(S\succ0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 命题 5.1 说明”消去快模”不破坏能量的二次结构：<strong>慢层的能量仍是正定的二次型</strong>。这是可以把 <span class="math inline">\(S\)</span> 直接当作慢层算子使用的原因。</p>
+<hr />
+<h2 id="记账">§6 记账</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">快/慢的分块</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">分块方式决定”谁是慢模”</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(D\)</span> 可逆</td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">不可逆时需用伪逆或极限</td>
+</tr>
+<tr>
+<td style="text-align: left;">Schur 补公式、二阶小量</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">定理 1.2、3.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\varepsilon\)</span> 的数值</td>
+<td style="text-align: left;">外部输入</td>
+<td style="text-align: left;">属于标度比的记账</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="量纲">§7 量纲</h2>
+<ul>
+<li><span class="math inline">\(\varepsilon\)</span> 无量纲；<span class="math inline">\(A,B,C,D\)</span> 同量纲（同一系统内）。</li>
+<li><span class="math inline">\(S\)</span> 与 <span class="math inline">\(A\)</span> 同量纲。</li>
+<li>本篇不引入有量纲常数。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.2</td>
+<td style="text-align: left;">Schur 补消元</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 1.4</td>
+<td style="text-align: left;">无耦合 ⟹ <span class="math inline">\(S=A\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.1／推论 2.2</td>
+<td style="text-align: left;">行列式因子化</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.2／命题 3.3</td>
+<td style="text-align: left;"><span class="math inline">\(O(\varepsilon^2)\)</span> 修正与理由</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 5.1</td>
+<td style="text-align: left;">Schur 补保持对称与正定</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.2／4.3／4.4</td>
+<td style="text-align: left;">保谱重标度的不动点；欠定版的伪平台；几何粗粒化的对照</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.6／4.7</td>
+<td style="text-align: left;">场匹配把舞台抹平（CV→0）；局域源使粗粒化退化</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4 的记账</td>
+<td style="text-align: left;">两条判据给两个不动点 ⟹ 判据本身是 (I)</td>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb046,
+  title  = {慢模与重标度：Schur 补、二阶小量、以及快模对慢模的有效作用},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb046},
+  url    = {https://sdoygb.github.io/Zero/Zb046/}
+}</pre></div><div class="nav"><a href="../Zb045/">← Zb045</a><a href="../Zb047/">Zb047 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

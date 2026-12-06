@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc077 · 碎裂树的手工打分与学习排序：强度把树分拉到 1.66×</title>
+<meta name="description" content="碎裂树的手工打分与学习排序：强度把树分拉到 1.66×">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc077 · 碎裂树的手工打分与学习排序：强度把树分拉到 1.66×</h1><h2 id="摘要">摘要</h2>
+<p>SIRIUS 的碎裂树以组合枚举 + 打分给候选排序。本篇用它的简化版：每个 1-cut/2-cut 碎片的分数 <span class="math inline">\(2\max(p_1,p_2)\lvert\beta\rvert\)</span>（键深），按唯一质量取最大分，选 top-N 唯一质量，数唯一观测峰覆盖。1,213 谱上：树分 top-N <strong>4.38</strong>（0.180）vs 随机 <strong>4.19</strong>（0.172）vs oracle <strong>11.42</strong>（0.469），lift <strong>1.05×</strong>；同一集合上 GBDT 的 lift 是 <strong>1.57×</strong>。集合覆盖相同，差在集合内排序。</p>
+<h2 id="结论">§0 结论</h2>
+<ol type="1">
+<li>树分（键深 D）top-N <strong>4.38</strong>（0.180）vs 随机 <strong>4.19</strong>（0.172）；lift <strong>1.05×</strong>。</li>
+<li>树分（D + 强度）top-N <strong>6.94</strong>（0.285）vs 随机 <strong>4.19</strong>；lift <strong>1.66×</strong>；ILP 选集 top-N <strong>7.14</strong>（0.293），lift <strong>1.65×</strong>。</li>
+<li>GBDT（六类集）top-N <strong>6.67</strong> vs 随机 <strong>4.25</strong>，lift <strong>1.57×</strong>。</li>
+<li>oracle 同为 0.469：集合覆盖一样，差在集合内排序；<strong>强度是树分的关键</strong>。</li>
+</ol>
+<h2 id="构造">§1 构造</h2>
+<h3 id="树分">1.1 树分</h3>
+<blockquote>
+<p><strong>定则 1.1（树分，I）.</strong> 每个 1-cut/2-cut 碎片的分数 <span class="math inline">\(s=2\max(p_1,p_2)\lvert\beta\rvert\)</span>（<span class="math inline">\(\beta=2.5\)</span>；<span class="math inline">\(p\)</span> 是 Zc036 的键级）；开环/重排/丢失/互变异构的候选给常数分 1。候选按唯一质量取最大分。</p>
+</blockquote>
+<h3 id="覆盖与-top-n">1.2 覆盖与 top-N</h3>
+<blockquote>
+<p><strong>覆盖（C）.</strong> 观测峰（强度 <span class="math inline">\(\ge1\%\)</span>、<span class="math inline">\(m/z\le\)</span> 前体 <span class="math inline">\(+2\)</span>）被任一候选在 0.02 Da 内、H 位移 <span class="math inline">\(-2..+2\)</span> 命中；分母是唯一观测峰。 <strong>top-N.</strong> 按唯一质量的最大树分排序，选 <span class="math inline">\(N\)</span> 个唯一质量（<span class="math inline">\(N\)</span>=观测峰数），数被覆盖的唯一观测峰。</p>
+</blockquote>
+<h2 id="测量">§2 测量</h2>
+<blockquote>
+<p id="meas-2-1"><strong>测量 2.1（1,213 谱，唯一峰口径）</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">排序</th>
+<th style="text-align: right;">top-N</th>
+<th style="text-align: right;">随机 N 个</th>
+<th style="text-align: right;">oracle</th>
+<th style="text-align: right;">lift</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">树分（键深 D）</td>
+<td style="text-align: right;">4.38</td>
+<td style="text-align: right;">4.19</td>
+<td style="text-align: right;">11.42</td>
+<td style="text-align: right;"><strong>1.05×</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">树分（D + 强度）</td>
+<td style="text-align: right;">6.94</td>
+<td style="text-align: right;">4.19</td>
+<td style="text-align: right;">11.42</td>
+<td style="text-align: right;"><strong>1.66×</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">ILP 选集（D + 强度）</td>
+<td style="text-align: right;">7.14</td>
+<td style="text-align: right;">4.33</td>
+<td style="text-align: right;">11.42</td>
+<td style="text-align: right;"><strong>1.65×</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">GBDT（六类集）</td>
+<td style="text-align: right;">6.67</td>
+<td style="text-align: right;">4.25</td>
+<td style="text-align: right;">11.42</td>
+<td style="text-align: right;"><strong>1.57×</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>判定 2.2.</strong> 键深树分（1.05×）接近随机；把观测强度并入树分后到 <strong>1.66×</strong>，高于 GBDT 的 1.57×；ILP 选集 1.65× 与贪心一致（未加连通约束，ILP 不改变 top-N）。集合覆盖相同（0.469），差在集合内排序；强度是树分的关键项。</p>
+</blockquote>
+<h2 id="边界">§3 边界</h2>
+<blockquote>
+<p><strong>开放（完整 SIRIUS 树，背靠 Zc036 定理 3.1 与 Zc038 命题 4.1）.</strong> 本稿的树分只用键深，没接强度、中性丢失的精确树结构与 BDE 惩罚；完整 SIRIUS 树的排序未测。</p>
+</blockquote>
+<blockquote>
+<p><strong>范围.</strong> 1.05× 是键深树分；1.66× 是键深 + 观测强度；1.65× 是 ILP 选集（无连通约束）。三者都是唯一质量口径，不是完整 SIRIUS（中性丢失树结构与连通约束未接）。</p>
+</blockquote>
+<blockquote>
+<p><strong>范围（主方程层不在本篇）.</strong> 本篇的「强度」是观测强度并入打分与排序；「净强度 = 生成 − 再碎裂」的主方程层（碎片 DAG 上的线性方程组）未建，不在本篇对象里。</p>
+</blockquote>
+<h2 id="主方程对照结构强度与观测强度">§4 主方程对照：结构强度与观测强度</h2>
+<blockquote>
+<p><strong>判定 4.1（结构主方程）.</strong> 对 holdout 的 120 谱（峰数 20–400）建 <span class="math inline">\(I=(1-M)^{-1}P\)</span>（<span class="math inline">\(P\)</span>：1-cut 桥 <span class="math inline">\(\tau\)</span> 归一；<span class="math inline">\(M\)</span>：1-cut 碎片子图桥 <span class="math inline">\(\tau&#39;\)</span> 归一），解出的强度与观测强度的 Spearman 均值 <span class="math inline">\(-0.07\)</span>，top-10 唯一质量覆盖 <span class="math inline">\(0.181\)</span>；概率直接排序（<code>frag_chain.fragments</code> 权重）为 <span class="math inline">\(-0.067\)</span> 与 <span class="math inline">\(0.135\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 脚本 <code>ZeroGPU/src/zc077_intensity_master_eq.py</code>（数据 <code>_staging/casmi/holdout/test_spectra.parquet</code>；结果 <code>ZeroGPU/results/zc077_intensity_master_eq.json</code>）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 结构主方程把 top-10 覆盖从 <span class="math inline">\(0.135\)</span> 抬到 <span class="math inline">\(0.181\)</span>，强度排序与观测的 Spearman 是 <span class="math inline">\(-0.07\)</span>（近零）。复现观测强度需要观测强度本身作输入；纯结构概率给的是覆盖，不是强度排序。</p>
+<p><strong>范围.</strong> 样本 120 谱、只取含 <span class="math inline">\(v^*\)</span> 的电荷分量；电荷分配、能量门控、多电荷与竞争通道归一留待另篇。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc077,
+  title  = {碎裂树的手工打分与学习排序：强度把树分拉到 1.66×},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc077},
+  url    = {https://sdoygb.github.io/Zero/Zc077/}
+}</pre></div><div class="nav"><a href="../Zc076/">← Zc076</a><a href="../Zc078/">Zc078 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

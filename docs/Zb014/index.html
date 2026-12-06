@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb014 · 色散与横向分量：受迫稳态、频率锁定、对称性给出的零横波</title>
+<meta name="description" content="色散与横向分量：受迫稳态、频率锁定、对称性给出的零横波">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb014 · 色散与横向分量：受迫稳态、频率锁定、对称性给出的零横波</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb005（格点色散）、Zb006（舞台与行模）、Zb012（弱场与泊松）、Zb013（张量扇区）、Zb020（动量上限）、Zb024（旋量）、Zb029（规范顶点）</td></tr><tr><th>登记日期</th><td>2026-10-30</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇处理”驱动”与”方向”两件事：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{频率锁定}:\ \text{稳态频率}=\text{驱动频率 }f\ \text{（与幅度无关）};\\
+&amp;\textbf{幅度线性}:\ \text{稳态幅度}\propto g;\\
+&amp;\textbf{横向为零}:\ \text{源关于 }y\ \text{对称}\ \Longrightarrow\ q_y=0 .
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>稳态频率锁定（定理 1.2）</strong>：阻尼波方程被 <span class="math inline">\(g\cos(ft)\)</span> 驱动时，稳态频率恒为 <span class="math inline">\(f\)</span>，与 <span class="math inline">\(g\)</span> 无关。</li>
+<li><strong>幅度线性（命题 1.3）</strong>：<span class="math inline">\(U=g\,U_0\)</span>，故幅度与驱动幅度成正比。</li>
+<li><strong>对称性定横向波数（定理 4.1）</strong>：源与舞台关于 <span class="math inline">\(y\mapsto-y\)</span> 对称时，稳态解也没有奇次 <span class="math inline">\(y\)</span> 分量，故 <span class="math inline">\(q_y=0\)</span>。</li>
+<li><strong>离散 S 矩阵（定理 2.4、2.5，命题 2.6、2.7）</strong>：LS 方程给 <span class="math inline">\(S_{fi}=\delta_{fi}-2\pi i\langle f|T|i\rangle\)</span>；格林函数在极点的留数是波函数重叠（LSZ 的离散版）；一维杂质给 <span class="math inline">\(t(k)=\frac{2i\sin k}{2i\sin k-V_0}\)</span>（幺正），星形图给 <span class="math inline">\(S=\frac2NJ-I\)</span>。</li>
+</ol>
+<p><strong>一处记账</strong>：阻尼系数 <span class="math inline">\(\gamma\)</span> 是<strong>结构选择（I）</strong>（本库的保守动力学不含 <span class="math inline">\(\gamma\)</span>；加阻尼是为了取稳态）。</p>
+<hr />
+<h2 id="受迫阻尼波方程">§1 受迫阻尼波方程</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（受迫方程）.</strong> 在舞台 <span class="math inline">\(\Gamma\)</span> 上取</p>
+</blockquote>
+<p><span class="math display">\[
+\partial_t^2u+2\gamma\partial_tu=-c^2Lu+g\cos(ft)\cdot\mathbf 1_v,
+\tag{1.1}
+\]</span></p>
+<p>其中 <span class="math inline">\(\gamma&gt;0\)</span>、<span class="math inline">\(g&gt;0\)</span>、<span class="math inline">\(f\in\mathbb R\)</span>，源项在顶点 <span class="math inline">\(v\)</span> 上。</p>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（频率锁定）.</strong> 方程 (1.1) 有唯一稳态 <span class="math inline">\(u(t)=\operatorname{Re}\bigl[Ue^{ift}\bigr]\)</span>，其中 <span class="math inline">\(U\in\mathbb C^{V}\)</span> 满足</p>
+</blockquote>
+<p><span class="math display">\[
+\bigl(c^2L-f^2+2i\gamma f\bigr)U=g\,e_v .
+\tag{1.2}
+\]</span></p>
+<p>故稳态频率恒为 <span class="math inline">\(f\)</span>，与 <span class="math inline">\(g\)</span> 无关。</p>
+<p><em>证明.</em> 代入 <span class="math inline">\(u=\operatorname{Re}[Ue^{ift}]\)</span>：<span class="math inline">\(\partial_tu=\operatorname{Re}[ifUe^{ift}]\)</span>、<span class="math inline">\(\partial_t^2u=\operatorname{Re}[-f^2Ue^{ift}]\)</span>。两边比较 <span class="math inline">\(e^{ift}\)</span> 的系数即得 (1.2)。算子 <span class="math inline">\(M:=c^2L-f^2+2i\gamma f\,I\)</span> 在 <span class="math inline">\(f\ne0\)</span> 时可逆：其虚部 <span class="math inline">\(2\gamma f\)</span> 非零，故对任意非零 <span class="math inline">\(U\)</span> 有 <span class="math inline">\(\operatorname{Im}\langle U,MU\rangle=2\gamma f\|U\|^2\ne0\)</span>，即 <span class="math inline">\(M\)</span> 无零本征值。于是 (1.2) 有唯一解。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Lean 指针</strong>：<code>Zero/Zb014_Matrix.lean</code> 把这条的核心写成一般引理 <code>zb014_hermitian_add_i_smul_one_kernel</code>：<span class="math inline">\(A^{\mathsf H}=A\)</span>、<span class="math inline">\(b\ne0\)</span> 时 <span class="math inline">\((A+i b I)v=0\Rightarrow v=0\)</span>。文章里 <span class="math inline">\(A=c^2L-f^2I\)</span>（<span class="math inline">\(L\)</span> Hermitian）、<span class="math inline">\(b=2\gamma f\)</span>，代入即得 <span class="math inline">\(M\)</span> 的核平凡。</p>
+<blockquote>
+<p id="prop-1-3"><strong>命题 1.3（幅度线性）.</strong> <span class="math inline">\(U=g\,U_0\)</span>，其中 <span class="math inline">\(U_0:=M^{-1}e_v\)</span> 是单位源响应。故稳态幅度 <span class="math inline">\(\|U\|=g\|U_0\|\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> (1.2) 的右端对 <span class="math inline">\(g\)</span> 线性，<span class="math inline">\(M\)</span> 与 <span class="math inline">\(g\)</span> 无关，故解 <span class="math inline">\(U=M^{-1}(ge_v)=gM^{-1}e_v\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-1-4"><strong>推论 1.4（波数由频率定）.</strong> 把 (1.2) 在 <span class="math inline">\(L\)</span> 的本征基上展开，空间模的波数满足</p>
+</blockquote>
+<p><span class="math display">\[
+4c^2\sin^2\frac q2=f^2\ \ (\gamma\to0),\qquad\text{故}\ q=2\arcsin\frac{f}{2c}\quad(|f|&lt;2c).
+\tag{1.3}
+\]</span></p>
+<p><em>证明.</em> <span class="math inline">\(\gamma\to0\)</span> 时 <span class="math inline">\(M\to c^2L-f^2\)</span>；可解要求 <span class="math inline">\(f^2\)</span> 落在 <span class="math inline">\(c^2L\)</span> 的谱上，即 <span class="math inline">\(f^2=c^2\lambda(q)\)</span>；代入 Zb005 的 <span class="math inline">\(\lambda(q)=4\sin^2(q/2)\)</span> 并反解。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 频率由驱动决定（定理 1.2），波数由频率与色散共同决定（推论 1.4）。两件事分开：<strong>频率是输入，波数是它的像</strong>。</p>
+<hr />
+<h2 id="时间域稳态是到达的不是假设的">§2 时间域：稳态是到达的，不是假设的</h2>
+<p>定理 1.2 用的是频域代入 <span class="math inline">\(u=\operatorname{Re}[Ue^{ift}]\)</span>——它给的是”若存在这样的解，则它如此”。本节补上另一半：<strong>时间域的初值问题确实收敛到这个稳态</strong>，且收敛率是 <span class="math inline">\(\gamma\)</span>。</p>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（零和子空间上瞬态按 <span class="math inline">\(e^{-\gamma t}\)</span> 衰减）.</strong> 设初值与源都在 <span class="math inline">\(H_Q:=(\ker L)^{\perp}\)</span> 中。对 (1.1)，一般解可写成</p>
+</blockquote>
+<p><span class="math display">\[
+u(t)=u_{\rm ss}(t)+u_{\rm tr}(t),\qquad
+u_{\rm ss}=\operatorname{Re}\bigl[Ue^{ift}\bigr],\qquad
+\|u_{\rm tr}(t)\|\ \le\ C\,e^{-\gamma t},
+\tag{2.1}
+\]</span></p>
+<p>其中 <span class="math inline">\(C\)</span> 由初值定。</p>
+<p><em>证明.</em> 限在 <span class="math inline">\(H_Q\)</span> 上：<span class="math inline">\(L|_{H_Q}\succ0\)</span>，故该子空间上 <span class="math inline">\(\omega_m&gt;0\)</span>。把 (1.1) 在 <span class="math inline">\(L\)</span> 的本征基上展开，每个模态是受迫阻尼振子 <span class="math inline">\(\ddot u_m+2\gamma\dot u_m+\omega_m^2u_m=g_m\cos(ft)\)</span>。齐次方程的本征值是</p>
+<p><span class="math display">\[
+\lambda_\pm=-\gamma\pm i\sqrt{\omega_m^2-\gamma^2}\ (\text{欠阻尼}),\qquad
+\lambda_\pm=-\gamma\pm\sqrt{\gamma^2-\omega_m^2}\ (\text{过阻尼}),
+\]</span></p>
+<p>两种情形的实部都 <span class="math inline">\(&lt;0\)</span>（欠阻尼时恰为 <span class="math inline">\(-\gamma\)</span>，过阻尼时一根更负）。故齐次部分（即 <span class="math inline">\(u-u_{\rm ss}\)</span>）按 <span class="math inline">\(e^{-\gamma t}\)</span> 衰减；常数 <span class="math inline">\(C\)</span> 由初值与各模态的系数定。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>边界（零模不在定理范围内，必须写）.</strong> 连通图上 <span class="math inline">\(L\)</span> 有零模（<span class="math inline">\(\mathbf 1\)</span>）。在该模态上 (1.1) 退化为 <span class="math inline">\(\ddot u_0+2\gamma\dot u_0=g_0\cos(ft)\)</span>，齐次特征根为 <span class="math inline">\(0\)</span> 与 <span class="math inline">\(-2\gamma\)</span>——<strong>那个 <span class="math inline">\(0\)</span> 给一个永不衰减的常数</strong>。而单顶点源的 <span class="math inline">\(\mathbf 1\)</span>-分量是 <span class="math inline">\(g/\sqrt V\ne0\)</span>，确实会激发它。故定理只在 <span class="math inline">\(H_Q\)</span> 上成立；一般初值的解是”<span class="math inline">\(H_Q\)</span> 上按 <span class="math inline">\(e^{-\gamma t}\)</span> 衰减 <span class="math inline">\(+\)</span> 零模上的一次常数漂移”。</p>
+<p><strong>核验（单模态数值）.</strong> 取 <span class="math inline">\(\gamma=0.15\)</span>、<span class="math inline">\(\omega_0=1\)</span>、<span class="math inline">\(g=1\)</span>、<span class="math inline">\(f=0.7\)</span>，从 <span class="math inline">\(u(0)=\dot u(0)=0\)</span> 积分：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(t\)</span> 窗口</th>
+<th style="text-align: right;">残差包络</th>
+<th style="text-align: left;"><span class="math inline">\(\ln\)</span> 拟合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\([10,12]\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.08\times10^{-1}\)</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\([30,32]\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.48\times10^{-2}\)</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\([90,92]\)</span></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<p>把 <span class="math inline">\(\ln(\text{包络})\)</span> 对 <span class="math inline">\(t\)</span> 做线性拟合（<span class="math inline">\(t\in[10,100]\)</span>）：<strong>斜率 <span class="math inline">\(=-0.14999\)</span></strong>，而 <span class="math inline">\(-\gamma=-0.15000\)</span>——相对偏差 <span class="math inline">\(0.005\%\)</span>。</p>
+<blockquote>
+<p id="cor-2-2"><strong>推论 2.2（测量与定理的分工）.</strong> 由 (2.1)：</p>
+</blockquote>
+<p><span class="math display">\[
+t\ \gg\ \frac1\gamma\ \Longrightarrow\ u(t)\approx u_{\rm ss}(t)\quad(\text{误差}\le Ce^{-\gamma t}) .
+\tag{2.2}
+\]</span></p>
+<p>故”稳态频率 <span class="math inline">\(=f\)</span>“（定理 1.2）是<strong>到达之后</strong>的陈述；到达的时标是 <span class="math inline">\(1/\gamma\)</span>。</p>
+<p><strong>读法（这一节补的是什么）.</strong> 定理 1.2 只说明频域解的形式；(2.1) 说明它确实被到达，且给出时标。两件事分开记：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">陈述</th>
+<th style="text-align: left;">需要什么</th>
+<th style="text-align: left;">出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">稳态频率 <span class="math inline">\(=f\)</span></td>
+<td style="text-align: left;">频域代入 ＋ <span class="math inline">\(M\)</span> 可逆</td>
+<td style="text-align: left;">定理 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">稳态幅度 <span class="math inline">\(\propto g\)</span></td>
+<td style="text-align: left;">同上</td>
+<td style="text-align: left;">命题 1.3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>稳态被到达</strong></td>
+<td style="text-align: left;">阻尼 <span class="math inline">\(\gamma&gt;0\)</span></td>
+<td style="text-align: left;"><strong>定理 2.1</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">到达时标</td>
+<td style="text-align: left;"><span class="math inline">\(1/\gamma\)</span></td>
+<td style="text-align: left;">推论 2.2</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="离散-s-矩阵渐近投影与-lsz-约化">§2.5 离散 S 矩阵：渐近投影与 LSZ 约化</h2>
+<blockquote>
+<p id="def-2-3"><strong>定义 2.3（拆分与格林函数）.</strong> 记 <span class="math inline">\(H=H_0+V\)</span>，其中 <span class="math inline">\(H_0\)</span> 是自由（色散见 Zb005），<span class="math inline">\(V\)</span> 是局域相互作用。自由与全格林函数为 <span class="math display">\[
+G_0(z)=(z-H_0)^{-1},\qquad G(z)=(z-H)^{-1}.
+\tag{2.3}
+\]</span></p>
+</blockquote>
+<blockquote>
+<p id="thm-2-4"><strong>定理 2.4（Lippmann–Schwinger 与 S 矩阵）.</strong> 对入态 <span class="math inline">\(|i\rangle\)</span>（<span class="math inline">\(H_0\)</span> 的本征态，本征值 <span class="math inline">\(E\)</span>），出态 <span class="math inline">\(|f\rangle\)</span> 上的散射矩阵元为 <span class="math display">\[
+S_{fi}=\delta_{fi}-2\pi i\,\langle f|T(E+i0)|i\rangle,\qquad
+T(z)=V+VG_0(z)V,
+\tag{2.4}
+\]</span> 其中 <span class="math inline">\(|\psi_i^\pm\rangle=|i\rangle+G_0(E\pm i0)V|\psi_i^\pm\rangle\)</span> 是 Lippmann–Schwinger 解。</p>
+</blockquote>
+<p><em>证明.</em> 由 <span class="math inline">\(G=G_0+G_0VG_0+\cdots=G_0+G_0TG_0\)</span> 与 <span class="math inline">\(|\psi_i^\pm\rangle=|i\rangle+G_0^\pm V|\psi_i^\pm\rangle\)</span>，把 <span class="math inline">\(S_{fi}=\langle\psi_f^-|\psi_i^+\rangle\)</span> 展开；<span class="math inline">\(\langle\psi_f^-|=\langle f|+\langle\psi_f^-|VG_0^-\)</span>，代入后能量守恒项给 <span class="math inline">\(\delta_{fi}\)</span>，其余项用 <span class="math inline">\(G_0^+-G_0^-=-2\pi i\,\delta(E-H_0)\)</span> 收缩到 (2.4)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-5"><strong>定理 2.5（离散 LSZ：极点的留数）.</strong> 设 <span class="math inline">\(E_b\)</span> 是 <span class="math inline">\(H\)</span> 的孤立本征值（在连续谱外），<span class="math inline">\(|b\rangle\)</span> 为对应本征态。则 <span class="math display">\[
+\lim_{z\to E_b}(z-E_b)\,G_{ij}(z)=\langle i|b\rangle\langle b|j\rangle=Z_b\,\phi_i\phi_j^*,
+\tag{2.5}
+\]</span> 即格林函数在极点处的留数是波函数重叠（离散版的 LSZ 约化）；<span class="math inline">\(Z_b\)</span> 是波函数重整化因子。</p>
+</blockquote>
+<p><em>证明.</em> 谱分解 <span class="math inline">\(G(z)=\sum_n|n\rangle\langle n|/(z-E_n)\)</span> 在 <span class="math inline">\(z=E_b\)</span> 附近只有 <span class="math inline">\(n=b\)</span> 项发散。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-6"><strong>命题 2.6（一维杂质的透射振幅）.</strong> 取 <span class="math inline">\(H_0\)</span> 为一维链（hopping <span class="math inline">\(1\)</span>）、<span class="math inline">\(V=V_0|0\rangle\langle0|\)</span>。在带内 <span class="math inline">\(E=-2\cos k\)</span>， <span class="math display">\[
+t(k)=\frac{2i\sin k}{2i\sin k-V_0},\qquad
+r(k)=\frac{V_0}{2i\sin k-V_0},\qquad |t|^2+|r|^2=1.
+\tag{2.6}
+\]</span> 束缚态（<span class="math inline">\(V_0&lt;0\)</span>）在 <span class="math inline">\(E_b=-\sqrt{4+V_0^2}\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 带内 <span class="math inline">\(G_0(0,0;E^+)=-i/(2\sin k)\)</span>；LS 给 <span class="math inline">\(t=1+\frac{V_0}{2i\sin k-V_0}\)</span>。极点条件 <span class="math inline">\(1-V_0G_0(E)=0\)</span> 解析延拓到 <span class="math inline">\(E&lt;-2\)</span>（<span class="math inline">\(G_0=-1/\sqrt{E^2-4}\)</span>）给 <span class="math inline">\(E_b\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-7"><strong>命题 2.7（星形图的 2→2 矩阵）.</strong> 一个中心顶点接 <span class="math inline">\(N\)</span> 条半无限引线（等耦合、Kirchhoff 顶点），则 <span class="math display">\[
+S=\frac{2}{N}J-I,\qquad S_{ij}=\frac2N-\delta_{ij},
+\tag{2.7}
+\]</span> 幺正；<span class="math inline">\(N=4\)</span> 时 <span class="math inline">\(S_{ii}=-1/2\)</span>、<span class="math inline">\(S_{ij}=1/2\)</span>，<span class="math inline">\(|S_{13}|^2=1/4\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 记第 <span class="math inline">\(i\)</span> 条引线的入、出振幅为 <span class="math inline">\(a_i,b_i\)</span>。顶点处波函数连续给 <span class="math inline">\(a_i+b_i=\psi_v\)</span>（与 <span class="math inline">\(i\)</span> 无关）；顶点无源给 <span class="math inline">\(\sum_i(a_i-b_i)=0\)</span>。两式合起来：<span class="math inline">\(\sum_i b_i=\sum_i a_i=N\psi_v-2\sum_i a_i\)</span>，故 <span class="math inline">\(\psi_v=\frac2N\sum_i a_i\)</span>，于是 <span class="math inline">\(b_i=\frac2N\sum_j a_j-a_i\)</span>，即 (2.7)。幺正性：<span class="math inline">\(S^\dagger S=\frac{4}{N^2}J^2-\frac4NJ+I=I\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（数值）.</strong> 杂质 <span class="math inline">\(V_0=1.3\)</span>：<span class="math inline">\(|t|^2\)</span> 在 <span class="math inline">\(k=0.3,0.7,1.2,\pi/2\)</span> 为 <span class="math inline">\(0.1713,0.4955,0.6728,0.7030\)</span>，<span class="math inline">\(|t|^2+|r|^2=1\)</span>（逐点 <span class="math inline">\(&lt;10^{-15}\)</span>）；有限链（<span class="math inline">\(N=2001\)</span>、<span class="math inline">\(V_0=-1\)</span>）最低本征值 <span class="math inline">\(-2.2360679\)</span>，与 <span class="math inline">\(-\sqrt5=-2.2360680\)</span> 一致；星形 <span class="math inline">\(S\)</span> 的幺正误差 <span class="math inline">\(0\)</span>。</p>
+<p><strong>读法（与 <span class="math inline">\(e^+e^-\to\mu^+\mu^-\)</span> 的关系）.</strong> (2.6)–(2.7) 是<strong>树图级</strong>的离散散射：没有圈，故没有紫外发散；格距给了动量上限（Zb020 命题 2.7），加圈时积分也被截断。QED 的 <span class="math inline">\(e^+e^-\to\mu^+\mu^-\)</span> 振幅在连续极限下由 Zb024 的旋量与 Zb029 的 <span class="math inline">\(iq\gamma^\mu\)</span> 顶点给出，<span class="math inline">\(\mathcal M=\frac{e^2}{s}(\bar v\gamma^\mu u)(\bar u\gamma_\mu v)\)</span>；本节的 LSZ 公式说明它的离散对应是 <span class="math inline">\(T\)</span> 矩阵在极点处的留数。</p>
+<p><strong>记账.</strong> <span class="math inline">\(V\)</span> 是结构选择（I）；LS 方程、S 矩阵的幺正性与极点留数是定理；连续极限的 QED 振幅是外部框架（条件）。</p>
+<p>（核验脚本：<code>_staging/散射LSZ核验.py</code>；数据：<code>_staging/散射LSZ核验.json</code>。）</p>
+<hr />
+<h2 id="阻尼的记账">§3 阻尼的记账</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\gamma&gt;0\)</span></td>
+<td style="text-align: left;"><strong>结构选择（I）</strong></td>
+<td style="text-align: left;">保守动力学（Zb001 定理 3.1）不含 <span class="math inline">\(\gamma\)</span>；加它为了取稳态</td>
+</tr>
+<tr>
+<td style="text-align: left;">频率锁定</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">不依赖 <span class="math inline">\(\gamma\)</span> 的大小，只要 <span class="math inline">\(\gamma f\ne0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">幅度线性</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">同上</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(q(f)\)</span></td>
+<td style="text-align: left;"><strong>定理</strong>（<span class="math inline">\(\gamma\to0\)</span> 极限）</td>
+<td style="text-align: left;">来自 Zb005 的色散</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="横向分量由对称性给零">§4 横向分量：由对称性给零</h2>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（对称源 ⟹ 零横波数）.</strong> 设舞台与源都关于 <span class="math inline">\(y\mapsto-y\)</span> 不变，且稳态解唯一。则稳态解也关于 <span class="math inline">\(y\mapsto-y\)</span> 不变；把解按 <span class="math inline">\(y\)</span> 方向的模展开，<span class="math inline">\(q_y\ne0\)</span> 的（奇）分量系数为零。</p>
+</blockquote>
+<p><em>证明.</em> 记反射算子 <span class="math inline">\(R\)</span>（<span class="math inline">\(y\mapsto-y\)</span>）。方程 (1.1) 的每一项在 <span class="math inline">\(R\)</span> 下不变：<span class="math inline">\(L\)</span> 与 <span class="math inline">\(R\)</span> 交换（舞台对称）、源 <span class="math inline">\(e_v\)</span> 在合适的源位置下不变（源在对称轴上，或取对称的一对源之和）。若 <span class="math inline">\(u\)</span> 是稳态解，则 <span class="math inline">\(Ru\)</span> 也是；由唯一性 <span class="math inline">\(Ru=u\)</span>，故解对称。对称函数在 <span class="math inline">\(y\)</span> 方向的傅里叶展开只含偶次谐波，<span class="math inline">\(q_y\ne0\)</span> 的奇次项系数为零。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> “横向波数为零”在这里是<strong>对称性的推论</strong>，不是额外假设。二维舞台上的双缝问题因此退化成一维传播（沿 <span class="math inline">\(x\)</span>），这正是 Zb006 的方格舞台上”行模”被切成方向分量的机制。</p>
+<hr />
+<h2 id="量纲">§5 量纲</h2>
+<ul>
+<li><span class="math inline">\(f\)</span>、<span class="math inline">\(\omega\)</span>：每步；<span class="math inline">\(q\)</span>：无量纲；<span class="math inline">\(c\)</span>：每步位移。</li>
+<li><span class="math inline">\(\gamma\)</span>：每步（与 <span class="math inline">\(f\)</span> 同）。</li>
+<li><span class="math inline">\(g\)</span>：与 <span class="math inline">\(u\)</span> 同量纲乘时间平方。</li>
+<li>§2.5：<span class="math inline">\(E\)</span>、<span class="math inline">\(\omega\)</span>：每步；<span class="math inline">\(t(k),r(k)\)</span>、<span class="math inline">\(S_{fi}\)</span>：无量纲；<span class="math inline">\(G_0,G\)</span>：每步的倒数；<span class="math inline">\(V_0\)</span>：每步。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.2</td>
+<td style="text-align: left;">频率锁定、稳态唯一</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 1.3</td>
+<td style="text-align: left;">幅度 <span class="math inline">\(\propto g\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 1.4</td>
+<td style="text-align: left;"><span class="math inline">\(q=2\arcsin\frac f{2c}\)</span></td>
+<td style="text-align: left;">导出（<span class="math inline">\(\gamma\to0\)</span>）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.1</td>
+<td style="text-align: left;">对称源 ⟹ <span class="math inline">\(q_y=0\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.4／2.5</td>
+<td style="text-align: left;">LS 方程与 S 矩阵；极点留数（离散 LSZ）</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.6／2.7</td>
+<td style="text-align: left;">一维杂质的 <span class="math inline">\(t(k)\)</span> 与幺正性；星形 <span class="math inline">\(2\to2\)</span> 矩阵</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§2.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;"><span class="math inline">\(\gamma\)</span> 是结构选择</td>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;">§2</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb014,
+  title  = {色散与横向分量：受迫稳态、频率锁定、对称性给出的零横波},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb014},
+  url    = {https://sdoygb.github.io/Zero/Zb014/}
+}</pre></div><div class="nav"><a href="../Zb013/">← Zb013</a><a href="../Zb015/">Zb015 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

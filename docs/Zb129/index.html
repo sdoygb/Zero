@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb129 · 非中心态的六因素：两支权重、填充、相位、边界、记录与L2亚层</title>
+<meta name="description" content="非中心态的六因素：两支权重、填充、相位、边界、记录与L2亚层">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb129 · 非中心态的六因素：两支权重、填充、相位、边界、记录与L2亚层</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb110（Heitler–London：J,K,S、E±）、Zc036（密度矩阵 P、键级）、Zb042（θ_κ、q_slot）、Zb086（偏置量 b_S、边界通量律）、Zc069/Zc074（记录分解与顶记录权重）</td></tr><tr><th>关联脚本</th><td><details><summary>4 项</summary><div>`ZeroGPU/src/zd097_eta_six.py`、`ZeroGPU/src/zd098_synthesis.py`、`ZeroGPU/src/zd099_sp_fill.py`、`ZeroGPU/src/zd100_eta_six_v2.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>4 项</summary><div>`ZeroGPU/results/zd097_eta_six.json`、`ZeroGPU/results/zd098_synthesis.json`、`ZeroGPU/results/zd099_sp_fill.json`、`ZeroGPU/results/zd100_eta_six_v2.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-04</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>“非中心态”在库里曾以多个近名出现（零模、中心态、相位偏离、偏置量、记录权重、亚层偏心）。本篇把它们统一成<strong>六个可算的无量纲分量</strong>，逐个给出定义、推导、数值与档位，并给出合成：</p>
+<p><span class="math display">\[
+\boxed{\;\eta=\sqrt{\eta_{\rm spin}^2+\eta_{\rm fill}^2+\eta_\theta^2+\eta_b^2+\eta_{\rm rec}^2+\eta_{L2}^2}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>五条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>两支权重</strong>（§1）：<span class="math inline">\(\eta_{\rm spin}(T)=\tanh(\Delta E/2T)\)</span>，由 Zb110 的 <span class="math inline">\(J,K,S\)</span> 与玻尔兹曼权重给；H₂ 的 <span class="math inline">\(\Delta E=12.777\)</span> eV，2:1 在 213,913 K。</li>
+<li><strong>填充</strong>（§2）：<span class="math inline">\(\eta_{\rm fill}=|n_d-5|/5\)</span>（d）与 <span class="math inline">\(\eta_{\rm fill}^{\rm sp}=|n_{\rm sp}-4|/4\)</span>（s/p）；Cu 的 s/p 口径 0.75、Al 的 0.25。</li>
+<li><strong>相位</strong>（§3）：<span class="math inline">\(\eta_\theta=\theta_\kappa/(\pi/12)=1-8/(3\pi)=0.1512\)</span>，由 Zb042 的 <span class="math inline">\(\theta_\kappa=\pi/12-2/9\)</span> 给。</li>
+<li><strong>边界</strong>（§4）：<span class="math inline">\(\eta_b=|b_S|/b_0\)</span>；Zb086 定理 1.3 给 <span class="math inline">\(b_S^{\rm new}-b_S=-\Phi_{\partial S}/|S|_W\)</span>，<span class="math inline">\(S=V\)</span> 时不变。</li>
+<li><strong>记录与 L2</strong>（§5–§6）：<span class="math inline">\(\eta_{\rm rec}=1-w_{\max}\)</span>（H₂O 0.7346→0.2654）；<span class="math inline">\(\eta_{L2}\)</span> 以 <span class="math inline">\(2{:}1\)</span> 为参考。</li>
+</ol>
+<p><strong>一处记账</strong>：平方和是结构选择（I）；六个分量各自归一到 <span class="math inline">\([0,1]\)</span>，等权。</p>
+<hr />
+<h2 id="两支权重-eta_rm-spin">§1 两支权重 <span class="math inline">\(\eta_{\rm spin}\)</span></h2>
+<h3 id="定义">定义</h3>
+<p>块内两支（单态/三重态、自旋上下等），权重 <span class="math inline">\(p_\pm\)</span>（<span class="math inline">\(p_-+p_+=1\)</span>），</p>
+<p><span class="math display">\[
+\eta_{\rm spin}=\frac{p_--p_+}{p_-+p_+}\in[-1,1].
+\tag{1.1}
+\]</span></p>
+<p>等权（中心态，Zb019 命题 4.2）给 0；一支全占给 1；两支 2:1 给 <span class="math inline">\(1/3\)</span>（此时 <span class="math inline">\(p_-p_+=2/9\)</span>、<span class="math inline">\(p_-^2+p_+^2=5/9\)</span>）。</p>
+<h3 id="推导">推导</h3>
+<p>两能级 <span class="math inline">\(H=\frac{\Delta E}{2}\sigma_z\)</span>，玻尔兹曼 <span class="math inline">\(p_\pm=e^{-E_\pm/T}/Z\)</span>，代入 (1.1)：</p>
+<p><span class="math display">\[
+\eta_{\rm spin}(T)=\tanh\frac{\Delta E}{2T}.
+\tag{1.2}
+\]</span></p>
+<h3 id="数值h₂zb110">数值（H₂，Zb110）</h3>
+<p><span class="math inline">\(J=-0.0017\)</span> Ha、<span class="math inline">\(K=-0.1603\)</span> Ha、<span class="math inline">\(S=0.7529\)</span>：</p>
+<p><span class="math display">\[
+E_-=-1+\frac{J+K}{1+S^2}=-1.1034\ \text{Ha},\quad
+E_+=-1+\frac{J-K}{1-S^2}=-0.6338\ \text{Ha},
+\]</span></p>
+<p><span class="math inline">\(\Delta E=0.4696\)</span> Ha <span class="math inline">\(=12.777\)</span> eV。<span class="math inline">\(T=300\)</span> K 时 <span class="math inline">\(\eta_{\rm spin}=1.0\)</span>；2:1（<span class="math inline">\(\eta=1/3\)</span>）在 <span class="math inline">\(T=213{,}913\)</span> K。</p>
+<h3 id="档位与边界">档位与边界</h3>
+<p><span class="math inline">\(E_\pm\)</span>、<span class="math inline">\(\Delta E\)</span>、<span class="math inline">\(\tanh\)</span> <strong>导出</strong>；<span class="math inline">\(J,K\)</span> 是<strong>具名条件（C）</strong>；两能级是<strong>结构选择（I）</strong>。多支时写 <span class="math inline">\(\sum p_i\eta_i\)</span>；<span class="math inline">\(\Delta E\)</span> 在超导/自旋涨落里是 meV 级，2:1 的温区随 <span class="math inline">\(\Delta E\)</span> 差三个量级，H₂ 的 213,913 K 不是普遍值。</p>
+<hr />
+<h2 id="填充-eta_rm-fill">§2 填充 <span class="math inline">\(\eta_{\rm fill}\)</span></h2>
+<h3 id="定义与推导">定义与推导</h3>
+<p>d 电子（半满 5）：</p>
+<p><span class="math display">\[
+\eta_{\rm fill}=\frac{|n_d-5|}{5},\qquad n_d=\sum_{i\in d}P_{ii},
+\tag{2.1}
+\]</span></p>
+<p><span class="math inline">\(\mathbf P=2\sum_{k\le N/2}\mathbf c_k\mathbf c_k^\top\)</span> 是 Zc036 §0 的密度矩阵。</p>
+<p>s/p 电子（半满 4，主族/贵金属）：</p>
+<p><span class="math display">\[
+\eta_{\rm fill}^{\rm sp}=\frac{|n_{\rm sp}-4|}{4}.
+\tag{2.2}
+\]</span></p>
+<h3 id="数值">数值</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">材料</th>
+<th style="text-align: left;">口径</th>
+<th style="text-align: right;"><span class="math inline">\(n\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\eta_{\rm fill}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Cu</td>
+<td style="text-align: left;">s/p</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"><strong>0.75</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Al</td>
+<td style="text-align: left;">s/p</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"><strong>0.25</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Fe</td>
+<td style="text-align: left;">d</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;"><strong>0.20</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Cr₃Ir</td>
+<td style="text-align: left;">d</td>
+<td style="text-align: right;">4.75</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td style="text-align: left;">H₂</td>
+<td style="text-align: left;">s/p</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.75</td>
+</tr>
+</tbody>
+</table>
+<h3 id="档位与边界-1">档位与边界</h3>
+<p><span class="math inline">\(n_d\)</span>、<span class="math inline">\(n_{\rm sp}\)</span> 是<strong>具名条件（C）</strong>；<span class="math inline">\(\mathbf P\)</span> 与 <span class="math inline">\(\eta_{\rm fill}\)</span> 是<strong>导出</strong>。两种半满参考（d⁵ / s/p 4）并列，<strong>不能混算</strong>；同一材料若两者都有（Cu 有 d¹⁰ 与 4s¹），并列成两个分量，权重是 I。</p>
+<hr />
+<h2 id="相位-eta_theta">§3 相位 <span class="math inline">\(\eta_\theta\)</span></h2>
+<h3 id="定义与推导-1">定义与推导</h3>
+<p><span class="math display">\[
+\theta_\kappa=\frac{\pi}{12}-\frac29=0.039577,\qquad
+\eta_\theta=\frac{\theta_\kappa}{\pi/12}=1-\frac{8}{3\pi}=0.1512.
+\tag{3.1}
+\]</span></p>
+<p>Zb042 §3.5 的每格能量 <span class="math inline">\(q_{\rm slot}=A^2\sqrt5\theta_\kappa^2\)</span> 来自“格的能量 = 相位偏离的平方”：<span class="math inline">\(q=A^2(1-M^2)\)</span>、<span class="math inline">\(M=1+\sqrt2\cos\theta\)</span> 在偏离处展开。</p>
+<h3 id="档位与边界-2">档位与边界</h3>
+<p><span class="math inline">\(\theta_\kappa\)</span> <strong>导出</strong>（Zb036 定理 5.4）；归一化是 <strong>I</strong>；<span class="math inline">\(q_{\rm slot}\)</span> 导出（含 <span class="math inline">\(A^2\)</span> 与 <span class="math inline">\(7^2\)</span> 的 C）。<strong><span class="math inline">\(2/9\)</span> 同名不同对象</strong>：<span class="math inline">\(\theta_\kappa\)</span> 里的 <span class="math inline">\(2/9\)</span> 是三段分解角，配对权重积的 <span class="math inline">\(2/9\)</span> 是另一个，不能合并（Zb086 的三近名纪律）。<span class="math inline">\(\eta_\theta\)</span> 只到 0.151，不是主项。</p>
+<hr />
+<h2 id="边界-eta_b">§4 边界 <span class="math inline">\(\eta_b\)</span></h2>
+<h3 id="定义与推导-2">定义与推导</h3>
+<p>Zb086 定义 1.1：<span class="math inline">\(b_S=\mathbf 1_S^{\mathsf T}W\varphi/|S|_W\)</span>；<span class="math inline">\(\eta_b=|b_S|/b_0\)</span>。定理 1.3（加权边界通量律）：<span class="math inline">\(b_S^{\rm new}-b_S=-\Phi_{\partial S}/|S|_W\)</span>，<span class="math inline">\(\Phi_{\partial S}=\sum_{e\in\partial S}\sigma_ef_e\)</span>。</p>
+<p><strong>关键</strong>：<span class="math inline">\(S=V\)</span> 时 <span class="math inline">\(\Phi_{\partial S}=0\)</span>，<span class="math inline">\(b(\tau)=b(0)\)</span>（定理 2.1）——内部偏置不随历史变；只有真子系统的偏置能经边界通量改变。</p>
+<h3 id="数值-1">数值</h3>
+<p>太阳（两体零模解，<span class="math inline">\(W=\operatorname{diag}(M,m_p)\)</span>）：<span class="math inline">\(b_\odot/R_\odot=1.067\)</span>（Zb086 命题 3.1）。</p>
+<h3 id="档位与边界-3">档位与边界</h3>
+<p><span class="math inline">\(b_S\)</span> 与 <span class="math inline">\(\Phi_{\partial S}\)</span> <strong>导出</strong>；<span class="math inline">\(b_0\)</span> 是 <strong>C</strong>；<span class="math inline">\(W\)</span> 的选择是 <strong>I</strong>。封闭系统（<span class="math inline">\(S=V\)</span>）的边界项恒为常数，不是动力；<span class="math inline">\(\eta_b\)</span> 的动力只来自边界。</p>
+<hr />
+<h2 id="记录-eta_rm-rec">§5 记录 <span class="math inline">\(\eta_{\rm rec}\)</span></h2>
+<h3 id="定义与推导-3">定义与推导</h3>
+<p>顶记录权重 <span class="math inline">\(w_{\max}\)</span>（Zc074 测量 2.1）：</p>
+<p><span class="math display">\[
+\eta_{\rm rec}=1-w_{\max}\in[0,1].
+\tag{5.1}
+\]</span></p>
+<p>记录 <span class="math inline">\(r\)</span> 的权重是投影到 <span class="math inline">\(\mathcal H_r\)</span> 的范数平方，<span class="math inline">\(\dim\mathcal H_r=\binom{s_r}{s_r/2}\)</span>（Zc069 定理 1.1）；<span class="math inline">\(w_{\max}\)</span> 是其中最大者。</p>
+<h3 id="数值-2">数值</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">体系</th>
+<th style="text-align: right;"><span class="math inline">\(w_{\max}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\eta_{\rm rec}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">H₂O/6-31G</td>
+<td style="text-align: right;">0.7346</td>
+<td style="text-align: right;"><strong>0.2654</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">N₂ 解离</td>
+<td style="text-align: right;">0.998</td>
+<td style="text-align: right;"><strong>0.002</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="档位与边界-4">档位与边界</h3>
+<p><span class="math inline">\(w_{\max}\)</span> 是<strong>导出</strong>；记录的定义是<strong>读法（I）</strong>（Zc067）。记录数 <span class="math inline">\(k_{\rm rec}\)</span> 的闭式是开放项（背靠 Zc067 定理 2.1）；<span class="math inline">\(\eta_{\rm rec}\)</span> 用 <span class="math inline">\(w_{\max}\)</span>，不依赖它。基组依赖（0.75 vs 0.73），是 C。</p>
+<hr />
+<h2 id="l2-亚层-eta_l2">§6 L2 亚层 <span class="math inline">\(\eta_{L2}\)</span></h2>
+<h3 id="定义与推导-4">定义与推导</h3>
+<p>旧库的 L2 亚层结构（三个亚层），相邻权重比的对数 <span class="math inline">\(f_i=|\log(p_i/p_{i+1})|\)</span>，以 <span class="math inline">\(2{:}1\)</span> 为参考（<span class="math inline">\(f=\log2\)</span>）：</p>
+<p><span class="math display">\[
+\eta_{L2}=\max_i\frac{|f_i-\log2|}{\log2}\in[0,1].
+\tag{6.1}
+\]</span></p>
+<p>严格 <span class="math inline">\(2{:}1{:}1\)</span> 给 0；<span class="math inline">\(3{:}1{:}1\)</span> 给 0.585；全等权给 1。</p>
+<h3 id="档位与边界-5">档位与边界</h3>
+<p><span class="math inline">\(f_i\)</span> <strong>导出</strong>（给定亚层权重）；<span class="math inline">\(2{:}1\)</span> 参考是 <strong>I</strong>。<span class="math inline">\(2{:}1\)</span> 在库里多处出现（稳态二分支、层权、路径稳态），<strong>同名不同对象</strong>；<span class="math inline">\(\eta_{L2}\)</span> 只度量 L2 亚层的比值。层数不同时 <span class="math inline">\(f_i\)</span> 的个数与参考要重定。</p>
+<hr />
+<h2 id="合成与数值">§7 合成与数值</h2>
+<p>(0.1) 的均方根；填充参考规则：过渡金属用 d⁵，主族/贵金属用 s/p 的 4 电子；两套不混用。</p>
+<p>用 s/p 参考（v2）的数值：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">材料</th>
+<th style="text-align: right;">填充</th>
+<th style="text-align: right;">自旋</th>
+<th style="text-align: right;"><span class="math inline">\(\eta\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">H₂</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;"><strong>1.287</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Fe</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.959</td>
+<td style="text-align: right;"><strong>1.124</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Cu</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><strong>0.810</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Cr₃Ir</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><strong>0.586</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Al</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><strong>0.395</strong></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(\eta\)</span> 可超过 1（均方根在多个分量取 1 时）；若要 <span class="math inline">\([0,1]\)</span> 用平均 <span class="math inline">\(\sqrt{\frac16\sum}\)</span> 或 max。排序对合成方式与填充参考敏感，<strong>绝对值只在指定参考后有含义</strong>。</p>
+<hr />
+<h2 id="记账">记账</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">六因素定义（§1–§6）</td>
+<td style="text-align: left;">导出（含 C/I）</td>
+<td style="text-align: left;">各节标出</td>
+</tr>
+<tr>
+<td style="text-align: left;">合成 (0.1)</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">平方和、等权</td>
+</tr>
+<tr>
+<td style="text-align: left;">填充参考（d⁵ / s/p）</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">按材料类型选</td>
+</tr>
+<tr>
+<td style="text-align: left;">数值（§1–§7）</td>
+<td style="text-align: left;">测量/导出</td>
+<td style="text-align: left;">脚本 zd097–zd100</td>
+</tr>
+</tbody>
+</table>
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">条目</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">§1</td>
+<td style="text-align: left;">两支权重 tanh</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb110、玻尔兹曼</td>
+</tr>
+<tr>
+<td style="text-align: left;">§2</td>
+<td style="text-align: left;">填充 d/s/p</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zc036</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3</td>
+<td style="text-align: left;">相位 0.1512</td>
+<td style="text-align: left;">导出/I</td>
+<td style="text-align: left;">Zb042、Zb036</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4</td>
+<td style="text-align: left;">边界通量律</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb086 定理 1.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">记录权重</td>
+<td style="text-align: left;">导出/读法</td>
+<td style="text-align: left;">Zc069、Zc074</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">L2 比值</td>
+<td style="text-align: left;">导出/I</td>
+<td style="text-align: left;">旧库的 L2 亚层结构</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7</td>
+<td style="text-align: left;">合成与数值</td>
+<td style="text-align: left;">I/测量</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb129,
+  title  = {非中心态的六因素：两支权重、填充、相位、边界、记录与L2亚层},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb129},
+  url    = {https://sdoygb.github.io/Zero/Zb129/}
+}</pre></div><div class="nav"><a href="../Zb128/">← Zb128</a><a href="../Zb130/">Zb130 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

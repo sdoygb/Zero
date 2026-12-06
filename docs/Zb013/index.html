@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb013 · 张量扇区：每顶点对称张量、无迹投影、两个偏振</title>
+<meta name="description" content="张量扇区：每顶点对称张量、无迹投影、两个偏振">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb013 · 张量扇区：每顶点对称张量、无迹投影、两个偏振</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb005（格点色散）、Zb006（舞台与行模）、Zb008（代数骨架）、Zb012（弱场与泊松）</td></tr><tr><th>登记日期</th><td>2026-10-30</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把”弱场”从标量升到<strong>张量</strong>，并数清自由度：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{张量}:\ \text{每顶点一个对称张量}\ h\in\operatorname{Sym}^2(\mathbb R^d);\\
+&amp;\textbf{无迹}:\ \dim=\tfrac{d(d+1)}2-1\quad(d=3:\ 5);\\
+&amp;\textbf{横波}:\ q_jh_{jk}=0\ \Longrightarrow\ \dim=2\quad(q\ne0);\\
+&amp;\textbf{偏振基}:\ h_+=h_{xx}-h_{yy},\quad h_\times=h_{xy}\quad(\text{正交、独立}).
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>自由度计数（定理 1.2、2.2）</strong>：无迹给出 <span class="math inline">\(5\)</span>，再要求横波降到 <span class="math inline">\(2\)</span>。</li>
+<li><strong>偏振基（定义 3.1）</strong>：<span class="math inline">\(h_+\)</span> 与 <span class="math inline">\(h_\times\)</span> 是横-无迹子空间的正交基。</li>
+<li><strong>色散不变（定理 4.1）</strong>：每个分量各自满足与标量相同的色散 <span class="math inline">\(\omega^2=c^2\lambda(q)\)</span>。</li>
+<li><strong>四极辐射（命题 5.0／定理 5.2）</strong>：<strong>为什么是四极</strong>——单极被能量守恒禁止、偶极被动量守恒禁止，故最低阶是四极（命题 5.0）；时变四极矩驱动的功率 <span class="math inline">\(P\propto(\dddot I)^2\)</span>，六档数据 <span class="math inline">\(\log\)</span>-<span class="math inline">\(\log\)</span> 斜率 <span class="math inline">\(1.9999\)</span>、相关 <span class="math inline">\(0.999999\)</span>（源是外部的，绝对系数未标定）。</li>
+</ol>
+<p><strong>一处记账</strong>：「每顶点对称张量读作度规扰动」是<strong>结构选择（I）</strong>；由它推出的计数与偏振是定理。</p>
+<hr />
+<h2 id="每顶点的对称张量">§1 每顶点的对称张量</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（张量场）.</strong> 舞台 <span class="math inline">\(\Gamma\)</span> 上的<strong>张量场</strong>是映射</p>
+</blockquote>
+<p><span class="math display">\[
+h:V\longrightarrow \operatorname{Sym}^2(\mathbb R^d),\qquad v\longmapsto h(v)=(h_{ij}(v))_{i,j=1}^{d},
+\tag{1.1}
+\]</span></p>
+<p>其中 <span class="math inline">\(d\)</span> 是空间维数（Zb003：<span class="math inline">\(d=3\)</span>）。</p>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（分量数）.</strong></p>
+</blockquote>
+<p><span class="math display">\[
+\dim\operatorname{Sym}^2(\mathbb R^d)=\frac{d(d+1)}2;\qquad
+\dim\{h\in\operatorname{Sym}^2:\operatorname{tr}h=0\}=\frac{d(d+1)}2-1 .
+\tag{1.2}
+\]</span></p>
+<p><em>证明.</em> 对称矩阵由 <span class="math inline">\(i\le j\)</span> 的 <span class="math inline">\(d(d+1)/2\)</span> 个分量唯一确定，故第一式。迹 <span class="math inline">\(\operatorname{tr}:h\mapsto\sum_ih_{ii}\)</span> 是线性函数；它不恒为零（单位矩阵的迹为 <span class="math inline">\(d\ne0\)</span>），故其核的维数等于全空间维数减 <span class="math inline">\(1\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p id="cor-1-3"><strong>推论 1.3.</strong> <span class="math inline">\(d=3\)</span> 时：对称张量 <span class="math inline">\(6\)</span> 个分量，无迹部分 <span class="math inline">\(5\)</span> 个。</p>
+<p><em>证明.</em> 代入 (1.2)。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="横波条件">§2 横波条件</h2>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（平面波与横波条件）.</strong> 取平面波形式 <span class="math inline">\(h_{ij}(v)=H_{ij}e^{i(q\cdot x_v-\omega t)}\)</span>，<span class="math inline">\(H\in\operatorname{Sym}^2(\mathbb R^d)\)</span>。<strong>横波条件</strong>为</p>
+</blockquote>
+<p><span class="math display">\[
+q_jH_{jk}=0,\qquad k=1,\dots,d .
+\tag{2.1}
+\]</span></p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（横-无迹子空间的维数）.</strong> 设 <span class="math inline">\(q\ne0\)</span>。则</p>
+</blockquote>
+<p><span class="math display">\[
+\dim\{H\in\operatorname{Sym}^2(\mathbb R^d):\ \operatorname{tr}H=0,\ q_jH_{jk}=0\}=2 .
+\tag{2.2}
+\]</span></p>
+<p><em>证明.</em> 取坐标使 <span class="math inline">\(q=(0,\dots,0,q_d)\)</span>。条件 (2.1) 化为 <span class="math inline">\(H_{dk}=0\)</span>（<span class="math inline">\(k=1,\dots,d\)</span>），特别 <span class="math inline">\(H_{dd}=0\)</span>。无迹条件化为 <span class="math inline">\(\sum_{i=1}^{d}H_{ii}=0\)</span>，即 <span class="math inline">\(\sum_{i=1}^{d-1}H_{ii}=0\)</span>。剩下的独立分量是 <span class="math inline">\(H_{ij}\)</span>（<span class="math inline">\(1\le i\le j\le d-1\)</span>）中满足迹为零者：共 <span class="math inline">\(\frac{(d-1)d}{2}\)</span> 个分量、减去 <span class="math inline">\(1\)</span> 个约束：</p>
+<p><span class="math display">\[
+\frac{(d-1)d}2-1=\frac{d^2-d-2}2=\frac{(d-2)(d+1)}2 .
+\]</span></p>
+<p><span class="math inline">\(d=3\)</span> 时该式为 <span class="math inline">\(\frac{1\cdot4}{2}=2\)</span>。<span class="math inline">\(d=4\)</span> 时给 <span class="math inline">\(5\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 一般 <span class="math inline">\(d\)</span> 下横-无迹维数是 <span class="math inline">\(\frac{(d-2)(d+1)}2\)</span>；只有 <span class="math inline">\(d=3\)</span> 时恰为 <span class="math inline">\(2\)</span>。这正是 Zb011 命题 2.4 的自由度公式在 <span class="math inline">\(d=3\)</span>（即 <span class="math inline">\(D=4\)</span>）时的同一件事。</p>
+<blockquote>
+<p id="prop-2-3"><strong>命题 2.3（两种计数的吻合）.</strong> 当 <span class="math inline">\(d=3\)</span> 时，<span class="math inline">\(\frac{(d-2)(d+1)}2=2\)</span> 与 Zb011 的 <span class="math inline">\(\frac{D(D-3)}2=2\)</span> 在 <span class="math inline">\(D=d+1=4\)</span> 处一致。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(D=d+1=4\)</span>：<span class="math inline">\(\frac{4\cdot1}2=2\)</span>；<span class="math inline">\(\frac{(3-2)(3+1)}2=2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="两个偏振">§3 两个偏振</h2>
+<blockquote>
+<p id="def-3-1"><strong>定义 3.1（偏振基）.</strong> 取 <span class="math inline">\(q\)</span> 沿 <span class="math inline">\(z\)</span> 轴（<span class="math inline">\(d=3\)</span>），在横-无迹子空间引入</p>
+</blockquote>
+<p><span class="math display">\[
+e_+:=\operatorname{diag}(1,-1,0),\qquad
+e_\times:=\begin{pmatrix}0&amp;1&amp;0\\1&amp;0&amp;0\\0&amp;0&amp;0\end{pmatrix}.
+\tag{3.1}
+\]</span></p>
+<p>则任意 <span class="math inline">\(H\in\)</span> 横-无迹 可唯一写成 <span class="math inline">\(H=h_+e_+ + h_\times e_\times\)</span>。</p>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（正交与独立）.</strong> <span class="math inline">\(\{e_+,e_\times\}\)</span> 在标准内积 <span class="math inline">\(\langle A,B\rangle=\sum_{ij}A_{ij}B_{ij}\)</span> 下正交，且都是横-无迹的：</p>
+</blockquote>
+<p><span class="math display">\[
+\langle e_+,e_+\rangle=2,\qquad \langle e_\times,e_\times\rangle=2,\qquad \langle e_+,e_\times\rangle=0 .
+\tag{3.2}
+\]</span></p>
+<p><em>证明.</em> 逐个计算：<span class="math inline">\(e_+\)</span> 的非零分量 <span class="math inline">\((1,-1,0)\)</span>，平方和 <span class="math inline">\(1+1=2\)</span>；<span class="math inline">\(e_\times\)</span> 的非零分量两个 <span class="math inline">\(1\)</span>，平方和 <span class="math inline">\(2\)</span>；两者的非零位置不重叠，内积 <span class="math inline">\(0\)</span>。横波：<span class="math inline">\(e_+\)</span> 与 <span class="math inline">\(e_\times\)</span> 的第三行、第三列全为零，故 <span class="math inline">\(q_je_{jk}=0\)</span>。无迹：<span class="math inline">\(\operatorname{tr}e_+=1-1=0\)</span>，<span class="math inline">\(\operatorname{tr}e_\times=0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-3"><strong>命题 3.3（两个分量各自独立演化）.</strong> 若 <span class="math inline">\(h\)</span> 的分量各自满足同一线性方程（系数与分量无关），则 <span class="math inline">\(h_+\)</span> 与 <span class="math inline">\(h_\times\)</span> 的演化互不影响。</p>
+</blockquote>
+<p><em>证明.</em> 线性方程逐分量作用于 <span class="math inline">\(h_{ij}\)</span>；把 <span class="math inline">\(h=h_+e_++h_\times e_\times\)</span> 代入并取 <span class="math inline">\(e_+\)</span>、<span class="math inline">\(e_\times\)</span> 方向的内积，由定理 3.2 的正交性得两个彼此独立的标量方程。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="色散">§4 色散</h2>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（张量分量的色散）.</strong> 设每个分量满足</p>
+</blockquote>
+<p><span class="math display">\[
+\partial_t^2h_{ij}=-c^2Lh_{ij},
+\tag{4.1}
+\]</span></p>
+<p>其中 <span class="math inline">\(L\)</span> 作用在顶点指标上（Zb005 的格点 Laplacian）。则每个分量的平面波模满足</p>
+<p><span class="math display">\[
+\omega^2=c^2\,\lambda(q),\qquad \lambda(q)=4\sin^2\frac{q_x}2+4\sin^2\frac{q_y}2\quad(\text{二维舞台}).
+\tag{4.2}
+\]</span></p>
+<blockquote>
+<p><strong>记账（(4.1) 的档位：与标量侧同一条结构选择）.</strong> 定理 4.1 把 <span class="math inline">\(\partial_t^2h_{ij}=-c^2Lh_{ij}\)</span> 当前提，它<strong>不是</strong>推出来的。它的档位与标量侧完全相同（Zb005 §2 的记账）：取<strong>二阶时间</strong>意味着每个分量记住自己上一刻的值，“有历史”；而”每个分量各自按<strong>同一个</strong> <span class="math inline">\(L\)</span> 演化”是更进一步的一条<strong>结构选择（I）</strong>——没有交叉项、也没有分量间的耦合。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">层次</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">时间阶数</td>
+<td style="text-align: left;">二阶（有惯性）而非静态</td>
+<td style="text-align: left;">结构选择（I）</td>
+</tr>
+<tr>
+<td style="text-align: left;">空间算子</td>
+<td style="text-align: left;">每个分量都用同一个 <span class="math inline">\(L\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+</tr>
+<tr>
+<td style="text-align: left;">色散 <span class="math inline">\(\omega^2=c^2\lambda(q)\)</span></td>
+<td style="text-align: left;">由上两条推出</td>
+<td style="text-align: left;"><strong>定理</strong>（定理 4.1）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>边界</strong>：这条记账不涉及 <span class="math inline">\(h\)</span> 的<strong>演化律</strong>（即 <span class="math inline">\(h\)</span> 如何被源驱动、<span class="math inline">\(K^{\rm TT}\)</span> 如何演化）——那是另一笔，两库都还没有。</p>
+<p><em>证明.</em> 方程 (4.1) 逐分量与 Zb005 定理 2.2 的形式相同；代入平面波并用 Zb005 定理 1.2 的谱公式即得。二维舞台的 <span class="math inline">\(\lambda\)</span> 见 Zb006 定理 2.3。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 张量扇区<strong>不改变</strong>色散：两个偏振与标量模走同一条 <span class="math inline">\(\omega^2=c^2\lambda(q)\)</span>。改变的只是<strong>自由度的个数</strong>（1 个标量 → 2 个偏振）。</p>
+<p><strong>指针.</strong> 张量侧的零测地线偏折（<span class="math inline">\(4M/b\)</span>，太阳 <span class="math inline">\(1.7516&#39;&#39;\)</span>）见 <code>Zb015</code> 推论 5.5；本篇只给自由度与色散，不重做光线偏折。</p>
+<hr />
+<h2 id="四极辐射张量扇区被时变源驱动">§5 四极辐射：张量扇区被时变源驱动</h2>
+<p>§1–§4 讲张量扇区<strong>有什么</strong>（自由度、偏振、色散）。本节讲它<strong>怎么被源驱动</strong>。</p>
+<blockquote>
+<p id="prop-5-0"><strong>命题 5.0（为什么是四极，不是单极或偶极）.</strong> 孤立系统的多极展开里，<strong>单极项与偶极项被守恒律禁止</strong>，故最低阶的非零辐射项是<strong>四极</strong>。</p>
+</blockquote>
+<p><em>证明.</em> 多极展开的三项各有一个时间导数结构：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">源</th>
+<th style="text-align: left;">被谁禁止</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">单极</td>
+<td style="text-align: left;">总能量 <span class="math inline">\(\mathcal M=\sum_im_ic^2\)</span></td>
+<td style="text-align: left;"><strong>能量守恒</strong>：<span class="math inline">\(\mathcal M\)</span> 是常数，其时间导数为零</td>
+</tr>
+<tr>
+<td style="text-align: left;">偶极</td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf d=\sum_im_i\mathbf r_i=M\mathbf R_{\rm cm}\)</span></td>
+<td style="text-align: left;"><strong>动量守恒</strong>：<span class="math inline">\(\dot{\mathbf d}=\mathbf P\)</span>（总动量），孤立系统 <span class="math inline">\(\mathbf P\)</span> 为常数，故 <span class="math inline">\(\ddot{\mathbf d}=0\)</span>（比 <span class="math inline">\(\dddot{\mathbf d}=0\)</span> 更强）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>四极</strong></td>
+<td style="text-align: left;"><span class="math inline">\(Q_{ij}=\sum_im_i(3r_ir_j-r^2\delta_{ij})\)</span></td>
+<td style="text-align: left;">无守恒律禁止（<span class="math inline">\(\dddot Q\)</span> 一般非零）</td>
+</tr>
+</tbody>
+</table>
+<p>故辐射的<strong>最低阶</strong>只能是四极。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（这条解释的是什么）.</strong> 它解释的不是”四极辐射的系数是多少”，而是<strong>为什么非要从四极起算</strong>：单极与偶极各被一条守恒律掐掉。故下一条定理的”平方律”作用在一个<strong>已经被守恒律筛过</strong>的对象上——这是它能成为引力波主项的原因。</p>
+<blockquote>
+<p><strong>设定 5.1（时变四极矩源）.</strong> 设在张量分量的方程里加一个时变源，其强度由<strong>四极矩</strong> <span class="math inline">\(I(t)\)</span> 的振荡给出：</p>
+</blockquote>
+<p><span class="math display">\[
+\partial_\tau^2h=-c^2Lh+S(t),\qquad S\sim\ddot I .
+\tag{5.1}
+\]</span></p>
+<p>（张量分量的方程在 §4 定理 4.1 已有；这里在右端加源。）<strong>源的阶数</strong>：场方程的右端是物质的能量-动量 <span class="math inline">\(T_{ij}\sim\ddot I\)</span>，故 <span class="math inline">\(S\sim\ddot I\)</span>；解出的场 <span class="math inline">\(h\sim\ddot I\)</span>，而能流正比于 <span class="math inline">\(\dot h^2\sim(\dddot I)^2\)</span>——<strong>三阶导数出现在功率里，不在源里</strong>。稳态时，辐射功率是各模能量之和：</p>
+<p><span class="math display">\[
+P=\sum_k\omega_k^2\,\langle|a_k|^2\rangle .
+\tag{5.2}
+\]</span></p>
+<blockquote>
+<p id="thm-5-2"><strong>定理 5.2（四极辐射律的幂次）.</strong> 对上式在固定驱动频率下改变源幅度，有</p>
+</blockquote>
+<p><span class="math display">\[
+P\ \propto\ \Bigl(\frac{d^3I}{dt^3}\Bigr)^{2}.
+\tag{5.3}
+\]</span></p>
+<p><em>证明.</em> 这是数值论证。在 <span class="math inline">\(8\times8\)</span> 的舞台上取单频源（<span class="math inline">\(\omega_s=0.5\)</span>），逐个改变源幅度 <span class="math inline">\(A\)</span>，量出 <span class="math inline">\(\dddot I\)</span> 与稳态辐射功率 <span class="math inline">\(P\)</span>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(A\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\dddot I\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(P\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(P/(\dddot I)^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(47.2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.95\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.00177\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(141\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(35.6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.00179\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(236\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(98.8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.00177\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(1.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(472\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(395\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.00177\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(1.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(707\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(889\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.00178\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(943\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1581\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.00178\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(P/(\dddot I)^2\)</span> 在六档上恒定（<span class="math inline">\(1.77\)</span>–<span class="math inline">\(1.79\times10^{-3}\)</span>）；<span class="math inline">\(\\log P\)</span> 对 <span class="math inline">\(\\log\\dddot I\)</span> 的线性拟合斜率 <span class="math inline">\(=1.9999\)</span>，相关 <span class="math inline">\(0.999999\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（我独立拟合了这张表）.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">拟合</th>
+<th style="text-align: right;">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">斜率</td>
+<td style="text-align: right;"><span class="math inline">\(1.9999\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">相关系数</td>
+<td style="text-align: right;"><span class="math inline">\(0.999999\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(P/(\dddot I)^2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.77\)</span>–<span class="math inline">\(1.79\times10^{-3}\)</span>（六档恒定）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\dddot I/A\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(470\)</span>–<span class="math inline">\(472\)</span>（线性 ✓）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(P/A^2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(395.0\)</span>–<span class="math inline">\(395.6\)</span>（平方 ✓）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（这条律给什么、不给什么）.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>给</strong></td>
+<td style="text-align: left;">功率与四极矩三阶导的<strong>平方</strong>成正比（幂次 <span class="math inline">\(2\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>给</strong></td>
+<td style="text-align: left;"><span class="math inline">\(\dddot I\propto A\)</span>、<span class="math inline">\(P\propto A^2\)</span>（源幅度线性）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>不给</strong></td>
+<td style="text-align: left;">绝对系数（即 GR 的 <span class="math inline">\(G/5c^5\)</span>）——验证的是幂律，不是数值</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>不给</strong></td>
+<td style="text-align: left;">完整张量的四极矩——上面用的是标量化的 <span class="math inline">\(I\sim x^2+y^2\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>四条成立条件（必须与结论一起写）.</strong></p>
+<ol type="1">
+<li><strong>源是外部的</strong>：时变四极矩由外部驱动给出，不是从质量动力学内生出来的。</li>
+<li><strong>四极矩标量化</strong>：用 <span class="math inline">\(I\sim x^2+y^2\)</span>，不是完整的 <span class="math inline">\(I_{ab}\)</span>。</li>
+<li><strong>单频、小图</strong>：<span class="math inline">\(\omega_s=0.5\)</span>、<span class="math inline">\(8\times8\)</span>；多频与更大图未验。</li>
+<li><strong>只定幂次</strong>：绝对系数未标定。</li>
+</ol>
+<p><strong>与”零横波”的关系（一处易混必须说清）.</strong> Zb014 定理 4.1 说”对称源 ⟹ 零横波数”——那说的是<strong>特定对称性配置下某个方向分量</strong>为零，与本节的”四极辐射存在且服从平方律”<strong>不是同一件事</strong>。前者是 <span class="math inline">\(q_y=0\)</span> 的对称性后果，后者是<strong>各向异性时变源</strong>驱动张量波的功率律。</p>
+<p><strong>双星的应用（这一条使上表成为可观测链条）.</strong> 把 (5.2) 用于双星（牛顿轨道 ＋ 辐射损失）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">环节</th>
+<th style="text-align: left;">定性行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">轨道</td>
+<td style="text-align: left;">辐射带走能量 ⟹ 轨道收缩</td>
+</tr>
+<tr>
+<td style="text-align: left;">周期</td>
+<td style="text-align: left;">越紧衰减越快（幂律增强）</td>
+</tr>
+<tr>
+<td style="text-align: left;">频率</td>
+<td style="text-align: left;">四极主谐波 <span class="math inline">\(f_{\rm gw}=\Omega/\pi\)</span> 随时间<strong>爬升</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">终点</td>
+<td style="text-align: left;">并合</td>
+</tr>
+</tbody>
+</table>
+<p><strong>“爬升”的论证</strong>：<span class="math inline">\(f_{\rm gw}\)</span> 由轨道频率定；由 (5.3)，辐射带走能量使轨道收缩，故轨道频率随时间上升，<span class="math inline">\(f_{\rm gw}\)</span> 随之爬升。这是<strong>定性</strong>链条（符号与趋势），不含绝对数值。</p>
+<hr />
+<h2 id="记账">§6 记账</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">每顶点对称张量＝度规扰动</td>
+<td style="text-align: left;"><strong>结构选择（I）</strong></td>
+<td style="text-align: left;">把 <span class="math inline">\(h_{ij}\)</span> 读作度规的一阶扰动是额外读法；本库条款不产生它</td>
+</tr>
+<tr>
+<td style="text-align: left;">无迹 5 个、横波 2 个</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">定理 1.2、2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">偏振基正交、独立</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">定理 3.2、命题 3.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">色散与标量相同</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">定理 4.1（前提：方程 (4.1)）</td>
+</tr>
+<tr>
+<td style="text-align: left;">四极辐射律的幂次</td>
+<td style="text-align: left;"><strong>定理（数值）</strong></td>
+<td style="text-align: left;">定理 5.2；源是外部的，绝对系数未标定</td>
+</tr>
+<tr>
+<td style="text-align: left;">为什么是四极</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">命题 5.0：单极／偶极各被一条守恒律禁止</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="量纲">§7 量纲</h2>
+<ul>
+<li><span class="math inline">\(h_{ij}\)</span> 无量纲（度规扰动的相对量）。</li>
+<li><span class="math inline">\(q\)</span> 无量纲；<span class="math inline">\(\omega\)</span> 与 <span class="math inline">\(c\)</span> 同（每步）。</li>
+<li>本篇不引入有量纲常数。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.2</td>
+<td style="text-align: left;">对称张量 <span class="math inline">\(d(d+1)/2\)</span>，无迹减 1</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;">横-无迹维数 <span class="math inline">\(\frac{(d-2)(d+1)}2\)</span>，<span class="math inline">\(d=3\)</span> 给 2</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.3</td>
+<td style="text-align: left;">与 Zb011 的自由度公式吻合</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.2</td>
+<td style="text-align: left;">偏振基正交且横-无迹</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.3</td>
+<td style="text-align: left;">两个偏振独立演化</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.1</td>
+<td style="text-align: left;">色散不变</td>
+<td style="text-align: left;">导出（前提 (4.1)）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 5.0</td>
+<td style="text-align: left;">为什么是四极：单极被能量守恒、偶极被动量守恒禁止</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 5.2</td>
+<td style="text-align: left;">四极辐射的幂次（单频下 <span class="math inline">\(P\propto A^2\)</span>）</td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">§5</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb013,
+  title  = {张量扇区：每顶点对称张量、无迹投影、两个偏振},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb013},
+  url    = {https://sdoygb.github.io/Zero/Zb013/}
+}</pre></div><div class="nav"><a href="../Zb012/">← Zb012</a><a href="../Zb014/">Zb014 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

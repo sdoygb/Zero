@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb070 · 共扼检验：对称闭包、覆盖判定与入库边界</title>
+<meta name="description" content="共扼检验：对称闭包、覆盖判定与入库边界">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb070 · 共扼检验：对称闭包、覆盖判定与入库边界</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb005、Zb007、Zb022、Zb032、Zb041、Zb047、Zb048、Zb049、Zb060、Zb067、Zb068（各篇的共扼闭包）</td></tr><tr><th>登记日期</th><td>2026-11-01</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇给「共扼检验」立一条可操作的判定，并把 52 条 staging 导出分成三档：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{S（陈述层）}:\ \text{claim 使用库内 Zero 定义};\qquad 44/52;\\
+&amp;\textbf{L（承重层）}:\ \text{被某条 Zero 推导实际使用};\qquad \text{约 }10\text{–}15;\\
+&amp;\textbf{A（公理层）}:\ \text{能从 Zb001 两条公理 + 构造推出且非定义展开};\qquad 0.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>结论</strong>：<span class="math inline">\(44/52\)</span> 在陈述层是 Zero-specific，<span class="math inline">\(8/52\)</span> 是 generic（<span class="math inline">\(6\)</span> 条纯 Mathlib，<span class="math inline">\(2\)</span> 条 staging-local 向量），<strong><span class="math inline">\(0/52\)</span> 是公理层的新物理定理</strong>。</p>
+<p><strong>入库边界</strong>：物理篇只收 <span class="math inline">\(\mathrm S+\mathrm L\)</span>（作推论/引理，标「共扼闭包」）；方法/判据/覆盖归本篇；generic 与弱对称留 <code>_staging/</code>。</p>
+<p><strong>边界</strong>：本篇不给新的可测预言；<span class="math inline">\(\mathrm S/\mathrm L/\mathrm A\)</span> 是人工判据，不是机器语义检查。审计的 R1–R3 只查 <code>sorryAx</code>、公理白名单、定理名与篇号，<strong>不查</strong> claim 是否使用库内定义，也不查是否承重。</p>
+<hr />
+<h2 id="为什么过了-lean不等于zero-定理">§1 为什么「过了 Lean」不等于「Zero 定理」</h2>
+<p><code>zero_lean</code> 的三条守则是：</p>
+<ol type="1">
+<li>R1：无 <code>sorryAx</code>；</li>
+<li>R2：公理白名单（<code>propext</code>、<code>Classical.choice</code>、<code>Quot.sound</code> 等）；</li>
+<li>R3：定理名对应真实存在的 Zb 篇号。</li>
+</ol>
+<p>这三条都是<strong>名字/公理层</strong>的检查。一条 <code>Equiv.sum_comp</code> 的置换恒等式可以命名为 <code>zbNNN_*</code>、通过 R1–R3；它的 claim 里没有库内定义，证明只用到 Mathlib 的求和引理，因此它是 Mathlib 事实。反过来，一条使用 <code>z074Sectors</code>、被 Zb067 的扇区分类实际使用的引理，即使证明只用初等算术，也是 Zero 体系内的东西。</p>
+<blockquote>
+<p><strong>判定 1.1（名字/公理 ≠ 语义）.</strong> 「过了 Lean」只证明形式正确与公理干净，不证明定理属于 Zero 体系。</p>
+</blockquote>
+<hr />
+<h2 id="三层判据">§2 三层判据</h2>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（S/L/A）.</strong> 对一条 staging 定理：</p>
+</blockquote>
+<ul>
+<li><strong>S（陈述层）</strong>：claim 的类型里出现库内 <code>Zero</code> 定义（如 <code>z074Sectors</code>、<code>mobilityAdj</code>、<code>z021Gram</code>、<code>wordShell</code>、<code>zb041K4Adj</code>）。</li>
+<li><strong>L（承重层）</strong>：该定理被某条 Zero 推导<strong>实际使用</strong>，不是「某个定义的一个对称」。</li>
+<li><strong>A（公理层）</strong>：能从 Zb001 两条公理 + 构造推出，且不是定义展开。</li>
+</ul>
+<blockquote>
+<p><strong>判定 2.2（三层的覆盖）.</strong> 52 条 staging 条目中：S 层通过 <span class="math inline">\(44\)</span> 条；L 层约 <span class="math inline">\(10\)</span>–<span class="math inline">\(15\)</span> 条；A 层 <span class="math inline">\(0\)</span> 条。依据：<code>_staging/conj_batch/USEFULNESS.md</code> 的逐条解析；S 层的判据是 claim 文本中出现的库内定义名。</p>
+</blockquote>
+<p><strong>读法</strong>：S 层不是「公理导出」；它只说明这条定理不是纯 Mathlib 拼盘。A 层为空，说明这批导出<strong>没有一条</strong>是由两条公理新推出的物理定理；它们的「Zero 内容」来自定义与结构，不来自新的物理输入。</p>
+<hr />
+<h2 id="覆盖52-条-staging-登记">§3 覆盖：52 条 staging 登记</h2>
+<p><strong>批量总覆盖</strong>（未登记的 316 条定理）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">含义</th>
+<th style="text-align: right;">条数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">不变/等变</td>
+<td style="text-align: right;">77</td>
+</tr>
+<tr>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">变号/变换律</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">新分支</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">不适用（数量/解析/元谓词/通用恒等式）</td>
+<td style="text-align: right;">217</td>
+</tr>
+<tr>
+<td style="text-align: left;">合计</td>
+<td style="text-align: left;"></td>
+<td style="text-align: right;">316</td>
+</tr>
+</tbody>
+</table>
+<p>逐条状态见 <code>_staging/conj_batch/LEDGER.md</code>；批量文件 14 个，staging 登记条目 52 条。</p>
+<p><strong>不是 Zero-specific 的 8 条</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">条目</th>
+<th style="text-align: left;">实际内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>zb022_min_eig_nonneg_iff_neg</code></td>
+<td style="text-align: left;">纯实数不等式 <code>(1+V)/2 ≥ 0 ↔︎ −1 ≤ V</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>zb040_log_closure_perm</code></td>
+<td style="text-align: left;">纯 <code>Real.log</code> 恒等式</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>zb040_log_antisym_perm</code></td>
+<td style="text-align: left;">纯 <code>Real.log</code> 恒等式</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>zb049_zero_vec_antipodal</code></td>
+<td style="text-align: left;">staging 自定义向量的变号</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>zb049_minus_vec_antipodal</code></td>
+<td style="text-align: left;">staging 自定义向量的不变</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>zb061_partition_normalized_perm</code></td>
+<td style="text-align: left;">纯求和恒等式</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>zb061_partition_eq_one_perm</code></td>
+<td style="text-align: left;">纯求和恒等式</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>zb061_entropy_mean_perm</code></td>
+<td style="text-align: left;">Shannon 熵的纯置换不变</td>
+</tr>
+</tbody>
+</table>
+<p><strong>承重子集</strong>（L 层的主要部分）：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">组</th>
+<th style="text-align: left;">导出内容</th>
+<th style="text-align: left;">应用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Zb005</td>
+<td style="text-align: left;">反射分支 / 全区间逆色散</td>
+<td style="text-align: left;">逆色散从 <code>[0,π]</code> 补到 <code>[−π,π]</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb067</td>
+<td style="text-align: left;">扇区旋转不变、<code>succ/pred</code> 互逆、块词扇区=1、壳取反不变、顶层分类共扼版</td>
+<td style="text-align: left;">扇区/顶层分类</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb049</td>
+<td style="text-align: left;">对径 Z2、0/−2 特征向量变换律</td>
+<td style="text-align: left;">八面体特征空间</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb041 / Zb032</td>
+<td style="text-align: left;"><code>star ω=ω²</code>、ω²-C3 分支、Cartan 内积共扼</td>
+<td style="text-align: left;">复共扼实形式/Cartan</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb048</td>
+<td style="text-align: left;">统一完美性、完美匹配集 S4 不变、核/idx 共扼</td>
+<td style="text-align: left;">S4/S3 作用与轨道</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb007</td>
+<td style="text-align: left;">特征值共扼不变、特征向量逐分量 <code>star</code></td>
+<td style="text-align: left;">2×2 Hermitian 实形式</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb022</td>
+<td style="text-align: left;"><code>V↦−V</code> 特征方程互换、正定性反射分支</td>
+<td style="text-align: left;">负 V 分支</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb047 / Zb060</td>
+<td style="text-align: left;">熵/层权/配分的置换不变</td>
+<td style="text-align: left;">标准对称（弱–中）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="应用强度">§4 应用强度</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">应用</th>
+<th style="text-align: left;">共扼定理是否必要</th>
+<th style="text-align: left;">解决了什么</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Zb005 全区间逆色散</td>
+<td style="text-align: left;"><strong>是</strong>（负支原定理覆盖不到）</td>
+<td style="text-align: left;">半区间 → 全 Brillouin 区间</td>
+<td style="text-align: left;"><strong>实质</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb067 扇区旋转</td>
+<td style="text-align: left;"><strong>是</strong>（覆盖 4 条词级目标）</td>
+<td style="text-align: left;">扇区/块词分类</td>
+<td style="text-align: left;">强</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb049 特征空间</td>
+<td style="text-align: left;">是（0/−2 变换律）</td>
+<td style="text-align: left;">八面体 Z2 分解</td>
+<td style="text-align: left;">中强</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb041/Zb032 实形式/Cartan</td>
+<td style="text-align: left;">是（ω² 分支）</td>
+<td style="text-align: left;">复共扼实结构</td>
+<td style="text-align: left;">中强</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb048 轨道/完美性</td>
+<td style="text-align: left;">是（统一闭包）</td>
+<td style="text-align: left;">S4/S3 作用</td>
+<td style="text-align: left;">中</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb007 特征向量共扼</td>
+<td style="text-align: left;">概念上是；可直接核验</td>
+<td style="text-align: left;">实形式</td>
+<td style="text-align: left;">中（非必要）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb022 反射分支</td>
+<td style="text-align: left;">是（负 V 分支）</td>
+<td style="text-align: left;">正定性条件</td>
+<td style="text-align: left;">中</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb047/Zb060/Zb040</td>
+<td style="text-align: left;">弱（标准对称）</td>
+<td style="text-align: left;">熵/配分/对数闭包</td>
+<td style="text-align: left;">弱–中</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定 4.1（应用边界）.</strong> 这批导出<strong>没有</strong>产生新的可测预言；它们的应用是补定义域、补实形式、补统一作用与分类闭包。最硬的一条是 Zb005 全区间逆色散。</p>
+<hr />
+<h2 id="入库规则">§5 入库规则</h2>
+<blockquote>
+<p><strong>规则 5.1（物理篇只收 S+L）.</strong> 旧文章只收「陈述使用库内定义 + 被该文章对象实际使用」的条目；每条以「推论（共扼闭包）」出现，标明来源状态（定理/结构选择/约定），并指向本篇。</p>
+</blockquote>
+<blockquote>
+<p><strong>规则 5.2（方法归本篇）.</strong> 判据、覆盖表、generic 清单、入库边界归 Zb070；本篇自己的方法性定理用 <code>zb070_*</code>，<strong>不占用</strong> <code>zbNNN_*</code> 名字。</p>
+</blockquote>
+<blockquote>
+<p><strong>规则 5.3（generic 留暂存）.</strong> 纯 Mathlib 恒等式、staging-local 向量定律、弱对称条目留在 <code>_staging/conj_batch/</code>，不登记为 Zero 定理。</p>
+</blockquote>
+<p><strong>读法</strong>：这条边界的目的是<strong>不让「共扼导出」伪装成物理动机</strong>。物理篇的叙事保持「现实物理导向」；共扼层只是一次对称/闭包操作，归方法篇记账。</p>
+<hr />
+<h2 id="自检">§6 自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 2.1</td>
+<td style="text-align: left;">S/L/A 三层判据</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">判定 2.2</td>
+<td style="text-align: left;">52 条：S 44 / generic 8 / L 10–15 / A 0</td>
+<td style="text-align: left;">判定（人工+文本解析）</td>
+<td style="text-align: left;">§2、<code>_staging/conj_batch/USEFULNESS.md</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">§3</td>
+<td style="text-align: left;">316 条覆盖 A 77 / B 19 / C 3 / D 217</td>
+<td style="text-align: left;">判定（LEDGER）</td>
+<td style="text-align: left;"><code>_staging/conj_batch/LEDGER.md</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">§4</td>
+<td style="text-align: left;">应用强度表；无新可测预言</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">规则 5.1–5.3</td>
+<td style="text-align: left;">物理只收 S+L；方法归本篇；generic 留暂存</td>
+<td style="text-align: left;">结构选择（入库）</td>
+<td style="text-align: left;">§5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>边界</strong>：S/L/A 是<strong>人工判据</strong>，不是机器语义检查；<code>zero_lean</code> 只覆盖 R1–R3。若要把 S/L/A 变成机器检查，需要另立「claim 的库内定义依赖」图，不在本篇范围。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb070,
+  title  = {共扼检验：对称闭包、覆盖判定与入库边界},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb070},
+  url    = {https://sdoygb.github.io/Zero/Zb070/}
+}</pre></div><div class="nav"><a href="../Zb069/">← Zb069</a><a href="../Zb071/">Zb071 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

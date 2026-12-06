@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc038 · 分子表达的七格：三个输入、三个派生读数、一个输出接口，以及它们之间的运算</title>
+<meta name="description" content="分子表达的七格：三个输入、三个派生读数、一个输出接口，以及它们之间的运算">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc038 · 分子表达的七格：三个输入、三个派生读数、一个输出接口，以及它们之间的运算</h1><h2 id="摘要">摘要</h2>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{七格}:\ \mathfrak M=\bigl(\Gamma,\ w,\ \mathcal O,\ \mathbf P,\ D,\ \mathbf b,\ \mathcal F\bigr);\\
+&amp;\textbf{三类}:\ \underbrace{\Gamma,w}_{\text{输入}}\ \underbrace{\mathcal O}_{\text{选择}}\ \underbrace{\mathbf P,D,\mathbf b}_{\text{派生读数}}\ \underbrace{\mathcal F}_{\text{输出接口}};\\
+&amp;\textbf{依赖}:\ (\Gamma,w)\to\Lambda\to(\mathcal O)\,\mathbf P\to\{D,\ \mathbf b\};\quad (\Gamma,B)\to\mathcal F;\\
+&amp;\textbf{可逆}:\ \mathrm{Eig}\ \text{可逆（}\mathbf A=\textstyle\sum_k\lambda_k\mathbf c_k\mathbf c_k^\top\text{）};\ \text{其余六步有损};\\
+&amp;\textbf{复合}:\ \text{结合、}\textbf{不交换}（\mathrm{Cut}\ \text{与}\ \mathrm{Port}）；\ \text{纤维沿复合单调增长};\\
+&amp;\textbf{分界}:\ \text{运算}\ne\text{更新律};\ \text{七格里没有时间参数};\\
+&amp;\textbf{关联}:\ \mathbf P\ \text{是秩}\ k\ \text{的投影},\ \operatorname{tr}(\mathbf P\mathbf A\mathbf P)=\textstyle\sum_{\mathcal O}\lambda_k,\ \text{C 价闭合（命题 6.1–6.4）}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>五条正面结果</strong></p>
+<ol type="1">
+<li><strong>七格不可互替（命题 1.3）</strong>：每格都有一项<strong>只在它里面</strong>读得到的读数（七项见表 1），故删任一格就有一项可核对读数变空。</li>
+<li><strong>派生链无短路（命题 2.1）</strong>：<span class="math inline">\(p_{ij}\)</span> <strong>不是图的不变量</strong>——同一骨架、逐原子求和实测 <span class="math inline">\(0.894\)</span> 与 <span class="math inline">\(1.342\)</span> 不等（Zc036 §1.1），故 <span class="math inline">\(D\)</span> 不能从 <span class="math inline">\(\Gamma\)</span> 直读，必须经谱分解。</li>
+<li><strong>一格双读（命题 2.2）</strong>：<span class="math inline">\(\mathbf P\)</span> 的对角给电荷位点、非对角给逐键键级，同源不两算（Zc036 命题 5.1）。</li>
+<li><strong>复合的代数（命题 4.1–4.4）</strong>：复合结合；<span class="math inline">\(\mathrm{Cut}\)</span> 与 <span class="math inline">\(\mathrm{Port}\)</span> <strong>不交换</strong>（<span class="math inline">\(C_4\)</span> 具体反例：端口基数 <span class="math inline">\(4\)</span> vs <span class="math inline">\(2\)</span>）；纤维沿复合单调增长；可逆性要求每一步都可逆。</li>
+<li><strong>七格间的代数关联（命题 6.1–6.4）</strong>：<span class="math inline">\(\mathbf P\)</span> 是秩 <span class="math inline">\(k\)</span> 的投影；图—谱守恒 <span class="math inline">\(\operatorname{tr}(\mathbf P\mathbf A\mathbf P)=\sum_{\mathcal O}\lambda_k\)</span>；逐原子分解 <span class="math inline">\(\sum_jP_{ij}A_{ij}=\sum_{\mathcal O}\lambda_kc_{ik}^2\)</span>；碳的价闭合 <span class="math inline">\(\sum_jA_{ij}+n_i=4\)</span>。四条在 <span class="math inline">\(4{,}540\)</span> 个真实分子上残差 <span class="math inline">\(O(10^{-14})\)</span>。</li>
+</ol>
+<p><strong>一句话</strong>：<strong>分子的完整表达不是七个符号的堆叠，是一条从”结构＋边权”到”谱上可读的相对强度”的单向带损链；唯一的可逆步是本征分解，它因此不占格。</strong></p>
+<hr />
+<h2 id="七格">§1 七格</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（分子表达 <span class="math inline">\(\mathfrak M\)</span>）.</strong> 设结构图 <span class="math inline">\(\Gamma=(V,E,\ell)\)</span>，<span class="math inline">\(\ell(v)=10Z_v+\nu_v\)</span>（Zb092 定义 1.1：原子序数配形式电荷）；边权场 <span class="math inline">\(w:E\to\mathbb R\)</span>（键级权）；占据集 <span class="math inline">\(\mathcal O\)</span>；则 <span class="math display">\[\mathfrak M:=\bigl(\Gamma,\ w,\ \mathcal O,\ \mathbf P,\ D,\ \mathbf b,\ \mathcal F\bigr),\]</span> 其中 <span class="math display">\[\mathbf A_{ij}=w_{ij};\quad \Lambda=\{(\lambda_k,\mathbf c_k)\}:\ \mathbf A\mathbf c_k=\lambda_k\mathbf c_k;\quad \mathbf P=\sum_{k\in\mathcal O}\mathbf c_k\mathbf c_k^\top;\quad D_{ij}=2p_{ij}\lvert\beta_{ij}\rvert;\]</span> <span class="math display">\[\mathbf b=\{b_{ij}\},\quad b_{ij}\propto e^{-\theta N_{\rm eff}^{(ij)}p_{ij}};\quad \mathcal F=\bigl(\{C_1,\dots,C_k\},\ B\bigr)\ \text{（Zc037 定义 2.1）}.\]</span></p>
+</blockquote>
+<blockquote>
+<p id="def-1-2"><strong>定义 1.2（唯一读数）.格 <span class="math inline">\(x\)</span> 的读数 <span class="math inline">\(r(x)\)</span> 称”唯一”，若 <span class="math inline">\(r(x)\)</span> 不能在其余六格上读出。</strong></p>
+</blockquote>
+<blockquote>
+<p id="prop-1-3"><strong>命题 1.3（七格不可互替）.</strong> <span class="math display">\[\forall x\in\mathfrak M:\ \exists\,r(x)\ \text{唯一}.\]</span></p>
+</blockquote>
+<p><em>证明（逐格构造，见表 1）.</em> 对每格给出一个只在它里面可读的读数，则任一格缺席时该读数即空白；反之七格并存时七项读数互相独立可核（<span class="math inline">\(\Gamma\)</span> 的桥/环由 <span class="math inline">\(c,\beta_1\)</span> 读；<span class="math inline">\(w\)</span> 的元素对依赖由不同元素对的 <span class="math inline">\(\lvert\beta\rvert\)</span> 读；<span class="math inline">\(\mathcal O\)</span> 由占据子空间读；<span class="math inline">\(\mathbf P\)</span> 由非对角与对角分别读；<span class="math inline">\(D\)</span> 由绝对键深读；<span class="math inline">\(\mathbf b\)</span> 由相对强度读；<span class="math inline">\(\mathcal F\)</span> 由切口位置读）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>表 1 · 七格与唯一读数</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">格</th>
+<th style="text-align: left;">形式</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">唯一读数</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\Gamma\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((V,E,\ell)\)</span></td>
+<td style="text-align: left;">输入（I）</td>
+<td style="text-align: left;">桥／环的区分：断桥 <span class="math inline">\(c{+}1\)</span> 而 <span class="math inline">\(\beta_1\)</span> 不变，断环边 <span class="math inline">\(\beta_1{-}1\)</span> 而 <span class="math inline">\(c\)</span> 不变</td>
+<td style="text-align: left;">Zc036 定理 4.1；Zb084 推论 6.5</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(w\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(E\to\mathbb R\)</span></td>
+<td style="text-align: left;">输入（I）</td>
+<td style="text-align: left;">元素对决定的 <span class="math inline">\(\lvert\beta_{ij}\rvert\)</span></td>
+<td style="text-align: left;">Zc036 定理 3.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathcal O\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\lvert\mathcal O\rvert=N/2\)</span></td>
+<td style="text-align: left;">烃导出／杂原子 I</td>
+<td style="text-align: left;">占据子空间（哪 <span class="math inline">\(N/2\)</span> 个本征态被占）</td>
+<td style="text-align: left;">Zc036 命题 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathbf P\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sum_{k\in\mathcal O}\mathbf c_k\mathbf c_k^\top\)</span></td>
+<td style="text-align: left;">派生（丢 <span class="math inline">\(\lambda\)</span>）</td>
+<td style="text-align: left;"><strong>双读</strong>：非对角 <span class="math inline">\(p_{ij}\)</span>＝逐键键级；对角 <span class="math inline">\(P_{vv}\)</span>＝逐顶点电子密度</td>
+<td style="text-align: left;">Zc036 命题 5.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(D\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{2p_{ij}\lvert\beta_{ij}\rvert\}\)</span></td>
+<td style="text-align: left;">派生（丢 <span class="math inline">\(P_{vv}\)</span>）</td>
+<td style="text-align: left;">逐键<strong>绝对</strong>键深（eV 口径）</td>
+<td style="text-align: left;">Zc036 定理 1.1／1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathbf b\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{b_{ij}\}\)</span> 归一</td>
+<td style="text-align: left;">派生（丢绝对标度）</td>
+<td style="text-align: left;">逐键<strong>相对</strong>强度（谱上可读）</td>
+<td style="text-align: left;">Zc036 定理 3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathcal F\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((\{C_i\},B)\)</span></td>
+<td style="text-align: left;">输出接口</td>
+<td style="text-align: left;">断在哪：切口位置</td>
+<td style="text-align: left;">Zc037 定义 2.1、命题 2.3</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p id="prop-1-4"><strong>命题 1.4（可逆步不占格）.</strong> <span class="math inline">\(\Lambda\)</span> 由 <span class="math inline">\((\Gamma,w)\)</span> 唯一确定，且本征分解可逆 <span class="math display">\[\mathbf A=\sum_{k=1}^{N}\lambda_k\mathbf c_k\mathbf c_k^\top,\]</span> 故 <span class="math inline">\(\Lambda\)</span> 与 <span class="math inline">\((\Gamma,w)\)</span> 承载同一信息，<strong>不计为格</strong>；其唯一自由度是简并子空间内的正交旋转。</p>
+</blockquote>
+<p><em>证明.</em> 实对称矩阵有完备正交本征基，展开式对任意 <span class="math inline">\(\mathbf A\)</span> 成立。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 命题 1.4 给出”什么算一个新格”的判据：<strong>只有不可逆的一步之后才产生新格</strong>。本征分解可逆 ⟹ 是等价写法，不是新表达。</p>
+<blockquote>
+<p id="prop-1-5"><strong>命题 1.5（端口是运算参数，不是格）.</strong> 切分 <span class="math inline">\(\Pi\)</span> 是（I）选择，端口 <span class="math inline">\(\partial=\partial(\Gamma,\Pi)\)</span>（Zb074 定义 5.1）随图改变；故 <span class="math inline">\(\partial\)</span> 属运算侧（§3 的 <span class="math inline">\(\mathrm{Port}\)</span>），不入 <span class="math inline">\(\mathfrak M\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\partial\)</span> 依赖 <span class="math inline">\(\Pi\)</span>，<span class="math inline">\(\Pi\)</span> 不在 <span class="math inline">\(\mathfrak M\)</span> 内；且 §4 命题 4.3 给出 <span class="math inline">\(\partial\)</span> 随断裂改变的反例，说明它不能当固定读数。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="格间关系">§2 格间关系</h2>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\Gamma\ \xrightarrow{\ w\ }\ \mathbf A\ \xrightarrow{\ \mathrm{Eig}\ }\ \Lambda\ \xrightarrow{\ \mathcal O\ }\ \mathbf P;\\
+&amp;\mathbf P\ \longrightarrow\ D\ \ (\text{带}\ \lvert\beta_{ij}\rvert);\qquad \mathbf P\ \longrightarrow\ \mathbf b\ \ (\text{带}\ \theta,\ N_{\rm eff});\\
+&amp;\Gamma\ \xrightarrow{\ B\ }\ \mathcal F.
+\end{aligned}
+\tag{2.1}
+\]</span></p>
+<p>三条关系，各自是一条命题：</p>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（派生链无短路）.</strong> <span class="math inline">\(p_{ij}\)</span> 不是 <span class="math inline">\(\Gamma\)</span> 的图不变量：固定 <span class="math inline">\(\Gamma\)</span>、改变 <span class="math inline">\(w\)</span> 或 <span class="math inline">\(\mathcal O\)</span> 即改变 <span class="math inline">\(p_{ij}\)</span>；且在固定 <span class="math inline">\(\Gamma\)</span> 上，逐原子求和 <span class="math display">\[\sigma_i:=\sum_{j\sim i}p_{ij}=2\sum_{k\in\mathcal O}\lambda_kc_{ik}^2\]</span> 逐原子不等。丁烷实测 <span class="math inline">\(\sigma=0.894\)</span> 与 <span class="math inline">\(1.342\)</span>。故 <span class="math inline">\(D\)</span> 不能由 <span class="math inline">\(\Gamma\)</span> 直读，必须经 <span class="math inline">\(\Lambda\to\mathbf P\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 第一个断言由定义：<span class="math inline">\(p_{ij}\)</span> 依赖 <span class="math inline">\(\mathbf c_k\)</span>，而 <span class="math inline">\(\mathbf c_k\)</span> 是本征向量。第二个断言是 Zc036 §1.1 的实测读数（<span class="math inline">\(0.894\)</span> 与 <span class="math inline">\(1.342\)</span>）；两值不等即证 <span class="math inline">\(\sigma_i\)</span> 不是常数，从而 <span class="math inline">\(p_{ij}\)</span> 不可由顶点度数读出。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-2"><strong>命题 2.2（一格双读）.</strong> <span class="math inline">\(\mathbf P\)</span> 的对角与非对角来自同一矩阵：<span class="math inline">\(P_{ii}=P_{vv}\)</span> 给电荷位点，<span class="math inline">\(P_{ij}=p_{ij}\)</span> 给键级，<strong>不需要两套计算</strong>（Zc036 命题 5.1）；质子化位点取 <span class="math inline">\(v^\ast=\arg\max_vP_{vv}\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 由 <span class="math inline">\(\mathbf P\)</span> 的定义，对角元即逐顶点占据密度、非对角元即键级，二者是同一矩阵的不同位置。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-3"><strong>命题 2.3（<span class="math inline">\(D\)</span> 与 <span class="math inline">\(\mathbf b\)</span> 互不决定）.</strong> <span class="math inline">\(\mathbf b\)</span> 只需 <span class="math inline">\(p_{ij}\)</span> 的相对序（<span class="math inline">\(w\)</span> 的绝对值不进 <span class="math inline">\(b\)</span>）；<span class="math inline">\(D\)</span> 需 <span class="math inline">\(w\)</span> 的绝对值但丢 <span class="math inline">\(P_{vv}\)</span>。故两支互不导出。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(b_{ij}\propto e^{-\theta N_{\rm eff}p_{ij}}\)</span> 只含 <span class="math inline">\(p_{ij}\)</span>；<span class="math inline">\(D_{ij}=2p_{ij}\lvert\beta_{ij}\rvert\)</span> 只含 <span class="math inline">\(p_{ij}\)</span> 与 <span class="math inline">\(\lvert\beta_{ij}\rvert\)</span>；<span class="math inline">\(P_{vv}\)</span> 不出现在两者中。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（关系的形状）.</strong> 依赖图是一棵<strong>向下的树</strong>，不是环：<span class="math inline">\(\Gamma,w\)</span> 是根，<span class="math inline">\(\mathbf P\)</span> 是唯一分叉点，<span class="math inline">\(D\)</span> 与 <span class="math inline">\(\mathbf b\)</span> 是两支叶子；<span class="math inline">\(\mathcal F\)</span> 走另一条支（图＋切口）。<strong>没有任何一条边可以反向读</strong>——这是”越往谱走越不可逆”的结构说法。</p>
+<hr />
+<h2 id="运算表">§3 运算表</h2>
+<blockquote>
+<p id="def-3-1"><strong>定义 3.1（格间运算）.</strong> <span class="math display">\[\mathrm{Eig}:\mathbf A\mapsto\Lambda;\quad \mathrm{Occ}:(\Lambda,\mathcal O)\mapsto\mathbf P;\quad \mathrm{Depth}:(w,\mathbf P)\mapsto D;\quad \mathrm{Br}:(\mathbf P,\theta)\mapsto\mathbf b;\]</span> <span class="math display">\[\mathrm{Port}:(\Gamma,\Pi)\mapsto\partial;\quad \mathrm{Cut}_B:\Gamma\mapsto\mathcal F;\quad \mathrm{Score}:\mathcal F\times\mathbf b\mapsto\mathbb R\ \text{（Zc037 式 6.1）}.\]</span></p>
+</blockquote>
+<p><strong>表 2 · 七个运算的可逆性、纤维与参数</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">运算</th>
+<th style="text-align: left;">定义域 → 值域</th>
+<th style="text-align: left;">可逆性</th>
+<th style="text-align: left;">纤维（丢什么）</th>
+<th style="text-align: left;">参数／类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{Eig}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf A\to\Lambda\)</span></td>
+<td style="text-align: left;"><strong>完全可逆</strong></td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf c_k\)</span> 在简并子空间内可正交旋转</td>
+<td style="text-align: left;">无</td>
+<td style="text-align: left;">命题 1.4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{Occ}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((\Lambda,\mathcal O)\to\mathbf P\)</span></td>
+<td style="text-align: left;">有损</td>
+<td style="text-align: left;">丢全部 <span class="math inline">\(\lambda_k\)</span>；保留占据子空间</td>
+<td style="text-align: left;"><span class="math inline">\(\mathcal O\)</span>（<span class="math inline">\(N/2\)</span>；杂原子 I）</td>
+<td style="text-align: left;">Zc036 定义 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{Depth}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((w,\mathbf P)\to D\)</span></td>
+<td style="text-align: left;">有损</td>
+<td style="text-align: left;">丢 <span class="math inline">\(P_{vv}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\lvert\beta_{ij}\rvert\)</span>（C）</td>
+<td style="text-align: left;">Zc036 定理 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{Br}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((\mathbf P,\theta)\to\mathbf b\)</span></td>
+<td style="text-align: left;">有损</td>
+<td style="text-align: left;">丢绝对标度与 <span class="math inline">\(w\)</span> 的绝对值</td>
+<td style="text-align: left;"><span class="math inline">\(\theta,\ N_{\rm eff}\)</span>（C）</td>
+<td style="text-align: left;">Zc036 定理 3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{Port}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((\Gamma,\Pi)\to\partial\)</span></td>
+<td style="text-align: left;">有损</td>
+<td style="text-align: left;">丢子系统内部结构</td>
+<td style="text-align: left;"><span class="math inline">\(\Pi\)</span>（I）</td>
+<td style="text-align: left;">Zb074 定义 5.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{Cut}_B\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\Gamma\to\mathcal F\)</span></td>
+<td style="text-align: left;"><strong>带切口可逆／只留碎片不可逆</strong></td>
+<td style="text-align: left;">只留碎片时丢”谁连谁”</td>
+<td style="text-align: left;"><span class="math inline">\(B\)</span>（I）</td>
+<td style="text-align: left;">Zc037 命题 2.2／2.3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{Score}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathcal F\times\mathbf b\to\mathbb R\)</span></td>
+<td style="text-align: left;">有损</td>
+<td style="text-align: left;">丢候选集本身，只留序</td>
+<td style="text-align: left;"><span class="math inline">\(w_i\)</span>（C）</td>
+<td style="text-align: left;">Zc037 式 6.1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（这张表怎么用）.</strong> 可逆性只有两种取值，且<strong>只有 <span class="math inline">\(\mathrm{Eig}\)</span> 完全可逆</strong>（<span class="math inline">\(\mathrm{Cut}_B\)</span> 在带切口时对原图可重建）。于是全部运算里，<strong>信息只在六个位置流失</strong>：<span class="math inline">\(\mathrm{Occ}\)</span> 丢本征值、<span class="math inline">\(\mathrm{Depth}\)</span> 丢电荷位点、<span class="math inline">\(\mathrm{Br}\)</span> 丢绝对标度与边权绝对值、<span class="math inline">\(\mathrm{Port}\)</span> 丢内部结构、<span class="math inline">\(\mathrm{Cut}\)</span> 丢邻接、<span class="math inline">\(\mathrm{Score}\)</span> 丢候选集。<strong>反演要补的正是这六处</strong>——这是”可解性”的实际位置。</p>
+<hr />
+<h2 id="运算之间的关系">§4 运算之间的关系</h2>
+<p>“运算之间的运算”，形式上是复合 <span class="math inline">\(\circ\)</span>。三条结论加一条反例。</p>
+<blockquote>
+<p id="prop-4-1"><strong>命题 4.1（复合的结合律与非交换性）.</strong> <span class="math inline">\(\circ\)</span> 满足结合律：<span class="math inline">\((\phi\circ\psi)\circ\chi=\phi\circ(\psi\circ\chi)\)</span>；一般<strong>不</strong>满足交换律。</p>
+</blockquote>
+<p><em>证明（结合律）.</em> 逐点相等：两边都把 <span class="math inline">\(x\)</span> 映到 <span class="math inline">\(\chi(\psi(\phi(x)))\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p>反例见命题 4.3。</p>
+<blockquote>
+<p id="prop-4-2"><strong>命题 4.2（纤维沿复合单调增长）.</strong> 设 <span class="math inline">\(\phi:X\to Y\)</span>、<span class="math inline">\(\psi:Y\to Z\)</span>，<span class="math inline">\(z\in Z\)</span>，<span class="math inline">\(y\in\psi^{-1}(z)\)</span>。则 <span class="math display">\[\lvert(\psi\circ\phi)^{-1}(z)\rvert\ \ge\ \lvert\phi^{-1}(y)\rvert.\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\((\psi\circ\phi)^{-1}(z)=\bigcup_{y&#39;\in\psi^{-1}(z)}\phi^{-1}(y&#39;)\supseteq\phi^{-1}(y)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 命题 4.2 是”越往谱走越不可辨”的定量版：<strong>每多复合一步，纤维只增不减</strong>。故沿 (2.1) 从上往下走，可分辨性单调下降——这就是为什么反演必须先固定”在哪一层比”。</p>
+<blockquote>
+<p id="prop-4-3"><strong>命题 4.3（<span class="math inline">\(\mathrm{Cut}\)</span> 与 <span class="math inline">\(\mathrm{Port}\)</span> 不交换）.</strong> 取 <span class="math inline">\(C_4\)</span>：<span class="math inline">\(v_1v_2v_3v_4v_1\)</span>，切分 <span class="math inline">\(\Pi=\{\{v_1,v_2\},\{v_3,v_4\}\}\)</span>，切口 <span class="math inline">\(B=\{v_2v_3\}\)</span>。则 <span class="math display">\[\mathrm{Port}_\Pi\circ\mathrm{Cut}_B\ \ne\ \mathrm{Cut}_B\circ\mathrm{Port}_\Pi,\qquad \lvert\partial\rvert:\ 4\ \text{vs}\ 2.\]</span></p>
+</blockquote>
+<p><em>证明.</em> <strong>先 Port 后 Cut</strong>：<span class="math inline">\(\Pi\)</span> 在原图上跨界顶点为 <span class="math inline">\(v_2,v_3\)</span>（跨 <span class="math inline">\(v_2v_3\)</span>）与 <span class="math inline">\(v_1,v_4\)</span>（跨 <span class="math inline">\(v_4v_1\)</span>），端口两块、共 <span class="math inline">\(4\)</span> 个边界顶点；随后断 <span class="math inline">\(v_2v_3\)</span> 只删一条跨边，端口集不变，故 <span class="math inline">\(\lvert\partial\rvert=4\)</span>。<strong>先 Cut 后 Port</strong>：断 <span class="math inline">\(v_2v_3\)</span> 后图为路径 <span class="math inline">\(v_3v_4v_1v_2\)</span>，此时同一 <span class="math inline">\(\Pi\)</span> 的跨边只剩 <span class="math inline">\(v_4v_1\)</span>，边界顶点为 <span class="math inline">\(v_1,v_4\)</span>，端口两块、共 <span class="math inline">\(2\)</span> 个边界顶点，故 <span class="math inline">\(\lvert\partial\rvert=2\)</span>。两种顺序给不同端口集。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（这条反例的用处）.</strong> <span class="math inline">\(\partial\)</span> <strong>不是图的函数</strong>，是 <span class="math inline">\((\Gamma,\Pi)\)</span> 的函数，且<strong>断裂会改变它</strong>。故”把端口当固定接口、把切口当键的删除”这两句话不能混用；Zc037 定义 2.1 的术语说明正是为此设。</p>
+<blockquote>
+<p id="prop-4-4"><strong>命题 4.4（复合的可逆性判据）.</strong> <span class="math inline">\(\psi\circ\phi\)</span> 可逆 <span class="math inline">\(\iff\phi\)</span> 与 <span class="math inline">\(\psi\)</span> 都可逆；若 <span class="math inline">\(\psi\)</span> 单射而 <span class="math inline">\(\phi\)</span> 有损，则 <span class="math inline">\(\psi\circ\phi\)</span> 的纤维与 <span class="math inline">\(\phi\)</span> 的纤维逐点相同。</p>
+</blockquote>
+<p><em>证明.</em> (<span class="math inline">\(\Rightarrow\)</span>) 复合单射 ⟹ <span class="math inline">\(\phi\)</span> 单射（否则两点先被 <span class="math inline">\(\phi\)</span> 合并）；且 <span class="math inline">\(\phi\)</span> 单射时复合单射 ⟹ <span class="math inline">\(\psi\)</span> 在其像上单射。(<span class="math inline">\(\Leftarrow\)</span>) 两步单射 ⟹ 复合单射。末句由 <span class="math inline">\((\psi\circ\phi)^{-1}(z)=\phi^{-1}(y)\)</span>（<span class="math inline">\(y\)</span> 唯一）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 于是表 2 的”完全可逆”只有一个入口：<span class="math inline">\(\mathrm{Eig}\)</span>。<strong>任何包含有损步的复合链整体有损</strong>——这与 Zb043 定义 1.1 的 <span class="math inline">\(f\circ g=\mathrm{id}_Y\)</span> 而 <span class="math inline">\(g\circ f\ne\mathrm{id}_X\)</span> 是同一件事的两个方向陈述。</p>
+<hr />
+<h2 id="运算与更新律的分界">§5 运算与更新律的分界</h2>
+<blockquote>
+<p id="prop-5-1"><strong>命题 5.1（运算不是更新律）.</strong> <span class="math inline">\(\mathfrak M\)</span> 的七格与七个运算都不含时间参数；层表里”有更新律”只在 L2（Zb003 层表）。故本篇给的链是<strong>静态读数</strong>，不是动力学。</p>
+</blockquote>
+<p><em>证明.</em> 表 2 的全部运算定义域与值域都由 <span class="math inline">\(\Gamma,w,\Pi,B,\theta\)</span> 给出，无演化算子；Zb003 层表把更新律单列给 L2，分子图链不落在该层。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> “有了运算就有动力学”这一步在形式上不成立：<strong>运算给读数，更新律给演化</strong>。要让这条链动起来，必须另立一条更新律并说明它作用在哪一格；本篇不含此项，故记为<strong>开放（背靠 Zb003 层表）</strong>。</p>
+<hr />
+<h2 id="七格间的代数关联四条独立恒等式">§6 七格间的代数关联：四条独立恒等式</h2>
+<p>§2 的关系图只说了”依赖是一棵向下的树”——那是<strong>运算流程</strong>。本节问另一件事：七格里哪些变量之间有<strong>不依赖流程、在所有实例上都成立的恒等式</strong>。结论是四条，且它们把”树”收紧成”投影＋守恒”。</p>
+<blockquote>
+<p id="prop-6-1"><strong>命题 6.1（<span class="math inline">\(\mathbf P\)</span> 是秩 <span class="math inline">\(k\)</span> 的投影）.</strong> 设 <span class="math inline">\(\mathbf P=\sum_{k\in\mathcal O}\mathbf c_k\mathbf c_k^\top\)</span>，<span class="math inline">\(\lvert\mathcal O\rvert=k\)</span>。则 <span class="math display">\[
+\mathbf P^2=\mathbf P,\qquad \operatorname{tr}\mathbf P=k,\qquad \operatorname{tr}\mathbf P^2=\operatorname{tr}\mathbf P .
+\tag{6.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 各 <span class="math inline">\(\mathbf c_k\)</span> 正交归一，故 <span class="math inline">\(\mathbf P^2=\sum_{k,l}\mathbf c_k(\mathbf c_k^\top\mathbf c_l)\mathbf c_l^\top=\sum_k\mathbf c_k\mathbf c_k^\top=\mathbf P\)</span>；取迹得 <span class="math inline">\(\operatorname{tr}\mathbf P=\sum_k\lVert\mathbf c_k\rVert^2=k\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-6-2"><strong>命题 6.2（图—谱守恒）.</strong> 记 <span class="math inline">\(\mathbf A\)</span> 为（键级加权的）邻接矩阵，<span class="math inline">\(\Lambda=\{(\lambda_k,\mathbf c_k)\}\)</span>。则 <span class="math display">\[
+\sum_{ij}P_{ij}A_{ij}=\operatorname{tr}(\mathbf P\mathbf A\mathbf P)=\sum_{k\in\mathcal O}\lambda_k .
+\tag{6.2}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(A\mathbf c_k=\lambda_k\mathbf c_k\)</span>，故 <span class="math inline">\(\operatorname{tr}(\mathbf P\mathbf A\mathbf P)=\operatorname{tr}\bigl(\sum_{k\in\mathcal O}\mathbf c_k\mathbf c_k^\top\mathbf A\bigr)=\sum_{k\in\mathcal O}\mathbf c_k^\top\mathbf A\mathbf c_k=\sum_{k\in\mathcal O}\lambda_k\)</span>；而 <span class="math inline">\(\operatorname{tr}(\mathbf P\mathbf A\mathbf P)=\sum_{ij}P_{ij}A_{ij}P_{ji}\)</span>，<span class="math inline">\(P_{ji}=P_{ij}\)</span> 实对称。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (6.2) 是<strong>唯一一条把 <span class="math inline">\(\mathbf P\)</span> 与图连起来的标量守恒</strong>：一旦知道 <span class="math inline">\(\mathcal O\)</span>，右边由谱直接算出；左边由图与 <span class="math inline">\(\mathbf P\)</span> 算出，故它是反演时的交叉核验式。</p>
+<blockquote>
+<p id="prop-6-3"><strong>命题 6.3（逐原子分解）.</strong> 对每个顶点 <span class="math inline">\(i\)</span>， <span class="math display">\[
+\sum_{j}P_{ij}A_{ij}=\sum_{k\in\mathcal O}\lambda_k c_{ik}^{\,2}.
+\tag{6.3}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\((\mathbf P\mathbf A\mathbf P)_{ii}=\sum_{j}\sum_{k\in\mathcal O}\sum_{l\in\mathcal O}c_{ik}c_{lj}\lambda_j c_{ij}\)</span>；由正交性只剩 <span class="math inline">\(j=l\)</span>，得 <span class="math inline">\(\sum_{k\in\mathcal O}\lambda_kc_{ik}^2\)</span>；又 <span class="math inline">\((\mathbf P\mathbf A\mathbf P)_{ii}=\sum_jP_{ij}A_{ij}P_{ji}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (6.3) 是命题 2.1 的精确形式：逐原子求和<strong>不等</strong>（丁烷 <span class="math inline">\(0.894\)</span> 与 <span class="math inline">\(1.342\)</span>），而右边能算出来的是”逐原子的谱权”。这正是”<span class="math inline">\(D\)</span> 不能由 <span class="math inline">\(\Gamma\)</span> 直读”的代数原因。</p>
+<blockquote>
+<p id="prop-6-4"><strong>命题 6.4（价闭合）.</strong> 设邻接矩阵 <span class="math inline">\(\mathbf A\)</span> 取 Kekulé 化后的键级（单 <span class="math inline">\(1\)</span>、双 <span class="math inline">\(2\)</span>、三 <span class="math inline">\(3\)</span>），<span class="math inline">\(n_i\)</span> 为顶点 <span class="math inline">\(i\)</span> 的氢数。对碳原子 <span class="math display">\[
+\sum_j A_{ij}+n_i=4 .
+\tag{6.4}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 碳的价数为 <span class="math inline">\(4\)</span>；键级和等于参与成键的价数，其余价由氢补足。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（4,540 个真实分子）.</strong> 四个命题在 MassBank holdout 的全部不重复分子上逐项检验，残差上限与通过率：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">断言</th>
+<th style="text-align: right;">残差上限</th>
+<th style="text-align: right;">通过率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">(6.1) <span class="math inline">\(\mathbf P^2=\mathbf P\)</span>、<span class="math inline">\(\operatorname{tr}\mathbf P=k\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.7\times10^{-15}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(100\%\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">(6.2) <span class="math inline">\(\operatorname{tr}(\mathbf P\mathbf A\mathbf P)=\sum_{\mathcal O}\lambda_k\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.6\times10^{-14}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(100\%\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">(6.3) 逐原子分解</td>
+<td style="text-align: right;"><span class="math inline">\(3.8\times10^{-15}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(100\%\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">(6.4) 碳的价闭合</td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(100\%\)</span>（Kekulé 化后 <span class="math inline">\(25{,}622/25{,}622\)</span> 个碳原子）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（树被收紧成什么）.</strong> §2 说”依赖是一棵向下的树”，本节补的是<strong>树的分叉点 <span class="math inline">\(\mathbf P\)</span> 不是自由变量</strong>：它是投影（6.1），与图之间有守恒（6.2），且守恒能逐原子分解（6.3）；而 <span class="math inline">\((\Gamma,w)\)</span> 本身受化学价约束（6.4）。故七格的独立自由度不在七个变量上，而在<strong><span class="math inline">\(\mathcal O\)</span> 的选择 + <span class="math inline">\(\mathcal G\)</span> 的图结构</strong>两处。</p>
+<p><strong>记账.</strong> (6.1)–(6.3) 用到的只是 <span class="math inline">\(\mathbf A\)</span> 实对称、<span class="math inline">\(\mathcal O\)</span> 给定——<strong>不依赖 <span class="math inline">\(w\)</span> 的具体取值</strong>；<span class="math inline">\(D\)</span>、<span class="math inline">\(\mathbf b\)</span>、<span class="math inline">\(\mathcal F\)</span> <strong>不进入任何恒等式</strong>（它们是有损运算的输出，§3 表 2），这条正好与命题 2.3 一致。</p>
+<hr />
+<h2 id="与-zc036zc037-的接口">§7 与 Zc036／Zc037 的接口</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">本篇给</th>
+<th style="text-align: left;">用在哪</th>
+<th style="text-align: left;">怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">七格与唯一读数（表 1）</td>
+<td style="text-align: left;">Zc037 §1</td>
+<td style="text-align: left;">反演的候选集就是 <span class="math inline">\(\mathfrak M\)</span> 取定 <span class="math inline">\(\Gamma,w,\mathcal O\)</span> 后的纤维</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{Cut}_B\)</span> 与 <span class="math inline">\(\mathcal F\)</span></td>
+<td style="text-align: left;">Zc037 定义 2.1、命题 2.2／2.3</td>
+<td style="text-align: left;">“打碎必须带切口”由本篇的 <span class="math inline">\(\mathcal F\)</span> 承载</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{Score}\)</span></td>
+<td style="text-align: left;">Zc037 式 6.1</td>
+<td style="text-align: left;">打分＝在 <span class="math inline">\(\mathcal F\times\mathbf b\)</span> 上取序</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{Port}\)</span> 与它的不交换性</td>
+<td style="text-align: left;">Zb074 定义 5.1 的用法</td>
+<td style="text-align: left;">端口随断裂改变，不能当固定接口</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="记账与边界">§8 记账与边界</h2>
+<p><strong>表 3 · 输入分类</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: left;">值／来源</th>
+<th style="text-align: left;">类</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\Gamma\)</span> 的顶点与 <span class="math inline">\(\ell\)</span></td>
+<td style="text-align: left;">Zb092 定义 1.1 的形式</td>
+<td style="text-align: left;">构造（I）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(w\)</span> 的键级权（芳香 1.5／单 1.0／双 2.0）</td>
+<td style="text-align: left;">建模选择</td>
+<td style="text-align: left;">构造（I）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\lvert\mathcal O\rvert=N/2\)</span></td>
+<td style="text-align: left;">烃：Zc036 命题 1.1；杂原子：估</td>
+<td style="text-align: left;">导出（烃）／构造（I）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\Pi\)</span>（切分）</td>
+<td style="text-align: left;">选择</td>
+<td style="text-align: left;">构造（I）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(B\)</span>（切口）</td>
+<td style="text-align: left;">选择／由 <span class="math inline">\(\mathrm{Cut}\)</span> 记录</td>
+<td style="text-align: left;">构造（I）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\lvert\beta_{ij}\rvert\)</span></td>
+<td style="text-align: left;">材料读数</td>
+<td style="text-align: left;">具名条件（C）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N_{\rm eff}\)</span>（CHNOF）</td>
+<td style="text-align: left;">键能账</td>
+<td style="text-align: left;">具名条件（C）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\theta\)</span></td>
+<td style="text-align: left;">未标定</td>
+<td style="text-align: left;">初值·边界（C）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>边界</strong></p>
+<ol type="1">
+<li><strong><span class="math inline">\(\Lambda\)</span> 与 <span class="math inline">\(\partial\)</span> 不入格</strong>（命题 1.4／1.5）；若把二者当格，则 <span class="math inline">\(\mathfrak M\)</span> 变成九项且出现两项冗余读数，命题 1.3 的”不可互替”即失效。</li>
+<li><strong><span class="math inline">\(\mathrm{Depth}\)</span> 与实测 BDE 差约 <span class="math inline">\(30\%\)</span></strong>（Zc036 边界 10）：<span class="math inline">\(D\)</span> 给的是轨道部分，<span class="math inline">\(N_{\rm eff}\)</span> 是实测口径。</li>
+<li><strong>中性丢失与重排不在链内</strong>（Zc036 边界 1、9）：<span class="math inline">\(\mathrm{Cut}_B\)</span> 只删键、不改连接。</li>
+<li><strong>元素表只到 CHNOF</strong>（Zc036 边界 3）：<span class="math inline">\(w\)</span> 与 <span class="math inline">\(\lvert\beta\rvert\)</span> 对 S／P／Cl／Br 无读数。</li>
+<li><strong><span class="math inline">\(\theta\)</span> 未标定</strong>：<span class="math inline">\(\mathrm{Br}\)</span> 的 <span class="math inline">\(\theta\)</span> 作逐谱具名条件使用；跨能量行为在 Zc036 §3 记为未定。</li>
+<li><strong><span class="math inline">\(\mathrm{Port}\)</span> 的语义</strong>：<span class="math inline">\(\partial\)</span> 是”子系统边界上的一块”（Zb074），与 Zc037 的”切口”（边集）不是同一对象；命题 4.3 是不混用的形式理由。</li>
+<li><strong>动力学未纳入</strong>（命题 5.1）：本篇不给更新律。</li>
+<li><strong><span class="math inline">\(\mathbf P\)</span> 的占据数对杂原子是构造（I）</strong>：命题 6.1–6.3 只用”<span class="math inline">\(\mathbf P\)</span> 是 <span class="math inline">\(k\)</span> 秩投影”，对 <span class="math inline">\(k\)</span> 取几不作声；烃的 <span class="math inline">\(k=N/2\)</span> 是导出（Zc036 命题 1.1）。命题 6.4 的价闭合<strong>要求 Kekulé 化</strong>：芳香键记 <span class="math inline">\(1.5\)</span> 时键级和会溢出，未规范化输入的 <span class="math inline">\(958/1500\)</span> 个碳不满足——这是输入规范问题，不是价闭合失效。</li>
+</ol>
+<hr />
+<h2 id="判据表">§9 判据表</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th style="text-align: left;">断言</th>
+<th style="text-align: left;">判据</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">七格每格有唯一读数</td>
+<td style="text-align: left;">命题 1.3</td>
+<td style="text-align: left;">表 1 逐格构造</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">本征分解可逆、不占格</td>
+<td style="text-align: left;">命题 1.4</td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf A=\sum\lambda_k\mathbf c_k\mathbf c_k^\top\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">端口是运算参数</td>
+<td style="text-align: left;">命题 1.5</td>
+<td style="text-align: left;"><span class="math inline">\(\partial=\partial(\Gamma,\Pi)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;"><span class="math inline">\(p_{ij}\)</span> 非图不变量</td>
+<td style="text-align: left;">命题 2.1</td>
+<td style="text-align: left;"><span class="math inline">\(\sigma_i=0.894\)</span> vs <span class="math inline">\(1.342\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">一格双读</td>
+<td style="text-align: left;">命题 2.2</td>
+<td style="text-align: left;"><span class="math inline">\(P_{ii}\)</span> 与 <span class="math inline">\(P_{ij}\)</span> 同矩阵</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;"><span class="math inline">\(D\)</span> 与 <span class="math inline">\(\mathbf b\)</span> 互不决定</td>
+<td style="text-align: left;">命题 2.3</td>
+<td style="text-align: left;">各自的定义式</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: left;">复合结合</td>
+<td style="text-align: left;">命题 4.1</td>
+<td style="text-align: left;">逐点相等</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: left;">纤维沿复合单调增长</td>
+<td style="text-align: left;">命题 4.2</td>
+<td style="text-align: left;">集合并包含</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{Cut}\)</span> 与 <span class="math inline">\(\mathrm{Port}\)</span> 不交换</td>
+<td style="text-align: left;">命题 4.3</td>
+<td style="text-align: left;"><span class="math inline">\(C_4\)</span>：<span class="math inline">\(\lvert\partial\rvert=4\)</span> vs <span class="math inline">\(2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: left;">复合可逆 <span class="math inline">\(\iff\)</span> 每步可逆</td>
+<td style="text-align: left;">命题 4.4</td>
+<td style="text-align: left;">单射的传递性</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td style="text-align: left;">运算不是更新律</td>
+<td style="text-align: left;">命题 5.1</td>
+<td style="text-align: left;">Zb003 层表</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf P\)</span> 是秩 <span class="math inline">\(k\)</span> 投影</td>
+<td style="text-align: left;">命题 6.1</td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf P^2=\mathbf P\)</span>、<span class="math inline">\(\operatorname{tr}\mathbf P=k\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td style="text-align: left;">图—谱守恒</td>
+<td style="text-align: left;">命题 6.2</td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{tr}(\mathbf P\mathbf A\mathbf P)=\sum_{\mathcal O}\lambda_k\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td style="text-align: left;">逐原子分解</td>
+<td style="text-align: left;">命题 6.3</td>
+<td style="text-align: left;"><span class="math inline">\(\sum_jP_{ij}A_{ij}=\sum_{\mathcal O}\lambda_kc_{ik}^2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td style="text-align: left;">碳的价闭合</td>
+<td style="text-align: left;">命题 6.4</td>
+<td style="text-align: left;"><span class="math inline">\(\sum_jA_{ij}+n_i=4\)</span>（<span class="math inline">\(25{,}622/25{,}622\)</span>）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="一句话">§10 一句话</h2>
+<p><strong>分子表达是一条七格的单向带损链：<span class="math inline">\((\Gamma,w)\)</span> 生根，<span class="math inline">\(\mathrm{Eig}\)</span> 是唯一可逆的一步（因此不占格），<span class="math inline">\(\mathrm{Occ}\)</span> 丢掉本征值、<span class="math inline">\(\mathrm{Depth}\)</span> 丢掉电荷位点、<span class="math inline">\(\mathrm{Br}\)</span> 丢掉绝对标度、<span class="math inline">\(\mathrm{Port}\)</span> 丢掉内部结构、<span class="math inline">\(\mathrm{Cut}\)</span> 丢掉邻接、<span class="math inline">\(\mathrm{Score}\)</span> 丢掉候选集——反演要补的正是这六处；运算只给读数，演化要另立更新律。七格的独立自由度不在七个变量上——<span class="math inline">\(\mathbf P\)</span> 被 <span class="math inline">\(\mathcal O\)</span> 与谱钉住（投影＋图—谱守恒），<span class="math inline">\(w\)</span> 受价闭合约束；真正的自由选择只有图结构与占据。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc038,
+  title  = {分子表达的七格：三个输入、三个派生读数、一个输出接口，以及它们之间的运算},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc038},
+  url    = {https://sdoygb.github.io/Zero/Zc038/}
+}</pre></div><div class="nav"><a href="../Zc037/">← Zc037</a><a href="../Zc039/">Zc039 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

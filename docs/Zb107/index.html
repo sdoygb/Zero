@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb107 · 统一网络：纤维、局域代数、联络与协变通道的同一因果网络</title>
+<meta name="description" content="统一网络：纤维、局域代数、联络与协变通道的同一因果网络">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb107 · 统一网络：纤维、局域代数、联络与协变通道的同一因果网络</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb028（纤维与局域代数）、Zb029（规范原理与和乐）、Zb018（Born 比值）、Zb022（Schmidt 与 CHSH）、Zb071（因果偏序）、Zb084（因果集合的归属）、Zb104（1+1 维锥序）、Zb105（因果网络上的量子运动学）、Zb106（因果网络上的规范结构）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb107_unified_network.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb107_unified_network.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-23</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zb105 把量子运动学铺在因果网络上（局域代数 <span class="math inline">\(\mathcal A_e\)</span>、反链态、链通道），Zb106 把规范结构铺在与因果网络共用事件集的格点复形上（纤维 <span class="math inline">\(\mathcal H_e\)</span>、联络 <span class="math inline">\(U_a\)</span>、Wilson 回路）。两者的数据形状不同：Zb105 的 <span class="math inline">\(\mathcal A_e\)</span> 与 Zb106 的 <span class="math inline">\(\mathcal H_e\)</span> 没有认同；Zb105 的链通道 <span class="math inline">\(\Phi\)</span> 与 Zb106 的 <span class="math inline">\(U_a\)</span> 没有关系；Born 权重与 Wilson 回路在局域规范变换下的行为没有写。本篇把这三处接口补成<strong>同一个对象</strong>。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{同一网络}:\ \mathcal N=(E,\prec,\Gamma,\mathcal F,\{\mathcal H_e\}_{e\in E},\{\mathcal A_e=\operatorname{End}\mathcal H_e\},G,\{U_a\}_{a\in\Gamma_1},\{\Phi_{a}\}_{a\in\Gamma_1});\\
+&amp;\textbf{相容}:\ \text{反链 Born（Zb105 定理 2.1）与链通道（命题 4.2）在同一个 }\mathcal A_e\text{ 上同时成立};\\
+&amp;\textbf{协变}:\ \Phi_a\circ\operatorname{ad}_{g_e^{-1}}=\operatorname{ad}_{g_f^{-1}}\circ\Phi_a\quad(\text{定理 5.2});\\
+&amp;\textbf{Born 规范不变}:\ p_k=\operatorname{tr}(\rho_A P_k)\ \text{在 (5.1) 下逐项不变（定理 6.1）};\\
+&amp;\textbf{Wilson 是链不变量}:\ W(C)=\operatorname{tr}\prod U_a\ \text{不变，且链通道特例 }\Phi=\operatorname{ad}_U\ \text{复合后按同一 }g\ \text{共轭变换（定理 7.2）}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>五条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>同一网络（定义 2.1）</strong>：把 Zb105 的 <span class="math inline">\(\mathcal A_e\)</span> 与 Zb106 的 <span class="math inline">\(\mathcal H_e\)</span> 认同为 <span class="math inline">\(\mathcal A_e=\operatorname{End}\mathcal H_e\)</span>，两篇的数据放在同一个九元组上。这不是”两套理论并列”，而是<strong>一个对象</strong>的两个扇区。</li>
+<li><strong>相容性（命题 4.2）</strong>：Zb105 定理 2.1（反链 Born）与链通道在 <span class="math inline">\(\mathcal A_e=\operatorname{End}\mathcal H_e\)</span> 上与 Zb106 的纤维表示相容：表示的张量积 = 代数的张量积。</li>
+<li><strong>协变通道（定理 5.2）</strong>：通道与联络的相容条件 <span class="math inline">\(\Phi_a\circ\operatorname{ad}_{g_e^{-1}}=\operatorname{ad}_{g_f^{-1}}\circ\Phi_a\)</span> 对任意局域规范变换 <span class="math inline">\(g_e\in G\)</span> 成立，当且仅当 <span class="math inline">\(\Phi_a\)</span> 是 <span class="math inline">\(G\)</span>-协变的；酉例子给出联络作为特例。</li>
+<li><strong>Born 规范不变（定理 6.1）</strong>：若 <span class="math inline">\(\rho_A\mapsto\bigotimes_{e\in A}\operatorname{ad}_{g_e}\rho_A\)</span>、<span class="math inline">\(P_k\mapsto\bigotimes_{e\in A}\operatorname{ad}_{g_e}P_k\)</span>，则 <span class="math inline">\(p_k\)</span> 逐项不变。</li>
+<li><strong>Wilson 作为链不变量（定理 7.2）</strong>：Wilson 回路 <span class="math inline">\(W(C)=\operatorname{tr}(U(C))\)</span> 在 (2.2) 下不变；当链通道取酉特例 <span class="math inline">\(\Phi_a=\operatorname{ad}_{U_a}\)</span> 时，其复合 <span class="math inline">\(\Phi_{a_1\cdots a_n}=\operatorname{ad}_{U(C)}\)</span> 按 <span class="math inline">\(\operatorname{ad}_{g_{s(a_1)}}\)</span> 共轭变换，故算子空间的迹不变，而表示空间的迹 <span class="math inline">\(\operatorname{tr}_{\mathcal H}(U(C))\)</span> 才是 <span class="math inline">\(W(C)\)</span>。</li>
+</ol>
+<p><strong>一句话</strong>：<strong>Zb105 与 Zb106 共用同一个对象 <span class="math inline">\((E,\prec,\Gamma,\mathcal F,\{\mathcal H_e\},\{\operatorname{End}\mathcal H_e\},G,\{U_a\},\{\Phi_a\})\)</span>；反链给出 Born、链给出协变通道、闭环 walk 给出 Wilson 回路，三者在局域规范变换下的不变性来自同一组引理。</strong></p>
+<hr />
+<h2 id="缺口在哪">§1 缺口在哪</h2>
+<p>先把两篇的对象摆开：</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">已有</th>
+<th style="text-align: left;">对象</th>
+<th style="text-align: left;">数据形状</th>
+<th style="text-align: left;">留下什么接口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Zb105 定义 1.1</td>
+<td style="text-align: left;">因果网络 <span class="math inline">\(\mathcal N=(E,\prec,\{\mathcal A_e\})\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathcal A_e=M_{d_e}(\mathbb C)\)</span></td>
+<td style="text-align: left;">局域代数没有底层纤维</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb105 定义 1.3</td>
+<td style="text-align: left;">反链态 <span class="math inline">\(\rho_A\)</span>、链通道 <span class="math inline">\(\Phi_{e_i\to e_{i+1}}\)</span></td>
+<td style="text-align: left;">态／CPTP</td>
+<td style="text-align: left;">通道没有规范结构</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb106 定义 1.1</td>
+<td style="text-align: left;">规范因果网络 <span class="math inline">\((E,\prec,\Gamma,\mathcal F,\{\mathcal H_e\},G,\{U_a\})\)</span></td>
+<td style="text-align: left;">纤维／联络／面</td>
+<td style="text-align: left;">没有局域代数，没有态</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb029 命题 1.5、定理 1.8</td>
+<td style="text-align: left;">和乐的规范不变</td>
+<td style="text-align: left;">标量／矩阵迹</td>
+<td style="text-align: left;">只到和乐，未连到 Born</td>
+</tr>
+</tbody>
+</table>
+<p><strong>三处接口</strong>：</p>
+<ol type="1">
+<li><strong>代数的载体</strong>：<span class="math inline">\(\mathcal A_e\)</span> 需要一个 <span class="math inline">\(G\)</span>-表示的底层空间，否则无法谈”局域规范变换作用在代数的哪个位置”。</li>
+<li><strong>通道的协变性</strong>：<span class="math inline">\(\Phi\)</span> 是 <span class="math inline">\(\mathcal A_e\to\mathcal A_f\)</span> 的映射，<span class="math inline">\(U_a\)</span> 是 <span class="math inline">\(G\)</span> 的元素；两者必须相容，否则同一网络里”表示沿 walk 传播”（Zb106 命题 4.2）与”链通道复合”（Zb105 命题 4.2）说的是两件没有接口的事。</li>
+<li><strong>读数的规范不变</strong>：Born 权重（Zb105 定理 2.1）与 Wilson 回路（Zb106 定理 2.2）是两个分离的定理；在统一对象上，它们应来自同一组引理。</li>
+</ol>
+<hr />
+<h2 id="统一网络">§2 统一网络</h2>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（统一网络）.</strong> 统一网络是九元组 <span class="math display">\[
+\mathcal N=(E,\prec,\Gamma,\mathcal F,\{\mathcal H_e\}_{e\in E},\{\mathcal A_e\}_{e\in E},G,\{U_a\}_{a\in\Gamma_1},\{\Phi_a\}_{a\in\Gamma_1}),
+\tag{2.1}
+\]</span> 其中： <strong>(i)</strong> <span class="math inline">\((E,\prec)\)</span> 是严格偏序集（Zb071 定义 1.2、Zb084 定理 2.2）； <strong>(ii)</strong> <span class="math inline">\((\Gamma,\mathcal F)\)</span> 是同一事件集上的格点复形（Zb106 定义 1.1）；有向边 <span class="math inline">\(a\in\Gamma_1\)</span> 的端点可可比或不可比； <strong>(iii)</strong> <span class="math inline">\(\mathcal H_e\)</span> 是有限维复纤维，带 <span class="math inline">\(G\)</span> 的表示 <span class="math inline">\(R_e\)</span>；<span class="math inline">\(\mathcal A_e:=\operatorname{End}\mathcal H_e\)</span>； <strong>(iv)</strong> <span class="math inline">\(G\)</span> 是紧李群；<span class="math inline">\(U_a\in G\)</span> 是沿格子边 <span class="math inline">\(a\)</span> 的平行移动，<span class="math inline">\(U_{a^{-1}}=U_a^{-1}\)</span>； <strong>(v)</strong> 每个格子边 <span class="math inline">\(a:e\to f\)</span> 配一个通道 <span class="math inline">\(\Phi_a:\mathcal A_e\to\mathcal A_f\)</span>。 记 <span class="math inline">\(\mathcal R:=\bigoplus_{e\in E}\operatorname{End}(R_e)\)</span> 为<strong>全表示代数</strong>；对 <span class="math inline">\(g\in G\)</span>，<span class="math inline">\(\operatorname{ad}_g(X):=gXg^{-1}\)</span>。</p>
+</blockquote>
+<p><strong>记账.</strong> <span class="math inline">\((E,\prec)\)</span> 来自舞台（Zb071 §1）；<span class="math inline">\((\Gamma,\mathcal F)\)</span> 是结构选择（I）（Zb106 定义 1.1）；<span class="math inline">\(\{\mathcal H_e\}\)</span> 与张量积是结构选择（I）（Zb028 摘要）；<span class="math inline">\(\mathcal A_e=\operatorname{End}\mathcal H_e\)</span> 是<strong>认同</strong>（本篇的读法，命题 4.2 证明它与 Zb105 的 <span class="math inline">\(\mathcal A_e\)</span> 相容）；<span class="math inline">\(G\)</span> 与表示 <span class="math inline">\(R_e\)</span> 是结构选择（I）（Zb029 摘要；文献惯例记作 F）；<span class="math inline">\(U_a\)</span> 与 <span class="math inline">\(\Phi_a\)</span> 的取值是结构选择（I）。</p>
+<blockquote>
+<p id="def-2-2"><strong>定义 2.2（局域规范变换）.</strong> 给每个事件 <span class="math inline">\(e\)</span> 一个 <span class="math inline">\(g_e\in G\)</span>，定义 <span class="math display">\[
+\mathcal R\ni X\ \longmapsto\ \operatorname{ad}_{g_e}X=g_eXg_e^{-1}\quad(\text{只作用在 }e\text{ 的块});\qquad
+U_a\ \longmapsto\ g_fU_ag_e^{-1}\quad(a:e\to f).
+\tag{2.2}
+\]</span> 注意：变换作用在<strong>代数</strong>上，不是作用在纤维向量上；这是 Zb029 定理 1.2 “协变导数协变”的代数形式（<span class="math inline">\(A_\mu\mapsto A_\mu-\partial_\mu\theta\)</span> 被 <span class="math inline">\(U_a\mapsto g_fU_ag_e^{-1}\)</span> 取代）。</p>
+</blockquote>
+<p><strong>读法（与 Zb029、Zb106 的对接）.</strong> Zb106 定义 1.2 的 <span class="math inline">\(U_a\mapsto g_fU_ag_e^{-1}\)</span> 与 Zb029 定理 1.8 的 <span class="math inline">\(U_e\mapsto g_vU_eg_u^{\dagger}\)</span> 是同一个变换（<span class="math inline">\(g^{-1}=g^{\dagger}\)</span> 对酉群成立）；<span class="math inline">\(\operatorname{ad}_g\)</span> 是同一变换在代数上的伴随作用。这个对应让”表示变换”和”代数变换”变成一件事（引理 3.1）。</p>
+<hr />
+<h2 id="两条引理">§3 两条引理</h2>
+<blockquote>
+<p id="lem-3-1"><strong>引理 3.1（表示 ⊗ 代数）.</strong> 对同一向量空间 <span class="math inline">\(\mathcal H\)</span>，<span class="math inline">\(\operatorname{End}(\mathcal H)=\mathcal H\otimes\mathcal H^{\ast}\)</span>；对 <span class="math inline">\(\mathcal H_A=\bigotimes_{e\in A}\mathcal H_e\)</span>， <span class="math display">\[
+\operatorname{End}(\mathcal H_A)\cong\bigotimes_{e\in A}\operatorname{End}(\mathcal H_e).
+\tag{3.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 第一式由 <span class="math inline">\(\operatorname{Hom}(\mathcal H,\mathcal H)\cong\mathcal H\otimes\mathcal H^{\ast}\)</span> 与 <span class="math inline">\(\dim\mathcal H^{\ast}=\dim\mathcal H\)</span> 给出。第二式：张量积与 <span class="math inline">\(\operatorname{Hom}\)</span> 在有限维上自然相容——<span class="math inline">\(\operatorname{Hom}(\bigotimes U_i,\bigotimes V_j)\cong\bigotimes\operatorname{Hom}(U_i,V_j)\)</span>；取 <span class="math inline">\(U_i=V_i=\mathcal H_e\)</span> 即得，两边维数 <span class="math inline">\(\prod d_e^2\)</span> 相等（Zb028 定理 2.2）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="lem-3-2"><strong>引理 3.2（迹引理）.</strong> 对任意有限维算子 <span class="math inline">\(X,Y\)</span>，<span class="math inline">\(\operatorname{tr}(XY)=\operatorname{tr}(YX)\)</span>；对任意可逆 <span class="math inline">\(S\)</span> 与算子 <span class="math inline">\(A\)</span>，<span class="math inline">\(\operatorname{tr}(S^{-1}AS)=\operatorname{tr}A\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 两条都是迹的循环性与线性：<span class="math inline">\(\operatorname{tr}(XY)=\sum_i(XY)_{ii}=\sum_{i,j}X_{ij}Y_{ji}=\sum_{j,i}Y_{ji}X_{ij}=\operatorname{tr}(YX)\)</span>；代入 <span class="math inline">\(S^{-1}AS\)</span> 直接应用循环性。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 引理 3.1 是”纤维与局域代数同一”的形式句：<span class="math inline">\(\mathcal A_e=\operatorname{End}\mathcal H_e\)</span> 不是额外结构，而是 <span class="math inline">\(\mathcal H_e\)</span> 的对偶并置（<span class="math inline">\(\mathcal H\otimes\mathcal H^{\ast}\)</span>）。引理 3.2 是”迹的循环性”这一条代数事实，它同时在 Born、Wilson 与链通道三个地方出现（§4–§7）——这是本篇”一处引理、三处不变”的来源。</p>
+<hr />
+<h2 id="反链-born-与链通道在同一个代数上">§4 反链 Born 与链通道在同一个代数上</h2>
+<blockquote>
+<p id="prop-4-2"><strong>命题 4.2（相容性）.</strong> Zb105 定理 2.1（反链 Born）与链通道 <span class="math inline">\(\Phi\)</span> 在 <span class="math inline">\(\mathcal A_e=\operatorname{End}\mathcal H_e\)</span> 上与 Zb106 的纤维表示相容： <strong>(a)</strong> 反链上 <span class="math inline">\(\bigotimes_{e\in A}\mathcal A_e\cong\operatorname{End}\bigl(\bigotimes_{e\in A}\mathcal H_e\bigr)\)</span>； <strong>(b)</strong> 链通道 <span class="math inline">\(\Phi_a:\mathcal A_e\to\mathcal A_f\)</span> 是 <span class="math inline">\(\operatorname{End}\mathcal H_e\to\operatorname{End}\mathcal H_f\)</span> 的 CPTP 映射，复合仍 CPTP（Zb105 命题 4.2）； <strong>(c)</strong> 两套数据（反链态、链通道）共存于同一九元组，不需要第二份纤维。</p>
+</blockquote>
+<p><em>证明.</em> <strong>(a)</strong> 引理 3.1 第二式给出同构，维数相等（Zb028 定理 2.2），且两侧的自然映射是代数同态，故为同构。<strong>(b)</strong> <span class="math inline">\(\mathcal A_e=\operatorname{End}\mathcal H_e\)</span> 正是 Zb105 定义 1.1 的 <span class="math inline">\(M_{d_e}(\mathbb C)\)</span>，链通道的复合同 Zb105 命题 4.2。<strong>(c)</strong> <span class="math inline">\(\{\rho_A\}\)</span> 与 <span class="math inline">\(\{\Phi_a\}\)</span> 分别只读到 <span class="math inline">\(\mathcal A_e\)</span> 的”态侧”与”映射侧”；定义 2.1 只声明两者存在，不添加耦合（Zb105 定义 1.3 的记账）——故不冲突。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这条命题没有新数学，它的作用是把 Zb105 与 Zb106 的”同一事件集、同一数据层”变成一句可核对的句：反链 Born 的载体与链通道的目标是同一个 <span class="math inline">\(\operatorname{End}\mathcal H_e\)</span>，两者不需要两套纤维。<strong>兼容不等于粘合</strong>：本篇仍不做过程矩阵；两套数据之间没有粘合条件（Zb105 定义 1.3、§10 边界 3）。</p>
+<hr />
+<h2 id="协变通道">§5 协变通道</h2>
+<blockquote>
+<p id="def-5-1"><strong>定义 5.1（<span class="math inline">\(G\)</span>-协变通道）.</strong> 称 <span class="math inline">\(\Phi:\mathcal A_e\to\mathcal A_f\)</span> 是 <span class="math inline">\(G\)</span>-协变的，若 <span class="math display">\[
+\Phi\bigl(\operatorname{ad}_{g_e}X\bigr)=\operatorname{ad}_{g_f}\bigl(\Phi(X)\bigr)
+\qquad\forall g_e,g_f\in G,\ \forall X\in\mathcal A_e .
+\tag{5.1}
+\]</span></p>
+</blockquote>
+<blockquote>
+<p id="thm-5-2"><strong>定理 5.2（协变通道 ＝ 相容条件）.</strong> 设 <span class="math inline">\(\Phi_a:\mathcal A_e\to\mathcal A_f\)</span> 线性。则以下等价： <strong>(a)</strong> <span class="math inline">\(\Phi_a\)</span> 是 <span class="math inline">\(G\)</span>-协变的（5.1）； <strong>(b)</strong> 对每个 <span class="math inline">\(g\in G\)</span>，<span class="math inline">\(\Phi_a\circ\operatorname{ad}_{g^{-1}}=\operatorname{ad}_{g^{-1}}\circ\Phi_a\)</span>（同一边的两端取同一个 <span class="math inline">\(g\)</span>）； <strong>(c)</strong> 沿格子边的平行移动 <span class="math inline">\(U_a\)</span> 满足 <span class="math inline">\(\Phi_a\circ\operatorname{ad}_{g_e^{-1}}=\operatorname{ad}_{U_ag_e^{-1}U_a^{-1}}\circ\Phi_a\)</span>（<span class="math inline">\(U_a\)</span> 以 <span class="math inline">\(g_e\)</span> 的形式进入）。</p>
+</blockquote>
+<p><em>证明.</em> <strong>（a）<span class="math inline">\(\Rightarrow\)</span>（b）</strong>：取 <span class="math inline">\(g_e=g_f=g\)</span> 即得。<strong>（b）<span class="math inline">\(\Rightarrow\)</span>（c）</strong>：在 (5.1) 中令 <span class="math inline">\(g_f=U_ag_eU_a^{-1}\)</span>，则右端为 <span class="math inline">\(\operatorname{ad}_{U_ag_eU_a^{-1}}\circ\Phi_a\)</span>；两端同乘 <span class="math inline">\(U_a^{-1}\)</span> 与 <span class="math inline">\(U_a\)</span> 的共轭得 (c)。<strong>（c）<span class="math inline">\(\Rightarrow\)</span>（a）</strong>：给定任意 <span class="math inline">\(g_e,g_f\)</span>，取 <span class="math inline">\(g\)</span> 使 <span class="math inline">\(g_f=U_agU_a^{-1}\)</span>（即 <span class="math inline">\(g=U_a^{-1}g_fU_a\)</span>），由 (b) 得 (a)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 C1–C4、C_fd）.</strong> <span class="math inline">\(d_e=d_f=2\)</span>、<span class="math inline">\(G=SU(2)\)</span>：随机酉 <span class="math inline">\(\Phi\)</span> 的协变误差 <span class="math inline">\(5.8\times10^{-15}\)</span>；非协变 <span class="math inline">\(\Phi\)</span>（对角相位）的协变误差 <span class="math inline">\(9.97\)</span>；联络特例 <span class="math inline">\(\Phi_a=\operatorname{ad}_{U_a}\)</span> 的协变误差 <span class="math inline">\(4.1\times10^{-15}\)</span>；复合 <span class="math inline">\(\Phi_{a_2}\circ\Phi_{a_1}\)</span> 的协变误差 <span class="math inline">\(8.3\times10^{-15}\)</span>；小扰动 <span class="math inline">\(\delta=10^{-6}\)</span> 的有限差分误差 <span class="math inline">\(1.3\times10^{-5}\)</span>（独立路径）。见 §8。</p>
+<p><strong>读法.</strong> 定理 5.2 是本篇的接口核心：<strong>Zb106 的联络 <span class="math inline">\(U_a\)</span> 是 <span class="math inline">\(G\)</span>-协变通道的一个特例</strong>——<span class="math inline">\(\Phi_a=\operatorname{ad}_{U_a}\)</span> 时，协变条件退化为 <span class="math inline">\(U_ag_eU_a^{-1}\cdot U_aXU_a^{-1}\cdot U_ag_e^{-1}U_a^{-1}=U_ag_eXg_e^{-1}U_a^{-1}\)</span>，恒成立。于是”平行移动”与”链通道”是同一层：Zb105 §4 的链通道复合（CPTP 复合），与 Zb106 命题 1.3 的路径和乐（<span class="math inline">\(U\)</span> 的乘积）是同一对象的两个读数。</p>
+<hr />
+<h2 id="反链-born-的规范不变">§6 反链 Born 的规范不变</h2>
+<blockquote>
+<p id="def-6-1"><strong>定义 6.1（Born 数据的协变对）.</strong> 反链 <span class="math inline">\(A\)</span> 上的态 <span class="math inline">\(\rho_A\)</span> 与投影族 <span class="math inline">\(\{P_k\}\)</span> 在 (5.1) 下按 <span class="math display">\[
+\rho_A\ \longmapsto\ \bigotimes_{e\in A}\operatorname{ad}_{g_e}\,\rho_A,\qquad
+P_k\ \longmapsto\ \bigotimes_{e\in A}\operatorname{ad}_{g_e}\,P_k
+\tag{6.1}
+\]</span> 变换。称 <span class="math inline">\((\rho_A,\{P_k\})\)</span> 是<strong>协变对</strong>，若变换后仍是同一反链上的态与正交投影分解。</p>
+</blockquote>
+<blockquote>
+<p id="thm-6-1"><strong>定理 6.1（Born 权重规范不变）.</strong> 设 <span class="math inline">\((\rho_A,\{P_k\})\)</span> 是协变对，则 <span class="math display">\[
+p_k=\operatorname{tr}\bigl(\rho_A P_k\bigr)
+\tag{6.2}
+\]</span> 在 (6.1) 下逐项不变。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\operatorname{tr}\bigl((\bigotimes\operatorname{ad}_{g_e}\rho)(\bigotimes\operatorname{ad}_{g_e}P)\bigr)=\operatorname{tr}\bigl(\bigotimes\operatorname{ad}_{g_e}(\rho P)\bigr)\)</span>（张量积的乘法逐因子）；<span class="math inline">\(\operatorname{ad}_{g_e}(\rho P)=g_e\rho Pg_e^{-1}\)</span>；逐因子取迹，由引理 3.2 的循环性得 <span class="math inline">\(\operatorname{tr}(g_e\rho_eP_eg_e^{-1})=\operatorname{tr}(\rho_eP_e)\)</span>；张量积的迹是因子迹之积。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 B1–B3）.</strong> Bell 态在随机 <span class="math inline">\(SU(2)\)</span> 局域规范变换下 <span class="math inline">\(p_0,p_1\)</span> 的差为 <span class="math inline">\(1.3\times10^{-15}\)</span>（B1）；局域变换后 <span class="math inline">\([\mathcal A_e,\mathcal A_f]\)</span> 的范数为 <span class="math inline">\(5.4\times10^{-16}\)</span>（B2）；只变换 <span class="math inline">\(\rho\)</span> 不变换 <span class="math inline">\(P\)</span> 时权重差为 <span class="math inline">\(0.70\)</span>（B3，用非最大纠缠 <span class="math inline">\(\theta=\pi/8\)</span>；Bell 态两约化态均为 <span class="math inline">\(I/2\)</span>，不显此差）。见 §8。</p>
+<p><strong>读法.</strong> 定理 6.1 说的是：Born 权重是<strong>规范不变</strong>的读数——这与 Zb018 定理 2.2 “Born 比值不是新公理”同一条，但多了一层：在统一网络上，权重不仅来自迹，还来自 <span class="math inline">\(G\)</span> 的局域结构。<strong>读数的规范不变不靠额外的物理假设</strong>，靠引理 3.2。<strong>注意</strong>：非协变对（只变一边）会改变权重——故”协变对”这个前提不可省；这正是”在同一个网络上”所必需的（§10 边界 4）。</p>
+<hr />
+<h2 id="wilson-回路作为链不变量">§7 Wilson 回路作为链不变量</h2>
+<blockquote>
+<p id="def-7-1"><strong>定义 7.1（链与闭环 walk 的两个读数）.</strong> 对格子图 <span class="math inline">\(\Gamma\)</span> 上的有向边 <span class="math inline">\(a_1,\dots,a_n\)</span>（<span class="math inline">\(t(a_i)=s(a_{i+1})\)</span>）： <strong>(i) 链通道读数</strong>：<span class="math inline">\(\Phi_{a_1\cdots a_n}:=\Phi_{a_n}\circ\cdots\circ\Phi_{a_1}:\mathcal A_{s(a_1)}\to\mathcal A_{t(a_n)}\)</span>； <strong>(ii) 联络读数</strong>：<span class="math inline">\(U(a_1\cdots a_n):=U_{a_n}\cdots U_{a_1}\in G\)</span>（Zb106 命题 1.3）；闭环 <span class="math inline">\(C\)</span> 上 <span class="math inline">\(W(C):=\operatorname{tr}U(C)\)</span>（Zb106 定理 2.2）。</p>
+</blockquote>
+<blockquote>
+<p id="thm-7-2"><strong>定理 7.2（Wilson 回路是链通道特例的协变读数）.</strong> 设 <span class="math inline">\(a_1,\dots,a_n\)</span> 是闭环 walk <span class="math inline">\(C\)</span>（<span class="math inline">\(t(a_n)=s(a_1)\)</span>），且 <span class="math display">\[
+\Phi_{a_i}=\operatorname{ad}_{U_{a_i}}\qquad(i=1,\dots,n).
+\tag{7.1}
+\]</span> 则： <strong>(a)</strong> <span class="math inline">\(\Phi_{a_1\cdots a_n}=\operatorname{ad}_{U_{a_n}\cdots U_{a_1}}=\operatorname{ad}_{U(C)}\)</span>（同一个算子）； <strong>(b)</strong> 在 (2.2) 下，<span class="math inline">\(\Phi_{a_1\cdots a_n}\)</span> 按 <span class="math inline">\(\operatorname{ad}_{g_{s(a_1)}}\circ\Phi\circ\operatorname{ad}_{g_{s(a_1)}^{-1}}\)</span> 变换，故它在 <span class="math inline">\(\mathcal A_{s(a_1)}\)</span> 上取迹（<strong>算子空间的迹</strong>）不变； <strong>(c)</strong> <span class="math inline">\(W(C)=\operatorname{tr}_{\mathcal H}\bigl(U(C)\bigr)\)</span>（<strong>表示空间的迹</strong>）在 (2.2) 下也不变。 两处迹属于不同空间：<span class="math inline">\(\operatorname{tr}_{\mathcal H}\)</span> 是 <span class="math inline">\(U(C)\in G\)</span> 的矩阵迹，<span class="math inline">\(\operatorname{tr}_{\mathcal A}\)</span> 是 <span class="math inline">\(\operatorname{ad}_{U(C)}\)</span> 在 <span class="math inline">\(\operatorname{End}\mathcal H\)</span> 上的矩阵迹；由引理 3.2 前者不随共轭改变，而后者 <span class="math inline">\(=\operatorname{tr}(U(C))^2\)</span> 一般随 <span class="math inline">\(U(C)\)</span> 改变（不是规范不变量）。本篇用 <span class="math inline">\(W(C)\)</span> 定义 Wilson，用 (b) 说明”链通道的迹”不是 Wilson。</p>
+</blockquote>
+<p><em>证明.</em> <strong>(a)</strong> <span class="math inline">\(\operatorname{ad}_{U_{a_n}}\circ\cdots\circ\operatorname{ad}_{U_{a_1}}=\operatorname{ad}_{U_{a_n}\cdots U_{a_1}}\)</span> 是伴随的乘法性。<strong>(b)</strong> 在 (2.2) 下 <span class="math inline">\(\operatorname{ad}_{U_{a_i}}\mapsto\operatorname{ad}_{g_{f}U_{a_i}g_{e}^{-1}}=\operatorname{ad}_{g_f}\circ\operatorname{ad}_{U_{a_i}}\circ\operatorname{ad}_{g_e^{-1}}\)</span>；闭环 walk 上相邻的 <span class="math inline">\(g\)</span> 与 <span class="math inline">\(g^{-1}\)</span> 相消，剩 <span class="math inline">\(\operatorname{ad}_{g_{s(a_1)}}\circ\Phi\circ\operatorname{ad}_{g_{s(a_1)}^{-1}}\)</span>；取算子空间的迹由引理 3.2 不变。<strong>(c)</strong> 由 Zb106 定理 2.2（迹的循环性），与 (b) 是同一条引理在两个空间上的两次应用。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 W1–W3）.</strong> 闭环四边形上 <span class="math inline">\(\Phi_{a_1\cdots a_4}\)</span> 与 <span class="math inline">\(\operatorname{ad}_{U_4U_3U_2U_1}\)</span> 的范数差 <span class="math inline">\(1.3\times10^{-15}\)</span>（W1）；局域规范变换后 <span class="math inline">\(W(C)\)</span> 的差 <span class="math inline">\(2.2\times10^{-15}\)</span>（W2）；链通道复合的保迹误差 <span class="math inline">\(1.6\times10^{-16}\)</span>（W3）。<strong>注意</strong>：<span class="math inline">\(\operatorname{tr}(\operatorname{ad}_U X)=\operatorname{tr}X\)</span> 是引理 3.2 的恒等式，与 <span class="math inline">\(W(C)=\operatorname{tr}(U(C))\)</span> 是两个不同的迹（前者在算子空间上、后者在表示空间上）；W1 核验的是前者，W2 核验的是后者。见 §8。</p>
+<p><strong>读法.</strong> 定理 7.2 把 Zb106 的 Wilson 回路接到 Zb105 的链通道上：<strong>Wilson 是链通道酉特例的复合在表示空间上的迹</strong>。Zb106 §2 的读法（“单边的 <span class="math inline">\(U_a\)</span> 不是不变量，闭环 walk 的迹才是”）在统一网络上得到同一结论，且这里多给了一层：<span class="math inline">\(\Phi\)</span> 复合 <span class="math inline">\(=\operatorname{ad}_{U(C)}\)</span> 本身是闭路的共轭变换，<strong>它在算子空间上的迹不变</strong>；要读出可比较的 Wilson 值，必须回到表示空间取 <span class="math inline">\(\operatorname{tr}_{\mathcal H}(U(C))\)</span>。这与 Zb033 命题 1.2 的表述一致（Wilson 回路是规范不变量），来源是定义 2.1 的通道与联络认同。</p>
+<hr />
+<h2 id="机器核验">§8 机器核验</h2>
+<p><strong>脚本与数据</strong>：<code>ZeroGPU/src/zb107_unified_network.py</code>；<code>ZeroGPU/results/zb107_unified_network.json</code>。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判据</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">读数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">C1 随机酉 <span class="math inline">\(\Phi\)</span> 协变</td>
+<td style="text-align: left;"><span class="math inline">\(d_e=d_f=2\)</span>、<span class="math inline">\(G=SU(2)\)</span>；取 <span class="math inline">\(g_f=Vg_eV^{-1}\)</span> 时 <span class="math inline">\(\Phi(\operatorname{ad}_{g_e}X)\)</span> 与 <span class="math inline">\(\operatorname{ad}_{g_f}\Phi(X)\)</span> 的范数差</td>
+<td style="text-align: left;"><span class="math inline">\(5.8\times10^{-15}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">C2 非协变 <span class="math inline">\(\Phi\)</span></td>
+<td style="text-align: left;">对角相位（非 <span class="math inline">\(G\)</span>-协变）</td>
+<td style="text-align: left;"><span class="math inline">\(9.97\)</span>（识别为反例）</td>
+</tr>
+<tr>
+<td style="text-align: left;">C3 联络特例</td>
+<td style="text-align: left;"><span class="math inline">\(\Phi_a=\operatorname{ad}_{U_a}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(4.1\times10^{-15}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">C4 复合协变</td>
+<td style="text-align: left;"><span class="math inline">\(\Phi_{a_2}\circ\operatorname{ad}_{g}\circ\Phi_{a_1}\)</span> 的协变误差</td>
+<td style="text-align: left;"><span class="math inline">\(8.3\times10^{-15}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">B1 Born 不变</td>
+<td style="text-align: left;">Bell 态在随机 <span class="math inline">\(SU(2)\)</span> 局域规范变换下的 <span class="math inline">\(p_0,p_1\)</span></td>
+<td style="text-align: left;">差 <span class="math inline">\(1.3\times10^{-15}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">B2 交换不变</td>
+<td style="text-align: left;">局域变换后 <span class="math inline">\([\mathcal A_e,\mathcal A_f]\)</span> 的范数</td>
+<td style="text-align: left;"><span class="math inline">\(5.4\times10^{-16}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">B3 非协变对</td>
+<td style="text-align: left;">只变换 <span class="math inline">\(\rho_A\)</span> 不变换 <span class="math inline">\(P_k\)</span>（Bell 态不显，用非最大纠缠 <span class="math inline">\(\theta=\pi/8\)</span>）</td>
+<td style="text-align: left;">权重差 <span class="math inline">\(0.70\)</span>（识别为反例）</td>
+</tr>
+<tr>
+<td style="text-align: left;">W1 回路</td>
+<td style="text-align: left;"><span class="math inline">\(\Phi_{a_1\cdots a_4}\)</span> vs <span class="math inline">\(\operatorname{ad}_{U_4U_3U_2U_1}\)</span> 的范数差；<span class="math inline">\(\operatorname{tr}(\operatorname{ad}_U X)=\operatorname{tr}X\)</span>（后者是引理 3.2，不是定理 7.2 的 W(C)）</td>
+<td style="text-align: left;"><span class="math inline">\(1.3\times10^{-15}\)</span>；<span class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">W2 规范不变</td>
+<td style="text-align: left;"><span class="math inline">\(W(C)\)</span> 在 (2.2) 下</td>
+<td style="text-align: left;">差 <span class="math inline">\(2.2\times10^{-15}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">W3 保迹</td>
+<td style="text-align: left;">链通道复合的保迹误差与迹循环误差</td>
+<td style="text-align: left;"><span class="math inline">\(1.6\times10^{-16}\)</span>；<span class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">C_fd</td>
+<td style="text-align: left;"><span class="math inline">\(\delta=10^{-6}\)</span> 小 <span class="math inline">\(g\)</span> 扰动下的协变误差（独立路径）</td>
+<td style="text-align: left;"><span class="math inline">\(1.3\times10^{-5}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>独立复核.</strong> C1–C4 是<strong>判据 C_fd</strong> 之外的独立路径：C_fd 用 <span class="math inline">\(\delta=10^{-6}\)</span> 的小 <span class="math inline">\(g\)</span> 有限差分检验协变（读 <span class="math inline">\(1.3\times10^{-5}\)</span>，与 <span class="math inline">\(\delta\)</span> 同阶），C1–C4 直接比较 <span class="math inline">\(\Phi(\operatorname{ad}_{g_e}X)\)</span> 与 <span class="math inline">\(\operatorname{ad}_{g_f}\Phi(X)\)</span>（读 <span class="math inline">\(5.8\times10^{-15}\)</span>）——两条路径一致。B1–B3 共用迹公式；B2 是 B1 之外的独立判据（交换子范数，不经过 Born 权重）。W1–W2 两条路径：W1 比较 <span class="math inline">\(\Phi\)</span> 复合与 <span class="math inline">\(\operatorname{ad}_{U_4U_3U_2U_1}\)</span>；W2 比较规范变换前后 <span class="math inline">\(W(C)\)</span>。<strong>范围</strong>：这些判据核验的是代数恒等式（引理 3.1、3.2）在 <span class="math inline">\(\mathcal A_e=\operatorname{End}\mathcal H_e\)</span> 上的结果；网络层（事件集、<span class="math inline">\(\prec\)</span>、格点复形）的断言由定义 2.1 与 Zb104／Zb105／Zb106 的定义承担。</p>
+<p><strong>形式化状态.</strong> 本篇定理未附 kernel 证明；机器核验为脚本（有限维矩阵）。</p>
+<hr />
+<h2 id="记账与量纲">§9 记账与量纲</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((E,\prec)\)</span></td>
+<td style="text-align: left;">舞台／结构选择（I）</td>
+<td style="text-align: left;">Zb071 定义 1.2；Zb084 定理 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((\Gamma,\mathcal F)\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb106 定义 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathcal H_e\)</span>、张量积</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb028 摘要</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathcal A_e=\operatorname{End}\mathcal H_e\)</span></td>
+<td style="text-align: left;"><strong>认同</strong>（本篇命题 4.2 的证明依据）</td>
+<td style="text-align: left;">引理 3.1；Zb028 定理 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(G\)</span>、表示 <span class="math inline">\(R_e\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb029 摘要</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(U_a\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb106 定义 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\Phi_a\)</span> 的取值</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">协变性 (5.1)</td>
+<td style="text-align: left;"><strong>具名条件（C）</strong></td>
+<td style="text-align: left;">§5；定理 5.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">反链 Born 规范不变</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">定理 6.1；Zb018 定理 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">Wilson 回路是链不变量</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">定理 7.2(c)；Zb106 定理 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">链通道 CPTP</td>
+<td style="text-align: left;">定理（引用）</td>
+<td style="text-align: left;">Zb105 命题 4.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">纠缠的操作定位</td>
+<td style="text-align: left;">读法（引用）</td>
+<td style="text-align: left;">Zb105 命题 5.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">过程矩阵／粘合条件</td>
+<td style="text-align: left;">不在本篇</td>
+<td style="text-align: left;">§10 边界 3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> 相位、群元、概率、维数都是无量纲；本篇不引入有量纲常数。</p>
+<hr />
+<h2 id="边界">§10 边界</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(G\)</span> 与表示是输入</strong>：本篇不重推为什么是 <span class="math inline">\(SU(3)\times SU(2)\times U(1)\)</span> 与三代表示（Zb029、Zb030）。</li>
+<li><strong><span class="math inline">\(\mathcal A_e=\operatorname{End}\mathcal H_e\)</span> 是认同，不是从 <span class="math inline">\(\prec\)</span> 导出</strong>：命题 4.2 证明它不冲突；它本身是读法（I）。若取 <span class="math inline">\(\mathcal A_e\)</span> 与 <span class="math inline">\(\mathcal H_e\)</span> 为独立数据，命题 4.2(a) 的等式变成条件，定理 6.1 与 7.2 不变。</li>
+<li><strong>过程矩阵不在本篇</strong>：反链态与链通道之间没有粘合条件（Zb105 定义 1.3）；定理 5.2 只给通道与联络的相容，不给”态 → 通道”的生成律。CPTP 的 Stinespring 结构是外部标准结论（Zb105 §10 边界 6）。</li>
+<li><strong>协变对的前提不可省</strong>：定理 6.1 需要 <span class="math inline">\((\rho_A,\{P_k\})\)</span> 协变；只变换一边的权重会变（B3）。这是”规范变换作用在代数上”的直接后果，不是缺陷。</li>
+<li><strong>非阿贝尔 Bianchi 不重推</strong>：Zb106 命题 3.3 是标准恒等式；本篇不涉及面集。</li>
+<li><strong>只有运动学</strong>：弦／动力学（Yang–Mills 作用量、Yukawa、Higgs 势）不在本篇；它们由 Zb029／Zb030／Zb038 给。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 2.1</td>
+<td style="text-align: left;">统一网络（九元组）</td>
+<td style="text-align: left;">定义（构造）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定义 2.2</td>
+<td style="text-align: left;">局域规范变换（代数形式）</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">引理 3.1</td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{End}\bigotimes=\bigotimes\operatorname{End}\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">引理 3.2</td>
+<td style="text-align: left;">迹的循环性</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.2</td>
+<td style="text-align: left;">Born 与链通道在同一代数上相容</td>
+<td style="text-align: left;">导出（合成）</td>
+<td style="text-align: left;">§4；Zb028 定理 2.2；Zb105 定理 2.1、命题 4.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 5.2</td>
+<td style="text-align: left;">协变通道＝相容条件</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§5；判据 C1–C4、C_fd</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 6.1</td>
+<td style="text-align: left;">Born 权重规范不变</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§6；判据 B1–B3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 7.2</td>
+<td style="text-align: left;">Wilson 是链通道特例的协变读数</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§7；判据 W1–W3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§8</td>
+<td style="text-align: left;">脚本、数据、独立复核</td>
+<td style="text-align: left;">机器检查</td>
+<td style="text-align: left;">§8</td>
+</tr>
+<tr>
+<td style="text-align: left;">§9</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;">§9</td>
+</tr>
+<tr>
+<td style="text-align: left;">§10</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;">§10</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb107,
+  title  = {统一网络：纤维、局域代数、联络与协变通道的同一因果网络},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb107},
+  url    = {https://sdoygb.github.io/Zero/Zb107/}
+}</pre></div><div class="nav"><a href="../Zb106/">← Zb106</a><a href="../Zb108/">Zb108 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

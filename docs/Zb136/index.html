@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb136 · 分子结 proximity/Andreev：负 U 中心的 BdG 谱与 Josephson 电流</title>
+<meta name="description" content="分子结 proximity/Andreev：负 U 中心的 BdG 谱与 Josephson 电流">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb136 · 分子结 proximity/Andreev：负 U 中心的 BdG 谱与 Josephson 电流</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb135（分子型负 U 中心、FCI 配对与 BCS Δ/Tc）、Zb134（负 U 粒子–空穴字典）、Zb075（BdG 粒子–空穴与 π 结）、Zb037（BCS 能隙）、Zb063（有限谱 BCS）、Zc035（舞台谱到 Tc）、Zb072（电流耗散与 2Δ 门槛）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb136_andreev.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb136_andreev.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-05</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>把 Zb135 的分子型负 U 中心接到超导引线：中心两 site dimer（<span class="math inline">\(U&lt;0\)</span>）＋左右 BCS 引线（配对势 <span class="math inline">\(\Delta_L\)</span>，相位差 <span class="math inline">\(\phi\)</span>），在有限链上自洽解 BdG，算 Andreev 束缚态（ABS）、中心谱与 Josephson 电流 <span class="math inline">\(I(\phi)\)</span>。三条正面结果：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{弱吸引}:\quad U=0.5,\ \Delta_c=0.0404
+ \ \text{（隔离 BCS 的}\ \Delta=0\text{，由 proximity 诱导）};\\
+&amp;\textbf{ABS}:\quad U=0.5\ \text{全相位}\ \pm0.200\to\pm0.112;\quad
+ U=2\ \text{只在}\ \pi\ \text{处}\ \pm0.182;\\
+&amp;\textbf{Josephson}:\quad I_c=0.0126\ (U=0.5),\ 0.0319\ (U=2),\quad
+ E_0(0)&lt;E_0(\pi)\ \text{（0 结）};\\
+&amp;\textbf{强吸引}:\quad U=2,\ \Delta_c=0.748
+ \ \text{（低于隔离 BCS 的}\ \Delta=1.732\text{，引线压低了中心能隙）};\\
+&amp;\textbf{FCI 对照}:\quad |\text{pair}|/\Delta_c=6.95\ (U=0.5),\ 0.483\ (U=2).
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>读法</strong>：Zb135 的 FCI 配对是<strong>精确</strong>的中心量；隔离 BCS 是<strong>平均场</strong>；BdG 的自洽 <span class="math inline">\(\Delta_c\)</span> 是<strong>proximity 之后</strong>的平均场。三者串起来，分子结超导的入口从“静态配对”变成“ABS＋电流”。</p>
+<p><strong>边界</strong>（详见 §7）：有限链、自洽平均场、<span class="math inline">\(T=0\)</span>、单通道、引线用有限 BCS 链；<strong>0–π 边界在本扫描内未出现</strong>（<span class="math inline">\(E_0(0)&lt;E_0(\pi)\)</span>），π 结的一般结构由 Zb075 C19 给；真实材料的 <span class="math inline">\(U\)</span>、<span class="math inline">\(\Delta_L\)</span>、界面透明度是 F／C。</p>
+<hr />
+<h2 id="模型">§1 模型</h2>
+<p><strong>有限链.</strong> 左引线 <span class="math inline">\(N_L=20\)</span> 个格点，中心两 site dimer，右引线 <span class="math inline">\(N_R=20\)</span> 个格点；总格点 <span class="math inline">\(N=42\)</span>。正常态 <span class="math display">\[
+H_0=-t\sum_{\langle i,j\rangle,\sigma}c_{i\sigma}^\dagger c_{j\sigma}
+ -t_c\sum_{\langle i,j\rangle\in\partial}c_{i\sigma}^\dagger c_{j\sigma},
+\tag{1.1}
+\]</span> 引线内 <span class="math inline">\(t=1\)</span>，中心 dimer 键与引线–中心耦合 <span class="math inline">\(t_c=0.5\)</span>。</p>
+<p><strong>配对.</strong> 左引线 <span class="math inline">\(\Delta_L\)</span>、右引线 <span class="math inline">\(\Delta_L e^{i\phi}\)</span>；中心两 site 的 <span class="math inline">\(\Delta_{c,i}\)</span> 自洽。Nambu 基 <span class="math inline">\((c_{i\uparrow},c_{i\downarrow}^\dagger)\)</span>： <span class="math display">\[
+H_{\rm BdG}=\begin{pmatrix}H_0&amp;\Delta\\\Delta^\dagger&amp;-H_0^T\end{pmatrix},
+\qquad
+\Delta=\operatorname{diag}(\Delta_L,\dots,\Delta_{c,0},\Delta_{c,1},\dots,\Delta_L e^{i\phi}).
+\tag{1.2}
+\]</span></p>
+<p><strong>自洽.</strong> 中心两 site 的吸引 <span class="math inline">\(U&gt;0\)</span>（记 <span class="math inline">\(U=|U_{\rm Hub}|\)</span>）： <span class="math display">\[
+\Delta_{c,i}=U\sum_{E_n&gt;0}u_{i,n}v_{i,n}^*,
+\tag{1.3}
+\]</span> 其中 <span class="math inline">\((u_n,v_n)\)</span> 是 <span class="math inline">\(H_{\rm BdG}\)</span> 的正本征矢；迭代到残差 <span class="math inline">\(&lt;10^{-4}\)</span>。引线的 <span class="math inline">\(\Delta_L=0.2\)</span> 固定。</p>
+<p><strong>ABS 与电流.</strong> ABS 是 <span class="math inline">\(|E_n|&lt;\Delta_L\)</span> 的 BdG 本征值；基态能量与电流 <span class="math display">\[
+E_0(\phi)=-\frac12\sum_{E_n&gt;0}E_n,\qquad
+I(\phi)=\frac{2e}{\hbar}\frac{\partial E_0}{\partial\phi}.
+\tag{1.4}
+\]</span> 本篇取 <span class="math inline">\(2e/\hbar=1\)</span>。0 结判据：<span class="math inline">\(E_0(0)&lt;E_0(\pi)\)</span>；π 结反之。</p>
+<p><strong>中心对照.</strong> 隔离中心的 FCI 配对与 BCS <span class="math inline">\(\Delta/T_c\)</span> 取 Zb135 的 dimer 结果（<span class="math inline">\(U=0.5,2\)</span>；<span class="math inline">\(V_c=1\)</span>）。</p>
+<hr />
+<h2 id="bdg-与-abs">§2 BdG 与 ABS</h2>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（自洽 BdG 的 <span class="math inline">\(\Delta_c\)</span> 与 ABS）.</strong> 在 §1 的有限链上，自洽方程 (1.3) 有收敛解；<span class="math inline">\(U=0.5\)</span> 给 <span class="math inline">\(\Delta_c=0.0404\)</span>，<span class="math inline">\(U=2\)</span> 给 <span class="math inline">\(\Delta_c=0.7484\)</span>。BdG 谱粒子–空穴对称；<span class="math inline">\(|E|&lt;\Delta_L\)</span> 的 ABS 在 <span class="math inline">\(U=0.5\)</span> 时全相位存在，在 <span class="math inline">\(U=2\)</span> 时只在 <span class="math inline">\(\phi=\pi\)</span> 出现。</p>
+</blockquote>
+<p><em>证明</em>（模型内数值） 由 <code>zb136_andreev.py</code> 的迭代与对角化；谱对称 <span class="math inline">\(\{E_n\}=\{-E_n\}\)</span> 逐相位核对；ABS 计数与能量见 JSON。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>自洽 <span class="math inline">\(\Delta_c\)</span>.</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(U\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\Delta_c\)</span>（平均）</th>
+<th style="text-align: right;">隔离 BCS <span class="math inline">\(\Delta\)</span></th>
+<th style="text-align: right;">隔离 BCS <span class="math inline">\(T_c\)</span></th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0404\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;">隔离 BCS 在阈值以下，<span class="math inline">\(\Delta_c\)</span> 完全由 proximity 诱导</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.7484\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.732\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.910\)</span></td>
+<td style="text-align: left;">引线把中心能隙从 <span class="math inline">\(1.732\)</span> 压到 <span class="math inline">\(0.748\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>ABS.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(U\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\phi\approx0.26\)</span> 的 ABS</th>
+<th style="text-align: right;"><span class="math inline">\(\phi=\pi\)</span> 的 ABS</th>
+<th style="text-align: right;">出现相位数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\pm0.2000\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\pm0.1117\)</span></td>
+<td style="text-align: right;">24/25（除 <span class="math inline">\(\phi=0\)</span> 的带边）</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;">无（并入连续谱）</td>
+<td style="text-align: right;"><span class="math inline">\(\pm0.1824\)</span></td>
+<td style="text-align: right;">1/25</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 弱吸引时中心 <span class="math inline">\(\Delta_c\ll\Delta_L\)</span>，ABS 在<strong>整个相位</strong>都存在，从带边 <span class="math inline">\(\pm0.200\)</span> 走到 <span class="math inline">\(\pi\)</span> 处的 <span class="math inline">\(\pm0.112\)</span>；这是标准的 Andreev 色散。强吸引时中心 <span class="math inline">\(\Delta_c&gt;\Delta_L\)</span>，ABS 被推到连续谱，只在 <span class="math inline">\(\phi=\pi\)</span> 的<strong>相位奇点</strong>附近留下一个 <span class="math inline">\(\pm0.182\)</span> 的子隙态；有限链把“强中心、弱引线”的 ABS 压成单个 <span class="math inline">\(\pi\)</span> 点。</p>
+<p><strong>中心谱.</strong> <span class="math inline">\(U=0.5\)</span> 的 <span class="math inline">\(\Delta_c\)</span> 与 <span class="math inline">\(\phi\)</span> 弱相关（<span class="math inline">\(|\Delta_c|\)</span> 从 <span class="math inline">\(0.0517\)</span> 到 <span class="math inline">\(0.0158\)</span>）；<span class="math inline">\(U=2\)</span> 的 <span class="math inline">\(\Delta_c\)</span> 在 <span class="math inline">\(\pi\)</span> 两侧降到 <span class="math inline">\(0.72\)</span>–<span class="math inline">\(0.80\)</span>。<span class="math inline">\(\Delta_c\)</span> 的虚部随 <span class="math inline">\(\phi\)</span> 从 <span class="math inline">\(0\)</span> 到 <span class="math inline">\(\pi\)</span> 增长——中心的配对相位被引线<strong>拖拽</strong>，这是 proximity 的相位自由度。</p>
+<hr />
+<h2 id="josephson-电流">§3 Josephson 电流</h2>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（Josephson 电流与 0 结）.</strong> 在 §1 的有限链上，<span class="math inline">\(I(\phi)\)</span> 以 <span class="math inline">\(2\pi\)</span> 为周期、<span class="math inline">\(I(0)=I(\pi)=0\)</span>；<span class="math inline">\(E_0(0)&lt;E_0(\pi)\)</span>，故在本扫描的参数内是 <strong>0 结</strong>。临界电流 <span class="math inline">\(I_c=0.0126\)</span>（<span class="math inline">\(U=0.5\)</span>）、<span class="math inline">\(0.0319\)</span>（<span class="math inline">\(U=2\)</span>）。</p>
+</blockquote>
+<p><em>证明</em>（模型内数值） 由 (1.4) 的中心差分；周期性与端点值逐项核对；<span class="math inline">\(E_0(0)-E_0(\pi)&lt;0\)</span> 见 JSON。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>电流读数.</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(U\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(E_0(0)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(E_0(\pi)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(E_0(0)-E_0(\pi)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(I_c\)</span></th>
+<th style="text-align: right;">小 <span class="math inline">\(\phi\)</span> 的 <span class="math inline">\(I\)</span></th>
+<th style="text-align: left;">结</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-26.013594\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-25.988237\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.025357\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.012587\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+0.002321\)</span></td>
+<td style="text-align: left;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-26.382050\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-26.346960\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.035090\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.031891\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+0.001458\)</span></td>
+<td style="text-align: left;">0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（三个量各是什么）.</strong></p>
+<ul>
+<li><strong><span class="math inline">\(I_c\)</span></strong>：弱吸引 <span class="math inline">\(0.0126\)</span>、强吸引 <span class="math inline">\(0.0319\)</span>。强中心的 <span class="math inline">\(I_c\)</span> 更大，但 ABS 更少——电流主要来自<strong>连续谱</strong>，不是单个 ABS。</li>
+<li><strong>0 结</strong>：<span class="math inline">\(E_0\)</span> 在 <span class="math inline">\(\phi=0\)</span> 取极小；小 <span class="math inline">\(\phi\)</span> 的电流为正。扫描内没有 <span class="math inline">\(E_0(\pi)&lt;E_0(0)\)</span> 的参数点，故没有 π 结。</li>
+<li><strong>ABS 与电流</strong>：<span class="math inline">\(U=0.5\)</span> 的 ABS 色散覆盖全相位，<span class="math inline">\(I(\phi)\)</span> 平滑；<span class="math inline">\(U=2\)</span> 的 ABS 只在 <span class="math inline">\(\pi\)</span> 附近，<span class="math inline">\(I(\phi)\)</span> 由连续谱主导，形状更接近正弦。</li>
+</ul>
+<p><strong>相位拖拽.</strong> 中心 <span class="math inline">\(\Delta_c\)</span> 的虚部随 <span class="math inline">\(\phi\)</span> 增长（<span class="math inline">\(U=0.5\)</span>：<span class="math inline">\(\operatorname{Im}\Delta_c\)</span> 从 <span class="math inline">\(0\)</span> 到 <span class="math inline">\(0.036\)</span>），说明中心配对不是固定相位，而是跟着引线走。这一条是“自洽 BdG”与“固定 <span class="math inline">\(\Delta_c\)</span> 的 BdG”的实质差别。</p>
+<hr />
+<h2 id="fci-配对bcs-δtc-与-bdg-的对照">§4 FCI 配对、BCS Δ/Tc 与 BdG 的对照</h2>
+<blockquote>
+<p id="prop-4-1"><strong>命题 4.1（三层量的对照）.</strong> 对同一中心 dimer，Zb135 的 FCI 配对、隔离 BCS 的 <span class="math inline">\(\Delta\)</span>、BdG 自洽的 <span class="math inline">\(\Delta_c\)</span> 满足：弱吸引时隔离 BCS 的 <span class="math inline">\(\Delta=0\)</span> 而 BdG 的 <span class="math inline">\(\Delta_c&gt;0\)</span>（proximity 诱导）；强吸引时 BdG 的 <span class="math inline">\(\Delta_c\)</span> 低于隔离 BCS 的 <span class="math inline">\(\Delta\)</span>（引线压低中心能隙）。<span class="math inline">\(|\text{pair}|/\Delta_c\)</span> 从 <span class="math inline">\(6.95\)</span>（<span class="math inline">\(U=0.5\)</span>）降到 <span class="math inline">\(0.483\)</span>（<span class="math inline">\(U=2\)</span>）。</p>
+</blockquote>
+<p><em>证明</em>（模型内数值） FCI 配对取 Zb135 的精确对角化；隔离 BCS 取 Zb135 的有限谱方程；BdG 的 <span class="math inline">\(\Delta_c\)</span> 取 §2 的自洽解；比值由表读出。<span class="math inline">\(\blacksquare\)</span></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(U\)</span></th>
+<th style="text-align: right;">FCI 配对</th>
+<th style="text-align: right;">FCI 自旋</th>
+<th style="text-align: right;">隔离 BCS <span class="math inline">\(\Delta\)</span></th>
+<th style="text-align: right;">隔离 BCS <span class="math inline">\(T_c\)</span></th>
+<th style="text-align: right;">BdG <span class="math inline">\(\Delta_c\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(|\text{pair}|/\Delta_c\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.281009\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.218991\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0404\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6.95\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.361803\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.138197\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.732051\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.910239\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.7484\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.483\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong></p>
+<ul>
+<li><strong>弱吸引</strong>：隔离 BCS 在 <span class="math inline">\(V_c=1\)</span> 以下给 <span class="math inline">\(\Delta=0\)</span>；BdG 的 <span class="math inline">\(\Delta_c=0.0404\)</span> 完全由引线诱导。FCI 配对 <span class="math inline">\(-0.281\)</span> 是精确的中心关联，比 BdG 的 <span class="math inline">\(\Delta_c\)</span> 大约 <span class="math inline">\(7\)</span> 倍——<strong>关联不是能隙</strong>。</li>
+<li><strong>强吸引</strong>：隔离 BCS 的 <span class="math inline">\(\Delta=1.732\)</span>；BdG 的 <span class="math inline">\(\Delta_c=0.748\)</span>。引线把中心能隙<strong>压低</strong>一半以上，同时保留 ABS 与电流。FCI 配对 <span class="math inline">\(-0.362\)</span> 与 BdG 的 <span class="math inline">\(\Delta_c\)</span> 同量级，比值 <span class="math inline">\(0.483\)</span>。</li>
+<li><strong>三层量的次序</strong>：FCI 配对（精确关联）→ 隔离 BCS <span class="math inline">\(\Delta\)</span>（平均场能隙）→ BdG <span class="math inline">\(\Delta_c\)</span>（proximity 后的平均场）。三者的比值不是普适常数，是<strong>模型与耦合</strong>的函数。</li>
+</ul>
+<p><strong>分子结入口.</strong> 把三层量串起来：</p>
+<ol type="1">
+<li>用 Zb135 的 FCI 算中心配对（精确）与自旋（字典）；</li>
+<li>用同一舞台的 BCS 给隔离 <span class="math inline">\(\Delta/T_c\)</span>（平均场标尺）；</li>
+<li>用 §1 的 BdG 加引线 <span class="math inline">\(\Delta_L\)</span> 与相位，算 <span class="math inline">\(\Delta_c\)</span>、ABS、<span class="math inline">\(I(\phi)\)</span>；</li>
+<li>用 <span class="math inline">\(|\text{pair}|/\Delta_c\)</span> 校准；用 <span class="math inline">\(I_c\)</span> 与 ABS 色散读结的品质。</li>
+</ol>
+<p>这条链在<strong>弱吸引</strong>时最有信息：隔离 BCS 说“没有能隙”，BdG 说“有 proximity 能隙、有 ABS、有电流”。单靠 BCS 会把弱吸引分子误判成“非超导”。</p>
+<hr />
+<h2 id="机器核验">§5 机器核验</h2>
+<p><strong>主脚本与数据.</strong> <code>ZeroGPU/src/zb136_andreev.py</code>；<strong>120/120</strong> 项检查通过；数据 <code>ZeroGPU/results/zb136_andreev.json</code>。</p>
+<p><strong>独立复核.</strong> <code>_staging/zb136_crosscheck.py</code>：<strong>PASS</strong>。</p>
+<ul>
+<li><strong>BdG</strong>：换引线长度 <span class="math inline">\(N_L=N_R=15\)</span>、换相位导数；<span class="math inline">\(U=0.5\)</span> 的 <span class="math inline">\(\Delta_c=0.0428\)</span>、<span class="math inline">\(I_c=0.01366\)</span>；<span class="math inline">\(U=2\)</span> 的 <span class="math inline">\(\Delta_c=0.7464\)</span>、<span class="math inline">\(I_c=0.02253\)</span>；都与主脚本在因子 <span class="math inline">\(3\)</span> 内，ABS 出现、<span class="math inline">\(I_c&gt;0\)</span>、0 结都复现。</li>
+<li><strong>FCI</strong>：中心 dimer 的配对与 Zb135 的精确对角化逐位相同（差 <span class="math inline">\(&lt;10^{-8}\)</span>）。</li>
+<li><strong>BCS</strong>：中心 dimer 的隔离 <span class="math inline">\(\Delta\)</span> 与 Zb135 的有限谱方程逐位相同（差 <span class="math inline">\(&lt;10^{-8}\)</span>）。</li>
+</ul>
+<p><strong>关键读数.</strong></p>
+<ul>
+<li>自洽残差最大 <span class="math inline">\(2.2\times10^{-5}\)</span>（检查阈值 <span class="math inline">\(10^{-4}\)</span>）；BdG 谱粒子–空穴对称逐相位核对。</li>
+<li><span class="math inline">\(U=0.5\)</span>：<span class="math inline">\(\Delta_c=0.0404\)</span>；ABS <span class="math inline">\(\pm0.2000\to\pm0.1117\)</span>；<span class="math inline">\(I_c=0.012587\)</span>；<span class="math inline">\(E_0(0)-E_0(\pi)=-0.025357\)</span>。</li>
+<li><span class="math inline">\(U=2\)</span>：<span class="math inline">\(\Delta_c=0.7484\)</span>；ABS 只在 <span class="math inline">\(\pi\)</span> 处 <span class="math inline">\(\pm0.1824\)</span>；<span class="math inline">\(I_c=0.031891\)</span>；<span class="math inline">\(E_0(0)-E_0(\pi)=-0.035090\)</span>。</li>
+<li>两例都是 0 结；扫描内没有 π 结。</li>
+</ul>
+<p><strong>一处口径.</strong> <span class="math inline">\(T_c\)</span> 不是本篇的计算对象；隔离 BCS 的 <span class="math inline">\(T_c\)</span> 是 Zb135 的平均场标尺。BdG 是 <span class="math inline">\(T=0\)</span> 的自洽平均场；ABS 的有限宽度来自有限链，不是真实展宽。</p>
+<hr />
+<h2 id="输入分类与量纲">§6 输入分类与量纲</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">有限链、中心两 site、<span class="math inline">\(N_L=N_R=20\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">引线内 hopping <span class="math inline">\(t=1\)</span></td>
+<td style="text-align: left;">单位（锚）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">中心–引线耦合 <span class="math inline">\(t_c=0.5\)</span></td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">§1；界面透明度是材料量（F）</td>
+</tr>
+<tr>
+<td style="text-align: left;">中心吸引 <span class="math inline">\(U=0.5,2\)</span></td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">§1；有效 <span class="math inline">\(U\)</span> 的材料映射是 F</td>
+</tr>
+<tr>
+<td style="text-align: left;">引线配对 <span class="math inline">\(\Delta_L=0.2\)</span></td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">§1；BCS 引线的能隙</td>
+</tr>
+<tr>
+<td style="text-align: left;">相位差 <span class="math inline">\(\phi\)</span></td>
+<td style="text-align: left;">控制参数</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">自洽 BdG 与 (1.3)</td>
+<td style="text-align: left;">模型构造</td>
+<td style="text-align: left;">§1–§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">隔离 BCS <span class="math inline">\(\Delta/T_c\)</span></td>
+<td style="text-align: left;">计算值（Zb135）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">FCI 配对／自旋</td>
+<td style="text-align: left;">计算值（Zb135）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">真实材料的 <span class="math inline">\(U\)</span>、<span class="math inline">\(\Delta_L\)</span>、<span class="math inline">\(t_c\)</span>、界面</td>
+<td style="text-align: left;">观测／文献（F）</td>
+<td style="text-align: left;">不在本篇</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> <span class="math inline">\(t\)</span> 是能量单位；<span class="math inline">\(U\)</span>、<span class="math inline">\(\Delta_L\)</span>、<span class="math inline">\(\Delta_c\)</span>、<span class="math inline">\(E_0\)</span>、<span class="math inline">\(I_c\)</span> 以 <span class="math inline">\(t\)</span> 为单位（<span class="math inline">\(2e/\hbar=1\)</span>）；<span class="math inline">\(\phi\)</span> 无量纲。不引入新的有量纲常数。</p>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<ol type="1">
+<li><strong>对象</strong>：有限链（<span class="math inline">\(N_L=N_R=20\)</span>）上的中心两 site 负 U dimer；<span class="math inline">\(T=0\)</span>；单通道；引线是有限 BCS 链，不是半无限热库。更大的中心、多通道、有限温不在本篇。</li>
+<li><strong>BdG</strong>：自洽平均场；<span class="math inline">\(\Delta_c\)</span> 由 (1.3) 迭代；残差 <span class="math inline">\(2.2\times10^{-5}\)</span>。ABS 的有限宽度与位置受有限链影响；强吸引时 ABS 只在 <span class="math inline">\(\pi\)</span> 附近，是有限尺寸效应的一部分。</li>
+<li><strong>Josephson</strong>：<span class="math inline">\(I(\phi)\)</span> 由 <span class="math inline">\(E_0\)</span> 的中心差分给；<span class="math inline">\(I_c\)</span> 是模型内的临界电流，不是真实结的 <span class="math inline">\(I_cR_n\)</span>。扫描内是 0 结；<strong>0–π 边界在本参数内未出现</strong>；π 结的一般结构由 Zb075 C19 给（开放：背靠 Zb075 C19 的 π 结结构定理）。</li>
+<li><strong>FCI／BCS</strong>：FCI 配对是精确中心关联；隔离 BCS 是平均场；BdG 的 <span class="math inline">\(\Delta_c\)</span> 是 proximity 后的平均场。三者的比值依赖模型与耦合，不是普适常数。弱吸引时 BCS 给 <span class="math inline">\(\Delta=0\)</span>，不能据此判“非超导”。</li>
+<li><strong>材料</strong>：<span class="math inline">\(U\)</span>、<span class="math inline">\(\Delta_L\)</span>、<span class="math inline">\(t_c\)</span>、界面透明度是有效参数；真实材料的映射是 F／C。本篇给的是<strong>分子结超导的可算入口</strong>（FCI→BCS→BdG→ABS/电流），不是材料预言。</li>
+<li><strong>下一步</strong>：半无限引线的自能、多通道、有限温、Andreev 谱函数与 <span class="math inline">\(I_cR_n\)</span> 对照；这些是把模型入口接到实验的量。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">§1</td>
+<td style="text-align: left;">有限链 BdG、自洽 <span class="math inline">\(\Delta_c\)</span>、ABS、电流</td>
+<td style="text-align: left;">模型定义</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.1</td>
+<td style="text-align: left;">自洽 <span class="math inline">\(\Delta_c\)</span> 与 ABS</td>
+<td style="text-align: left;">模型内数值</td>
+<td style="text-align: left;">§2；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.1</td>
+<td style="text-align: left;">Josephson 电流与 0 结</td>
+<td style="text-align: left;">模型内数值</td>
+<td style="text-align: left;">§3；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.1</td>
+<td style="text-align: left;">FCI／BCS／BdG 三层对照</td>
+<td style="text-align: left;">模型内数值</td>
+<td style="text-align: left;">§4；JSON；Zb135</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4</td>
+<td style="text-align: left;">分子结入口（FCI→BCS→BdG→ABS/电流）</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">120 项检查、独立复核</td>
+<td style="text-align: left;">机器检查</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">输入分类</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7</td>
+<td style="text-align: left;">有限链、自洽平均场、0–π 边界、材料映射</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">§7</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb136,
+  title  = {分子结 proximity/Andreev：负 U 中心的 BdG 谱与 Josephson 电流},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb136},
+  url    = {https://sdoygb.github.io/Zero/Zb136/}
+}</pre></div><div class="nav"><a href="../Zb135/">← Zb135</a><a href="../Zb137/">Zb137 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc008 · 一个反应，逐 step 写成「背景结构（舞台）—步—闭合—记录」——以 H₂O、苯硝化与沙利度胺为例</title>
+<meta name="description" content="一个反应，逐 step 写成「背景结构（舞台）—步—闭合—记录」——以 H₂O、苯硝化与沙利度胺为例">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc008 · 一个反应，逐 step 写成「背景结构（舞台）—步—闭合—记录」——以 H₂O、苯硝化与沙利度胺为例</h1><hr />
+<h2 id="结论">§0 结论</h2>
+<ol type="1">
+<li><strong>逐 step 不是画机理，是给每一步定位</strong>：背景结构（舞台）是什么（键图）、步是什么（局域补偿移动）、闭合有没有（<strong>路径（词）</strong>散度为零吗）、记录写在哪（顶点上的闭合计数）。</li>
+<li><strong>H₂ + ½O₂ → H₂O</strong>：反应物与产物都是树（<span class="math inline">\(\beta_1=0\)</span>），所以<strong>环记录恒为零</strong>——这是「<strong>禁止零</strong>」：没有环，连可能都没有。</li>
+<li><strong>苯硝化</strong>：苯环 <span class="math inline">\(\beta_1=1\)</span>，Wheland 中间体仍是六元环（<span class="math inline">\(\beta_1=1\)</span>），硝基苯也是 <span class="math inline">\(\beta_1=1\)</span>；<strong>环数全程不变</strong>，净反应又是开放路径，所以环记录也是零——这是「<strong>事件零</strong>」：有环，但这一步没有闭合事件。</li>
+<li><strong>两个零不一样</strong>：禁止零是「舞台不允许」，事件零是「过程没发生」。这个区别是整篇的核心。</li>
+<li><strong>沙利度胺（人造、非天然）</strong>：工业路线被判「失格（非局域缩合）」——这是<strong>第三种结局：失格</strong>，不是零。<strong>人造 ≠ 违法</strong>：失格的是路线（(F)/(d)），不是分子的身份；人工路线里还有三条通过判据（暂存稿《人造大分子》§2.2）。</li>
+<li><strong>反应发生了，不等于账本写了</strong>：H₂O 放热约 286 kJ/mol，苯硝化也放热（外部事实）；能量是 R 层读数，记录是 L1′ 计数——两本账。</li>
+<li><strong>记录要写，得有一个闭合的圈</strong>：净反应是「路径」，不是「圈」；记录要落在<strong>闭合的圈</strong>上（催化循环、接触账）；芳环只是让记录「可能」（<span class="math inline">\(\beta_1&gt;0\)</span>），不是记录本身。</li>
+<li><strong>一句话</strong>：现实里是「键断键成、能量释放」；框架里是「舞台上的局域补偿步 ＋ 闭合计数 ＋ 记录」。两者不是一回事，但可以逐 step 对齐；路径不合法时，连记录都不适用。</li>
+</ol>
+<hr />
+<h2 id="四个格子怎么填">§1 四个格子怎么填</h2>
+<h3 id="四个词先说人话">1.1 四个词，先说人话</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">词</th>
+<th style="text-align: left;">人话</th>
+<th style="text-align: left;">框架里的对象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>舞台</strong></td>
+<td style="text-align: left;">反应物/产物的「键图」：谁和谁连、连几根</td>
+<td style="text-align: left;">图 <span class="math inline">\(\Gamma=(V,E)\)</span>，带标签（Zb003；Zb006）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>步</strong></td>
+<td style="text-align: left;">一根键断、另一根键成；或键级改变</td>
+<td style="text-align: left;">局域补偿移动；引擎 <span class="math inline">\(T:X\to X\)</span> 的一步（Zb049 定义 1.1）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>闭合</strong></td>
+<td style="text-align: left;">走一圈回到起点；词的散度逐点为零</td>
+<td style="text-align: left;"><span class="math inline">\(d_w\equiv0\)</span>（Zb003 命题 2.3）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>记录</strong></td>
+<td style="text-align: left;">账本上「哪个顶点记了几笔」</td>
+<td style="text-align: left;"><span class="math inline">\(R_{t+1}=R_t+g(m_t)\)</span>，<span class="math inline">\(g\ge0\)</span>（Zb074 定义 1.1）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句总纲</strong>：<strong>舞台是「谁能碰谁」，步是「谁动了谁」，闭合是「动了一圈」，记录是「这一圈被记了几笔」。</strong></p>
+<h3 id="填表的规则">1.2 填表的规则</h3>
+<p>对每一步，填四格：</p>
+<ol type="1">
+<li><strong>舞台</strong>：这一步前后，键图长什么样？<span class="math inline">\(V\)</span>、<span class="math inline">\(E\)</span>、<span class="math inline">\(c\)</span>、<span class="math inline">\(\beta_1\)</span> 各是多少？</li>
+<li><strong>步</strong>：这一步是局域补偿移动吗？（断一条、成一条；或键级重排）</li>
+<li><strong>闭合</strong>：这一步是「开链的一步」还是「闭合的一圈」？单步几乎总是开链；闭合要看整圈。</li>
+<li><strong>记录</strong>：这一步的 <span class="math inline">\(m_t\)</span> 是多少？<span class="math inline">\(m_t&gt;0\)</span> 才写记录；<span class="math inline">\(m_t=0\)</span> 不写。</li>
+</ol>
+<p><strong>关键区分（本篇的承重件）</strong>：</p>
+<ul>
+<li><span class="math inline">\(\beta_1=0\)</span>：<strong>舞台不允许</strong>非零记录（禁止零）；</li>
+<li><span class="math inline">\(\beta_1&gt;0\)</span> 但过程是开放路径：<strong>舞台允许，但这一步没有闭合事件</strong>（事件零）。</li>
+</ul>
+<p>这个区分在 §2、§3 各出现一次，正好对照。</p>
+<hr />
+<h2 id="例一h₂-½o₂-h₂o无环反应">§2 例一：H₂ + ½O₂ → H₂O（无环反应）</h2>
+<h3 id="现实里发生了什么外部化学仅作对照">2.1 现实里发生了什么（外部化学，仅作对照）</h3>
+<ul>
+<li>总反应：<span class="math inline">\(2\,\mathrm{H_2}+\mathrm{O_2}\to2\,\mathrm{H_2O}\)</span>；按每摩尔水算，放热约 <strong>286 kJ/mol</strong>（生成液态水）。</li>
+<li>气相里它不是一步：是<strong>自由基链</strong>——引发（H₂ 或 O₂ 被打开）、传播（H• + O₂ → HO₂•，HO₂• + H₂ → H₂O + OH• 等）、终止；还有自旋约束，常需要表面/催化剂。</li>
+<li><strong>这些是外部化学，不是框架定理</strong>；框架不重推机理，只给「舞台—步—闭合—记录」的层定位。</li>
+</ul>
+<h3 id="舞台三个键图的-beta_1">2.2 舞台：三个键图的 <span class="math inline">\(\beta_1\)</span></h3>
+<p>显式氢计入 <span class="math inline">\(V\)</span>（Zb092 定义 1.1 的图约定）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">对象</th>
+<th style="text-align: right;"><span class="math inline">\(V\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(E\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(c\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\beta_1=\lvert E\rvert-\lvert V\rvert+c\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">H₂</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">O₂（双键算一条边）</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">H₂O</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">2 H₂ + O₂（三组分）</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">2 H₂O（两组分）</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>证明（本文推导）</strong>：逐行算 <span class="math inline">\(|E|-|V|+c\)</span> 即得；三组分/两组分时 <span class="math inline">\(c\)</span> 取连通分量数。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：反应物、产物、中间态都是<strong>树</strong>（<span class="math inline">\(\beta_1=0\)</span>）。树上的闭合走道全是原路来回，边流恒为零（Zb084 命题 4.3 反例支）——<strong>没有环，连「非零记录」的可能都没有</strong>。</p>
+<h3 id="逐-step-四格表示意路径不是机理">2.3 逐 step 四格表（示意路径，不是机理）</h3>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;">Step</th>
+<th style="text-align: left;">舞台（键图）</th>
+<th style="text-align: left;">步（局域补偿）</th>
+<th style="text-align: left;">闭合？</th>
+<th style="text-align: center;">记录？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">S0</td>
+<td style="text-align: left;">2 H₂ + O₂（<span class="math inline">\(\beta_1=0\)</span>）</td>
+<td style="text-align: left;">初态</td>
+<td style="text-align: left;">开链</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: center;">S1</td>
+<td style="text-align: left;">H₂ + O₂ → H• + HO₂•（<span class="math inline">\(\beta_1=0\)</span>）</td>
+<td style="text-align: left;">H–H 断；H–O 成；O=O 键级 2→1</td>
+<td style="text-align: left;">开链</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: center;">S2</td>
+<td style="text-align: left;">HO₂• + H₂ → H₂O + OH•（<span class="math inline">\(\beta_1=0\)</span>）</td>
+<td style="text-align: left;">H–H 断；H–O 成；O–O 断</td>
+<td style="text-align: left;">开链</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: center;">S3</td>
+<td style="text-align: left;">OH• + H• → H₂O（<span class="math inline">\(\beta_1=0\)</span>）</td>
+<td style="text-align: left;">O–H 成；两个自由基配对</td>
+<td style="text-align: left;">开链</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>说明</strong>：真实机理是链式基元步；上表取其中一条<strong>示意链</strong>（不是全部机理，也不是唯一路径）。每一站的键图都是树，<span class="math inline">\(\beta_1=0\)</span>。</p>
+<p><strong>逐格读法</strong>：</p>
+<ul>
+<li><strong>S1 的步合法吗？</strong> 合法，但要看记账口径。H–H 断（H 少一价），H–O 成（H 多一价、O 多一价），O=O 键级 2→1（O 少一价）；另一个 H 成 H•（悬空价，图上是一个没有边的 H 顶点）。把未成对电子计入顶点价容量时，逐点价计数守恒；只数共价边重数时，总键级从 3（H–H 1 ＋ O=O 2）降到 2（H–O 1 ＋ O–O 1），净减 1——那属于 Zc003 §2 的「换舞台」支，不是固定顶点集上的局域补偿。</li>
+<li><strong>S1 闭合吗？</strong> 不闭合：它是<strong>开链的一步</strong>，从反应物走向产物，终点不是起点。词的散度在起点与终点非零（见 §7 命题 7.4）。</li>
+<li><strong>S1 记录吗？</strong> 不记录：<span class="math inline">\(m_t=0\)</span>（没有闭合事件）；<span class="math inline">\(R\)</span> 不变（Zb074 定义 1.1）。</li>
+<li><strong>整条路径闭合吗？</strong> 不闭合：净反应是「反应物 → 产物」的路径，不是「绕回反应物」的圈。<strong>所以整条路径的环记录是零。</strong></li>
+</ul>
+<h3 id="为什么是禁止零不是事件零">2.4 为什么是「禁止零」，不是「事件零」</h3>
+<p>因为 <span class="math inline">\(\beta_1=0\)</span> <strong>全程成立</strong>：反应物、中间态、产物都是树。树上的任何闭合走道都是纯来回，流为零；所以不但「这一步没记」，而是「<strong>这类舞台永远记不了非零</strong>」。这就是<strong>禁止零</strong>：舞台结构不允许。</p>
+<h3 id="现实里的能量去哪了">2.5 现实里的能量去哪了？</h3>
+<p>放热约 286 kJ/mol 是 <strong>R 层读数</strong>（能量账）；记录是 <strong>L1′ 计数</strong>（记录账）。两本账：</p>
+<ul>
+<li>能量账：反应放热，体系温度升高——这是 R 上的读数；</li>
+<li>记录账：<span class="math inline">\(\beta_1=0\)</span>，没有闭合事件，<span class="math inline">\(R\)</span> 不增。</li>
+</ul>
+<p><strong>所以「反应很剧烈」与「账本写了一笔」是两件事。</strong> 这就是 Zc003 说的「能量货币不是记录货币」，在 H₂O 上的具体样子。</p>
+<hr />
+<h2 id="例二苯的硝化含环反应">§3 例二：苯的硝化（含环反应）</h2>
+<h3 id="现实里发生了什么外部化学仅作对照-1">3.1 现实里发生了什么（外部化学，仅作对照）</h3>
+<ul>
+<li>试剂：浓硝酸 + 浓硫酸；硫酸把硝酸质子化并脱水，生成 <strong>NO₂⁺</strong>（硝酰正离子）。</li>
+<li>机理：NO₂⁺ 进攻苯环 → <strong>Wheland 中间体</strong>（芳鎓离子，arenium ion）→ 脱去 H⁺ → 硝基苯；硫酸再生。</li>
+<li>这是经典的<strong>亲电芳香取代</strong>（EAS）；速率、定位效应、酸催化都是外部化学。<strong>框架不重推机理，只给层定位。</strong></li>
+</ul>
+<h3 id="舞台三个键图的-beta_1-1">3.2 舞台：三个键图的 <span class="math inline">\(\beta_1\)</span></h3>
+<p>显式氢计入 <span class="math inline">\(V\)</span>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">对象</th>
+<th style="text-align: right;"><span class="math inline">\(V\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(E\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(c\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\beta_1\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">苯 <span class="math inline">\(\mathrm{C_6H_6}\)</span></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"><strong>1</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Wheland 中间体 <span class="math inline">\(\mathrm{C_6H_6NO_2^+}\)</span></td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"><strong>1</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">硝基苯 <span class="math inline">\(\mathrm{C_6H_5NO_2}\)</span></td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>证明（本文推导）</strong>：</p>
+<ul>
+<li>苯：<span class="math inline">\(V=6\)</span> C <span class="math inline">\(+6\)</span> H <span class="math inline">\(=12\)</span>；<span class="math inline">\(E=6\)</span> C–C <span class="math inline">\(+6\)</span> C–H <span class="math inline">\(=12\)</span>；<span class="math inline">\(c=1\)</span>；<span class="math inline">\(\beta_1=12-12+1=1\)</span>。</li>
+<li>Wheland：<span class="math inline">\(V=6\)</span> C <span class="math inline">\(+6\)</span> H <span class="math inline">\(+1\)</span> N <span class="math inline">\(+2\)</span> O <span class="math inline">\(=15\)</span>；<span class="math inline">\(E=6\)</span> C–C <span class="math inline">\(+6\)</span> C–H <span class="math inline">\(+1\)</span> C–N <span class="math inline">\(+2\)</span> N–O <span class="math inline">\(=15\)</span>；<span class="math inline">\(c=1\)</span>；<span class="math inline">\(\beta_1=15-15+1=1\)</span>。</li>
+<li>硝基苯：<span class="math inline">\(V=6\)</span> C <span class="math inline">\(+5\)</span> H <span class="math inline">\(+1\)</span> N <span class="math inline">\(+2\)</span> O <span class="math inline">\(=14\)</span>；<span class="math inline">\(E=6\)</span> C–C <span class="math inline">\(+5\)</span> C–H <span class="math inline">\(+1\)</span> C–N <span class="math inline">\(+2\)</span> N–O <span class="math inline">\(=14\)</span>；<span class="math inline">\(c=1\)</span>；<span class="math inline">\(\beta_1=14-14+1=1\)</span>。<span class="math inline">\(\blacksquare\)</span></li>
+</ul>
+<p><strong>关键</strong>：<span class="math inline">\(\beta_1\)</span> 只数<strong>边</strong>，不数<strong>键级</strong>。Wheland 中间体的双键重排了（芳香性破了），但<strong>六元环还在</strong>，<span class="math inline">\(\beta_1\)</span> 仍是 1。<strong>化学上天翻地覆，拓扑上纹丝不动。</strong></p>
+<h3 id="逐-step-四格表示意路径不是机理-1">3.3 逐 step 四格表（示意路径，不是机理）</h3>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;">Step</th>
+<th style="text-align: left;">舞台（键图）</th>
+<th style="text-align: left;">步（局域补偿）</th>
+<th style="text-align: left;">闭合？</th>
+<th style="text-align: center;">记录？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">S0</td>
+<td style="text-align: left;">苯 + NO₂⁺（<span class="math inline">\(\beta_1=1\)</span>）</td>
+<td style="text-align: left;">初态</td>
+<td style="text-align: left;">开链</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: center;">S1</td>
+<td style="text-align: left;">NO₂⁺ 进攻 C1；C1–N 成；环内 π 电子重排</td>
+<td style="text-align: left;">N 的价计数从 N–O 挪到 C–N；C1 由 sp² 变 sp³</td>
+<td style="text-align: left;">开链</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: center;">S2</td>
+<td style="text-align: left;">Wheland 中间体（C1 带 H 和 NO₂；环仍是六元环）</td>
+<td style="text-align: left;">环内键级重排；<span class="math inline">\(\beta_1\)</span> 不变</td>
+<td style="text-align: left;">开链</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: center;">S3</td>
+<td style="text-align: left;">C1–H 断；H⁺ 离去；硝基苯</td>
+<td style="text-align: left;">H 的价计数从 C–H 挪走；C1 回到 sp²</td>
+<td style="text-align: left;">开链</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: center;">S4</td>
+<td style="text-align: left;">硝基苯（<span class="math inline">\(\beta_1=1\)</span>）</td>
+<td style="text-align: left;">终态</td>
+<td style="text-align: left;">开链</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>逐格读法</strong>：</p>
+<ul>
+<li><strong>每一步合法吗？</strong> 合法：成键/断键都伴随邻域的价计数重排（局域补偿）；没有「键凭空消失」。</li>
+<li><strong>每一步闭合吗？</strong> 不闭合：每一步都是开链的一步；净反应从苯走向硝基苯，终点不是起点。</li>
+<li><strong>每一步记录吗？</strong> 不记录：<span class="math inline">\(m_t=0\)</span>；<span class="math inline">\(R\)</span> 不变。</li>
+<li><strong>环呢？</strong> 环一直在（<span class="math inline">\(\beta_1=1\)</span>），但<strong>环是「舞台上的圈」，不是「过程里的闭合」</strong>。舞台有圈 <span class="math inline">\(\ne\)</span> 这一步闭合。<strong>有环只让记录「可能」，不让记录「发生」。</strong></li>
+</ul>
+<h3 id="为什么是事件零不是禁止零">3.4 为什么是「事件零」，不是「禁止零」</h3>
+<p><span class="math inline">\(\beta_1=1&gt;0\)</span>：舞台<strong>允许</strong>非零记录（Zb084 命题 4.3）。但净反应是<strong>开放路径</strong>（苯 → Wheland → 硝基苯），没有「绕回起点」的闭合事件；所以 <span class="math inline">\(m_t=0\)</span>，记录为零。</p>
+<p><strong>这就是事件零</strong>：不是舞台不允许，是过程没发生。<strong>同一个 <span class="math inline">\(\beta_1=1\)</span>，如果换成催化循环绕回起点，记录就可能非零。</strong></p>
+<h3 id="现实里变了什么">3.5 现实里「变了什么」？</h3>
+<ul>
+<li>化学上：苯环的 π 体系被破坏又恢复；C1 上多了一个 NO₂；H⁺ 离去。</li>
+<li>拓扑上：六元环一直在，<span class="math inline">\(\beta_1\)</span> 一直 1。</li>
+<li>记录上：没有闭合事件，环记录为零。</li>
+<li><strong>变的是「标签」</strong>（C1 上挂什么），不是「环数」。标签不是记录（Zb092 定义 1.1 的顶点标签；点突变不入档的同一条读法，暂存稿《DNA变化》命题 3.1）。</li>
+</ul>
+<p><strong>所以「分子变了」<span class="math inline">\(\ne\)</span>「记录变了」。</strong> 这是苯硝化给的最重要的一课。</p>
+<hr />
+<h2 id="例三沙利度胺人造-违法违法的是路线">§4 例三：沙利度胺——人造 ≠ 违法，违法的是路线</h2>
+<h3 id="现实里一个人造分子">4.1 现实里：一个人造分子</h3>
+<ul>
+<li>沙利度胺（thalidomide）是<strong>合成的镇静药</strong>，不是天然产物；1950 年代末上市，因致畸（海豹肢）撤市。</li>
+<li>它是一对<strong>外消旋体</strong>：(R)- 有镇静作用，(S)- 致畸；在体内可互变。</li>
+<li><strong>这些是外部事实</strong>（化学／医学），不是框架定理；本篇只用它做「人造＋非天然」的例子。</li>
+</ul>
+<h3 id="框架判定失格不是零">4.2 框架判定：失格，不是零</h3>
+<p>Zb094 的六条真实路线回测里，<strong>沙利度胺的工业路线被判「失格（非局域缩合）」</strong>（暂存稿《人造大分子》§2.2 引该表）。注意三点：</p>
+<ol type="1">
+<li><strong>失格在 (F)／(d)，不在 (b)</strong>：Zb084 边界 6.7 原文说「沙利度胺的工业路线在 <span class="math inline">\(\beta_1\)</span> 上单调」——所以不是 <span class="math inline">\(\beta_1\)</span> 倒退；是<strong>非局域缩合</strong>违反局域补偿／因果锥（Zb094 定义 1.1 的 (F)/(d)，至少一条）。</li>
+<li><strong>失格先于记录</strong>：路径不合法，就谈不上「闭合／入档」；所以它的「记录」一栏是<strong>不适用</strong>，不是「零」。</li>
+<li><strong>判的是路线，不是分子</strong>：同一个分子换一条合法路线，判据可以过；「失格」不是给分子贴「非法」标签（Zb084 边界 6.7 的同一句读法）。</li>
+</ol>
+<p><strong>严格说</strong>：「这个分子的因果是断裂的」在框架里<strong>不成立</strong>——判据是<strong>存在</strong>一条合法路径（Zb094 定义 1.1）；一条路线失格，不等于所有路线都失格。要说「分子本身不可导出」，得证明<strong>所有</strong>路线都失格；本篇没有这个证明。</p>
+<h3 id="四格表工业路线示意">4.3 四格表（工业路线，示意）</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;">Step</th>
+<th style="text-align: left;">舞台</th>
+<th style="text-align: left;">步</th>
+<th style="text-align: left;">闭合</th>
+<th style="text-align: left;">记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">S0</td>
+<td style="text-align: left;">邻苯二甲酸酐 ＋ 谷氨酸（起始片段）</td>
+<td style="text-align: left;">初态</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">S_k</td>
+<td style="text-align: left;">两个片段</td>
+<td style="text-align: left;"><strong>非局域缩合</strong>：两个片段直接成键，没有局域补偿路径</td>
+<td style="text-align: left;">不适用</td>
+<td style="text-align: left;"><strong>不适用（失格）</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">S_n</td>
+<td style="text-align: left;">沙利度胺</td>
+<td style="text-align: left;">终态</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：前两例的「零」发生在<strong>记录层</strong>；这一例的「不适用」发生在<strong>路径合法性</strong>。一个是「账本没写」，一个是「账本根本不能记这一笔」。</p>
+<h3 id="为什么人造-违法">4.4 为什么「人造 ≠ 违法」</h3>
+<p>暂存稿《人造大分子》§2.2 的六条路线表：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">路线</th>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">人造／天然</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">维 C 植物</td>
+<td style="text-align: left;">四层齐备</td>
+<td style="text-align: left;">天然</td>
+</tr>
+<tr>
+<td style="text-align: left;">维 C Reichstein（保护基）</td>
+<td style="text-align: left;">失格（<span class="math inline">\(\beta_1\)</span> 倒退＋非局域）</td>
+<td style="text-align: left;">人工</td>
+</tr>
+<tr>
+<td style="text-align: left;">青蒿素半合成</td>
+<td style="text-align: left;">四层齐备</td>
+<td style="text-align: left;">人工（半合成）</td>
+</tr>
+<tr>
+<td style="text-align: left;">沙利度胺工业</td>
+<td style="text-align: left;">失格（非局域缩合）</td>
+<td style="text-align: left;">人工</td>
+</tr>
+<tr>
+<td style="text-align: left;">布洛芬（BHC）</td>
+<td style="text-align: left;">四层齐备</td>
+<td style="text-align: left;">人工</td>
+</tr>
+<tr>
+<td style="text-align: left;">阿司匹林</td>
+<td style="text-align: left;">四层齐备</td>
+<td style="text-align: left;">人工</td>
+</tr>
+</tbody>
+</table>
+<p><strong>三条人工路线通过判据</strong>。所以「人造」不是失格的谓词；失格的是<strong>具体路线的记录形态</strong>（保护基倒退、非局域缩合）。把「人造」当「违法」，是把<strong>路线的判据</strong>错挂到<strong>分子的身份</strong>上——跨对象使用（暂存稿《人造大分子》§2.2 的同一条读法）。</p>
+<h3 id="三个不是一回事">4.5 三个「不是一回事」</h3>
+<ul>
+<li><strong>失格 ≠ 有害</strong>：致畸是生物效应（R 层／医学），路线失格是 (F)/(d) 的结构判据；两件事不能互推。</li>
+<li><strong>手性 ≠ 路线</strong>：沙利度胺的 (S)-致畸是手性／相位场的事（Zb092），不是路线的 (F)/(d) 失格；两件事在不同层。</li>
+<li><strong>人造 ≠ 违法</strong>：见 §4.4；人工路线有三条通过。</li>
+</ul>
+<h3 id="第三类结局">4.6 第三类结局</h3>
+<p>前两例给了两种「零」；这一例给的是第三种结局：</p>
+<ul>
+<li><strong>禁止零</strong>：<span class="math inline">\(\beta_1=0\)</span>，舞台不允许；</li>
+<li><strong>事件零</strong>：<span class="math inline">\(\beta_1&gt;0\)</span>，但过程没闭合；</li>
+<li><strong>失格</strong>：路径在 (F)/(d) 不合法，<strong>记录不适用</strong>。</li>
+</ul>
+<p><strong>一句话</strong>：沙利度胺不是「没有记录」，是「路径不合法，账本不能记」。这就是「因果断裂」在框架里的准确意思——断在<strong>合法性</strong>，不是断在<strong>记录数</strong>。</p>
+<hr />
+<h2 id="三个例子的对照两种零-一种失格">§5 三个例子的对照：两种零 + 一种失格</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 19%" />
+<col style="width: 19%" />
+<col style="width: 19%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">例子</th>
+<th style="text-align: center;"><span class="math inline">\(\beta_1\)</span></th>
+<th style="text-align: center;">净反应闭合？</th>
+<th style="text-align: center;">环记录</th>
+<th style="text-align: left;">结局</th>
+<th style="text-align: left;">现实里变了什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">H₂ + ½O₂ → H₂O</td>
+<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: center;">否</td>
+<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: left;"><strong>禁止零</strong>（没有环）</td>
+<td style="text-align: left;">键重组、放热</td>
+</tr>
+<tr>
+<td style="text-align: left;">苯硝化</td>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;">否</td>
+<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: left;"><strong>事件零</strong>（有环但没闭合）</td>
+<td style="text-align: left;">标签变、放热</td>
+</tr>
+<tr>
+<td style="text-align: left;">沙利度胺（工业路线）</td>
+<td style="text-align: center;">单调（Zb084 边界 6.7；不是失格原因）</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;"><strong>不适用</strong></td>
+<td style="text-align: left;"><strong>失格</strong>（非局域缩合）</td>
+<td style="text-align: left;">分子人造、路线不合法</td>
+</tr>
+<tr>
+<td style="text-align: left;">催化循环（假想）</td>
+<td style="text-align: center;"><span class="math inline">\(&gt;0\)</span></td>
+<td style="text-align: center;"><strong>是</strong></td>
+<td style="text-align: center;"><strong>可能非零</strong></td>
+<td style="text-align: left;">有记录</td>
+<td style="text-align: left;">催化剂回到起点</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：</p>
+<ul>
+<li><strong>禁止零</strong>：舞台结构不允许，怎么试都记不了；</li>
+<li><strong>事件零</strong>：舞台允许，但这一步没有闭合事件，所以也没记；</li>
+<li><strong>失格</strong>：路径在 (F)/(d) 不合法，<strong>记录不适用</strong>——不是「零」，是「不能记」；</li>
+<li><strong>有记录</strong>：舞台有环，且过程真的绕回起点（催化循环）。</li>
+</ul>
+<p><strong>三个例子都「反应/合成发生了」</strong>，但账本：两个零、一个不适用——这不是框架的失败，是框架在说：<strong>记录不是反应的日记，是闭合的计数；而路径不合法时，连计数都谈不上。</strong></p>
+<hr />
+<h2 id="记录到底写在哪">§6 记录到底写在哪？</h2>
+<p>如果你硬要问「这个反应的能量/历史，账本记在哪」，有四个候选位置：</p>
+<ol type="1">
+<li><strong>环数 <span class="math inline">\(\beta_1\)</span></strong>：H₂O 是 0，苯硝化是 1→1；两个都不变——<strong>不记</strong>。</li>
+<li><strong>标签</strong>：苯硝化 C1 上多了 NO₂——标签变了，但标签不是记录（Zb092 定义 1.1；点突变同一条读法）。</li>
+<li><strong>接触账</strong>：如果反应发生在蛋白质口袋/表面，接触账可能变——那是 L1′ 的记录（Zb093 定义 1.1）；苯硝化本身不涉及。</li>
+<li><strong>催化循环</strong>：如果催化剂回到起点（如酸催化中 H₂SO₄ 再生、表面位点循环），催化剂的过程词是<strong>闭合</strong>的；若催化剂舞台 <span class="math inline">\(\beta_1&gt;0\)</span>，记录可能非零（Zb084 命题 4.3）。<strong>这是「反应留下记录」最真实的落点：记录在催化剂的圈上，不在净反应上。</strong></li>
+</ol>
+<p><strong>一句话</strong>：<strong>净反应是路径，催化循环才是圈；记录写在圈上。</strong></p>
+<hr />
+<h2 id="证明汇总">§7 证明汇总</h2>
+<h3 id="命题-7.1h₂o-一侧的-beta_10">7.1 命题 7.1（H₂O 一侧的 <span class="math inline">\(\beta_1=0\)</span>）</h3>
+<p><strong>命题</strong>：H₂、O₂、H₂O、2 H₂ + O₂、2 H₂O 的 <span class="math inline">\(\beta_1\)</span> 都是 0。</p>
+<p><em>证明.</em> 逐行： - H₂：<span class="math inline">\(2-1+1=0\)</span>； - O₂：<span class="math inline">\(2-1+1=0\)</span>（双键算一条边）； - H₂O：<span class="math inline">\(3-2+1=0\)</span>； - 2 H₂ + O₂：<span class="math inline">\(6-3+3=0\)</span>（三组分，<span class="math inline">\(c=3\)</span>）； - 2 H₂O：<span class="math inline">\(6-4+2=0\)</span>（两组分，<span class="math inline">\(c=2\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="命题-7.2苯硝化一侧的-beta_11">7.2 命题 7.2（苯硝化一侧的 <span class="math inline">\(\beta_1=1\)</span>）</h3>
+<p><strong>命题</strong>：苯、Wheland 中间体、硝基苯的 <span class="math inline">\(\beta_1\)</span> 都是 1。</p>
+<p><em>证明.</em> 见 §3.2 的三行计算（<span class="math inline">\(12-12+1\)</span>、<span class="math inline">\(15-15+1\)</span>、<span class="math inline">\(14-14+1\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="命题-7.3键级改变不改变-beta_1">7.3 命题 7.3（键级改变不改变 <span class="math inline">\(\beta_1\)</span>）</h3>
+<p><strong>命题</strong>：若一步只改键级（边还在），不改 <span class="math inline">\(V\)</span>、<span class="math inline">\(E\)</span>、<span class="math inline">\(c\)</span>，则 <span class="math inline">\(\beta_1\)</span> 不变。</p>
+<p><em>证明.</em> <span class="math inline">\(\beta_1=|E|-|V|+c\)</span> 只依赖 <span class="math inline">\((V,E,c)\)</span>；键级不是 <span class="math inline">\((V,E,c)\)</span> 的函数自变量，改它不改变这三者。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：Wheland 中间体的双键重排、苯的芳香性破坏，都不改变 <span class="math inline">\(\beta_1\)</span>——<span class="math inline">\(\beta_1\)</span> 是拓扑量，不是化学量。</p>
+<h3 id="命题-7.4开放路径不闭合">7.4 命题 7.4（开放路径不闭合）</h3>
+<p><strong>命题</strong>：设词 <span class="math inline">\(w\)</span> 从 <span class="math inline">\(s\)</span> 走到 <span class="math inline">\(t\)</span>，<span class="math inline">\(s\ne t\)</span>。则 <span class="math inline">\(w\)</span> 不闭合，<span class="math inline">\(d_w\not\equiv0\)</span>。</p>
+<p><em>证明.</em> 在起点 <span class="math inline">\(s\)</span>，离开次数比进入次数恰多 1（第一次出发没有被到达配对；此后每次回到 <span class="math inline">\(s\)</span> 都配一次再出发）；在终点 <span class="math inline">\(t\)</span>，进入次数比离开次数恰多 1。故 <span class="math inline">\(d_w(s)=-1\ne0\)</span> 且 <span class="math inline">\(d_w(t)=+1\ne0\)</span>，从而 <span class="math inline">\(d_w\not\equiv0\)</span>。由 Zb003 命题 2.3，<span class="math inline">\(w\)</span> 不闭合。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>推论</strong>：单步（<span class="math inline">\(L=1\)</span>，<span class="math inline">\(s\to t\)</span>）也不闭合：<span class="math inline">\(d_w(s)=-1\)</span>、<span class="math inline">\(d_w(t)=+1\)</span>（符号约定取「进入减离开」）。</p>
+<h3 id="命题-7.5开放步不写记录">7.5 命题 7.5（开放步不写记录）</h3>
+<p><strong>命题</strong>：若第 <span class="math inline">\(t\)</span> 步是开放步，则 <span class="math inline">\(m_t=0\)</span>，<span class="math inline">\(R_{t+1}=R_t\)</span>。</p>
+<p><em>证明.</em> <span class="math inline">\(m_t\)</span> 数的是第 <span class="math inline">\(t\)</span> 步的闭合事件；开放步由命题 7.4 不闭合，故 <span class="math inline">\(m_t=0\)</span>；由 Zb074 定义 1.1，<span class="math inline">\(R_{t+1}=R_t+g(0)=R_t\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="命题-7.6beta_10-是禁止零">7.6 命题 7.6（<span class="math inline">\(\beta_1=0\)</span> 是禁止零）</h3>
+<p><strong>命题</strong>：若舞台是树（<span class="math inline">\(\beta_1=0\)</span>），则对任何过程，<span class="math inline">\(m_t=0\)</span> 对所有 <span class="math inline">\(t\)</span>，非零记录恒为零。</p>
+<p><em>证明.</em> 树上每个闭合走道都是原路来回，边流恒为零（Zb071 命题 4.3）；故任何闭合事件的流为零，<span class="math inline">\(m_t=0\)</span>；由 Zb084 命题 4.3 的反例支，非零入档为零。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="命题-7.7beta_10-只是允许不是发生">7.7 命题 7.7（<span class="math inline">\(\beta_1&gt;0\)</span> 只是「允许」，不是「发生」）</h3>
+<p><strong>命题</strong>：<span class="math inline">\(\beta_1&gt;0\)</span> 时，非零记录<strong>可能</strong>发生，但不保证发生；它要求过程里有一个闭合事件（<span class="math inline">\(m_t&gt;0\)</span>）。</p>
+<p><em>证明.</em> <span class="math inline">\(\beta_1&gt;0\)</span> 给非零闭合流存在（Zb071 命题 5.1），故非零记录可能；但 <span class="math inline">\(R\)</span> 的增量由 <span class="math inline">\(m_t\)</span> 决定（Zb074 定义 1.1），若过程是开放路径，<span class="math inline">\(m_t=0\)</span>（命题 7.5），则记录仍为零。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：这就是「事件零」：苯硝化有 <span class="math inline">\(\beta_1=1\)</span>，但净反应开放，所以记录为零。</p>
+<h3 id="命题-7.8非局域步失格">7.8 命题 7.8（非局域步失格）</h3>
+<p><strong>命题</strong>：若一步把两个片段直接成键，而两端之间没有局域补偿路径（不在因果锥内），则该步违反 (F) 或 (d)；由 Zb094 命题 1.1，整条路线失格。</p>
+<p><em>证明.</em> (F) 要求每步是局域补偿移动（Zb094 定义 1.1 的 (F)）；两个片段直接成键、没有局域补偿路径，不是局域补偿移动，故 (F) 被破。若两端不在 <span class="math inline">\(m-n\)</span> 步可达内，则 (d)（每步在因果锥内）也被破。至少一条被破；由 Zb094 命题 1.1「缺哪层断哪层」，路线在那一层失格。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：沙利度胺工业路线的「失格」就是这一条；它不是 <span class="math inline">\(\beta_1\)</span> 的问题（Zb084 边界 6.7 说 <span class="math inline">\(\beta_1\)</span> 单调），是 (F)/(d) 的问题。</p>
+<hr />
+<h2 id="边界">§8 边界</h2>
+<ol type="1">
+<li><strong>机理是外部化学</strong>：H₂O 的自由基链、苯硝化的 NO₂⁺/Wheland、沙利度胺的合成与致畸，都是外部事实（化学／医学），不是框架定理；本篇只作对照。</li>
+<li><strong>四格表是层定位，不是机理图</strong>：每一步的「舞台/步/闭合/记录」是框架的对象；具体电子转移、过渡态、速率不在框架里。</li>
+<li><strong>键图是建模选择（I）</strong>：显式氢、双键算一条边、Wheland 的键级——都是图的取法；换取法，<span class="math inline">\(V/E\)</span> 变，但 <span class="math inline">\(\beta_1\)</span> 在「只改键级」时不变（命题 7.3）。</li>
+<li><strong><span class="math inline">\(\beta_1\)</span> 是拓扑量</strong>：它不看能量、芳香性、自旋、催化；它只数环。</li>
+<li><strong>没有新数</strong>：放热约 286 kJ/mol 是外部标准值（仅作对照）；本文不引入新测量。</li>
+<li><strong>「记录为零」不等于「反应没发生」</strong>：这是全篇最要紧的一句。</li>
+<li><strong>人造 ≠ 违法</strong>：沙利度胺的失格是<strong>路线判据</strong>（Zb094 六路线回测；暂存稿《人造大分子》§2.2），不是分子的身份；人工路线有三条通过判据。</li>
+<li><strong>失格 ≠ 有害</strong>：致畸是 R 层／医学效应，不是 (F)/(d) 的结构判据；两件事不能互推。</li>
+<li><strong>手性 ≠ 路线</strong>：沙利度胺的 (S)-致畸是手性／相位场的事（Zb092），不是路线的 (F)/(d) 失格；两件事在不同层。</li>
+</ol>
+<hr />
+<h2 id="一句话与下一篇">§9 一句话与下一篇</h2>
+<p><strong>一句话</strong>：<strong>反应在现实里是「键断键成、能量释放」；在框架里是「舞台上的局域补偿步 ＋ 闭合计数 ＋ 记录」。三个例子给出三种结局：禁止零（H₂O，没有环）、事件零（苯硝化，有环但没闭合）、失格（沙利度胺工业路线，路径不合法，记录不适用）——而「人造」不是失格的谓词。</strong></p>
+<p><strong>下一篇</strong>（已在 Zc009 展开）：Zc009《自我作为 seed 结构》——类型、token 与跨辈子的缺口。</p>
+<p><strong>再下一篇候选</strong>：</p>
+<ul>
+<li><strong>A</strong>：催化循环——记录到底怎么写在一个真实的循环上？（接 Zb100 的 <span class="math inline">\(E_a\)</span> 与 Zc007 的 J2/J3）</li>
+<li><strong>B</strong>：苯的取代定位——邻/间/对，是标签还是接触账？</li>
+<li><strong>C</strong>：H₂O 的氢键网络——从单分子到液态水，<span class="math inline">\(\beta_1\)</span> 怎么变？（接 Zc002）</li>
+</ul>
+<hr />
+<h2 id="附本文用到的库内条目">附：本文用到的库内条目</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">条目</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">舞台/层表</td>
+<td style="text-align: left;"><span class="math inline">\(\Gamma\)</span>、L0/L2/L1/L1′/R</td>
+<td style="text-align: left;">Zb003；Zb006</td>
+</tr>
+<tr>
+<td style="text-align: left;">引擎</td>
+<td style="text-align: left;"><span class="math inline">\(T:X\to X\)</span>；一步＝局域补偿移动</td>
+<td style="text-align: left;">Zb049 定义 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">因果偏序</td>
+<td style="text-align: left;"><span class="math inline">\((v,n)\prec(w,m)\iff m&gt;n\)</span> 且可达</td>
+<td style="text-align: left;">Zb071 定义 1.2／命题 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">闭合判据</td>
+<td style="text-align: left;">闭合 <span class="math inline">\(\iff\)</span> 散度为零 <span class="math inline">\(\iff\)</span> 闭合圈之和</td>
+<td style="text-align: left;">Zb003 命题 2.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">入档门</td>
+<td style="text-align: left;">非零入档 <span class="math inline">\(\iff\beta_1&gt;0\)</span>（条件于读法）</td>
+<td style="text-align: left;">Zb084 命题 4.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">纯来回零流</td>
+<td style="text-align: left;">树上闭合走道流为零</td>
+<td style="text-align: left;">Zb071 命题 4.3；Zb084 命题 4.3 反例支</td>
+</tr>
+<tr>
+<td style="text-align: left;">记录只增</td>
+<td style="text-align: left;"><span class="math inline">\(R_{t+1}=R_t+g(m_t)\)</span></td>
+<td style="text-align: left;">Zb074 定义 1.1／命题 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">记录是计数</td>
+<td style="text-align: left;">只记份数，不记内容</td>
+<td style="text-align: left;">Zb084 命题 4.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">标签</td>
+<td style="text-align: left;">顶点标签；标签不是记录</td>
+<td style="text-align: left;">Zb092 定义 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">点突变不入档</td>
+<td style="text-align: left;">改标签不改 <span class="math inline">\(\beta_1\)</span></td>
+<td style="text-align: left;">暂存稿《DNA变化》命题 3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">接触账</td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{Con}(\rho)\)</span>；反应可改接触账</td>
+<td style="text-align: left;">Zb093 定义 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">四层齐备／失格</td>
+<td style="text-align: left;">(F)(a)(b)(c)(d)；缺哪层断哪层</td>
+<td style="text-align: left;">Zb094 定义 1.1／命题 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">沙利度胺工业路线</td>
+<td style="text-align: left;">失格（非局域缩合）；<span class="math inline">\(\beta_1\)</span> 单调</td>
+<td style="text-align: left;">Zb084 边界 6.7；暂存稿《人造大分子》§2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">人造 ≠ 违法</td>
+<td style="text-align: left;">人工路线三条通过判据</td>
+<td style="text-align: left;">暂存稿《人造大分子》§2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">能量与记录两本账</td>
+<td style="text-align: left;">断键能量是 R，入档是 L1′</td>
+<td style="text-align: left;">Zc003 §4；Zb100</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc008,
+  title  = {一个反应，逐 step 写成「背景结构（舞台）—步—闭合—记录」——以 H₂O、苯硝化与沙利度胺为例},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc008},
+  url    = {https://sdoygb.github.io/Zero/Zc008/}
+}</pre></div><div class="nav"><a href="../Zc007/">← Zc007</a><a href="../Zc009/">Zc009 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

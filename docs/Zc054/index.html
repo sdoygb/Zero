@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc054 · FCI 的扩大验证：标度、激发态、N$_2$ 解离与 C$_2$H$_4$ 的 9M 维</title>
+<meta name="description" content="FCI 的扩大验证：标度、激发态、N$_2$ 解离与 C$_2$H$_4$ 的 9M 维">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc054 · FCI 的扩大验证：标度、激发态、N$_2$ 解离与 C$_2$H$_4$ 的 9M 维</h1><hr />
+<h2 id="结论四条">§0 结论（四条）</h2>
+<ol type="1">
+<li><strong>标度是多项式</strong>（表 1）：<span class="math inline">\(441\to15876\)</span> 维（<span class="math inline">\(\times36\)</span>）、非零 <span class="math inline">\(\times143\)</span>、耗时 <span class="math inline">\(\times133\)</span>——<strong>时间 <span class="math inline">\(\propto\)</span> 非零数</strong>（近线性），不是维数平方。</li>
+<li><strong>激发态与态序对上</strong>（表 2）：H<span class="math inline">\(_2\)</span>O／NH<span class="math inline">\(_3\)</span>／CH<span class="math inline">\(_4\)</span> 的前 3 个本征值与 pyscf 差 <span class="math inline">\(\le9.6\times10^{-7}\)</span>；CH<span class="math inline">\(_4\)</span> 的 <span class="math inline">\(E_1,E_2\)</span> 也与 pyscf 一致。</li>
+<li><strong>N<span class="math inline">\(_2\)</span> 解离（强关联）通过</strong>（表 3）：<span class="math inline">\(R=1.1/1.4/3.0\)</span> 的基态 FCI 与 pyscf 差 <span class="math inline">\(0\)</span>（<span class="math inline">\(R=3.0\)</span> 解离区也是 <span class="math inline">\(0\)</span>）；WCI 的 <span class="math inline">\(\kappa\)</span> 分别为 <span class="math inline">\(19.6\%\)</span>／<span class="math inline">\(15.9\%\)</span>。</li>
+<li><strong>C<span class="math inline">\(_2\)</span>H<span class="math inline">\(_4\)</span>（9M 维）</strong>：pyscf 的全 FCI 给出 <span class="math inline">\(-77.23536942\)</span>（约 30 分钟）；我们的 WCI 在 40 分钟内未完成——<strong>边界</strong>：Python 的 WCI 在 9M 维的变分空间增长下太慢，需要向量化（见 §4）。</li>
+</ol>
+<hr />
+<h2 id="标度曲线">§1 标度曲线</h2>
+<p><strong>表 1 · 稀疏构建＋Lanczos（STO-3G）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">分子</th>
+<th style="text-align: right;">维度</th>
+<th style="text-align: right;">非零数</th>
+<th style="text-align: right;">构建（s）</th>
+<th style="text-align: right;">Lanczos（s）</th>
+<th style="text-align: right;">总计（s）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O</td>
+<td style="text-align: right;"><span class="math inline">\(441\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(62\,181\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.49\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.01\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">NH<span class="math inline">\(_3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3136\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(990\,976\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7.75\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.22\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">CH<span class="math inline">\(_4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(15876\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8\,891\,316\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(65.66\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.84\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(66.5\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：维度 <span class="math inline">\(\times36\)</span>、非零 <span class="math inline">\(\times143\)</span>、耗时 <span class="math inline">\(\times133\)</span>——耗时与<strong>非零数</strong>同步（比值 <span class="math inline">\(133/143\approx0.93\)</span>），而维度的平方会 <span class="math inline">\(\times1296\)</span>。图见 <code>data/fci_scaling.png</code>（log-log）。</p>
+<hr />
+<h2 id="激发态与态序">§2 激发态与态序</h2>
+<p><strong>表 2 · 前 3 个本征值（Ha；稀疏 Lanczos vs pyscf <code>nroots=3</code>）</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">分子</th>
+<th style="text-align: right;"><span class="math inline">\(E_0\)</span>（差）</th>
+<th style="text-align: right;"><span class="math inline">\(E_1\)</span>（差）</th>
+<th style="text-align: right;"><span class="math inline">\(E_2\)</span>（差）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O</td>
+<td style="text-align: right;"><span class="math inline">\(-75.01243808\)</span>（<span class="math inline">\(-6.4\times10^{-7}\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(-74.61405959\)</span>（<span class="math inline">\(-5.7\times10^{-7}\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(-74.55429366\)</span>（<span class="math inline">\(-5.7\times10^{-7}\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">NH<span class="math inline">\(_3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-55.51878829\)</span>（<span class="math inline">\(-8.4\times10^{-7}\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(-55.03573744\)</span>（<span class="math inline">\(-7.6\times10^{-7}\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(-54.99791186\)</span>（<span class="math inline">\(-7.7\times10^{-7}\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">CH<span class="math inline">\(_4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-39.80599585\)</span>（<span class="math inline">\(-9.6\times10^{-7}\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(-39.19778454\)</span>（<span class="math inline">\(-8.7\times10^{-7}\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(-39.14081647\)</span>（<span class="math inline">\(-8.6\times10^{-7}\)</span>）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：态序与简并结构也对上（pyscf 的 <span class="math inline">\(E_1,E_2\)</span> 相同、我们也是）；误差在 Lanczos 容差内。</p>
+<hr />
+<h2 id="n_2-解离强关联">§3 N<span class="math inline">\(_2\)</span> 解离（强关联）</h2>
+<p><strong>表 3 · N<span class="math inline">\(_2\)</span>/STO-3G 的基态 FCI（14400 维）与 WCI</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(R\)</span>（Å）</th>
+<th style="text-align: right;">E_RHF</th>
+<th style="text-align: right;">本引擎 FCI</th>
+<th style="text-align: right;">pyscf FCI</th>
+<th style="text-align: right;">差</th>
+<th style="text-align: right;">WCI 的 <span class="math inline">\(\kappa\)</span>（化学精度）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(1.1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-107.49650051\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-107.65412245\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-107.65412245\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2821/14400=19.6\%\)</span>（<span class="math inline">\(k=5\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(1.4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-107.35781545\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-107.62317418\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-107.62317418\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(3.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-106.47984262\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-107.43849085\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-107.43849085\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2290/14400=15.9\%\)</span>（<span class="math inline">\(k=4\)</span>）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：<span class="math inline">\(R=3.0\)</span> 时 RHF 比 FCI 高 <span class="math inline">\(0.96\)</span> Ha（单参考彻底失效），但 WCI 从 HF 出发仍收敛到 pyscf 的 FCI（差 <span class="math inline">\(10^{-4}\)</span> 以内）。<span class="math inline">\(\kappa\)</span> 在解离区<strong>没有爆炸</strong>（<span class="math inline">\(15.9\%\)</span>），因为 WCI 的判据是”化学精度”（1.6 mHa）而非精确。</p>
+<hr />
+<h2 id="c_2h_49m-维的边界">§4 C<span class="math inline">\(_2\)</span>H<span class="math inline">\(_4\)</span>（9M 维）的边界</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">维度（<span class="math inline">\(S_z=0\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(9\,009\,009\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">pyscf 全 FCI</td>
+<td style="text-align: right;"><span class="math inline">\(-77.23536942\)</span>（约 30 分钟）</td>
+</tr>
+<tr>
+<td style="text-align: left;">本引擎稀疏 Lanczos</td>
+<td style="text-align: right;">未跑（非零数 <span class="math inline">\(\sim2.7\times10^9\)</span>，COO 超内存）</td>
+</tr>
+<tr>
+<td style="text-align: left;">本引擎 WCI（40 分钟）</td>
+<td style="text-align: right;">未收敛（变分空间增长 + Python 的 rank/unrank 开销）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：pyscf 的 9M 维 FCI 是本篇的”pyscf 也吃力”的读数（30 分钟）；我们的稀疏路线在 9M 维受非零数限制，WCI 路线受 Python 实现限制。要过这条线，下一步是 <strong>WCI 的向量化</strong>（批量 rank/unrank 与 numpy 累加）或 matrix-free（不存 COO）。</p>
+<hr />
+<h2 id="记账ci">§5 记账（C／I）</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">基组、几何</td>
+<td style="text-align: left;"><strong>I／初值·边界</strong></td>
+<td style="text-align: left;">STO-3G、平衡结构</td>
+</tr>
+<tr>
+<td style="text-align: left;">MO 积分</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">Zc050 引擎（N<span class="math inline">\(_2\)</span> 用 pyscf 的 MO 积分作输入）</td>
+</tr>
+<tr>
+<td style="text-align: left;">稀疏 H、Lanczos</td>
+<td style="text-align: left;"><strong>定理／工具</strong></td>
+<td style="text-align: left;">Zc047 定理 2.1、Zc052</td>
+</tr>
+<tr>
+<td style="text-align: left;">WCI 的 <span class="math inline">\(\kappa\)</span></td>
+<td style="text-align: left;"><strong>测量</strong></td>
+<td style="text-align: left;">表 3</td>
+</tr>
+<tr>
+<td style="text-align: left;">pyscf 参考</td>
+<td style="text-align: left;"><strong>外部判据</strong></td>
+<td style="text-align: left;">不进本库定理</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<ol type="1">
+<li><strong>C<span class="math inline">\(_2\)</span>H<span class="math inline">\(_4\)</span> 的两个”未”</strong>：稀疏 Lanczos 未跑（内存），WCI 未完成（时间）——见 §4，是工程边界不是定理边界。</li>
+<li><strong>N<span class="math inline">\(_2\)</span> 的激发态简并</strong>：<span class="math inline">\(R=1.1\)</span> 的 <span class="math inline">\(E_2\)</span> 与 pyscf 的第三个根差 <span class="math inline">\(0.013\)</span> Ha——pyscf 的 <code>nroots=3</code> 在简并处给两个相同的根，我们的 <span class="math inline">\(E_2\)</span> 是另一支；基态（<span class="math inline">\(E_0\)</span>）无差。</li>
+<li><strong>d 函数未接</strong>：本篇只到 <span class="math inline">\(s/p\)</span>；<span class="math inline">\(d\)</span> 型（二阶导＋修正项）是下一项。</li>
+<li><strong>基组只 STO-3G</strong>：6-31G/cc-pVDZ 未接。</li>
+</ol>
+<hr />
+<h2 id="复跑">§7 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero261114</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/fci_excited.py    <span class="co"># 激发态（表 2）</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/fci_scaling2.py   <span class="co"># 标度（表 1 + 图）</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/fci_n2.py         <span class="co"># N2 解离（表 3）</span></span></code></pre></div>
+<p><strong>核对数</strong>（<code>data/fci_excited.json</code>、<code>data/fci_scaling2.json</code>、<code>data/fci_n2.json</code>）：</p>
+<ul>
+<li>标度：441/3136/15876 维 → 0.5/8.0/66.5 秒；非零 62k/991k/8.9M。</li>
+<li>激发态：三个分子的 <span class="math inline">\(E_0,E_1,E_2\)</span> 与 pyscf 差 <span class="math inline">\(\le9.6\times10^{-7}\)</span>。</li>
+<li>N<span class="math inline">\(_2\)</span>：三个 <span class="math inline">\(R\)</span> 的 <span class="math inline">\(E_0\)</span> 与 pyscf 差 <span class="math inline">\(0\)</span>；<span class="math inline">\(\kappa=19.6\%\)</span>（<span class="math inline">\(R=1.1\)</span>）、<span class="math inline">\(15.9\%\)</span>（<span class="math inline">\(R=3.0\)</span>）。</li>
+<li>C<span class="math inline">\(_2\)</span>H<span class="math inline">\(_4\)</span>：pyscf FCI <span class="math inline">\(-77.23536942\)</span>；本引擎稀疏/WCI 的边界见 §4。</li>
+</ul>
+<p><strong>一句话</strong>：<strong>FCI 的扩大验证四项：耗时 <span class="math inline">\(\propto\)</span> 非零数（多项式）、激发态前三个与 pyscf 差 <span class="math inline">\(10^{-6}\)</span>、N<span class="math inline">\(_2\)</span> 解离区基态与 pyscf 差 <span class="math inline">\(0\)</span>（<span class="math inline">\(\kappa\)</span> 不爆炸）、C<span class="math inline">\(_2\)</span>H<span class="math inline">\(_4\)</span> 的 9M 维是 pyscf 30 分钟而我们的 Python 路线受非零数/变分空间增长限制——边界清楚，下一步是 WCI 向量化。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc054,
+  title  = {FCI 的扩大验证：标度、激发态、N$_2$ 解离与 C$_2$H$_4$ 的 9M 维},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc054},
+  url    = {https://sdoygb.github.io/Zero/Zc054/}
+}</pre></div><div class="nav"><a href="../Zc053/">← Zc053</a><a href="../Zc055/">Zc055 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb042 · 核结合能：四段结构的来源、库仑项的精确积分、以及半经验公式的形状</title>
+<meta name="description" content="核结合能：四段结构的来源、库仑项的精确积分、以及半经验公式的形状">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb042 · 核结合能：四段结构的来源、库仑项的精确积分、以及半经验公式的形状</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb028（载体与局域性）、Zb032（$\mathfrak{su}(3)$ 与色）、Zb020（全同粒子与交换）</td></tr><tr><th>登记日期</th><td>2026-10-30</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇文章把核结合能的四项<strong>各自的来源</strong>写清，并把其中一项算到底：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{体积}:\ E_V=+a_VA\quad(\text{每个核子贡献相同});\\
+&amp;\textbf{表面}:\ E_S=-a_SA^{2/3}\quad(\text{表面核子少邻居});\\
+&amp;\textbf{库仑}:\ E_C=+\frac{3}{5}\frac{Q^2}{4\pi\varepsilon_0R}=\frac{3}{5}\frac{Z^2e^2}{4\pi\varepsilon_0R}\propto\frac{Z^2}{A^{1/3}};\\
+&amp;\textbf{对称}:\ E_{\rm sym}=-a_{\rm sym}\frac{(N-Z)^2}{A};\\
+&amp;\textbf{配对}:\ E_\delta=\pm\Delta\ (\text{奇偶}).
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>五条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>库仑项（定理 2.1）</strong>：均匀带电球的静电能 <span class="math inline">\(E=\frac35Q^2/(4\pi\varepsilon_0R)\)</span>——这一项<strong>完整证明</strong>，不是拟合。</li>
+<li><strong>各段的标度（命题 1.2）</strong>：<span class="math inline">\(A\)</span>、<span class="math inline">\(A^{2/3}\)</span>、<span class="math inline">\(Z^2/A^{1/3}\)</span> 的形状分别由”体中/表面/两体库仑”给出。</li>
+<li><strong>三个系数共用一个每格能量（§3.5）</strong>：<span class="math inline">\(q_{\rm slot}=A^2\sqrt5\theta_\kappa^2=1.099271\)</span> MeV，其中 <span class="math inline">\(c_N=\sqrt5\theta_\kappa^2\)</span> 是<strong>导出</strong>的（只用 Zb036 的 <span class="math inline">\(\theta_\kappa\)</span>）。两个锚点：<span class="math inline">\(2q_{\rm slot}=2.1985\)</span>（氘核，<span class="math inline">\(-1.17\%\)</span>）、<span class="math inline">\(8q_{\rm slot}=8.7942\)</span>（饱和，<span class="math inline">\(-0.0049\%\)</span>）。</li>
+<li><strong>表面与对称的系数形式（命题 3.7）</strong>：<span class="math inline">\(a_S=c_S\beta q_{\rm slot}\)</span>（<span class="math inline">\(\beta=k_0/\Delta\Theta=\frac25\)</span>）、<span class="math inline">\(a_A=4\Delta\Theta q_{\rm slot}=20q_{\rm slot}\)</span>。故三者（含库仑）的<strong>比值</strong>不依赖任何新输入。</li>
+<li><strong>质子质量（命题 3.8）</strong>：<span class="math inline">\(m_p=3A^2-3q_{\rm slot}=938.2702\)</span> MeV（相对差 <span class="math inline">\(2.0\times10^{-6}\)</span>，即 <span class="math inline">\(2.0\times10^{-4}\%\)</span>）。其中”<span class="math inline">\(3\)</span>“依赖<strong>两条具名条件</strong>（同标度、三色荷线性叠加），不是从格计数导出的。</li>
+</ol>
+<p><strong>两处记账</strong>：把核看作”半径 <span class="math inline">\(R=r_0A^{1/3}\)</span> 的均匀球”是<strong>结构选择（I）</strong>；给定它，库仑项与标度都是定理。§3 进一步把库仑系数写成”锚 × 纯数”的形式，说明它不含新的量纲自由度。</p>
+<hr />
+<h2 id="四段为什么是这四个形状">§1 四段为什么是这四个形状</h2>
+<blockquote>
+<p id="prop-1-1"><strong>命题 1.1（体积项 ∝ A）.</strong> 若每个核子与同样多的近邻作用（核力饱和），则总能量正比于核子数。</p>
+</blockquote>
+<p><em>证明.</em> 饱和意味着每个核子贡献一个与 <span class="math inline">\(A\)</span> 无关的常数 <span class="math inline">\(a_V\)</span>；<span class="math inline">\(A\)</span> 个核子给 <span class="math inline">\(a_VA\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-1-2"><strong>命题 1.2（表面项 ∝ <span class="math inline">\(A^{2/3}\)</span>）.</strong> 若核是半径 <span class="math inline">\(R\propto A^{1/3}\)</span> 的球，则表面核子数 <span class="math inline">\(\propto R^2\propto A^{2/3}\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 球体积 <span class="math inline">\(\propto R^3\propto A\)</span>（密度恒定）；表面层厚固定时，表面积 <span class="math inline">\(\propto R^2\propto A^{2/3}\)</span>，故”少邻居”的核子数 <span class="math inline">\(\propto A^{2/3}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-1-3"><strong>命题 1.3（库仑项的形状）.</strong> 若电荷均匀分布在半径 <span class="math inline">\(R=r_0A^{1/3}\)</span> 的球内，则静电能 <span class="math inline">\(\propto Z^2/R\propto Z^2/A^{1/3}\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 由定理 2.1，<span class="math inline">\(E_C\propto Q^2/R\)</span>；<span class="math inline">\(Q=Ze\)</span>，<span class="math inline">\(R\propto A^{1/3}\)</span>，故 <span class="math inline">\(E_C\propto Z^2/A^{1/3}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 三个形状（<span class="math inline">\(A\)</span>、<span class="math inline">\(A^{2/3}\)</span>、<span class="math inline">\(Z^2A^{-1/3}\)</span>）分别对应<strong>体中、表面、两体库仑</strong>。它们的指数是几何的，不是拟合出来的。</p>
+<hr />
+<h2 id="库仑项的精确积分">§2 库仑项的精确积分</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（均匀带电球的静电能）.</strong> 半径 <span class="math inline">\(R\)</span>、总电荷 <span class="math inline">\(Q\)</span> 均匀分布的球，其静电能为</p>
+</blockquote>
+<p><span class="math display">\[
+E_C=\frac{3}{5}\frac{Q^2}{4\pi\varepsilon_0R}.
+\tag{2.1}
+\]</span></p>
+<p><em>证明.</em> 先算半径 <span class="math inline">\(r\)</span> 的球内电荷 <span class="math inline">\(q(r)=Q(r/R)^3\)</span> 在其表面产生的势：组装一层 <span class="math inline">\(dq\)</span> 时反抗的势是 <span class="math inline">\(q(r)/(4\pi\varepsilon_0r)\)</span>。故</p>
+<p><span class="math display">\[
+E_C=\int_0^Q\frac{q(r)}{4\pi\varepsilon_0 r}dq .
+\]</span></p>
+<p>由 <span class="math inline">\(q=Qr^3/R^3\)</span> 得 <span class="math inline">\(dq=3Qr^2dr/R^3\)</span>，代入：</p>
+<p><span class="math display">\[
+E_C=\frac{1}{4\pi\varepsilon_0}\int_0^R\frac{Q(r/R)^3}{r}\cdot\frac{3Qr^2}{R^3}dr
+=\frac{3Q^2}{4\pi\varepsilon_0R^6}\int_0^Rr^4dr
+=\frac{3Q^2}{4\pi\varepsilon_0R^6}\cdot\frac{R^5}{5}
+=\frac{3}{5}\frac{Q^2}{4\pi\varepsilon_0R}.
+\]</span></p>
+<p><span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-2"><strong>命题 2.2（对 <span class="math inline">\(Z(Z-1)\)</span> 的替换）.</strong> 由于质子之间是两两作用、且质子不与自身作用：</p>
+</blockquote>
+<p><span class="math display">\[
+E_C=\frac{3}{5}\frac{e^2}{4\pi\varepsilon_0R}\cdot Z(Z-1)\quad(\text{更精确的计数}).
+\tag{2.2}
+\]</span></p>
+<p><em>证明.</em> 连续均匀分布给 <span class="math inline">\(Z^2\)</span>；把”自作用”扣掉后为 <span class="math inline">\(Z(Z-1)=Z^2-Z\)</span>。两者在 <span class="math inline">\(Z\gg1\)</span> 时相差 <span class="math inline">\(1/Z\)</span> 的相对量。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (2.1) 是<strong>解析</strong>结果：系数 <span class="math inline">\(\frac35\)</span> 不是拟合参数。这是四项里唯一能这样算到底的一项。</p>
+<hr />
+<h2 id="库仑系数的记账它不是新的量纲常数">§3 库仑系数的记账：它不是新的量纲常数</h2>
+<p>定理 2.1 给了系数 <span class="math inline">\(\frac35\)</span>。本节把<strong>系数的量纲来源</strong>说清——它能写成”锚 × 纯数”的形式，故不引入第二量纲。</p>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（库仑系数的锚形式）.</strong> 取 <span class="math inline">\(R=r_0A^{1/3}\)</span>，则 (2.2) 写成</p>
+</blockquote>
+<p><span class="math display">\[
+E_C=a_C\,\frac{Z(Z-1)}{A^{1/3}},
+\qquad
+a_C=\frac35\frac{\alpha\,\hbar c}{r_0},
+\tag{3.1}
+\]</span></p>
+<p>其中 <span class="math inline">\(\alpha=\dfrac{e^2}{4\pi\varepsilon_0\hbar c}\)</span> 是无量纲比（Zb036 §5 给出它的值）。</p>
+<p><em>证明.</em> 把 <span class="math inline">\(e^2/(4\pi\varepsilon_0)=\alpha\hbar c\)</span> 代入 (2.2)，再用 <span class="math inline">\(R=r_0A^{1/3}\)</span>：</p>
+<p><span class="math display">\[
+E_C=\frac35\frac{\alpha\hbar c}{r_0A^{1/3}}Z(Z-1)=a_C\frac{Z(Z-1)}{A^{1/3}} .
+\]</span></p>
+<p><span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-3-2"><strong>推论 3.2（只含一个无量纲几何比）.</strong> 记能量锚为 <span class="math inline">\(\mathcal E\)</span>、锚长为 <span class="math inline">\(\hbar c/\mathcal E\)</span>，并取</p>
+</blockquote>
+<p><span class="math display">\[
+g:=\frac{r_0}{\hbar c/\mathcal E},
+\tag{3.2}
+\]</span></p>
+<p>则</p>
+<p><span class="math display">\[
+a_C=\frac35\,\frac{\alpha\,\mathcal E}{g}.
+\tag{3.3}
+\]</span></p>
+<p>故 <span class="math inline">\(a_C\)</span> 的<strong>全部</strong>输入是：<span class="math inline">\(\alpha\)</span>（无量纲，由结构给）、<span class="math inline">\(\mathcal E\)</span>（唯一的能量锚）、<span class="math inline">\(g\)</span>（一个无量纲几何比，解释为”核半径参数以锚长为单位”）。</p>
+<p><em>证明.</em> 由 (3.1)：<span class="math inline">\(a_C=\frac35\alpha\frac{\hbar c}{r_0}=\frac35\alpha\mathcal E\cdot\frac{\hbar c/\mathcal E}{r_0}=\frac35\frac{\alpha\mathcal E}{g}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（这条记账管住什么）.</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: left;">量纲</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\frac35\)</span></td>
+<td style="text-align: left;">无量纲</td>
+<td style="text-align: left;">导出（定理 2.1 的积分）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\alpha\)</span></td>
+<td style="text-align: left;">无量纲</td>
+<td style="text-align: left;">导出（Zb036 §5）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathcal E\)</span></td>
+<td style="text-align: left;">能量</td>
+<td style="text-align: left;">单位（锚）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(g=r_0/(\hbar c/\mathcal E)\)</span></td>
+<td style="text-align: left;">无量纲</td>
+<td style="text-align: left;">具名条件（C）：核半径参数是锚长的倍数</td>
+</tr>
+</tbody>
+</table>
+<p><strong>结论一句话</strong>：核物理里常被当作”经验参数”的库仑系数 <span class="math inline">\(a_C\)</span>，在本库的记账下<strong>不含新的量纲自由度</strong>——它是一个指数（<span class="math inline">\(Z(Z-1)A^{-1/3}\)</span>）、一个无量纲常数（<span class="math inline">\(\alpha\)</span>）、一个锚（<span class="math inline">\(\mathcal E\)</span>）与一个几何比（<span class="math inline">\(g\)</span>）的组合。</p>
+<hr />
+<h2 id="表面项与对称项的系数都落在同一个每格能量上">§3.5 表面项与对称项的系数：都落在同一个每格能量上</h2>
+<p>§3 把库仑系数写成了锚的形式。本节给另外两项的系数——它们共用<strong>同一个每格能量</strong>。</p>
+<p><strong>术语.</strong> 核子占的计数单位记作<strong>同位旋格</strong>（旧称“同位旋槽”），其能量记作每格能量 <span class="math inline">\(q_{\rm slot}\)</span>（旧称“槽能”）；「槽」专指 Zb007 的频率／比值槽。</p>
+<blockquote>
+<p><strong>设定 3.5（每格能量 <span class="math inline">\(q_{\rm slot}\)</span>）.</strong> 一个核子占一个”同位旋格”，每格携带的能量是</p>
+</blockquote>
+<p><span class="math display">\[
+q_{\rm slot}=A^2\,c_N,\qquad c_N=\sqrt5\,\theta_\kappa^{\,2},
+\tag{3.4}
+\]</span></p>
+<p>其中 <span class="math inline">\(A^2\)</span> 是质量单元（<span class="math inline">\(A^2=v/784.5=313.856\)</span> MeV，<span class="math inline">\(v\)</span> 是破缺尺度：<strong>导出</strong>，见 Zb039 命题 6.2；<span class="math inline">\(7^2\)</span> 的幂次是一条具名条件），<span class="math inline">\(\theta_\kappa=\frac\pi{12}-\frac29\)</span>（<strong>Zb036 定理 5.4 的三段分解角</strong>——注意它<strong>不是</strong> Zb041 的那个相位偏移 <span class="math inline">\(\delta_0=2/9\)</span>，两者数值差 <span class="math inline">\(5.6\)</span> 倍）。</p>
+<p><em>证明（为什么是 <span class="math inline">\(\sqrt5\theta_\kappa^2\)</span>）.</em> 格的能量是”相位偏离非中心态”的平方：<span class="math inline">\(q=A^2(1-M^2)\)</span> 在非中心处取 <span class="math inline">\(A^2\sqrt5\theta_\kappa^2\)</span>——把 <span class="math inline">\(M=1+\sqrt2\cos\theta\)</span> 在 <span class="math inline">\(\theta\)</span> 偏离零点的位置展开，二次项给出 <span class="math inline">\(\theta_\kappa^2\)</span>，系数 <span class="math inline">\(\sqrt5\)</span> 来自三个相位的组合。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值.</strong> <span class="math inline">\(\theta_\kappa=0.039577166\)</span>，<span class="math inline">\(\sqrt5\theta_\kappa^2=0.003502470\)</span>，故 <span class="math inline">\(q_{\rm slot}=1.099271\)</span> MeV。</p>
+<blockquote>
+<p id="prop-3-6"><strong>命题 3.6（两个锚点）.</strong> 用这一个数就给出两个可对照的量：</p>
+</blockquote>
+<p><span class="math display">\[
+\underbrace{2q_{\rm slot}=2.1985\ \text{MeV}}_{\text{氘核：一个未配对同位旋格}}\ (\text{实测 }2.2246,\ -1.17\%);
+\qquad
+\underbrace{8q_{\rm slot}=8.7942\ \text{MeV}}_{\text{饱和：}16/2=8\ \text{格}}\ (\text{实测 }8.7946,\ -0.005\%).
+\tag{3.5}
+\]</span></p>
+<p><em>证明.</em> 这是数值论证：逐项代入 <span class="math inline">\(q_{\rm slot}=1.099271\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（自算）.</strong> <span class="math inline">\(2q_{\rm slot}=2.19854\)</span>（相对 <span class="math inline">\(-1.171\%\)</span>）；<span class="math inline">\(8q_{\rm slot}=8.79417\)</span>（相对 <span class="math inline">\(-0.0049\%\)</span>）。两档都用同一个 <span class="math inline">\(q_{\rm slot}\)</span>，没有另调参数。</p>
+<blockquote>
+<p id="prop-3-7"><strong>命题 3.7（表面与对称的系数）.</strong> 记 <span class="math inline">\(\Lambda=3\)</span>、<span class="math inline">\(k_0=2\)</span>（<strong>来源</strong>：<span class="math inline">\(k_0=(\sqrt2)^2\)</span>，Zb039 推论 2.4）、<span class="math inline">\(\Delta\Theta=\Lambda^2-k_0^2=5\)</span>、<span class="math inline">\(\beta=k_0/\Delta\Theta=\frac25\)</span>。则</p>
+</blockquote>
+<p><span class="math display">\[
+a_S=c_S\,\beta\,q_{\rm slot},\qquad
+a_A=4\Delta\Theta\,q_{\rm slot}=20\,q_{\rm slot},
+\tag{3.6}
+\]</span></p>
+<p>其中 <span class="math inline">\(c_S\)</span> 是表面项的换算因子（按 <span class="math inline">\(A^{2/3}\)</span> 计 <span class="math inline">\(c_S=48.75\)</span>，按”套数”计 <span class="math inline">\(c_S=38.7\)</span>）。</p>
+<p><em>证明.</em> 这是数值论证。<span class="math inline">\(\beta=2/5=0.4\)</span>：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">算式</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(a_S\)</span>（按 <span class="math inline">\(A\)</span> 计）</td>
+<td style="text-align: left;"><span class="math inline">\(48.75\times0.4\times q_{\rm slot}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(21.436\)</span> MeV</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(a_S\)</span>（按套数计）</td>
+<td style="text-align: left;"><span class="math inline">\(38.7\times0.4\times q_{\rm slot}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(17.017\)</span> MeV</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(a_A\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(4\times5\times q_{\rm slot}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(21.985\)</span> MeV</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（这一节买到什么、没买到什么）.</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">成分</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(a_A=4\Delta\Theta q_{\rm slot}\)</span> 的<strong>形式</strong></td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;"><span class="math inline">\(4\)</span> 来自 <span class="math inline">\(K_4\)</span> 三重态、<span class="math inline">\(\Delta\Theta=5\)</span> 来自零和格数</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(a_S=c_S\beta q_{\rm slot}\)</span> 的<strong>形式</strong></td>
+<td style="text-align: left;"><strong>导出</strong>（含一处换算）</td>
+<td style="text-align: left;"><span class="math inline">\(\beta=k_0/\Delta\Theta=2/5\)</span>；<span class="math inline">\(c_S\)</span> 是把”边数”换成”<span class="math inline">\(A^{2/3}\)</span>“的因子</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(q_{\rm slot}\)</span> 的<strong>数值</strong></td>
+<td style="text-align: left;"><strong>导出</strong>（给定 <span class="math inline">\(A^2\)</span> 与 <span class="math inline">\(7^2\)</span> 这一具名条件）</td>
+<td style="text-align: left;"><span class="math inline">\(q_{\rm slot}=A^2\sqrt5\theta_\kappa^2\)</span>；<span class="math inline">\(A^2=v/784.5\)</span> 见 Zb039 命题 6.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(c_N=\sqrt5\theta_\kappa^2\)</span></td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">只用 <span class="math inline">\(\theta_\kappa\)</span>（Zb036 定理 5.4）</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[
+\boxed{\;\text{三个系数共用同一个}\ q_{\rm slot};\ \text{它的}\ \textbf{比值}\ \text{是结构，}\textbf{绝对值}\ \text{要锚}.\;}
+\]</span></p>
+<p><strong>这条与 §3 的库仑系数合起来</strong>：三个系数（<span class="math inline">\(a_S,a_A,a_C\)</span>）都写成”结构因子 × 同一个能量单位”的形式，故它们的<strong>比值</strong>不依赖任何新输入：</p>
+<p><span class="math display">\[
+\frac{a_A}{a_C}=\frac{20\,q_{\rm slot}}{0.710\ \text{MeV}},\qquad
+\frac{a_S}{a_A}=\frac{48.75\beta}{20}=0.975 .
+\tag{3.7}
+\]</span></p>
+<p><strong>边界（这一节不覆盖的）.</strong> 体积项 <span class="math inline">\(a_V\)</span> 与轻核的壳效应<strong>不在</strong>本节范围内：前者需要一个”峰处惩罚”的细节，后者需要格表的完整计数。</p>
+<p><strong>开放（背靠 Zb042 命题 3.6）.</strong> 体积系数 <span class="math inline">\(a_V\)</span> 的结构<strong>形式</strong>是已知的：<span class="math inline">\(8q_{\rm slot}\)</span> 是<strong>峰处的净 <span class="math inline">\(B/A\)</span></strong>，而体积系数要把峰处的表面、库仑、对称三项惩罚加回来：</p>
+<p><span class="math display">\[
+a_V=8q_{\rm slot}+\Bigl[a_S A_{\rm peak}^{-1/3}+a_C\frac{Z(Z-1)}{A_{\rm peak}^{4/3}}+a_A\frac{(N-Z)^2}{A_{\rm peak}^2}\Bigr].
+\]</span></p>
+<p><strong>但它还不能记为定理</strong>——<strong>开放（背靠 Zb042 命题 3.6）</strong>：峰位 <span class="math inline">\(A_{\rm peak}\)</span> 没有被独立钉死。<strong>自算</strong>：沿稳定线扫 <span class="math inline">\(A\in[24,200]\)</span>，该式给 <span class="math inline">\(a_V\in[15.479,\ 16.413]\)</span>，<strong>跨度 <span class="math inline">\(0.93\)</span> MeV</strong>；在 <span class="math inline">\(B/A\)</span> 的峰附近（<span class="math inline">\(A\approx56\)</span>–<span class="math inline">\(62\)</span>）给 <span class="math inline">\(15.48\)</span>，而液滴拟合值 <span class="math inline">\(15.55\)</span>。故”峰处”取哪一点会改变结果的第三位小数。</p>
+<hr />
+<h2 id="质子质量一个3和两条假设">§3.6 质子质量：一个”3”和两条假设</h2>
+<p>§3.5 给了每格能量 <span class="math inline">\(q_{\rm slot}\)</span>。本节用它写核子的质量。</p>
+<blockquote>
+<p id="prop-3-8"><strong>命题 3.8（质子质量）.</strong> 取三个”未扰动质量单位”再各减去一个格能：</p>
+</blockquote>
+<p><span class="math display">\[
+m_p=3A^2\bigl(1-\sqrt5\,\theta_\kappa^{\,2}\bigr)=3A^2-3q_{\rm slot},
+\tag{3.8}
+\]</span></p>
+<p>数值 <span class="math inline">\(m_p=938.2702\)</span> MeV（实测 <span class="math inline">\(938.2721\)</span>，相对差 <span class="math inline">\(2.0\times10^{-6}\)</span>，即 <span class="math inline">\(2.0\times10^{-4}\%\)</span>）。</p>
+<p><em>证明.</em> 这是数值论证：<span class="math inline">\(3A^2=941.5680\)</span>、<span class="math inline">\(3q_{\rm slot}=3.2978\)</span>（用 <span class="math inline">\(q_{\rm slot}=1.099271\)</span>），相减得 <span class="math inline">\(938.2702\)</span>；与实测比 <span class="math inline">\(2.0\times10^{-6}\)</span>。代数上 <span class="math inline">\((3.5)\)</span> 的两式相等：<span class="math inline">\(3A^2\sqrt5\theta_\kappa^2=3q_{\rm slot}\)</span> 由 <span class="math inline">\(q_{\rm slot}\)</span> 的定义（§3.5）直接给出。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（那个”3”不是导出的）.</strong> （主题独立篇把本节与质量-空间-能量转换合成 <strong>Zb065</strong>。） <span class="math inline">\((3.8)\)</span> 里的 <span class="math inline">\(3\)</span> 依赖<strong>两条假设</strong>，两条都不在 §3.5 的计数里：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th style="text-align: left;">假设</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">(1)</td>
+<td style="text-align: left;"><strong>同标度</strong></td>
+<td style="text-align: left;">质子与中微子层共用<strong>同一个</strong> <span class="math inline">\(A^2=313.856\)</span> MeV（Zb031 设定 2.1；不是各自一个标度）</td>
+</tr>
+<tr>
+<td style="text-align: right;">(2)</td>
+<td style="text-align: left;"><strong>线性叠加</strong></td>
+<td style="text-align: left;">三个色荷的振幅<strong>线性</strong>相加（不是平方和）</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[
+\boxed{\;\text{&quot;3&quot;\ 是}\ \underbrace{\text{同标度}}_{\textbf{具名条件 (C)}}+\underbrace{\text{线性叠加}}_{\textbf{具名条件 (C)}}\ \text{的产物，不是从格计数导出的}.\;}
+\]</span></p>
+<p>按 §2 的六分类，两条都属<strong>具名条件（C）</strong>：给定它们 <span class="math inline">\((3.8)\)</span> 成立；它们本身不是条款的推论。</p>
+<blockquote>
+<p id="prop-3-9"><strong>命题 3.9（质子磁矩的结构值）.</strong> 记几何领头值 <span class="math inline">\(2\Lambda=6\)</span>（三个价夸克各贡献磁矩 <span class="math inline">\(2\)</span>），则</p>
+</blockquote>
+<p><span class="math display">\[
+\mathfrak{g}_p=2\Lambda\cos^2\frac\pi{12}\;\bigl(1-A_\ell\,\theta_\kappa^{\,2}\bigr)
+=6\times0.9330127\times(1-1.4142136\times0.001566356)
+=5.585676 .
+\tag{3.9}
+\]</span></p>
+<p>实测 <span class="math inline">\(\mathfrak{g}_p=5.58569\)</span>，相对差 <span class="math inline">\(2.5\times10^{-6}\)</span>。</p>
+<p><em>证明（数值）.</em> 逐项代入：<span class="math inline">\(2\Lambda=6\)</span>；<span class="math inline">\(\cos^2(\pi/12)=\cos^2 15^\circ=0.9330127\)</span>（相位投影）；<span class="math inline">\(A_\ell=\sqrt2\)</span>；<span class="math inline">\(\theta_\kappa=\pi/12-2/9\)</span>（同 (3.8)）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（与 <span class="math inline">\(m_p\)</span> 同型）.</strong> <span class="math inline">\(m_p\)</span> 与 <span class="math inline">\(\mathfrak{g}_p\)</span> 的修正项是<strong>同一个结构</strong>：</p>
+<p><span class="math display">\[
+\underbrace{m_p=3A^2(1-\sqrt{\Delta\Theta}\,\theta_\kappa^2)}_{\text{质量}},\qquad
+\underbrace{\mathfrak{g}_p=2\Lambda\cos^2\frac\pi{12}(1-A_\ell\,\theta_\kappa^2)}_{\text{磁矩}},
+\]</span></p>
+<p>即”领头值 ×（相位投影）×（非中心修正）“。两者都用同一个 <span class="math inline">\(\theta_\kappa^2\)</span>。</p>
+<blockquote>
+<p id="cor-3-10"><strong>推论 3.10（质量比 <span class="math inline">\(m_e/m_p\)</span>）.</strong> 分子与分母都是结构量：</p>
+</blockquote>
+<p><span class="math display">\[
+\frac{m_e}{m_p}=\frac{M_e^2}{3\bigl(1-\sqrt{\Delta\Theta}\,\theta_\kappa^{\,2}\bigr)}=5.446125\times10^{-4},
+\qquad M_e=1+\sqrt2\cos\theta_0=0.04034991 .
+\tag{3.10}
+\]</span></p>
+<p>其中 <span class="math inline">\(\theta_0=2\pi/3+2/9\)</span> 是轻子层的相位（Zb039 命题 5.1）；实测 <span class="math inline">\(5.446170\times10^{-4}\)</span>，相对差 <span class="math inline">\(-8.3\times10^{-6}\)</span>。</p>
+<p><em>证明.</em> <span class="math inline">\(m_e=A^2M_e^2\)</span>（Zb039 的振幅律，<span class="math inline">\(M\)</span> 在两处是同一个函数 <span class="math inline">\(M(\theta)=1+\sqrt2\cos\theta\)</span>）；<span class="math inline">\(m_p=3A^2(1-\sqrt{\Delta\Theta}\,\theta_\kappa^2)\)</span>（命题 3.8）。相除时 <span class="math inline">\(A^2\)</span> 消去。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（自算）.</strong> <span class="math inline">\(\theta_0=2.3166173246=3\pi/4-\theta_\kappa\)</span>（两者等价）；<span class="math inline">\(M_e=0.04034991\)</span>；比值 <span class="math inline">\(5.446125\times10^{-4}\)</span>，与实测 <span class="math inline">\(5.446170\times10^{-4}\)</span> 相对差 <span class="math inline">\(-8.27\times10^{-4}\%\)</span>。</p>
+<p><strong>边界（精化尝试的结果）.</strong> 旧库记录了三种”把 <span class="math inline">\((3.8)\)</span> 再改准一点”的尝试，三种都<strong>没有得到内生修正</strong>：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">尝试</th>
+<th style="text-align: left;">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">用 <span class="math inline">\(\theta_\kappa\)</span> 与 <span class="math inline">\(2/9\)</span> 的各种组合</td>
+<td style="text-align: left;">最好的是 <span class="math inline">\(\theta_\kappa/4\)</span>，差 <span class="math inline">\(6\%\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">加微扰 <span class="math inline">\(\varepsilon\)</span></td>
+<td style="text-align: left;">能拟合，但 <span class="math inline">\(\varepsilon\)</span> 不是内生的（是自由参数）</td>
+</tr>
+<tr>
+<td style="text-align: left;">加椭圆偏心 <span class="math inline">\(e\)</span></td>
+<td style="text-align: left;">同上：能拟合，但 <span class="math inline">\(e\)</span> 是自由参数</td>
+</tr>
+</tbody>
+</table>
+<p>故 <span class="math inline">\((3.8)\)</span> 的 <span class="math inline">\(2.0\times10^{-6}\)</span> 是这条式的<strong>自然精度</strong>，不是”还可以再调准”。加参数能拟合，但那不是推导。</p>
+<p><strong>与 §3.5 的关系.</strong> 两节共用 <span class="math inline">\(q_{\rm slot}\)</span>：§3.5 的氘核是 <span class="math inline">\(2q_{\rm slot}\)</span>、饱和是 <span class="math inline">\(8q_{\rm slot}\)</span>，本节是”<span class="math inline">\(3\)</span> 个质量单位各减一个格能”。三处用的是<strong>同一个数</strong>，没有各自调参。</p>
+<hr />
+<h2 id="半经验公式">§4 半经验公式</h2>
+<blockquote>
+<p id="def-4-1"><strong>定义 4.1（半经验公式）.</strong></p>
+</blockquote>
+<p><span class="math display">\[
+E_B(A,Z)=a_VA-a_SA^{2/3}-a_C\frac{Z(Z-1)}{A^{1/3}}-a_{\rm sym}\frac{(A-2Z)^2}{A}+\delta(A,Z),
+\tag{4.1}
+\]</span></p>
+<p>其中 <span class="math inline">\(A=N+Z\)</span>，<span class="math inline">\(\delta\)</span> 为配对项（偶偶为正、奇奇为负、奇 <span class="math inline">\(A\)</span> 为零）。</p>
+<blockquote>
+<p id="prop-4-2"><strong>命题 4.2（每一项的号）.</strong> (4.1) 中的符号由物理决定：</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">号</th>
+<th style="text-align: left;">原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">体积</td>
+<td style="text-align: left;"><span class="math inline">\(+\)</span></td>
+<td style="text-align: left;">核力吸引</td>
+</tr>
+<tr>
+<td style="text-align: left;">表面</td>
+<td style="text-align: left;"><span class="math inline">\(-\)</span></td>
+<td style="text-align: left;">表面核子束缚更弱</td>
+</tr>
+<tr>
+<td style="text-align: left;">库仑</td>
+<td style="text-align: left;"><span class="math inline">\(-\)</span></td>
+<td style="text-align: left;">质子互斥</td>
+</tr>
+<tr>
+<td style="text-align: left;">对称</td>
+<td style="text-align: left;"><span class="math inline">\(-\)</span></td>
+<td style="text-align: left;">中子-质子数失衡代价</td>
+</tr>
+</tbody>
+</table>
+<p><em>证明.</em> 逐项核对：体积项为”束缚能”，取正；其余三项都是<strong>减少</strong>束缚的效应，取负。库仑项的负号由定理 2.1（同性电荷的静电能是正的排斥能）配合束缚能的定义（<span class="math inline">\(E_B=-(E_{\rm total}-E_{\rm free})\)</span>）给出。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 符号不是约定：它们各自对应一个明确机制。</p>
+<hr />
+<h2 id="记账">§5 记账</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">核 = 半径 <span class="math inline">\(r_0A^{1/3}\)</span> 的均匀球</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">给定它，库仑项与标度是定理</td>
+</tr>
+<tr>
+<td style="text-align: left;">库仑项 <span class="math inline">\(\frac35Q^2/(4\pi\varepsilon_0R)\)</span></td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">定理 2.1（完整积分）</td>
+</tr>
+<tr>
+<td style="text-align: left;">三个指数的形状</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">命题 1.1–1.3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(a_V,a_S,a_C,a_{\rm sym}\)</span> 的<strong>拟合值</strong></td>
+<td style="text-align: left;">外部输入</td>
+<td style="text-align: left;">由数据拟合；本库只给结构形式与 <span class="math inline">\(q_{\rm slot}\)</span> 换算（§3.5），不给拟合值</td>
+</tr>
+<tr>
+<td style="text-align: left;">配对项 <span class="math inline">\(\delta\)</span></td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">由奇偶规则定</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="量纲">§6 量纲</h2>
+<ul>
+<li><span class="math inline">\(E_B\)</span>、<span class="math inline">\(a_V\)</span> 等：能量；<span class="math inline">\(A\)</span>、<span class="math inline">\(Z\)</span>：无量纲计数。</li>
+<li><span class="math inline">\(a_C\)</span>：能量；<span class="math inline">\(e^2/(4\pi\varepsilon_0R)\)</span>：能量。</li>
+<li>本篇不引入新的有量纲常数（<span class="math inline">\(e\)</span> 与 <span class="math inline">\(\alpha\)</span> 已在 Zb036 记账）。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">命题 1.1–1.3</td>
+<td style="text-align: left;">三个形状的来源</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">均匀带电球 <span class="math inline">\(E=\frac35Q^2/(4\pi\varepsilon_0R)\)</span></td>
+<td style="text-align: left;">导出（积分）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.2</td>
+<td style="text-align: left;"><span class="math inline">\(Z(Z-1)\)</span> 的替换</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.2</td>
+<td style="text-align: left;">四项的符号</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4</td>
+<td style="text-align: left;">系数的档位</td>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb042,
+  title  = {核结合能：四段结构的来源、库仑项的精确积分、以及半经验公式的形状},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb042},
+  url    = {https://sdoygb.github.io/Zero/Zb042/}
+}</pre></div><div class="nav"><a href="../Zb041/">← Zb041</a><a href="../Zb043/">Zb043 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

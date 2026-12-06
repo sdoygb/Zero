@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc051 · 分子链的扩展：H$_2$、H$_2$O、NH$_3$ 的 FCI 与 CH$_4$ 的 RHF（STO-3G）</title>
+<meta name="description" content="分子链的扩展：H$_2$、H$_2$O、NH$_3$ 的 FCI 与 CH$_4$ 的 RHF（STO-3G）">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc051 · 分子链的扩展：H$_2$、H$_2$O、NH$_3$ 的 FCI 与 CH$_4$ 的 RHF（STO-3G）</h1><hr />
+<h2 id="结论三条">§0 结论（三条）</h2>
+<ol type="1">
+<li><strong>引擎扩到 C/N/F</strong>：STO-3G 的 <span class="math inline">\(1s/2s/2p\)</span> 三套收缩（C、N、O、F）接进同一框架；判据是 NH<span class="math inline">\(_3\)</span> 与 CH<span class="math inline">\(_4\)</span>。</li>
+<li><strong>NH<span class="math inline">\(_3\)</span> 全链通过</strong>（3136 维）：RHF <span class="math inline">\(-55.45390193\)</span>（对照 <span class="math inline">\(-55.45390194\)</span>，差 <span class="math inline">\(10^{-8}\)</span>）、FCI <span class="math inline">\(-55.51878743\)</span>（对照 <span class="math inline">\(-55.51878745\)</span>，差 <span class="math inline">\(2\times10^{-8}\)</span>）。</li>
+<li><strong>CH<span class="math inline">\(_4\)</span> 的 RHF 通过</strong>（9 基函数）：<span class="math inline">\(-39.72671669\)</span>（对照同值，差 <span class="math inline">\(&lt;10^{-8}\)</span>）；FCI 维度 <span class="math inline">\(15876\)</span>，稠密矩阵 <span class="math inline">\(\sim2\)</span> GB，本篇只报 RHF。</li>
+</ol>
+<hr />
+<h2 id="引擎的扩展">§1 引擎的扩展</h2>
+<p>Zc050 的引擎结构不变（<span class="math inline">\(p\)</span> 型＝<span class="math inline">\((1/\sqrt a)\partial/\partial A\)</span> 作用于 <span class="math inline">\(s\)</span> 型；sympy 生成；<span class="math inline">\(F_0^{(n)}=(-1)^nF_n\)</span>），只需加三套基组数据：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">原子</th>
+<th style="text-align: left;"><span class="math inline">\(1s\)</span> 指数</th>
+<th style="text-align: left;"><span class="math inline">\(2s/2p\)</span> 指数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;"><span class="math inline">\(71.6168370,\ 13.0450960,\ 3.5305122\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2.9412494,\ 0.6834831,\ 0.2222899\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">N</td>
+<td style="text-align: left;"><span class="math inline">\(99.1061690,\ 18.0523120,\ 4.8856602\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3.7804559,\ 0.8784966,\ 0.2857144\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;"><span class="math inline">\(166.6791300,\ 30.3608120,\ 8.2168207\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(6.4648032,\ 1.5022812,\ 0.4885885\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>收缩系数与 O 同（<span class="math inline">\(1s\)</span>：<span class="math inline">\(0.1543/0.5353/0.4446\)</span>；<span class="math inline">\(2s\)</span>：<span class="math inline">\(-0.1000/0.3995/0.7001\)</span>；<span class="math inline">\(2p\)</span>：<span class="math inline">\(0.1559/0.6077/0.3920\)</span>）。<span class="math inline">\(\mathbf{p}\)</span> 型仍是每原子三支（<span class="math inline">\(p_x,p_y,p_z\)</span>）。</p>
+<hr />
+<h2 id="判据链">§2 判据链</h2>
+<p><strong>表 1 · 整条链（STO-3G；能量 Ha）</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">分子</th>
+<th style="text-align: right;">基函数</th>
+<th style="text-align: right;">FCI 维度</th>
+<th style="text-align: right;">本引擎 RHF</th>
+<th style="text-align: right;">pyscf RHF</th>
+<th style="text-align: right;">差</th>
+<th style="text-align: right;">本引擎 FCI</th>
+<th style="text-align: right;">pyscf FCI</th>
+<th style="text-align: right;">差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;"><span class="math inline">\(-1.11675931\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.1168\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\times10^{-5}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.13728383\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.1373\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\times10^{-5}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">441</td>
+<td style="text-align: right;"><span class="math inline">\(-74.96294665\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-74.96294666\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10^{-8}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-75.01243741\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-75.01243743\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\times10^{-8}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">NH<span class="math inline">\(_3\)</span></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3136</td>
+<td style="text-align: right;"><span class="math inline">\(-55.45390193\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-55.45390194\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10^{-8}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-55.51878743\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-55.51878745\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\times10^{-8}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">CH<span class="math inline">\(_4\)</span></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">15876</td>
+<td style="text-align: right;"><span class="math inline">\(-39.72671669\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-39.72671669\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(&lt;10^{-8}\)</span></td>
+<td style="text-align: right;">—（未跑）</td>
+<td style="text-align: right;"><span class="math inline">\(-39.80599489\)</span></td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<p>H<span class="math inline">\(_2\)</span> 的 <span class="math inline">\(10^{-5}\)</span> 是对照值只有 5 位的舍入；H<span class="math inline">\(_2\)</span>O／NH<span class="math inline">\(_3\)</span>／CH<span class="math inline">\(_4\)</span> 的差都在 <span class="math inline">\(10^{-8}\)</span>。</p>
+<p><strong>读法</strong>：从 4 维到 3136 维（<span class="math inline">\(\times784\)</span>），引擎的误差没有变——误差由数值表示（lambdify 的浮点）而非公式；所以”规模”这一轴是通的。</p>
+<hr />
+<h2 id="记账ci">§3 记账（C／I）</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">STO-3G、几何</td>
+<td style="text-align: left;"><strong>I／初值·边界</strong></td>
+<td style="text-align: left;">结构选择与核坐标</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(s\)</span> 型闭式、<span class="math inline">\(F_n\)</span>、<span class="math inline">\(p\)</span> 型恒等式</td>
+<td style="text-align: left;"><strong>导出／定理</strong></td>
+<td style="text-align: left;">Zc050 §1</td>
+</tr>
+<tr>
+<td style="text-align: left;">sympy 生成</td>
+<td style="text-align: left;"><strong>工具（表外）</strong></td>
+<td style="text-align: left;">不是本库定理</td>
+</tr>
+<tr>
+<td style="text-align: left;">pyscf 参考</td>
+<td style="text-align: left;"><strong>外部判据</strong></td>
+<td style="text-align: left;">不进本库定理</td>
+</tr>
+<tr>
+<td style="text-align: left;">CH<span class="math inline">\(_4\)</span> 的 FCI</td>
+<td style="text-align: left;"><strong>开放（背靠 Zc047 定理 5.2 的残差判据）</strong></td>
+<td style="text-align: left;">稠密 <span class="math inline">\(15876^2\)</span> 项（<span class="math inline">\(\sim2\)</span> GB）；稀疏/Lanczos 未实现</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§4 边界</h2>
+<ol type="1">
+<li><strong>基组只到 STO-3G（<span class="math inline">\(s/p\)</span>）</strong>：<span class="math inline">\(d\)</span> 极化（6-31G* 等）未覆盖；<span class="math inline">\(d\)</span> 型同框架（二阶导），但未跑判据。</li>
+<li><strong>CH<span class="math inline">\(_4\)</span> 的 FCI 未跑</strong>：<span class="math inline">\(15876\)</span> 维稠密矩阵 <span class="math inline">\(\sim2\)</span> GB；要过这条线需稀疏/Lanczos（本库的 WCI 可作方向，见 Zc047）。</li>
+<li><strong>几何是平衡结构</strong>：<span class="math inline">\(R\)</span> 是初值·边界；没有扫描势能面。</li>
+<li><strong>“更大分子”的上限</strong>：本引擎的积分成本 <span class="math inline">\(\propto\)</span> 基函数<span class="math inline">\(^4\times\)</span>primitive<span class="math inline">\(^4\)</span>；CH<span class="math inline">\(_4\)</span> 的积分已 <span class="math inline">\(6.5\)</span> 分钟量级，再大需要稀疏化或解析递推（判据见 §2 表 1）。</li>
+</ol>
+<hr />
+<h2 id="复跑">§5 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero261114</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/p_sym.py</span></code></pre></div>
+<p><strong>核对数</strong>（<code>data/p_sym.json</code>；pyscf 参考 <code>data/pyscf_ref_{nh3,ch4}.npz</code>）：</p>
+<ul>
+<li>NH<span class="math inline">\(_3\)</span>：<span class="math inline">\(8\)</span> 基函数、<span class="math inline">\(3136\)</span> 维，RHF <span class="math inline">\(-55.45390193\)</span>、FCI <span class="math inline">\(-55.51878743\)</span>。</li>
+<li>CH<span class="math inline">\(_4\)</span>：<span class="math inline">\(9\)</span> 基函数，RHF <span class="math inline">\(-39.72671669\)</span>（FCI 未跑）。</li>
+<li>H<span class="math inline">\(_2\)</span>O 的积分逐元：<span class="math inline">\(S\,4.9\times10^{-8}\)</span>、<span class="math inline">\(h\,6.2\times10^{-7}\)</span>、eri <span class="math inline">\(1.6\times10^{-7}\)</span>。</li>
+</ul>
+<p><strong>一句话</strong>：<strong>同一个解析导数引擎，加三套 STO-3G 数据，就把 H<span class="math inline">\(_2\)</span>（4 维）→ H<span class="math inline">\(_2\)</span>O（441）→ NH<span class="math inline">\(_3\)</span>（3136）的 RHF/FCI 做到与 pyscf 差 <span class="math inline">\(10^{-8}\)</span>；CH<span class="math inline">\(_4\)</span>（15876）的 RHF 也过，FCI 卡在稠密成本——规模轴是通的，下一道门是稀疏。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc051,
+  title  = {分子链的扩展：H$_2$、H$_2$O、NH$_3$ 的 FCI 与 CH$_4$ 的 RHF（STO-3G）},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc051},
+  url    = {https://sdoygb.github.io/Zero/Zc051/}
+}</pre></div><div class="nav"><a href="../Zc050/">← Zc050</a><a href="../Zc052/">Zc052 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

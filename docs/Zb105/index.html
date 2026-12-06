@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb105 · 量子力学的因果网络：反链上的 Born、链上的通道、类空对的交换</title>
+<meta name="description" content="量子力学的因果网络：反链上的 Born、链上的通道、类空对的交换">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb105 · 量子力学的因果网络：反链上的 Born、链上的通道、类空对的交换</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb003（层表与词）、Zb018（量子运动学与 Born 比值）、Zb021（测量、无信号）、Zb022（复合与纠缠）、Zb028（纤维与局域代数）、Zb071（因果偏序）、Zb084（因果集合的归属）、Zb104（1+1 维锥序）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb105_causal_network_qm.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb105_causal_network_qm.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-23</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把量子力学的运动学放到<strong>因果网络</strong>上：网络的事件集带因果偏序（Zb071 定义 1.2、Zb084 定理 2.2），每个事件带一个局域纤维与局域代数（Zb028 定义 1.1）。在此之上，三条结构各归其位：<strong>反链给 Born 权重，链给 CPTP 通道，类空对给”没有通道”的地址</strong>。<strong>交换子本身属于张量积结构，不属于因果序</strong>：在”每事件一个因子”的模型里，任意两个不同事件都交换；类空对的特殊性在数据分配（只给链配通道），不在交换子。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{反链}:\ \text{Born 权重是反链上的概率测度（定理 2.1）};\\
+&amp;\textbf{链}:\ \text{链上的量子数据是 CPTP 映射的复合（命题 4.2）};\\
+&amp;\textbf{类空对}:\ \text{张量积模型里所有不同事件交换；类空的特权是「没有配通道」，故无信号（定理 3.1）};\\
+&amp;\textbf{纠缠}:\ \text{纠缠是任何张量割的代数性质；类空割的特殊性在无信号（命题 5.1）}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>反链 Born（定理 2.1）</strong>：反链上的局域代数互为张量因子；态在张量积上给 Born 权重 <span class="math inline">\(p_k=\operatorname{tr}(\rho P_k)\)</span>，非负、归一、对正交分解可加（Zb018 定理 2.2）。</li>
+<li><strong>交换与无信号（定理 3.1）</strong>：在定义 1.1 的张量积模型中，任意 <span class="math inline">\(e\ne f\)</span> 都有 <span class="math inline">\([\mathcal A_e,\mathcal A_f]=0\)</span>（Zb028 定理 3.1）；一侧操作不改另一侧边缘统计（Zb021 定理 2.2）。类空对的特殊性不在交换子，而在<strong>数据分配</strong>：定义 1.3(b) 只给链配通道，故类空对没有通道、没有信号。</li>
+<li><strong>链通道（命题 4.2）</strong>：链上的量子数据是 CPTP 映射的复合；复合保迹、Choi 矩阵半正定、结合律成立。</li>
+<li><strong>纠缠的类空定位（命题 5.1）</strong>：Schmidt 分解与 CHSH 两条界（Zb022 定理 1.2、4.1、4.2）是张量积代数的性质；任何二分都有 Schmidt 分解，类空割的特殊性在于它同时满足无信号，故 CHSH 的两条界在那里有操作意义。因果序本身不约束 Schmidt 秩。</li>
+</ol>
+<p><strong>一句话</strong>：<strong>因果网络不是量子力学的替代品，而是它的”哪里”：反链是 Born 的地址，链是通道的地址，类空对是”没有通道”的地址；交换子本身属于张量积结构，不属于因果序。</strong></p>
+<hr />
+<h2 id="因果网络与量子数据">§1 因果网络与量子数据</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（因果网络）.</strong> 因果网络是三元组 <span class="math display">\[
+\mathcal N=(E,\prec,\{\mathcal A_e\}_{e\in E}),
+\tag{1.1}
+\]</span> 其中 <span class="math inline">\((E,\prec)\)</span> 是严格偏序集（Zb071 定义 1.2、Zb084 定理 2.2），<span class="math inline">\(\mathcal A_e=M_{d_e}(\mathbb C)\)</span> 是事件 <span class="math inline">\(e\)</span> 的局域代数（Zb028 定义 1.1）。 对 <span class="math inline">\(e\ne f\)</span>：<span class="math inline">\(e\prec f\)</span> 或 <span class="math inline">\(f\prec e\)</span> 称<strong>可比</strong>（在 Zb104 的 <span class="math inline">\(\mathrm S_1\)</span> 上再按锥细分为类时/零），二者都不成立称<strong>类空</strong>。</p>
+</blockquote>
+<blockquote>
+<p id="def-1-2"><strong>定义 1.2（反链与链）.</strong> 子集 <span class="math inline">\(A\subseteq E\)</span> 是<strong>反链</strong>，若任意两个不同元素不可比；是<strong>链</strong>，若任意两个元素可比。</p>
+</blockquote>
+<blockquote>
+<p id="def-1-3"><strong>定义 1.3（量子数据）.</strong> 网络上的量子数据由两样组成： <strong>(a)</strong> 每个反链 <span class="math inline">\(A\)</span> 上的一个态 <span class="math inline">\(\rho_A\in\bigotimes_{e\in A}\mathcal A_e\)</span>（Zb028 定理 1.2 的张量积）； <strong>(b)</strong> 每条链 <span class="math inline">\(e_0\prec e_1\prec\cdots\prec e_n\)</span> 上的一族 CPTP 映射 <span class="math inline">\(\Phi_{e_i\to e_{i+1}}\)</span>。 这里的”态”与”通道”是<strong>两套数据</strong>，不是一套：反链上是态，链上是映射。<strong>两套数据之间不设粘合条件</strong>（本篇不做过程矩阵）；这是读法（I），不是从 <span class="math inline">\(\prec\)</span> 导出的定理。</p>
+</blockquote>
+<p><strong>记账.</strong> <span class="math inline">\((E,\prec)\)</span> 来自舞台与步指标（Zb071 §1）；<span class="math inline">\(\mathcal A_e\)</span> 的纤维与张量积是结构选择（I）（Zb028 摘要）；“反链上取态、链上取通道”是本篇的<strong>读法</strong>，它把 Zb018／Zb021／Zb028 的现有对象放到同一个网络上。</p>
+<blockquote>
+<p id="prop-1-4"><strong>命题 1.4（反链与链的互斥）.</strong> 若 <span class="math inline">\(A\)</span> 既是反链又是链，则 <span class="math inline">\(|A|\le1\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 若 <span class="math inline">\(|A|\ge2\)</span>，取 <span class="math inline">\(e\ne f\in A\)</span>：<span class="math inline">\(A\)</span> 是链给 <span class="math inline">\(e\prec f\)</span> 或 <span class="math inline">\(f\prec e\)</span>；<span class="math inline">\(A\)</span> 是反链给二者都不成立，矛盾。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这条小命题是整篇的骨架：<strong>“同时”与”先后”在网络上互斥</strong>。Born 需要”同时”（反链），通道需要”先后”（链）。把两者混在一张切片上，就会把”测量”读成”同时读出所有中间态”。</p>
+<hr />
+<h2 id="反链上的-born">§2 反链上的 Born</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（反链 Born）.</strong> 设 <span class="math inline">\(A\)</span> 是有限反链，<span class="math inline">\(\rho_A\)</span> 是 <span class="math inline">\(\bigotimes_{e\in A}\mathcal A_e\)</span> 上的态，<span class="math inline">\(\{P_k\}\)</span> 是 <span class="math inline">\(\bigotimes_{e\in A}\mathcal A_e\)</span> 的正交投影分解。则 <span class="math display">\[
+p_k=\operatorname{tr}(\rho_A P_k)
+\tag{2.1}
+\]</span> 非负、<span class="math inline">\(\sum_kp_k=1\)</span>，且对正交分解可加。</p>
+</blockquote>
+<p><em>证明.</em> 反链上不同事件的局域代数互为张量因子：由 Zb028 定理 2.2，<span class="math inline">\(\bigotimes_{e\in A}\mathcal A_e\)</span> 同构于全矩阵代数；由 Zb028 定理 3.1，不同事件的算子交换，故张量积结构良定义。<span class="math inline">\(P_k\ge0\)</span>、<span class="math inline">\(\sum_kP_k=I\)</span> 给 <span class="math inline">\(p_k\ge0\)</span>、<span class="math inline">\(\sum_kp_k=\operatorname{tr}\rho_A=1\)</span>；正交分解的可加性由迹的线性给出。这正是 Zb018 定理 2.2 的 Born 比值。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 定理 2.1 没有新增概率公设：非负、归一、可加是<strong>迹的三条性质</strong>，不是三条假设（Zb018 摘要的记账）。因果网络只提供一件事：<strong>反链是这些迹可以同时写的地址</strong>。</p>
+<blockquote>
+<p id="prop-2-2"><strong>命题 2.2（链上的数据选通道，不选联合态）.</strong> 设 <span class="math inline">\(C=e_0\prec e_1\prec\cdots\prec e_n\)</span> 是长度 <span class="math inline">\(\ge2\)</span> 的链。网络在 <span class="math inline">\(C\)</span> 上的量子数据是 CPTP 映射的复合（定义 1.3(b)），不是 <span class="math inline">\(\bigotimes_{e\in C}\mathcal A_e\)</span> 上的一个态。</p>
+</blockquote>
+<p><em>证明.</em> 这不是”链上不能写联合态”——链是全序，随机过程本来就有联合分布，<span class="math inline">\(\bigotimes_{e\in C}\mathcal A_e\)</span> 上的态完全可以定义。区别在<strong>数据类型</strong>：一个联合态只给”各时刻的联合统计”，不唯一决定相邻事件之间的 CPTP 映射；反过来，通道复合给的是转移概率，不是联合分布。要同时保留两者，必须额外加时间标签／过程矩阵；那已超出定义 1.3 的”反链态＋链通道”两套数据。故”链上取通道”是读法（I），不是从互斥性推出的定理。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这不是说”链上没有概率”；链上有<strong>转移概率</strong>（通道的矩阵元），也可以写联合分布，但联合分布不是这套数据的定义对象。Born 的地址是反链，转移的地址是链。把两者分开，“为什么中间态不能被同时读出”属于测量相容性（§6 边界），不是命题 1.4 的直接后果。</p>
+<hr />
+<h2 id="交换无信号与类空的特权">§3 交换、无信号与类空的特权</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（交换与无信号：模型内的准确范围）.</strong> 在定义 1.1 的张量积模型中： <strong>(a)</strong> 对任意 <span class="math inline">\(e\ne f\)</span>（不必类空），<span class="math inline">\([\mathcal A_e,\mathcal A_f]=0\)</span>； <strong>(b)</strong> 对任意二分 <span class="math inline">\((e\mid f)\)</span>，<span class="math inline">\(e\)</span> 侧的操作不改变 <span class="math inline">\(f\)</span> 侧的边缘统计； <strong>(c)</strong> 类空对的特殊性在<strong>数据分配</strong>：定义 1.3(b) 只给链配通道，故不可比对没有通道，因而没有信号。这是建模选择（I），不是从 <span class="math inline">\(\prec\)</span> 导出的定理。</p>
+</blockquote>
+<p><em>证明.</em> <strong>(a)</strong> Zb028 定理 3.1 对”不同点”成立，不要求类空；定义 1.1 的张量积结构正是它的前提。<strong>(b)</strong> Zb021 定理 2.2 对任意二分成立，也不需要类空。<strong>(c)</strong> 定义 1.3(b) 的链只含可比对；<span class="math inline">\(e,f\)</span> 类空则不存在以二者为端点的链，故没有配通道；“没有通道”是数据定义的直接后果。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（网络版无信号）.</strong> Zb021 定理 2.2 的无信号是<strong>代数事实</strong>，不需要因果性；本定理把它接到因果网络上：<strong>类空 = 没有链 = 没有通道 = 没有信号</strong>。因果序在这里不是”信号传播的机制”，而是”哪些对之间根本没有通道”的判据。<strong>注意</strong>：交换子本身对所有不同事件成立；类空的特权只在 (c) 的数据分配，不在 (a)。</p>
+<blockquote>
+<p id="cor-3-2"><strong>推论 3.2（非交换性住在单个事件内部）.</strong> 每个 <span class="math inline">\(\mathcal A_e\)</span> 可以是非交换的（如 <span class="math inline">\(M_2(\mathbb C)\)</span>），但在全局张量积中，任意两个不同事件的像互相交换；故”非交换性”住在单个事件内部，不在事件对之间（类空对只是其中一档；交换性不是类空对的特权）。</p>
+</blockquote>
+<p><em>证明.</em> 由定理 3.1(a)，<span class="math inline">\([\mathcal A_e,\mathcal A_f]=0\)</span>；而单个 <span class="math inline">\(\mathcal A_e=M_2\)</span> 本身非交换。张量积 <span class="math inline">\(M_2\otimes M_2\)</span> 非交换，但两个因子的像交换。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>记账.</strong> 定理 3.1(a) 的”交换”来自张量积结构（I），对所有不同事件成立；定理 3.1(b) 的”无信号”来自 Zb021 定理 2.2（定理），对任意二分成立；定理 3.1(c) 的”类空没有通道”来自定义 1.3(b)（读法／I）。三者不是同一条：交换是运动学，无信号是读数层的结论，类空的特权是数据分配。</p>
+<hr />
+<h2 id="链上的通道">§4 链上的通道</h2>
+<blockquote>
+<p id="def-4-1"><strong>定义 4.1（链通道）.</strong> 对链 <span class="math inline">\(e_0\prec e_1\prec\cdots\prec e_n\)</span>，网络数据给一族 CPTP 映射 <span class="math display">\[
+\Phi_{e_i\to e_{i+1}}:\mathcal A_{e_i}\to\mathcal A_{e_{i+1}},
+\tag{4.1}
+\]</span> 复合记为 <span class="math inline">\(\Phi_{e_0\to e_n}:=\Phi_{e_{n-1}\to e_n}\circ\cdots\circ\Phi_{e_0\to e_1}\)</span>。</p>
+</blockquote>
+<blockquote>
+<p id="prop-4-2"><strong>命题 4.2（链通道是 CPTP）.</strong> 复合 <span class="math inline">\(\Phi_{e_0\to e_n}\)</span> 是 CPTP；Choi 矩阵半正定；复合满足结合律。</p>
+</blockquote>
+<p><em>证明.</em> CPTP 映射的复合仍 CPTP（Stinespring／Kraus 的封闭性）；Choi 矩阵的半正定性由每个因子的半正定性与复合的对应关系给出；结合律是映射复合的结合律。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 Q4）.</strong> 取去极化通道（<span class="math inline">\(p=0.2\)</span>）的 Kraus 表示：保迹误差 <span class="math inline">\(1.57\times10^{-16}\)</span>，Choi 最小本征值 <span class="math inline">\(0.1333&gt;0\)</span>，CP 与 TP 都通过。</p>
+<p><strong>读法.</strong> 链上的量子数据不是”一串态”，而是”一串映射”：每个事件只给局部代数，事件之间给通道。Zb021 的效应族是通道的一端，Naimark 膨胀（Zb021 定理 1.4）把 POVM 写成投影；因果网络只负责<strong>排列这些映射的顺序</strong>。</p>
+<hr />
+<h2 id="纠缠的类空定位">§5 纠缠的类空定位</h2>
+<blockquote>
+<p id="prop-5-1"><strong>命题 5.1（纠缠在类空割上的操作定位）.</strong> 设 <span class="math inline">\(A=A_1\sqcup A_2\)</span> 是一个反链割（<span class="math inline">\(A_1,A_2\)</span> 各自是反链，且 <span class="math inline">\(A_1\)</span> 的每个元素与 <span class="math inline">\(A_2\)</span> 的每个元素类空）。则： <strong>(a)</strong> 张量积分解 <span class="math inline">\(\mathcal H_A=\mathcal H_{A_1}\otimes\mathcal H_{A_2}\)</span> 良定义（Zb028 定理 1.2）； <strong>(b)</strong> 任意纯态有 Schmidt 分解（Zb022 定理 1.2）； <strong>(c)</strong> CHSH 的两条界 <span class="math inline">\(2\)</span> 与 <span class="math inline">\(2\sqrt2\)</span> 成立（Zb022 定理 4.1、4.2）。 <strong>范围</strong>：Schmidt 分解对任何张量二分都成立（包括早晚二分）；类空割的特殊性不在”存在纠缠”，而在它同时满足无信号，故 CHSH 的两条界在这里有操作意义。</p>
+</blockquote>
+<p><em>证明.</em> <strong>(a)</strong> 由 Zb028 定理 1.2 的张量积分解与定理 3.1 的交换性。<strong>(b)</strong> Schmidt 分解是张量积的线性代数事实（Zb022 定理 1.2），不依赖类空。<strong>(c)</strong> 两条界是 Zb022 定理 4.1、4.2 的直接引用；无信号保证”一侧的操作不改另一侧边缘”，这是 CHSH 推理的前提。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 因果序本身<strong>不约束</strong> Schmidt 秩：给定网络，<span class="math inline">\(A_1\)</span> 与 <span class="math inline">\(A_2\)</span> 之间的态可以是乘积态、也可以是最大纠缠态；序只规定”这个割是类空的”。因此”纠缠”不是序的性质，而是<strong>张量积代数的性质</strong>；类空割给的是操作场景（无信号＋局域测量），不是 Schmidt 分解的存在条件。这解释了为什么 Bell violation 与因果序不冲突：类空对没有通道，但可以有代数关联。</p>
+<blockquote>
+<p id="cor-5-2"><strong>推论 5.2（链上不定义”类空割意义下的两体纠缠”）.</strong> 若 <span class="math inline">\(e\prec f\)</span>，则 <span class="math inline">\(e,f\)</span> 不在同一个反链割的两侧；它们的因子当然可以做 Schmidt 分解，但把”链上关联”读成”类空割上的 Bell 纠缠”没有操作地址（没有无信号前提）。</p>
+</blockquote>
+<p><em>证明.</em> 若 <span class="math inline">\(e\prec f\)</span>，它们不能同时属于一个反链（命题 1.4）；类空割要求两侧元素两两类空（命题 5.1 的前提），故链上两点不满足。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="测量-链-记录">§6 测量 = 链 ＋ 记录</h2>
+<blockquote>
+<p id="def-6-1"><strong>定义 6.1（测量链）.</strong> 一次测量读作一条链 <span class="math display">\[
+e_{\rm prep}\prec e_{\rm meas}\prec e_{\rm rec},
+\tag{6.1}
+\]</span> 其中 <span class="math inline">\(e_{\rm prep}\)</span> 是制备、<span class="math inline">\(e_{\rm meas}\)</span> 是测量事件、<span class="math inline">\(e_{\rm rec}\)</span> 是记录事件。记录是闭合事件的计数（Zb074 定义 1.1、Zb084 命题 4.3）。</p>
+</blockquote>
+<blockquote>
+<p id="prop-6-2"><strong>命题 6.2（Born 权重是反链权重）.</strong> 在测量链中，结局 <span class="math inline">\(k\)</span> 的 Born 权重 <span class="math inline">\(p_k\)</span> 是<strong>结局反链</strong> <span class="math inline">\(A_{\rm out}\)</span> 上的权重；记录 <span class="math inline">\(e_{\rm rec}\)</span> 是链的终点，不是反链上的一个额外事件。</p>
+</blockquote>
+<p><em>证明.</em> 结局 <span class="math inline">\(k\)</span> 对应一个正交投影 <span class="math inline">\(P_k\)</span>（Zb021 定理 1.2 的效应族可取投影）；<span class="math inline">\(p_k=\operatorname{tr}(\rho P_k)\)</span> 是定理 2.1 的反链 Born。记录 <span class="math inline">\(e_{\rm rec}\)</span> 由闭合计数写入（Zb074 定义 1.1），它在链上位于测量之后；把它当成反链上的”另一个结局”会把记录与结局混为一谈。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这条把”测量”拆成两件可分开的事：<strong>结局的权重在反链上，记录的写入在链上</strong>。Zb021 给了效应与无信号，Zb074／Zb084 给了记录；因果网络给的是两者的<strong>位置</strong>。坍缩／结果选择不在本篇的对象里——网络只排顺序，不选结果。</p>
+<p><strong>机器核验（判据 Q1–Q3）.</strong> 反链上两个局域算子的对易子范数 <span class="math inline">\(1.57\times10^{-16}\)</span>；一侧幺正操作后另一侧约化态的迹距离 <span class="math inline">\(1.15\times10^{-16}\)</span>；Bell 态的两个 Born 权重各 <span class="math inline">\(0.5\)</span>、和 <span class="math inline">\(1\)</span>。</p>
+<hr />
+<h2 id="与-zb104-及因果骨架的连接">§7 与 Zb104 及因果骨架的连接</h2>
+<p>Zb104 的 1+1 维锥序是因果网络的一个具体实现：事件 <span class="math inline">\((x,t)\)</span>、<span class="math inline">\(\prec\)</span> 由光锥给、局域纤维取 <span class="math inline">\(\mathbb C^2\)</span>。本篇只用<strong>序</strong>（可比/不可比）；Zb104 的锥只用于把可比对细分为类时/零，<span class="math inline">\(c\)</span>、格距、支撑锥的定量读数在这里都不进入。故本篇的结论对任何严格偏序集成立，不依赖 1+1 维或平直性。</p>
+<p><strong>读法.</strong> 因果网络是比”时空度规”更薄的一层：它只记”谁在谁之后”。量子力学的地址（反链／链／类空对）只需要这一层；度规的共形类由 Zb104 的序给，尺度（计数）是更上面的几何层。</p>
+<hr />
+<h2 id="机器核验">§8 机器核验</h2>
+<p><strong>脚本与数据</strong>：<code>ZeroGPU/src/zb105_causal_network_qm.py</code>；<code>ZeroGPU/results/zb105_causal_network_qm.json</code>。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判据</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">读数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Q1 张量积交换</td>
+<td style="text-align: left;">两个随机 Hermitian 的对易子范数</td>
+<td style="text-align: left;"><span class="math inline">\(1.57\times10^{-16}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Q2 无信号（两因子）</td>
+<td style="text-align: left;">Bell 态一侧幺正后另一侧约化态的迹距离</td>
+<td style="text-align: left;"><span class="math inline">\(1.15\times10^{-16}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Q3 反链 Born</td>
+<td style="text-align: left;">Bell 态在 <span class="math inline">\(P_0,P_1\)</span> 上的权重</td>
+<td style="text-align: left;"><span class="math inline">\(0.5,0.5\)</span>；和 <span class="math inline">\(1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Q4 链通道</td>
+<td style="text-align: left;">去极化通道的保迹误差／Choi 最小本征值</td>
+<td style="text-align: left;"><span class="math inline">\(1.57\times10^{-16}\)</span>／<span class="math inline">\(0.1333&gt;0\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>独立复核.</strong> Q1 与 Q2 是两条独立路径：Q1 用算子对易子，Q2 用偏迹与迹距离；Q3 用迹公式，Q4 用 Choi 矩阵。四条判据不共享中间结论。<strong>范围</strong>：四条判据核验的是代数侧恒等式（张量积、偏迹、迹公式、Choi 矩阵）；网络层的断言（反链／链／类空的定位）由定义 1.1–1.3 与定理 2.1／3.1／4.2 承担，不由这四条判据承担。</p>
+<hr />
+<h2 id="记账与量纲">§9 记账与量纲</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">因果偏序 <span class="math inline">\((E,\prec)\)</span></td>
+<td style="text-align: left;">舞台／结构选择（I）</td>
+<td style="text-align: left;">Zb071 定义 1.2；Zb084 定理 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">局域纤维与张量积</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb028 定义 1.1、摘要</td>
+</tr>
+<tr>
+<td style="text-align: left;">反链上取态、链上取通道</td>
+<td style="text-align: left;">读法</td>
+<td style="text-align: left;">本篇定义 1.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">反链 Born</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">定理 2.1；Zb018 定理 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">链上数据选通道</td>
+<td style="text-align: left;">读法（I）＋定义</td>
+<td style="text-align: left;">命题 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">任意两点交换</td>
+<td style="text-align: left;">定理（张量积 I）</td>
+<td style="text-align: left;">定理 3.1(a)；Zb028 定理 3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">无信号（任意二分）</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">定理 3.1(b)；Zb021 定理 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">类空没有通道</td>
+<td style="text-align: left;">读法（I）</td>
+<td style="text-align: left;">定理 3.1(c)；定义 1.3(b)</td>
+</tr>
+<tr>
+<td style="text-align: left;">链通道 CPTP</td>
+<td style="text-align: left;">定理（标准）</td>
+<td style="text-align: left;">命题 4.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">纠缠的操作定位</td>
+<td style="text-align: left;">定理（代数）＋读法</td>
+<td style="text-align: left;">命题 5.1；Zb022 定理 1.2、4.1、4.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">测量链与记录</td>
+<td style="text-align: left;">构造／读法</td>
+<td style="text-align: left;">定义 6.1、命题 6.2；Zb074、Zb084</td>
+</tr>
+<tr>
+<td style="text-align: left;">坍缩／结果选择</td>
+<td style="text-align: left;">不在本篇对象里</td>
+<td style="text-align: left;">§6 边界</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> 全部是概率、维数、计数，无量纲；本篇不引入有量纲常数。</p>
+<hr />
+<h2 id="边界">§10 边界</h2>
+<ol type="1">
+<li><strong>态空间与张量积是结构选择（I）</strong>：Zb028 把”每点一个纤维、全局张量积”登记为 I；本篇不把它写成从因果序导出的定理。</li>
+<li><strong>Born 比值不在本篇重推</strong>：<span class="math inline">\(p_k=\operatorname{tr}(\rho P_k)\)</span> 是 Zb018 定理 2.2 的结论；本篇只把它定位到反链上。</li>
+<li><strong>测量问题不在本篇对象里</strong>：本篇给制备—测量—记录的<strong>位置</strong>，不给结果选择／坍缩的机制；Zb021 的效应族与 Naimark 膨胀也不选择结果。</li>
+<li><strong>因果网络只用序（可比/不可比）</strong>：Zb104 的锥只用于把可比对细分为类时/零，<span class="math inline">\(c\)</span>、格距不进入；把网络换成任意严格偏序，结论不变。</li>
+<li><strong>CHSH／Schmidt 是 Zb022 的结果</strong>：本篇只把它们重新定位到类空割，不重算两条界。</li>
+<li><strong>链通道的 CPTP 性是标准结论</strong>：Stinespring／Kraus 是外部成熟框架；本篇的贡献是”链=通道”的排列，不是 CPTP 本身。</li>
+<li><strong>反链 Born 的”态”是输入</strong>：给定态，权重是定理；态从哪来（制备、初值）不在本篇。</li>
+<li><strong>张量积模型的范围.</strong> 定义 1.1 的全局张量积使所有不同事件交换，不只是类空对；若要把”类空交换”做成因果公理，需换成 AQFT 式代数网（类空交换作公理、链上给包含／通道），本篇不覆盖。</li>
+<li><strong>链上联合态可定义.</strong> 命题 2.2 选通道是读法；联合态在链上可定义，但它不决定相邻事件的 CPTP 映射，故不是这套数据的替代。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 1.1</td>
+<td style="text-align: left;">因果网络</td>
+<td style="text-align: left;">定义（构造）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定义 1.2</td>
+<td style="text-align: left;">反链／链</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定义 1.3</td>
+<td style="text-align: left;">量子数据：反链态、链通道</td>
+<td style="text-align: left;">读法</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 1.4</td>
+<td style="text-align: left;">反链∩链 <span class="math inline">\(\le1\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">反链 Born</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2；Zb018 定理 2.2；Zb028 定理 2.2／3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.2</td>
+<td style="text-align: left;">链上数据选通道，不选联合态</td>
+<td style="text-align: left;">读法（I）＋定义</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.1</td>
+<td style="text-align: left;">交换（所有不同事件）＋无信号（任意二分）＋类空无通道</td>
+<td style="text-align: left;">导出／读法</td>
+<td style="text-align: left;">§3；Zb028 定理 3.1；Zb021 定理 2.2；定义 1.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 3.2</td>
+<td style="text-align: left;">非交换性住在单个事件内部</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定义 4.1</td>
+<td style="text-align: left;">链通道</td>
+<td style="text-align: left;">定义（构造）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.2</td>
+<td style="text-align: left;">链通道 CPTP</td>
+<td style="text-align: left;">导出（标准）</td>
+<td style="text-align: left;">§4；判据 Q4</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 5.1</td>
+<td style="text-align: left;">纠缠的操作定位</td>
+<td style="text-align: left;">导出（代数）＋读法</td>
+<td style="text-align: left;">§5；Zb022 定理 1.2、4.1、4.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 5.2</td>
+<td style="text-align: left;">链上不定义类空割意义下的两体纠缠</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">定义 6.1</td>
+<td style="text-align: left;">测量链</td>
+<td style="text-align: left;">构造</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 6.2</td>
+<td style="text-align: left;">Born 权重是反链权重</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§6；Zb074、Zb084</td>
+</tr>
+<tr>
+<td style="text-align: left;">§8</td>
+<td style="text-align: left;">脚本、数据、独立复核</td>
+<td style="text-align: left;">机器检查</td>
+<td style="text-align: left;">§8</td>
+</tr>
+<tr>
+<td style="text-align: left;">§9</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;">§9</td>
+</tr>
+<tr>
+<td style="text-align: left;">§10</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;">§10</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb105,
+  title  = {量子力学的因果网络：反链上的 Born、链上的通道、类空对的交换},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb105},
+  url    = {https://sdoygb.github.io/Zero/Zb105/}
+}</pre></div><div class="nav"><a href="../Zb104/">← Zb104</a><a href="../Zb106/">Zb106 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

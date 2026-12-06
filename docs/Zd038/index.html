@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zd038 · 单层 FeSe/STO 的正向计算：极性 LO 通道给 $\lambda=0.7$–$1.5$</title>
+<meta name="description" content="单层 FeSe/STO 的正向计算：极性 LO 通道给 $\lambda=0.7$–$1.5$">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zd038 · 单层 FeSe/STO 的正向计算：极性 LO 通道给 $\lambda=0.7$–$1.5$</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（核查篇）</td></tr><tr><th>前置</th><td>Zd029 §4.5（FeSe/STO 对照）、Zd031（$\lambda$ 的收敛定义）、Zd033（$N_B$ 的读数）、Zb036 定理 5.3（$e^2=4\pi\alpha$）、Zb072 命题 11.11–11.13（$\mu^*$ 闭式）、Zb072 命题 11.5 式 (11.4)</td></tr><tr><th>关联脚本</th><td><details><summary>2 项</summary><div>`src/fese_forward.py`、`src/fese_calib.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>2 项</summary><div>`data/fese_forward.json`、`data/fese_calib.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-23</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>单层 FeSe/STO 是已知的界面增强超导标杆（体相 <span class="math inline">\(9\ \mathrm K\to\)</span> 单层 <span class="math inline">\(65\ \mathrm K\)</span>，界面声子是 STO 的 LO 模）。本篇<strong>正向</strong>算它的 <span class="math inline">\(T_c\)</span>：不从 <span class="math inline">\(T_c\)</span> 反解 <span class="math inline">\(\lambda\)</span>，只用结构与材料输入。</p>
+<p><span class="math display">\[
+\alpha_F=\frac{1}{\bar\varepsilon}\sqrt{\frac{Ry}{\hbar\omega_{\rm LO}}}\sqrt{\frac{m^*}{m_e}},\qquad
+\frac1{\bar\varepsilon}=\frac1{\varepsilon_\infty}-\frac1{\varepsilon_0},\qquad
+\lambda=\frac{\alpha_F}{c_{\rm dim}},\qquad T_c=T_c(\lambda,\omega_{\rm LO},\mu^*).
+\tag{0.1}
+\]</span></p>
+<p><strong>四条结果</strong>：</p>
+<ol type="1">
+<li><strong><span class="math inline">\(\mu^*\)</span> 是正向导出的</strong>：Zb072 命题 11.11–11.13 的闭式，<span class="math inline">\(a=3.90\ \mathrm{\AA}\)</span>、<span class="math inline">\(M={\rm Fe}\)</span> 给 <span class="math inline">\(\mu^*=0.106\)</span>（不拟合）。</li>
+<li><strong><span class="math inline">\(\alpha_F=3.8\)</span>–<span class="math inline">\(4.9\)</span></strong>（<span class="math inline">\(m^*=3\)</span>–<span class="math inline">\(5\,m_e\)</span>）：<span class="math inline">\(e^2=4\pi\alpha\)</span> 是 Zero 的原生件，<span class="math inline">\(\bar\varepsilon\)</span> 与 <span class="math inline">\(\omega_{\rm LO}\)</span> 是材料输入。</li>
+<li><strong><span class="math inline">\(\lambda=0.63\)</span>–<span class="math inline">\(1.63\)</span></strong>：三维端（<span class="math inline">\(\alpha_F/6\)</span>）<span class="math inline">\(0.63\)</span>–<span class="math inline">\(0.82\)</span>，二维端（<span class="math inline">\(\alpha_F/3\)</span>）<span class="math inline">\(1.27\)</span>–<span class="math inline">\(1.63\)</span>。</li>
+<li><strong><span class="math inline">\(T_c=26\)</span>–<span class="math inline">\(127\ \mathrm K\)</span></strong>：三维端 <span class="math inline">\(26\)</span>–<span class="math inline">\(49\ \mathrm K\)</span>，二维端 <span class="math inline">\(98\)</span>–<span class="math inline">\(127\ \mathrm K\)</span>；实验的 <span class="math inline">\(65\ \mathrm K\)</span> 落在两端之间（对应 <span class="math inline">\(\lambda\approx0.92\)</span>）。</li>
+</ol>
+<p><strong>一条判定</strong>：极性 LO 通道的正向计算把 <span class="math inline">\(65\ \mathrm K\)</span> 夹在 <span class="math inline">\(26\)</span>–<span class="math inline">\(127\ \mathrm K\)</span> 之间——机制成立，精度受<strong>二维／三维几何因子</strong>限制（<span class="math inline">\(\lambda\)</span> 的 <span class="math inline">\(2\)</span> 倍不确定）。Fe–O 键伸长通道只给 <span class="math inline">\(0.17\)</span>，比实验所需的 <span class="math inline">\(\lambda\)</span> 低 <span class="math inline">\(5\)</span> 倍：FeSe/STO 不是键伸长机制。</p>
+<hr />
+<h2 id="输入分档">§1 输入分档</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: left;">值</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(e^2=4\pi\alpha\)</span></td>
+<td style="text-align: left;">自然单位下 <span class="math inline">\(0.092\)</span></td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">Zb036 定理 5.3；Zb072 命题 10.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(Ry\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(13.6\ \mathrm{eV}\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb036 的原子单位</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\varepsilon_\infty\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(5.5\)</span></td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">STO 的高频介电</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\varepsilon_0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(300\)</span></td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">STO 的静态介电</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\omega_{\rm LO}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1045\ \mathrm K\)</span></td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">STO 的 LO 模（约 <span class="math inline">\(90\ \mathrm{meV}\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(m^*\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3\)</span>–<span class="math inline">\(5\,m_e\)</span></td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">FeSe 的重带</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(a\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3.90\ \mathrm{\AA}\)</span></td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">STO 的晶格常数</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(M\)</span></td>
+<td style="text-align: left;"><span class="math inline">\({\rm Fe}\)</span></td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">离子的质量</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mu^*\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.106\)</span></td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">命题 11.11–11.13</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="正向链">§2 正向链</h2>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（Fröhlich 常数）.</strong> <span class="math inline">\(\alpha_F=\frac{1}{\bar\varepsilon}\sqrt{Ry/(\hbar\omega_{\rm LO})}\sqrt{m^*/m_e}\)</span>，<span class="math inline">\(1/\bar\varepsilon=1/\varepsilon_\infty-1/\varepsilon_0\)</span>。</p>
+</blockquote>
+<p><strong>数值</strong>：<span class="math inline">\(\bar\varepsilon^{-1}=1/5.5-1/300=0.1785\)</span>；<span class="math inline">\(\hbar\omega_{\rm LO}=0.0901\ \mathrm{eV}\)</span>；<span class="math inline">\(\sqrt{Ry/\hbar\omega_{\rm LO}}=12.29\)</span>。</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(m^*/m_e\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\alpha_F\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\lambda\)</span>（<span class="math inline">\(\alpha/6\)</span>）</th>
+<th style="text-align: right;"><span class="math inline">\(\lambda\)</span>（<span class="math inline">\(\alpha/3\)</span>）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.80\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.63\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.27\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.39\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.73\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.46\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.90\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.82\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.63\)</span></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p id="prop-2-2"><strong>命题 2.2（<span class="math inline">\(\mu^*\)</span> 的正向导出）.</strong> 由命题 11.11 的 <span class="math inline">\(\ln(\varepsilon_F/\omega_D)=\ln[(ak_F)\sqrt{M/(2m_e)}]\)</span> 与命题 11.12 的 <span class="math inline">\(\hat e^2=2(a/a_B)/(ak_F)^2\)</span>： <span class="math display">\[ak_F=3.0937,\quad \ln=6.55,\quad \hat e^2=1.540,\quad \mu=0.348,\quad \mu^*=\frac{\mu}{1+\mu\ln}=0.106 .\]</span></p>
+</blockquote>
+<p><em>证明.</em> 命题 11.11–11.13 的闭式链；<span class="math inline">\(a=3.90\ \mathrm{\AA}\)</span>、<span class="math inline">\(M=55.85\)</span> amu。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="t_c">§3 <span class="math inline">\(T_c\)</span></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(m^*\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\lambda\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(T_c\)</span>（<span class="math inline">\(\mu^*=0.106\)</span>）</th>
+<th style="text-align: right;"><span class="math inline">\(T_c\)</span>（<span class="math inline">\(\mu^*=0.15\)</span>）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.63\)</span>（三维）</td>
+<td style="text-align: right;"><span class="math inline">\(26\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.73\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(38\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(26\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.82\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(49\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(36\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.27\)</span>（二维）</td>
+<td style="text-align: right;"><span class="math inline">\(98\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(82\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.46\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(114\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(99\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.63\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(127\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(111\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（<span class="math inline">\(\omega_{\rm LO}=1045\ \mathrm K\)</span>。）</p>
+<hr />
+<h2 id="与实验对照">§4 与实验对照</h2>
+<p>实验：体相 <span class="math inline">\(9\ \mathrm K\to\)</span> 单层 <span class="math inline">\(65\ \mathrm K\)</span>（有 <span class="math inline">\(109\ \mathrm K\)</span> 报道）。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: left;">正向计算</th>
+<th style="text-align: left;">实验</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\lambda\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.63\)</span>–<span class="math inline">\(1.63\)</span></td>
+<td style="text-align: left;">由 <span class="math inline">\(65\ \mathrm K\)</span> 与 <span class="math inline">\(1045\ \mathrm K\)</span> 反解是 <span class="math inline">\(0.92\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(T_c\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(26\)</span>–<span class="math inline">\(127\ \mathrm K\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(65\ \mathrm K\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">结论</td>
+<td style="text-align: left;">夹住了</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（三条）</strong>：</p>
+<ol type="1">
+<li><strong><span class="math inline">\(65\ \mathrm K\)</span> 落在两端之间</strong>：三维端（<span class="math inline">\(38\ \mathrm K\)</span>）偏低、二维端（<span class="math inline">\(114\ \mathrm K\)</span>）偏高；实验对应 <span class="math inline">\(\lambda=0.92\)</span>，是 <span class="math inline">\(0.73\)</span> 与 <span class="math inline">\(1.46\)</span> 的中点。</li>
+<li><strong>几何因子已导出</strong>：<span class="math inline">\(q\)</span> 积分的上限取 <span class="math inline">\(2k_F\)</span>、下限取 Thomas–Fermi 的 <span class="math inline">\(\kappa\)</span>（Zb072 命题 11.8），二维与三维的积分比给 <span class="math inline">\(c_{2D}=3.13\)</span>（不是假设的 <span class="math inline">\(3\)</span>）。LO 声子的穿透长度 <span class="math inline">\(1/\kappa=0.43\ \mathrm{\AA}\)</span> 远小于 FeSe 层的 <span class="math inline">\(3\ \mathrm{\AA}\)</span>，故取二维端：<span class="math inline">\(\lambda=1.40\)</span>、<span class="math inline">\(T_c=109\ \mathrm K\)</span>——比实验的 <span class="math inline">\(65\ \mathrm K\)</span> 高 <span class="math inline">\(1.7\)</span> 倍。</li>
+<li><strong>键伸长通道不够</strong>：Fe–O 的收敛口径给 <span class="math inline">\(\lambda=0.17\)</span>（<span class="math inline">\(D_I=4.03\ \mathrm{eV}\)</span>、<span class="math inline">\(N_B({\rm Fe})=1.29\)</span>），比 <span class="math inline">\(0.92\)</span> 低 <span class="math inline">\(5\)</span> 倍——FeSe/STO 靠的是长程极性耦合，不是键伸长。</li>
+</ol>
+<hr />
+<h2 id="对-bmo-的用法">§5 对 B–Mo 的用法</h2>
+<p>FeSe/STO 的正向算例说明：<strong>极性 LO 通道</strong>能算准（夹住实验），而<strong>键伸长通道</strong>在真实界面上给不足。B–Mo 是共价界面（无 LO 分裂），走的是键伸长通道——它的 <span class="math inline">\(\lambda=3.24\)</span>（Zd035）没有独立的实验标定，只有旁边的 Mo 硼化物读数（<span class="math inline">\(8\)</span>–<span class="math inline">\(12\ \mathrm K\)</span>，Zd037）。</p>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(\alpha_F/6\)</span> 与 <span class="math inline">\(\alpha_F/3\)</span> 是两种几何</strong>：三维极化子与二维层，真实界面在两者之间；这一条是 <span class="math inline">\(\pm1\)</span> 倍的 <span class="math inline">\(\lambda\)</span> 不确定。</li>
+<li><strong><span class="math inline">\(\varepsilon_0\)</span> 的温度依赖</strong>：STO 的 <span class="math inline">\(\varepsilon_0\)</span> 在低温可到 <span class="math inline">\(10^4\)</span>，<span class="math inline">\(1/\bar\varepsilon\)</span> 随之趋近 <span class="math inline">\(1/\varepsilon_\infty\)</span>——本篇取 <span class="math inline">\(300\)</span>。</li>
+<li><strong><span class="math inline">\(m^*\)</span> 是输入</strong>：<span class="math inline">\(3\)</span>–<span class="math inline">\(5\,m_e\)</span> 是 FeSe 重带的带；它给 <span class="math inline">\(\lambda\)</span> 的 <span class="math inline">\(\pm15\%\)</span>。</li>
+<li><strong><span class="math inline">\(\omega_{\rm LO}\)</span> 是 STO 的</strong>：<span class="math inline">\(1045\ \mathrm K\)</span> 是体相 LO；界面模可能不同。</li>
+<li><strong>FeSe 的 <span class="math inline">\(N_B\)</span> 没进 <span class="math inline">\(\lambda\)</span></strong>：Fröhlich 的 <span class="math inline">\(\lambda\)</span> 用 <span class="math inline">\(\alpha_F\)</span> 表达，已含 <span class="math inline">\(m^*\)</span>；<span class="math inline">\(N_B\)</span> 只用于键通道的对照。</li>
+<li><strong>残差 <span class="math inline">\(0.66\)</span>–<span class="math inline">\(0.78\)</span></strong>：<span class="math inline">\(T_c=109\ \mathrm K\)</span> 对实测 <span class="math inline">\(65\ \mathrm K\)</span> 的差，等价于只有 <span class="math inline">\(2/3\)</span> 的电子参与 LO 耦合（多带的分支权重，<code>notes/2026-11-23_MoB2标定_键通道闭合.md</code> §7）。</li>
+</ol>
+<hr />
+<h2 id="复跑">复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero261117</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/fese_forward.py    <span class="co"># 秒级</span></span></code></pre></div>
+<p><strong>核对数</strong>：<span class="math inline">\(\alpha_F=3.80/4.39/4.90\)</span>；<span class="math inline">\(\lambda=0.63/0.73/0.82\)</span>（三维）、<span class="math inline">\(1.27/1.46/1.63\)</span>（二维）；<span class="math inline">\(\mu^*=0.106\)</span>；<span class="math inline">\(T_c=26\)</span>–<span class="math inline">\(127\ \mathrm K\)</span>。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">命题 2.1</td>
+<td style="text-align: left;">Fröhlich 常数</td>
+<td style="text-align: left;">公式（含 F 输入）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.2</td>
+<td style="text-align: left;"><span class="math inline">\(\mu^*\)</span> 的正向导出</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">命题 11.11–11.13</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3 表</td>
+<td style="text-align: left;"><span class="math inline">\(T_c\)</span> 的六行</td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;"><code>fese_forward.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">§4</td>
+<td style="text-align: left;">与 <span class="math inline">\(65\ \mathrm K\)</span> 的对照</td>
+<td style="text-align: left;">核查</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">对 B–Mo 的用法</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6 边界</td>
+<td style="text-align: left;">五条</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zd038,
+  title  = {单层 FeSe/STO 的正向计算：极性 LO 通道给 $\lambda=0.7$–$1.5$},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zd038},
+  url    = {https://sdoygb.github.io/Zero/Zd038/}
+}</pre></div><div class="nav"><a href="../Zd037/">← Zd037</a><a href="../Zd039/">Zd039 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

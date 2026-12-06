@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb076 · 结构共扼：转置、线图、Seidel 与词的第一批定理</title>
+<meta name="description" content="结构共扼：转置、线图、Seidel 与词的第一批定理">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb076 · 结构共扼：转置、线图、Seidel 与词的第一批定理</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb001（图与 K4）、Zb003（词）、Zb004（关联矩阵与流）、Zb006（舞台）、Zb045（层）、Zb067（词统计）、Zb069（约束超图）、Zb075（结构共扼三档）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb076_conj_batch.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb076_conj_batch.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-05</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zb075 立了结构共扼的三档（稳定子／对偶／局部）。本篇把<strong>对偶档</strong>的第一批定理做成一张可核验的表：三组九条。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{矩阵批}:\ \text{转置/Hodge、线图、二部符号、Seidel 切换、Schur 补};\\
+&amp;\textbf{词批}:\ \text{反序（面积奇、扇区偶）、取反（面积奇、weight 补）};\\
+&amp;\textbf{约束/群批}:\ \text{约束转置（秩不变、dof 互换）、子群共扼（稳定子变换）}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>九条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>转置（定理 1.1–1.2）</strong>：<span class="math inline">\(\operatorname{rank}B=\operatorname{rank}B^\top\)</span>，奇异值相同；<span class="math inline">\(\ker B\)</span>（回路，<span class="math inline">\(E-V+c\)</span> 维）与 <span class="math inline">\(\ker B^\top\)</span>（常势，<span class="math inline">\(c\)</span> 维）互换；边空间正交分解 <span class="math inline">\(\mathbb R^E=\operatorname{im}B^\top\oplus\ker B\)</span>。</li>
+<li><strong>线图（定理 1.3）</strong>：<span class="math inline">\(A_L=B^\top B-2I\)</span>，且 <span class="math inline">\(\operatorname{spec}A_L=(\operatorname{spec}Q-2)_{\ne0}\cup\{-2\}^{E-r}\)</span>。</li>
+<li><strong>二部符号（定理 1.4）</strong>：<span class="math inline">\(DAD=-A\)</span>，<span class="math inline">\(DLD=Q\)</span>，故 <span class="math inline">\(\operatorname{spec}L=\operatorname{spec}Q\)</span>。</li>
+<li><strong>Seidel 切换（定理 1.5）</strong>：<span class="math inline">\(S(A^\sigma)=D S(A) D\)</span>，Seidel 谱不变。</li>
+<li><strong>Schur 补（定理 1.6）</strong>：<span class="math inline">\(\det M=\det A\det(D-CA^{-1}B)\)</span>。</li>
+<li><strong>词反序（定理 2.1）</strong>：<span class="math inline">\(\operatorname{area}(w^R)=-\operatorname{area}(w)\)</span>；runs/sector 不变。</li>
+<li><strong>词取反（定理 2.2）</strong>：<span class="math inline">\(\operatorname{area}(-w)=-\operatorname{area}(w)\)</span>；<span class="math inline">\(\operatorname{wt}(-w)=L-\operatorname{wt}(w)\)</span>；runs/sector 不变。</li>
+<li><strong>约束转置（定理 3.1）</strong>：<span class="math inline">\(\operatorname{rank}B=\operatorname{rank}B^\top\)</span>；变量 dof <span class="math inline">\(n-r\)</span> 与方程 dof <span class="math inline">\(m-r\)</span> 互换。</li>
+<li><strong>子群共扼（定理 3.2）</strong>：<span class="math inline">\(\operatorname{Stab}(g\cdot x)=g\operatorname{Stab}(x)g^{-1}\)</span>。</li>
+</ol>
+<p><strong>边界</strong>：这九条是<strong>结构层</strong>的等式，不依赖任何物理观测；§4 的“对号入座”按已观测／可构造／结构候选三档标注，不把候选冒充观测结论。</p>
+<hr />
+<h2 id="矩阵批">§1 矩阵批</h2>
+<h3 id="转置与-hodge-对偶">1.1 转置与 Hodge 对偶</h3>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（转置不变）.</strong> 设 <span class="math inline">\(B\in\mathbb R^{V\times E}\)</span> 是定向图的关联矩阵。则 <span class="math display">\[
+\operatorname{rank}B=\operatorname{rank}B^\top,\qquad
+\operatorname{spec}_{\ne0}(B^\top B)=\operatorname{spec}_{\ne0}(BB^\top),
+\tag{1.1}
+\]</span> 且 <span class="math display">\[
+\dim\ker B=E-V+c,\qquad \dim\ker B^\top=c,
+\tag{1.2}
+\]</span> 其中 <span class="math inline">\(c\)</span> 是连通分支数。</p>
+</blockquote>
+<p><em>证明.</em> 秩与奇异值的断言来自 <span class="math inline">\(B^\top B\)</span> 与 <span class="math inline">\(BB^\top\)</span> 的非零谱相同（线性代数）。<span class="math inline">\(\ker B\)</span> 是零散度流（回路空间），维数由秩-零化度：<span class="math inline">\(E-\operatorname{rank}B\)</span>；而 <span class="math inline">\(\operatorname{rank}B=V-c\)</span>，故得 <span class="math inline">\(E-V+c\)</span>。<span class="math inline">\(\ker B^\top\)</span> 是沿每条边常值的势，故在每个连通分支上为常数，维数 <span class="math inline">\(c\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（Hodge 分解）.</strong> 边空间有正交分解 <span class="math display">\[
+\mathbb R^E=\operatorname{im}B^\top\oplus\ker B,
+\tag{1.3}
+\]</span> 其中 <span class="math inline">\(\operatorname{im}B^\top\)</span> 是梯度流，<span class="math inline">\(\ker B\)</span> 是无散流。转置 <span class="math inline">\(B\leftrightarrow B^\top\)</span> 交换这两个子空间的对偶角色。</p>
+</blockquote>
+<p><em>证明.</em> 线性代数基本定理给 <span class="math inline">\(\operatorname{im}B^\top=(\ker B)^\perp\)</span>；两者维数相加为 <span class="math inline">\(E\)</span>，故为直和。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="线图">1.2 线图</h3>
+<blockquote>
+<p id="thm-1-3"><strong>定理 1.3（线图谱）.</strong> 设 <span class="math inline">\(G\)</span> 有 <span class="math inline">\(n\)</span> 个顶点、<span class="math inline">\(E\)</span> 条边，<span class="math inline">\(B\)</span> 是无向关联矩阵（每边两端取 <span class="math inline">\(1\)</span>），<span class="math inline">\(r=\operatorname{rank}B\)</span>。线图邻接矩阵 <span class="math display">\[
+A_L=B^\top B-2I,
+\tag{1.4}
+\]</span> 且 <span class="math display">\[
+\operatorname{spec}A_L=\{\lambda-2:\lambda\in\operatorname{spec}(BB^\top),\ \lambda\ne0\}\ \cup\ \{-2\}^{E-r}.
+\tag{1.5}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(B^\top B\)</span> 的对角元为 <span class="math inline">\(2\)</span>（每边两个端点），非对角元为 <span class="math inline">\(1\)</span>（两边共享顶点）或 <span class="math inline">\(0\)</span>；故 <span class="math inline">\(A_L=B^\top B-2I\)</span>。<span class="math inline">\(B^\top B\)</span> 与 <span class="math inline">\(BB^\top\)</span> 的非零谱相同；<span class="math inline">\(B^\top B\)</span> 是 <span class="math inline">\(E\times E\)</span>，多出的 <span class="math inline">\(E-r\)</span> 个本征值为 <span class="math inline">\(0\)</span>，对应 <span class="math inline">\(A_L\)</span> 的 <span class="math inline">\(-2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> <span class="math inline">\(BB^\top=D_{\deg}+A=Q\)</span> 是符号 Laplacian。故线图的谱由符号 Laplacian 的非零部分整体平移 <span class="math inline">\(-2\)</span> 给出；<span class="math inline">\(E-r\)</span> 个 <span class="math inline">\(-2\)</span> 是“边数多于秩”的零模。</p>
+<h3 id="二部图的符号共扼">1.3 二部图的符号共扼</h3>
+<blockquote>
+<p id="thm-1-4"><strong>定理 1.4（二部 Laplacian = 符号 Laplacian）.</strong> 设 <span class="math inline">\(G\)</span> 二部，部为 <span class="math inline">\(X,Y\)</span>，<span class="math inline">\(D=\operatorname{diag}(+1_X,-1_Y)\)</span>。则 <span class="math display">\[
+DAD=-A,\qquad DLD=Q\quad(L=D_{\deg}-A,\ Q=D_{\deg}+A),
+\tag{1.6}
+\]</span> 故 <span class="math inline">\(\operatorname{spec}L=\operatorname{spec}Q\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 二部图的边只连 <span class="math inline">\(X\)</span> 与 <span class="math inline">\(Y\)</span>，故 <span class="math inline">\((DAD)_{xy}=\sigma_x\sigma_yA_{xy}=-A_{xy}\)</span>；部内为 <span class="math inline">\(0\)</span>。度矩阵与 <span class="math inline">\(D\)</span> 交换，故 <span class="math inline">\(DLD=DD_{\deg}D-DAD=D_{\deg}+A=Q\)</span>。相似变换保谱。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> <span class="math inline">\(D\)</span> 是“部符号”共扼；它把 Laplacian 送到符号 Laplacian。二部格点的粒子–空穴对称正是这个 <span class="math inline">\(D\)</span>。</p>
+<h3 id="seidel-切换">1.4 Seidel 切换</h3>
+<blockquote>
+<p id="thm-1-5"><strong>定理 1.5（Seidel 等价）.</strong> 对简单图 <span class="math inline">\(G\)</span>、符号向量 <span class="math inline">\(\sigma\in\{\pm1\}^V\)</span>，令 <span class="math inline">\(D=\operatorname{diag}\sigma\)</span>，切换图 <span class="math display">\[
+A^\sigma_{ij}=\begin{cases}A_{ij},&amp;\sigma_i\sigma_j=+1,\\ 1-A_{ij},&amp;\sigma_i\sigma_j=-1,\end{cases}
+\tag{1.7}
+\]</span> Seidel 矩阵 <span class="math inline">\(S(A)=J-I-2A\)</span>。则 <span class="math display">\[
+S(A^\sigma)=D\,S(A)\,D,
+\tag{1.8}
+\]</span> 故 <span class="math inline">\(\operatorname{spec}S\)</span> 在切换下不变。</p>
+</blockquote>
+<p><em>证明.</em> 对 <span class="math inline">\(i\ne j\)</span>：<span class="math inline">\((DSD)_{ij}=\sigma_i\sigma_j(1-2A_{ij})\)</span>。若 <span class="math inline">\(\sigma_i\sigma_j=+1\)</span>，<span class="math inline">\(A^\sigma=A\)</span>，<span class="math inline">\(S(A^\sigma)_{ij}=1-2A_{ij}\)</span>；若 <span class="math inline">\(-1\)</span>，<span class="math inline">\(A^\sigma=1-A\)</span>，<span class="math inline">\(S(A^\sigma)_{ij}=1-2(1-A_{ij})=2A_{ij}-1=-(1-2A_{ij})\)</span>。两种情形都等于 <span class="math inline">\(\sigma_i\sigma_j(1-2A_{ij})\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> Seidel 切换是符号图的“规范变换”；<span class="math inline">\(S\)</span> 是规范不变量。物理上对应 <span class="math inline">\(\pi\)</span> 通量/阻挫的切换。</p>
+<h3 id="schur-补">1.5 Schur 补</h3>
+<blockquote>
+<p id="thm-1-6"><strong>定理 1.6（Schur 行列式）.</strong> 对分块矩阵 <span class="math inline">\(M=\begin{pmatrix}A&amp;B\\C&amp;D\end{pmatrix}\)</span>，<span class="math inline">\(A\)</span> 可逆，<span class="math inline">\(S=D-CA^{-1}B\)</span>。则 <span class="math display">\[
+\det M=\det A\,\det S.
+\tag{1.9}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 块消去：<span class="math inline">\(\begin{pmatrix}I&amp;0\\-CA^{-1}&amp;I\end{pmatrix}M=\begin{pmatrix}A&amp;B\\0&amp;S\end{pmatrix}\)</span>，取行列式。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> <span class="math inline">\(S\)</span> 是“把快模积掉”后的慢模算符；<span class="math inline">\(\det\)</span> 的因子化是重整化的记账。</p>
+<hr />
+<h2 id="词批">§2 词批</h2>
+<p><strong>设定.</strong> 取偶长度 <span class="math inline">\(L\)</span> 的词 <span class="math inline">\(w=(w_1,\dots,w_L)\in\{\pm1\}^L\)</span>，平衡指 <span class="math inline">\(\sum_iw_i=0\)</span>。前缀和 <span class="math inline">\(h_k=\sum_{i\le k}w_i\)</span>，面积 <span class="math display">\[
+A(w)=\sum_{k=1}^{L}h_{k-1}=\sum_{i=1}^{L}(L+1-i)w_i,
+\tag{2.1}
+\]</span> runs 是线性极大常值段数，sector 是环上 <span class="math inline">\(+1\)</span> 段的个数。</p>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（反序：面积奇、runs/sector 偶）.</strong> 记 <span class="math inline">\(w^R_i=w_{L+1-i}\)</span>。则对平衡词 <span class="math display">\[
+A(w^R)=-A(w),\qquad \operatorname{runs}(w^R)=\operatorname{runs}(w),\qquad \operatorname{sector}(w^R)=\operatorname{sector}(w).
+\tag{2.2}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 由 (2.1)，<span class="math inline">\(A(w^R)=\sum_i i\,w_i\)</span>；与 <span class="math inline">\(A(w)=\sum_i(L+1-i)w_i\)</span> 相加得 <span class="math inline">\((L+1)\sum_iw_i=0\)</span>，故 <span class="math inline">\(A(w^R)=-A(w)\)</span>。runs 是线性常值段数，反序保持；sector 是环结构上的 <span class="math inline">\(+1\)</span> 段数，反序保持。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（取反：面积奇、weight 补、runs/sector 偶）.</strong> 记 <span class="math inline">\(-w=(-w_1,\dots,-w_L)\)</span>。则 <span class="math display">\[
+A(-w)=-A(w),\qquad \operatorname{wt}(-w)=L-\operatorname{wt}(w),\qquad \operatorname{runs}(-w)=\operatorname{runs}(w),\qquad \operatorname{sector}(-w)=\operatorname{sector}(w).
+\tag{2.3}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(A\)</span> 对 <span class="math inline">\(w\)</span> 逐项线性，故取反变号。weight 是 <span class="math inline">\(+1\)</span> 的个数，取反把它换成 <span class="math inline">\(-1\)</span> 的个数。runs 与 sector 只数段/环结构，逐项取反保持。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 反序与取反给出两个独立的 <span class="math inline">\(Z_2\)</span> 共扼：面积是奇的（类时间反演/粒子–空穴），runs 与 sector 是偶的（类的宇称）。词统计里的“奇/偶”分栏由此而来。</p>
+<hr />
+<h2 id="约束与群">§3 约束与群</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（约束转置）.</strong> 设约束矩阵 <span class="math inline">\(B\in\mathbb R^{m\times n}\)</span>（<span class="math inline">\(n\)</span> 变量、<span class="math inline">\(m\)</span> 方程），<span class="math inline">\(r=\operatorname{rank}B\)</span>。则 <span class="math display">\[
+\operatorname{rank}B=\operatorname{rank}B^\top,\qquad \mathrm{dof}_{\rm var}=n-r,\qquad \mathrm{dof}_{\rm eq}=m-r.
+\tag{3.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 秩的相等是线性代数；两个自由度是秩-零化度分别用于 <span class="math inline">\(B\)</span> 与 <span class="math inline">\(B^\top\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 转置把“变量被方程确定”换成“方程被变量张成”；<span class="math inline">\(2\)</span>-core 的句法对偶就是这一步（Zb069 §7）。</p>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（子群共扼）.</strong> 设群 <span class="math inline">\(G\)</span> 作用在 <span class="math inline">\(X\)</span> 上，<span class="math inline">\(x\in X\)</span>，<span class="math inline">\(H=\operatorname{Stab}(x)\)</span>。则对 <span class="math inline">\(g\in G\)</span>， <span class="math display">\[
+\operatorname{Stab}(g\cdot x)=gHg^{-1}.
+\tag{3.2}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(h\in\operatorname{Stab}(g\cdot x)\iff hg\cdot x=g\cdot x\iff g^{-1}hg\in H\iff h\in gHg^{-1}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这是“结构共扼”的群论原型：共扼把稳定子送到共扼稳定子；轨道 <span class="math inline">\(G/H\)</span> 是真空流形。</p>
+<hr />
+<h2 id="对号入座">§4 对号入座</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">定理</th>
+<th style="text-align: left;">物理候选</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">需要的结构/条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1.1–1.2 转置/Hodge</td>
+<td style="text-align: left;">电–磁对偶；约束–变量对偶</td>
+<td style="text-align: left;">结构候选</td>
+<td style="text-align: left;">定向图关联矩阵；与 Zb033、Zb069 §7 接线</td>
+</tr>
+<tr>
+<td style="text-align: left;">1.3 线图</td>
+<td style="text-align: left;">边态/二聚体/纠缠谱</td>
+<td style="text-align: left;">可构造</td>
+<td style="text-align: left;">线图与符号 Laplacian</td>
+</tr>
+<tr>
+<td style="text-align: left;">1.4 二部符号</td>
+<td style="text-align: left;">二部格点手征对称；石墨烯零模</td>
+<td style="text-align: left;">已观测（C）</td>
+<td style="text-align: left;">二部图；<span class="math inline">\(D\)</span> 部符号</td>
+</tr>
+<tr>
+<td style="text-align: left;">1.5 Seidel</td>
+<td style="text-align: left;">规范变换/<span class="math inline">\(\pi\)</span> 通量/阻挫</td>
+<td style="text-align: left;">已观测（C）</td>
+<td style="text-align: left;">符号图；<span class="math inline">\(S=J-I-2A\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">1.6 Schur</td>
+<td style="text-align: left;">有效作用量/重整化</td>
+<td style="text-align: left;">已观测（C）</td>
+<td style="text-align: left;">分块线性系统</td>
+</tr>
+<tr>
+<td style="text-align: left;">2.1 反序</td>
+<td style="text-align: left;">时间反演（面积 T-odd、扇区 T-even）</td>
+<td style="text-align: left;">结构候选</td>
+<td style="text-align: left;">平衡词统计</td>
+</tr>
+<tr>
+<td style="text-align: left;">2.2 取反</td>
+<td style="text-align: left;">粒子–空穴/<span class="math inline">\(Z_2\)</span> 奇偶</td>
+<td style="text-align: left;">结构候选</td>
+<td style="text-align: left;">词取反</td>
+</tr>
+<tr>
+<td style="text-align: left;">3.1 约束转置</td>
+<td style="text-align: left;">对偶约束；2-core 的对偶</td>
+<td style="text-align: left;">结构候选</td>
+<td style="text-align: left;">约束超图</td>
+</tr>
+<tr>
+<td style="text-align: left;">3.2 子群共扼</td>
+<td style="text-align: left;">真空流形/畴壁/Goldstone</td>
+<td style="text-align: left;">已观测（C）</td>
+<td style="text-align: left;">群作用与稳定子</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 表里“结构候选”是 Zero 内可算、但尚未与具体观测量接线的条目；“已观测（C）”是外部成熟框架的观测，记作具名条件（C），不是本篇的预言。</p>
+<hr />
+<h2 id="机器检查">§5 机器检查</h2>
+<p><strong>脚本与数据.</strong> <code>ZeroGPU/src/zb076_conj_batch.py</code>；结果 <code>ZeroGPU/results/zb076_conj_batch.json</code>。逐项读数：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">读数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">C02 转置</td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{rank}=5=\operatorname{rank}B^\top\)</span>；奇异值逐项相同</td>
+</tr>
+<tr>
+<td style="text-align: left;">C03 线图</td>
+<td style="text-align: left;"><span class="math inline">\(6\)</span> 顶点/<span class="math inline">\(9\)</span> 边，<span class="math inline">\(r=6\)</span>；<span class="math inline">\(\operatorname{spec}A_L\)</span> 与预测逐项相同</td>
+</tr>
+<tr>
+<td style="text-align: left;">C04 二部</td>
+<td style="text-align: left;"><span class="math inline">\(DAD=-A\)</span>；<span class="math inline">\(\operatorname{spec}L=\operatorname{spec}Q\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">C05 Seidel</td>
+<td style="text-align: left;"><span class="math inline">\(S(A^\sigma)=DSD\)</span>；谱相同</td>
+</tr>
+<tr>
+<td style="text-align: left;">C06/C07 词</td>
+<td style="text-align: left;"><span class="math inline">\(L=6\)</span> 的 <span class="math inline">\(20\)</span> 个平衡词全部满足两条反号律、runs/sector 不变与 weight 补 <span class="math inline">\(L-\mathrm{wt}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">C08 约束</td>
+<td style="text-align: left;"><span class="math inline">\(r=7\)</span>；<span class="math inline">\(\mathrm{dof}_{\rm var}=4\)</span>，<span class="math inline">\(\mathrm{dof}_{\rm eq}=0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">C09 Schur</td>
+<td style="text-align: left;"><span class="math inline">\(\det M=10.7960347064=\det A\det S\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">C10 群</td>
+<td style="text-align: left;"><span class="math inline">\(S_3\)</span> 的共扼稳定子逐元素相同</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Lean.</strong> <code>ZeroLean/Zero/Zb076_Conj.lean</code> 七条：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">定理</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>zb076_rank_transpose</code></td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{rank}A^\top=\operatorname{rank}A\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>zb076_det_schur</code></td>
+<td style="text-align: left;"><span class="math inline">\(\det(\mathrm{fromBlocks}\,A\,B\,C\,D)=\det A\cdot\det(D-CA^{-1}B)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>zb076_stabilizer_conj</code></td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Stab}(g\cdot x)=g\operatorname{Stab}(x)g^{-1}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>zb076_bipartite_sign</code></td>
+<td style="text-align: left;"><span class="math inline">\(D A D=-A\)</span>（二部块形状）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>zb076_seidel_switch</code></td>
+<td style="text-align: left;"><span class="math inline">\(S(A^\sigma)=D S(A) D\)</span>（<span class="math inline">\(A\)</span> 对角为零）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>zb076_area_neg</code></td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{area}(-w)=-\operatorname{area}(w)\)</span>（面积部分）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>zb076_area_reverse</code></td>
+<td style="text-align: left;">平衡词上 <span class="math inline">\(\operatorname{area}(w^R)=-\operatorname{area}(w)\)</span>（面积部分）</td>
+</tr>
+</tbody>
+</table>
+<p>这七条覆盖 C02、C04、C05、C06（面积部分）、C07（面积部分）、C09、C10 的代数核；C03 的线图邻接恒等式另有 Lean（<code>zb078_line_adj</code>，Zb078）；C08 的秩相等由 <code>zb076_rank_transpose</code> 覆盖，dof 部分由脚本核验。</p>
+<hr />
+<h2 id="边界与记账">§6 边界与记账</h2>
+<p><strong>输入分类.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">图/关联矩阵/线图</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb001、Zb004</td>
+</tr>
+<tr>
+<td style="text-align: left;">词模型与面积/runs/sector</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb003、Zb067</td>
+</tr>
+<tr>
+<td style="text-align: left;">分块矩阵/Schur 补</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">线性系统</td>
+</tr>
+<tr>
+<td style="text-align: left;">约束矩阵 <span class="math inline">\(B\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb069 §7</td>
+</tr>
+<tr>
+<td style="text-align: left;">群作用与稳定子</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb030 的真空流形</td>
+</tr>
+<tr>
+<td style="text-align: left;">表 4 的“已观测（C）”</td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">外部成熟框架</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> 本篇全部为无量纲组合量（秩、谱、面积、weight、dof）；不引入新的有量纲常数。</p>
+<p><strong>边界.</strong> 九条都是对偶档的等式；局部档（缺陷/零模）已由 Zb075 处理，本篇不重复。表 4 的“结构候选”只说明可接线，不说明已被观测支持。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.1</td>
+<td style="text-align: left;">转置的秩/奇异值/核维数</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 1.2</td>
+<td style="text-align: left;">Hodge 正交分解</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 1.3</td>
+<td style="text-align: left;">线图谱公式</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§1.2、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 1.4</td>
+<td style="text-align: left;">二部 <span class="math inline">\(DAD=-A\)</span>、<span class="math inline">\(DLD=Q\)</span></td>
+<td style="text-align: left;">导出＋数值＋Lean</td>
+<td style="text-align: left;">§1.3、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 1.5</td>
+<td style="text-align: left;">Seidel 切换等价</td>
+<td style="text-align: left;">导出＋数值＋Lean</td>
+<td style="text-align: left;">§1.4、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 1.6</td>
+<td style="text-align: left;">Schur 行列式</td>
+<td style="text-align: left;">导出＋Lean</td>
+<td style="text-align: left;">§1.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">反序：面积奇、runs/sector 偶</td>
+<td style="text-align: left;">导出＋数值＋Lean</td>
+<td style="text-align: left;">§2、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;">取反：面积奇、weight 补</td>
+<td style="text-align: left;">导出＋数值＋Lean</td>
+<td style="text-align: left;">§2、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.1</td>
+<td style="text-align: left;">约束转置的秩/dof</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§3、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.2</td>
+<td style="text-align: left;">稳定子共扼</td>
+<td style="text-align: left;">导出＋Lean</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4</td>
+<td style="text-align: left;">对号入座（三档）</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;">§6</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb076,
+  title  = {结构共扼：转置、线图、Seidel 与词的第一批定理},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb076},
+  url    = {https://sdoygb.github.io/Zero/Zb076/}
+}</pre></div><div class="nav"><a href="../Zb075/">← Zb075</a><a href="../Zb077/">Zb077 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

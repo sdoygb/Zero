@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zd045 · 筛查协议与误差预算：两支、四段与置信度</title>
+<meta name="description" content="筛查协议与误差预算：两支、四段与置信度">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zd045 · 筛查协议与误差预算：两支、四段与置信度</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zd039（窗口）、Zd040（召回与预算）、Zd041（特征上限）、Zd042（$\lambda$ 不可识别）、Zd043（界面制备）、Zd044（非声子覆盖）、Zb072 §11（$T_c$）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zd045_error_budget.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zd045_error_budget.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-04</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>把 Zd039–044 合成一张筛查协议。协议有三件：</p>
+<p><strong>两支</strong>：声子分支（<span class="math inline">\(\alpha^2F\to\lambda,\omega_{\log}\to T_c\)</span>）全链，表内天花板 <span class="math inline">\(33\ \mathrm K\)</span>；非声子分支只有形状因子与家族标签，没有顶点，不算 <span class="math inline">\(T_c\)</span>。</p>
+<p><strong>四段</strong>：必要门（<span class="math inline">\(\lambda\)</span>–<span class="math inline">\(\omega\)</span> 曲线）→ 分档／<span class="math inline">\(\lambda\)</span> → DFPT → 独立验证；每段有停止规则与预算（<span class="math inline">\(\lambda\ge2\)</span> 是 <span class="math inline">\(2.5\)</span> 条 DFPT/阳性，<span class="math inline">\(\lambda\ge5\)</span> 是 <span class="math inline">\(10.6\)</span> 条，<span class="math inline">\(T_c\ge30\ \mathrm K\)</span> 门后 <span class="math inline">\(200\)</span> 条）。</p>
+<p><strong>误差</strong>：<span class="math inline">\(T_c\)</span> 对 <span class="math inline">\(\lambda\)</span> 的弹性在弱耦合端最大——<span class="math inline">\(\lambda\)</span> 差 <span class="math inline">\(20\%\)</span> 时，<span class="math inline">\(\lambda=0.3\)</span> 给 <span class="math inline">\(7.2\)</span> 倍、<span class="math inline">\(0.5\)</span> 给 <span class="math inline">\(2.2\)</span> 倍、<span class="math inline">\(1\)</span> 给 <span class="math inline">\(1.36\)</span> 倍、<span class="math inline">\(2\)</span> 给 <span class="math inline">\(1.15\)</span> 倍、<span class="math inline">\(5\)</span> 给 <span class="math inline">\(1.05\)</span> 倍；再乘上全谱/AD 的 <span class="math inline">\(c(\lambda)=1.16\)</span>–<span class="math inline">\(1.40\)</span> 与相身份的 <span class="math inline">\(1.42\)</span>（中位），单候选的合成带是 <span class="math inline">\(2.1\)</span>–<span class="math inline">\(4.4\)</span> 倍。故 <span class="math inline">\(T_c\)</span> 只能报带，不能报点。</p>
+<p><strong>一条判定</strong>：筛查栈的覆盖是「声子分支 <span class="math inline">\(\le33\ \mathrm K\)</span> 全链；界面 <span class="math inline">\(20\)</span>–<span class="math inline">\(50\ \mathrm K\)</span> 第一关判据齐；<span class="math inline">\(300\ \mathrm K\)</span> 体相为空；非声子只能贴标签」。每条 <span class="math inline">\(T_c\)</span> 声明必须带三样：<strong>分支、置信度级、误差带</strong>；缺一样就降级。</p>
+<hr />
+<h2 id="两支的判据链">§1 两支的判据链</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">环节</th>
+<th style="text-align: left;">声子分支</th>
+<th style="text-align: left;">非声子分支</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">对象</td>
+<td style="text-align: left;"><span class="math inline">\(\alpha^2F\)</span>（1051 条）</td>
+<td style="text-align: left;">核／顶点；形状因子</td>
+</tr>
+<tr>
+<td style="text-align: left;">信道</td>
+<td style="text-align: left;">常数核 <span class="math inline">\(\Rightarrow s\)</span>（Zb073 推论 2.5）</td>
+<td style="text-align: left;">irrep 由顶点定（C）</td>
+</tr>
+<tr>
+<td style="text-align: left;">窗口</td>
+<td style="text-align: left;"><span class="math inline">\(\lambda\)</span> 依赖的 <span class="math inline">\(\omega_{\log}\)</span> 曲线（Zd039）</td>
+<td style="text-align: left;">无窗口判据</td>
+</tr>
+<tr>
+<td style="text-align: left;">筛分</td>
+<td style="text-align: left;">门＋分档＋DFPT（Zd040）</td>
+<td style="text-align: left;">家族标签（Zd044）</td>
+</tr>
+<tr>
+<td style="text-align: left;">界面</td>
+<td style="text-align: left;">制备窗口与几何窗口（Zd043）</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">天花板</td>
+<td style="text-align: left;"><span class="math inline">\(33.0\ \mathrm K\)</span>（JARVIS 表）</td>
+<td style="text-align: left;">实测 <span class="math inline">\(132.9\ \mathrm K\)</span>，不算 <span class="math inline">\(T_c\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 两支的「能算」程度不同：声子分支有公式、窗口、召回、预算与界面条件；非声子分支只有代数判据（信道 = 形状因子）与家族标签。<strong>任何跨支的比较都要先声明支</strong>。</p>
+<p><strong>Zc 的位置</strong>：Zc 的结果（Zc005／Zc007）在这条链上是上游结构；超导判据只用 Zb／Zd 的结果（Zd001 §二）。</p>
+<hr />
+<h2 id="误差预算">§2 误差预算</h2>
+<h3 id="t_c-对-lambda-的弹性">2.1 <span class="math inline">\(T_c\)</span> 对 <span class="math inline">\(\lambda\)</span> 的弹性</h3>
+<p>在 AD 形式（Zb072 式 11.11）、<span class="math inline">\(\mu^*=0.10\)</span> 上：</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(\lambda\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\partial\ln T_c/\partial\ln\lambda\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\lambda\)</span> 差 <span class="math inline">\(10\%\)</span> 的 <span class="math inline">\(T_c\)</span> 因子</th>
+<th style="text-align: right;">差 <span class="math inline">\(20\%\)</span> 的因子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.84\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.68\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7.16\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.96\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.49\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.21\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.04\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.23\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.50\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(1.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.54\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.17\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.36\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(1.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.95\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.21\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.69\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.07\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.15\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.44\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.04\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.09\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(5.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.26\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.03\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.05\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><em>证明.</em> 对 <span class="math inline">\(g(\lambda)=-1.04(1+\lambda)/(\lambda-\mu^*(1+0.62\lambda))\)</span> 求 <span class="math inline">\(\lambda g&#39;(\lambda)\)</span>，见脚本 <code>ZeroGPU/src/zd045_error_budget.py</code>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 「<span class="math inline">\(\lambda\)</span> 差 <span class="math inline">\(20\%\)</span>、<span class="math inline">\(T_c\)</span> 差 <span class="math inline">\(2\)</span> 倍」是 <span class="math inline">\(\lambda\approx0.5\)</span> 附近的读数；弱耦合端（<span class="math inline">\(\lambda=0.3\)</span>）差 <span class="math inline">\(7\)</span> 倍，强耦合端（<span class="math inline">\(\lambda=2\)</span>–<span class="math inline">\(5\)</span>）只差 <span class="math inline">\(1.05\)</span>–<span class="math inline">\(1.15\)</span> 倍。<strong>筛查的危险区在弱耦合端</strong>：那里 <span class="math inline">\(\lambda\)</span> 的小误差会把 <span class="math inline">\(T_c\)</span> 打得最散；强耦合端对 <span class="math inline">\(\lambda\)</span> 不敏感，但对 AD 外推与谱形更敏感（Zd022）。</p>
+<h3 id="系统项">2.2 系统项</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">数</th>
+<th style="text-align: left;">处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">全谱/AD 的 <span class="math inline">\(c(\lambda)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.16\)</span>–<span class="math inline">\(1.40\)</span>（<span class="math inline">\(\lambda=0.5\)</span>–<span class="math inline">\(2\)</span>）</td>
+<td style="text-align: left;">用完整 AD／ME，不用 McMillan</td>
+</tr>
+<tr>
+<td style="text-align: left;">相身份</td>
+<td style="text-align: left;">同式中位 <span class="math inline">\(1.42\)</span>、最大 <span class="math inline">\(74\)</span> 倍</td>
+<td style="text-align: left;"><span class="math inline">\(V/N_{\rm atom}\)</span> 对齐相；不能按 <span class="math inline">\(a\)</span> 比</td>
+</tr>
+<tr>
+<td style="text-align: left;">输入坏条目</td>
+<td style="text-align: left;">ZrN <span class="math inline">\(29.5\)</span> vs <span class="math inline">\(9.85\)</span>；VC <span class="math inline">\(28\)</span> vs <span class="math inline">\(0\)</span>；ScN <span class="math inline">\(20.8\)</span> vs <span class="math inline">\(0\)</span></td>
+<td style="text-align: left;">金属性、虚频、单相三查</td>
+</tr>
+<tr>
+<td style="text-align: left;">前瞻对表</td>
+<td style="text-align: left;"><span class="math inline">\(30\)</span> 式；中位比 <span class="math inline">\(1.06\)</span>；<span class="math inline">\(2\)</span>–<span class="math inline">\(3\)</span> 倍离群来自多形体</td>
+<td style="text-align: left;">结构级匹配；报 <span class="math inline">\([0.5,2]\)</span> 比例</td>
+</tr>
+</tbody>
+</table>
+<p><strong>单候选合成带</strong>（<span class="math inline">\(\lambda\)</span> 差 <span class="math inline">\(20\%\)</span> <span class="math inline">\(\times\)</span> <span class="math inline">\(c(\lambda)\)</span> <span class="math inline">\(\times\)</span> 相身份 <span class="math inline">\(1.42\)</span>）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(\lambda\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\lambda\)</span> 因子</th>
+<th style="text-align: right;"><span class="math inline">\(c\)</span></th>
+<th style="text-align: right;">相</th>
+<th style="text-align: right;">合成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.21\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.40\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.42\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.39\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(1.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.36\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.17\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.42\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.26\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.15\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.29\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.42\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.10\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 单候选的 <span class="math inline">\(T_c\)</span> 是 <span class="math inline">\(2.1\)</span>–<span class="math inline">\(4.4\)</span> 倍的带；这几个因子不是独立的（<span class="math inline">\(c\)</span> 与 <span class="math inline">\(\lambda\)</span> 相关、相与输入相关），所以带是<strong>量级</strong>，不是严格的置信区间。筛程用<strong>排序与带</strong>，不用点值。</p>
+<hr />
+<h2 id="四段协议">§3 四段协议</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">段</th>
+<th style="text-align: left;">做什么</th>
+<th style="text-align: left;">停止规则</th>
+<th style="text-align: left;">预算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1 必要门</td>
+<td style="text-align: left;"><span class="math inline">\(\omega_{\log}\ge\omega_{\log}^{\rm req}(\lambda;T)\)</span>；<span class="math inline">\(\lambda\)</span> 未知时用 <span class="math inline">\(\lambda\le\Lambda\)</span> 上最弱门</td>
+<td style="text-align: left;">门后 <span class="math inline">\(0\)</span> 条：停（体相 <span class="math inline">\(300\ \mathrm K\)</span> 即此）</td>
+<td style="text-align: left;">便宜（声子 DOS）</td>
+</tr>
+<tr>
+<td style="text-align: right;">2 分档／<span class="math inline">\(\lambda\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\lambda\ge2\)</span>／<span class="math inline">\(\ge5\)</span> 的三档 triage；<span class="math inline">\(T_c\)</span> 目标不用 <span class="math inline">\(\lambda\)</span> 分档</td>
+<td style="text-align: left;">分档对目标的召回 <span class="math inline">\(0\)</span>：停用分档，改门＋DFPT</td>
+<td style="text-align: left;">便宜（库内量）</td>
+</tr>
+<tr>
+<td style="text-align: right;">3 DFPT</td>
+<td style="text-align: left;"><span class="math inline">\(\alpha^2F\to\lambda,\omega_{\log}\)</span>；完整 AD／ME 算 <span class="math inline">\(T_c\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\lambda&lt;\lambda_{\rm req}\)</span>：停</td>
+<td style="text-align: left;"><span class="math inline">\(\lambda\ge2\)</span>：<span class="math inline">\(2.5\)</span> 条/阳性；<span class="math inline">\(\ge5\)</span>：<span class="math inline">\(10.6\)</span> 条；<span class="math inline">\(T_c\ge30\ \mathrm K\)</span>：<span class="math inline">\(200\)</span> 条</td>
+</tr>
+<tr>
+<td style="text-align: right;">4 独立验证</td>
+<td style="text-align: left;">3DSC 式匹配、相身份、实测 <span class="math inline">\(T_c\)</span>；界面走 <span class="math inline">\(20\)</span>–<span class="math inline">\(50\ \mathrm K\)</span> 第一关</td>
+<td style="text-align: left;">相不匹配：不比较；无实测：不报发现</td>
+<td style="text-align: left;">实验/文献</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（三条）.</strong></p>
+<ol type="1">
+<li><strong>门的顺序</strong>：先 <span class="math inline">\(\omega\)</span> 后 <span class="math inline">\(\lambda\)</span> 的原始逻辑在完整 AD 下要改——门阈值依赖 <span class="math inline">\(\lambda\)</span>（Zd039）。<span class="math inline">\(\lambda\)</span> 未知时用最弱门（<span class="math inline">\(\Lambda=5\)</span> 给 <span class="math inline">\(894\ \mathrm K\)</span>，<span class="math inline">\(\Lambda=8\)</span> 给 <span class="math inline">\(670\ \mathrm K\)</span>），否则会误丢高 <span class="math inline">\(\lambda\)</span> 候选。</li>
+<li><strong>分档的用途</strong>：只做 <span class="math inline">\(\lambda\)</span> 三档 triage；对 <span class="math inline">\(T_c\)</span> 目标召回 <span class="math inline">\(0/4\)</span>（<span class="math inline">\(30\ \mathrm K\)</span>），换模型类也救不回（Zd041）。</li>
+<li><strong>DFPT 是唯一能定 <span class="math inline">\(\lambda\)</span> 的一步</strong>：结构／标量描述符到 <span class="math inline">\(\lambda\)</span> 的桥停在不可识别性（Zd042）；界面候选还要过制备与几何两个必要条件（Zd043）。</li>
+</ol>
+<hr />
+<h2 id="置信度">§4 置信度</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">级</th>
+<th style="text-align: left;">条件</th>
+<th style="text-align: left;">允许的声明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>A</strong></td>
+<td style="text-align: left;">DFPT <span class="math inline">\(\lambda\)</span> ＋ 独立实测 <span class="math inline">\(T_c\)</span> 对得上 ＋ 相身份对齐</td>
+<td style="text-align: left;">「<span class="math inline">\(T_c\)</span> 在 <span class="math inline">\(x\)</span>–<span class="math inline">\(y\)</span> 带内」，可报发现</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>B</strong></td>
+<td style="text-align: left;">DFPT <span class="math inline">\(\lambda\)</span> ＋ 稳定相 ＋ 相身份对齐，无实测</td>
+<td style="text-align: left;">「<span class="math inline">\(T_c\)</span> 带」，不报发现</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>C</strong></td>
+<td style="text-align: left;">门＋分档／门＋输入三查，无 DFPT</td>
+<td style="text-align: left;">候选清单／排序，不报 <span class="math inline">\(T_c\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>D</strong></td>
+<td style="text-align: left;">家族标签／模型值／条件值</td>
+<td style="text-align: left;">路线与族，不报材料</td>
+</tr>
+</tbody>
+</table>
+<p><strong>报告规则（三句）.</strong> ①每条 <span class="math inline">\(T_c\)</span> 声明写「分支＋级＋带」；②界面候选写「制备窗口＋几何窗口」过没过；③非声子候选写「标签」而不是「<span class="math inline">\(T_c\)</span>」。</p>
+<hr />
+<h2 id="覆盖表现在能筛什么">§5 覆盖表：现在能筛什么</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">目标</th>
+<th style="text-align: left;">分支</th>
+<th style="text-align: left;">现在</th>
+<th style="text-align: left;">级</th>
+<th style="text-align: left;">缺什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">常压声子 <span class="math inline">\(\le33\ \mathrm K\)</span></td>
+<td style="text-align: left;">声子</td>
+<td style="text-align: left;">全链（窗口／门／DFPT／对表）</td>
+<td style="text-align: left;">B／C</td>
+<td style="text-align: left;">DFPT <span class="math inline">\(\lambda\)</span>、相身份</td>
+</tr>
+<tr>
+<td style="text-align: left;">常压声子 <span class="math inline">\(40\)</span>–<span class="math inline">\(77\ \mathrm K\)</span></td>
+<td style="text-align: left;">声子</td>
+<td style="text-align: left;">表内 <span class="math inline">\(0\)</span> 条（JARVIS max <span class="math inline">\(33.0\ \mathrm K\)</span>）</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">新数据／DFPT</td>
+</tr>
+<tr>
+<td style="text-align: left;">常压 <span class="math inline">\(300\ \mathrm K\)</span> 体相</td>
+<td style="text-align: left;">声子</td>
+<td style="text-align: left;"><span class="math inline">\(0/1051\)</span>、<span class="math inline">\(0/7608\)</span></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">舞台／界面</td>
+</tr>
+<tr>
+<td style="text-align: left;">界面 <span class="math inline">\(20\)</span>–<span class="math inline">\(50\ \mathrm K\)</span> 第一关</td>
+<td style="text-align: left;">界面</td>
+<td style="text-align: left;">判据齐（四条，Zd028 §5）</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;"><span class="math inline">\(E_a\)</span>、<span class="math inline">\(d_{\rm chem}\)</span>、样品</td>
+</tr>
+<tr>
+<td style="text-align: left;">界面 <span class="math inline">\(300\ \mathrm K\)</span></td>
+<td style="text-align: left;">界面</td>
+<td style="text-align: left;"><span class="math inline">\(604\)</span>–<span class="math inline">\(850\ \mathrm K\)</span> 条件值</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">低温制备、<span class="math inline">\(d_{\rm chem}&lt;4\)</span>–<span class="math inline">\(12\ \mathrm nm\)</span>、<span class="math inline">\(N_B/D_I/\lambda_{12}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">铜氧化物／铁基</td>
+<td style="text-align: left;">非声子</td>
+<td style="text-align: left;">家族标签</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">顶点／自能</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 这张表就是「大规模筛」的现状：<strong>能筛的是声子分支的低 <span class="math inline">\(T_c\)</span> 段与界面的第一关；<span class="math inline">\(300\ \mathrm K\)</span> 体相是空集；非声子只能贴标签。</strong> 任何超出这张表的声明都要先补对应格的缺项。</p>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<ol type="1">
+<li><strong>误差带是量级的</strong>：<span class="math inline">\(2.1\)</span>–<span class="math inline">\(4.4\)</span> 倍由三个因子相乘，因子之间相关；它不是严格的置信区间，是「单点不可信」的提示。</li>
+<li><strong>弹性是 AD 形式内的</strong>：<span class="math inline">\(\lambda&gt;1.5\)</span> 的外推另有系统偏差（Zd022）；强耦合端用完整 AD／ME，弹性会变。</li>
+<li><strong><span class="math inline">\(c(\lambda)\)</span> 是外部读数</strong>：<span class="math inline">\(1.16\)</span>–<span class="math inline">\(1.40\)</span> 来自前 20 材料的全谱对照；换谱／换 <span class="math inline">\(\mu^*\)</span> 会动。</li>
+<li><strong>前瞻样本小</strong>：<span class="math inline">\(30\)</span> 式、中位比 <span class="math inline">\(1.06\)</span>；<span class="math inline">\(2\)</span>–<span class="math inline">\(3\)</span> 倍离群来自多形体。它证明「链中心对」，不证明「单条准」。</li>
+<li><strong>协议是决策辅助</strong>：四段的停止规则按「已知的失败模式」写；换目标（高压、非声子、界面）要重写第 1、2 段。</li>
+<li><strong>外部输入仍是缺项</strong>：顶点（非声子）、<span class="math inline">\(E_a\)</span> 与 <span class="math inline">\(d_{\rm chem}\)</span>（界面）、DFPT 算力（<span class="math inline">\(\lambda\)</span> 供给）、结构相库（相身份）。这四件不在本库，是下一阶段的工作。</li>
+</ol>
+<hr />
+<h2 id="复跑">复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zd045_error_budget.py</span></code></pre></div>
+<p><strong>核对数</strong>：弹性 <span class="math inline">\(\lambda=0.3/0.5/1/2/5\)</span> 给 <span class="math inline">\(9.84/3.96/1.54/0.69/0.26\)</span>；<span class="math inline">\(20\%\)</span> 因子 <span class="math inline">\(7.16/2.21/1.36/1.15/1.05\)</span>；<span class="math inline">\(c(\lambda)=1.16\)</span>–<span class="math inline">\(1.40\)</span>；相 <span class="math inline">\(1.42\)</span>／<span class="math inline">\(74\)</span>；单候选合成带 <span class="math inline">\(2.10\)</span>–<span class="math inline">\(4.39\)</span>。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">§1 表</td>
+<td style="text-align: left;">两支的判据链</td>
+<td style="text-align: left;">汇总</td>
+<td style="text-align: left;">Zd039–044</td>
+</tr>
+<tr>
+<td style="text-align: left;">§2 表</td>
+<td style="text-align: left;">弹性与 <span class="math inline">\(20\%\)</span> 因子</td>
+<td style="text-align: left;">定理（AD 内）＋数值</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§2 系统项</td>
+<td style="text-align: left;"><span class="math inline">\(c(\lambda)\)</span>、相、输入、前瞻</td>
+<td style="text-align: left;">数据／读数</td>
+<td style="text-align: left;">脚本、Zd020、Zb072</td>
+</tr>
+<tr>
+<td style="text-align: left;">§2 合成带</td>
+<td style="text-align: left;"><span class="math inline">\(2.10\)</span>–<span class="math inline">\(4.39\)</span></td>
+<td style="text-align: left;">量级</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3 表</td>
+<td style="text-align: left;">四段与停止规则</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">Zd039–044</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4 表</td>
+<td style="text-align: left;">置信度 A–D</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5 表</td>
+<td style="text-align: left;">覆盖</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§1–§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6 边界</td>
+<td style="text-align: left;">六条</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zd045,
+  title  = {筛查协议与误差预算：两支、四段与置信度},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zd045},
+  url    = {https://sdoygb.github.io/Zero/Zd045/}
+}</pre></div><div class="nav"><a href="../Zd044/">← Zd044</a><a href="../Zd046/">Zd046 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

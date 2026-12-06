@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zd009 · 电声耦合的自然大小：$\lambda$ 是 $(D/t)^2$ 的纯数</title>
+<meta name="description" content="电声耦合的自然大小：$\lambda$ 是 $(D/t)^2$ 的纯数">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zd009 · 电声耦合的自然大小：$\lambda$ 是 $(D/t)^2$ 的纯数</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zd002（$\lambda$ 是材料输入）、Zd003（常温窗口）、Zd004（同位素指数）、Zb072 §11（$N(0)$、$\omega_D$ 的舞台形式）</td></tr><tr><th>关联脚本</th><td><details><summary>2 项</summary><div>`src/natural_lambda.py`、`src/dos_constant.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`data/natural_lambda.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-17</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zd002 把 <span class="math inline">\(\lambda\)</span> 记成材料输入。本篇说明它的<strong>标度</strong>不是自由的：在同一个谱的舞台上，</p>
+<p><span class="math display">\[
+\boxed{\;\lambda=N(0)\frac{\langle I^2\rangle}{M\langle\omega^2\rangle}
+=C\left(\frac{D}{t}\right)^2,\qquad I=Dq,\quad q\sim k_F,\;}
+\tag{0.1}
+\]</span></p>
+<p>其中 <span class="math inline">\(C\)</span> 是纯数（<span class="math inline">\(N(0)\)</span> 的归一、<span class="math inline">\(q\)</span> 的平均、声子极化都进 <span class="math inline">\(C\)</span>），<span class="math inline">\(D\)</span> 是形变势（能量），<span class="math inline">\(t\)</span> 是带宽。</p>
+<p><strong>三条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>标度（命题 1.1）</strong>：把 <span class="math inline">\(N(0)=c_N/t\)</span>、<span class="math inline">\(D=\alpha t\)</span>、<span class="math inline">\(k_F=\kappa/a\)</span>、<span class="math inline">\(M\omega^2=K=t/a^2\)</span> 代入，<span class="math inline">\(t\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(M\)</span> <strong>全部约去</strong>：<span class="math inline">\(\lambda=c_N\kappa^2\alpha^2\)</span>。故 <span class="math inline">\(\lambda\)</span> 只依赖无量纲比 <span class="math inline">\(D/t\)</span>（与填充、<span class="math inline">\(q\)</span> 的平均），不依赖带宽、格距、离子质量的绝对值。</li>
+<li><strong>自然大小（命题 2.1）</strong>：<span class="math inline">\(D\sim t\)</span> 给 <span class="math inline">\(\lambda\sim C\)</span>；<span class="math inline">\(C\)</span> 的量级是 <span class="math inline">\(1\)</span>–<span class="math inline">\(10\)</span>。故”<span class="math inline">\(\lambda\sim1\)</span>“是自然值，不是巧合。</li>
+<li><strong>数据（§3）</strong>：JARVIS 的 <span class="math inline">\(1057\)</span> 条 <span class="math inline">\(\lambda\)</span> 中位 <span class="math inline">\(0.465\)</span>、四分位 <span class="math inline">\([0.289,1.051]\)</span>；<span class="math inline">\(\lambda&gt;1\)</span> 的 <span class="math inline">\(25.8\%\)</span>、<span class="math inline">\(&gt;2\)</span> 的 <span class="math inline">\(12.4\%\)</span>、<span class="math inline">\(&gt;5\)</span> 的 <span class="math inline">\(2.9\%\)</span>。分布集中在 <span class="math inline">\(O(1)\)</span>，与”自然大小”一致；窗口要的 <span class="math inline">\(\lambda=2\)</span>–<span class="math inline">\(5\)</span> 是<strong>尾部</strong>。</li>
+</ol>
+<p><strong>一条判定</strong>：<span class="math inline">\(\lambda\)</span> 不是可以随便调的独立参数；材料能调的是 <span class="math inline">\(D/t\)</span>。常温窗口因此等价于”找 <span class="math inline">\(D/t\gtrsim1.2\)</span> 的舞台”——这是比”找强耦合”更具体的说法。</p>
+<hr />
+<h2 id="标度">§1 标度</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（电声耦合）.</strong> <span class="math inline">\(\lambda=2\int\frac{\alpha^2F(\omega)}{\omega}d\omega\)</span>；在单模近似下 <span class="math display">\[\lambda=N(0)\frac{\langle I^2\rangle}{M\langle\omega^2\rangle},\]</span> 其中 <span class="math inline">\(I=Dq\)</span> 是电声矩阵元，<span class="math inline">\(D\)</span> 是形变势，<span class="math inline">\(q\)</span> 是声子波数。</p>
+</blockquote>
+<blockquote>
+<p id="prop-1-1"><strong>命题 1.1（<span class="math inline">\(t,a,M\)</span> 约去）.</strong> 取 Zb072 的舞台关系 <span class="math display">\[N(0)=\frac{c_N}{t},\qquad k_F=\frac{\kappa}{a},\qquad M\omega^2=K=\frac{t}{a^2},\]</span> 并写 <span class="math inline">\(D=\alpha t\)</span>。则 <span class="math display">\[\lambda=c_N\kappa^2\alpha^2=C\left(\frac{D}{t}\right)^2 .\]</span></p>
+</blockquote>
+<p><em>证明.</em> 把 <span class="math inline">\(q\sim k_F\)</span> 代入 (1.1)： <span class="math display">\[\lambda=\frac{c_N}{t}\cdot\frac{D^2\kappa^2}{a^2}\cdot\frac{a^2}{t}
+=c_N\kappa^2\frac{D^2}{t^2}.\]</span> <span class="math inline">\(t\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(M\)</span> 都不出现。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（三维立方格、半满）.</strong> <span class="math inline">\(c_N=0.1427\)</span>（单自旋；Zb072 命题 11.2 的谱，复算见 <code>src/dos_constant.py</code>），<span class="math inline">\(\kappa^2=(3\pi^2)^{2/3}=9.57\)</span>，故 <span class="math inline">\(C=c_N\kappa^2=1.37\)</span>。取 <span class="math inline">\(D/t=0.58\)</span> 给 <span class="math inline">\(\lambda=0.46\)</span>——正是 JARVIS 的中位。</p>
+<p><strong>读法.</strong> 这条与 Zd004 的同位素指数一致：<span class="math inline">\(\lambda\)</span> 不含 <span class="math inline">\(M\)</span>，故 <span class="math inline">\(T_c\)</span> 的 <span class="math inline">\(M\)</span> 依赖只从 <span class="math inline">\(\omega\)</span> 来，同位素指数是 <span class="math inline">\(1/2\)</span> 减一个小修正。它也解释了为什么不同材料的 <span class="math inline">\(\lambda\)</span> 都在 <span class="math inline">\(O(1)\)</span>：它们调的是 <span class="math inline">\(D/t\)</span>，而 <span class="math inline">\(D/t\)</span> 是”形变势／带宽”的比，不是可以任意放大的量。</p>
+<hr />
+<h2 id="自然大小">§2 自然大小</h2>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（<span class="math inline">\(\lambda\sim1\)</span> 是自然值）.</strong> <span class="math inline">\(D\sim t\)</span>（形变势与带宽同量级）给 <span class="math inline">\(\lambda\sim C\)</span>；<span class="math inline">\(C\)</span> 由 <span class="math inline">\(N(0)\)</span> 的归一、<span class="math inline">\(q\)</span> 的平均、声子极化定，量级 <span class="math inline">\(1\)</span>–<span class="math inline">\(10\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 由命题 1.1，<span class="math inline">\(D/t=1\)</span> 给 <span class="math inline">\(\lambda=C\)</span>；<span class="math inline">\(C\)</span> 是纯数，不含材料参数。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> <span class="math inline">\(D\gg t\)</span> 才是”强耦合”；<span class="math inline">\(D\sim t\)</span> 只是”普通金属”。窗口要 <span class="math inline">\(\lambda=2\)</span>–<span class="math inline">\(5\)</span>，即 <span class="math inline">\(D/t=\sqrt{\lambda/C}\)</span>：<span class="math inline">\(C=1.37\)</span> 时 <span class="math inline">\(D/t=1.21\)</span>–<span class="math inline">\(1.91\)</span>；<span class="math inline">\(C=1\)</span> 时 <span class="math inline">\(1.4\)</span>–<span class="math inline">\(2.2\)</span>。故”强耦合”的精确说法是 <strong><span class="math inline">\(D/t\gtrsim1.2\)</span></strong>。</p>
+<hr />
+<h2 id="数据">§3 数据</h2>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（<span class="math inline">\(\lambda\)</span> 的分布）.</strong> 两张表的 <span class="math inline">\(\lambda\)</span> 分布：</p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">表</th>
+<th style="text-align: center;"><span class="math inline">\(n\)</span></th>
+<th style="text-align: center;">中位</th>
+<th style="text-align: center;">四分位</th>
+<th style="text-align: center;"><span class="math inline">\(&gt;1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(&gt;2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(&gt;5\)</span></th>
+<th style="text-align: center;">最大</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">JARVIS（<span class="math inline">\(\alpha^2F\)</span> 派生）</td>
+<td style="text-align: center;"><span class="math inline">\(1057\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.465\)</span></td>
+<td style="text-align: center;"><span class="math inline">\([0.289,1.051]\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(25.8\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(12.4\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2.9\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(18.3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">MP（分档模型）</td>
+<td style="text-align: center;"><span class="math inline">\(7678\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.246\)</span></td>
+<td style="text-align: center;"><span class="math inline">\([0.185,0.353]\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.3\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.1\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.1\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(6.0\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><em>证明.</em> 逐条统计（脚本 <code>src/natural_lambda.py</code>）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> JARVIS 的中位 <span class="math inline">\(0.465\)</span> 对应 <span class="math inline">\(D/t=0.58\)</span>（<span class="math inline">\(C=1.37\)</span>），是”普通金属”的值。窗口要的 <span class="math inline">\(\lambda=2\)</span>–<span class="math inline">\(5\)</span> 落在分布的 <span class="math inline">\(12.4\%\)</span>／<span class="math inline">\(2.9\%\)</span> 尾端——不是”没有”，是”少数”。</p>
+<p><strong>边界.</strong> MP 表的 <span class="math inline">\(\lambda\)</span> 是分档模型的输出，分布偏小（中位 <span class="math inline">\(0.246\)</span>）；它的尾部只作对照，不作独立证据。</p>
+<hr />
+<h2 id="对窗口的意思">§4 对窗口的意思</h2>
+<p>把 (0.1) 代入 Zd003 的窗口，<span class="math inline">\(\lambda\)</span> 不再是独立轴，窗口变成 <span class="math inline">\((D/t,\omega_{\log})\)</span> 平面上的条件：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(\lambda\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(3\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(5\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(D/t\)</span>（<span class="math inline">\(C=1.37\)</span>）</td>
+<td style="text-align: center;"><span class="math inline">\(1.21\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1.48\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1.91\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(D/t\)</span>（<span class="math inline">\(C=1\)</span>）</td>
+<td style="text-align: center;"><span class="math inline">\(1.41\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1.73\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2.24\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> “找强耦合”被换成”找 <span class="math inline">\(D/t\gtrsim1.2\)</span> 的舞台”。<span class="math inline">\(D/t\)</span> 是形变势与带宽的比：<strong>窄带 + 大形变势</strong>是方向；这正是极性材料、氢化物、铋酸盐一类”极化率大”的舞台的特征。它与 Zd005 的层间路线不冲突：层间路线把 <span class="math inline">\(\omega\)</span> 放到 A 层，<span class="math inline">\(D/t\)</span> 仍由 B 层的电子—界面耦合定。</p>
+<hr />
+<h2 id="边界">§5 边界</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(C\)</span> 不是算出来的</strong>：<span class="math inline">\(C=c_N\kappa^2\)</span> 里的 <span class="math inline">\(q\)</span> 平均、声子极化、屏蔽都进了 <span class="math inline">\(O(1)\)</span>–<span class="math inline">\(O(10)\)</span> 的因子；本篇只给标度，不给精确系数。</li>
+<li><strong><span class="math inline">\(D=\alpha t\)</span> 是参数化</strong>：形变势的绝对值由材料定（F）；<span class="math inline">\(\alpha\)</span> 是它的无量纲读数。</li>
+<li><strong><span class="math inline">\(K=t/a^2\)</span> 是 Zb072 命题 11.11 的近似</strong>：真实材料的弹簧常数还含离子贡献，故 <span class="math inline">\(M\omega^2=K\)</span> 是模型选择（I）。</li>
+<li><strong>单模近似</strong>：多模谱的 <span class="math inline">\(\lambda\)</span> 是各模的和；标度逐模成立，总额外的因子仍在 <span class="math inline">\(C\)</span> 里。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 1.1</td>
+<td style="text-align: left;"><span class="math inline">\(\lambda\)</span> 的积分形式</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 1.1</td>
+<td style="text-align: left;"><span class="math inline">\(\lambda=C(D/t)^2\)</span></td>
+<td style="text-align: left;">定理（模型内）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.1</td>
+<td style="text-align: left;">自然值 <span class="math inline">\(\lambda\sim C\)</span></td>
+<td style="text-align: left;">定理（模型内）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.1</td>
+<td style="text-align: left;">两张表的分布</td>
+<td style="text-align: left;">数据</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4 表</td>
+<td style="text-align: left;"><span class="math inline">\(D/t\)</span> 的窗口</td>
+<td style="text-align: left;">推论</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5 边界</td>
+<td style="text-align: left;">四条</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zd009,
+  title  = {电声耦合的自然大小：$\lambda$ 是 $(D/t)^2$ 的纯数},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zd009},
+  url    = {https://sdoygb.github.io/Zero/Zd009/}
+}</pre></div><div class="nav"><a href="../Zd008/">← Zd008</a><a href="../Zd010/">Zd010 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zs001 · 零和动力学的层与判定：物质账、记录账与假零和</title>
+<meta name="description" content="零和动力学的层与判定：物质账、记录账与假零和">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zs001 · 零和动力学的层与判定：物质账、记录账与假零和</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb001（零与场）、Zb002（约束力）、Zb003（层表与闭合）、Zb004（连续性方程、守恒泛函唯一）、Zb043（容量与截面）、Zb074（记录层与只增）、Zb084（因果集合、入档、周期不写记录）、Zb085（计数账与可分辨账）、Zb086（边界通量律）、Zb087（三层账）、Zb098（新可分辨性出口）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`src/zs_core_checks.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`data/zs_core_checks.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-15</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把「零和」从一句社会判断拆成三本账上的三个判定：物质账、记录账、读出账。三本账各有一条守恒律或非守恒律，零和只在其中一条上成立。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{物质账}:\quad Q_S(\tau)-Q_S(0)=-\Phi_{\partial S};\\
+&amp;\textbf{物质零和}:\quad Q_S\ \text{对一切历史不变}\iff\partial S=\varnothing\ (\text{整舞台})\ \text{或}\ \Phi_{\partial S}\equiv0\ (\text{闭合边界});\\
+&amp;\textbf{记录账}:\quad R_{t+1}=R_t+g(m_t),\quad g\ge0\ \Longrightarrow\ R\ \text{逐点只增};\\
+&amp;\textbf{正和两本账}:\quad \text{计数账无上界};\qquad \text{可分辨账}\ I_{\rm rec}\le\ln(1+\lambda/\kappa);\\
+&amp;\textbf{假零和}:\quad \text{把开子系统当闭合}\ \Longrightarrow\ \text{均值误差}=\frac{\lvert\Phi_{\partial S}\rvert}{\lvert S\rvert_W},\ \text{记录误差}=\sum_t g(m_t).
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>物质零和判据（定理 2.3）</strong>：子系统的总量变化恰等于净边界通量的负值；整舞台自动零和，真子系统的零和是一个<strong>边界条件</strong>，不是舞台的普遍性质。</li>
+<li><strong>记录不守恒（定理 3.1、3.3）</strong>：记录逐点只增；有限引擎的周期段上，一圈写入总量为零——故能写记录的循环不是严格周期轨道。</li>
+<li><strong>正和的两本账（定理 4.2–4.4）</strong>：计数账只增无上界；可分辨账按 <span class="math inline">\(\ln(1+\lambda/\kappa)\)</span> 封顶；新的可分辨性只能来自循环之外（初值、新层、结构改变、生长）。</li>
+<li><strong>假零和的误差（定理 5.2）</strong>：假零和在账上是一个<strong>模型错误</strong>——把有边界的子系统当成闭合系统；它的均值误差等于边界通量除以容量，记录误差等于累计写入。它要成为独立的因果变量，还需一个博弈层（§5 边界）。</li>
+</ol>
+<p><strong>一处记账</strong>：把「零和」读成「边界闭合＋守恒泛函」是<strong>结构选择（I）</strong>；给定它，四条都是定理。社会系统中的「固定饼」若不由守恒泛函给出，就必须记为<strong>具名条件（C）</strong>或<strong>结构选择（I）</strong>，不能写成 Zero 定理。</p>
+<hr />
+<h2 id="记号与三本账">§1 记号与三本账</h2>
+<h3 id="舞台与层">1.1 舞台与层</h3>
+<p>取连通舞台 <span class="math inline">\(\Gamma=(V,E)\)</span>，<span class="math inline">\(L\)</span> 为图 Laplacian（Zb001 定理 2.2）。层按 Zb003 定义 1.1：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">层</th>
+<th style="text-align: left;">名称</th>
+<th style="text-align: left;">对象</th>
+<th style="text-align: center;">有自身更新律？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm L0\)</span></td>
+<td style="text-align: left;">底层</td>
+<td style="text-align: left;">公理条款、非负整数重数、局域补偿移动</td>
+<td style="text-align: center;">无</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm L1\)</span></td>
+<td style="text-align: left;">历史层</td>
+<td style="text-align: left;">精确词、循环次序</td>
+<td style="text-align: center;">无（只增、不可逆）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm L1&#39;\)</span></td>
+<td style="text-align: left;">闭合类层</td>
+<td style="text-align: left;">闭合类、计数测度、记录与读出</td>
+<td style="text-align: center;">无</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm L2\)</span></td>
+<td style="text-align: left;">演化层</td>
+<td style="text-align: left;">活动层：步、引擎、重播种、容量</td>
+<td style="text-align: center;">有</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm R\)</span></td>
+<td style="text-align: left;">读出面</td>
+<td style="text-align: left;">测度、权重、层高、模流</td>
+<td style="text-align: center;">不是层</td>
+</tr>
+</tbody>
+</table>
+<p>三条层纪律（Zb003 §1.2）：比较前对齐层；只有 <span class="math inline">\(\mathrm L2\)</span> 有更新律；<span class="math inline">\(\mathrm L1\)</span> 只增不可逆；读出面标层。</p>
+<h3 id="三本账">1.2 三本账</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">账</th>
+<th style="text-align: left;">对象</th>
+<th style="text-align: left;">更新</th>
+<th style="text-align: left;">守恒性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>物质账</strong></td>
+<td style="text-align: left;"><span class="math inline">\(x\in\mathbb Z^{V}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(x(\tau)=x(0)+Bf\)</span></td>
+<td style="text-align: left;">总量 <span class="math inline">\(Q=\mathbf 1^{\mathsf T}x\)</span> 守恒；子系统只在闭合边界上守恒</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>记录账</strong></td>
+<td style="text-align: left;"><span class="math inline">\(R\in\mathbb Z_{\ge0}^{V}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R_{t+1}=R_t+g(m_t)\)</span>，<span class="math inline">\(g\ge0\)</span></td>
+<td style="text-align: left;">不守恒；逐点只增</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>读出账</strong></td>
+<td style="text-align: left;"><span class="math inline">\(b_S\)</span>、比值</td>
+<td style="text-align: left;">由 <span class="math inline">\(x\)</span> 或 <span class="math inline">\(R\)</span> 读出</td>
+<td style="text-align: left;">比值可内生；绝对量需锚（Zb050）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>词表（本篇只此一义）</strong>：<strong>闭合</strong>＝词回到起点、逐点散度为零（Zb003 命题 2.3）；<strong>闭环</strong>＝轨道周期化（Zb049 定义 1.1）；<strong>记录</strong>＝闭合事件的逐顶点计数（Zb074 定义 1.1）；<strong>零和</strong>＝某本账上的某个量沿允许的历史不变；<strong>正和</strong>＝该量沿允许的历史增加；<strong>假零和</strong>＝模型把一本账当成另一本账的守恒律。</p>
+<hr />
+<h2 id="物质账零和是一个边界条件">§2 物质账：零和是一个边界条件</h2>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（子系统与边界通量）.</strong> 设 <span class="math inline">\(S\subseteq V\)</span>。按 Zb086 定理 2.2 的符号约定，关联矩阵的列 <span class="math inline">\(e=(i,j)\)</span> 在 <span class="math inline">\(i\)</span> 为 <span class="math inline">\(-1\)</span>、在 <span class="math inline">\(j\)</span> 为 <span class="math inline">\(+1\)</span>。割边集 <span class="math inline">\(\partial S=\{e=(i,j):\ (i\in S)\ne(j\in S)\}\)</span>，并对每条割边取定向 <span class="math inline">\(i\to j\)</span> 时 <span class="math display">\[
+\Phi_{\partial S}:=\sum_{e\in\partial S}\sigma_e f_e,\qquad
+\sigma_e=\begin{cases}+1,&amp; i\in S,\ j\notin S\ (\text{流出}),\\-1,&amp; i\notin S,\ j\in S\ (\text{流入}).
+\end{cases}
+\tag{2.1}
+\]</span></p>
+</blockquote>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（边界通量律）.</strong> 对任意历史 <span class="math inline">\(x(\tau)=x(0)+Bf\)</span> 与任意 <span class="math inline">\(S\subseteq V\)</span>， <span class="math display">\[
+Q_S(\tau)-Q_S(0)=-\Phi_{\partial S},\qquad Q_S:=\mathbf 1_S^{\mathsf T}x .
+\tag{2.2}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 把 <span class="math inline">\(\mathbf 1_S^{\mathsf T}B\)</span> 按列看。列 <span class="math inline">\(e=(i,j)\)</span> 的两个分量是 <span class="math inline">\(-1\)</span>（在 <span class="math inline">\(i\)</span>）与 <span class="math inline">\(+1\)</span>（在 <span class="math inline">\(j\)</span>）。两端都在 <span class="math inline">\(S\)</span> 内或都在 <span class="math inline">\(S\)</span> 外时，系数为零；恰一端在 <span class="math inline">\(S\)</span> 内时，系数为 <span class="math inline">\(-\sigma_e\)</span>。故 <span class="math inline">\(\mathbf 1_S^{\mathsf T}B=-\sigma^{\mathsf T}\)</span>。左乘到 <span class="math inline">\(x(\tau)-x(0)=Bf\)</span> 即得 (2.2)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-3"><strong>定理 2.3（物质零和判据）.</strong> 设 <span class="math inline">\(\Gamma\)</span> 连通。 (i) 若 <span class="math inline">\(S=V\)</span>，则 <span class="math inline">\(Q_V\)</span> 对一切历史不变，且这是舞台上唯一自动的线性守恒量（Zb004 定理 4.2）。 (ii) 若 <span class="math inline">\(S\subsetneq V\)</span> 且 <span class="math inline">\(\partial S\ne\varnothing\)</span>，则存在历史使 <span class="math inline">\(\Phi_{\partial S}\ne0\)</span>，故 <span class="math inline">\(Q_S\)</span> 不对一切历史不变；<span class="math inline">\(Q_S\)</span> 在给定历史族上守恒，当且仅当该族满足 <span class="math inline">\(\Phi_{\partial S}\equiv0\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> (i) <span class="math inline">\(\partial V=\varnothing\)</span>，由 (2.2) 得 <span class="math inline">\(Q_V(\tau)=Q_V(0)\)</span>；Zb004 定理 4.2 说线性守恒泛函只有 <span class="math inline">\(\mathbf 1\)</span> 的倍数一个方向。(ii) 取一条割边 <span class="math inline">\(e\in\partial S\)</span>，令 <span class="math inline">\(f_e=1\)</span>、其余 <span class="math inline">\(f=0\)</span>；由 (2.1) 得 <span class="math inline">\(\Phi_{\partial S}=\pm1\ne0\)</span>，由 (2.2) 得 <span class="math inline">\(Q_S\)</span> 改变 <span class="math inline">\(\mp1\)</span>。故 <span class="math inline">\(Q_S\)</span> 不对一切历史不变；反过来，若历史族满足 <span class="math inline">\(\Phi_{\partial S}\equiv0\)</span>，由 (2.2) 得 <span class="math inline">\(Q_S\)</span> 不变。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-4"><strong>推论 2.4（固定饼的档位）.</strong> 若一个「固定饼」不是总计数 <span class="math inline">\(Q_V\)</span> 的倍数，则它不是 <span class="math inline">\(\Gamma\)</span> 上的线性守恒量；它只能以两种身份出现： (a) <strong>具名条件（C）</strong>：给定「该量不变」作为额外条件，结论在这个条件下成立； (b) <strong>结构选择（I）</strong>：把舞台或边界取成使该量守恒的样子（例如把某个子系统封闭起来）。 两者都不能写成「Zero 推出该量守恒」。</p>
+</blockquote>
+<p><em>证明.</em> 由定理 2.3 (i) 与 Zb004 定理 4.2，线性守恒泛函只有 <span class="math inline">\(\mathbf 1\)</span> 的倍数一个方向；其余量的守恒不是舞台的性质，故只能是额外条件或选择。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 「社会是零和的」这句话在物质账上有精确含义：它说的是<strong>某个子系统的边界被关闭</strong>（<span class="math inline">\(\Phi_{\partial S}=0\)</span>），或者<strong>只统计总量</strong>（<span class="math inline">\(S=V\)</span>）。前者是一个可检验的边界条件，后者是整舞台的自动性质。把二者混为一谈，就会把「封闭的局部」误当成「世界的普遍规律」。</p>
+<hr />
+<h2 id="记录账只增与周期不写">§3 记录账：只增与周期不写</h2>
+<blockquote>
+<p id="def-3-1"><strong>定义 3.1（记录）.</strong> 第 <span class="math inline">\(t\)</span> 代的闭合计数为 <span class="math inline">\(m_t:V\to\mathbb Z_{\ge0}\)</span>，记录递归为 <span class="math display">\[
+R_{t+1}=R_t+g(m_t),\qquad g\ge0 .
+\tag{3.1}
+\]</span> 这是 Zb074 定义 1.1。</p>
+</blockquote>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（记录只增）.</strong> 设 <span class="math inline">\(g\ge0\)</span>。则对每个 <span class="math inline">\(v\)</span>，<span class="math inline">\(t\mapsto R_t(v)\)</span> 单调不减；总计数 <span class="math inline">\(N_R(t):=\sum_vR_t(v)\)</span> 单调不减，且严格增加当且仅当某步有非零写入。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(R_{t+1}(v)-R_t(v)=g(m_t(v))\ge0\)</span>；求和即得总计数。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（非零记录要求含圈的舞台）.</strong> 非零记录内容的写入要求 <span class="math inline">\(\beta_1=\lvert E\rvert-\lvert V\rvert+c&gt;0\)</span>；在树上（<span class="math inline">\(\beta_1=0\)</span>）每条闭合走道都是纯来回，边流恒为零，故不写非零内容。</p>
+</blockquote>
+<p><em>证明.</em> 见 Zb084 命题 4.3 及其反例支：纯来回的边流为零（Zb071 命题 4.3）；非零闭合流存在 <span class="math inline">\(\iff\beta_1&gt;0\)</span>（Zb071 命题 5.1）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-3-3"><strong>定理 3.3（周期段不写记录）.</strong> 设 <span class="math inline">\(T\)</span> 是有限状态集上的自映射，<span class="math inline">\(R\)</span> 按 (3.1) 只增。则在 <span class="math inline">\(T\)</span> 的任一周期段上，一圈内的写入总量为零。</p>
+</blockquote>
+<p><em>证明.</em> 见 Zb084 命题 5.1：周期段回到同一状态，故 <span class="math inline">\(R\)</span> 也必须回到同一值；由只增性，每步写入必须为零。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-3-4"><strong>推论 3.4（记录零和只在无记录循环上）.</strong> 一个严格周期的过程若写入了非零记录，则它不可能回到原状态；故它要么是暂态的（进入不动点或更长周期之前的一次性过程），要么其状态随记录增长而不封闭。「记录层零和」只对<strong>无记录循环</strong>成立。</p>
+</blockquote>
+<p><em>证明.</em> 由定理 3.1 与 3.3：写入使 <span class="math inline">\(R\)</span> 增加，状态 <span class="math inline">\((x,R)\)</span> 不能回到原值；若回到原值，写入总量为零。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 记录账与物质账的守恒性方向相反：物质账可以守恒，记录账<strong>只增</strong>。因此「合法性、身份、信誉、意义」这类记录量，只要发生闭合写入，就不会回到原值；把它们当成「固定存量」在记录账上是错的。「循环不增加可分辨状态」（Zb043 定理 2.2）与「周期段写入为零」（Zb084 命题 5.1）是同一条纪律的两个投影。</p>
+<hr />
+<h2 id="正和的两本账">§4 正和的两本账</h2>
+<blockquote>
+<p id="def-4-1"><strong>定义 4.1（两本账）.</strong> 对记录账取两个量： (a) <strong>计数账</strong> <span class="math inline">\(N_R=\sum_vR_t(v)\)</span>，只计写入的份数； (b) <strong>可分辨账</strong> <span class="math inline">\(I_{\rm rec}\)</span>，记录轴上能被读出分开的内容量。</p>
+</blockquote>
+<blockquote>
+<p id="thm-4-2"><strong>定理 4.2（计数账无上界）.</strong> 设 <span class="math inline">\(g\ge0\)</span>。则 <span class="math inline">\(N_R\)</span> 单调不减，且没有上界；<span class="math inline">\(\lambda\)</span> 可以一直增长。</p>
+</blockquote>
+<p><em>证明.</em> 见 Zb085 命题 4.1：<span class="math inline">\(R_{t+1}(v)-R_t(v)=g(m_t(v))\ge0\)</span>；计数不设上限。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-4-3"><strong>定理 4.3（可分辨账封顶）.</strong> 在噪声底把记录轴分成 <span class="math inline">\(\lambda\)</span> 个增量的分箱模型中，可分辨等级数为 <span class="math inline">\(N=1+\lfloor\lambda/\kappa\rfloor\)</span>，故 <span class="math display">\[
+I_{\rm rec}\le\ln N\le\ln\!\left(1+\frac{\lambda}{\kappa}\right).
+\tag{4.1}
+\]</span> 每步可写入的位数不超过 <span class="math display">\[
+\frac{\ln(1+\lambda/\kappa)}{2\tau\ln(2+\sqrt3)},
+\tag{4.2}
+\]</span> 且与并行端口数 <span class="math inline">\(n\)</span> 无关。</p>
+</blockquote>
+<p><em>证明.</em> (4.1) 见 Zb074 命题 7.2（有限等级的信息上界）；(4.2) 见 Zb085 命题 3.2（每步写入位数上界）与推论 3.3（上界与并行数无关）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-4-4"><strong>定理 4.4（新可分辨性只从循环外来）.</strong> 连做 <span class="math inline">\(n\)</span> 轮「毁灭—重播种」，可分辨状态数单调不增： <span class="math display">\[
+\bigl|(g\circ f)^n(X)\bigr|\le\lvert Y\rvert\le\lvert X\rvert .
+\tag{4.3}
+\]</span> 新的可分辨性只有四个出口：初值丰富性、新层、结构改变、生长。</p>
+</blockquote>
+<p><em>证明.</em> 见 Zb043 定理 2.2 与 Zb098 定理 4.1。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-4-5"><strong>推论 4.5（「记录创造正和」的精确含义）.</strong> 「记录创造正和」在<strong>计数账</strong>上成立：有闭合写入就有 <span class="math inline">\(N_R\)</span> 增加；在<strong>可分辨账</strong>上不成立：若不改变记录轴的动态范围 <span class="math inline">\(\lambda\)</span> 与噪声底 <span class="math inline">\(\kappa\)</span>，只写同一记录类的更多份，<span class="math inline">\(I_{\rm rec}\)</span> 不增加；可分辨正和必须由定理 4.4 的四个出口之一提供。</p>
+</blockquote>
+<p><em>证明.</em> 由定理 4.2（计数无上界）与定理 4.3（可分辨封顶）。在 <span class="math inline">\(\lambda,\kappa\)</span> 不变时，同一记录类的重复写入不增加等级数 <span class="math inline">\(N\)</span>，故 <span class="math inline">\(I_{\rm rec}\)</span> 不增加；要增加可分辨内容，必须改变 <span class="math inline">\(\lambda/\kappa\)</span>、加新层或改变结构，即定理 4.4 的出口。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这解释了「记录可以创造正和」这句话为什么一半对、一半错：<strong>份数</strong>可以无限增加（计数账），<strong>内容</strong>不能无限增加（可分辨账）。制度创新、合法性创造、身份新增，若只是同一结构的更多副本，是计数正和；若要在可分辨账上正和，必须有新的层、新的结构或新的初值。这正是「结构事件」与「重复仪式」的分界。</p>
+<hr />
+<h2 id="假零和把开子系统当闭合">§5 假零和：把开子系统当闭合</h2>
+<blockquote>
+<p id="def-5-1"><strong>定义 5.1（闭合模型）.</strong> 称一个模型为子系统 <span class="math inline">\(S\)</span> 的<strong>闭合模型</strong>，若它假定 <span class="math display">\[
+\Phi_{\partial S}\equiv0\qquad\text{且}\qquad g(m_t)\equiv0\quad(\text{不写记录}).
+\tag{5.1}
+\]</span> 即：把 <span class="math inline">\(S\)</span> 当成不与外界交换物质、也不留下新记录的系统。</p>
+</blockquote>
+<blockquote>
+<p id="thm-5-2"><strong>定理 5.2（假零和的两个误差）.</strong> 设真实子系统 <span class="math inline">\(S\)</span> 的边界通量为 <span class="math inline">\(\Phi_{\partial S}\)</span>、记录写入为 <span class="math inline">\(g(m_t)\ge0\)</span>，而模型按 (5.1) 预测。则： (a) <strong>均值误差</strong>：真实偏置的改变量为 <span class="math inline">\(-\Phi_{\partial S}/\lvert S\rvert_W\)</span>（Zb086 定理 1.3），闭合模型预测 <span class="math inline">\(0\)</span>，故误差为 <span class="math inline">\(\lvert\Phi_{\partial S}\rvert/\lvert S\rvert_W\)</span>； (b) <strong>记录误差</strong>：真实记录为 <span class="math inline">\(R(\tau)=R(0)+\sum_{t&lt;\tau}g(m_t)\)</span>，闭合模型预测 <span class="math inline">\(R(0)\)</span>，故误差为 <span class="math inline">\(\sum_{t&lt;\tau}g(m_t)\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> (a) 由 Zb086 定理 1.3：<span class="math inline">\(b_S^{\rm new}-b_S=-\Phi_{\partial S}/\lvert S\rvert_W\)</span>；闭合模型取 <span class="math inline">\(\Phi=0\)</span> 得预测 <span class="math inline">\(b_S^{\rm new}=b_S\)</span>，相减即误差。(b) 由 (3.1) 迭代即得。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-5-3"><strong>推论 5.3（两个误差独立）.</strong> 一个闭合模型可以在均值账上对、在记录账上错，反之亦然。故「假零和」不能用单一指标诊断；必须分别检验边界通量与记录写入。</p>
+</blockquote>
+<p><em>证明.</em> 定理 5.2 的两项分别只依赖 <span class="math inline">\(\Phi_{\partial S}\)</span> 与 <span class="math inline">\(g\)</span>，二者可以独立取零或非零。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 假零和不是「人相信固定饼」这种心理原语；在本篇的读法里，它是一个<strong>模型错误</strong>：把一个有边界的子系统当成闭合系统（忽略 <span class="math inline">\(\Phi_{\partial S}\)</span>），或把一个会写记录的系统当成不写记录（忽略 <span class="math inline">\(g\)</span>）。这个错误有可测的代价：均值漂移与记录累积。把「被相信的零和」当因果变量时，必须先把它翻译成 (5.1) 的两条假定，再检验哪一条被违反；否则「信念」只是一个没有被定义的词。<strong>信念改变策略集、策略集改变均衡</strong>这一步属于博弈层，本篇只给账上的两个误差，不给均衡定理；记为开放（背靠 Zb002 命题 4.1 的最小范数约束力）。</p>
+<hr />
+<h2 id="三个判定的判据表">§6 三个判定的判据表</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">物质账</th>
+<th style="text-align: left;">记录账</th>
+<th style="text-align: left;">判据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>真零和</strong></td>
+<td style="text-align: left;"><span class="math inline">\(\Phi_{\partial S}\equiv0\)</span>（闭合边界）或 <span class="math inline">\(S=V\)</span>（整舞台）</td>
+<td style="text-align: left;">周期段上无写入</td>
+<td style="text-align: left;">定理 2.3 ＋ 定理 3.3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>正和（计数）</strong></td>
+<td style="text-align: left;"><span class="math inline">\(\Phi_{\partial S}&lt;0\)</span>（净流入）或存在写入</td>
+<td style="text-align: left;"><span class="math inline">\(N_R\)</span> 增加</td>
+<td style="text-align: left;">定理 2.3 ＋ 定理 4.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>正和（可分辨）</strong></td>
+<td style="text-align: left;">结构改变、新层、初值、生长</td>
+<td style="text-align: left;"><span class="math inline">\(I_{\rm rec}\)</span> 的上界被抬高</td>
+<td style="text-align: left;">定理 4.3 ＋ 定理 4.4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>假零和</strong></td>
+<td style="text-align: left;">模型假定 <span class="math inline">\(\Phi=0\)</span>，真实 <span class="math inline">\(\Phi\ne0\)</span></td>
+<td style="text-align: left;">模型假定不写，真实写入</td>
+<td style="text-align: left;">定理 5.2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 四行相对两本账是穷尽的：一个交互在每本账上要么守恒（零和）、要么增加（正和）、要么被模型误设（假零和）。社会争论里的「这是零和的」通常只说了其中一行；要成为可检验命题，必须写明<strong>哪本账、哪条边界、哪个记录</strong>。</p>
+<hr />
+<h2 id="边界与记账">§7 边界与记账</h2>
+<ol type="1">
+<li><strong>具名条件（C）</strong>：<span class="math inline">\(\Phi_{\partial S}\equiv0\)</span> 的闭合边界；记录轴参数 <span class="math inline">\(\lambda,\kappa\)</span>；分箱模型。给定它们，定理成立；它们不由公理推出。</li>
+<li><strong>结构选择（I）</strong>：舞台 <span class="math inline">\(\Gamma\)</span>；子系统划分 <span class="math inline">\(S\)</span>；记录核 <span class="math inline">\(g\)</span> 的取法；读出面。它们原则上可选别的。</li>
+<li><strong>观测（F）</strong>：具体的边界通量、记录计数、偏置值。它们由数据给，不是定理。</li>
+<li><strong>开放（背靠 Zb074 命题 7.2）</strong>：一个具体社会交互中「哪些事件是闭合、哪些顶点被计数」的映射。容量上界是定理；映射本身是结构选择，尚无库内判据。</li>
+<li><strong>不声称</strong>：不声称社会系统普遍零和或普遍正和；不声称某个具体冲突可以用本篇预测；不把「零和」当道德判断。</li>
+</ol>
+<hr />
+<h2 id="参考文献">参考文献</h2>
+<ul>
+<li>Zb001：零＝<span class="math inline">\(\ker L\)</span>、场＝零和超平面（定理 2.2）</li>
+<li>Zb002：约束力＝力的 <span class="math inline">\(\mathbf 1\)</span>-分量（定义 3.1）</li>
+<li>Zb003：四层、闭合判据（命题 2.3）</li>
+<li>Zb004：离散连续性方程（定理 2.2）、守恒泛函唯一（定理 4.2）</li>
+<li>Zb043：一轮循环的容量（定理 2.2）、等纤维计数（命题 2.3）</li>
+<li>Zb074：记录只增（命题 1.2）、可分辨等级（命题 7.2）、存储能（命题 11.1–11.2）</li>
+<li>Zb084：入档的门（命题 4.3）、周期段写入为零（命题 5.1）</li>
+<li>Zb085：计数只增无上界（命题 4.1）、每步写入上界（命题 3.2）</li>
+<li>Zb086：边界通量律（定理 1.3、定理 2.2）</li>
+<li>Zb087：一层一维（命题 2.1）、均值由边界定（定理 3.2）</li>
+<li>Zb098：新可分辨性的出口（定理 4.1）</li>
+</ul>
+<h2 id="机器核验">机器核验</h2>
+<p><code>src/zs_core_checks.py</code> → <code>data/zs_core_checks.json</code>：<strong>PASS 8/8</strong>。逐项：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">检查</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>boundary_flux_law</code></td>
+<td style="text-align: left;">随机整数流上 <span class="math inline">\(Q_S(\tau)-Q_S(0)=-\Phi_{\partial S}\)</span>（300 组）</td>
+<td style="text-align: left;">最大残差 <span class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>record_monotone</code></td>
+<td style="text-align: left;"><span class="math inline">\(g\ge0\)</span> 时 <span class="math inline">\(R\)</span> 与 <span class="math inline">\(N_R\)</span> 单调不减（60 步）</td>
+<td style="text-align: left;">通过</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>periodic_no_write</code></td>
+<td style="text-align: left;">周期段写入总量为零（200 组）</td>
+<td style="text-align: left;">最大周期写入 <span class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>projection_composition</code></td>
+<td style="text-align: left;"><span class="math inline">\(E_1E_2\)</span> 幂等 <span class="math inline">\(\iff[E_1,E_2]=0\)</span>（300 组）</td>
+<td style="text-align: left;">0 失配</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>finite_engine_period</code></td>
+<td style="text-align: left;">周期 <span class="math inline">\(\le\lvert X\rvert\)</span>（7 状态，300 组）</td>
+<td style="text-align: left;">最大周期 6</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>share_half_life</code></td>
+<td style="text-align: left;">线性/指数份额半衰期（见 Zs002 §5）</td>
+<td style="text-align: left;">通过</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>storage_energy_shape</code></td>
+<td style="text-align: left;">K4 同总量不同形状给 <span class="math inline">\(24/16/48\)</span></td>
+<td style="text-align: left;">逐位一致</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>fiber_count</code></td>
+<td style="text-align: left;">等纤维 <span class="math inline">\(\lvert X\rvert=k\lvert Y\rvert\)</span> 与容量不等式</td>
+<td style="text-align: left;">通过</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zs001,
+  title  = {零和动力学的层与判定：物质账、记录账与假零和},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zs001},
+  url    = {https://sdoygb.github.io/Zero/Zs001/}
+}</pre></div><div class="nav"><a href="../Zd052/">← Zd052</a><a href="../Zs002/">Zs002 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

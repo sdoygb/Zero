@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb139 · 平面图的共扼：对偶图的 Tutte 多项式、生成树相等与圈–割正交</title>
+<meta name="description" content="平面图的共扼：对偶图的 Tutte 多项式、生成树相等与圈–割正交">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb139 · 平面图的共扼：对偶图的 Tutte 多项式、生成树相等与圈–割正交</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb075（结构共扼三档与 C01 补图）、Zb076（第一批 C02–C10）、Zb077（第二批 C11–C17、C23 与 C13 拟阵对偶）、Zb079（C22 平面图 Ising Kramers–Wannier）、Zb080（C21 4d Hodge）、Zb081（C13/C14/C24 具体模型）、Zb131（补图 Laplacian 与奇次 Hodge）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb139_planar_dual.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb139_planar_dual.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-05</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>平面图的<strong>边–面交换</strong>（平面对偶 <span class="math inline">\(G^*\)</span>）是结构共扼库里此前没有单列的一条：C01 是补图、C13 是拟阵对偶、C22 是 Ising 模型的高低温对偶，都不是图本身的平面对偶。本篇把它立成 <strong>C25</strong>，给出四条可跑的定理：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{Tutte 对偶}:\quad T_G(x,y)=T_{G^*}(y,x);\\
+&amp;\textbf{生成树相等}:\quad \tau(G)=T_G(1,1)=T_{G^*}(1,1)=\tau(G^*);\\
+&amp;\textbf{圈–割正交}:\quad \mathcal Z(G)=\mathcal C(G^*),\qquad
+ \mathcal C(G)=\mathcal Z(G^*);\\
+&amp;\textbf{互补双射}:\quad T\longmapsto E\setminus T\
+ \text{是 }G\text{ 的生成树到 }G^*\text{ 的生成树的双射}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>Tutte 对偶（定理 2.1）</strong>：<span class="math inline">\(T_G(x,y)=T_{G^*}(y,x)\)</span>，证明用删除–收缩与桥/环的对换，对边数归纳。</li>
+<li><strong>生成树相等（推论 2.2）</strong>：<span class="math inline">\(T(1,1)\)</span> 是生成树数，故 <span class="math inline">\(\tau(G)=\tau(G^*)\)</span>。</li>
+<li><strong>圈–割正交（定理 2.4）</strong>：<span class="math inline">\(G\)</span> 的圈空间是 <span class="math inline">\(G^*\)</span> 的割空间，<span class="math inline">\(G\)</span> 的割空间是 <span class="math inline">\(G^*\)</span> 的圈空间；两边的维数分别是 <span class="math inline">\(m-n+1\)</span> 与 <span class="math inline">\(n-1\)</span>。</li>
+<li><strong>互补双射（推论 2.3）</strong>：生成树 <span class="math inline">\(T\)</span> 的补集 <span class="math inline">\(E\setminus T\)</span> 是 <span class="math inline">\(G^*\)</span> 的生成树；这给出 <span class="math inline">\(\tau(G)=\tau(G^*)\)</span> 的构造性证明。</li>
+</ol>
+<p><strong>数值</strong>（脚本 <code>zb139_planar_dual.py</code>，34/34；独立复核 <code>zb139_crosscheck.py</code> 用秩生成函数重算，PASS）：</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: left;"><span class="math inline">\(V/E/F\)</span></th>
+<th style="text-align: left;">对偶 <span class="math inline">\(V/E\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\tau\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\tau^*\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(T(2,1)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(T(1,2)\)</span></th>
+<th style="text-align: left;">圈/割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(4/4/2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2/4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(15\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1/3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(4/6/4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(4/6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(38\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(38\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3/3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(Q_3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(8/12/6\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(6/12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(384\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(384\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2656\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1083\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(5/7\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(O\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(6/12/8\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(8/12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(384\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(384\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1083\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2656\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(7/5\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(C_4\)</span> 与 <span class="math inline">\(K_4\)</span> 的 Tutte 多项式：</p>
+<p><span class="math display">\[
+T_{C_4}=x^3+x^2+x+y,\qquad
+T_{K_4}=x^3+3x^2+2x+4xy+2y+3y^2+y^3.
+\tag{0.2}
+\]</span></p>
+<p><span class="math inline">\(K_4\)</span> 自对偶，<span class="math inline">\(T(2,1)=T(1,2)=38\)</span>；<span class="math inline">\(Q_3\)</span> 与 <span class="math inline">\(O\)</span> 互为对偶，<span class="math inline">\(T(2,1)\)</span> 与 <span class="math inline">\(T(1,2)\)</span> 互换（<span class="math inline">\(2656\leftrightarrow1083\)</span>）。</p>
+<hr />
+<h2 id="定义">§1 定义</h2>
+<p id="def-1-1"><strong>定义 1.1（平面图与对偶）.</strong> 平面图 <span class="math inline">\(G=(V,E,F)\)</span> 是连通有限图连同它的一个平面嵌入；<span class="math inline">\(F\)</span> 是面集，每条边恰好邻接两个面（可相同）。对偶图 <span class="math inline">\(G^*=(F,E^*)\)</span>：每个面一个顶点，每条边 <span class="math inline">\(e\)</span> 对应一条对偶边 <span class="math inline">\(e^*\)</span>，连接 <span class="math inline">\(e\)</span> 两侧的面。桥的对偶边是环；环的对偶边是桥。<span class="math inline">\(G\)</span> 是多重图时 <span class="math inline">\(G^*\)</span> 也是多重图。</p>
+<p id="def-1-2"><strong>定义 1.2（Tutte 多项式）.</strong> 对边集 <span class="math inline">\(E\)</span> 的每个子集 <span class="math inline">\(A\)</span>，令 <span class="math inline">\(r(A)=|V|-c(A)\)</span>，<span class="math inline">\(c(A)\)</span> 是 <span class="math inline">\((V,A)\)</span> 的连通分支数。定义</p>
+<p><span class="math display">\[
+T_G(x,y)=\sum_{A\subseteq E}(x-1)^{r(E)-r(A)}(y-1)^{|A|-r(A)}.
+\tag{1.1}
+\]</span></p>
+<p id="def-1-3"><strong>定义 1.3（生成树、圈空间、割空间）.</strong> <span class="math inline">\(\tau(G)=T_G(1,1)\)</span> 是生成树数。<span class="math inline">\(\mathcal Z(G)\subseteq\mathbb F_2^E\)</span> 是圈空间，维数 <span class="math inline">\(m-n+1\)</span>；<span class="math inline">\(\mathcal C(G)\subseteq\mathbb F_2^E\)</span> 是割空间，维数 <span class="math inline">\(n-1\)</span>；两者在标准双线性型下互相正交。</p>
+<p id="def-1-4"><strong>定义 1.4（删除–收缩）.</strong> 对边 <span class="math inline">\(e\)</span>：</p>
+<p><span class="math display">\[
+T_G=\begin{cases}
+x\,T_{G/e}, &amp; e\ \text{是桥},\\
+y\,T_{G-e}, &amp; e\ \text{是环},\\
+T_{G-e}+T_{G/e}, &amp; e\ \text{既非桥也非环}.
+\end{cases}
+\tag{1.2}
+\]</span></p>
+<p>这里 <span class="math inline">\(G/e\)</span> 是收缩 <span class="math inline">\(e\)</span> 得到的多重图，<span class="math inline">\(G-e\)</span> 是删除 <span class="math inline">\(e\)</span>。三条规则与 (1.1) 等价：桥的 <span class="math inline">\(x\)</span> 因子来自 <span class="math inline">\(r(E)-r(E\setminus e)=0\)</span> 与 <span class="math inline">\(|E|-r(E)\)</span> 的变化，环的 <span class="math inline">\(y\)</span> 因子来自 <span class="math inline">\(r(A)=r(A\setminus e)\)</span> 与 <span class="math inline">\(|A|-r(A)\)</span> 的变化。</p>
+<hr />
+<h2 id="定理与证明">§2 定理与证明</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（Tutte 对偶）.</strong> 设 <span class="math inline">\(G\)</span> 是连通平面图，<span class="math inline">\(G^*\)</span> 是它的对偶，则 <span class="math display">\[T_G(x,y)=T_{G^*}(y,x).\]</span></p>
+</blockquote>
+<p><em>证明</em>（对边数归纳）.</p>
+<p><strong>桥/环的对换.</strong> 若 <span class="math inline">\(e\)</span> 是 <span class="math inline">\(G\)</span> 的桥，则 <span class="math inline">\(e\)</span> 的两侧是同一个面，故 <span class="math inline">\(e^*\)</span> 是 <span class="math inline">\(G^*\)</span> 的环；若 <span class="math inline">\(e\)</span> 是 <span class="math inline">\(G\)</span> 的环，则 <span class="math inline">\(e\)</span> 的两侧是两个不同的面，故 <span class="math inline">\(e^*\)</span> 是 <span class="math inline">\(G^*\)</span> 的桥。</p>
+<p><strong>删除/收缩的对换.</strong> 平面图的标准恒等式：</p>
+<p><span class="math display">\[
+(G-e)^*=G^*/e^*,\qquad (G/e)^*=G^*\setminus e^*.
+\tag{2.1}
+\]</span></p>
+<p>即：删 <span class="math inline">\(G\)</span> 的边对应收缩 <span class="math inline">\(G^*\)</span> 的对偶边，收缩 <span class="math inline">\(G\)</span> 的边对应删 <span class="math inline">\(G^*\)</span> 的对偶边。</p>
+<p><strong>归纳.</strong> 设 <span class="math inline">\(|E|=0\)</span>：<span class="math inline">\(T_G=T_{G^*}=1\)</span>。</p>
+<p>设 <span class="math inline">\(|E|&gt;0\)</span>，取 <span class="math inline">\(e\)</span>。</p>
+<ul>
+<li><strong><span class="math inline">\(e\)</span> 是桥</strong>：<span class="math inline">\(T_G(x,y)=x\,T_{G/e}(x,y)\)</span>。<span class="math inline">\(e^*\)</span> 是 <span class="math inline">\(G^*\)</span> 的环，故 <span class="math inline">\(T_{G^*}(u,v)=v\,T_{G^*\setminus e^*}(u,v)\)</span>。取 <span class="math inline">\((u,v)=(y,x)\)</span>： <span class="math display">\[
+T_{G^*}(y,x)=x\,T_{G^*\setminus e^*}(y,x)
+=x\,T_{(G/e)^*}(y,x)
+=x\,T_{G/e}(x,y)=T_G(x,y),
+\]</span> 最后一步用归纳假设 <span class="math inline">\(T_{(G/e)^*}(y,x)=T_{G/e}(x,y)\)</span>。</li>
+<li><strong><span class="math inline">\(e\)</span> 是环</strong>：<span class="math inline">\(T_G(x,y)=y\,T_{G-e}(x,y)\)</span>。<span class="math inline">\(e^*\)</span> 是 <span class="math inline">\(G^*\)</span> 的桥，故 <span class="math inline">\(T_{G^*}(u,v)=u\,T_{G^*/e^*}(u,v)\)</span>。取 <span class="math inline">\((u,v)=(y,x)\)</span>： <span class="math display">\[
+T_{G^*}(y,x)=y\,T_{G^*/e^*}(y,x)
+=y\,T_{(G-e)^*}(y,x)
+=y\,T_{G-e}(x,y)=T_G(x,y).
+\]</span></li>
+<li><strong><span class="math inline">\(e\)</span> 既非桥也非环</strong>：<span class="math inline">\(T_G=T_{G-e}+T_{G/e}\)</span>；<span class="math inline">\(e^*\)</span> 也既非桥也非环；由归纳假设， <span class="math display">\[
+T_{G^*}(y,x)=T_{G^*\setminus e^*}(y,x)+T_{G^*/e^*}(y,x)
+=T_{G/e}(x,y)+T_{G-e}(x,y)=T_G(x,y).
+\]</span></li>
+</ul>
+<p>三种情形覆盖所有边；归纳完成。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-2"><strong>推论 2.2（生成树相等）.</strong> <span class="math inline">\(\tau(G)=\tau(G^*)\)</span>。</p>
+</blockquote>
+<p><em>证明</em>. <span class="math inline">\(T_G(1,1)=\sum_{A\subseteq E}0^{r(E)-r(A)}0^{|A|-r(A)}\)</span>，只有 <span class="math inline">\(A\)</span> 连通且 <span class="math inline">\(|A|=r(A)=n-1\)</span> 的项非零，即生成树；故 <span class="math inline">\(T_G(1,1)=\tau(G)\)</span>。由定理 2.1，<span class="math inline">\(T_G(1,1)=T_{G^*}(1,1)\)</span>，即 <span class="math inline">\(\tau(G)=\tau(G^*)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-3"><strong>推论 2.3（互补双射）.</strong> 映射 <span class="math inline">\(T\mapsto E\setminus T\)</span> 是 <span class="math inline">\(G\)</span> 的生成树与 <span class="math inline">\(G^*\)</span> 的生成树之间的双射。</p>
+</blockquote>
+<p><em>证明</em>. 设 <span class="math inline">\(T\)</span> 是 <span class="math inline">\(G\)</span> 的生成树，<span class="math inline">\(|T|=n-1\)</span>。由 Euler 公式 <span class="math inline">\(n-m+f=2\)</span>，对偶图有 <span class="math inline">\(n^*=f\)</span>、<span class="math inline">\(m^*=m\)</span>；补集 <span class="math inline">\(E\setminus T\)</span> 有 <span class="math inline">\(m-(n-1)=f-1=n^*-1\)</span> 条边。需要证 <span class="math inline">\(E\setminus T\)</span> 在 <span class="math inline">\(G^*\)</span> 中连通且无圈。</p>
+<ul>
+<li><strong>无圈</strong>：若 <span class="math inline">\(E\setminus T\)</span> 含 <span class="math inline">\(G^*\)</span> 的圈 <span class="math inline">\(C^*\)</span>，则 <span class="math inline">\(C^*\)</span> 对应 <span class="math inline">\(G\)</span> 的一个割（定理 2.4），该割与 <span class="math inline">\(T\)</span> 相交；但 <span class="math inline">\(T\)</span> 是生成树，不含割的全部边——矛盾。故 <span class="math inline">\(E\setminus T\)</span> 无圈。</li>
+<li><strong>连通</strong>：<span class="math inline">\(|E\setminus T|=n^*-1\)</span> 且无圈，故它是 <span class="math inline">\(G^*\)</span> 的生成森林；若它不连通，则它含 <span class="math inline">\(c\ge2\)</span> 个分支，边数至多 <span class="math inline">\(n^*-c&lt;n^*-1\)</span>，与 <span class="math inline">\(|E\setminus T|=n^*-1\)</span> 矛盾。故它连通。</li>
+</ul>
+<p>于是 <span class="math inline">\(E\setminus T\)</span> 是 <span class="math inline">\(G^*\)</span> 的生成树。映射是自逆的（对 <span class="math inline">\(G^*\)</span> 的生成树 <span class="math inline">\(T^*\)</span>，<span class="math inline">\(E\setminus T^*\)</span> 是 <span class="math inline">\(G\)</span> 的生成树），故为双射。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-4"><strong>定理 2.4（圈–割正交）.</strong> <span class="math inline">\(\mathcal Z(G)=\mathcal C(G^*)\)</span>，<span class="math inline">\(\mathcal C(G)=\mathcal Z(G^*)\)</span>。</p>
+</blockquote>
+<p><em>证明</em>. 把 <span class="math inline">\(G\)</span> 的边与 <span class="math inline">\(G^*\)</span> 的边按 <span class="math inline">\(e\leftrightarrow e^*\)</span> 等同。对 <span class="math inline">\(G\)</span> 的圈 <span class="math inline">\(C\)</span>，<span class="math inline">\(C\)</span> 把平面分成内外两个区域；<span class="math inline">\(C\)</span> 的每条边两侧的面一内一外，故 <span class="math inline">\(C^*=\{e^*:e\in C\}\)</span> 是 <span class="math inline">\(G^*\)</span> 中连接“内面顶点集”与“外面顶点集”的割。反之，<span class="math inline">\(G^*\)</span> 的割对应 <span class="math inline">\(G\)</span> 的圈。两边互为逆映射，故 <span class="math inline">\(\mathcal Z(G)=\mathcal C(G^*)\)</span>。对偶地 <span class="math inline">\(\mathcal C(G)=\mathcal Z(G^*)\)</span>。维数：<span class="math inline">\(\dim\mathcal Z(G)=m-n+1\)</span>，<span class="math inline">\(\dim\mathcal C(G^*)=n^*-1=f-1=m-n+1\)</span>（Euler），一致；<span class="math inline">\(\dim\mathcal C(G)=n-1\)</span>，<span class="math inline">\(\dim\mathcal Z(G^*)=m^*-n^*+1=m-f+1=n-1\)</span>，一致。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="数值">§3 数值</h2>
+<p><strong>四个平面图.</strong> <span class="math inline">\(C_4\)</span>（4-圈）、<span class="math inline">\(K_4\)</span>（正四面体）、<span class="math inline">\(Q_3\)</span>（立方体）、<span class="math inline">\(O\)</span>（八面体）。<span class="math inline">\(C_4^*\)</span> 是 2 顶点 4 重边；<span class="math inline">\(K_4^*=K_4\)</span>；<span class="math inline">\(Q_3^*=O\)</span>，<span class="math inline">\(O^*=Q_3\)</span>。</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: left;"><span class="math inline">\(V/E/F\)</span></th>
+<th style="text-align: left;">对偶 <span class="math inline">\(V/E\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\tau\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\tau^*\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(T(2,1)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(T(1,2)\)</span></th>
+<th style="text-align: left;">圈/割</th>
+<th style="text-align: left;">对偶圈/割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(4/4/2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2/4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(15\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1/3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3/1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(4/6/4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(4/6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(38\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(38\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3/3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3/3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(Q_3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(8/12/6\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(6/12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(384\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(384\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2656\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1083\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(5/7\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(7/5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(O\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(6/12/8\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(8/12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(384\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(384\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1083\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2656\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(7/5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(5/7\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tutte 多项式.</strong></p>
+<p><span class="math display">\[
+T_{C_4}=x^3+x^2+x+y,\qquad
+T_{K_4}=x^3+3x^2+2x+4xy+2y+3y^2+y^3.
+\tag{3.1}
+\]</span></p>
+<p><span class="math inline">\(C_4\)</span> 的对偶是 2 顶点 4 重边，其 Tutte 是 <span class="math inline">\(y^3+y^2+y+x\)</span>；把 <span class="math inline">\(x,y\)</span> 互换正是 <span class="math inline">\(T_{C_4}\)</span>。<span class="math inline">\(K_4\)</span> 自对偶，<span class="math inline">\(T_{K_4}\)</span> 在 <span class="math inline">\(x\leftrightarrow y\)</span> 下不变。</p>
+<p><strong>Tutte 值.</strong> <span class="math inline">\(T(1,1)\)</span> 是生成树数；<span class="math inline">\(T(2,1)\)</span> 与 <span class="math inline">\(T(1,2)\)</span> 在 <span class="math inline">\(Q_3/O\)</span> 上互换（<span class="math inline">\(2656\leftrightarrow1083\)</span>），在 <span class="math inline">\(K_4\)</span> 上相等（<span class="math inline">\(38\)</span>），正是 (0.1) 的数值影子。<span class="math inline">\(T(2,2)\)</span> 四图都是 <span class="math inline">\(2^{m-n+1}\cdot\tau\)</span> 的值：<span class="math inline">\(C_4\)</span> <span class="math inline">\(16\)</span>、<span class="math inline">\(K_4\)</span> <span class="math inline">\(64\)</span>、<span class="math inline">\(Q_3/O\)</span> <span class="math inline">\(4096\)</span>。</p>
+<p><strong>圈/割.</strong> <span class="math inline">\(C_4\)</span> 的圈空间维数 <span class="math inline">\(1\)</span>、割空间维数 <span class="math inline">\(3\)</span>；对偶的圈/割是 <span class="math inline">\(3/1\)</span>。<span class="math inline">\(K_4\)</span> 是 <span class="math inline">\(3/3\)</span>。<span class="math inline">\(Q_3\)</span> 是 <span class="math inline">\(5/7\)</span>，<span class="math inline">\(O\)</span> 是 <span class="math inline">\(7/5\)</span>；对偶互换。</p>
+<p><strong>互补双射.</strong> 对每个生成树 <span class="math inline">\(T\)</span>，<span class="math inline">\(E\setminus T\)</span> 是对偶的生成树；<span class="math inline">\(C_4\)</span> <span class="math inline">\(4\)</span> 个、<span class="math inline">\(K_4\)</span> <span class="math inline">\(16\)</span> 个、<span class="math inline">\(Q_3/O\)</span> 各 <span class="math inline">\(384\)</span> 个，逐个核验（脚本 §5）。</p>
+<hr />
+<h2 id="与已有共扼的位置">§4 与已有共扼的位置</h2>
+<p><strong>C25 是图级的平面对偶.</strong> 已有三条与“对偶”有关的条目都不是它：</p>
+<ul>
+<li><strong>C01 补图</strong>（Zb075、Zb131）：<span class="math inline">\(A\mapsto J-I-A\)</span> 把边换成非边，顶点集不变；平面对偶把顶点换成面，边数不变。</li>
+<li><strong>C13 拟阵对偶</strong>（Zb077、Zb081）：<span class="math inline">\(G^*\)</span> 的图拟阵是 <span class="math inline">\(G\)</span> 的图拟阵的对偶拟阵，<span class="math inline">\(r(M^*)=|E|-r(M)\)</span>；这是拟阵级的抽象对偶，C25 是它在平面图上的几何实现。</li>
+<li><strong>C22 Ising Kramers–Wannier</strong>（Zb079）：高温展开与低温展开在平面对偶上互换；那是<strong>模型级</strong>的对偶，C25 是<strong>图级</strong>的 Tutte 对偶。C22 的配分函数对偶可以由 C25 的 Tutte 读出（Ising 的 <span class="math inline">\(q=2\)</span> 随机簇表示），但 C22 不包含 <span class="math inline">\(T_G\)</span> 的完整信息。</li>
+</ul>
+<p><strong>实际收益.</strong> <span class="math inline">\(\tau(G)=\tau(G^*)\)</span> 把生成树计数的一半工作省掉：算一个平面图的对偶即可。Tutte 多项式在 <span class="math inline">\((1,1)\)</span> 给生成树、在 <span class="math inline">\((2,1)\)</span> 给连通子图、在 <span class="math inline">\((1,2)\)</span> 给无圈子图；对偶把这三类计数互换。C22 的自对偶点、C13 的秩公式都可以从 C25 的 <span class="math inline">\(T_G(x,y)=T_{G^*}(y,x)\)</span> 取特殊值得到。</p>
+<hr />
+<h2 id="机器核验">§5 机器核验</h2>
+<p><strong>主脚本.</strong> <code>ZeroGPU/src/zb139_planar_dual.py</code>：</p>
+<ul>
+<li>平面图数据（<span class="math inline">\(C_4\)</span>、<span class="math inline">\(K_4\)</span>、<span class="math inline">\(Q_3\)</span>、<span class="math inline">\(O\)</span>）与对偶（边–面关联）；</li>
+<li>Tutte 多项式（删除–收缩，多重图的桥/环判定，桥/环分别乘 <span class="math inline">\(x\)</span>/<span class="math inline">\(y\)</span>）；</li>
+<li>生成树计数（Matrix-Tree，多重图 Laplacian 余子式）；</li>
+<li>圈/割维数；</li>
+<li>互补双射（逐生成树核验）。</li>
+</ul>
+<p><strong>34/34 项检查全过</strong>：</p>
+<ul>
+<li>每个图的对偶边数等于原边数（4 项）；</li>
+<li>Tutte 对偶 <span class="math inline">\(T_G(x,y)=T_{G^*}(y,x)\)</span>（4 项）；</li>
+<li><span class="math inline">\(\tau(G)=\tau(G^*)\)</span>（4 项）；</li>
+<li><span class="math inline">\(\tau=T(1,1)\)</span>（4 项）；</li>
+<li>圈/割维数互换（8 项）；</li>
+<li>互补双射（4 项）；</li>
+<li><span class="math inline">\(C_4\)</span>、<span class="math inline">\(K_4\)</span> 的显式多项式（2 项）；</li>
+<li>其余 4 项（对偶边数、Matrix-Tree、<span class="math inline">\(T(1,1)\)</span> 的独立核验）。</li>
+</ul>
+<p><strong>独立复核.</strong> <code>_staging/zb139_crosscheck.py</code> 用<strong>秩生成函数</strong>重算 Tutte（对 <span class="math inline">\(2^{|E|}\)</span> 个子集求和，与删除–收缩是两条独立实现），并用 Matrix-Tree 独立算 <span class="math inline">\(\tau\)</span>；<span class="math inline">\(C_4/K_4/Q_3/O\)</span> 在 <span class="math inline">\((1,1),(2,1),(1,2),(2,2)\)</span> 四点全部一致，<strong>PASS</strong>。</p>
+<p><strong>数据.</strong> <code>ZeroGPU/results/zb139_planar_dual.json</code>。</p>
+<hr />
+<h2 id="输入分类与量纲">§6 输入分类与量纲</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">平面图 <span class="math inline">\(C_4,K_4,Q_3,O\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">§1、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">平面对偶 <span class="math inline">\(G^*\)</span></td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1 定义 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tutte 多项式 (1.1)</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1 定义 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">删除–收缩 (1.2)</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1 定义 1.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">生成树、圈空间、割空间</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1 定义 1.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">具体材料／物理映射</td>
+<td style="text-align: left;">观测／文献（F）</td>
+<td style="text-align: left;">不在本篇</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> 全部对象是有限图与整数系数多项式；<span class="math inline">\(T_G(x,y)\)</span> 的系数是整数，<span class="math inline">\(x,y\)</span> 无量纲。不引入新的有量纲常数。</p>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<ol type="1">
+<li><strong>对象</strong>：连通有限平面图（含多重图）。非连通图、非平面图不在本篇范围；非平面图没有平面对偶，C13 的拟阵对偶仍在，但不在 C25 的几何实现里。</li>
+<li><strong>对偶的定义</strong>：依赖平面嵌入。同一图的不同嵌入给出同构的对偶（对连通平面图，对偶在同构意义下唯一）；不讨论嵌入的旋转变换。</li>
+<li><strong>桥/环</strong>：对偶把桥换成环、环换成桥；Tutte 的 <span class="math inline">\(x/y\)</span> 因子对应这一对换。多重图的平行边按重数计数。</li>
+<li><strong>证明范围</strong>：定理 2.1 对边数归纳；推论 2.3 用 Euler 公式与圈–割对偶；定理 2.4 用边–面关联。三者的数值核验在 §3、§5。</li>
+<li><strong>C22/C13/C01 的边界</strong>：C22 是 Ising 模型级，C13 是拟阵级，C01 是补图；C25 是图级平面对偶。四者不互相替换。</li>
+<li><strong>材料</strong>：本篇是图论定理，不涉及具体材料参数；Ising 的临界温度、Potts 的自对偶点等模型级结论属于后续篇。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 1.1–1.4</td>
+<td style="text-align: left;">平面对偶、Tutte、生成树/圈/割、删除–收缩</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;"><span class="math inline">\(T_G(x,y)=T_{G^*}(y,x)\)</span></td>
+<td style="text-align: left;">导出（证明＋数值）</td>
+<td style="text-align: left;">§2、§3、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.2</td>
+<td style="text-align: left;"><span class="math inline">\(\tau(G)=\tau(G^*)\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.3</td>
+<td style="text-align: left;">互补双射</td>
+<td style="text-align: left;">导出（证明＋逐树核验）</td>
+<td style="text-align: left;">§2、§3、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.4</td>
+<td style="text-align: left;">圈–割正交</td>
+<td style="text-align: left;">导出（证明＋维数核验）</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3</td>
+<td style="text-align: left;"><span class="math inline">\(C_4/K_4/Q_3/O\)</span> 的 Tutte、<span class="math inline">\(\tau\)</span>、圈/割</td>
+<td style="text-align: left;">模型内数值</td>
+<td style="text-align: left;">§3；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">34/34、独立复核 PASS</td>
+<td style="text-align: left;">机器检查</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">输入分类</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7</td>
+<td style="text-align: left;">连通平面图、嵌入、桥/环、C22/C13/C01 边界</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">§7</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb139,
+  title  = {平面图的共扼：对偶图的 Tutte 多项式、生成树相等与圈–割正交},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb139},
+  url    = {https://sdoygb.github.io/Zero/Zb139/}
+}</pre></div><div class="nav"><a href="../Zb138/">← Zb138</a><a href="../Zb140/">Zb140 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

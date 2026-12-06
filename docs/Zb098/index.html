@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb098 · 随机突变与因果积累：跨代算子的两种形态与新可分辨性的出口</title>
+<meta name="description" content="随机突变与因果积累：跨代算子的两种形态与新可分辨性的出口">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb098 · 随机突变与因果积累：跨代算子的两种形态与新可分辨性的出口</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb043（毁灭与重播种）、Zb074（记录层与回写）、Zb084（记录 ⟺ β₁&gt;0）、Zb085（跨代不增与端口带宽）、Zb092（手性）、Zb093（接触账）、Zb094（因果可导出性）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb098_random_vs_record.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb098_random_vs_record.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-11</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>「随机突变给变异、选择给方向」把两个不同的算子混成一句话。本篇把它们落成跨代算子 <span class="math inline">\(g\)</span> 的两种形态，并算清各自买回什么：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{两种 }g:\quad g_R\ \text{依赖记录 }R;\qquad g_{\rm rand}\ \text{独立于 }R;\\
+&amp;\textbf{容量}:\quad |(g\circ f)(X)|\le|Y|\ \text{对两种 }g\ \text{都成立\ (定理 2.1)};\\
+&amp;\textbf{方向}:\quad g_R\ \text{改变的是\emph{方向}，不是容量\ (命题 3.1)};\\
+&amp;\textbf{新可分辨性}:\quad \text{只从循环之外来：初值、新层、结构改变\ (定理 4.1)};\\
+&amp;\textbf{外部因果}:\quad \text{经端口进入、受带宽滤波；输入放大}\ne\text{记录放大\ (定理 5.1)};\\
+&amp;\textbf{条件链}:\quad \text{行为}\to R\to\mathrm{seed}\to T\to\text{DNA 标签}\to\text{蛋白质}\ \text{（定理 7.1）};\\
+&amp;\textbf{身份}:\quad \text{归属（免费）}\to\text{记录（收费）}\to\text{自记录}\to\text{「人」（读法）}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>六条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>容量定理（定理 2.1）</strong>：<span class="math inline">\(g_R\)</span> 与 <span class="math inline">\(g_{\rm rand}\)</span> 的像集上界相同，都是 <span class="math inline">\(|Y|\)</span>——记录驱动不增加可分辨状态数。</li>
+<li><strong>方向命题（命题 3.1）</strong>：在同一适应度景观上，<span class="math inline">\(g_R\)</span> 的种群平均适应度上升，<span class="math inline">\(g_{\rm rand}\)</span> 不上升（机器核验，判据 D2）。</li>
+<li><strong>出口定理（定理 4.1）</strong>：迭代 <span class="math inline">\(g\circ f\)</span> 的可分辨状态数单调不增；新可分辨性只能来自初值、新层、结构改变、生长。</li>
+<li><strong>端口定理（定理 5.1）</strong>：外部因果经端口进入，端口是带宽窗口；并行放大输入空间（<span class="math inline">\(k^n\)</span>），不放大记录容量。</li>
+<li><strong>条件链（定理 7.1）</strong>：人的行为经「闭合入档 → 回写种子 → 引擎换支 → 标签更新」到达 DNA；换支是<strong>具名条件（C）</strong>，标签更新映射是<strong>结构选择（I）</strong>。</li>
+<li><strong>身份判据（命题 8.2）</strong>：身份在库内分三档——归属（免费）、记录（收费）、自记录；「人」不是对象，是对自记录子系统的读法（Zb084 §6.1）。</li>
+</ol>
+<p><strong>三处记账</strong>：适应度景观是<strong>具名条件（C）</strong>（外部给定）；端口切分是<strong>结构选择（I）</strong>（Zb074 定义 5.1）；条件链的换支阈值是<strong>具名条件（C）</strong>、闭合的具体化与标签更新映射是<strong>结构选择（I）</strong>（§7）。</p>
+<hr />
+<h2 id="一对象与两种跨代算子">一、对象与两种跨代算子</h2>
+<p><strong>记号</strong>（Zb043 定义 1.1 的同一对象）：<span class="math inline">\(X\)</span> 是基因型／状态集，<span class="math inline">\(Y\)</span> 是读出集，<span class="math inline">\(f:X\to Y\)</span> 是粗粒化（满射），<span class="math inline">\(g:Y\to X\)</span> 是截面（<span class="math inline">\(f\circ g=\mathrm{id}_Y\)</span>，Zb043 定理 1.2）。记录按 Zb074 定义 1.1：</p>
+<p><span class="math display">\[
+R_{t+1}=R_t+g(m_t),\qquad g\ge 0 .
+\tag{1.1}
+\]</span></p>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（两种 <span class="math inline">\(g\)</span>）.</strong> 称 <span class="math inline">\(g=g_R\)</span> 为<strong>记录驱动</strong>，若 <span class="math inline">\(g\)</span> 依赖 <span class="math inline">\(R\)</span>（如 Zb074 的回写 <span class="math inline">\(\mathrm{seed}_{t+1}=K\,R_t\)</span>）；称 <span class="math inline">\(g=g_{\rm rand}\)</span> 为<strong>随机重播种</strong>，若 <span class="math inline">\(g\)</span> 与 <span class="math inline">\(R\)</span> 独立（在纤维内均匀选代表）。</p>
+</blockquote>
+<p><strong>读法.</strong> 两者都是 Zb043 的合法截面——定理 1.2 只要求 <span class="math inline">\(f\circ g=\mathrm{id}_Y\)</span>，不要求 <span class="math inline">\(g\)</span> 依赖什么。<strong>选哪一种 <span class="math inline">\(g\)</span> 是结构选择（I）</strong>。</p>
+<p><strong>「因果积累」的读法.</strong> 本篇把「因果积累」读作 (1.1) 的 <span class="math inline">\(R\)</span> 单调增（Zb074 定义 1.1）：<span class="math inline">\(R\)</span> 只增不减。它与「可分辨状态数」是两个量——这是 §2 与 §4 的分工。</p>
+<hr />
+<h2 id="二容量两种-g-的上界相同">二、容量：两种 <span class="math inline">\(g\)</span> 的上界相同</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（记录驱动不增加容量）.</strong> 对任意 <span class="math inline">\(f:X\to Y\)</span> 与截面 <span class="math inline">\(g\)</span>，</p>
+</blockquote>
+<p><span class="math display">\[
+\bigl|(g\circ f)(X)\bigr|\le|Y|\le|X| .
+\tag{2.1}
+\]</span></p>
+<p><em>证明.</em> 即 Zb043 定理 2.2：<span class="math inline">\((g\circ f)(X)\subseteq g(Y)\)</span>，故基数 <span class="math inline">\(\le|g(Y)|\le|Y|\)</span>；又 <span class="math inline">\(f\)</span> 满射给 <span class="math inline">\(|Y|\le|X|\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-2"><strong>推论 2.2（<span class="math inline">\(g_R\)</span> 与 <span class="math inline">\(g_{\rm rand}\)</span> 的像集同界）.</strong> 两种 <span class="math inline">\(g\)</span> 的像集都满足 (2.1)；故「记录驱动」不改变可分辨状态数的上界。</p>
+</blockquote>
+<p><em>证明.</em> 定理 2.1 对任意截面成立，与 <span class="math inline">\(g\)</span> 是否依赖 <span class="math inline">\(R\)</span> 无关。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 D1）.</strong> 取 <span class="math inline">\(|X|=256\)</span>、<span class="math inline">\(|Y|=16\)</span> 的箱模型（脚本 <code>zb098_random_vs_record.py</code>）：<span class="math inline">\(|(g_R\circ f)(X)|=16\)</span>、<span class="math inline">\(|(g_{\rm rand}\circ f)(X)|=16\)</span>，两者相等且等于 <span class="math inline">\(|Y|\)</span>。</p>
+<p><strong>读法.</strong> 记录驱动改变的是「选哪个代表」，不是「能选几个代表」。<strong>因果积累（<span class="math inline">\(R\)</span> 增）与容量（<span class="math inline">\(|Y|\)</span>）是两个量。</strong></p>
+<hr />
+<h2 id="三方向g_r-与-g_rm-rand-的分工">三、方向：<span class="math inline">\(g_R\)</span> 与 <span class="math inline">\(g_{\rm rand}\)</span> 的分工</h2>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（方向来自 <span class="math inline">\(R\)</span>）.</strong> 设适应度 <span class="math inline">\(F:X\to\mathbb R\)</span> 给定（具名条件 C）。若 <span class="math inline">\(g_R\)</span> 选纤维内 <span class="math inline">\(F\)</span> 最大者、<span class="math inline">\(g_{\rm rand}\)</span> 均匀随机选，则一轮之后 <span class="math inline">\(g_R\)</span> 的像集的平均适应度不低于 <span class="math inline">\(g_{\rm rand}\)</span> 的像集。</p>
+</blockquote>
+<p><em>证明.</em> 对每根纤维 <span class="math inline">\(f^{-1}(y)\)</span>，<span class="math inline">\(g_R\)</span> 取 <span class="math inline">\(\arg\max F\)</span>，故 <span class="math inline">\(F(g_R(y))\ge F(g_{\rm rand}(y))\)</span> 对每个 <span class="math inline">\(y\)</span> 成立（随机选的任一点都在纤维内）。逐纤维相加即得。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 D2，种群版）.</strong> 同一景观、同一变异率（<span class="math inline">\(\mu=0.3\)</span>）、100 代、种群 100：<span class="math inline">\(g_R\)</span> 的平均适应度 <span class="math inline">\(0.1715\to0.3087\)</span>（<span class="math inline">\(+0.1372\)</span>）；<span class="math inline">\(g_{\rm rand}\)</span> 的 <span class="math inline">\(0.0763\to0.0893\)</span>（<span class="math inline">\(+0.0130\)</span>，无显著方向）。数据 <code>zb098_random_vs_record.json</code>。</p>
+<p><strong>读法.</strong> 随机变异提供<strong>探索</strong>（在 <span class="math inline">\(X\)</span> 内跳），记录驱动提供<strong>方向</strong>（选哪个留下）。两者不是替代关系：去掉 <span class="math inline">\(g_R\)</span>，变异仍在但方向丢失；去掉变异，<span class="math inline">\(g_R\)</span> 只能在已有 <span class="math inline">\(X\)</span> 里选。<strong>「选择由因果驱动」与「变异在 <span class="math inline">\(X\)</span> 内探索」同时成立。</strong></p>
+<hr />
+<h2 id="四新可分辨性迭代封顶与四个出口">四、新可分辨性：迭代封顶与四个出口</h2>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（迭代封顶）.</strong> 连做 <span class="math inline">\(n\)</span> 轮「毁灭—重播种」，可分辨状态数单调不增：</p>
+</blockquote>
+<p><span class="math display">\[
+\bigl|(g\circ f)^n(X)\bigr|\le|Y|\qquad(n\ge1).
+\tag{4.1}
+\]</span></p>
+<p><em>证明.</em> 即 Zb043 定理 2.2 与推论 2.4；Zb085 定理 5.1 给跨代版。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（Zb043 §2 原文）</strong>：「若要让可分辨状态数<strong>增长</strong>，增长量必须来自循环之外（初值或新层的引入），不能来自循环自身。」</p>
+<blockquote>
+<p id="cor-4-2"><strong>推论 4.2（新可分辨性的四个出口）.</strong> 由定理 4.1，<span class="math inline">\(|Y|\)</span> 不变时迭代不能产生新的可分辨状态；新状态只能来自下表四行之一。</p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">出口</th>
+<th style="text-align: left;">机制</th>
+<th style="text-align: left;">框架位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">初值丰富性</td>
+<td style="text-align: left;"><span class="math inline">\(X\)</span> 本来就有多个可分辨态</td>
+<td style="text-align: left;">Zb043 定义 1.1 的 <span class="math inline">\(X\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">新层</td>
+<td style="text-align: left;">增加读出层，<span class="math inline">\(Y\)</span> 变大</td>
+<td style="text-align: left;">Zb043 定理 2.2 的「循环之外」</td>
+</tr>
+<tr>
+<td style="text-align: left;">结构改变</td>
+<td style="text-align: left;">改 <span class="math inline">\(f\)</span>、<span class="math inline">\(g\)</span> 或舞台 <span class="math inline">\(\Gamma\)</span></td>
+<td style="text-align: left;">Zb043 的结构选择（I）</td>
+</tr>
+<tr>
+<td style="text-align: left;">生长</td>
+<td style="text-align: left;">参数放大（不是迭代）</td>
+<td style="text-align: left;">Zb074 §8：<span class="math inline">\(V^\star=V_{\max}(1-\lambda_d/p)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>机器核验（判据 D3，新层跳变）.</strong> 同一 <span class="math inline">\(X\)</span>：<span class="math inline">\(|Y|=16\)</span> 时像集 16；<span class="math inline">\(|Y|=32\)</span> 时像集 32。像集上限随 <span class="math inline">\(|Y|\)</span> 跳变，不随迭代轮数增长（脚本同上）。</p>
+<p><strong>读法.</strong> 「新构造」的账记在「<span class="math inline">\(X\)</span> 或 <span class="math inline">\(Y\)</span> 的改变」上，不记在「<span class="math inline">\(g\circ f\)</span> 的轮数」上。<strong>因果积累可以让 <span class="math inline">\(R\)</span> 一直增，但 <span class="math inline">\(R\)</span> 增不改变 <span class="math inline">\(|Y|\)</span>。</strong></p>
+<hr />
+<h2 id="五外部因果端口带宽合并">五、外部因果：端口、带宽、合并</h2>
+<blockquote>
+<p id="thm-5-1"><strong>定理 5.1（端口链）.</strong> 设系统与外部按 Zb074 定义 5.1 切分为 <span class="math inline">\(\mathcal H_{\rm sys}\otimes\bigotimes_a\mathcal H_{\rm port_a}\)</span>（外部改变只落在端口）。则： (i) 端口侧任意幺正不改系统约化态（Zb085 命题 2.1）； (ii) 端口的传递是带宽窗口 <span class="math inline">\(|\hat h(\omega)|^2=1/(1+(\omega\tau)^2)\)</span>（Zb085 命题 2.2）； (iii) <span class="math inline">\(n\)</span> 个端口、每端口 <span class="math inline">\(k\)</span> 个读数：同时读数给 <span class="math inline">\(k^n\)</span> 种输入，但输入上限不写进记录（Zb085 推论 2.3，容量侧见命题 4.2）。</p>
+</blockquote>
+<p><em>证明.</em> 即 Zb085 命题 2.1、命题 2.2、推论 2.3。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-5-2"><strong>推论 5.2（输入 <span class="math inline">\(\ne\)</span> 记录）.</strong> 外部因果（他人的、群体的、人造环境的）经端口进入，能放大的是<strong>输入空间</strong>；记录容量仍由 Zb074 命题 7.2 的 <span class="math inline">\(N=1+\lfloor\lambda/\kappa\rfloor\)</span> 与 Zb085 命题 4.2 的 <span class="math inline">\(I_{\rm rec}\le\ln(1+\lambda/\kappa)\)</span> 管。</p>
+</blockquote>
+<p><em>证明.</em> 定理 5.1(iii) 的读法；容量界即 Zb074 命题 7.2 与 Zb085 命题 4.2。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>合并（Zb084 定理 2.2）.</strong> 多个来源的事件集合并后仍是严格偏序（只要非空）；<strong>集合免费，记录不免费</strong>——入档要求 <span class="math inline">\(\beta_1&gt;0\)</span>（Zb084 命题 4.3）。</p>
+<p><strong>读法.</strong> 「很多人的因果混进来」在框架里是：合并（免费）＋端口滤波（带宽）＋回写（<span class="math inline">\(g_R\)</span>）。它改变方向与输入，不改变容量；要改变容量，仍须走推论 4.2 的新层／结构改变。</p>
+<hr />
+<h2 id="六与-dna蛋白质的接口">六、与 DNA、蛋白质的接口</h2>
+<ol type="1">
+<li><strong>变异</strong>：DNA 的随机突变在框架里是「在 <span class="math inline">\(X\)</span> 内探索」（<span class="math inline">\(g_{\rm rand}\)</span> 或变异算子）；它提供选项，不携带 <span class="math inline">\(R\)</span>。</li>
+<li><strong>方向</strong>：选择由 <span class="math inline">\(g_R\)</span> 给出（Zb074 回写）；记录 <span class="math inline">\(R\)</span> 只增（Zb074 定义 1.1）。</li>
+<li><strong>新构造（新蛋白质）</strong>：按推论 4.2，只能来自新层／结构改变／初值；蛋白质的结构记录是接触账（Zb093 定义 1.1），跨代 <span class="math inline">\(g\circ f\)</span> 压掉构象、保接触账（Zb093 推论 2.3）。</li>
+<li><strong>手性</strong>：手性判据在骨架层面（Zb092 判据 1.3）；<span class="math inline">\(\chi\)</span> 的符号是定向选择（I），符号的具体取值由 L2 相位驻点定（开放，背靠 Zb092 边界 4）。</li>
+</ol>
+<p><strong>读法.</strong> 在跨代算子层，「随机突变」与「记录驱动」是两种合法形态：前者不携带 <span class="math inline">\(R\)</span> 的信息，后者携带。<strong>选择的方向性来自 <span class="math inline">\(R\)</span>，不来自突变</strong>；而<strong>新结构的出现</strong>要另走推论 4.2 的出口。DNA／蛋白质的具体生物机制不在本篇对象里（开放，背靠 Zb093 的接触账与 Zb094 的可导出性）。</p>
+<hr />
+<h2 id="七人的因果到-dna层链与条件定理">七、人的因果到 DNA：层链与条件定理</h2>
+<h3 id="五段层链">7.1 五段层链</h3>
+<p>行为不是直接写进 DNA 的。它经四层传递，逐段有各自的档位：</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;">段</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">层</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">行为 → 事件集（身体是舞台上的子系统）</td>
+<td style="text-align: left;">L2</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">Zb084 定理 6.1</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">事件 → 记录 <span class="math inline">\(R\)</span>（<strong>闭合才入档</strong>）</td>
+<td style="text-align: left;">L1→L1′</td>
+<td style="text-align: left;"><strong>定理（条件：闭合）</strong></td>
+<td style="text-align: left;">Zb084 命题 4.3；Zb074 定义 1.1</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">记录 → 回写种子</td>
+<td style="text-align: left;">L1′→L2</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">Zb074 定义 2.1</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">种子 → 引擎换支</td>
+<td style="text-align: left;">L2</td>
+<td style="text-align: left;"><strong>具名条件（C）</strong></td>
+<td style="text-align: left;">§7.2 的 (iii)</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">引擎 → DNA 标签 → 蛋白质</td>
+<td style="text-align: left;">L2→R</td>
+<td style="text-align: left;"><strong>构造（I）＋开放</strong></td>
+<td style="text-align: left;">Zb093 推论 2.3（折叠记录）；翻译开放</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 段 1–3 是库内定理；段 4 的「换支」需要一条具名条件；段 5 的「引擎步 → 标签」是构造，翻译映射是开放（背靠 Zb093、Zb092）。</p>
+<h3 id="条件定理">7.2 条件定理</h3>
+<blockquote>
+<p id="thm-7-1"><strong>定理 7.1（条件链）.</strong> 给定四条： (i) <strong>闭合的具体化</strong>（哪些事件算闭合；结构选择 I）； (ii) <strong>回写核 <span class="math inline">\(K\)</span></strong>（结构选择 I；Zb074 定义 2.1）； (iii) <strong>换支条件</strong>：存在阈值 <span class="math inline">\(\tau\)</span> 与两支引擎 <span class="math inline">\(T_0,T_1\)</span>，<span class="math inline">\(\mathrm{seed}&lt;\tau\)</span> 用 <span class="math inline">\(T_0\)</span>、<span class="math inline">\(\ge\tau\)</span> 用 <span class="math inline">\(T_1\)</span>（具名条件 C）； (iv) <strong>标签更新映射</strong>（L2 引擎步 → DNA 标签；结构选择 I）； 则 <span class="math display">\[
+E_S\ \xrightarrow{\text{闭合}}\ R\ \xrightarrow{K}\ \mathrm{seed}\ \xrightarrow{\tau}\ T_1\ \xrightarrow{\text{(iv)}}\ \text{DNA 标签}\ \xrightarrow{T_{\rm tr}}\ \text{蛋白质}
+\]</span> 成立；缺任一条，链断在对应层（Zb094 命题 1.1 的同一条读法）。</p>
+</blockquote>
+<p><em>证明.</em> 逐段：段 1 = Zb084 定理 6.1；段 2 = Zb084 命题 4.3 ＋ Zb074 定义 1.1；段 3 = Zb074 定义 2.1；段 4 = 给定的 (iii)；段 5 = 给定的 (iv) 与 Zb093 推论 2.3。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="触发延迟">7.3 触发延迟</h3>
+<blockquote>
+<p id="cor-7-2"><strong>推论 7.2（条件形式）.</strong> 设 <span class="math inline">\(K\)</span> 为对角或一跳核（<span class="math inline">\(K\ge0\)</span>），<span class="math inline">\(g\)</span> 线性，脉冲等幅 <span class="math inline">\(c\)</span>。则 <span class="math inline">\(\mathrm{seed}\)</span> 单调；首次穿越阈值 <span class="math inline">\(\tau\)</span> 的时刻为 <span class="math display">\[
+t^\ast=\Bigl\lceil\frac{\tau}{c\,K_{\rm eff}}\Bigr\rceil,
+\]</span> 其中 <span class="math inline">\(K_{\rm eff}\)</span> 为 <span class="math inline">\(K\)</span> 在 <span class="math inline">\(v_s\)</span> 上的对角元或邻接权重和。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(R_t=c\,t\)</span>（线性 <span class="math inline">\(g\)</span>、等幅脉冲）；<span class="math inline">\(\mathrm{seed}_t=K_{\rm eff}R_t\)</span>；令 <span class="math inline">\(K_{\rm eff}c\,t&gt;\tau\)</span> 解得。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 三个量可测：脉冲强度 <span class="math inline">\(c\)</span>、阈值 <span class="math inline">\(\tau\)</span>、回写核权重 <span class="math inline">\(K_{\rm eff}\)</span>。</p>
+<h3 id="两处精确化">7.4 两处精确化</h3>
+<ol type="1">
+<li><strong>不是所有行为都积累</strong>：事件集免费（Zb084 定理 6.1），记录只写闭合事件（Zb084 命题 4.3）。故「人的因果积累」的准确形式是「闭合行为的记录」。</li>
+<li><strong>换支是具名条件，不是导出</strong>：Zb074 只写 <span class="math inline">\(\mathrm{seed}=K\,R\)</span>，不写「seed 进入引擎」；定理 7.1 把它列为 (iii)。</li>
+</ol>
+<hr />
+<h2 id="八人的身份因果先于读法">八、人的身份：因果先于读法</h2>
+<h3 id="因果先于人">8.1 因果先于「人」</h3>
+<blockquote>
+<p id="prop-8-1"><strong>命题 8.1（因果偏序不依赖「人」）.</strong> 因果偏序 <span class="math inline">\((v,n)\prec(w,m)\iff m&gt;n\)</span> 且 <span class="math inline">\(w\)</span> 恰在 <span class="math inline">\(m-n\)</span> 步可达自 <span class="math inline">\(v\)</span>，由舞台 <span class="math inline">\(\Gamma_R\)</span> 与箭头 <span class="math inline">\(\tau\)</span> 导出（Zb071 命题 2.2）；它不需要「人」这个对象。</p>
+</blockquote>
+<p><em>证明.</em> 即 Zb071 命题 2.2 与定义 1.2：偏序只用到舞台的邻域可达与步指标。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="人是读法不是对象">8.2 「人」是读法，不是对象</h3>
+<p>Zb084 §6.1 的读法：「像人一样」读作「像任何带事件集的子系统一样」；观察者是普通子系统、没有特权地位（Zb023 命题 3.2）；本篇不另立「人」这个对象。</p>
+<h3 id="身份的三档">8.3 身份的三档</h3>
+<blockquote>
+<p id="prop-8-2"><strong>命题 8.2（身份的三种档位）.</strong> 子系统的身份在库内分三档： (i) <strong>归属</strong>：非空事件集 → 携带因果集合（免费；Zb084 定理 6.1）； (ii) <strong>记录</strong>：闭合事件 + 含圈舞台（<span class="math inline">\(\beta_1&gt;0\)</span>）→ 非零入档（收费；Zb084 命题 4.3）； (iii) <strong>自记录</strong>：闭合词自含其历史（Zb071 命题 10.1–10.3：后缀是某旋转的前缀；类保留循环次序、丢起点；自含者没有「当下」）。</p>
+</blockquote>
+<p><em>证明.</em> (i) Zb084 定理 6.1；(ii) Zb084 命题 4.3；(iii) Zb071 命题 10.1–10.3。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="精确顺序">8.4 精确顺序</h3>
+<p><span class="math display">\[
+\text{因果}\to\text{事件集}\to\text{记录}\to\text{自记录}\to\text{「人」（读法）}.
+\]</span></p>
+<p>不是「人 → 人事」；是「因果 → 事件 → 记录 → 自记录 → 人（读法）」。</p>
+<h3 id="边界">8.5 边界</h3>
+<p>「思想／意识」在库内没有对应对象；最接近的结构是自记录（命题 8.2 的 (iii)）。「人」不立为对象（Zb084 §6.1）。</p>
+<hr />
+<h2 id="九可检验的三条">九、可检验的三条</h2>
+<ol type="1">
+<li><strong>迭代封顶</strong>：定向进化中每代可分辨变体数不增，增长的是高适应度变体比例；若可分辨变体数单调上升，则必有新层／结构改变介入。</li>
+<li><strong>方向与容量分离</strong>：同一选择压下，<span class="math inline">\(g_R\)</span> 组达到目标更快，但两组可分辨变体数上界相同（判据 D1／D2 的实验版）。</li>
+<li><strong>新层跳变</strong>：引入新基因后，可分辨状态数跳变；单纯增加个体或传代不跳变（判据 D3 的实验版）。</li>
+</ol>
+<hr />
+<h2 id="十边界">十、边界</h2>
+<ol type="1">
+<li><strong>适应度是具名条件（C）</strong>：<span class="math inline">\(F\)</span> 由外部给定；本篇不导出 <span class="math inline">\(F\)</span> 的具体形状。</li>
+<li><strong>机器核验是 toy 模型</strong>（<span class="math inline">\(|X|=256\)</span>、<span class="math inline">\(|Y|=16\)</span>、种群 100、100 代）：命题 3.1 的严格部分是逐纤维不等式；种群版与 E3 是机器核验，不是定理。</li>
+<li><strong>端口切分是结构选择（I）</strong>（Zb074 定义 5.1）：换切分会换端口定义。</li>
+<li><strong>DNA／蛋白质的具体机制不在本篇</strong>：本篇给的是跨代算子层的接口；具体生物机制（复制、转录、翻译）未在本库重推（开放，背靠 Zb093、Zb094）。</li>
+<li><strong>「因果积累」只读作 <span class="math inline">\(R\)</span> 的单调增</strong>：它不等于「容量增长」；容量增长走推论 4.2。</li>
+<li><strong>条件链的开放项</strong>：引擎转移核与翻译映射未在库内建立（开放，背靠 Zb049 的引擎定义、Zb093 的接触账）；定理 7.1 只给「给定四条后的链」。</li>
+<li><strong>「人」不立为对象</strong>：身份判据是结构判据（归属／记录／自记录三档）；「人」是读法，不是定理（Zb084 §6.1）；「思想／意识」不在库内对象里。</li>
+</ol>
+<hr />
+<h2 id="十一自检">十一、自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 1.1</td>
+<td style="text-align: left;">两种 <span class="math inline">\(g\)</span>：<span class="math inline">\(g_R\)</span> 与 <span class="math inline">\(g_{\rm rand}\)</span></td>
+<td style="text-align: left;">构造（I）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">两像集上界 <span class="math inline">\(= |Y|\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2；Zb043 定理 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.2</td>
+<td style="text-align: left;">记录驱动不增容量</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.1</td>
+<td style="text-align: left;"><span class="math inline">\(g_R\)</span> 选纤维内最大者 ⟹ 平均适应度不低</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.1</td>
+<td style="text-align: left;">迭代封顶</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4；Zb043 定理 2.2、Zb085 定理 5.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 4.2</td>
+<td style="text-align: left;">新可分辨性四个出口</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 5.1</td>
+<td style="text-align: left;">端口链：不写记录、带宽、输入放大</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§5；Zb085 命题 2.1–2.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 5.2</td>
+<td style="text-align: left;">输入 <span class="math inline">\(\ne\)</span> 记录</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§5；Zb074 命题 7.2、Zb085 命题 4.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">判据 D1</td>
+<td style="text-align: left;">两像集 <span class="math inline">\(=16\)</span>（<span class="math inline">\(|Y|=16\)</span>）</td>
+<td style="text-align: left;">机器核验</td>
+<td style="text-align: left;"><code>zb098_random_vs_record.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">判据 D2</td>
+<td style="text-align: left;"><span class="math inline">\(g_R\)</span> 适应度 <span class="math inline">\(+0.1372\)</span>、<span class="math inline">\(g_{\rm rand}\)</span> <span class="math inline">\(+0.0130\)</span></td>
+<td style="text-align: left;">机器核验</td>
+<td style="text-align: left;">同上</td>
+</tr>
+<tr>
+<td style="text-align: left;">判据 D3</td>
+<td style="text-align: left;"><span class="math inline">\(|Y|\)</span>：16→32，像集 16→32</td>
+<td style="text-align: left;">机器核验</td>
+<td style="text-align: left;">同上</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 8.2</td>
+<td style="text-align: left;">身份三档：归属（免费）／记录（收费）／自记录</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§8.3；Zb084 定理 6.1、命题 4.3、Zb071 命题 10.1–10.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">开放</td>
+<td style="text-align: left;">「人」不立为对象；「思想／意识」无库内对象</td>
+<td style="text-align: left;">读法（Zb084 §6.1）</td>
+<td style="text-align: left;">§8</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 7.1</td>
+<td style="text-align: left;">条件链：行为→记录→种子→引擎→DNA→蛋白质</td>
+<td style="text-align: left;">条件叠加</td>
+<td style="text-align: left;">§7.2；Zb084 定理 6.1、Zb074 定义 1.1／2.1、Zb093 推论 2.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 7.2</td>
+<td style="text-align: left;">触发延迟 <span class="math inline">\(t^\ast=\lceil\tau/(cK_{\rm eff})\rceil\)</span></td>
+<td style="text-align: left;">导出（条件于 7.1 的 (iii)）</td>
+<td style="text-align: left;">§7.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">开放</td>
+<td style="text-align: left;">引擎步→标签的转移核；DNA→蛋白质的翻译</td>
+<td style="text-align: left;">开放（背靠 Zb049、Zb093）</td>
+<td style="text-align: left;">§7.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">开放</td>
+<td style="text-align: left;">DNA／蛋白质的具体机制（复制／转录／翻译）</td>
+<td style="text-align: left;">开放（背靠 Zb093、Zb094）</td>
+<td style="text-align: left;">§6、§8</td>
+</tr>
+<tr>
+<td style="text-align: left;">开放</td>
+<td style="text-align: left;"><span class="math inline">\(\chi\)</span> 的符号取值由 L2 相位驻点定</td>
+<td style="text-align: left;">开放（背靠 Zb092 边界 4）</td>
+<td style="text-align: left;">§6</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb098,
+  title  = {随机突变与因果积累：跨代算子的两种形态与新可分辨性的出口},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb098},
+  url    = {https://sdoygb.github.io/Zero/Zb098/}
+}</pre></div><div class="nav"><a href="../Zb097/">← Zb097</a><a href="../Zb099/">Zb099 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

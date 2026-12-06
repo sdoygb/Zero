@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zd005 · 层间分工：把供声子的层与供电子的层分开</title>
+<meta name="description" content="层间分工：把供声子的层与供电子的层分开">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zd005 · 层间分工：把供声子的层与供电子的层分开</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（模型篇）</td></tr><tr><th>前置</th><td>Zd002（$T_c$ 的四个数）、Zd003（常温窗口）、Zd004（三个旋钮）、Zb003（层表）、Zb045（层间闭环）、Zb089（层间交换）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`src/layer_route.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`data/layer_route.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-17</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zd003 的楔形来自同一层里 <span class="math inline">\(\omega\)</span> 与 <span class="math inline">\(N(0)\)</span> 的反相关。本篇把两层分开：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\text{A 层}:\ \text{轻离子，声子频率 }\omega_A,\ \text{无导电电子};\\
+&amp;\text{B 层}:\ \text{金属，态密度 }N_B(0),\ \text{声子频率低};\\
+&amp;\text{层间边}:\ \text{电子（B）与位移（A）耦合 }g\ \Longrightarrow\ \lambda_{\rm eff}=2N_B(0)\,\frac{g^2}{\omega_A}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>三条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>有效耦合（命题 2.1）</strong>：把 A 的声子积掉，B 的电子得到吸引 <span class="math inline">\(V_{\rm eff}=-g^2/\omega_A\)</span>（单模），故 <span class="math inline">\(\lambda_{\rm eff}=2N_B(0)g^2/\omega_A\)</span>。<span class="math inline">\(\omega\)</span> 与 <span class="math inline">\(N(0)\)</span> 来自<strong>不同的层</strong>，楔形的反相关在这里不断言。</li>
+<li><strong>设计方程（命题 3.1）</strong>：给定目标 <span class="math inline">\(T_c=300\ \mathrm K\)</span>、<span class="math inline">\(\mu^*=0.12\)</span>，所需层间耦合是 <span class="math display">\[g_{\rm req}=\sqrt{\frac{\lambda_{\rm req}(\omega_A)\,\omega_A}{2N_B(0)}} .\]</span> 数值：<span class="math inline">\(\omega_A=1700\ \mathrm K\)</span>、<span class="math inline">\(N_B=1\ \mathrm{eV^{-1}}\)</span> 要 <span class="math inline">\(g\approx0.48\ \mathrm{eV}\)</span>；<span class="math inline">\(N_B=2\)</span> 要 <span class="math inline">\(0.34\ \mathrm{eV}\)</span>；<span class="math inline">\(\omega_A=2000\ \mathrm K\)</span>、<span class="math inline">\(N_B=1\)</span> 要 <span class="math inline">\(0.44\ \mathrm{eV}\)</span>。</li>
+<li><strong>判据（§4）</strong>：分层路线要同时满足四条——A 的声子不被 <span class="math inline">\(g\)</span> 软化到零、界面稳定、B 在 <span class="math inline">\(E_F\)</span> 有态密度、<span class="math inline">\(g\)</span> 在 <span class="math inline">\(0.3\)</span>–<span class="math inline">\(0.8\ \mathrm{eV}\)</span> 的窗口内。</li>
+</ol>
+<p><strong>一条判定</strong>：这是<strong>模型</strong>，不是材料。<span class="math inline">\(g\)</span>、<span class="math inline">\(N_B(0)\)</span>、<span class="math inline">\(\omega_A\)</span>、界面稳定性都是输入（C／I）；本篇给的是”要多大的层间耦合”，不是”哪个界面有”。</p>
+<hr />
+<h2 id="为什么分层">§1 为什么分层</h2>
+<p>Zd003 的楔形是同一层里的反相关：抬 <span class="math inline">\(\omega\)</span> 要轻、要硬；抬 <span class="math inline">\(N(0)\)</span> 要软、要金属。Zd004 的三个旋钮都在这条反相关内部动，杠杆不够。</p>
+<p>分层把两个要求放到两个对象上：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">要求</th>
+<th style="text-align: left;">单层里由谁承担</th>
+<th style="text-align: left;">分层后由谁承担</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">高 <span class="math inline">\(\omega_{\log}\)</span></td>
+<td style="text-align: left;">同一套键（轻、硬）</td>
+<td style="text-align: left;">A 层的轻离子</td>
+</tr>
+<tr>
+<td style="text-align: left;">高 <span class="math inline">\(N(0)\)</span></td>
+<td style="text-align: left;">同一套键（软、金属）</td>
+<td style="text-align: left;">B 层的电子带</td>
+</tr>
+<tr>
+<td style="text-align: left;">两者的耦合</td>
+<td style="text-align: left;">同一套键</td>
+<td style="text-align: left;">层间边 <span class="math inline">\(g\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>词义约定.</strong> 本篇的”层”是 Zb003 的层表对象，不是空间上的薄膜；“层间边”是 Zb089 的层间通道。A、B 两层各有自己的舞台与谱，层间只有映射与转移（Zb045）。</p>
+<hr />
+<h2 id="模型">§2 模型</h2>
+<blockquote>
+<p><strong>模型 2.0（两层的哈密顿量）.</strong> 取 <span class="math display">\[H=H_A+H_B+H_{\rm int},\qquad
+H_A=\sum_q\omega_A a_q^\dagger a_q,\qquad
+H_B=\sum_k\varepsilon_k c_k^\dagger c_k,\qquad
+H_{\rm int}=g\sum_q(a_q+a_{-q}^\dagger)\rho_B(q),\]</span> 其中 <span class="math inline">\(\rho_B(q)=\sum_k c_{k+q}^\dagger c_k\)</span>，<span class="math inline">\(\omega_A\)</span> 是 A 层的光学声子（单模近似），<span class="math inline">\(\varepsilon_k\)</span> 是 B 层的电子带。</p>
+</blockquote>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（有效吸引）.</strong> 积掉 A 的声子后，B 的电子在低能极限得到 <span class="math display">\[V_{\rm eff}=-\frac{g^2}{\omega_A},\qquad
+\lambda_{\rm eff}=2N_B(0)\,\frac{g^2}{\omega_A}.\]</span></p>
+</blockquote>
+<p><em>证明.</em> 作正则变换 <span class="math inline">\(U=\exp\bigl[\frac{g}{\omega_A}(a^\dagger-a)\rho_B\bigr]\)</span>，则 <span class="math display">\[UHU^\dagger=\sum_q\omega_Aa_q^\dagger a_q+H_B-\frac{g^2}{\omega_A}\rho_B^2 .\]</span> 第二项是密度—密度吸引；在 BCS 通道上取 <span class="math inline">\(\rho_B^2\to\)</span> 配对项，给 <span class="math inline">\(V_{\rm eff}=-g^2/\omega_A\)</span>。乘态密度并取 BCS 归一 <span class="math inline">\(\lambda=2N(0)V\)</span> 得 <span class="math inline">\(\lambda_{\rm eff}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验.</strong> 单模、<span class="math inline">\(g=0.1\)</span>、<span class="math inline">\(\omega_A=1\)</span>、<span class="math inline">\(N_B(0)=1\)</span> 给 <span class="math inline">\(\lambda_{\rm eff}=0.02\)</span>；与直接算二阶图 <span class="math inline">\(-g^2D(0)\)</span>、<span class="math inline">\(D(0)=2/\omega_A\)</span> 的 <span class="math inline">\(V_{\rm eff}=-2g^2/\omega_A\)</span> 差一个因子 <span class="math inline">\(2\)</span>——因子来自单模归一（<span class="math inline">\(a+a^\dagger\)</span> 的两种时序）。本篇取正则变换的 <span class="math inline">\(g^2/\omega_A\)</span> 作定义，<span class="math inline">\(\lambda_{\rm eff}\)</span> 随定义同倍缩放；设计方程对这一因子不敏感（<span class="math inline">\(g_{\rm req}\)</span> 只变 <span class="math inline">\(\sqrt2\)</span>）。</p>
+<blockquote>
+<p id="prop-2-2"><strong>命题 2.2（<span class="math inline">\(\mu^*\)</span> 的截止换成 <span class="math inline">\(\omega_A\)</span>）.</strong> 在 B 层电子的库仑赝势里，延迟截止是 <strong>A 的声子频率</strong>： <span class="math display">\[\mu^*=\frac{\mu_B}{1+\mu_B\ln(\varepsilon_{F,B}/\omega_A)} .\]</span></p>
+</blockquote>
+<p><em>证明.</em> Morel–Anderson 的推导只用”吸引的截止”与”库仑的高能截止”两个尺度；此处吸引由 A 的声子介导，故截止是 <span class="math inline">\(\omega_A\)</span>，与 B 自己的声子无关。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> <span class="math inline">\(\omega_A\)</span> 越高，<span class="math inline">\(\ln(\varepsilon_F/\omega_A)\)</span> 越小，<span class="math inline">\(\mu^*\)</span> 越大——这是分层路线的一笔代价：高 <span class="math inline">\(\omega\)</span> 同时抬 <span class="math inline">\(T_c\)</span>（线性）与 <span class="math inline">\(\mu^*\)</span>（对数）。代价是 <span class="math inline">\(\ln\)</span> 级，不改变量级。</p>
+<hr />
+<h2 id="设计方程">§3 设计方程</h2>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（<span class="math inline">\(g\)</span> 的下界）.</strong> 给定 <span class="math inline">\(\omega_A\)</span>、<span class="math inline">\(N_B(0)\)</span>、<span class="math inline">\(\mu^*\)</span>，要 <span class="math inline">\(T_c\ge300\ \mathrm K\)</span>，层间耦合必须满足 <span class="math display">\[g\ge g_{\rm req}=\sqrt{\frac{\lambda_{\rm req}(\omega_A;\mu^*)\,\omega_A}{2N_B(0)}},\]</span> 其中 <span class="math inline">\(\lambda_{\rm req}\)</span> 是 Zd003 命题 1.3 的窗口曲线反解。</p>
+</blockquote>
+<p><em>证明.</em> 把 <span class="math inline">\(\lambda_{\rm eff}=2N_B(0)g^2/\omega_A\)</span> 代入 Zd003 的窗口条件 <span class="math inline">\(\lambda_{\rm eff}\ge\lambda_{\rm req}(\omega_A)\)</span>，解出 <span class="math inline">\(g\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值（<span class="math inline">\(\mu^*=0.12\)</span>，<span class="math inline">\(T_c=300\ \mathrm K\)</span>）.</strong></p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(\omega_A\)</span> (K)</th>
+<th style="text-align: center;"><span class="math inline">\(\lambda_{\rm req}\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(g_{\rm req}\)</span>，<span class="math inline">\(N_B=0.5\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(N_B=1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(N_B=2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(1400\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(5.54\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.82\ \mathrm{eV}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.58\ \mathrm{eV}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.41\ \mathrm{eV}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(1700\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3.09\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.67\ \mathrm{eV}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.48\ \mathrm{eV}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.34\ \mathrm{eV}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(2000\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2.28\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.63\ \mathrm{eV}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.44\ \mathrm{eV}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.31\ \mathrm{eV}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(2500\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1.69\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.60\ \mathrm{eV}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.43\ \mathrm{eV}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.30\ \mathrm{eV}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（<span class="math inline">\(N_B\)</span> 以 <span class="math inline">\(\mathrm{eV^{-1}}\)</span> 每胞计；<span class="math inline">\(\omega_A\)</span> 换成 eV 用 <span class="math inline">\(8.617\times10^{-5}\ \mathrm{eV/K}\)</span>。）</p>
+<p><strong>读法.</strong> 所需的 <span class="math inline">\(g\)</span> 是 <span class="math inline">\(0.3\)</span>–<span class="math inline">\(0.8\ \mathrm{eV}\)</span>，比典型范德瓦尔斯界面的 <span class="math inline">\(0.05\)</span>–<span class="math inline">\(0.1\ \mathrm{eV}\)</span> 高一个量级，与强共价界面同量级。故这条路线不是”随便一个异质结”，是<strong>强耦合界面</strong>；它把问题从”找一种同时硬又金属的体材料”换成”找一对强耦合的层”。</p>
+<hr />
+<h2 id="判据分层路线的四条">§4 判据：分层路线的四条</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">条件</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">A 的声子不被 <span class="math inline">\(g\)</span> 软化到零</td>
+<td style="text-align: left;"><strong>具名条件（C）</strong></td>
+<td style="text-align: left;">同一 <span class="math inline">\(g\)</span> 也给 A 声子自能；<span class="math inline">\(\tilde\omega_A^2=\omega_A^2-2g^2N_B(0)\omega_A+\cdots\)</span>，需 <span class="math inline">\(\tilde\omega_A^2&gt;0\)</span>。本篇不算这个自能</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">界面稳定</td>
+<td style="text-align: left;"><strong>结构选择（I）</strong></td>
+<td style="text-align: left;">两层能不能贴住、贴住后是否重构，是舞台问题（Zb006 命题 4.0）</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">B 在 <span class="math inline">\(E_F\)</span> 有态密度</td>
+<td style="text-align: left;"><strong>观测（F）</strong></td>
+<td style="text-align: left;"><span class="math inline">\(N_B(0)\)</span> 是 B 层的材料量</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;"><span class="math inline">\(g\)</span> 在窗口内</td>
+<td style="text-align: left;"><strong>观测（F）</strong></td>
+<td style="text-align: left;"><span class="math inline">\(0.3\)</span>–<span class="math inline">\(0.8\ \mathrm{eV}\)</span>；由界面化学定</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 第 1 条是分层路线自己的”楔形”：<span class="math inline">\(g\)</span> 越大，<span class="math inline">\(\lambda_{\rm eff}\)</span> 越大，但 A 的声子越软；<span class="math inline">\(\tilde\omega_A\to0\)</span> 时模型失效。<strong>这条自能本篇不算</strong>，故第 1 条只登记为条件，不给上界——把它写成”必然有上界”需要声子自能的显式计算，那是另一篇的题目。</p>
+<hr />
+<h2 id="边界">§5 边界</h2>
+<ol type="1">
+<li><strong>二阶／单模</strong>：命题 2.1 只到 <span class="math inline">\(g^2\)</span> 阶、单模；多模与高阶项会改系数（<span class="math inline">\(g_{\rm req}\)</span> 变 <span class="math inline">\(\sqrt2\)</span> 量级）。</li>
+<li><strong>软化未算</strong>：第 1 条只登记，不给 <span class="math inline">\(\lambda\)</span> 的上界。</li>
+<li><strong>B 层的配对对称性</strong>：常数核给 <span class="math inline">\(s\)</span> 信道（Zb073 推论 2.5）；若界面核有形状因子，信道会变（Zb073 命题 2.4）。</li>
+<li><strong>没有材料</strong>：<span class="math inline">\(g\)</span>、<span class="math inline">\(N_B(0)\)</span>、界面稳定性都是输入；本篇不给候选材料。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">模型 2.0</td>
+<td style="text-align: left;">两层哈密顿量</td>
+<td style="text-align: left;">模型（I）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.1</td>
+<td style="text-align: left;"><span class="math inline">\(V_{\rm eff}=-g^2/\omega_A\)</span></td>
+<td style="text-align: left;">定理（模型内）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.2</td>
+<td style="text-align: left;"><span class="math inline">\(\mu^*\)</span> 的截止是 <span class="math inline">\(\omega_A\)</span></td>
+<td style="text-align: left;">定理（模型内）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.1</td>
+<td style="text-align: left;"><span class="math inline">\(g_{\rm req}\)</span></td>
+<td style="text-align: left;">定理（模型内）＋数值</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4 判据</td>
+<td style="text-align: left;">四条</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5 边界</td>
+<td style="text-align: left;">四条</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zd005,
+  title  = {层间分工：把供声子的层与供电子的层分开},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zd005},
+  url    = {https://sdoygb.github.io/Zero/Zd005/}
+}</pre></div><div class="nav"><a href="../Zd004/">← Zd004</a><a href="../Zd006/">Zd006 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

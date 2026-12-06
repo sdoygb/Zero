@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zd019 · 两种金属叠层的配对增强：能隙矩阵与设计窗口</title>
+<meta name="description" content="两种金属叠层的配对增强：能隙矩阵与设计窗口">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zd019 · 两种金属叠层的配对增强：能隙矩阵与设计窗口</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（模型篇）</td></tr><tr><th>前置</th><td>Zd002（四个数）、Zd005（层间分工）、Zd011（$g_{\rm req}$）、Zd014（形变势）、Zd018（界面 $g$）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`src/design_windows.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`data/design_windows.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-17</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zd005 把 <span class="math inline">\(T_c\)</span> 当成”单个耦合 <span class="math inline">\(\lambda\)</span>“的函数。本篇把<strong>两个带（两种金属）的能隙方程</strong>写成矩阵，问”多带／多层叠加能把 <span class="math inline">\(T_c\)</span> 抬多少”。</p>
+<p><strong>四条模型内结果</strong>：</p>
+<ol type="1">
+<li><strong>能隙矩阵（命题 1.1）</strong>：<span class="math inline">\(N\)</span> 个简并带、带内 <span class="math inline">\(\lambda_0\)</span>、带间 <span class="math inline">\(\lambda_{12}\)</span> 时，最大本征值 <span class="math display">\[
+\boxed{\;\lambda_{\max}=\lambda_0+(N-1)\lambda_{12}.\;}
+\tag{0.1}
+\]</span> 带间耦合是<strong>建设性相加</strong>，不是体积相加；分层／分股若被绝缘层隔开，<span class="math inline">\(\lambda\)</span> 是强度量、不随层数升（这是与”七螺旋通道计数”的分界）。</li>
+<li><strong>带边失配（命题 1.2）</strong>：两带带边错开 <span class="math inline">\(\delta\)</span> 时，带间配对核变成 <span class="math inline">\(L_{12}(T,\delta)\)</span>，<span class="math inline">\(\delta\to0\)</span> 回到 <span class="math inline">\(\lambda_0+\lambda_{12}\)</span>，<span class="math inline">\(\delta\)</span> 大时回到单带。</li>
+<li><strong>300 K 的门槛（命题 1.3，背靠 Zd002）</strong>：<span class="math inline">\(\omega=1916\ \mathrm K\)</span> 时要 <span class="math inline">\(\lambda_{\rm tot}=2.445\)</span>；<span class="math inline">\(\omega=5180\ \mathrm K\)</span>（O–H 伸缩）时要 <span class="math inline">\(0.952\)</span>；<span class="math inline">\(\omega=846\ \mathrm K\)</span>（MgB<span class="math inline">\(_2\)</span>）在 Allen–Dynes 形式内到不了 300 K。</li>
+<li><strong>库仑赝势矩阵（命题 1.4）</strong>：<span class="math inline">\(\lambda_{\rm eff}=(\lambda_0-\mu^*_0)+(N-1)(\lambda_{12}-\mu^*_{12})\)</span>——<strong>判决量是净带间耦合 <span class="math inline">\(\lambda_{12}-\mu^*_{12}\)</span></strong>，不是 <span class="math inline">\(\lambda_{12}\)</span> 本身。</li>
+</ol>
+<p><strong>设计窗口（§5）</strong>：质量匹配 <span class="math inline">\(\le1\%\)</span>、<span class="math inline">\(N_{\rm sub}\approx40\)</span>、净耦合 <span class="math inline">\(\ge0.06\)</span> 时模型给 <span class="math inline">\(T_c\approx316\ \mathrm K\)</span>；净耦合 <span class="math inline">\(0.01\)</span> 时只给 <span class="math inline">\(20\ \mathrm K\)</span>。窗口的三条同时成立是<strong>设计条件</strong>，不是自然结果。</p>
+<hr />
+<h2 id="对象与模型">1. 对象与模型</h2>
+<p>两个带 <span class="math inline">\(a=1,2\)</span>（两种金属各提供一个带），线性化能隙方程（Zb063 定理 2.5 的多带推广，模型）：</p>
+<p><span class="math display">\[
+\Delta_a=\sum_b(\lambda_{ab}-\mu^*_{ab})\,L_{ab}(T)\,\Delta_b,\qquad
+L_{ab}(T)=\ln\frac{1.13\,\omega_{ab}}{T}.
+\tag{1.1}
+\]</span></p>
+<ul>
+<li><span class="math inline">\(\lambda_{aa}=\lambda_0\)</span>（带内）、<span class="math inline">\(\lambda_{12}=\lambda_{21}\)</span>（带间，<strong>具名条件 C</strong>）；</li>
+<li><span class="math inline">\(\mu^*_{aa}=\mu^*_0\)</span>、<span class="math inline">\(\mu^*_{12}\)</span>（库仑赝势，<strong>C</strong>）；</li>
+<li><span class="math inline">\(\omega_{ab}\)</span>：对角取各带的声子截止，非对角取界面模；</li>
+<li><span class="math inline">\(T_c\)</span> 是使 <span class="math inline">\(\max\operatorname{eig}M(T)=1\)</span> 的温度，<span class="math inline">\(M_{ab}=(\lambda_{ab}-\mu^*_{ab})L_{ab}(T)\)</span>。</li>
+</ul>
+<p><strong>输入分类</strong>：<span class="math inline">\(\omega\)</span>、<span class="math inline">\(\lambda_0\)</span> 是观测量（F，取库内表）；<span class="math inline">\(\lambda_{12}\)</span>、<span class="math inline">\(\mu^*_{12}\)</span> 是<strong>具名条件（C）</strong>；<span class="math inline">\(\delta\)</span>、质量匹配、宇称是<strong>结构选择（I）</strong>；<span class="math inline">\(M\)</span> 是锚（F）。</p>
+<h2 id="命题">2. 命题</h2>
+<p id="prop-1-1"><strong>命题 1.1（<span class="math inline">\(N\)</span> 带最大本征值）.</strong> 若 <span class="math inline">\(N\)</span> 个带简并（<span class="math inline">\(\lambda_{aa}=\lambda_0\)</span>、<span class="math inline">\(\lambda_{ab}=\lambda_{12}\)</span>，<span class="math inline">\(a\ne b\)</span>），则 <span class="math inline">\(M\)</span> 的本征值为 <span class="math inline">\(\lambda_0-\lambda_{12}\)</span>（<span class="math inline">\(N-1\)</span> 重）与 <span class="math inline">\(\lambda_0+(N-1)\lambda_{12}\)</span>（<span class="math inline">\(1\)</span> 重）。</p>
+<p><em>证明.</em> 矩阵 <span class="math inline">\(M=\lambda_{12}J+(\lambda_0-\lambda_{12})I\)</span>，<span class="math inline">\(J\)</span> 为全 <span class="math inline">\(1\)</span> 矩阵；<span class="math inline">\(J\)</span> 的本征值为 <span class="math inline">\(N\)</span>（一重）与 <span class="math inline">\(0\)</span>（<span class="math inline">\(N-1\)</span> 重）。<span class="math inline">\(\square\)</span></p>
+<p id="cor-1-1"><strong>推论 1.1.</strong> <span class="math inline">\(T_c\)</span> 由 <span class="math inline">\(\lambda_0+(N-1)\lambda_{12}\)</span> 定；<span class="math inline">\(N\)</span> 条通道在<strong>同一体积里</strong>简并时 <span class="math inline">\(\lambda\)</span> 乘 <span class="math inline">\(N\)</span>；若通道是空间分开的副本（各带自己的体积），<span class="math inline">\(\lambda\)</span> 是强度量，不随副本数升。</p>
+<p id="prop-1-2"><strong>命题 1.2（带边失配核）.</strong> 两带带边错开 <span class="math inline">\(\delta\)</span> 时，带间配对核为 <span class="math display">\[
+L_{12}(T,\delta)=\int_0^{\omega}\frac{\tanh(\xi/2T)}{\xi+\delta/2}\,d\xi.
+\tag{2.1}
+\]</span> <span class="math inline">\(\delta=0\)</span> 时 <span class="math inline">\(L_{12}=L\)</span>；<span class="math inline">\(\delta\gg T\)</span> 时 <span class="math inline">\(L_{12}\to\)</span> 小量。</p>
+<p><em>证明.</em> 带间配对对的能量为 <span class="math inline">\(\varepsilon_1(k)+\varepsilon_2(-k)=\xi_1+\xi_2+\delta\)</span>，对费米面附近积分即得。<span class="math inline">\(\square\)</span></p>
+<p id="prop-1-3"><strong>命题 1.3（300 K 的 <span class="math inline">\(\lambda\)</span> 门槛，背靠 Zd002）.</strong> Allen–Dynes 形式内 <span class="math inline">\(T_c=\frac{\omega}{1.2}\exp\!\bigl[-\frac{1.04(1+\lambda)}{\lambda-\mu^*(1+0.62\lambda)}\bigr]\)</span>（<span class="math inline">\(\mu^*=0.12\)</span>）： <span class="math display">\[
+\lambda_{\rm req}(1916\ \mathrm K)=2.445,\qquad \lambda_{\rm req}(5180\ \mathrm K)=0.952.
+\tag{2.2}
+\]</span></p>
+<p><em>数值.</em> 由脚本 <code>src/design_windows.py</code> 的 <code>lam_req</code> 给出。</p>
+<p id="prop-1-4"><strong>命题 1.4（μ* 矩阵）.</strong> 由 (1.1)，简并时 <span class="math display">\[
+\lambda_{\rm eff}=(\lambda_0-\mu^*_0)+(N-1)(\lambda_{12}-\mu^*_{12}).
+\tag{2.3}
+\]</span> <strong>净带间耦合</strong> <span class="math inline">\(\lambda_{12}-\mu^*_{12}\)</span> 是判决量。</p>
+<h2 id="带边失配的扫描">3. 带边失配的扫描</h2>
+<p><span class="math inline">\(N=2\)</span>、<span class="math inline">\(\lambda_0=0.3\)</span>、<span class="math inline">\(\lambda_{12}=0.2\)</span>、<span class="math inline">\(\mu^*_0=0.12\)</span>、<span class="math inline">\(\mu^*_{12}=0.04\)</span>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(\delta\)</span> (K)</th>
+<th style="text-align: center;">0</th>
+<th style="text-align: center;">96</th>
+<th style="text-align: center;">192</th>
+<th style="text-align: center;">383</th>
+<th style="text-align: center;">575</th>
+<th style="text-align: center;">958</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(T_c\)</span>（金刚石型，K）</td>
+<td style="text-align: center;">53</td>
+<td style="text-align: center;">31</td>
+<td style="text-align: center;">23</td>
+<td style="text-align: center;">17</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">12</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(T_c\)</span>（MgB<span class="math inline">\(_2\)</span> 型，K）</td>
+<td style="text-align: center;">23</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：<span class="math inline">\(\delta=0\)</span> 与 <span class="math inline">\(\delta\to\infty\)</span> 差 4–5 倍；带边对齐（<span class="math inline">\(\delta\le0.3\omega\)</span>）是设计的生命线，但它只把 <span class="math inline">\(T_c\)</span> 从 5–12 K 抬到 23–53 K——<strong>绝对温度还是被 <span class="math inline">\(\lambda_{\max}\)</span> 与 <span class="math inline">\(\omega\)</span> 卡住</strong>。</p>
+<h2 id="质量匹配与子带数">4. 质量匹配与子带数</h2>
+<p>两个材料的子带阶梯 <span class="math inline">\(E_n=E_0+n^2\Delta\)</span>；间距失配 <span class="math inline">\(\varepsilon=\Delta|1-m_1/m_2|\)</span>，第 <span class="math inline">\(n\)</span> 对失配 <span class="math inline">\(n^2\varepsilon\)</span>。对齐窗口 <span class="math inline">\(\delta_N&lt;\omega_D\)</span> 给 <span class="math display">\[
+N_{\rm eff}=\sqrt{\omega_D/\varepsilon}.
+\tag{4.1}
+\]</span></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">质量失配</th>
+<th style="text-align: center;">1%</th>
+<th style="text-align: center;">3%</th>
+<th style="text-align: center;">10%</th>
+<th style="text-align: center;">20%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N_{\rm eff}\)</span></td>
+<td style="text-align: center;">40</td>
+<td style="text-align: center;">31.7</td>
+<td style="text-align: center;">17.9</td>
+<td style="text-align: center;">13.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(T_c\)</span>（模型，K）</td>
+<td style="text-align: center;">298</td>
+<td style="text-align: center;">263</td>
+<td style="text-align: center;">177</td>
+<td style="text-align: center;">135</td>
+</tr>
+</tbody>
+</table>
+<p>（<span class="math inline">\(\lambda_0=0.46\)</span>、净耦合 <span class="math inline">\(0.05\)</span>、<span class="math inline">\(\omega=1916\ \mathrm K\)</span>。）</p>
+<h2 id="端到端设计窗口">5. 端到端设计窗口</h2>
+<p>链条：<span class="math inline">\(\omega=1916\ \mathrm K\)</span>、<span class="math inline">\(\lambda_0=0.46\)</span>、<span class="math inline">\(\mu^*_0=0.12\)</span> → 界面 <span class="math inline">\(\lambda_{12}=0.04\)</span>–<span class="math inline">\(0.10\)</span> → <span class="math inline">\(\mu^*_{12}=0.04\)</span>–<span class="math inline">\(0.07\)</span> → 净耦合 → <span class="math inline">\(N_{\rm eff}\)</span> → 宇称 <span class="math inline">\(p\)</span> → <span class="math inline">\(\lambda_{\rm tot}\)</span> → <span class="math inline">\(T_c\)</span>。</p>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">情景</th>
+<th style="text-align: center;"><span class="math inline">\(\lambda_{12}\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\mu^*_{12}\)</span></th>
+<th style="text-align: center;">净</th>
+<th style="text-align: center;"><span class="math inline">\(\eta\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(N_{\rm eff}\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(p\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\lambda_{\rm tot}\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(T_c\)</span> (K)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">best</td>
+<td style="text-align: center;">0.10</td>
+<td style="text-align: center;">0.04</td>
+<td style="text-align: center;">0.06</td>
+<td style="text-align: center;">1%</td>
+<td style="text-align: center;">40</td>
+<td style="text-align: center;">1.0</td>
+<td style="text-align: center;">2.68</td>
+<td style="text-align: center;">316</td>
+</tr>
+<tr>
+<td style="text-align: left;">optimistic</td>
+<td style="text-align: center;">0.08</td>
+<td style="text-align: center;">0.05</td>
+<td style="text-align: center;">0.03</td>
+<td style="text-align: center;">1%</td>
+<td style="text-align: center;">40</td>
+<td style="text-align: center;">0.8</td>
+<td style="text-align: center;">1.28</td>
+<td style="text-align: center;">172</td>
+</tr>
+<tr>
+<td style="text-align: left;">nominal</td>
+<td style="text-align: center;">0.06</td>
+<td style="text-align: center;">0.05</td>
+<td style="text-align: center;">0.01</td>
+<td style="text-align: center;">3%</td>
+<td style="text-align: center;">31.3</td>
+<td style="text-align: center;">0.6</td>
+<td style="text-align: center;">0.52</td>
+<td style="text-align: center;">21</td>
+</tr>
+<tr>
+<td style="text-align: left;">pessimistic</td>
+<td style="text-align: center;">0.05</td>
+<td style="text-align: center;">0.06</td>
+<td style="text-align: center;">−0.01</td>
+<td style="text-align: center;">10%</td>
+<td style="text-align: center;">17.2</td>
+<td style="text-align: center;">0.5</td>
+<td style="text-align: center;">0.26</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">worst</td>
+<td style="text-align: center;">0.04</td>
+<td style="text-align: center;">0.07</td>
+<td style="text-align: center;">−0.03</td>
+<td style="text-align: center;">10%</td>
+<td style="text-align: center;">17.2</td>
+<td style="text-align: center;">0.5</td>
+<td style="text-align: center;">0.10</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：300 K 只在 best 角落（净 ≥0.06、质量匹配 1%、宇称全对齐三条同时成立）；nominal 参数只给 21 K。<strong>最敏感的是净耦合</strong>：0.06→0.03 把 <span class="math inline">\(T_c\)</span> 从 316 砍到 172，→0.01 砍到 21。</p>
+<h2 id="边界与开放">6. 边界与开放</h2>
+<p><strong>边界</strong>： - 命题 1.1 是线性代数；命题 1.2 是费米面积分；命题 1.3 是 Allen–Dynes 形式内的数值；<strong>三者都不涉及”材料是否存在”</strong>； - <span class="math inline">\(\lambda_{12}\)</span> 的来源（界面共享声子）是 <strong>C</strong>；<span class="math inline">\(\mu^*_{12}\)</span> 的量级（Morel–Anderson 矩阵版）是 <strong>C</strong>；质量匹配、宇称是 <strong>I</strong>； - 模型给的是”若这些 C／I 成立，<span class="math inline">\(T_c\)</span> 是多少”，不是”哪种材料一定成”。</p>
+<p><strong>开放</strong>（各点背靠）： - 界面共享声子的 <span class="math inline">\(\lambda_{12}\)</span> 量级：<strong>开放（背靠 Zd018 命题 1.1 的多模求和）</strong>； - <span class="math inline">\(\mu^*_{12}\)</span> 的实测／第一性：<strong>开放（背靠 Zd002 命题 3.1 的 <span class="math inline">\(\mu^*(a,M)\)</span>）</strong>； - 双极化子 BEC 的二维分支：<strong>开放（背靠 Zb086 的相位相干与 Zd004 的稳定性联合约束）</strong>； - 多孔界面的无序对 BKT 的压制：<strong>开放（背靠 Zd015 的稳定性框架）</strong>。</p>
+<h2 id="与其余路线的对照">7. 与其余路线的对照</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">路线</th>
+<th style="text-align: left;">机制</th>
+<th style="text-align: left;">本篇的位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">单耦合 <span class="math inline">\(\lambda\)</span></td>
+<td style="text-align: left;">Zd002</td>
+<td style="text-align: left;">本篇退化到 <span class="math inline">\(N=1\)</span> 即回 Zd002</td>
+</tr>
+<tr>
+<td style="text-align: left;">分层分工</td>
+<td style="text-align: left;">Zd005/Zd011</td>
+<td style="text-align: left;">本篇给”层间耦合进能隙矩阵”的定量形式</td>
+</tr>
+<tr>
+<td style="text-align: left;">七螺旋通道计数</td>
+<td style="text-align: left;">——</td>
+<td style="text-align: left;">空间分开的副本不升 <span class="math inline">\(\lambda\)</span>（推论 1.1）；旧公式的 <span class="math inline">\(\delta_0^2=N\)</span> 不进本篇</td>
+</tr>
+<tr>
+<td style="text-align: left;">液体／双极化子</td>
+<td style="text-align: left;">本篇 §6</td>
+<td style="text-align: left;">BEC 分支的 <span class="math inline">\(T_c\sim n^{2/3}/m^{**}\)</span> 写在 <code>data/design_windows.json</code> 的 <code>bipolaron_3d/2d</code>，属开放</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>结论</strong>：两种金属叠层的增强在模型内是”能隙矩阵的本征值 <span class="math inline">\(\lambda_0+(N-1)\lambda_{12}\)</span>“，判决量是<strong>净带间耦合</strong>与<strong>子带对齐</strong>；300 K 要求净 <span class="math inline">\(\ge0.06\)</span>、质量匹配 <span class="math inline">\(\le1\%\)</span>、宇称全对齐三条同时成立。<span class="math inline">\(\lambda_{12}\)</span> 与 <span class="math inline">\(\mu^*_{12}\)</span> 是两条具名条件，它们的实测决定这条路线是活是死。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zd019,
+  title  = {两种金属叠层的配对增强：能隙矩阵与设计窗口},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zd019},
+  url    = {https://sdoygb.github.io/Zero/Zd019/}
+}</pre></div><div class="nav"><a href="../Zd018/">← Zd018</a><a href="../Zd020/">Zd020 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

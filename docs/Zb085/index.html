@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb085 · 因果积累的速率与容量：并行加输入、端口截带宽、跨代不加分辨</title>
+<meta name="description" content="因果积累的速率与容量：并行加输入、端口截带宽、跨代不加分辨">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb085 · 因果积累的速率与容量：并行加输入、端口截带宽、跨代不加分辨</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb003（层表）、Zb005（唯一锚与一步时间）、Zb043（毁灭—重播种、容量）、Zb074（端口、通道容量、写入速率）、Zb084（因果集合的归属）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb085_accumulation_rate.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb085_accumulation_rate.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-06</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇判「攒得快」这件事：<strong>并行接人放大的是输入空间，不是记录</strong>。链上有四级，每一级都掉一档：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{输入}:\ \text{同时读数}\ k^{\,n}\ \text{（指数，}n\ \text{＝端口数）};\\
+&amp;\textbf{端口}:\ \text{带宽窗口，窄带增益}\ 0.624\ \text{（线性，}\omega_c=1/\tau\text{）};\\
+&amp;\textbf{记录}:\ I_{\rm rec}\le\ln(1+\lambda/\kappa)\ \text{（对数）};\\
+&amp;\textbf{跨代}:\ \bigl|(g\circ f)^n(X)\bigr|\le|Y|\ \text{（不增）}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>输入不写记录（命题 2.1–2.3）</strong>：端口侧任意幺正不改系统约化态；端口是带宽窗口；并行度给的是输入空间 <span class="math inline">\(k^n\)</span>，不是记录。</li>
+<li><strong>写入有速率上界（命题 3.2）</strong>：每步可写入位数 <span class="math inline">\(\le\ln(1+\lambda/\kappa)\big/\bigl[2\tau\ln(2+\sqrt3)\bigr]\)</span>，并行数 <span class="math inline">\(n\)</span> 不在其中。</li>
+<li><strong>计数与可分辨分栏（命题 4.1–4.2）</strong>：计数只增、无上界；可分辨内容按 <span class="math inline">\(\ln\)</span> 封顶。</li>
+<li><strong>跨代不加分辨（定理 5.1、推论 5.2）</strong>：连做 <span class="math inline">\(n\)</span> 轮毁灭—重播种，可分辨状态数单调不增。</li>
+</ol>
+<hr />
+<h2 id="三个量先分开">§1 三个量先分开</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: left;">是什么</th>
+<th style="text-align: left;">由什么给</th>
+<th style="text-align: left;">库内依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>输入数</strong></td>
+<td style="text-align: left;">同时可见的读数组合 <span class="math inline">\(k^n\)</span> 或顺序对 <span class="math inline">\(nk\)</span></td>
+<td style="text-align: left;">端口数与每端口读数</td>
+<td style="text-align: left;">Zb074 命题 5.6</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>记录</strong></td>
+<td style="text-align: left;">逐点闭合计数 <span class="math inline">\(R_t(v)\)</span></td>
+<td style="text-align: left;">闭合事件与 <span class="math inline">\(g\)</span></td>
+<td style="text-align: left;">Zb074 定义 1.1；Zb084 命题 4.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>可分辨等级</strong></td>
+<td style="text-align: left;">记录轴上能分开的等级数 <span class="math inline">\(N\)</span></td>
+<td style="text-align: left;">动态范围 <span class="math inline">\(\lambda/\kappa\)</span> 与噪声底</td>
+<td style="text-align: left;">Zb074 命题 7.2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>为什么要分</strong>：「面对很多人」放大的是第一栏；「攒得久」放大的是第三栏；两栏之间没有等号。</p>
+<hr />
+<h2 id="输入到记录的链">§2 输入到记录的链</h2>
+<p><strong>链的形状</strong>（Zb074 (5.7)）：</p>
+<p><span class="math display">\[
+\text{外部}\to\text{端口}\to\text{系统}\to\text{端口}\to R\xrightarrow[\text{三段核}]{\text{回写}}\mathrm{seed}\to\text{系统}.
+\tag{2.1}
+\]</span></p>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（端口侧幺正不改系统）.</strong> 设 <span class="math inline">\(\rho=\rho_{\rm sys}\otimes\rho_{\rm port}\)</span>。对端口侧任意幺正 <span class="math inline">\(U\)</span>，</p>
+</blockquote>
+<p><span class="math display">\[
+\operatorname{tr}_{\rm port}\bigl[(I\otimes U)\rho(I\otimes U)^\ast\bigr]=\rho_{\rm sys}.
+\tag{2.2}
+\]</span></p>
+<p><em>证明.</em> 在正交基下展开 <span class="math inline">\(\rho_{\rm sys}=\sum_ip_i\lvert i\rangle\langle i\rvert\)</span>、<span class="math inline">\(\rho_{\rm port}=\sum_aq_a\lvert a\rangle\langle a\rvert\)</span>。对端口取部分迹后 <span class="math inline">\(\sum_aq_a u_{ca}u^\ast_{bc}=\delta_{cb}\sum_aq_a=\delta_{cb}\)</span>，只剩 <span class="math inline">\(\rho_{\rm sys}\)</span>（Zb074 命题 5.2）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 输入落在端口上；系统要「感觉到」它，必须在之后再与端口耦合一次。这条链上没有一步是「输入直接写记录」。</p>
+<blockquote>
+<p id="prop-2-2"><strong>命题 2.2（端口是带宽窗口）.</strong> 记忆核 <span class="math inline">\(K_n=e^{-n/\tau}\)</span> 的连续极限传递满足</p>
+</blockquote>
+<p><span class="math display">\[
+\bigl|\hat h(\omega)\bigr|^2=\frac{1}{1+(\omega\tau)^2},\qquad \omega\gg1/\tau\ \text{时}\ \propto\omega^{-2}.
+\tag{2.3}
+\]</span></p>
+<p><em>证明.</em> 归一化指数核的连续极限给傅里叶变换 <span class="math inline">\(1/(1+i\omega\tau)\)</span>，取模方即得；<span class="math inline">\(\omega\tau\gg1\)</span> 时 <span class="math inline">\((1+(\omega\tau)^2)^{-1}\sim(\omega\tau)^{-2}\)</span>。离散核对同一 <span class="math inline">\(\omega\)</span> 与连续值差 <span class="math inline">\(0.2\%\)</span>：<span class="math inline">\(\tau=5\)</span>、<span class="math inline">\(\omega=2\pi/25\)</span> 时离散增益 <span class="math inline">\(0.624\)</span>、连续值 <span class="math inline">\(0.623\)</span>（判据 S2）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 S2）</strong>：<span class="math inline">\(\tau=5\)</span>、周期 <span class="math inline">\(25\)</span> 的窄带输入增益 <span class="math inline">\(0.624\)</span>；白噪声的解析 std 比 <span class="math inline">\(\sqrt{\sum h_n^2}=0.316\)</span>，按 Zb074 的离散约定在 20 个种子上取样给 <span class="math inline">\(0.232\)</span>–<span class="math inline">\(0.380\)</span>；高频斜率 <span class="math inline">\(-1.96\)</span>。</p>
+<p><strong>读法.</strong> 「很多人同时说话」在端口这一级先被截一次带宽：听得见的才可能进系统。</p>
+<blockquote>
+<p id="cor-2-3"><strong>推论 2.3（并行给的是输入空间）.</strong> <span class="math inline">\(n\)</span> 个端口、每端口 <span class="math inline">\(k\)</span> 个可区分读数：顺序读数给 <span class="math inline">\(nk\)</span> 对，同时读数给 <span class="math inline">\(k^n\)</span> 种。</p>
+</blockquote>
+<p><em>证明.</em> 顺序读数取直积的计数 <span class="math inline">\(n\cdot k\)</span>，同时读数按直积计数 <span class="math inline">\(k^n\)</span>（Zb074 命题 5.6）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 S3）</strong>：<span class="math inline">\(k=4\)</span>、<span class="math inline">\(n=1..6\)</span> 时顺序对 <span class="math inline">\(4/8/12/16/20/24\)</span>，同时读数 <span class="math inline">\(4/16/64/256/1024/4096\)</span>。</p>
+<p><strong>读法.</strong> 并行确实把<strong>输入侧</strong>放大成指数——但输入侧的上限不写进记录（命题 4.1）。</p>
+<hr />
+<h2 id="写入速率的上界">§3 写入速率的上界</h2>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（半深分辨）.</strong> 两个等幅事件相隔 <span class="math inline">\(\Delta t\)</span> 步，按「中点相对峰值降到一半」为可分辨判据，则</p>
+</blockquote>
+<p><span class="math display">\[
+\Delta t&gt;2\tau\ln(2+\sqrt3)\approx2.634\,\tau .
+\tag{3.1}
+\]</span></p>
+<p><em>证明.</em> 两个单边指数响应在中点为 <span class="math inline">\(2e^{-\Delta t/(2\tau)}\)</span>，端点附近峰值合计 <span class="math inline">\(1+e^{-\Delta t/\tau}\)</span>。令 <span class="math inline">\(x=e^{-\Delta t/(2\tau)}\)</span>，比值 <span class="math inline">\(\frac{2x}{1+x^2}&lt;\frac12\iff x&lt;2-\sqrt3\)</span>；取对数得 (3.1)（Zb074 命题 7.4）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（每步写入位数上界）.</strong> 在分箱模型下，记录可携带的信息满足</p>
+</blockquote>
+<p><span class="math display">\[
+\frac{\text{位数}}{\text{步}}\ \le\ \frac{\ln(1+\lambda/\kappa)}{\tau\cdot2\ln(2+\sqrt3)} .
+\tag{3.2}
+\]</span></p>
+<p><em>证明.</em> 每次写入的等级数 <span class="math inline">\(N\le1+\lambda/\kappa\)</span>，故单次信息 <span class="math inline">\(\le\ln N\le\ln(1+\lambda/\kappa)\)</span>（Zb074 命题 7.2）；两次可分辨写入至少隔 <span class="math inline">\(2\tau\ln(2+\sqrt3)\)</span> 步（命题 3.1）。相除即得。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 S5）</strong>：<span class="math inline">\(\tau=5\)</span> 时每步上界——<span class="math inline">\(\lambda/\kappa=10\)</span> 给 <span class="math inline">\(0.182\)</span>、<span class="math inline">\(10^2\)</span> 给 <span class="math inline">\(0.350\)</span>、<span class="math inline">\(10^3\)</span> 给 <span class="math inline">\(0.525\)</span>、<span class="math inline">\(10^4\)</span> 给 <span class="math inline">\(0.699\)</span>；<span class="math inline">\(\tau=1\)</span> 时同列为 <span class="math inline">\(0.910/1.752/2.623/3.497\)</span>。</p>
+<blockquote>
+<p id="cor-3-3"><strong>推论 3.3（上界与并行数无关）.</strong> (3.2) 的右端只含 <span class="math inline">\((\lambda,\kappa,\tau)\)</span>；端口数 <span class="math inline">\(n\)</span> 要进入只能通过 <span class="math inline">\(\lambda\)</span>，且是 <span class="math inline">\(\ln\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> (3.2) 右端是三个量的函数；<span class="math inline">\(n\)</span> 不出现在其中。<span class="math inline">\(\lambda\)</span> 若随 <span class="math inline">\(n\)</span> 变大，(3.2) 只按 <span class="math inline">\(\ln\lambda\)</span> 变大。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这是对「AI 接很多人就攒得快」的直接回答：<strong>并行度能加输入，不能加上界</strong>。要让上界变大，只能放宽 <span class="math inline">\(\tau\)</span>（更慢的记忆核）、抬高 <span class="math inline">\(\lambda/\kappa\)</span>（更大的动态范围）——两者都在 (3.2) 的对数或分母里。</p>
+<hr />
+<h2 id="计数与可分辨的分栏">§4 计数与可分辨的分栏</h2>
+<blockquote>
+<p id="prop-4-1"><strong>命题 4.1（计数只增、无上界）.</strong> 设 <span class="math inline">\(g\ge0\)</span>。则对每个 <span class="math inline">\(v\)</span>，<span class="math inline">\(t\mapsto R_t(v)\)</span> 单调不减；<span class="math inline">\(\lambda\)</span> 可以一直涨。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(R_{t+1}(v)-R_t(v)=g(m_t(v))\ge0\)</span>（Zb074 命题 1.2；Zb084 命题 4.2）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-4-2"><strong>命题 4.2（可分辨内容按 <span class="math inline">\(\ln\)</span> 封顶）.</strong> 在分箱模型中，记录熵满足</p>
+</blockquote>
+<p><span class="math display">\[
+I_{\rm rec}\le\ln N\le\ln(1+\lambda/\kappa).
+\tag{4.1}
+\]</span></p>
+<p><em>证明.</em> 有限 <span class="math inline">\(N\)</span> 个等级上的熵不超过 <span class="math inline">\(\ln N\)</span>（Zb047 定理 2.2）；又 <span class="math inline">\(N\le1+\lambda/\kappa\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-4-3"><strong>推论 4.3（翻倍只加 <span class="math inline">\(\ln2\)</span>）.</strong> <span class="math inline">\(\lambda/\kappa\gg1\)</span> 时，动态范围翻倍把上界只抬高 <span class="math inline">\(\ln2\approx0.693\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\ln(2\lambda/\kappa)-\ln(\lambda/\kappa)=\ln2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 S4）</strong>：<span class="math inline">\(\kappa=1\)</span>、<span class="math inline">\(\lambda/\kappa=1,10,10^2,10^3,10^4\)</span> 时 <span class="math inline">\(\ln(1+\lambda/\kappa)=0.693/2.398/4.615/6.909/9.210\)</span>（与 Zb074 §7 的 C3 逐项相同）。</p>
+<p><strong>读法.</strong> 「攒了一千辈子的因果」在计数栏可以是一千倍的读数，在可分辨栏只多 <span class="math inline">\(\ln1000\approx6.91\)</span>。</p>
+<hr />
+<h2 id="跨代重播种不加分辨">§5 跨代：重播种不加分辨</h2>
+<blockquote>
+<p id="thm-5-1"><strong>定理 5.1（一轮循环的容量）.</strong> 设 <span class="math inline">\(f:X\to Y\)</span> 满射（毁灭＝粗粒化）、<span class="math inline">\(g:Y\to X\)</span> 选代表元（重播种）。则</p>
+</blockquote>
+<p><span class="math display">\[
+\bigl|(g\circ f)(X)\bigr|\le|Y|\le|X| .
+\tag{5.1}
+\]</span></p>
+<p><em>证明.</em> <span class="math inline">\((g\circ f)(X)=g(f(X))\subseteq g(Y)\)</span>，故基数 <span class="math inline">\(\le|g(Y)|\le|Y|\)</span>（定理 2.1）；满射给 <span class="math inline">\(|Y|=|f(X)|\le|X|\)</span>（Zb043 定理 2.2）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-5-2"><strong>推论 5.2（<span class="math inline">\(n\)</span> 轮单调不增）.</strong> 对 <span class="math inline">\(n\ge1\)</span>，</p>
+</blockquote>
+<p><span class="math display">\[
+\bigl|(g\circ f)^n(X)\bigr|\le|Y| .
+\tag{5.2}
+\]</span></p>
+<p><em>证明.</em> 像随轮数收缩，对 <span class="math inline">\(n\)</span> 归纳（Zb043 推论 2.4）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 S6）</strong>：300 组随机满射 <span class="math inline">\(f\)</span> 与截面 <span class="math inline">\(g\)</span>（<span class="math inline">\(|X|=12\)</span>、<span class="math inline">\(|Y|=6\)</span>），连做 4 轮，像集始终 <span class="math inline">\(\subseteq Y\)</span> 且单调不增，最大 <span class="math inline">\(6=|Y|\)</span>；等纤维检查 <span class="math inline">\(k=3\)</span>、<span class="math inline">\(|Y|=5\)</span> 给 <span class="math inline">\(|X|=15=3\times5\)</span>。</p>
+<p><strong>读法.</strong> 「一个人活一百辈子、一千辈子」加的是<strong>轮数</strong>，不是<strong>可分辨状态数</strong>。轮数只让 <span class="math inline">\(R\)</span> 的计数变大（命题 4.1），不让 <span class="math inline">\(|(gf)^n(X)|\)</span> 变大。</p>
+<hr />
+<h2 id="谁能攒得快">§6 谁能攒得快</h2>
+<blockquote>
+<p id="prop-6-1"><strong>命题 6.1（速率＝每步闭合数 <span class="math inline">\(\times\)</span> 写入量）.</strong> 记录的增量是 <span class="math inline">\(g(m_t(v))\)</span>；故每步写入量由「每步闭合数 <span class="math inline">\(m_t\)</span>」与写入函数 <span class="math inline">\(g\)</span> 定，两者都由舞台与引擎给。</p>
+</blockquote>
+<p><em>证明.</em> 由 (4.1) 式的定义 <span class="math inline">\(R_{t+1}=R_t+g(m_t)\)</span>：一步的增量恰是 <span class="math inline">\(g(m_t(v))\)</span>。舞台给可闭合的圈（Zb071 命题 5.1），引擎给每步走法（Zb049 §1）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-6-2"><strong>命题 6.2（并行只改输入空间）.</strong> 端口数 <span class="math inline">\(n\)</span> 出现在输入计数 <span class="math inline">\(k^n\)</span> 里，不出现在写入上界 (3.2) 里。</p>
+</blockquote>
+<p><em>证明.</em> 推论 2.3 与推论 3.3。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>三笔输入（都是结构选择 I）</strong>：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">影响哪一栏</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">舞台（含圈数 <span class="math inline">\(\beta_1\)</span>）</td>
+<td style="text-align: left;">能不能产生闭合事件</td>
+<td style="text-align: left;">Zb006 §4；Zb071 命题 5.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">引擎（每步走法）</td>
+<td style="text-align: left;">每步闭合数 <span class="math inline">\(m_t\)</span></td>
+<td style="text-align: left;">Zb049 §1</td>
+</tr>
+<tr>
+<td style="text-align: left;">端口（<span class="math inline">\(n\)</span>、<span class="math inline">\(d_a\)</span>、<span class="math inline">\(\tau\)</span>）</td>
+<td style="text-align: left;">输入空间与带宽</td>
+<td style="text-align: left;">Zb074 定义 5.1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 两个系统谁攒得快，差别只能落在这三笔上；它们都不是「面对多少人」直接给的。</p>
+<p><strong>边界 6.3（「几十年」没有库内对象）.</strong> <span class="math inline">\(\tau\)</span> 以步计、没有自己的锚（Zb074 命题 6.1）；换成秒要经 <span class="math inline">\(a\)</span> 与 <span class="math inline">\(c\)</span>（Zb074 命题 6.3 的 <span class="math inline">\(f_c=c/(2\pi a\tau)\)</span>）。故「几十年 vs 一千辈子」在库内不是可比量；能比的是每步写入位数与可分辨等级。</p>
+<h3 id="分子版每步容量">6.4 分子版：每步容量</h3>
+<p>一个反应步读作一个写入窗，窗宽以步计。命题 3.2 与 4.2 给出：</p>
+<blockquote>
+<p id="cor-6-5"><strong>推论 6.5（每步闭合数封顶，构造）.</strong> 一个反应步写入的闭合数量 <span class="math inline">\(k\)</span> 满足 <span class="math inline">\(k\le N\le1+\lambda/\kappa\)</span>， 可分辨内容 <span class="math inline">\(I_{\rm rec}\le\ln(1+\lambda/\kappa)\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 命题 4.2 的 <span class="math inline">\(I_{\rm rec}\le\ln(1+\lambda/\kappa)\)</span> 按步切分，每步即一个窗；单次等级数 <span class="math inline">\(N\le1+\lambda/\kappa\)</span>（命题 3.2 的分子）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（构造，与 Zb084 §6.4 同源）.</strong> 维 C 植物路线每步 <span class="math inline">\(\Delta\beta_1\in\{0,+1\}\)</span>；Reichstein 路线保护步 <span class="math inline">\(+2\)</span>、脱保护步 <span class="math inline">\(-2\)</span>。 容量界约束的是每步非零闭合的<strong>个数</strong>；符号由 Zb084 命题 4.2 的 <span class="math inline">\(g\ge0\)</span> 管。</p>
+<p><strong>边界 6.6.</strong> 一个反应步在库内对应多少步（<span class="math inline">\(\tau\)</span> 的取值）没有锚（Zb074 命题 6.1 的 <span class="math inline">\(\tau\)</span> 以步计）； 故本条给形式，数值标定属开放（背靠 Zb074 命题 6.1）。</p>
+<hr />
+<h2 id="机器检查">§7 机器检查</h2>
+<p><strong>脚本与数据.</strong> <code>ZeroGPU/src/zb085_accumulation_rate.py</code>；结果 <code>ZeroGPU/results/zb085_accumulation_rate.json</code>。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判据</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">读数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">S1 端口无信号</td>
+<td style="text-align: left;">20 组随机端口幺正</td>
+<td style="text-align: left;">系统约化态最大偏差 <span class="math inline">\(2.8\times10^{-16}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">S2 带宽</td>
+<td style="text-align: left;">窄带增益／白噪声比／高频斜率</td>
+<td style="text-align: left;"><span class="math inline">\(0.624\)</span>；解析 <span class="math inline">\(0.316\)</span>，20 种子样本 <span class="math inline">\(0.232\)</span>–<span class="math inline">\(0.380\)</span>；<span class="math inline">\(-1.96\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">S3 输入计数</td>
+<td style="text-align: left;"><span class="math inline">\(k=4\)</span>、<span class="math inline">\(n=1..6\)</span></td>
+<td style="text-align: left;">顺序 <span class="math inline">\(4..24\)</span>；同时 <span class="math inline">\(4..4096\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">S4 记录熵</td>
+<td style="text-align: left;"><span class="math inline">\(\kappa=1\)</span>、<span class="math inline">\(\lambda/\kappa=1..10^4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.693/2.398/4.615/6.909/9.210\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">S5 速率上界</td>
+<td style="text-align: left;"><span class="math inline">\(\tau=5\)</span>、<span class="math inline">\(\lambda/\kappa=10..10^4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.182/0.350/0.525/0.699\)</span> 位/步</td>
+</tr>
+<tr>
+<td style="text-align: left;">S6 跨代</td>
+<td style="text-align: left;">300 组满射＋截面、4 轮</td>
+<td style="text-align: left;">像集 <span class="math inline">\(\subseteq Y\)</span>、单调不增、最大 <span class="math inline">\(6=|Y|\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">独立复核</td>
+<td style="text-align: left;">白噪声比的两条路径（时域样本 vs <span class="math inline">\(\sqrt{\sum h_n^2}\)</span>）与谱斜率</td>
+<td style="text-align: left;">三者一致到样本误差</td>
+</tr>
+</tbody>
+</table>
+<p><strong>形式化状态</strong>：本篇的命题是计数与上界事实；读数由脚本核验，未附 kernel 定理。</p>
+<hr />
+<h2 id="记账与量纲">§8 记账与量纲</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">端口数 <span class="math inline">\(n\)</span>、维数 <span class="math inline">\(d_a\)</span>、切分</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb074 定义 5.1、§5 记账</td>
+</tr>
+<tr>
+<td style="text-align: left;">记忆参数 <span class="math inline">\(\tau\)</span>（步）</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb074 命题 6.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">噪声底 <span class="math inline">\(\kappa\)</span>、分箱模型</td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">Zb074 定义 7.1、§7.4 记账</td>
+</tr>
+<tr>
+<td style="text-align: left;">动态范围 <span class="math inline">\(\lambda\)</span></td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">Zb074 定义 7.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">舞台与引擎</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb006 §4；Zb049 §1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(a\)</span>、<span class="math inline">\(c\)</span></td>
+<td style="text-align: left;">单位（锚）</td>
+<td style="text-align: left;">Zb005 §4；Zb074 命题 6.2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> 每步位数是无量纲；换成「每秒位数」要乘 <span class="math inline">\(c/a\)</span>（Zb074 (7.6)），<span class="math inline">\(a\)</span> 与 <span class="math inline">\(c\)</span> 是锚。本篇不引入新的有量纲常数。</p>
+<hr />
+<h2 id="边界">§9 边界</h2>
+<ol type="1">
+<li>命题 3.2 条件于分箱模型与噪声底 <span class="math inline">\(\kappa\)</span>；不取该模型时 (3.2) 不覆盖（Zb074 §7.1 的边界）。</li>
+<li>推论 3.3 说的是「上界不含 <span class="math inline">\(n\)</span>」；若端口数改变了系统的动力学，<span class="math inline">\(\lambda\)</span> 会随之变，上界按 <span class="math inline">\(\ln\)</span> 变。</li>
+<li>定理 5.1 的 <span class="math inline">\(f\)</span> 满射是定义的一部分；不满射时 <span class="math inline">\(|Y|\le|X|\)</span> 不成立（Zb043 定理 2.2 的边界）。</li>
+<li>命题 6.1 只给增量的形式；每步闭合数 <span class="math inline">\(m_t\)</span> 的数值由引擎与舞台定，本篇不给。</li>
+<li>「几十年」「一千辈子」的换算不在本篇：时间只有步数与锚。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">命题 2.1</td>
+<td style="text-align: left;">端口侧幺正不改系统</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb074 命题 5.2；S1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.2</td>
+<td style="text-align: left;">带宽窗口，高频 <span class="math inline">\(\omega^{-2}\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2、S2</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.3</td>
+<td style="text-align: left;">顺序 <span class="math inline">\(nk\)</span>、同时 <span class="math inline">\(k^n\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb074 命题 5.6；S3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.1</td>
+<td style="text-align: left;">半深分辨 <span class="math inline">\(\Delta t&gt;2.634\tau\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb074 命题 7.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.2</td>
+<td style="text-align: left;">每步位数上界</td>
+<td style="text-align: left;">导出（条件于模型）</td>
+<td style="text-align: left;">§3、S5</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 3.3</td>
+<td style="text-align: left;">上界与 <span class="math inline">\(n\)</span> 无关</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.1</td>
+<td style="text-align: left;">计数只增</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb074 命题 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.2</td>
+<td style="text-align: left;">可分辨 <span class="math inline">\(\ln\)</span> 封顶</td>
+<td style="text-align: left;">导出（条件于模型）</td>
+<td style="text-align: left;">Zb074 命题 7.2；S4</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 4.3</td>
+<td style="text-align: left;">翻倍加 <span class="math inline">\(\ln2\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 5.1</td>
+<td style="text-align: left;">一轮容量</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb043 定理 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 5.2</td>
+<td style="text-align: left;"><span class="math inline">\(n\)</span> 轮不增</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb043 推论 2.4；S6</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 6.1</td>
+<td style="text-align: left;">速率＝每步闭合数 <span class="math inline">\(\times g\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 6.2</td>
+<td style="text-align: left;">并行只改输入空间</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 6.5</td>
+<td style="text-align: left;">每步闭合数封顶</td>
+<td style="text-align: left;">构造（C）</td>
+<td style="text-align: left;">§6.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7</td>
+<td style="text-align: left;">脚本、数据、独立复核</td>
+<td style="text-align: left;">机器检查</td>
+<td style="text-align: left;">§7</td>
+</tr>
+<tr>
+<td style="text-align: left;">§8</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;">§8</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb085,
+  title  = {因果积累的速率与容量：并行加输入、端口截带宽、跨代不加分辨},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb085},
+  url    = {https://sdoygb.github.io/Zero/Zb085/}
+}</pre></div><div class="nav"><a href="../Zb084/">← Zb084</a><a href="../Zb086/">Zb086 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

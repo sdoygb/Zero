@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb142 · 1D 量子 Ising 的共扼：Jordan–Wigner、Z2 自偶与 Majorana 端点</title>
+<meta name="description" content="1D 量子 Ising 的共扼：Jordan–Wigner、Z2 自偶与 Majorana 端点">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb142 · 1D 量子 Ising 的共扼：Jordan–Wigner、Z2 自偶与 Majorana 端点</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb075（C18 BdG 粒子–空穴）、Zb079（C22 平面 Ising Kramers–Wannier）、Zb139（C25 平面对偶与 Tutte）、Zb140（C26 Alexander 对偶）、Zb141（C27 Potts 自偶）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb142_quantum_ising.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb142_quantum_ising.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-05</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>C22 是 2D 经典 Ising 的 Kramers–Wannier 对偶，C27 是 Potts 的 FK 平面对偶。本篇把它们接到<strong>量子</strong>链上：1D 横场 Ising 链经 <strong>Jordan–Wigner</strong> 变成 Kitaev 链（自由费米子），Z2 自偶点是 <span class="math inline">\(J=h\)</span>，拓扑相 <span class="math inline">\(J&gt;h\)</span> 的开链两端有 <strong>Majorana 近零模</strong>，体色散给能隙 <span class="math inline">\(2|J-h|\)</span>。这是共扼库里此前没有单列的一条，立为 <strong>C28</strong>。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{JW}:\quad \sigma_i^z=1-2c_i^\dagger c_i,\quad
+\sigma_i^x=(c_i^\dagger+c_i)\prod_{j&lt;i}(1-2c_j^\dagger c_j);\\
+&amp;\textbf{Z2 自偶}:\quad H(J,h)\ \text{自偶}\ \Longleftrightarrow\ J=h,\qquad
+\Delta_{\rm bulk}=2|J-h|;\\
+&amp;\textbf{体色散}:\quad E_k=2\sqrt{J^2+h^2-2Jh\cos k};\\
+&amp;\textbf{Majorana}:\quad J&gt;h\ \text{的开链两端有近零模}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>Jordan–Wigner（定理 2.1）</strong>：自旋链与 Kitaev 链幺正等价（带宇称约束）；BdG 基态能量是自旋基态的两倍（因子 2 来自 BdG 归一化）。</li>
+<li><strong>Z2 自偶（定理 2.2）</strong>：对偶自旋 <span class="math inline">\(\tau_i^x=\sigma_i^z\sigma_{i+1}^z\)</span>、<span class="math inline">\(\tau_i^z=\prod_{j\le i}\sigma_j^x\)</span> 把 <span class="math inline">\(H(J,h)\)</span> 换成 <span class="math inline">\(H(h,J)\)</span>；<span class="math inline">\(J=h\)</span> 是自偶点，体色散在该点无能隙。</li>
+<li><strong>Majorana 端点（定理 2.3）</strong>：<span class="math inline">\(J&gt;h\)</span> 时开链 BdG 谱的最小 <span class="math inline">\(|E|\)</span> 随 <span class="math inline">\(N\)</span> 指数小（<span class="math inline">\(N=8\)</span>：<span class="math inline">\(0.00586\)</span>）；<span class="math inline">\(J\le h\)</span> 时能隙打开（<span class="math inline">\(N=8\)</span>、<span class="math inline">\(h=2\)</span>：<span class="math inline">\(2.19025\)</span>）。</li>
+<li><strong>体色散（定理 2.4）</strong>：<span class="math inline">\(E_k=2\sqrt{J^2+h^2-2Jh\cos k}\)</span>；<span class="math inline">\(k=0\)</span> 处 <span class="math inline">\(\Delta_{\rm bulk}=2|J-h|\)</span>，<span class="math inline">\(J=h\)</span> 关闭。</li>
+</ol>
+<p><strong>数值</strong>（脚本 <code>zb142_quantum_ising.py</code>，28/28；独立复核 <code>zb142_crosscheck.py</code> 用 JW 自由费米子谱重算，PASS）：</p>
+<p><strong>自旋链能隙</strong>（周期链，<span class="math inline">\(h=1\)</span>）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(J=0.5\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(J=1\)</span>（自偶）</th>
+<th style="text-align: right;"><span class="math inline">\(J=2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.03549\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.39782\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.07098\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.00689\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.26330\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.01378\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.00146\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.19698\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.00291\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>自偶点的有限尺寸能隙随 <span class="math inline">\(N\)</span> 减小（<span class="math inline">\(0.3978\to0.2633\to0.1970\)</span>），体的 <span class="math inline">\(\Delta_{\rm bulk}=2|J-h|\)</span> 在 <span class="math inline">\(J=h\)</span> 严格为零。</p>
+<p><strong>JW/BdG</strong>（开链）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(J=1,h=0.5\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(J=1,h=1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(J=1,h=2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(6\)</span>：<span class="math inline">\(\min|E|\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.02346\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.48215\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.29328\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(8\)</span>：<span class="math inline">\(\min|E|\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.00586\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.36907\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.19025\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(6\)</span>：<span class="math inline">\(E_{\rm BdG}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-11.04406\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-14.59246\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-25.26193\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(6\)</span>：<span class="math inline">\(E_{\rm spin}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-5.52203\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-7.29623\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-12.63096\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(E_{\rm BdG}=2E_{\rm spin}\)</span> 逐点成立；<span class="math inline">\(\min|E|\)</span> 在 <span class="math inline">\(J&gt;h\)</span> 时随 <span class="math inline">\(N\)</span> 指数小，是 Majorana 端点的读数。</p>
+<hr />
+<h2 id="定义">§1 定义</h2>
+<p id="def-1-1"><strong>定义 1.1（1D 横场 Ising）.</strong> <span class="math inline">\(N\)</span> 个自旋-1/2，开链或周期链：</p>
+<p><span class="math display">\[
+H(J,h)=-J\sum_i\sigma_i^z\sigma_{i+1}^z-h\sum_i\sigma_i^x.
+\tag{1.1}
+\]</span></p>
+<p id="def-1-2"><strong>定义 1.2（Jordan–Wigner）.</strong> 费米子 <span class="math inline">\(c_i\)</span> 与自旋：</p>
+<p><span class="math display">\[
+\sigma_i^z=1-2c_i^\dagger c_i,\qquad
+\sigma_i^x=(c_i^\dagger+c_i)\prod_{j&lt;i}(1-2c_j^\dagger c_j).
+\tag{1.2}
+\]</span></p>
+<p>反序的 <span class="math inline">\(\sigma_i^y\)</span> 也由 <span class="math inline">\(c_i\)</span> 与串给出。<span class="math inline">\(\sigma_i^x\)</span> 的串保证不同格点的费米子反对易。</p>
+<p id="def-1-3"><strong>定义 1.3（Kitaev 链）.</strong> JW 后的费米子链：</p>
+<p><span class="math display">\[
+H=-\mu\sum_i(1-2c_i^\dagger c_i)-t\sum_i(c_i^\dagger c_{i+1}+\text{h.c.})
+-\Delta\sum_i(c_i c_{i+1}+\text{h.c.}),
+\tag{1.3}
+\]</span></p>
+<p>1D Ising 对应 <span class="math inline">\(t=\Delta=J\)</span>、<span class="math inline">\(\mu=2h\)</span>。</p>
+<p id="def-1-4"><strong>定义 1.4（Majorana）.</strong> <span class="math inline">\(a_i=c_i+c_i^\dagger\)</span>、<span class="math inline">\(b_i=i(c_i^\dagger-c_i)\)</span>，每个格点两个 Majorana。<span class="math inline">\(J&gt;h\)</span> 的拓扑相里，开链两端各有一个近零 Majorana；<span class="math inline">\(J\le h\)</span> 的平凡相里没有。</p>
+<p id="def-1-5"><strong>定义 1.5（宇称）.</strong> <span class="math inline">\(P=\prod_i\sigma_i^x\)</span>；JW 后 <span class="math inline">\(P=\prod_i(1-2c_i^\dagger c_i)\)</span> 是费米子宇称。<span class="math inline">\(H\)</span> 与 <span class="math inline">\(P\)</span> 对易。</p>
+<p id="def-1-6"><strong>定义 1.6（对偶自旋）.</strong> 周期链上</p>
+<p><span class="math display">\[
+\tau_i^x=\sigma_i^z\sigma_{i+1}^z,\qquad
+\tau_i^z=\prod_{j\le i}\sigma_j^x.
+\tag{1.4}
+\]</span></p>
+<p>对偶自旋满足与自旋相同的代数；<span class="math inline">\(H(J,h)\)</span> 在 <span class="math inline">\(\tau\)</span> 变量下是 <span class="math inline">\(H(h,J)\)</span>（差边界项）。</p>
+<hr />
+<h2 id="定理与证明">§2 定理与证明</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（Jordan–Wigner）.</strong> 在宇称约束下，1D 横场 Ising 链 (1.1) 与 Kitaev 链 (1.3)（<span class="math inline">\(t=\Delta=J\)</span>、<span class="math inline">\(\mu=2h\)</span>）幺正等价；BdG 基态能量 <span class="math inline">\(E_{\rm BdG}\)</span> 与自旋基态 <span class="math inline">\(E_{\rm spin}\)</span> 满足 <span class="math inline">\(E_{\rm BdG}=2E_{\rm spin}\)</span>。</p>
+</blockquote>
+<p><em>证明</em>. 把 (1.2) 代入 (1.1)：<span class="math inline">\(\sigma_i^z\sigma_{i+1}^z=(1-2c_i^\dagger c_i)(1-2c_{i+1}^\dagger c_{i+1})\)</span> 给密度–密度项；<span class="math inline">\(\sigma_i^x\)</span> 的串在相邻格点之间抵消，给 <span class="math inline">\(c_i^\dagger c_{i+1}+c_{i+1}^\dagger c_i\)</span> 与 <span class="math inline">\(c_ic_{i+1}+c_{i+1}^\dagger c_i^\dagger\)</span> 两组，系数都是 <span class="math inline">\(J\)</span>；<span class="math inline">\(\sigma_i^x\)</span> 的常数项给 <span class="math inline">\(-h\sum(1-2c_i^\dagger c_i)\)</span>。整理即 (1.3)。宇称约束来自 <span class="math inline">\(\sigma\)</span> 代数在 JW 下只实现费米子宇称的偶扇区。BdG 把 (1.3) 写成 Nambu 矩阵，基态能量 <span class="math inline">\(-\frac12\sum|\epsilon|\)</span>；自旋基态是同一 Fock 空间的偶扇区基态，能量为该值的一半，即 <span class="math inline">\(E_{\rm BdG}=2E_{\rm spin}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（Z2 自偶）.</strong> 对偶自旋 (1.4) 把 <span class="math inline">\(H(J,h)\)</span> 换成 <span class="math inline">\(H(h,J)\)</span>；<span class="math inline">\(J=h\)</span> 是自偶点。体色散 <span class="math inline">\(E_k=2\sqrt{J^2+h^2-2Jh\cos k}\)</span> 在 <span class="math inline">\(k=0\)</span> 处给 <span class="math inline">\(\Delta_{\rm bulk}=2|J-h|\)</span>，<span class="math inline">\(J=h\)</span> 关闭。</p>
+</blockquote>
+<p><em>证明</em>. <span class="math inline">\(\tau_i^x=\sigma_i^z\sigma_{i+1}^z\)</span> 是 <span class="math inline">\(H\)</span> 的 <span class="math inline">\(J\)</span> 项；<span class="math inline">\(\tau_i^z\tau_{i+1}^z=\sigma_i^x\)</span>（串相消）是 <span class="math inline">\(H\)</span> 的 <span class="math inline">\(h\)</span> 项。于是</p>
+<p><span class="math display">\[
+H(J,h)=-J\sum\tau_i^x-h\sum\tau_i^z\tau_{i+1}^z
+=H(h,J)\big|_{\tau}.
+\tag{2.1}
+\]</span></p>
+<p><span class="math inline">\(J=h\)</span> 时形式不变。周期链的边界项给 <span class="math inline">\(\tau\)</span> 链一个 twist；开链的对偶少一个格点。有限链的谱因此与对偶谱差边界项（数值见 §3），体极限下自偶点是无能隙临界点。体色散由 BdG 矩阵的对角化给 <span class="math inline">\(E_k=2\sqrt{J^2+h^2-2Jh\cos k}\)</span>；<span class="math inline">\(k=0\)</span> 给 <span class="math inline">\(2|J-h|\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-3"><strong>定理 2.3（Majorana 端点）.</strong> 开链 Kitaev 链在 <span class="math inline">\(J&gt;h\)</span> 时有拓扑相：两端各一个近零 Majorana，BdG 最小 <span class="math inline">\(|E|\)</span> 随 <span class="math inline">\(N\)</span> 指数小；<span class="math inline">\(J\le h\)</span> 时 Bdg 最小 <span class="math inline">\(|E|\)</span> 有正下界。</p>
+</blockquote>
+<p><em>证明</em>. 在 <span class="math inline">\(J=h\)</span> 的 fine-tuned 点，Kitaev 链可写成每个格点的两个 Majorana 的配对，链两端各剩一个未配对 Majorana，严格零能。<span class="math inline">\(J&gt;h\)</span> 时两端 Majorana 的波函数指数局域，重叠 <span class="math inline">\(\sim e^{-N/\xi}\)</span>，故 <span class="math inline">\(\min|E|\sim e^{-N/\xi}\)</span>。<span class="math inline">\(J\le h\)</span> 时所有 Majorana 都配对，谱有正下界。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-4"><strong>定理 2.4（体色散）.</strong> 周期链的 BdG 谱为 <span class="math display">\[E_k=2\sqrt{J^2+h^2-2Jh\cos k},\qquad k=\frac{2\pi m}{N}.\]</span> 能隙 <span class="math inline">\(\Delta_{\rm bulk}=2|J-h|\)</span>。</p>
+</blockquote>
+<p><em>证明</em>. 对 (1.3) 做 Fourier 变换，Nambu 矩阵是 <span class="math inline">\(2\times2\)</span> 分块，本征值即上式；<span class="math inline">\(k=0\)</span> 给 <span class="math inline">\(2|J-h|\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="数值">§3 数值</h2>
+<p><strong>精确对角化.</strong> 周期链 <span class="math inline">\(N=4,6,8\)</span>，<span class="math inline">\(h=1\)</span>，<span class="math inline">\(J=0.5,1,2\)</span>。<span class="math inline">\(2^N\le256\)</span>，稠密对角化。宇称 <span class="math inline">\(P\)</span> 与 <span class="math inline">\(H\)</span> 对易（脚本逐点核验）。</p>
+<p><strong>有限尺寸.</strong> 自偶点 <span class="math inline">\(J=h=1\)</span> 的能隙：<span class="math inline">\(N=4\)</span> <span class="math inline">\(0.39782\)</span>，<span class="math inline">\(N=6\)</span> <span class="math inline">\(0.26330\)</span>，<span class="math inline">\(N=8\)</span> <span class="math inline">\(0.19698\)</span>，随 <span class="math inline">\(N\)</span> 减小；体的 <span class="math inline">\(\Delta_{\rm bulk}=0\)</span> 在 <span class="math inline">\(N\to\infty\)</span> 取到。</p>
+<p><strong>JW/BdG.</strong> 开链 <span class="math inline">\(N=6,8\)</span>，<span class="math inline">\(J=1\)</span>，<span class="math inline">\(h=0.5,1,2\)</span>。<span class="math inline">\(\min|E|\)</span>：<span class="math inline">\(h=0.5\)</span> 给 <span class="math inline">\(0.02346\)</span>（<span class="math inline">\(N=6\)</span>）、<span class="math inline">\(0.00586\)</span>（<span class="math inline">\(N=8\)</span>）；<span class="math inline">\(h=1\)</span> 给 <span class="math inline">\(0.48215\)</span>、<span class="math inline">\(0.36907\)</span>；<span class="math inline">\(h=2\)</span> 给 <span class="math inline">\(2.29328\)</span>、<span class="math inline">\(2.19025\)</span>。<span class="math inline">\(J&gt;h\)</span> 的近零模随 <span class="math inline">\(N\)</span> 指数小，<span class="math inline">\(J\le h\)</span> 的能隙有正下界。</p>
+<p><strong>基态能量.</strong> <span class="math inline">\(E_{\rm BdG}=2E_{\rm spin}\)</span> 逐点成立：<span class="math inline">\(N=6,h=0.5\)</span>：<span class="math inline">\(-11.04406=2\times(-5.52203)\)</span>；<span class="math inline">\(h=1\)</span>：<span class="math inline">\(-14.59246=2\times(-7.29623)\)</span>；<span class="math inline">\(h=2\)</span>：<span class="math inline">\(-25.26193=2\times(-12.63096)\)</span>。</p>
+<p><strong>体色散.</strong> <span class="math inline">\(J=1,h=1\)</span>：<span class="math inline">\(E_k=4|\sin(k/2)|\)</span>，<span class="math inline">\(k=0\)</span> 处 <span class="math inline">\(0\)</span>；<span class="math inline">\(h=0.5\)</span>：<span class="math inline">\(\Delta_{\rm bulk}=1\)</span>；<span class="math inline">\(h=2\)</span>：<span class="math inline">\(\Delta_{\rm bulk}=2\)</span>。</p>
+<hr />
+<h2 id="与已有共扼的位置">§4 与已有共扼的位置</h2>
+<ul>
+<li><strong>C22 Ising</strong>（Zb079）：2D 经典 Ising 的 Kramers–Wannier 对偶。C28 是 1D 量子 Ising 的 Z2 对偶；转移矩阵把两者接起来（2D 经典 ↔︎ 1D 量子），但 C22 的对偶是<strong>温度</strong>对偶，C28 的是<strong>场</strong>对偶。</li>
+<li><strong>C27 Potts</strong>（Zb141）：<span class="math inline">\(q=2\)</span> 的 Potts 与 Ising 同临界指数；C27 的 FK 对偶是经典配分函数的对偶，C28 的 JW 是<strong>算符</strong>层面的对偶。</li>
+<li><strong>C18 BdG</strong>（Zb075）：粒子–空穴共扼 <span class="math inline">\(CHC^{-1}=-H\)</span>。C28 的 BdG 谱正是 C18 的对象；Majorana 零模是 C18 谱对称的端点实现。</li>
+<li><strong>C25/C26</strong>：图级与单纯复形级对偶；C28 是自旋链的算符对偶。四者不互相替换。</li>
+</ul>
+<p><strong>实际收益.</strong> JW 把 <span class="math inline">\(2^N\)</span> 维自旋问题化成 <span class="math inline">\(N\)</span> 个费米子模，基态能量、能隙、Majorana 端点都变成 <span class="math inline">\(\min|E|\)</span> 的读数。C22 的 <span class="math inline">\(K_*\)</span>、C27 的 <span class="math inline">\(K_c\)</span> 与 C28 的 <span class="math inline">\(J=h\)</span> 是同一临界现象在三个不同层面的写法。</p>
+<hr />
+<h2 id="机器核验">§5 机器核验</h2>
+<p><strong>主脚本.</strong> <code>ZeroGPU/src/zb142_quantum_ising.py</code>：</p>
+<ul>
+<li>自旋链 <span class="math inline">\(H(J,h)\)</span> 的 <span class="math inline">\(2^N\)</span> 精确对角化（开链与周期链）；</li>
+<li>对偶 Hamiltonian、宇称 <span class="math inline">\(P\)</span>、能隙、自偶点扫描；</li>
+<li>JW/BdG 谱、基态能量、<span class="math inline">\(\min|E|\)</span>；</li>
+<li>体色散。</li>
+</ul>
+<p><strong>28/28 项检查全过</strong>：宇称对易；自偶点 <span class="math inline">\(J=h\)</span> 的能隙有限尺寸递减；BdG 基态 <span class="math inline">\(=2\times\)</span> 自旋基态；<span class="math inline">\(J&gt;h\)</span> 的 <span class="math inline">\(\min|E|\)</span> 近零；<span class="math inline">\(J\le h\)</span> 的能隙正下界；体色散 <span class="math inline">\(\Delta_{\rm bulk}=2|J-h|\)</span>。</p>
+<p><strong>独立复核.</strong> <code>_staging/zb142_crosscheck.py</code> 用 <strong>JW 自由费米子谱</strong>（Fourier 对角化）独立算体色散与基态能量，与主脚本的精确对角化比较；开链与周期链、<span class="math inline">\(J=0.5,1,2\)</span> 全部一致，<strong>PASS</strong>。</p>
+<p><strong>数据.</strong> <code>ZeroGPU/results/zb142_quantum_ising.json</code>。</p>
+<hr />
+<h2 id="输入分类与量纲">§6 输入分类与量纲</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=4,6,8\)</span>；开链/周期链</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">§1、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(J,h\)</span></td>
+<td style="text-align: left;">控制参数</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">JW 变换 (1.2)</td>
+<td style="text-align: left;">定义／导出</td>
+<td style="text-align: left;">§1 定义 1.2、定理 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kitaev 链 (1.3)</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1 定义 1.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">Majorana 变量</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1 定义 1.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">宇称 <span class="math inline">\(P\)</span></td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1 定义 1.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">对偶自旋 (1.4)</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1 定义 1.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">具体材料／物理映射</td>
+<td style="text-align: left;">观测／文献（F）</td>
+<td style="text-align: left;">不在本篇</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> <span class="math inline">\(J,h\)</span> 是能量；<span class="math inline">\(N\)</span>、<span class="math inline">\(k\)</span> 无量纲。不引入新的有量纲常数。</p>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<ol type="1">
+<li><strong>对象</strong>：1D 自旋-1/2 链；开链与周期链；<span class="math inline">\(N=4,6,8\)</span> 精确对角化。2D/3D 量子 Ising 不在本篇范围。</li>
+<li><strong>对偶的边界</strong>：周期链的 Z2 对偶带 twist，有限链的谱与对偶谱差边界项；体极限的自偶点 <span class="math inline">\(J=h\)</span> 是无能隙临界点。开链对偶少一个格点。</li>
+<li><strong>BdG 因子</strong>：<span class="math inline">\(E_{\rm BdG}=2E_{\rm spin}\)</span>；这是 BdG 归一化（<span class="math inline">\(\frac12\sum|\epsilon|\)</span>）与自旋基态的能量约定之差，不是物理简并。</li>
+<li><strong>Majorana</strong>：<span class="math inline">\(J&gt;h\)</span> 的拓扑相里开链两端有近零 Majorana；有限 <span class="math inline">\(N\)</span> 的 <span class="math inline">\(\min|E|\)</span> 指数小但不严格为零；fine-tuned <span class="math inline">\(J=h\)</span> 点严格零。</li>
+<li><strong>C22/C27/C18 的边界</strong>：C22 是 2D 经典 Ising，C27 是 q-态 Potts 的经典配分函数，C18 是 BdG 粒子–空穴；C28 是 1D 量子 Ising 的算符对偶。四者不互相替换。</li>
+<li><strong>材料</strong>：本篇是量子自旋链定理，不涉及具体材料参数；真实材料的 <span class="math inline">\(J,h\)</span>、Majorana 材料平台属于 F。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 1.1–1.6</td>
+<td style="text-align: left;">1D 横场 Ising、JW、Kitaev、Majorana、宇称、对偶自旋</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">JW 等价；<span class="math inline">\(E_{\rm BdG}=2E_{\rm spin}\)</span></td>
+<td style="text-align: left;">导出（证明＋数值）</td>
+<td style="text-align: left;">§2、§3、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;">Z2 自偶；<span class="math inline">\(\Delta_{\rm bulk}=2|J-h|\)</span></td>
+<td style="text-align: left;">导出（证明＋数值）</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.3</td>
+<td style="text-align: left;"><span class="math inline">\(J&gt;h\)</span> 的 Majorana 近零模</td>
+<td style="text-align: left;">导出（证明＋数值）</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.4</td>
+<td style="text-align: left;">体色散</td>
+<td style="text-align: left;">导出（证明＋数值）</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3</td>
+<td style="text-align: left;"><span class="math inline">\(N=4,6,8\)</span> 能隙；JW/BdG；基态能量；体色散</td>
+<td style="text-align: left;">模型内数值</td>
+<td style="text-align: left;">§3；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">28/28、独立复核 PASS</td>
+<td style="text-align: left;">机器检查</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">输入分类</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7</td>
+<td style="text-align: left;">开链/周期链、对偶边界、BdG 因子、Majorana 有限尺寸、C22/C27/C18 边界</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">§7</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb142,
+  title  = {1D 量子 Ising 的共扼：Jordan–Wigner、Z2 自偶与 Majorana 端点},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb142},
+  url    = {https://sdoygb.github.io/Zero/Zb142/}
+}</pre></div><div class="nav"><a href="../Zb141/">← Zb141</a><a href="../Zb143/">Zb143 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

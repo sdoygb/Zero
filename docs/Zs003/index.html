@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zs003 · 政治场：选择算子、形状账与有限引擎</title>
+<meta name="description" content="政治场：选择算子、形状账与有限引擎">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zs003 · 政治场：选择算子、形状账与有限引擎</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zs001（三本账）、Zs002（记录层与读出）、Zb001（不设概率、均匀计数测度）、Zb044（选择律、投影判据、复合判据）、Zb049（引擎、周期化、Lyapunov 判据）、Zb074（记录层、存储能）、Zb084（记录只增）、Zb086（偏置量与边界通量律）、Zb098（身份三档）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`src/zs_core_checks.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`data/zs_core_checks.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-15</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把「政治场」从「<span class="math inline">\(S_3\)</span> 上的概率分布」改写为「<strong>选择算子族＋形状账</strong>」。改写的原因不是文风，而是公理：Zero 的公理②不设概率，<code>Zb001</code> 命题 1.2 把可用测度定死为均匀计数测度；任何 <span class="math inline">\(P(\sigma)\propto e^{\beta\langle\cdot\rangle}\)</span> 都只能是读出面 <span class="math inline">\(\mathrm R\)</span> 的权重，不能是 <span class="math inline">\(\mathrm L0/\mathrm L2\)</span> 的定律。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{选择}:\quad E^2=E;\qquad E=E^\ast\ (\text{幂等})\iff E\ \text{是正交投影};\\
+&amp;\textbf{锁定}:\quad \text{选择族交换}\iff\text{复合仍是选择};\qquad \text{共同不动空间}=\bigcap_i\operatorname{ran}E_i;\\
+&amp;\textbf{引擎}:\quad \lvert X\rvert&lt;\infty\Longrightarrow\text{周期}\le\lvert X\rvert;\qquad \text{严格 Lyapunov}\Longrightarrow\text{唯一不动点};\\
+&amp;\textbf{均值账（守恒内容）}:\quad b_S(\tau)-b_S(0)=-\frac{\Phi_{\partial S}}{\lvert S\rvert_W};\\
+&amp;\textbf{形状账}:\quad E_{\rm store}=\delta^{\mathsf T}L\delta,\quad \delta=R-\bar R\mathbf 1 .
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>五条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>选择是投影（定理 2.2）</strong>：自伴＋幂等 <span class="math inline">\(\iff\)</span> 正交投影；「选方向」不是抽样，是投影。</li>
+<li><strong>锁定判据（定理 3.2）</strong>：两个选择的复合仍是选择 <span class="math inline">\(\iff\)</span> 它们交换；故「锁定」＝选择族交换，「路径依赖」＝不交换。</li>
+<li><strong>有限引擎（定理 4.1、4.2）</strong>：有限状态上的引擎终将周期化，周期 <span class="math inline">\(\le\lvert X\rvert\)</span>；有严格 Lyapunov 函数时收敛到唯一不动点，非平凡循环不存在。</li>
+<li><strong>均值与形状分账（定理 5.2、5.3）</strong>：子系统的均值只由边界通量改变；内部共识只改形状，且要付存储能。</li>
+<li><strong>无概率（命题 6.1）</strong>：Boltzmann 权重是读出层，不是定律；「固定年数周期」「具体年份窗口」是 <strong>C/F</strong>，不是定理。</li>
+</ol>
+<p><strong>一处记账</strong>：把「政治选择」读成幂等投影是<strong>结构选择（I）</strong>（也可以构造非幂等的粗粒化，Zb044 的记账）；给定它，五条都是定理。</p>
+<hr />
+<h2 id="为什么不是概率分布">§1 为什么不是概率分布</h2>
+<h3 id="公理②与测度唯一">1.1 公理②与测度唯一</h3>
+<p>Zb001 命题 1.2：设测度在顶点的置换下不变（体系不偏向任何一处），则满足「不设概率」的测度只能是均匀计数测度。故在 <span class="math inline">\(\mathrm L0/\mathrm L2\)</span> 上，没有「以 <span class="math inline">\(e^{\beta(\cdot)}\)</span> 为权重的概率分布」这个对象。</p>
+<h3 id="概率写法的档位">1.2 概率写法的档位</h3>
+<p>形如 <span class="math display">\[
+P_t(\sigma)\propto\exp\!\bigl(\beta_t\langle\sigma\cdot T,T_{\rm ours}(t)\rangle\bigr)
+\tag{1.1}
+\]</span> 的式子，若作为<strong>定律</strong>，与公理②冲突；若作为<strong>读出权重</strong>，它属于 <span class="math inline">\(\mathrm R\)</span> 层，必须由数据标定（F），不能推出固定年数周期或具体窗口。本篇保留它的<strong>问题意识</strong>（方向选择、锁定、遗忘、窗口），但换掉它的数学身份。</p>
+<hr />
+<h2 id="选择算子">§2 选择算子</h2>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（选择）.</strong> 线性算子 <span class="math inline">\(E:\mathcal H\to\mathcal H\)</span> 称为<strong>选择</strong>，若 <span class="math inline">\(E^2=E\)</span>（Zb044 定义 1.1）。若还有 <span class="math inline">\(E=E^\ast\)</span>，称 <span class="math inline">\(E\)</span> 为<strong>正交选择</strong>。</p>
+</blockquote>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（投影判据）.</strong> 设 <span class="math inline">\(E^2=E\)</span>。则 <span class="math inline">\(E\)</span> 是正交投影 <span class="math inline">\(\iff E=E^\ast\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 见 Zb044 定理 2.1：自伴＋幂等 <span class="math inline">\(\iff\)</span> 正交投影；只满足幂等的是斜投影，不保内积。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-3"><strong>命题 2.3（秩与像）.</strong> 对正交投影 <span class="math inline">\(E\)</span>，<span class="math inline">\(\operatorname{tr}E=\dim\operatorname{ran}E\)</span>；<span class="math inline">\(E\)</span> 在 <span class="math inline">\(\operatorname{ran}E\)</span> 上是恒等。</p>
+</blockquote>
+<p><em>证明.</em> 见 Zb044 推论 2.2 与命题 1.2 (iii)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 政治场的一次「方向选择」在本篇读作一次投影 <span class="math inline">\(E_d\)</span>：选择前是 <span class="math inline">\(x\)</span>，选择后是 <span class="math inline">\(E_dx\)</span>；<span class="math inline">\(E_d\)</span> 把不在方向 <span class="math inline">\(d\)</span> 上的分量去掉。选择两次等于一次（幂等），这正是「选定的方向不会因为再选一次而改变」的代数内容。概率分布 <span class="math inline">\(P(\sigma)\)</span> 不在这个框架里；它若出现，只能是读出层对多次选择的<strong>统计</strong>，不是单次选择的定律。</p>
+<hr />
+<h2 id="锁定路径依赖与共同不动空间">§3 锁定、路径依赖与共同不动空间</h2>
+<blockquote>
+<p id="def-3-1"><strong>定义 3.1（选择族与锁定）.</strong> 设 <span class="math inline">\(\{E_i\}_{i\in I}\)</span> 是一族正交选择。称状态 <span class="math inline">\(x\)</span> 被该族<strong>锁定</strong>，若 <span class="math display">\[
+E_ix=x\qquad(\forall i\in I),
+\tag{3.1}
+\]</span> 即 <span class="math inline">\(x\in\bigcap_i\operatorname{ran}E_i\)</span>。</p>
+</blockquote>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（共同不动空间）.</strong> 对任意选择族 <span class="math inline">\(\{E_i\}\)</span>， <span class="math display">\[
+\{x:\ E_ix=x\ \forall i\}=\bigcap_i\operatorname{ran}E_i .
+\tag{3.2}
+\]</span> 特别地，若 <span class="math inline">\(\bigcap_i\operatorname{ran}E_i=\{0\}\)</span>，则唯一被锁定的状态是 <span class="math inline">\(0\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(E_ix=x\iff x\in\operatorname{ran}E_i\)</span>（投影在其像上是恒等，命题 2.3）；对 <span class="math inline">\(i\)</span> 取交即得 (3.2)。若交为 <span class="math inline">\(\{0\}\)</span>，则只有 <span class="math inline">\(x=0\)</span> 满足。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（复合判据）.</strong> 设 <span class="math inline">\(E_1,E_2\)</span> 是正交投影。则： (i) <span class="math inline">\(E_1E_2\)</span> 是正交投影 <span class="math inline">\(\iff[E_1,E_2]=0\)</span>； (ii) 若 <span class="math inline">\([E_1,E_2]=0\)</span>，则 <span class="math inline">\(\operatorname{ran}(E_1E_2)=\operatorname{ran}E_1\cap\operatorname{ran}E_2\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> (i) 见 Zb044 定理 3.1；(ii) 见 Zb044 命题 3.2。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-3-3"><strong>推论 3.3（锁定与路径依赖）.</strong> 一个选择族是「锁定」的（复合仍是选择、与顺序无关），当且仅当族内两两交换；若存在 <span class="math inline">\([E_i,E_j]\ne0\)</span>，则 <span class="math inline">\(E_iE_j\ne E_jE_i\)</span>，选择的结果依赖顺序——这就是路径依赖的代数内容。</p>
+</blockquote>
+<p><em>证明.</em> 由定理 3.2 (i) 对每一对选择应用；不交换时 <span class="math inline">\(E_iE_j\ne E_jE_i\)</span>，故顺序不同结果不同。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-3-4"><strong>推论 3.4（无锁定则无方向）.</strong> 若选择族的共同不动空间为 <span class="math inline">\(\{0\}\)</span>，则不存在非零状态被全族锁定；任何非零「方向」都至少被一个选择改变。</p>
+</blockquote>
+<p><em>证明.</em> 由定理 3.1，锁定集合就是交；交为 <span class="math inline">\(\{0\}\)</span> 时只有零被锁定。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 「政治锁定」在代数上就是选择族交换：所有选择共享一个共同不动空间，顺序无关。「路径依赖」就是不交换：先选 <span class="math inline">\(A\)</span> 再选 <span class="math inline">\(B\)</span> 与先选 <span class="math inline">\(B\)</span> 再选 <span class="math inline">\(A\)</span> 给出不同状态。「锁定—解锁循环」在这里获得精确形式：锁定＝交换族；解锁＝引入一个不交换的新选择。<strong>没有概率，也不需要概率。</strong></p>
+<hr />
+<h2 id="有限引擎周期上界与-lyapunov-收敛">§4 有限引擎：周期上界与 Lyapunov 收敛</h2>
+<blockquote>
+<p id="def-4-1"><strong>定义 4.1（引擎）.</strong> 引擎是离散更新 <span class="math inline">\(T:X\to X\)</span>（Zb049 定义 1.1）。</p>
+</blockquote>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（周期化）.</strong> 若 <span class="math inline">\(\lvert X\rvert=N&lt;\infty\)</span>，则每条轨道在 <span class="math inline">\(N\)</span> 步内进入周期，且周期 <span class="math inline">\(\le N\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 见 Zb049 定理 1.2。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-4-2"><strong>定理 4.2（Lyapunov 收敛）.</strong> 设 <span class="math inline">\(\lvert X\rvert&lt;\infty\)</span>，且存在 <span class="math inline">\(\Phi:X\to\mathbb Z\)</span> 与 <span class="math inline">\(c&gt;0\)</span> 使 <span class="math inline">\(\Phi(T(x))\le\Phi(x)-c\)</span> 对所有非不动点 <span class="math inline">\(x\)</span> 成立。则每条轨道落到不动点；循环只能是长度 <span class="math inline">\(1\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 见 Zb049 定理 2.1 与推论 2.2。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-4-3"><strong>推论 4.3（日历周期不是定理）.</strong> 若一个政治过程被写成有限引擎，则它的周期至多 <span class="math inline">\(\lvert X\rvert\)</span>；若存在严格 Lyapunov 函数，则非平凡循环不存在。故「固定年数周期（例如 60 年）」若成立，只能是：(a) <span class="math inline">\(\lvert X\rvert\ge60\)</span> 的一条周期轨道（<strong>C</strong>，需给定引擎与状态集）；(b) 外部时钟驱动的非自治过程（<strong>I</strong>）；(c) 读出层的拟合（<strong>F</strong>）。它不是由舞台自动推出的定理。</p>
+</blockquote>
+<p><em>证明.</em> 由定理 4.1，周期 <span class="math inline">\(\le\lvert X\rvert\)</span>；由定理 4.2，严格 Lyapunov 下无非平凡循环。故固定年数若作为周期，必须给定 (a)(b)(c) 之一；三者都不是「舞台自动给出」的。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 「锁定—解锁循环」是<strong>轨道现象</strong>：它要么收敛到不动点（锁定），要么在有限状态上周期化（循环）。周期的大小由状态集与引擎定，不由日历定。把某个固定年数写成定理，需要先给定状态集与引擎；在那之前，它只能是 C/F。</p>
+<hr />
+<h2 id="均值账与形状账">§5 均值账与形状账</h2>
+<blockquote>
+<p id="def-5-1"><strong>定义 5.1（形状与存储能）.</strong> 记录 <span class="math inline">\(R\)</span> 的零和部分为 <span class="math display">\[
+\delta:=R-\bar R\mathbf 1,\qquad \bar R=\frac1V\sum_vR_v;
+\tag{5.1}
+\]</span> 存储能取差分能量 <span class="math display">\[
+E_{\rm store}:=\delta^{\mathsf T}L\delta=\tfrac12\sum_{i,j}K_{ij}(\delta_i-\delta_j)^2 .
+\tag{5.2}
+\]</span> 这是 Zb074 (11.1)–(11.2)。</p>
+</blockquote>
+<p><strong>两本账不是同一个量</strong>：形状账用记录 <span class="math inline">\(R\)</span>；均值账用守恒内容 <span class="math inline">\(x\)</span>（Zb086 的 <span class="math inline">\(\varphi\)</span>）。定理 5.2 的对象是守恒内容的偏置；定理 5.3 的对象是记录的形状。</p>
+<blockquote>
+<p id="thm-5-2"><strong>定理 5.2（均值由边界定）.</strong> 设 <span class="math inline">\(x\)</span> 是守恒内容（满足 Zb004 定理 2.2 的连续性方程），<span class="math inline">\(b_S\)</span> 是其子系统偏置。则 <span class="math inline">\(b_S\)</span> 的改变只经割边： <span class="math display">\[
+b_S^{\rm new}-b_S=-\frac{\Phi_{\partial S}}{\lvert S\rvert_W}.
+\tag{5.3}
+\]</span> 内部零和动力学不改变 <span class="math inline">\(b_S\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 见 Zb086 定理 1.3（加权边界通量律）与定理 2.1（无边界不动）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-5-3"><strong>定理 5.3（形状要付能量）.</strong> <span class="math inline">\(E_{\rm store}\)</span> 是 <span class="math inline">\(\delta\)</span> 的正定二次型；均匀记录（<span class="math inline">\(\delta=0\)</span>）给 <span class="math inline">\(E_{\rm store}=0\)</span>；同一总量下不同形状给不同 <span class="math inline">\(E_{\rm store}\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 见 Zb074 命题 11.1（均匀记录不存储）与命题 11.2（存储能不由总量定）；K4 上 <span class="math inline">\(H=8\)</span> 的三个形状给 <span class="math inline">\(24/16/48\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-5-4"><strong>推论 5.4（两本账）.</strong> 对守恒内容，内部零和动力学不改变均值（定理 5.2）；「内部共识」若指记录的形状，它能改变形状（在 <span class="math inline">\(E_{\rm store}\)</span> 的代价下），但不改变守恒内容的均值。「合法性总量」必须写明读法：读作记录计数时，它由写入 <span class="math inline">\(g\)</span> 改变（Zs001 定理 3.1）；读作守恒内容时，它只由边界通量改变。两种读法不能混用。故「认知场调制政治场」若是真的，它只能是一条<strong>形状</strong>陈述；「合法性存量」若是真的，它必须被指定为记录账或守恒账中的一本。</p>
+</blockquote>
+<p><em>证明.</em> 由定理 5.2（均值只由边界改）与定理 5.3（形状由内部记录改，代价为 <span class="math inline">\(E_{\rm store}\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这替换了 <span class="math inline">\(\beta_t=\beta_0c_2/c_2^*\)</span> 的读法：把「共识强度」当成一个标量去调制方向分布，在本篇里改为——共识是<strong>形状</strong>（<span class="math inline">\(\delta\)</span>），方向选择是<strong>投影</strong>（<span class="math inline">\(E\)</span>），均值的改变由<strong>边界通量</strong>（<span class="math inline">\(\Phi\)</span>）定。三样东西分属三本账，不能用一个 <span class="math inline">\(\beta_t\)</span> 同时承担；均值的改变由边界通量定，不是「均值等于边界通量」。<span class="math inline">\(\beta_t\)</span> 若要保留，只能作为读出层的拟合参数（F）。</p>
+<hr />
+<h2 id="无概率与读出层">§6 无概率与读出层</h2>
+<blockquote>
+<p id="prop-6-1"><strong>命题 6.1（测度唯一）.</strong> 在 <span class="math inline">\(\mathrm L0/\mathrm L2\)</span> 上，满足「不设概率」的测度只能是均匀计数测度；以 <span class="math inline">\(e^{\beta(\cdot)}\)</span> 为权重的分布不在 <span class="math inline">\(\mathrm L0/\mathrm L2\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 见 Zb001 命题 1.2。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-6-2"><strong>命题 6.2（窗口是 C/F，不是定理）.</strong> 「某个具体年份窗口是操作窗口」若要成为可检验命题，必须给出候选数 <span class="math inline">\(M\)</span> 与容差 <span class="math inline">\(\varepsilon\)</span>，使 <span class="math inline">\(M\varepsilon\ll1\)</span>（Zb053 定理 1.2、2.1）；否则它只是读出层的拟合（F）或具名条件（C）。</p>
+</blockquote>
+<p><em>证明.</em> 由 Zb053 定理 1.2（期望命中 <span class="math inline">\(M\varepsilon\)</span>）与定理 2.1（精度门槛 <span class="math inline">\(\varepsilon&lt;1/M\)</span>）：没有 <span class="math inline">\(M,\varepsilon\)</span> 的「窗口」不构成证据。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 「β 流」「隧穿」「窗口」在 Zero 里没有承重件；它们可以被保留为<strong>读出层的现象学模型</strong>（R/F），但不能写成「Zero 定理」。要变成定理，必须先把它们翻译成选择算子、有限引擎、边界通量或记录账的语言，并给出可检验的 <span class="math inline">\(M,\varepsilon\)</span>。</p>
+<hr />
+<h2 id="边界与记账">§7 边界与记账</h2>
+<ol type="1">
+<li><strong>具名条件（C）</strong>：状态集 <span class="math inline">\(X\)</span> 与引擎 <span class="math inline">\(T\)</span>；具体周期数（若作为周期）；具体年份窗口；<span class="math inline">\(\beta_t\)</span> 的标定。</li>
+<li><strong>结构选择（I）</strong>：把「政治选择」读成幂等投影；选择族 <span class="math inline">\(\{E_i\}\)</span>；子系统划分 <span class="math inline">\(S\)</span>；读出。</li>
+<li><strong>观测（F）</strong>：共识形状、边界通量、<span class="math inline">\(\beta_t\)</span> 的拟合值、窗口的实测。</li>
+<li><strong>退役（R）</strong>：把 <span class="math inline">\(P_t(\sigma)\propto e^{\beta_t(\cdot)}\)</span> 当定律；把固定年数循环当定理；把具体年份窗口当定理；把 <span class="math inline">\(\lambda_1^{\rm eff}\)</span> 的数值链当承重件。</li>
+<li><strong>开放（背靠 Zb044 定理 3.1）</strong>：一个具体政治过程的选择族是否交换、状态集多大、引擎是什么。交换判据是定理；具体族的识别是结构选择。</li>
+</ol>
+<hr />
+<h2 id="参考文献">参考文献</h2>
+<ul>
+<li>Zs001：三本账、假零和（定理 5.2）</li>
+<li>Zs002：记录只增（定理 2.1）、共识是类层陈述（定理 5.2）</li>
+<li>Zb001：不设概率、测度唯一（命题 1.2）</li>
+<li>Zb044：选择（定义 1.1）、投影判据（定理 2.1）、复合判据（定理 3.1）、交换时的像（命题 3.2）</li>
+<li>Zb049：周期化（定理 1.2）、Lyapunov 判据（定理 2.1）、循环形态（推论 2.2）</li>
+<li>Zb074：存储能（命题 11.1–11.2）</li>
+<li>Zb086：边界通量律（定理 1.3、定理 2.1）</li>
+<li>Zb098：身份三档（命题 8.2）</li>
+<li>Zb053：证据的计数判据（定理 1.2、2.1）</li>
+</ul>
+<h2 id="机器核验">机器核验</h2>
+<p><code>src/zs_core_checks.py</code> → <code>data/zs_core_checks.json</code>：<strong>PASS 8/8</strong>。与本篇直接相关的三项：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">检查</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>projection_composition</code></td>
+<td style="text-align: left;"><span class="math inline">\(E_1E_2\)</span> 幂等 <span class="math inline">\(\iff[E_1,E_2]=0\)</span>（300 组随机投影）</td>
+<td style="text-align: left;">0 失配</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>finite_engine_period</code></td>
+<td style="text-align: left;">周期 <span class="math inline">\(\le\lvert X\rvert\)</span>（7 状态，300 组随机映射）</td>
+<td style="text-align: left;">最大周期 6</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>storage_energy_shape</code></td>
+<td style="text-align: left;">K4 同总量不同形状给 <span class="math inline">\(24/16/48\)</span></td>
+<td style="text-align: left;">逐位一致</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zs003,
+  title  = {政治场：选择算子、形状账与有限引擎},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zs003},
+  url    = {https://sdoygb.github.io/Zero/Zs003/}
+}</pre></div><div class="nav"><a href="../Zs002/">← Zs002</a><a href="../Zs004/">Zs004 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

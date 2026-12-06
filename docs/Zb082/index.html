@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb082 · 三代的质量与混合：K4 完美匹配、八面体轴与 Z3 循环质量矩阵</title>
+<meta name="description" content="三代的质量与混合：K4 完美匹配、八面体轴与 Z3 循环质量矩阵">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb082 · 三代的质量与混合：K4 完美匹配、八面体轴与 Z3 循环质量矩阵</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb040（质量圆）、Zb041（Z3 相位与 Koide）、Zb048（完美匹配）、Zb069（八面体）、Zb075（结构共扼三档）、Zb078（K4 线图）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb082_three_generations.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb082_three_generations.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-05</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把 Zb048/Zb069/Zb078 的 <strong>3 个完美匹配 / 3 条八面体对径轴</strong>明确映射到 <strong>3 代</strong>，并给出可算的质量与混合关系。核心是一条 Z3 循环质量矩阵：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{映射}:\ M_1,M_2,M_3\ \longleftrightarrow\ \text{八面体三轴}\ \longleftrightarrow\ \text{第 }1,2,3\text{ 代};\\
+&amp;\textbf{质量}:\ \sqrt{m_n}=A\Bigl[1+b\cos\Bigl(\theta+\frac{2\pi}{3}(n-1)\Bigr)\Bigr],\qquad Q=\frac{1+b^2/2}{3};\\
+&amp;\textbf{Koide}:\ b=\sqrt2\ \Longrightarrow\ Q=\frac23\ \text{精确};\\
+&amp;\textbf{混合}:\ \text{Z3 极限给 Fourier 矩阵 }|U_{\alpha n}|^2=\frac13;\ \text{破缺由补图路径 }M(t)=(1-t)M_{Z3}+tD\text{ 给出}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>六条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>映射（定理 1.1）</strong>：K4 的 3-循环 <span class="math inline">\((123)\)</span> 把三个完美匹配循环置换：<span class="math inline">\(M_1\to M_2\to M_3\to M_1\)</span>；八面体的三轴就是这三个匹配，Z3 循环序由它给出。</li>
+<li><strong>质量（定理 2.1）</strong>：Z3-等变厄米矩阵是循环矩阵；其本征值给 (0.1) 的质量公式。这条公式是 Zb039 §5 的矩阵化；Zb039 已用 <span class="math inline">\(A_s=\sqrt2\)</span>、<span class="math inline">\(\theta_0=2\pi/3+2/9\)</span> 给出参数自由的比值（§2.5）。</li>
+<li><strong>Koide（定理 2.2）</strong>：取 <span class="math inline">\(b=\sqrt2\)</span> 得 <span class="math inline">\(Q=2/3\)</span> 精确（Zb041 已给）。本篇的带电轻子拟合 <span class="math inline">\(b=1.4142005\)</span>、<span class="math inline">\(Q=0.6666605\)</span> 是对同一公式的再拟合，不是新关系。</li>
+<li><strong>混合（定理 3.1）</strong>：循环质量扇区的本征基是 Fourier 基。只有在另一轻子扇区已经对齐这一基时，物理混合矩阵才取 (U=F)，从而有 <span class="math inline">\(s_{13}^2=1/3\)</span>、<span class="math inline">\(s_{12}^2=s_{23}^2=1/2\)</span>。补图路径把该条件族的混合角变成 <span class="math inline">\(t\)</span> 的连续函数。<strong>TBM 基 + 两/三方向破缺（§3.5）</strong>：<span class="math inline">\(s_{12},s_{23}\)</span> 可拟合，<span class="math inline">\(s_{13}^2\)</span> 两方向只到约 <span class="math inline">\(0.0025\)</span>、三方向到 <span class="math inline">\(0.0134\)</span>（观测 <span class="math inline">\(0.022\)</span>），且质量本征值漂移。</li>
+<li><strong>质量-混合分离（§3.6）</strong>：质量由 Z3/Koide 固定，混合 <span class="math inline">\(U=R_{12}R_{13}U_{\rm TBM}\)</span>；拟合 <span class="math inline">\(s_{12},s_{13}\)</span>，预言 <span class="math inline">\(s_{23}^2=0.4968\)</span>（观测 <span class="math inline">\(0.5\)</span>）。</li>
+<li><strong>CP 相位（§3.7）</strong>：插入 <span class="math inline">\(\operatorname{diag}(1,e^{i\delta},1)\)</span> 后可以令 <span class="math inline">\(J\ne0\)</span>。但只拟合三个混合角时，<span class="math inline">\(\delta=0\)</span> 与 <span class="math inline">\(\delta=\pi\)</span> 是重整化相位等价的零-<span class="math inline">\(J\)</span>分支；因此角度数据本身不能判定物理 CP 相位。三参数角度拟合的最优零-<span class="math inline">\(J\)</span>分支仍有 <span class="math inline">\(s_{23}^2\)</span> 残差约 <span class="math inline">\(-0.0031\)</span>。</li>
+</ol>
+<p><strong>边界</strong>：映射与 Z3 等变都是<strong>结构选择（I）</strong>；质量关系本身来自 Zb039 §5（参数自由），本篇的 3 参数拟合更弱，只是再拟合；Z3 极限的 <span class="math inline">\(s_{13}^2=1/3\)</span> 与观测的小角不符，破缺路径是模型而非导出。TBM 的两/三方向破缺拟合了 <span class="math inline">\(s_{12},s_{23}\)</span>，但 <span class="math inline">\(s_{13}\)</span> 仍偏小且质量漂移。§3.6 的分离模型把质量与混合分成两个扇区：质量按构造、混合两参数、<span class="math inline">\(s_{23}\)</span> 是余下角度。<span class="math inline">\(\theta_0\)</span> 的 <span class="math inline">\(2\pi/3\)</span> 段由图的三轴导出，<span class="math inline">\(2/9\)</span> 段仍是初值偏移（§2.6）。§3.7 的 CP 试验只说明角度拟合不固定 <span class="math inline">\(J\)</span>；不能据此排除物理 CP 相位。</p>
+<hr />
+<h2 id="映射三个完美匹配-三条对径轴-三代">§1 映射：三个完美匹配 = 三条对径轴 = 三代</h2>
+<p>K4 的 6 条边按三个完美匹配分成三对（Zb048、Zb078）： <span class="math display">\[
+M_1=\{01,23\},\qquad M_2=\{02,13\},\qquad M_3=\{03,12\}.
+\tag{1.1}
+\]</span> 八面体 <span class="math inline">\(K_{2,2,2}\)</span> 的三个部正是 <span class="math inline">\(M_1,M_2,M_3\)</span>（Zb078 判定 2.1）；每一部的两个顶点是一对对径顶点。故</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">完美匹配</th>
+<th style="text-align: left;">边对</th>
+<th style="text-align: left;">八面体轴</th>
+<th style="text-align: left;">代</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(M_1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{01,23\}\)</span></td>
+<td style="text-align: left;">轴 1（对径对 <span class="math inline">\((0,5)\)</span>）</td>
+<td style="text-align: left;">第 1 代</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(M_2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{02,13\}\)</span></td>
+<td style="text-align: left;">轴 2（对径对 <span class="math inline">\((1,4)\)</span>）</td>
+<td style="text-align: left;">第 2 代</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(M_3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{03,12\}\)</span></td>
+<td style="text-align: left;">轴 3（对径对 <span class="math inline">\((2,3)\)</span>）</td>
+<td style="text-align: left;">第 3 代</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（Z3 循环）.</strong> K4 上的 3-循环 <span class="math inline">\((123)\)</span>（固定顶点 <span class="math inline">\(0\)</span>）把三个完美匹配循环置换： <span class="math display">\[
+(123):\ M_1\longmapsto M_2\longmapsto M_3\longmapsto M_1.
+\tag{1.2}
+\]</span> 八面体绕对应对角线的 3 重旋转实现同一个循环。</p>
+</blockquote>
+<p><em>证明.</em> 逐边计算：<span class="math inline">\((123)\)</span> 把 <span class="math inline">\(01\mapsto02\)</span>、<span class="math inline">\(23\mapsto13\)</span>，故 <span class="math inline">\(M_1\mapsto\{02,13\}=M_2\)</span>；把 <span class="math inline">\(02\mapsto03\)</span>、<span class="math inline">\(13\mapsto12\)</span>，故 <span class="math inline">\(M_2\mapsto M_3\)</span>；把 <span class="math inline">\(03\mapsto01\)</span>、<span class="math inline">\(12\mapsto23\)</span>，故 <span class="math inline">\(M_3\mapsto M_1\)</span>。八面体的三轴按同一置换循环，因为轴就是匹配。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 三个匹配之间的<strong>全置换群</strong>是 <span class="math inline">\(S_3\)</span>（无序代，Zb069 判定 6.3）；<strong>循环序</strong>只保留 <span class="math inline">\(Z_3\)</span>（有序代，Zb041）。本篇取 Z3，因为质量公式 (2.2) 是 Z3-等变的循环矩阵。</p>
+<hr />
+<h2 id="质量z3-循环质量矩阵">§2 质量：Z3 循环质量矩阵</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（Z3 质量公式）.</strong> 要求三代在 <span class="math inline">\(n\mapsto n+1\)</span> 下等变、取实表示，则厄米循环矩阵的本征值为 <span class="math display">\[
+\sqrt{m_n}=A\Bigl[1+b\cos\Bigl(\theta+\frac{2\pi}{3}(n-1)\Bigr)\Bigr],\qquad n=1,2,3,
+\tag{2.1}
+\]</span> 其中 <span class="math inline">\(A&gt;0\)</span>、<span class="math inline">\(b\ge0\)</span>、<span class="math inline">\(\theta\in[0,2\pi)\)</span> 是三个参数。</p>
+</blockquote>
+<p><em>证明.</em> 循环矩阵被离散 Fourier 对角化；厄米循环矩阵的首行是 <span class="math inline">\((a_0,a_1,\bar a_1)\)</span>，本征值为 <span class="math inline">\(a_0+a_1\omega^{n-1}+\bar a_1\omega^{-(n-1)}=a_0+2|a_1|\cos(\arg a_1+2\pi(n-1)/3)\)</span>。取 <span class="math inline">\(A=a_0\)</span>、<span class="math inline">\(b=2|a_1|/a_0\)</span>、<span class="math inline">\(\theta=\arg a_1\)</span> 即得 (2.1)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>质量矩阵的显式形式.</strong> 记 <span class="math inline">\(F\)</span> 为 <span class="math inline">\(3\times3\)</span> Fourier 矩阵，<span class="math inline">\(S=F\operatorname{diag}(\sqrt{m_1},\sqrt{m_2},\sqrt{m_3})F^\dagger\)</span>（振幅矩阵），则质量矩阵 <span class="math display">\[
+M=S^2
+\tag{2.2}
+\]</span> 是厄米循环矩阵，本征值为 <span class="math inline">\(m_n\)</span>。<span class="math inline">\(S\)</span> 与 <span class="math inline">\(M\)</span> 都被 <span class="math inline">\(F\)</span> 对角化；这就是“Z3 形状”的矩阵内容。</p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（Koide）.</strong> 若三个括号 <span class="math inline">\(1+b\cos(\theta+2\pi(n-1)/3)\)</span> 都非负，则 <span class="math display">\[
+Q:=\frac{\sum_nm_n}{\bigl(\sum_n\sqrt{m_n}\bigr)^2}=\frac{1+b^2/2}{3}.
+\tag{2.3}
+\]</span> 特别地 <span class="math inline">\(b=\sqrt2\)</span> 给 <span class="math inline">\(Q=2/3\)</span> 精确。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\sum_n\cos(\theta+2\pi(n-1)/3)=0\)</span>、<span class="math inline">\(\sum_n\cos^2(\theta+2\pi(n-1)/3)=3/2\)</span>。故 <span class="math inline">\(\sum\sqrt{m_n}=3A\)</span>、<span class="math inline">\(\sum m_n=A^2(3+\tfrac32b^2)\)</span>，相除得 (2.3)。代入 <span class="math inline">\(b=\sqrt2\)</span> 得 <span class="math inline">\(Q=(1+1)/3=2/3\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>带电轻子拟合（数值）.</strong> 取 <span class="math inline">\(m=(0.51099895,\ 105.6583755,\ 1776.86)\)</span> MeV，按 (2.1) 拟合三个参数：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: left;">读数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(A\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(17.71556171\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(b\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.414200505\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\theta\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-132.7328^\circ\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(Q\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.666660511\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(b-\sqrt2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-1.31\times10^{-5}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(Q-2/3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-6.16\times10^{-6}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>三个参数拟合三个质量，故这是<strong>拟合</strong>而非预言；真正的内容是 <span class="math inline">\(b\)</span> 与 <span class="math inline">\(\sqrt2\)</span>、<span class="math inline">\(Q\)</span> 与 <span class="math inline">\(2/3\)</span> 的接近（Koide 关系）。拟合给出的三个值按 <span class="math inline">\(n\)</span> 排序为 <span class="math inline">\((m_e,m_\tau,m_\mu)\)</span>，重排后与观测一致。</p>
+<h3 id="与库内质量链的关系zb039zb041">2.5 与库内质量链的关系（Zb039/Zb041）</h3>
+<p>本节的质量公式不是新结果：它已经是 Zb039 §5 的<strong>参数自由</strong>预测。Zb039 (5.1)–(5.3)： <span class="math display">\[
+\delta_k=A_s\bigl[1+\sqrt2\cos(\theta_0+2\pi k/3)\bigr],\qquad
+A_s=\sqrt2,\quad \theta_0=\frac{2\pi}{3}+\frac29,\qquad m_k\propto\delta_k^2 .
+\tag{2.4}
+\]</span> 代入得 <span class="math inline">\((m_e,m_\mu,m_\tau)\propto(1,\ 206.7703,\ 3477.473)\)</span>，与实测 <span class="math inline">\((1,\ 206.7683,\ 3477.228)\)</span> 的相对偏差 <span class="math inline">\(9.7\times10^{-6}\)</span>、<span class="math inline">\(7.0\times10^{-5}\)</span>；<span class="math inline">\(Q=2/3\)</span> 精确（<span class="math inline">\(b=\sqrt2\)</span>）。<span class="math inline">\(\sqrt2\)</span> 的几何身份是八分圆 <span class="math inline">\(2\cos(\pi/4)\)</span>（Zb039 定理 2.2），<span class="math inline">\(\theta_0\)</span> 的 <span class="math inline">\(2/9\)</span> 是 Zb041 的 <span class="math inline">\(\delta_0\)</span>。</p>
+<p><strong>读法（本篇的位置）.</strong> 表 2 的 3 参数拟合是对同一个 (2.1) 的<strong>再拟合</strong>，比 Zb039 的参数自由预测更弱；本篇的质量内容应读作“Zb039 的 Z3 形状 + K4/八面体标签”，不是新的质量关系。K4/八面体映射给三代的<strong>几何标签</strong>（3 个完美匹配/3 条轴），它不导出 <span class="math inline">\(A_s=\sqrt2\)</span> 或 <span class="math inline">\(\theta_0=2\pi/3+2/9\)</span>；这两个数仍来自 Zb039/Zb041 的八分圆与 Z3 相位。</p>
+<p><strong>本篇真正新增的</strong>是 §3 的混合/CP 部分（Z3 极限的 Fourier 混合、补图破缺、TBM 分离、CP 相位），这部分不在 Zb039/Zb041 里。</p>
+<h3 id="theta_0-的-29图结构能给出什么给不出什么">2.6 <span class="math inline">\(\theta_0\)</span> 的 <span class="math inline">\(2/9\)</span>：图结构能给出什么、给不出什么</h3>
+<p>Zb039 的相位是 <span class="math inline">\(\theta_0=2\pi/3+2/9\)</span>。把它拆成两段，分别对照图结构：</p>
+<ul>
+<li><strong><span class="math inline">\(2\pi/3\)</span> 段：由三轴导出。</strong> K4/八面体恰有 3 条对径轴；Z3 循环 <span class="math inline">\((123)\)</span> 的步长就是 <span class="math inline">\(2\pi/3\)</span>（Zb041 定理 1.2）。这一段是图结构给的。</li>
+<li><strong><span class="math inline">\(2/9\)</span> 段：图结构不直接给。</strong> 八分圆给的是 <span class="math inline">\(\sqrt2=2\cos(\pi/4)\)</span> 与零点 <span class="math inline">\(3\pi/4,5\pi/4\)</span>（Zb039 定理 2.2）；八面体的自然角是 <span class="math inline">\(\pi/8,\pi/4,3\pi/8,\pi/2,2\pi/3,3\pi/4,\arccos(1/3),\arccos(1/\sqrt3),\arccos(-1/3)\)</span>，没有一个是 <span class="math inline">\(2/9\)</span> rad：</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">自然角</th>
+<th style="text-align: right;">弧度</th>
+<th style="text-align: right;">与 <span class="math inline">\(2/9\)</span> 的差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\pi/8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.392699\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+0.170477\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\pi/4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.785398\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+0.563176\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(3\pi/8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.178097\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+0.955875\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\pi/2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.570796\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+1.348574\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(2\pi/3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.094395\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+1.872173\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(3\pi/4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.356194\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+2.133972\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\arccos(1/3)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.230959\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+1.008737\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\arccos(1/\sqrt3)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.955317\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+0.733094\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\arccos(-1/3)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.910633\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+1.688411\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>能凑出 <span class="math inline">\(2/9\)</span> 的只有“计数比”，不是角。</strong> 两个自然的计数比是 <span class="math display">\[
+\frac{2\ \text{（每条轴的顶点数）}}{3^2\ \text{（轴的有序对数）}}=\frac29,
+\qquad
+\frac{2\ \text{（零点数）}}{8+1\ \text{（八边形顶点＋中心）}}=\frac29 .
+\]</span> 它们是<strong>数</strong>，不是弧度；把计数比读成相位需要额外的“计数 → 角”原则。另一个常见候选是 <span class="math inline">\(\arctan(2/9)=12.529^\circ\)</span>，而 <span class="math inline">\(2/9\)</span> rad <span class="math inline">\(=12.732^\circ\)</span>，差 <span class="math inline">\(0.0035\)</span> rad——远大于质量拟合的精度，故不是 <span class="math inline">\(\arctan(2/9)\)</span>。</p>
+<p><strong>结论.</strong> <span class="math inline">\(\theta_0\)</span> 的 <span class="math inline">\(2\pi/3\)</span> 段由图的三轴导出；<span class="math inline">\(2/9\)</span> 段没有被图结构导出。它与 Zb039 的“偏离量是初值”、Zb041 的“<span class="math inline">\(\delta_0\)</span> 由三代质量定住”一致：<span class="math inline">\(2/9\)</span> 是<strong>初值/相位偏移</strong>，不是图的几何常数。要导出它，需要一条新的“图计数 → 相位”原则（或一个定 <span class="math inline">\(\theta_0\)</span> 的动力学方程），当前结构里没有。</p>
+<p><strong>候选映射的检验（挡住重言式）.</strong> 把计数比 <span class="math inline">\(n/d\)</span> 读成相位有三种自然写法：<span class="math inline">\(\theta=2\pi(n/d)\)</span> 给 <span class="math inline">\(4\pi/9\)</span>、<span class="math inline">\(\theta=\pi(n/d)\)</span> 给 <span class="math inline">\(2\pi/9\)</span>、<span class="math inline">\(\theta=(n/d)(2\pi/3)\)</span> 给 <span class="math inline">\(4\pi/27\)</span>——三者的数值都落不到 <span class="math inline">\(2/9\)</span> rad。唯一写出 <span class="math inline">\(2/9\)</span> 的式子是 <span class="math inline">\((2\pi/3)/(3\pi)\)</span>，它是恒等式重写，不携带图结构。故「图计数 → 相位」在现有三轴/八面体结构中没有非平凡候选。</p>
+<p><strong>候选（结构选择 I）.</strong> 若强行把“每条轴的顶点数 / 轴的有序对数”读成相位偏移，则 <span class="math inline">\(\theta_0=2\pi/3+2/(3^2)\)</span>；这只是把 <span class="math inline">\(2/9\)</span> 重新命名，不是导出。它唯一可检验的地方仍是质量比（Zb039 已给 <span class="math inline">\(9.7\times10^{-6}\)</span>、<span class="math inline">\(7.0\times10^{-5}\)</span>）。</p>
+<hr />
+<h2 id="混合z3-极限与补图破缺">§3 混合：Z3 极限与补图破缺</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（Z3 质量扇区的 Fourier 本征基）.</strong> 循环质量矩阵的本征向量是 Fourier 向量，故该扇区存在本征基 <span class="math inline">\(U_{\rm mass}=F\)</span>。若另一轻子扇区已经对齐到同一 flavor 基，则物理混合矩阵也取 <span class="math inline">\(U=F\)</span>，且 <span class="math display">\[
+|U_{\alpha n}|^2=\frac13\ \Longrightarrow\ s_{13}^2=\frac13,\qquad s_{12}^2=s_{23}^2=\frac12.
+\tag{3.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 循环矩阵被 <span class="math inline">\(F\)</span> 对角化。<span class="math inline">\(F\)</span> 的每个元素模长为 <span class="math inline">\(1/\sqrt3\)</span>，故在“另一扇区已对齐”的具名条件（C）下，<span class="math inline">\(|U_{\alpha n}|^2=1/3\)</span>。按标准参数化，<span class="math inline">\(s_{13}^2=|U_{e3}|^2=1/3\)</span>；<span class="math inline">\(s_{12}^2=|U_{e2}|^2/(1-s_{13}^2)=(1/3)/(2/3)=1/2\)</span>；<span class="math inline">\(s_{23}^2=|U_{\mu3}|^2/(1-s_{13}^2)=1/2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（Z3 对齐极限的失效点）.</strong> 观测的 <span class="math inline">\(s_{13}^2\approx0.02\)</span>，而 (3.1) 给 <span class="math inline">\(1/3\)</span>；这个对齐极限与数据不符。质量关系（Koide）成立得好，并不自动使另一轻子扇区对齐到 Fourier 基。</p>
+<p><strong>补图路径.</strong> Zb075 的补图共扼把八面体送到 <span class="math inline">\(3K_2\)</span>（解耦三代）。在质量矩阵上取 <span class="math display">\[
+M(t)=(1-t)M_{Z3}+t\,D,\qquad D=\operatorname{diag}(m_1,m_2,m_3),\quad t\in[0,1].
+\tag{3.2}
+\]</span> <span class="math inline">\(t=0\)</span> 是 Z3 极限（Fourier 混合），<span class="math inline">\(t=1\)</span> 是解耦极限（无混合）。混合角是 <span class="math inline">\(t\)</span> 的连续函数；数值表：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(t\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(s_{13}^2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(s_{12}^2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(s_{23}^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.3333\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.5000\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.5000\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.2199\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.3207\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.2946\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.1016\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.3777\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.1222\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0227\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.3680\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0257\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0014\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.1748\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0016\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(1.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(t\approx0.7\)</span> 给 <span class="math inline">\(s_{13}^2\approx0.0227\)</span>，接近观测的小角；但同一行的 <span class="math inline">\(s_{23}^2\approx0.0257\)</span> 与观测的大角不符。故这个单参数路径能“碰到”<span class="math inline">\(s_{13}\)</span>，但不能同时拟合三个角；完整拟合需要更多结构。</p>
+<h3 id="第二个破缺方向tbm-基">3.5 第二个破缺方向：TBM 基</h3>
+<p>Z3 极限的混合是 Fourier 矩阵（<span class="math inline">\(s_{13}^2=1/3\)</span>），离观测太远；更合适的起点是 <strong>TBM 基</strong>： <span class="math display">\[
+U_{\rm TBM}=\begin{pmatrix}\sqrt{2/3}&amp;1/\sqrt3&amp;0\\-1/\sqrt6&amp;1/\sqrt3&amp;1/\sqrt2\\1/\sqrt6&amp;-1/\sqrt3&amp;1/\sqrt2\end{pmatrix},
+\qquad
+M_{\rm TBM}=U_{\rm TBM}\operatorname{diag}(m_1,m_2,m_3)U_{\rm TBM}^{\mathsf T}.
+\tag{3.3}
+\]</span> 在 TBM 点，<span class="math inline">\(s_{12}^2=1/3\)</span>、<span class="math inline">\(s_{23}^2=1/2\)</span>、<span class="math inline">\(s_{13}^2=0\)</span>，已经接近观测的 <span class="math inline">\((0.307,0.5,0.022)\)</span>。取三个实破缺方向 <span class="math display">\[
+B_{12}=\begin{pmatrix}0&amp;1&amp;0\\1&amp;0&amp;0\\0&amp;0&amp;0\end{pmatrix},\quad
+B_{13}=\begin{pmatrix}0&amp;0&amp;1\\0&amp;0&amp;0\\1&amp;0&amp;0\end{pmatrix},\quad
+B_{23}=\begin{pmatrix}0&amp;0&amp;0\\0&amp;0&amp;1\\0&amp;1&amp;0\end{pmatrix},
+\tag{3.4}
+\]</span> 并拟合 <span class="math inline">\(M=M_{\rm TBM}+\sum a_iB_i\)</span> 的系数到近似观测角 <span class="math inline">\((s_{12}^2,s_{23}^2,s_{13}^2)=(0.307,0.5,0.022)\)</span>：</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">破缺</th>
+<th style="text-align: left;">参数</th>
+<th style="text-align: left;">拟合角</th>
+<th style="text-align: left;">残差</th>
+<th style="text-align: left;">质量本征值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(B_{12},B_{13}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((0.0334,0.0354)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((0.3069,0.5014,0.00245)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((-0.00007,+0.0014,-0.01955)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((1.9\times10^{-5},101.9,1781.1)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(B_{12},B_{13},B_{23}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((0.0577,0.1103,0.0258)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((0.3070,0.4989,0.0134)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((-0.00004,-0.0011,-0.0086)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((2.2\times10^{-5},35.7,1847.3)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（第二个破缺买到了什么）.</strong> TBM 起点把 <span class="math inline">\(s_{12},s_{23}\)</span> 放在正确的邻域；两方向破缺对这两个角拟合很好，但 <span class="math inline">\(s_{13}^2\)</span> 只到约 <span class="math inline">\(0.00245\)</span>（需要 <span class="math inline">\(0.022\)</span>）。加上 <span class="math inline">\(B_{23}\)</span> 后 <span class="math inline">\(s_{13}^2\)</span> 升到约 <span class="math inline">\(0.0134\)</span>，残差减半，但质量本征值漂移（<span class="math inline">\(m_e\to2\times10^{-5}\)</span>、<span class="math inline">\(m_\mu\to35.7\)</span>、<span class="math inline">\(m_\tau\to1847\)</span>）。两行都满足正半定约束；最小本征值虽数值很小，但不是负值。故在这个玩具里，<strong>质量破缺与混合破缺不能由同一组实破缺同时精确拟合</strong>；要同时拟合，需要把两者分开（例如质量用 Z3 循环、混合用 TBM 破缺），或引入复相位。</p>
+<h3 id="质量-混合分离tbm-两个旋转">3.6 质量-混合分离：TBM + 两个旋转</h3>
+<p>§3.5 的教训是质量破缺与混合破缺不能由同一组实破缺同时拟合。把两者分开：</p>
+<ul>
+<li><strong>质量</strong>：Z3 循环（Koide，<span class="math inline">\(b\approx\sqrt2\)</span>）固定三个质量 <span class="math inline">\(m=(0.511,105.658,1776.86)\)</span> MeV；</li>
+<li><strong>混合</strong>：<span class="math inline">\(U=R_{12}(\alpha)R_{13}(\beta)U_{\rm TBM}\)</span>，两个参数。</li>
+</ul>
+<p>拟合 <span class="math inline">\(s_{12}^2=0.307\)</span>、<span class="math inline">\(s_{13}^2=0.022\)</span>，得 <span class="math display">\[
+\alpha=0.08525,\qquad \beta=0.12540\ \text{rad}.
+\]</span> <span class="math inline">\(s_{23}^2\)</span> 是预言： <span class="math display">\[
+s_{23}^2=0.49675\quad(\text{观测 }0.5,\ \text{残差 }-0.00325).
+\]</span> 质量矩阵按构造为 <span class="math inline">\(M=U\operatorname{diag}(m)U^\dagger\)</span>，其本征值就是 <span class="math inline">\((0.511,105.658,1776.86)\)</span> MeV。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: left;">读数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\alpha\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.08525\)</span> rad</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\beta\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.12540\)</span> rad</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(s_{12}^2\)</span>（拟合）</td>
+<td style="text-align: left;"><span class="math inline">\(0.30700\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(s_{13}^2\)</span>（拟合）</td>
+<td style="text-align: left;"><span class="math inline">\(0.02200\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(s_{23}^2\)</span>（预言）</td>
+<td style="text-align: left;"><span class="math inline">\(0.49675\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(s_{23}^2\)</span> 残差</td>
+<td style="text-align: left;"><span class="math inline">\(-0.00325\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（分离模型买到了什么）.</strong> 质量由 Z3/Koide 固定、混合由 TBM 加两个小旋转给出；<span class="math inline">\(s_{23}^2\)</span> 是唯一的非平凡预言，与 <span class="math inline">\(0.5\)</span> 差 <span class="math inline">\(0.0033\)</span>。这把 §3.5 的“同一组破缺不能同时拟合”变成一个<strong>分工</strong>：质量破缺走 Z3，混合破缺走 TBM 的 <span class="math inline">\(R_{12}R_{13}\)</span>。</p>
+<p><strong>边界.</strong> <span class="math inline">\(M=U\operatorname{diag}(m)U^\dagger\)</span> 按构造，质量不是这个模型的预言；<span class="math inline">\(\alpha,\beta\)</span> 是对 <span class="math inline">\(s_{12},s_{13}\)</span> 的拟合；<span class="math inline">\(s_{23}\)</span> 的接近是这一玩具的支持点，不是导出。复相位在 §3.7 试验；三参数（<span class="math inline">\(R_{23}\)</span>）未用。</p>
+<h3 id="cp-相位两旋转模型里的试验">3.7 CP 相位：两旋转模型里的试验</h3>
+<p>在 <span class="math inline">\(R_{12}\)</span> 与 <span class="math inline">\(R_{13}\)</span> 之间插入一个相位： <span class="math display">\[
+U(\delta)=R_{12}(\alpha)\operatorname{diag}(1,e^{i\delta},1)R_{13}(\beta)U_{\rm TBM}.
+\tag{3.5}
+\]</span> 固定 §3.6 的 <span class="math inline">\(\alpha,\beta\)</span>，扫 <span class="math inline">\(\delta\)</span>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(\delta\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(s_{12}^2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(s_{23}^2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(s_{13}^2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(J\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.3070\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.49675\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0220\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(\pi/4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.2914\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.49834\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.01889\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.00822\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(\pi/2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.2541\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.50215\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.01139\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.01163\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(\pi\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.2023\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.50744\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.00078\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（相位可改 <span class="math inline">\(J\)</span>，但角度不能反测 <span class="math inline">\(J\)</span>）.</strong> <span class="math inline">\(\delta\ne0,\pi\)</span> 时 <span class="math inline">\(J\ne0\)</span>，所以存在非零 CP 相位分支；但它把 <span class="math inline">\(s_{12},s_{13}\)</span> 往下推、<span class="math inline">\(s_{23}\)</span> 往上推，不能“只修 <span class="math inline">\(s_{23}\)</span> 而不动前两个角”。</p>
+<p><strong>三参数拟合.</strong> 对 <span class="math inline">\((\alpha,\beta,\delta)\)</span> 做多起点最小二乘，拟合到 <span class="math inline">\((0.307,0.5,0.022)\)</span>：最佳为 <span class="math display">\[
+(\alpha,\beta,\delta)=(-0.08349,\ 0.12407,\ \pi),
+\]</span> 角度 <span class="math inline">\((0.30671,0.49691,0.02137)\)</span>，<span class="math inline">\(s_{23}^2\)</span> 残差 <span class="math inline">\(-0.00309\)</span>，<span class="math inline">\(J\approx1.0\times10^{-10}\)</span>。它与 <span class="math display">\[
+(\alpha,\beta,\delta)=(+0.08349,\ 0.12407,\ 0)
+\]</span> 给出完全相同的角度成本，二者只是重整化相位等价的零-<span class="math inline">\(J\)</span>代表。独立全局搜索还给出非零 <span class="math inline">\(J\)</span> 近解：<span class="math inline">\((\alpha,\beta,\delta)\approx(-0.14833,-0.06186,0.8)\)</span>，<span class="math inline">\(J\approx0.01832\)</span>，角度平方残差约 <span class="math inline">\(6.93\times10^{-5}\)</span>，而零-<span class="math inline">\(J\)</span>代表约 <span class="math inline">\(1.00\times10^{-5}\)</span>。因此，“角度拟合”只说明零-<span class="math inline">\(J\)</span>分支更优，不能判定物理 CP 相位；<span class="math inline">\(J\)</span> 必须作为独立观测或独立约束加入。</p>
+<p><strong>下一步.</strong> 若要把三个混合角和 <span class="math inline">\(J\)</span> 同时作为拟合/预言对象，可加入第三个旋转 <span class="math inline">\(R_{23}\)</span>（四参数：<span class="math inline">\(\alpha,\beta,\gamma,\delta\)</span>）；此时应明确哪一个组合量由模型预言，不能继续只凭三个角度反推 CP 相位。</p>
+<hr />
+<h2 id="结构共扼读法">§4 结构共扼读法</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">结构</th>
+<th style="text-align: left;">共扼</th>
+<th style="text-align: left;">物理内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">3 个完美匹配</td>
+<td style="text-align: left;">Z3 循环 <span class="math inline">\((123)\)</span></td>
+<td style="text-align: left;">三代的循环序</td>
+</tr>
+<tr>
+<td style="text-align: left;">八面体三轴</td>
+<td style="text-align: left;">3 重旋转</td>
+<td style="text-align: left;">同一循环</td>
+</tr>
+<tr>
+<td style="text-align: left;">质量矩阵</td>
+<td style="text-align: left;">补图 <span class="math inline">\(G\leftrightarrow3K_2\)</span></td>
+<td style="text-align: left;">Z3 极限 ↔︎ 解耦极限</td>
+</tr>
+<tr>
+<td style="text-align: left;">混合</td>
+<td style="text-align: left;"><span class="math inline">\(M(t)=(1-t)M_{Z3}+tD\)</span></td>
+<td style="text-align: left;">Fourier 混合 → 无混合</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> Z3 等变给出<strong>质量关系</strong>（Koide），补图破缺给出<strong>混合</strong>的方向。质量是 Z3 不变量，混合是 Z3 破缺量——这与 Zb041 的“形状导出、<span class="math inline">\(b=\sqrt2\)</span> 是条件”是同一分工。</p>
+<hr />
+<h2 id="机器检查">§5 机器检查</h2>
+<p><strong>脚本与数据.</strong> <code>ZeroGPU/src/zb082_three_generations.py</code>；结果 <code>ZeroGPU/results/zb082_three_generations.json</code>。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">读数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Z3 作用</td>
+<td style="text-align: left;"><span class="math inline">\(M_1\to M_2\to M_3\to M_1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">轻子拟合</td>
+<td style="text-align: left;"><span class="math inline">\(b=1.414200505\)</span>，<span class="math inline">\(Q=0.666660511\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(b\)</span> vs <span class="math inline">\(\sqrt2\)</span></td>
+<td style="text-align: left;">差 <span class="math inline">\(1.31\times10^{-5}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(Q\)</span> vs <span class="math inline">\(2/3\)</span></td>
+<td style="text-align: left;">差 <span class="math inline">\(6.16\times10^{-6}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Z3 极限混合</td>
+<td style="text-align: left;"><span class="math inline">\(s_{13}^2=0.3333\)</span>，<span class="math inline">\(s_{12}^2=s_{23}^2=0.5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">补图路径</td>
+<td style="text-align: left;"><span class="math inline">\(t=0.7\)</span> 给 <span class="math inline">\(s_{13}^2=0.0227\)</span>，<span class="math inline">\(s_{23}^2=0.0257\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">TBM 零点</td>
+<td style="text-align: left;"><span class="math inline">\((s_{12}^2,s_{23}^2,s_{13}^2)=(1/3,1/2,0)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">TBM 两方向</td>
+<td style="text-align: left;"><span class="math inline">\((0.3069,0.5014,0.00245)\)</span>；质量 <span class="math inline">\((1.9\times10^{-5},101.9,1781.1)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">TBM 三方向</td>
+<td style="text-align: left;"><span class="math inline">\((0.3070,0.4989,0.0134)\)</span>；质量 <span class="math inline">\((2.2\times10^{-5},35.7,1847.3)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">质量-混合分离</td>
+<td style="text-align: left;"><span class="math inline">\(\alpha=0.08525\)</span>、<span class="math inline">\(\beta=0.12540\)</span>；<span class="math inline">\((0.3070,0.4968,0.0220)\)</span>；质量 <span class="math inline">\((0.511,105.658,1776.86)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">CP 相位（扫描）</td>
+<td style="text-align: left;"><span class="math inline">\(\delta=\pi/4\)</span>：<span class="math inline">\((0.2914,0.4983,0.0189)\)</span>，<span class="math inline">\(J=-0.00822\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">CP 相位（角度拟合）</td>
+<td style="text-align: left;">零-<span class="math inline">\(J\)</span>代表 <span class="math inline">\((+0.0835,0.1241,0)\)</span> 与 <span class="math inline">\((-0.0835,0.1241,\pi)\)</span> 成本相同；非零-<span class="math inline">\(J\)</span>近解 <span class="math inline">\(( -0.1483,-0.0619,0.8)\)</span> 给 <span class="math inline">\(J\approx0.0183\)</span></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界与记账">§6 边界与记账</h2>
+<p><strong>输入分类.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">三个完美匹配 ↔︎ 三代</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb048、Zb078</td>
+</tr>
+<tr>
+<td style="text-align: left;">Z3 等变</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb041</td>
+</tr>
+<tr>
+<td style="text-align: left;">另一轻子扇区对齐到 Fourier 基</td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">§3 定理 3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">质量公式 (2.1)</td>
+<td style="text-align: left;">导出（Zb039 §5 + 定理 2.1）</td>
+<td style="text-align: left;">定理 2.1、Zb039</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(b=\sqrt2\)</span></td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">Zb041 定理 2.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">补图路径 (3.2)</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb075 C01</td>
+</tr>
+<tr>
+<td style="text-align: left;">带电轻子质量</td>
+<td style="text-align: left;">输入（实验）</td>
+<td style="text-align: left;">PDG</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> <span class="math inline">\(m_n\)</span> 是质量；<span class="math inline">\(A\)</span> 同量纲；<span class="math inline">\(b\)</span>、<span class="math inline">\(\theta\)</span>、<span class="math inline">\(Q\)</span>、<span class="math inline">\(t\)</span> 无量纲。本篇不引入新的有量纲常数。</p>
+<p><strong>边界.</strong> 映射与 Z3 等变是结构选择；轻子拟合是 3 参数拟合；Z3 对齐极限的混合与观测不符；补图路径、TBM 破缺与分离模型都是模型。TBM 拟合用三个实破缺方向对三个角做最小二乘，质量本征值未被约束（漂移是拟合的代价）；脚本现在把正半定性作为显式检查，两行最小本征值均为正但很小。分离模型的质量矩阵按构造，<span class="math inline">\(s_{23}\)</span> 是余下角度；CP 相位试验表明三个角度不固定 <span class="math inline">\(J\)</span>，不能据角度拟合排除物理 CP 相位；<span class="math inline">\(R_{23}\)</span> 未用。本篇的正面内容是<strong>可算关系</strong>与<strong>失效点</strong>，不是“三代已被解释”。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.1</td>
+<td style="text-align: left;">3-循环置换三个完美匹配</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§1、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">Z3 循环质量公式（Zb039 §5 的矩阵化）</td>
+<td style="text-align: left;">导出（Zb039 + Z3）</td>
+<td style="text-align: left;">§2、§2.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;"><span class="math inline">\(Q=(1+b^2/2)/3\)</span>；<span class="math inline">\(b=\sqrt2\Rightarrow Q=2/3\)</span></td>
+<td style="text-align: left;">导出＋条件（C）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.1</td>
+<td style="text-align: left;">Z3 极限混合 <span class="math inline">\(s_{13}^2=1/3\)</span>、<span class="math inline">\(s_{12}^2=s_{23}^2=1/2\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§2.5</td>
+<td style="text-align: left;">与 Zb039/Zb041 的参数自由预测对照</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§2.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§2.6</td>
+<td style="text-align: left;"><span class="math inline">\(\theta_0\)</span> 的 <span class="math inline">\(2/9\)</span>：<span class="math inline">\(2\pi/3\)</span> 导出、<span class="math inline">\(2/9\)</span> 未导出</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§2.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">轻子拟合</td>
+<td style="text-align: left;"><span class="math inline">\(b=1.4142005\)</span>、<span class="math inline">\(Q=0.6666605\)</span></td>
+<td style="text-align: left;">数值拟合</td>
+<td style="text-align: left;">§2、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">补图路径</td>
+<td style="text-align: left;"><span class="math inline">\(M(t)=(1-t)M_{Z3}+tD\)</span> 的混合表</td>
+<td style="text-align: left;">数值（模型）</td>
+<td style="text-align: left;">§3、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3.5</td>
+<td style="text-align: left;">TBM 两/三方向破缺的拟合；检查 PSD</td>
+<td style="text-align: left;">数值（模型）</td>
+<td style="text-align: left;">§3.5、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3.6</td>
+<td style="text-align: left;">质量-混合分离；<span class="math inline">\(s_{23}^2=0.4968\)</span> 预言</td>
+<td style="text-align: left;">数值（模型）</td>
+<td style="text-align: left;">§3.6、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3.7</td>
+<td style="text-align: left;">扫描相位；证明角度拟合不唯一确定 <span class="math inline">\(J\)</span></td>
+<td style="text-align: left;">数值（模型）</td>
+<td style="text-align: left;">§3.7、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;">§6</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb082,
+  title  = {三代的质量与混合：K4 完美匹配、八面体轴与 Z3 循环质量矩阵},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb082},
+  url    = {https://sdoygb.github.io/Zero/Zb082/}
+}</pre></div><div class="nav"><a href="../Zb081/">← Zb081</a><a href="../Zb083/">Zb083 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

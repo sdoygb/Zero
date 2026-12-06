@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb125 · 核素表的四段结构检验：AME2020 全表、结构比例与 a_V 峰位</title>
+<meta name="description" content="核素表的四段结构检验：AME2020 全表、结构比例与 a_V 峰位">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb125 · 核素表的四段结构检验：AME2020 全表、结构比例与 a_V 峰位</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb042（四段结构）、Zb036（θ_κ）、Zb039（A²）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb042_ame_structure_check.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb042_ame_structure_check.json`；外部数据 `ZeroGPU/data/ame2020_mass_1.mas20.txt`（AME2020，2021，访问 2026-12-04，472,648 字节）</div></details></td></tr><tr><th>可复跑包</th><td><details><summary>1 项</summary><div>`verify/`（https://github.com/sdoygb/zero-verify）</div></details></td></tr><tr><th>登记日期</th><td>2026-12-04</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>用 AME2020 实验值（2550 个核素，其中偶-偶且 <span class="math inline">\(A\ge40\)</span> 的 600 个）检验 Zb042 四段结构。判定：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{基线}:\ a_V=15.500,\ a_S=17.008,\ a_C=0.7027,\ a_A=22.899\ \text{MeV};\quad \mathrm{RMS}=3.07\ \text{MeV};\\
+&amp;\textbf{结构固定}:\ a_A=20q=21.985,\ a_S=38.7\times0.4\times q=17.017,\ a_C=0.710;\ \text{只拟合}\ a_V=15.511;\\
+&amp;\quad \mathrm{RMS}=4.05\ \text{MeV};\quad \text{再放开}\ a_C\Rightarrow a_C=0.700,\ a_V=15.455,\ \mathrm{RMS}=3.79\ \text{MeV};\\
+&amp;\textbf{换算因子}:\ c_S=38.7\ \text{口径}\ \mathrm{RMS}=3.79\text{–}4.05;\quad c_S=48.75\ \text{口径}\ \mathrm{RMS}=10.61\text{–}14.35;\\
+&amp;\textbf{峰位}:\ \text{Ni-62}\ (A=62,Z=28),\ B/A=8.7946\ \text{MeV},\ \text{峰位式}\ a_V=16.603\ \text{MeV}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>三条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>结构比例与数据相容（§3）</strong>：固定 <span class="math inline">\(a_A,a_S,a_C\)</span> 三项结构值、只拟合 <span class="math inline">\(a_V\)</span> 与（或）<span class="math inline">\(a_C\)</span>，<span class="math inline">\(2\)</span> 参数给 <span class="math inline">\(\mathrm{RMS}=3.79\)</span> MeV，与 <span class="math inline">\(4\)</span> 参数自由拟合的 <span class="math inline">\(3.07\)</span> MeV 差 <span class="math inline">\(0.72\)</span> MeV；<span class="math inline">\(a_C\)</span> 回拟 <span class="math inline">\(0.700\)</span> 与结构值 <span class="math inline">\(0.710\)</span> 差 <span class="math inline">\(1.4\%\)</span>。</li>
+<li><strong>换算因子取 38.7 口径（§4）</strong>：<span class="math inline">\(c_S=38.7\)</span>（按套数计）给 <span class="math inline">\(3.79\)</span>–<span class="math inline">\(4.05\)</span> MeV；<span class="math inline">\(c_S=48.75\)</span>（按 <span class="math inline">\(A^{2/3}\)</span> 计）给 <span class="math inline">\(10.61\)</span>–<span class="math inline">\(14.35\)</span> MeV。</li>
+<li><strong>峰位在 Ni-62（§5）</strong>：实验值 <span class="math inline">\(B/A\)</span> 峰在 <span class="math inline">\((A,Z)=(62,28)\)</span>，<span class="math inline">\(B/A=8.7946\)</span> MeV；峰位式给 <span class="math inline">\(a_V=16.603\)</span> MeV，比 Zb042 §3.5 的扫描上界 <span class="math inline">\(16.413\)</span> 高 <span class="math inline">\(1.1\%\)</span>。</li>
+</ol>
+<p><strong>一处记账</strong>：四系数拟合值仍是<strong>外部输入</strong>（Zb042 §5）；本篇检验的是<strong>结构比例</strong>是否与全表相容，不把 <span class="math inline">\(a_V\)</span> 或 <span class="math inline">\(c_S\)</span> 写成导出。</p>
+<hr />
+<h2 id="检验口径">§1 检验口径</h2>
+<p><strong>数据.</strong> AME2020 <code>mass_1.mas20</code>（外部数据；解析列位按文件头 Fortran 格式）。全表 3558 行，其中实验值 2550、估算值 1008；实验值偶-偶 <span class="math inline">\(A\ge40\)</span> 的 600 个进入主样本。解析先过第 0 组断言：中子与氢的 mass excess 逐位核对为 <span class="math inline">\(8071.318060\)</span>、<span class="math inline">\(7288.971064\)</span> keV。</p>
+<p><strong>结合能.</strong> 由 mass excess 算 <span class="math display">\[
+B(A,Z)=Z\,\Delta_H+N\,\Delta_n-\Delta(A,Z),
+\tag{1.1}
+\]</span> <span class="math inline">\(\Delta\)</span> 以 keV 计；<span class="math inline">\(\Delta_H\)</span>、<span class="math inline">\(\Delta_n\)</span> 取表中对应行。</p>
+<p><strong>拟合.</strong> 对 Zb042 定义 4.1 的四段形状作线性最小二乘；四系数自由拟合把 <span class="math inline">\(a_S,a_C,a_A\)</span> 的负号并入设计矩阵，故输出即物理符号。</p>
+<p><strong>样本与筛.</strong> 偶-偶用于避开配对项 <span class="math inline">\(\delta\)</span>；<span class="math inline">\(A\ge40\)</span> 用于避开轻核壳效应（Zb042 §3.5 的边界同此）。</p>
+<hr />
+<h2 id="四系数基线">§2 四系数基线</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(a_V\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(15.500\)</span> MeV</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(a_S\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(17.008\)</span> MeV</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(a_C\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.7027\)</span> MeV</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(a_A\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(22.899\)</span> MeV</td>
+</tr>
+<tr>
+<td style="text-align: left;">RMS</td>
+<td style="text-align: right;"><span class="math inline">\(3.07\)</span> MeV</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 这四个数是外部拟合输入（Zb042 §5 记账），本篇给全表 RMS 作为后续结构检验的标尺。与 Zb042 命题 3.7 的结构值（<span class="math inline">\(a_S=17.017\)</span>、<span class="math inline">\(a_A=21.985\)</span>、<span class="math inline">\(a_C=0.710\)</span>）比较：<span class="math inline">\(a_S\)</span> 差 <span class="math inline">\(0.05\%\)</span>，<span class="math inline">\(a_A\)</span> 差 <span class="math inline">\(4.0\%\)</span>，<span class="math inline">\(a_C\)</span> 差 <span class="math inline">\(1.0\%\)</span>。</p>
+<hr />
+<h2 id="结构固定后的残差">§3 结构固定后的残差</h2>
+<p>固定三项结构值，只拟合 <span class="math inline">\(a_V\)</span>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">口径</th>
+<th style="text-align: right;"><span class="math inline">\(a_A\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(a_S\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(a_C\)</span></th>
+<th style="text-align: right;">拟合 <span class="math inline">\(a_V\)</span></th>
+<th style="text-align: right;">RMS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(c_S=38.7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(21.985\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(17.017\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.710\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(15.511\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.05\)</span> MeV</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(c_S=48.75\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(21.985\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(21.436\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.710\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16.300\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(14.35\)</span> MeV</td>
+</tr>
+</tbody>
+</table>
+<p>再放开 <span class="math inline">\(a_C\)</span>（<span class="math inline">\(2\)</span> 参数）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">口径</th>
+<th style="text-align: right;">拟合 <span class="math inline">\(a_V\)</span></th>
+<th style="text-align: right;">拟合 <span class="math inline">\(a_C\)</span></th>
+<th style="text-align: right;">RMS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(c_S=38.7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(15.455\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.700\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.79\)</span> MeV</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(c_S=48.75\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16.671\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.779\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10.61\)</span> MeV</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> <span class="math inline">\(c_S=38.7\)</span> 口径下，<span class="math inline">\(a_C\)</span> 回拟 <span class="math inline">\(0.700\)</span> 与结构值 <span class="math inline">\(0.710\)</span> 差 <span class="math inline">\(1.4\%\)</span>，<span class="math inline">\(a_V\)</span> 回拟 <span class="math inline">\(15.455\)</span>–<span class="math inline">\(15.511\)</span> 与四参数基线 <span class="math inline">\(15.500\)</span> 差 <span class="math inline">\(0.3\%\)</span> 以内，RMS 由 <span class="math inline">\(3.07\)</span> 升到 <span class="math inline">\(3.79\)</span> MeV。<span class="math inline">\(c_S=48.75\)</span> 口径下，<span class="math inline">\(a_C\)</span> 回拟 <span class="math inline">\(0.779\)</span> 与结构值差 <span class="math inline">\(9.7\%\)</span>，RMS 升高一个量级。</p>
+<hr />
+<h2 id="换算因子-c_s-的两个口径">§4 换算因子 <span class="math inline">\(c_S\)</span> 的两个口径</h2>
+<p>Zb042 命题 3.7 把 <span class="math inline">\(a_S\)</span> 写成 <span class="math inline">\(c_S\beta q_{\rm slot}\)</span>，其中 <span class="math inline">\(c_S\)</span> 是把「边数」换成「<span class="math inline">\(A^{2/3}\)</span>」的换算因子，两口径：<span class="math inline">\(48.75\)</span>（按 <span class="math inline">\(A^{2/3}\)</span> 计）与 <span class="math inline">\(38.7\)</span>（按套数计）。全表检验给：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(c_S\)</span></th>
+<th style="text-align: right;">固定三项只拟合 <span class="math inline">\(a_V\)</span></th>
+<th style="text-align: right;">再放开 <span class="math inline">\(a_C\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(38.7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.05\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.79\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(48.75\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(14.35\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10.61\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定.</strong> 全表数据支持 <span class="math inline">\(c_S=38.7\)</span> 口径。</p>
+<p><strong>边界.</strong> <span class="math inline">\(c_S\)</span> 本身是换算（Zb042 命题 3.7 的读法表已登记「含一处换算」）；本篇只给两口径的 RMS 对比，不把 <span class="math inline">\(c_S\)</span> 的第一性来源写成导出。</p>
+<hr />
+<h2 id="a_rm-peak-与峰位式">§5 <span class="math inline">\(A_{\rm peak}\)</span> 与峰位式</h2>
+<p><strong>峰位.</strong> 实验值偶-偶核的 <span class="math inline">\(B/A\)</span> 最大在 <span class="math display">\[
+(A,Z)=(62,28),\qquad B/A=8.7946\ \text{MeV}.
+\tag{5.1}
+\]</span></p>
+<p><strong>峰位式.</strong> 把 Zb042 §3.5 的 <span class="math display">\[
+a_V=8q_{\rm slot}+a_S A^{-1/3}+a_C\frac{Z(Z-1)}{A^{4/3}}+a_A\frac{(A-2Z)^2}{A^2}
+\tag{5.2}
+\]</span> 代入 <span class="math inline">\((62,28)\)</span>、<span class="math inline">\(a_S=21.436\)</span>（<span class="math inline">\(c_S=48.75\)</span> 口径）、<span class="math inline">\(a_C=0.710\)</span>、<span class="math inline">\(a_A=21.985\)</span>，得 <span class="math display">\[
+a_V=16.603\ \text{MeV}.
+\tag{5.3}
+\]</span> Zb042 §3.5 沿稳定线扫 <span class="math inline">\(A\in[24,200]\)</span> 给的区间是 <span class="math inline">\([15.479,\ 16.413]\)</span>；<span class="math inline">\((5.3)\)</span> 比上界高 <span class="math inline">\(1.1\%\)</span>。</p>
+<p><strong>开放（背靠 Zb042 §3.5）.</strong> <span class="math inline">\(A_{\rm peak}\)</span> 的独立钉死：<span class="math inline">\((5.2)\)</span> 里 <span class="math inline">\(Z(A)\)</span> 的取点（实测峰位 <span class="math inline">\(Z=28\)</span> 与稳定线公式）与峰处取哪一点，都会移动 <span class="math inline">\(a_V\)</span> 的第三位；要把它写成定理，需要一条「峰处 <span class="math inline">\(Z(A)\)</span>」的规则，或一个定 <span class="math inline">\(A_{\rm peak}\)</span> 的动力学方程。本篇只给 <span class="math inline">\((5.1)\)</span> 的实测峰位与 <span class="math inline">\((5.3)\)</span> 的代入值。</p>
+<hr />
+<h2 id="记账">§6 记账</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">四段形状（<span class="math inline">\(A\)</span>、<span class="math inline">\(A^{2/3}\)</span>、<span class="math inline">\(Z(Z-1)A^{-1/3}\)</span>、<span class="math inline">\((A-2Z)^2/A\)</span>）</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">Zb042 命题 1.1–1.3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(a_A=20q_{\rm slot}\)</span>、<span class="math inline">\(a_S=c_S\beta q_{\rm slot}\)</span> 的形式</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">Zb042 命题 3.7</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(a_C\)</span> 的结构值 <span class="math inline">\(0.710\)</span></td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">Zb042 §3（<span class="math inline">\(\alpha\)</span>、锚、几何比）</td>
+</tr>
+<tr>
+<td style="text-align: left;">四系数拟合值</td>
+<td style="text-align: left;"><strong>外部输入</strong></td>
+<td style="text-align: left;">Zb042 §5；本篇不把拟合值写成导出</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(c_S\)</span></td>
+<td style="text-align: left;"><strong>换算（含一处换算）</strong></td>
+<td style="text-align: left;">Zb042 命题 3.7 读法表</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(A_{\rm peak}\)</span></td>
+<td style="text-align: left;"><strong>开放</strong></td>
+<td style="text-align: left;">背靠 Zb042 §3.5；本篇给实测值 <span class="math inline">\((62,28)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">数据</td>
+<td style="text-align: left;"><strong>外部数据</strong></td>
+<td style="text-align: left;">AME2020（2021），访问 2026-12-04</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((1.1)\)</span></td>
+<td style="text-align: left;">结合能由 mass excess 算</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">第 0 组断言</td>
+<td style="text-align: left;">中子/氢 mass excess 逐位核对</td>
+<td style="text-align: left;">核验</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">四系数基线</td>
+<td style="text-align: left;"><span class="math inline">\(15.500/17.008/0.7027/22.899\)</span>，RMS <span class="math inline">\(3.07\)</span></td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">结构固定</td>
+<td style="text-align: left;"><span class="math inline">\(c_S=38.7\)</span> 口径 RMS <span class="math inline">\(4.05\)</span>／<span class="math inline">\(3.79\)</span></td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">换算因子</td>
+<td style="text-align: left;"><span class="math inline">\(48.75\)</span> 口径 RMS <span class="math inline">\(10.61\)</span>–<span class="math inline">\(14.35\)</span></td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">峰位</td>
+<td style="text-align: left;">Ni-62，<span class="math inline">\(B/A=8.7946\)</span>，峰位式 <span class="math inline">\(16.603\)</span></td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">§5</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">边界</h2>
+<p><strong>范围.</strong> 本篇检验的是结构比例：四系数拟合值仍是外部输入（Zb042 §5），<span class="math inline">\(a_V\)</span> 的导出路线留待另篇。</p>
+<p><strong>范围（<span class="math inline">\(c_S\)</span> 口径）.</strong> <span class="math inline">\(c_S=48.75\)</span> 口径给 RMS <span class="math inline">\(10.61\)</span>–<span class="math inline">\(14.35\)</span> MeV；本篇采用 <span class="math inline">\(38.7\)</span> 口径（RMS <span class="math inline">\(3.79\)</span>–<span class="math inline">\(4.05\)</span> MeV）。</p>
+<p><strong>范围（峰位）.</strong> <span class="math inline">\(A_{\rm peak}\)</span> 的独立钉死属开放（背靠 Zb042 §3.5）：<span class="math inline">\((5.3)\)</span> 与扫描上界差 <span class="math inline">\(1.1\%\)</span>，来源是 <span class="math inline">\(Z(A)\)</span> 取点。</p>
+<p><strong>范围（样本）.</strong> 样本是实验值偶-偶 <span class="math inline">\(A\ge40\)</span>；轻核、奇-奇核与配对项留待另篇。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb125,
+  title  = {核素表的四段结构检验：AME2020 全表、结构比例与 a_V 峰位},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb125},
+  url    = {https://sdoygb.github.io/Zero/Zb125/}
+}</pre></div><div class="nav"><a href="../Zb124/">← Zb124</a><a href="../Zb126/">Zb126 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

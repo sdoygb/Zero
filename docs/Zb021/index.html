@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb021 · 测量：效应、无信号、退相干与指针基</title>
+<meta name="description" content="测量：效应、无信号、退相干与指针基">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb021 · 测量：效应、无信号、退相干与指针基</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb018（读出计数）、Zb019（演化）、Zb020（自旋与交换）、Zb047（层内 $\mathbb Z_2$ 与 $b_h$）</td></tr><tr><th>登记日期</th><td>2026-10-30</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇文章把”测量”拆成三个可证的部分：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{效应}:\ 0\le E_k\le I,\ \textstyle\sum_kE_k=I\ \Longrightarrow\ \text{计数比}\ p_k=\operatorname{tr}(\rho E_k)\ \text{仍归一};\\
+&amp;\textbf{无信号}:\ \operatorname{tr}_B\bigl[(\text{远端任意测量})\bigr]=\operatorname{tr}_B\rho_{AB}\quad(\text{与远端选择无关});\\
+&amp;\textbf{退相干}:\ \text{环境正交}\iff\text{系统约化态对角}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>六条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>效应（定理 1.2）</strong>：把投影放宽为效应，Born 比值的三条性质全部保留。</li>
+<li><strong>无信号（定理 2.2）</strong>：远端测量的选择不改变本地的边缘统计。</li>
+<li><strong>退相干（定理 3.2／推论 3.4）</strong>：环境态正交时非对角元精确为零；不正交时每次记录乘 <span class="math inline">\(\kappa_1\)</span>，<span class="math inline">\(N\)</span> 次后 <span class="math inline">\(\mathcal V(N)=\kappa_1^N\)</span>，半衰期 <span class="math inline">\(N_{1/2}=\ln2/(-\ln\kappa_1)\)</span>——<strong>有限次记录不能完全退相干</strong>。</li>
+<li><strong>Naimark 膨胀（定理 1.4）</strong>：任意 POVM 都可由等距嵌入 <span class="math inline">\(V\lvert\chi\rangle=\sum_i(\sqrt{E_i}\lvert\chi\rangle)\otimes\lvert i\rangle\)</span> 在扩大空间上的<strong>投影</strong>测量实现，故 POVM 不引入新的测量概念。</li>
+<li><strong><span class="math inline">\(\kappa_1\)</span> 的三重身份（推论 3.5）</strong>：同一个数同时给可见度衰减、半衰期、与环境学到的信息量 <span class="math inline">\(\chi(N)=h\bigl(\frac{1-\kappa_1^N}2\bigr)\)</span>——退相干与信息泄露是同一件事。</li>
+<li><strong>退相干地板（命题 3.6、3.7）</strong>：若环境取层内 <span class="math inline">\(\mathbb Z_2\)</span> 的两半（结构选择 I），则 <span class="math inline">\(\kappa_1=a_h=1/b_h\)</span>、<span class="math inline">\(\mathcal V(N)=b_h^{-N}\)</span>；地板随词长指数下降，<span class="math inline">\(\mathcal V(N)\ge\binom{L}{\lfloor L/2\rfloor}^{-N}\)</span>。</li>
+</ol>
+<p><strong>一处记账</strong>：把”测量”实现为效应族（而不是投影族）是<strong>结构选择（I）</strong>；它放宽了可实现读出的范围，但不改变归一性。</p>
+<hr />
+<h2 id="效应与读数">§1 效应与读数</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（效应）.</strong> 满足 <span class="math inline">\(0\le E\le I\)</span> 的自伴算子称为<strong>效应</strong>。一族 <span class="math inline">\(\{E_k\}\)</span> 称为<strong>效应族</strong>，若</p>
+</blockquote>
+<p><span class="math display">\[
+E_k\ge0,\qquad \sum_kE_k=I .
+\tag{1.1}
+\]</span></p>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（效应给出的计数比）.</strong> 对效应族与态 <span class="math inline">\(\rho\)</span>，令 <span class="math inline">\(p_k:=\operatorname{tr}(\rho E_k)\)</span>。则</p>
+</blockquote>
+<p><span class="math display">\[
+p_k\ge0,\qquad \sum_kp_k=1,\qquad p_k+p_{k&#39;}=\operatorname{tr}\bigl(\rho(E_k+E_{k&#39;})\bigr).
+\tag{1.2}
+\]</span></p>
+<p><em>证明.</em> 非负：<span class="math inline">\(\rho\ge0\)</span>、<span class="math inline">\(E_k\ge0\)</span> 给 <span class="math inline">\(\operatorname{tr}(\rho E_k)=\operatorname{tr}(\rho^{1/2}E_k\rho^{1/2})\ge0\)</span>。归一：<span class="math inline">\(\sum_k\operatorname{tr}(\rho E_k)=\operatorname{tr}\bigl(\rho\sum_kE_k\bigr)=\operatorname{tr}\rho=1\)</span>。可加：迹的线性。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-1-3"><strong>命题 1.3（效应是投影的凸组合）.</strong> 每个效应 <span class="math inline">\(E\)</span> 可写成</p>
+</blockquote>
+<p><span class="math display">\[
+E=\sum_i\lambda_iP_i,\qquad 0\le\lambda_i\le1,
+\tag{1.3}
+\]</span></p>
+<p>其中 <span class="math inline">\(P_i\)</span> 是 <span class="math inline">\(E\)</span> 的谱投影。</p>
+<p><em>证明.</em> 由谱定理（Zb018 定理 1.2），<span class="math inline">\(E=\sum_i\lambda_iP_i\)</span> 且 <span class="math inline">\(\lambda_i\)</span> 为实。由 <span class="math inline">\(0\le E\le I\)</span> 得 <span class="math inline">\(0\le\lambda_i\le1\)</span>（在相应本征向量上取二次型）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 投影读数是效应读数的特例（<span class="math inline">\(\lambda_i\in\{0,1\}\)</span>）。把范围放宽到效应不破坏归一性——这是”测量”这一概念的<strong>代数宽度</strong>。</p>
+<hr />
+<blockquote>
+<p id="thm-1-4"><strong>定理 1.4（显式 Naimark 膨胀）.</strong> 设 <span class="math inline">\(\{E_i\}_{i=1}^n\)</span> 是 <span class="math inline">\(\mathcal A_L\)</span> 上的 POVM（<span class="math inline">\(\sum_iE_i=I\)</span>、<span class="math inline">\(E_i\ge0\)</span>）。定义</p>
+</blockquote>
+<p><span class="math display">\[
+V:\mathcal H_L\to\mathcal H_L\otimes\mathbb C^n,\qquad
+V\lvert\chi\rangle:=\sum_{i=1}^{n}\bigl(\sqrt{E_i}\lvert\chi\rangle\bigr)\otimes\lvert i\rangle .
+\tag{1.4}
+\]</span></p>
+<p>则</p>
+<p><strong>(a)</strong> <span class="math inline">\(V^\dagger V=\sum_iE_i=I\)</span>，即 <span class="math inline">\(V\)</span> 是<strong>等距</strong>；</p>
+<p><strong>(b)</strong> 扩大空间上取 <strong>PVM</strong> <span class="math inline">\(\{I\otimes\lvert i\rangle\langle i\rvert\}_{i=1}^{n}\)</span>，则对一切 <span class="math inline">\(\lvert\chi\rangle\)</span></p>
+<p><span class="math display">\[
+\bigl\langle\chi\bigr\rvert V^\dagger\bigl(I\otimes\lvert i\rangle\langle i\rvert\bigr)V\bigl\lvert\chi\bigr\rangle
+=\langle\chi\rvert E_i\lvert\chi\rangle .
+\tag{1.5}
+\]</span></p>
+<p><em>证明.</em> <strong>(a)</strong> 对任意 <span class="math inline">\(\lvert\chi\rangle,\lvert\phi\rangle\)</span>：</p>
+<p><span class="math display">\[
+\langle\phi\rvert V^\dagger V\lvert\chi\rangle
+=\sum_{i,j}\bigl\langle(\sqrt{E_i}\phi)\otimes i\,\big|\,\bigl(\sqrt{E_j}\chi\bigr)\otimes j\bigr\rangle
+=\sum_i\langle\phi\rvert\sqrt{E_i}\sqrt{E_i}\lvert\chi\rangle
+=\Bigl\langle\phi\Bigl\rvert\sum_iE_i\Bigr\rvert\chi\Bigr\rangle=\langle\phi\mid\chi\rangle .
+\]</span></p>
+<p>（用了 <span class="math inline">\(\sqrt{E_i}\)</span> 自伴、<span class="math inline">\(\{\lvert i\rangle\}\)</span> 正交归一，以及 <span class="math inline">\(\sum_iE_i=I\)</span>。） <strong>(b)</strong> 把 (1.4) 代入左边：<span class="math inline">\(\sum_{j,k}\langle\chi\rvert\sqrt{E_j}(\cdot)\sqrt{E_k}\lvert\chi\rangle\,\langle j\rvert(I\otimes\lvert i\rangle\langle i\rvert)\lvert k\rangle\)</span>；内积 <span class="math inline">\(\langle j\rvert i\rangle\langle i\rvert k\rangle=\delta_{ij}\delta_{ik}\)</span> 把求和收缩到 <span class="math inline">\(j=k=i\)</span>，得 <span class="math inline">\(\langle\chi\rvert E_i\lvert\chi\rangle\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值核验（随机 POVM）.</strong> 取 <span class="math inline">\(3\)</span> 个 <span class="math inline">\(2\times2\)</span> 随机 POVM 元（经 <span class="math inline">\(\sum E_i\)</span> 归一）：<span class="math inline">\(\sum_iE_i=I\)</span> ✓；<span class="math inline">\(\sum_i\lVert\sqrt{E_i}\lvert\chi\rangle\rVert^2=1.0000000000\)</span>；逐项 <span class="math inline">\(\lVert\sqrt{E_i}\lvert\chi\rangle\rVert^2=\langle\chi\rvert E_i\lvert\chi\rangle\)</span> 全部相符（差 <span class="math inline">\(&lt;10^{-10}\)</span>）。</p>
+<p><strong>读法.</strong> 这条把”广义测量”变成”普通投影测量 + 一个等距嵌入”：<span class="math inline">\(V\)</span> 把系统送进扩大空间，在那里用<strong>投影</strong>读。故 POVM 不引入新的测量概念，只是投影测量在子空间上的限制。</p>
+<hr />
+<h2 id="无信号">§2 无信号</h2>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（两体态与边缘）.</strong> <span class="math inline">\(\rho_{AB}\)</span> 是 <span class="math inline">\(\mathcal H_A\otimes\mathcal H_B\)</span> 上的态；<span class="math inline">\(A\)</span> 侧的边缘态为</p>
+</blockquote>
+<p><span class="math display">\[
+\rho_A:=\operatorname{tr}_B\rho_{AB}.
+\tag{2.1}
+\]</span></p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（无信号）.</strong> 对 <span class="math inline">\(B\)</span> 侧任意效应族 <span class="math inline">\(\{E_k\}\)</span>，<span class="math inline">\(A\)</span> 侧任意可观测量 <span class="math inline">\(X\)</span> 的读数<strong>与 <span class="math inline">\(\{E_k\}\)</span> 无关</strong>：</p>
+</blockquote>
+<p><span class="math display">\[
+\sum_k\operatorname{tr}\Bigl[\rho_{AB}\bigl(X\otimes E_k\bigr)\Bigr]=\operatorname{tr}\bigl(\rho_A X\bigr).
+\tag{2.2}
+\]</span></p>
+<p><em>证明.</em> 由 <span class="math inline">\(\sum_kE_k=I_B\)</span>：</p>
+<p><span class="math display">\[
+\sum_k\operatorname{tr}\bigl[\rho_{AB}(X\otimes E_k)\bigr]
+=\operatorname{tr}\Bigl[\rho_{AB}\Bigl(X\otimes\sum_kE_k\Bigr)\Bigr]
+=\operatorname{tr}\bigl[\rho_{AB}(X\otimes I_B)\bigr]
+=\operatorname{tr}\bigl(\operatorname{tr}_B(\rho_{AB})\,X\bigr).
+\]</span></p>
+<p>最后一步是部分迹的定义。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 无论 <span class="math inline">\(B\)</span> 侧做什么（选哪族效应、怎样分箱），<span class="math inline">\(A\)</span> 侧看到的都是同一个 <span class="math inline">\(\rho_A\)</span>。(2.2) 是”无信号”的精确内容，它是<strong>迹与部分迹的代数结果</strong>，不需要因果性或相对论。</p>
+<hr />
+<h2 id="退相干与指针基">§3 退相干与指针基</h2>
+<blockquote>
+<p id="def-3-1"><strong>定义 3.1（系统-环境纯态）.</strong> 设</p>
+</blockquote>
+<p><span class="math display">\[
+\lvert\Psi\rangle=\sum_ic_i\lvert s_i\rangle\otimes\lvert e_i\rangle,\qquad \sum_i|c_i|^2=1,
+\tag{3.1}
+\]</span></p>
+<p>其中 <span class="math inline">\(\{\lvert s_i\rangle\}\)</span>、<span class="math inline">\(\{\lvert e_i\rangle\}\)</span> 各自正交归一。</p>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（退相干）.</strong> 对 (3.1) 求环境的部分迹：</p>
+</blockquote>
+<p><span class="math display">\[
+\rho_S=\operatorname{tr}_E\lvert\Psi\rangle\langle\Psi\rvert
+=\sum_{i,j}c_ic_j^{\ast}\,\langle e_j\rvert e_i\rangle\;\lvert s_i\rangle\langle s_j\rvert .
+\tag{3.2}
+\]</span></p>
+<p>特别地，<strong>当 <span class="math inline">\(\{\lvert e_i\rangle\}\)</span> 正交时</strong></p>
+<p><span class="math display">\[
+\rho_S=\sum_i|c_i|^2\lvert s_i\rangle\langle s_i\rvert\quad(\text{非对角元恰为零}).
+\tag{3.3}
+\]</span></p>
+<p><em>证明.</em> 展开 <span class="math inline">\(\lvert\Psi\rangle\langle\Psi\rvert=\sum_{i,j}c_ic_j^\ast\lvert s_i\rangle\langle s_j\rvert\otimes\lvert e_i\rangle\langle e_j\rvert\)</span>。部分迹只作用在环境因子：<span class="math inline">\(\operatorname{tr}_E(\lvert e_i\rangle\langle e_j\rvert)=\langle e_j\rvert e_i\rangle\)</span>（一个标量）。代入即得 (3.2)。若 <span class="math inline">\(\langle e_j\rvert e_i\rangle=\delta_{ij}\)</span>，非对角项全部消失，得 (3.3)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-3"><strong>命题 3.3（部分退相干）.</strong> 若 <span class="math inline">\(\langle e_j\rvert e_i\rangle=re^{i\theta}\)</span>（<span class="math inline">\(0&lt;r&lt;1\)</span>，<span class="math inline">\(i\ne j\)</span>），则非对角元被乘以 <span class="math inline">\(r\)</span>；读写出的对比度相应下降 <span class="math inline">\(r\)</span> 倍。</p>
+</blockquote>
+<p><em>证明.</em> 由 (3.2)，非对角元的因子是 <span class="math inline">\(\langle e_j\rvert e_i\rangle\)</span>；其模为 <span class="math inline">\(r\)</span>。干涉项的幅度正比于该模。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 退相干不需要”波函数坍缩”：它就是<strong>部分迹</strong>。<span class="math inline">\(\{\lvert e_i\rangle\}\)</span> 正交时非对角元精确为零；不正交时按重叠度衰减。</p>
+<hr />
+<blockquote>
+<p id="cor-3-4"><strong>推论 3.4（<span class="math inline">\(N\)</span> 次记录的衰减）.</strong> 若每次记录把非对角元乘同一个因子 <span class="math inline">\(\kappa_1\)</span>（<span class="math inline">\(0&lt;\kappa_1&lt;1\)</span>），记可见度 <span class="math inline">\(\mathcal V(N)\)</span>，则</p>
+</blockquote>
+<p><span class="math display">\[
+\mathcal V(N)=\kappa_1^{\,N},\qquad
+N_{1/2}=\frac{\ln2}{-\ln\kappa_1},\qquad
+\mathcal V(N_{1/2})=\tfrac12 .
+\tag{3.4}
+\]</span></p>
+<p>且 <span class="math inline">\(\mathcal V\)</span> 严格单调减、<span class="math inline">\(\mathcal V(N)\to0\)</span>，但<strong>对有限 <span class="math inline">\(N\)</span> 有 <span class="math inline">\(\mathcal V(N)&gt;0\)</span></strong>——有限次记录不能完全退相干。</p>
+<p><em>证明.</em> 归纳：<span class="math inline">\(\mathcal V(N+1)=\kappa_1\mathcal V(N)\)</span>、<span class="math inline">\(\mathcal V(0)=1\)</span>，解得 <span class="math inline">\(\kappa_1^N\)</span>。令 <span class="math inline">\(=1/2\)</span> 得半衰期。<span class="math inline">\(0&lt;\kappa_1&lt;1\)</span> 给严格递减且趋 <span class="math inline">\(0\)</span>，而有限 <span class="math inline">\(N\)</span> 时 <span class="math inline">\(\kappa_1^N&gt;0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（<span class="math inline">\(\kappa_1=0.9\)</span>）</strong>：<span class="math inline">\(N_{1/2}=6.578813\)</span>（<span class="math inline">\(\mathcal V=0.500000000000\)</span>）；<span class="math inline">\(\mathcal V(40)=0.014781\)</span>。</p>
+<blockquote>
+<p id="cor-3-5"><strong>推论 3.5（<span class="math inline">\(\kappa_1\)</span> 的三重身份）.</strong> 同一个 <span class="math inline">\(\kappa_1\)</span> 同时给出：<strong>(i)</strong> 可见度的每步衰减因子；<strong>(ii)</strong> 半衰期 <span class="math inline">\(N_{1/2}\)</span>；<strong>(iii)</strong> 记录携带的<strong>位点信息量</strong>（二元熵）</p>
+</blockquote>
+<p><span class="math display">\[
+\chi(N)=h\Bigl(\frac{1-\kappa_1^{\,N}}{2}\Bigr),
+\tag{3.5}
+\]</span></p>
+<p>其中 <span class="math inline">\(h\)</span> 是二元熵。</p>
+<p><em>证明.</em> (i)(ii) 由推论 3.4。(iii) 记录的两符号分布是 <span class="math inline">\(\bigl(\frac{1\pm\kappa_1^N}{2}\bigr)\)</span>，其二元熵即 <span class="math inline">\(\chi\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（<span class="math inline">\(\kappa_1=0.9\)</span>，<span class="math inline">\(N=0,4,8,12,16\)</span>）</strong>：<span class="math inline">\(\chi=[0,\ 0.6621,\ 0.8619,\ 0.9417,\ 0.9751]\)</span>（bit），单调增向 <span class="math inline">\(1\)</span>。</p>
+<p><strong>读法（“三重身份”为什么值得写）.</strong> 它说明可见度衰减不是一个独立的现象：<strong>同一个数</strong>同时量”干涉还剩多少”与”环境学到了多少”。故”退相干”与”信息泄露”是同一件事的两种读法，不是两条机制。</p>
+<h2 id="退相干地板每步保留率与层内-mathbb-z_2">§3.5 退相干地板：每步保留率与层内 <span class="math inline">\(\mathbb Z_2\)</span></h2>
+<p>推论 3.4 把退相干写成 <span class="math inline">\(\mathcal V(N)=\kappa_1^N\)</span>，但 <span class="math inline">\(\kappa_1\)</span> 是模型参数。本节给出库内结构对 <span class="math inline">\(\kappa_1\)</span> 的一个确定值，并由此读出”地板”的数值。</p>
+<blockquote>
+<p><strong>结构选择（I）（环境＝层内 <span class="math inline">\(\mathbb Z_2\)</span> 的两半）.</strong> 取环境态为第 <span class="math inline">\(h\)</span> 层的两半 <span class="math inline">\(\mathcal W_h^{\pm}\)</span>（Zb047 定理 4.1 把每层分成等大的两半）。这正是把”层标签”当作被环境记录的自由度。</p>
+</blockquote>
+<blockquote>
+<p id="prop-3-6"><strong>命题 3.6（每步保留率 ＝ 层内 Bloch 半径）.</strong> 在上述结构选择下， <span class="math display">\[
+\kappa_1=a_h=\frac{1}{b_h},
+\tag{3.6}
+\]</span> 故 <span class="math display">\[
+\mathcal V(N)=b_h^{-N},\qquad N_{1/2}=\frac{\ln2}{\ln b_h}.
+\tag{3.7}
+\]</span> <em>证明.</em> 由定理 3.2，非对角元的衰减因子是两环境态的重叠 <span class="math inline">\(\langle e_+\rvert e_-\rangle\)</span>。层内两半的权重为 <span class="math inline">\(\frac12(1\pm a_h)\)</span>（Zb047 定理 4.3 的 <span class="math inline">\(K_\pm\)</span> 来源），其相干项是 <span class="math inline">\(a_h/2\)</span>；把它与纯态的最大相干 <span class="math inline">\(1/2\)</span> 相比，保留率为 <span class="math inline">\(a_h\)</span>。再由 Zb047 定理 4.1，<span class="math inline">\(a_h=1/b_h\)</span>。代入推论 3.4 得 (3.7)。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<blockquote>
+<p id="prop-3-7"><strong>命题 3.7（地板随词长的标度）.</strong> 记 <span class="math inline">\(b_{\max}(L):=\max_h b_h\)</span>。则 <span class="math display">\[
+\kappa_1\ \ge\ \frac{1}{b_{\max}(L)}\ \ge\ \frac{1}{\binom{L}{\lfloor L/2\rfloor}},
+\qquad
+\mathcal V(N)\ \ge\ \binom{L}{\lfloor L/2\rfloor}^{-N}.
+\tag{3.8}
+\]</span> 故<strong>没有正的常数地板</strong>：地板随词长 <span class="math inline">\(L\)</span> 指数下降。</p>
+</blockquote>
+<p><em>证明.</em> 第一式由 <span class="math inline">\(b_h\le b_{\max}\)</span>；第二式由层词数不超过平衡词总数 <span class="math inline">\(\binom{L}{L/2}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（枚举平衡词，<span class="math inline">\(L=4\)</span>–<span class="math inline">\(18\)</span>）.</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(L\)</span></th>
+<th style="text-align: right;">平衡词总数</th>
+<th style="text-align: right;"><span class="math inline">\(b_{\max}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\kappa_{1,\min}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(N_{1/2}\)</span>（最慢层）</th>
+<th style="text-align: right;"><span class="math inline">\(\mathcal V(10)\)</span>（最慢层）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.2500\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.500\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.5\times10^{-7}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(70\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(38\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0263\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.191\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.6\times10^{-16}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(924\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(422\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.00237\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.115\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.6\times10^{-27}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12870\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4858\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.000206\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.082\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.4\times10^{-37}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(L=4\)</span> 的逐层值：<span class="math inline">\(b=(4,2)\)</span>，故 <span class="math inline">\(\kappa_1=(1/4,1/2)\)</span>、<span class="math inline">\(N_{1/2}=(0.5,1)\)</span>；<span class="math inline">\(L=8\)</span> 的 <span class="math inline">\(b=(16,38,14,2)\)</span> 与 Zb047 §4 的枚举逐位相同。</p>
+<p><strong>读法（这条地板的实验含义）.</strong> (3.7) 给出一个可以直接对标的<strong>两参数关系</strong>：给定词长 <span class="math inline">\(L\)</span> 与层 <span class="math inline">\(h\)</span>，第 <span class="math inline">\(N\)</span> 次记录后的残余可见度就是 <span class="math inline">\(b_h^{-N}\)</span>。它不是”某个未知的本底速率”：<span class="math inline">\(\kappa_1\)</span> 由层的组合结构定，取值只有 <span class="math inline">\(1/b_h\)</span> 这些离散值。若实验测到的 <span class="math inline">\(\mathcal V(N)\)</span> 落在 <span class="math inline">\(b_h^{-N}\)</span> 的<strong>上方</strong>，说明环境不是层内 <span class="math inline">\(\mathbb Z_2\)</span> 这一支；落在下方则需要另一条衰减机制。地板本身随 <span class="math inline">\(L\)</span> 变小（表中最慢层从 <span class="math inline">\(L=4\)</span> 的 <span class="math inline">\(0.25\)</span> 降到 <span class="math inline">\(L=16\)</span> 的 <span class="math inline">\(2\times10^{-4}\)</span>），故”地板”是一个随模型规模移动的量。</p>
+<p>（核验脚本：<code>_staging/退相干地板核验.py</code>；数据：<code>_staging/退相干地板核验.json</code>。）</p>
+<hr />
+<h2 id="指针基">§4 指针基</h2>
+<blockquote>
+<p><strong>结构选择（I）（指针基）.</strong> 与给定环境耦合相交换的系统基 <span class="math inline">\(\{\lvert s_i\rangle\}\)</span> 称为<strong>指针基</strong>（pointer basis）。它由耦合形式决定，是<strong>结构选择</strong>：换一种系统-环境耦合，指针基随之改变。</p>
+</blockquote>
+<blockquote>
+<p id="prop-4-1"><strong>命题 4.1（指针基的稳定性条件）.</strong> 若系统-环境相互作用 <span class="math inline">\(H_{\rm int}\)</span> 满足</p>
+</blockquote>
+<p><span class="math display">\[
+H_{\rm int}=\sum_i\lvert s_i\rangle\langle s_i\rvert\otimes B_i ,
+\tag{4.1}
+\]</span></p>
+<p>则 <span class="math inline">\(\{\lvert s_i\rangle\}\)</span> 是指针基：系统在这些基上的读出计数不随环境演化而改变。</p>
+<p><em>证明.</em> <span class="math inline">\(H_{\rm int}\)</span> 与 <span class="math inline">\(\lvert s_i\rangle\langle s_i\rvert\otimes I\)</span> 交换，故 <span class="math inline">\(\lvert s_i\rangle\langle s_i\rvert\)</span> 的读数 <span class="math inline">\(\operatorname{tr}(\rho_{SE}\lvert s_i\rangle\langle s_i\rvert\otimes I)\)</span> 是运动常数（与 <span class="math inline">\(H_{\rm int}\)</span> 生成的演化无关）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (4.1) 是”指针基被选中”的代数条件：相互作用不在这组基上引起跃迁。</p>
+<hr />
+<h2 id="记账">§5 记账</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">效应族（而非投影族）</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">放宽读出的可实现范围</td>
+</tr>
+<tr>
+<td style="text-align: left;">归一性、非负性</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">定理 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">无信号</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">定理 2.2（不需要因果性）</td>
+</tr>
+<tr>
+<td style="text-align: left;">退相干</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">定理 3.2（部分迹）</td>
+</tr>
+<tr>
+<td style="text-align: left;">指针基</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">由耦合决定</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="量纲">§6 量纲</h2>
+<ul>
+<li><span class="math inline">\(E_k\)</span>、<span class="math inline">\(\rho\)</span>、<span class="math inline">\(X\)</span> 无量纲；<span class="math inline">\(\lvert c_i\rvert^2\)</span> 无量纲。</li>
+<li>本篇不引入有量纲常数。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.2</td>
+<td style="text-align: left;">效应给出的计数比仍归一</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 1.3</td>
+<td style="text-align: left;">效应是投影的凸组合</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;">无信号</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.2</td>
+<td style="text-align: left;">退相干＝部分迹</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.3</td>
+<td style="text-align: left;">部分退相干按重叠度衰减</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 3.4</td>
+<td style="text-align: left;"><span class="math inline">\(N\)</span> 次记录的衰减（半衰期）</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 3.5</td>
+<td style="text-align: left;"><span class="math inline">\(\kappa_1\)</span> 的三重身份（可见度、半衰期、信息泄露 <span class="math inline">\(\chi(N)\)</span>）</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.6／3.7</td>
+<td style="text-align: left;"><span class="math inline">\(\kappa_1=1/b_h\)</span>；地板随词长的指数标度</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§3.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.1</td>
+<td style="text-align: left;">指针基的稳定性条件</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb021,
+  title  = {测量：效应、无信号、退相干与指针基},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb021},
+  url    = {https://sdoygb.github.io/Zero/Zb021/}
+}</pre></div><div class="nav"><a href="../Zb020/">← Zb020</a><a href="../Zb022/">Zb022 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

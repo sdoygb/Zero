@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zd044 · 非声子分支的判据：形状因子、$\lambda_d$ 与顶点缺口</title>
+<meta name="description" content="非声子分支的判据：形状因子、$\lambda_d$ 与顶点缺口">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zd044 · 非声子分支的判据：形状因子、$\lambda_d$ 与顶点缺口</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb073（$d$-wave 形状因子与 $\lambda_d$）、Zb020（交换）、Zd001（对象表）、Zd007（判定总表）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zd044_nonphonon_coverage.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zd044_nonphonon_coverage.json`；3DSC 实测表由脚本读取（train/val/test 三份 CSV）</div></details></td></tr><tr><th>登记日期</th><td>2026-12-04</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>筛查栈有两条分支：<strong>声子</strong>（<span class="math inline">\(\alpha^2F\)</span> → <span class="math inline">\(\lambda,\omega_{\log}\)</span> → <span class="math inline">\(T_c\)</span>）与<strong>非声子</strong>（顶点／核 → 信道 → <span class="math inline">\(T_c\)</span>）。Zd039–043 把声子分支的窗口、召回、<span class="math inline">\(\lambda\)</span> 来源与界面条件写完了；本篇写非声子分支的边界。</p>
+<p><strong>三条结果</strong>：</p>
+<ol type="1">
+<li><strong>实测高 <span class="math inline">\(T_c\)</span> 端全在声子表外</strong>：3DSC 5773 条实测，<span class="math inline">\(T_c\ge40\ \mathrm K\)</span> 的 <span class="math inline">\(356\)</span> 条（<span class="math inline">\(308\)</span> 铜氧化物＋<span class="math inline">\(47\)</span> 铁基＋<span class="math inline">\(1\)</span> 其他），<span class="math inline">\(\ge77\ \mathrm K\)</span> 的 <span class="math inline">\(178\)</span> 条全是铜氧化物，最高 <span class="math inline">\(132.9\ \mathrm K\)</span>；JARVIS 声子表 <span class="math inline">\(1051\)</span> 条最高 <span class="math inline">\(33.0\ \mathrm K\)</span>，<span class="math inline">\(\ge40\ \mathrm K\)</span> 的 <span class="math inline">\(0\)</span> 条。</li>
+<li><strong>本库的非声子对象是形状因子，不是顶点</strong>：可分核的信道等于核的形状因子（Zb073 命题 2.4）；常数核给 <span class="math inline">\(s\)</span>（推论 2.5）；对称核按点群 irrep 分解（命题 2.7）。<span class="math inline">\(d\)</span> 信道要选 <span class="math inline">\(\phi_k=\cos k_x-\cos k_y\)</span>（结构选择 I）；核的 irrep 含量由顶点定——本库没有顶点函数，这一格是<strong>具名条件（C）</strong>。</li>
+<li><strong>单粒子 <span class="math inline">\(\lambda_d\)</span> 不是强度分数</strong>：<span class="math inline">\(\lambda_d=\frac1{N_k}\sum g_k^2/(2|\varepsilon_k-\mu|)\)</span> 与 OSC 的 <span class="math inline">\(4\times4\)</span> 精确对角化 <span class="math inline">\(d\)</span>-wave 关联的秩相关是 <span class="math inline">\(-0.80\)</span>（Zb073 §4）——裸带的排序与相互作用体系的排序相反；缺的是自能／顶点。</li>
+</ol>
+<p><strong>一条判定</strong>：非声子分支现在只能做<strong>标签</strong>（铜氧化物／铁基家族），不能做 <span class="math inline">\(T_c\)</span> 预测；要让非声子进筛程，先要有<strong>顶点／核的 irrep 含量</strong>（C）与<strong>含自能的谱</strong>，这两件都不在本库。声子-only 筛程的天花板是 <span class="math inline">\(33\ \mathrm K\)</span>（本表），不是「高温超导」的全部。</p>
+<hr />
+<h2 id="代数判据信道-形状因子">§1 代数判据：信道 = 形状因子</h2>
+<blockquote>
+<p id="prop-1-1"><strong>命题 1.1（可分核，Zb073 命题 2.4）.</strong> 若 <span class="math inline">\(V_{kk&#39;}=-V_0\phi_k\phi_{k&#39;}\)</span>（秩一），线性化算符 <span class="math inline">\(T\)</span> 的最大本征向量 <span class="math inline">\(\propto\phi\)</span>，其余本征值为 <span class="math inline">\(0\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 见 Zb073 命题 2.4：<span class="math inline">\(\phi_k\)</span> 可以提出求和号。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-1-2"><strong>推论 1.2（常数核 ⇒ <span class="math inline">\(s\)</span>，Zb073 推论 2.5）.</strong> <span class="math inline">\(V_{kk&#39;}=-V_0\)</span> 给 <span class="math inline">\(\phi\equiv1\)</span>，临界通道是常数（<span class="math inline">\(s\)</span>）。这是模型的构造结果，不是从介导机制导出的。</p>
+</blockquote>
+<blockquote>
+<p id="prop-1-3"><strong>命题 1.3（对称核 ⇒ 按 irrep 分解，Zb073 命题 2.7）.</strong> 若核在点群 <span class="math inline">\(G\)</span> 下不变、权重 <span class="math inline">\(|\varepsilon_k-\mu|\)</span> 也不变，则 <span class="math inline">\(T\)</span> 与 <span class="math inline">\(G\)</span> 对易；本征空间按 <span class="math inline">\(G\)</span> 的不可约表示分解，不同 irrep 的信道不混合、各有独立的本征值。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(T=\frac12(-V)D\)</span>，<span class="math inline">\(D=\operatorname{diag}(1/|\varepsilon_k-\mu|)\)</span>；两项都与 <span class="math inline">\(U_g\)</span> 对易。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这三条把「信道从哪来」拆成两半：<strong>代数</strong>（可分核的信道 = <span class="math inline">\(\phi\)</span>；对称核按 irrep 分解）是定理；<strong><span class="math inline">\(\phi\)</span> 的物理来源</strong>（声子、自旋涨落、等离子体各给哪个 irrep）是 C。本库只有电声强度 <span class="math inline">\(\lambda_{ep}\)</span>，没有顶点函数，所以「声子介导 <span class="math inline">\(\Rightarrow s\)</span>」在本库是<strong>具名条件</strong>，不是定理（Zb073 §2.5 边界）。</p>
+<hr />
+<h2 id="可算的部分lambda_d-与它的失败">§2 可算的部分：<span class="math inline">\(\lambda_d\)</span> 与它的失败</h2>
+<p>给定形状因子 <span class="math inline">\(g_k=\cos k_x-\cos k_y\)</span>，<span class="math inline">\(d\)</span> 波通道的阈值是</p>
+<p><span class="math display">\[
+\lambda_d(\mu)=\frac1{N_k}\sum_k\frac{g_k^2}{2|\varepsilon_k-\mu|},\qquad V_c=\frac1{\lambda_d}.
+\tag{2.1}
+\]</span></p>
+<p><strong>这是本库唯一可算的非声子量</strong>：它只用单粒子谱，秒级可算（Zb073 脚本）。</p>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（<span class="math inline">\(\lambda_d\)</span> 的排序与 ED 相反）.</strong> 在 <span class="math inline">\(4\times4\)</span> 与 <span class="math inline">\(6\times6\)</span> 周期环面上按填充求值，<span class="math inline">\(\lambda_d\)</span> 与 OSC 的 <span class="math inline">\(4\times4\)</span> 精确对角化 <span class="math inline">\(d\)</span>-wave 关联 <span class="math inline">\(P_d\)</span>（<span class="math inline">\(U/t=8\)</span>）的秩相关是 <span class="math display">\[\rho_{\rm Sp}(\lambda_d,P_d^{\rm ED})=-0.80 .\]</span> 五个对照点上，<span class="math inline">\(P_d\)</span> 在半满处最小、在 <span class="math inline">\(n=0.625\)</span> 处最大；<span class="math inline">\(\lambda_d\)</span> 在半满处最大（van Hove）。</p>
+</blockquote>
+<p><em>证明.</em> 见 Zb073 §4 的表与脚本 <code>ZeroGPU/src/zero_dwave_estimate.py</code>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这条是「单粒子估计不能当强度分数」的硬证据：在 <span class="math inline">\(U/t=8\)</span> 的对照点上，<span class="math inline">\(\lambda_d\)</span> 的排序与相互作用体系的 <span class="math inline">\(d\)</span>-wave 关联<strong>相反</strong>。缺的不是归一化，是<strong>自能</strong>——<span class="math inline">\(\lambda_d\)</span> 只看见裸带，<span class="math inline">\(P_d\)</span> 还看见 Mott 物理。要拿 <span class="math inline">\(\lambda_d\)</span> 当筛分，得先换含自能的谱（开放，背靠 Zb073 §6）。</p>
+<hr />
+<h2 id="数据边界高-t_c-端在声子表外">§3 数据边界：高 <span class="math inline">\(T_c\)</span> 端在声子表外</h2>
+<p><strong>口径.</strong> 3DSC 的 <code>tc</code> 列（实测，5773 条）与 JARVIS 声子表（<code>_staging/批量Tc_全表.csv</code>，1051 条有解）。</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">集合</th>
+<th style="text-align: right;">条数</th>
+<th style="text-align: right;">最高 <span class="math inline">\(T_c\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\ge40\ \mathrm K\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\ge77\ \mathrm K\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\ge100\ \mathrm K\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">3DSC 实测</td>
+<td style="text-align: right;"><span class="math inline">\(5773\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(132.9\ \mathrm K\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(356\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(178\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(23\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">JARVIS 声子表</td>
+<td style="text-align: right;"><span class="math inline">\(1051\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(33.0\ \mathrm K\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>3DSC 的 <span class="math inline">\(\ge40\ \mathrm K\)</span> 分解</strong>：铜氧化物 <span class="math inline">\(308\)</span>、铁基 <span class="math inline">\(47\)</span>、其他 <span class="math inline">\(1\)</span>；<span class="math inline">\(\ge77\ \mathrm K\)</span> 的 <span class="math inline">\(178\)</span> 条全是铜氧化物；<span class="math inline">\(\ge100\ \mathrm K\)</span> 的 <span class="math inline">\(23\)</span> 条全是铜氧化物。前十名全是铜氧化物（最高 <span class="math inline">\(\mathrm{Ba_2Ca_2Cu_3Hg_{0.85}Re_{0.15}O_8}\)</span>，<span class="math inline">\(132.9\ \mathrm K\)</span>）。</p>
+<p><strong>读法（三条）.</strong></p>
+<ol type="1">
+<li><strong>声子表的覆盖到 <span class="math inline">\(33\ \mathrm K\)</span> 为止</strong>：JARVIS 声子表 <span class="math inline">\(1051\)</span> 条里 <span class="math inline">\(0\)</span> 条过 <span class="math inline">\(40\ \mathrm K\)</span>；这不是「声子机制不能高」，是「这张表的材料云里没有高 <span class="math inline">\(T_c\)</span> 的声子材料」（Zd010 的楔形）。</li>
+<li><strong>高 <span class="math inline">\(T_c\)</span> 端是另一族材料</strong>：<span class="math inline">\(356\)</span> 条 <span class="math inline">\(\ge40\ \mathrm K\)</span> 里 <span class="math inline">\(355\)</span> 条是铜氧化物／铁基；它们的共同点是非声子信道（自旋涨落／Mott 物理），不是 <span class="math inline">\(\alpha^2F\)</span> 表能覆盖的。</li>
+<li><strong>两个分支的条数不对称</strong>：声子表 <span class="math inline">\(1051\)</span> 条全部 <span class="math inline">\(\le33\ \mathrm K\)</span>；实测 <span class="math inline">\(\ge40\ \mathrm K\)</span> 的 <span class="math inline">\(356\)</span> 条里，声子表能算的 <span class="math inline">\(0\)</span> 条。<strong>筛查栈现在只覆盖了低 <span class="math inline">\(T_c\)</span> 的那一支。</strong></li>
+</ol>
+<hr />
+<h2 id="非声子分支的判据">§4 非声子分支的判据</h2>
+<p>一个材料要进非声子分支的筛程，需要三件：</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th style="text-align: left;">条件</th>
+<th style="text-align: left;">本库现状</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">核／顶点在目标 irrep 有分量（决定 <span class="math inline">\(s\)</span>／<span class="math inline">\(d\)</span>）</td>
+<td style="text-align: left;">只有形状因子，没有顶点函数</td>
+<td style="text-align: left;"><strong>C</strong>（Zb073 §2.5）</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">单粒子谱含自能（不是裸带）</td>
+<td style="text-align: left;">只有裸带（Zb005），无自能</td>
+<td style="text-align: left;">开放（Zb073 §6）</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">目标 irrep 的本征值超过 <span class="math inline">\(s\)</span> 通道</td>
+<td style="text-align: left;">需 1＋2 才能算</td>
+<td style="text-align: left;">开放</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 三件里第 1 件是「写不下」（C），第 2 件是「没建」（自能／补层三），第 3 件是「算不了」。所以非声子分支现在能做的是<strong>标签</strong>：按材料家族（铜氧化物、铁基）标出「这一族要走非声子」，而不是算 <span class="math inline">\(T_c\)</span>。标签的依据是实验／材料学（F），不是本库的定理。</p>
+<hr />
+<h2 id="筛查栈的覆盖声明">§5 筛查栈的覆盖声明</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">分支</th>
+<th style="text-align: left;">链</th>
+<th style="text-align: left;">现在能做什么</th>
+<th style="text-align: left;">天花板</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">声子</td>
+<td style="text-align: left;"><span class="math inline">\(\alpha^2F\to\lambda,\omega_{\log}\to T_c\)</span></td>
+<td style="text-align: left;">全链：窗口（Zd039）、召回（Zd040）、<span class="math inline">\(\lambda\)</span> 的三档 triage（Zd040）、界面条件（Zd043）</td>
+<td style="text-align: left;"><span class="math inline">\(33\ \mathrm K\)</span>（JARVIS 表）</td>
+</tr>
+<tr>
+<td style="text-align: left;">非声子</td>
+<td style="text-align: left;">顶点／核 <span class="math inline">\(\to\)</span> 信道 <span class="math inline">\(\to T_c\)</span></td>
+<td style="text-align: left;">只有形状因子与单粒子 <span class="math inline">\(\lambda_d\)</span>；<span class="math inline">\(\lambda_d\)</span> 与 ED 反相关（<span class="math inline">\(-0.80\)</span>）</td>
+<td style="text-align: left;">标签，不算 <span class="math inline">\(T_c\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 任何「大规模筛高温超导」的声明必须先说覆盖哪一支：声子分支的筛程有完整判据，但表内天花板 <span class="math inline">\(33\ \mathrm K\)</span>；非声子分支的实测高 <span class="math inline">\(T_c\)</span> 家族（铜氧化物／铁基）在表外，本库没有顶点，不能预测。<strong>两支不能互相代替</strong>：用声子分支的 <span class="math inline">\(33\ \mathrm K\)</span> 去否定高温超导，是把「这张表」当成「世界」；用非声子标签去报 <span class="math inline">\(T_c\)</span>，是把「家族」当成「材料」。</p>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(\lambda_d\)</span> 的反相关是一个对照点</strong>：<span class="math inline">\(4\times4\)</span> 与 <span class="math inline">\(6\times6\)</span>、<span class="math inline">\(U/t=8\)</span>、五个填充；换谱（含自能）可能改变排序（Zb073 §6 明确留作另一篇）。本篇只报这个对照点上的 <span class="math inline">\(-0.80\)</span>。</li>
+<li><strong>3DSC 的条数是实测条目</strong>：<span class="math inline">\(5773\)</span> 条含掺杂与同族多条，不是 <span class="math inline">\(5773\)</span> 个独立材料；<span class="math inline">\(\ge40\ \mathrm K\)</span> 的 <span class="math inline">\(356\)</span> 条里也有同族重复。分类用数据集的 <code>sc_class</code> 字段。</li>
+<li><strong>JARVIS 声子表的 <span class="math inline">\(33.0\ \mathrm K\)</span> 是 AD 计算值</strong>：不是实测；全谱 AD 的 max 是 <span class="math inline">\(36.6\ \mathrm K\)</span>（Zd039）。两个数都在 <span class="math inline">\(40\ \mathrm K\)</span> 以下。</li>
+<li><strong>匹配数</strong>：3DSC 与 JARVIS 的化学式匹配只有 <span class="math inline">\(30\)</span> 个式（2026-11-23 的记录），且多为低 <span class="math inline">\(T_c\)</span>；本篇的「高 <span class="math inline">\(T_c\)</span> 端在表外」用的是阈值计数，不依赖逐条匹配。</li>
+<li><strong>非声子分支的「标签」是 F</strong>：铜氧化物／铁基的家族归类是材料学读数，不是本库的定理；它能决定「走哪一支」，不能决定「这个材料 <span class="math inline">\(T_c\)</span> 多少」。</li>
+<li><strong>声子分支的天花板是表的天花板</strong>：<span class="math inline">\(33\ \mathrm K\)</span> 是 JARVIS 这张表的，不是声子机制的上界；Zd025 的界面模型给 <span class="math inline">\(604\)</span>–<span class="math inline">\(850\ \mathrm K\)</span>，但那是条件值（Zd043）。</li>
+</ol>
+<hr />
+<h2 id="复跑">复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zd044_nonphonon_coverage.py</span></code></pre></div>
+<p><strong>核对数</strong>：3DSC <span class="math inline">\(5773\)</span> 条、max <span class="math inline">\(132.9\ \mathrm K\)</span>；<span class="math inline">\(\ge40\ \mathrm K\)</span> <span class="math inline">\(356\)</span>（铜 <span class="math inline">\(308\)</span>／铁 <span class="math inline">\(47\)</span>／其他 <span class="math inline">\(1\)</span>）；<span class="math inline">\(\ge77\ \mathrm K\)</span> <span class="math inline">\(178\)</span>（全铜）；<span class="math inline">\(\ge100\ \mathrm K\)</span> <span class="math inline">\(23\)</span>（全铜）；JARVIS 声子表 <span class="math inline">\(1051\)</span> 条、max <span class="math inline">\(33.0\ \mathrm K\)</span>、<span class="math inline">\(\ge40\ \mathrm K\)</span> <span class="math inline">\(0\)</span> 条；<span class="math inline">\(\lambda_d\)</span> 与 ED 的秩相关 <span class="math inline">\(-0.80\)</span>（Zb073）。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">命题 1.1–1.3</td>
+<td style="text-align: left;">形状因子、常数核、irrep 分解</td>
+<td style="text-align: left;">定理（代数）</td>
+<td style="text-align: left;">Zb073 §2.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.1</td>
+<td style="text-align: left;"><span class="math inline">\(\lambda_d\)</span> 与 ED 反相关</td>
+<td style="text-align: left;">数值（<span class="math inline">\(4\times4\)</span>／<span class="math inline">\(6\times6\)</span>）</td>
+<td style="text-align: left;">Zb073 §4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3 表</td>
+<td style="text-align: left;">3DSC／JARVIS 的覆盖</td>
+<td style="text-align: left;">数据</td>
+<td style="text-align: left;">脚本、3DSC</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4 表</td>
+<td style="text-align: left;">非声子分支的三件</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">Zb073、Zb005</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5 表</td>
+<td style="text-align: left;">两支的覆盖声明</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§1–§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6 边界</td>
+<td style="text-align: left;">六条</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zd044,
+  title  = {非声子分支的判据：形状因子、$\lambda_d$ 与顶点缺口},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zd044},
+  url    = {https://sdoygb.github.io/Zero/Zd044/}
+}</pre></div><div class="nav"><a href="../Zd043/">← Zd043</a><a href="../Zd045/">Zd045 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

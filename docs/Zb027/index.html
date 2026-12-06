@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb027 · 双缝：相位差、条纹间距与 Nyquist 可分辨极限</title>
+<meta name="description" content="双缝：相位差、条纹间距与 Nyquist 可分辨极限">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb027 · 双缝：相位差、条纹间距与 Nyquist 可分辨极限</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb006（舞台与行模）、Zb014（色散与横向分量）、Zb018（读出计数）、Zb026（相位与 $2\pi$）</td></tr><tr><th>登记日期</th><td>2026-10-30</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把双缝写成三条可算的式子：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{相位差}:\ \Delta\varphi=k\,(r_1-r_2),\qquad k=\frac{2\pi}{\lambda};\\
+&amp;\textbf{条纹}:\ I(\Delta\varphi)=I_1+I_2+2\sqrt{I_1I_2}\cos\Delta\varphi;\\
+&amp;\textbf{间距}:\ \Delta y=\frac{\lambda L}{d}\quad(\text{小角});\qquad \text{可分辨下限 } \Delta y\ge 2a\ (\text{Nyquist}).
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>条纹公式（定理 2.1）</strong>：两路振幅相加的模方给出 <span class="math inline">\(\cos\Delta\varphi\)</span> 的调制。</li>
+<li><strong>条纹间距（命题 2.2）</strong>：小角下 <span class="math inline">\(\Delta y=\lambda L/d\)</span>。</li>
+<li><strong>Nyquist 极限（定理 3.2）</strong>：屏上的采样间距为 <span class="math inline">\(a\)</span> 时，条纹周期小于 <span class="math inline">\(2a\)</span> 就无法分辨——这是<strong>格点舞台</strong>给出的硬下限。</li>
+<li><strong>波长的来源（定理 4.1、推论 4.2）</strong>：稳态的谱比 <span class="math inline">\(p:q\)</span> 经模流给出 <span class="math inline">\(f=\log(p/q)\)</span>，再经 Zb005 的逆映射给格上波长；<span class="math inline">\(p:q=2:1\)</span> 时 <span class="math inline">\(\lambda_{\rm lat}=8.8767\)</span> 格。</li>
+</ol>
+<p><strong>一处记账</strong>：屏（采样面）是 Zb006 意义下的<strong>舞台（I）</strong>；条纹间距依赖它，但条纹的存在不依赖。</p>
+<hr />
+<h2 id="两路振幅">§1 两路振幅</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（两路叠加）.</strong> 屏上一点 <span class="math inline">\(P\)</span> 收到两路复振幅 <span class="math inline">\(A_1e^{i\varphi_1}\)</span>、<span class="math inline">\(A_2e^{i\varphi_2}\)</span>（<span class="math inline">\(A_i\ge0\)</span>）。总振幅与强度为</p>
+</blockquote>
+<p><span class="math display">\[
+A=A_1e^{i\varphi_1}+A_2e^{i\varphi_2},\qquad I(P):=|A|^2 .
+\tag{1.1}
+\]</span></p>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（干涉项）.</strong></p>
+</blockquote>
+<p><span class="math display">\[
+I(P)=A_1^2+A_2^2+2A_1A_2\cos(\varphi_1-\varphi_2).
+\tag{1.2}
+\]</span></p>
+<p><em>证明.</em> <span class="math inline">\(|A|^2=(A_1e^{i\varphi_1}+A_2e^{i\varphi_2})(A_1e^{-i\varphi_1}+A_2e^{-i\varphi_2})=A_1^2+A_2^2+A_1A_2(e^{i(\varphi_1-\varphi_2)}+e^{-i(\varphi_1-\varphi_2)})\)</span>，末项 <span class="math inline">\(=2A_1A_2\cos(\varphi_1-\varphi_2)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-1-3"><strong>命题 1.3（路径差给相位差）.</strong> 若两路行程为 <span class="math inline">\(r_1,r_2\)</span>，波数为 <span class="math inline">\(k\)</span>，则</p>
+</blockquote>
+<p><span class="math display">\[
+\varphi_1-\varphi_2=k(r_1-r_2).
+\tag{1.3}
+\]</span></p>
+<p><em>证明.</em> 沿路径累积的相位是 <span class="math inline">\(k\cdot(\text{光程})\)</span>（Zb026 的相位是”绕一圈”的积分，此处为开路径的累积）。两路相位相减即得。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 干涉项来自<strong>振幅相加</strong>，不是强度相加。这是”叠加”的唯一内容，与概率无关（计数比在 Zb018 定义）。</p>
+<hr />
+<h2 id="条纹与间距">§2 条纹与间距</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（亮暗纹条件）.</strong> 设 <span class="math inline">\(I_1=I_2=I_0\)</span>。则</p>
+</blockquote>
+<p><span class="math display">\[
+I=2I_0\bigl(1+\cos\Delta\varphi\bigr)=4I_0\cos^2\frac{\Delta\varphi}{2},
+\tag{2.1}
+\]</span></p>
+<p>亮纹：<span class="math inline">\(\Delta\varphi=2\pi n\)</span>；暗纹：<span class="math inline">\(\Delta\varphi=(2n+1)\pi\)</span>。</p>
+<p><em>证明.</em> 代入 (1.2) 并用 <span class="math inline">\(1+\cos\theta=2\cos^2(\theta/2)\)</span>。极值由 <span class="math inline">\(\cos\)</span> 的取值直接读出。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-2"><strong>命题 2.2（条纹间距）.</strong> 缝距 <span class="math inline">\(d\)</span>、缝到屏 <span class="math inline">\(L\)</span>、波长 <span class="math inline">\(\lambda\)</span>，屏上坐标 <span class="math inline">\(y\)</span>（小角）。则路径差</p>
+</blockquote>
+<p><span class="math display">\[
+r_1-r_2\simeq\frac{d\,y}{L},\qquad\text{相邻亮纹间距}\quad\Delta y=\frac{\lambda L}{d}.
+\tag{2.2}
+\]</span></p>
+<p><em>证明.</em> 小角下 <span class="math inline">\(r_1-r_2\approx d\sin\theta\approx d\tan\theta=d\,y/L\)</span>。亮纹条件 <span class="math inline">\(k(dy/L)=2\pi n\)</span>，即 <span class="math inline">\(y=n\lambda L/d\)</span>；相邻 <span class="math inline">\(n\)</span> 之差给 <span class="math inline">\(\Delta y=\lambda L/d\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-3"><strong>推论 2.3（条纹数）.</strong> 屏宽 <span class="math inline">\(W\)</span> 内的亮纹数约为 <span class="math inline">\(N\simeq W d/(\lambda L)\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(N=W/\Delta y\)</span> 代入 (2.2)。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="nyquist-可分辨极限">§3 Nyquist 可分辨极限</h2>
+<blockquote>
+<p id="def-3-1"><strong>定义 3.1（采样舞台）.</strong> 屏是间距为 <span class="math inline">\(a\)</span> 的格点（Zb006 的舞台）；屏上只读到格点处的强度 <span class="math inline">\(I(na)\)</span>。</p>
+</blockquote>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（Nyquist 下限）.</strong> 若条纹周期 <span class="math inline">\(\Delta y&lt;2a\)</span>，则格点上的读数<strong>无法唯一确定</strong>该周期：存在两个不同的周期给出同一组格点值。</p>
+</blockquote>
+<p><em>证明.</em> 采样序列 <span class="math inline">\(s_n=I(na)\)</span>。若 <span class="math inline">\(I\)</span> 含频率分量 <span class="math inline">\(\nu_0=1/\Delta y\)</span>，则格点值只依赖 <span class="math inline">\(e^{2\pi i\nu_0 na}\)</span>，即只依赖 <span class="math inline">\(\nu_0a\bmod 1\)</span>。故 <span class="math inline">\(\nu\)</span> 与 <span class="math inline">\(\nu&#39;=\nu+1/a\)</span> 给出完全相同的采样序列；当 <span class="math inline">\(\nu_0&gt;1/(2a)\)</span> 时，<span class="math inline">\(\nu_0\)</span> 与 <span class="math inline">\(1/a-\nu_0\)</span> 落在 <span class="math inline">\((0,1/(2a))\)</span> 两侧，二者不可区分。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-3-3"><strong>推论 3.3（可分辨条件）.</strong> 条纹在格点屏上可分辨，当且仅当</p>
+</blockquote>
+<p><span class="math display">\[
+\Delta y\ \ge\ 2a\iff \frac{\lambda L}{d}\ \ge\ 2a .
+\tag{3.1}
+\]</span></p>
+<p><em>证明.</em> 定理 3.2 的逆否条件与 (2.2) 联立。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这条把”双缝能不能看到条纹”变成一个<strong>纯几何的判据</strong>：条纹周期与格距之比必须不小于 <span class="math inline">\(2\)</span>。它来自采样，与振幅、相位无关。</p>
+<hr />
+<h2 id="条纹的波长从哪来模流频率-格上波长">§4 条纹的波长从哪来：模流频率 → 格上波长</h2>
+<p>§2 用 <span class="math inline">\(\lambda\)</span> 写条纹，但没问 <span class="math inline">\(\lambda\)</span> 从哪来。本节把它接上——<span class="math inline">\(\lambda\)</span> 由稳态的<strong>模流频率</strong>定出，中间只过 Zb005 的逆映射。</p>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（模流给出相干频率）.</strong> 设稳态在二维上为 <span class="math inline">\(\rho=\operatorname{diag}(p,q)\)</span>、<span class="math inline">\(p+q=1\)</span>，模流生成元</p>
+</blockquote>
+<p><span class="math display">\[
+H_{\rm mod}=-\log\rho=\operatorname{diag}\bigl(-\log p,\ -\log q\bigr).
+\tag{4.1}
+\]</span></p>
+<p>则两路振幅的相干量 <span class="math inline">\(\psi_1\psi_2^\ast\)</span> 以</p>
+<p><span class="math display">\[
+f=H_2-H_1=\log\frac pq
+\tag{4.2}
+\]</span></p>
+<p>振荡。</p>
+<p><em>证明.</em> 由 <span class="math inline">\(H\)</span> 对角，<span class="math inline">\(\psi_j(t)=e^{-iH_jt}\psi_j(0)\)</span>，故 <span class="math inline">\(\psi_1\psi_2^\ast(t)=e^{i(H_2-H_1)t}\psi_1\psi_2^\ast(0)\)</span>，振荡频率即 <span class="math inline">\(H_2-H_1=\log(p/q)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验.</strong> 取 <span class="math inline">\(p:q=2:1\)</span>：<span class="math inline">\(H_{\rm mod}=\operatorname{diag}(0.4055,\,1.0986)\)</span>，<span class="math inline">\(f=0.693147=\log2\)</span>（差 <span class="math inline">\(&lt;10^{-12}\)</span>）。</p>
+<blockquote>
+<p id="cor-4-2"><strong>推论 4.2（格上波长）.</strong> 由 Zb005 定理 3.2 的逆映射与 Zb005 推论 3.3 的格上波长，</p>
+</blockquote>
+<p><span class="math display">\[
+q=2\arcsin\frac{f}{2c},\qquad \lambda_{\rm lat}=\frac{2\pi a}{q}.
+\tag{4.3}
+\]</span></p>
+<p>取 <span class="math inline">\(f=\log2\)</span>、<span class="math inline">\(c=1\)</span>、<span class="math inline">\(a=1\)</span>：</p>
+<p><span class="math display">\[
+q=0.707832\ \text{rad},\qquad \lambda_{\rm lat}=8.8767\ \text{格}.
+\tag{4.4}
+\]</span></p>
+<p><em>证明.</em> 直接代 (4.2) 入 (4.3)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>两个极限的对照.</strong> 连续极限给 <span class="math inline">\(\lambda=2\pi a/f=9.0647\)</span> 格，格上值比它小 <span class="math inline">\(2.07\%\)</span>——这是 <span class="math inline">\(2\arcsin\)</span> 与线性近似之差，量级 <span class="math inline">\(f^2/24\)</span>。</p>
+<p><span class="math display">\[
+\frac{2\pi/f-2\pi/q(f)}{2\pi/f}=1-\frac{f}{q(f)}\approx\frac{f^2}{24}=0.0200 .
+\]</span></p>
+<p><strong>读法（这条链的档位）.</strong> 从”稳态的谱比 <span class="math inline">\(2:1\)</span>“到”条纹间距”的整条链是：</p>
+<p><span class="math display">\[
+\underbrace{p:q}_{\text{稳态}}\ \longrightarrow\ \underbrace{f=\log(p/q)}_{\text{定理 4.1}}\ \longrightarrow\ \underbrace{q=2\arcsin\frac f{2c}}_{\text{Zb005 定理 3.2}}\ \longrightarrow\ \underbrace{\lambda_{\rm lat}}_{\text{Zb005 推论 3.3}}\ \longrightarrow\ \underbrace{\Delta y=\frac{\lambda L}{d}}_{\text{命题 2.2}} .
+\tag{4.5}
+\]</span></p>
+<p>其中 <span class="math inline">\(p:q=2:1\)</span> 是<strong>结构选择（I）</strong>；给定它，后面的每一步都是定理。</p>
+<hr />
+<h2 id="记账">§5 记账</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">屏（采样舞台）</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">格距 <span class="math inline">\(a\)</span>、屏距 <span class="math inline">\(L\)</span> 由舞台给定</td>
+</tr>
+<tr>
+<td style="text-align: left;">条纹公式、间距</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">定理 1.2、2.1、命题 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">Nyquist 下限</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">定理 3.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">等强度假设 <span class="math inline">\(I_1=I_2\)</span></td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">两缝对称时成立</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="量纲">§6 量纲</h2>
+<ul>
+<li><span class="math inline">\(k\)</span>：长度<span class="math inline">\(^{-1}\)</span>；<span class="math inline">\(r_i,\ d,\ L,\ y,\ a\)</span>：长度；<span class="math inline">\(\Delta\varphi\)</span> 无量纲。</li>
+<li>条纹间距 <span class="math inline">\(\Delta y\)</span> 与 <span class="math inline">\(\lambda L/d\)</span> 同量纲（长度）。</li>
+<li>本篇不引入有量纲常数。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.2</td>
+<td style="text-align: left;">干涉项 <span class="math inline">\(2A_1A_2\cos\Delta\varphi\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">亮暗纹条件</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.2</td>
+<td style="text-align: left;"><span class="math inline">\(\Delta y=\lambda L/d\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.2</td>
+<td style="text-align: left;">Nyquist：<span class="math inline">\(\Delta y&lt;2a\)</span> 不可分辨</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 3.3</td>
+<td style="text-align: left;">可分辨条件 (3.1)</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.1</td>
+<td style="text-align: left;">模流给出相干频率 <span class="math inline">\(f=\log(p/q)\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 4.2</td>
+<td style="text-align: left;">格上波长 <span class="math inline">\(\lambda_{\rm lat}=8.8767\)</span> 格；与连续极限差 <span class="math inline">\(2\%\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb027,
+  title  = {双缝：相位差、条纹间距与 Nyquist 可分辨极限},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb027},
+  url    = {https://sdoygb.github.io/Zero/Zb027/}
+}</pre></div><div class="nav"><a href="../Zb026/">← Zb026</a><a href="../Zb028/">Zb028 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

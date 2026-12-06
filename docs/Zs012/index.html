@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zs012 · 个体与集体：零和属于份额账与慢时间极限</title>
+<meta name="description" content="个体与集体：零和属于份额账与慢时间极限">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zs012 · 个体与集体：零和属于份额账与慢时间极限</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zs001（三本账、零和判据）、Zs004（层间交换与当量）、Zs008（三层账、账数由分量数定）、Zs011（份额零和）；Zb003（四层与读出面）、Zb004（守恒泛函唯一）、Zb008（零和余维 1、整数可达）、Zb050（比值分栏）、Zb086（边界通量律）、Zb087（一层一维、两层两维、弱耦合谱隙）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`src/zs012_individual_collective.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`data/zs012_individual_collective.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-22</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇判「个体不服从零和、集体服从零和」这句话。结论：这句话的两半都能成立，但它们不是<strong>两个层级</strong>的两种物理，而是<strong>同一动力学</strong>在三个不同位置上的三个陈述：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{账数}:\quad \dim\ker B^{\mathsf T}=c\quad(c=\text{舞台连通分量数});\\
+&amp;\textbf{份额}:\quad s_v=\frac{x_v}{Q},\quad \sum_v s_v=1,\quad \sum_v\Delta s_v=0\quad(\text{任意行动});\\
+&amp;\textbf{真空}:\quad \{a:\textstyle\sum_v\Delta s_v=0\}=\mathbb Z^{V},\qquad \operatorname{im}B=H_Q;\\
+&amp;\textbf{谱隙}:\quad \lambda_1=\varepsilon\,\lambda_1(\text{块图})+O(\varepsilon^2),\qquad \tau_{\rm inter}=1/\lambda_1;\\
+&amp;\textbf{两个极限}:\quad t\ll\tau_{\rm inter}\Rightarrow c\ \text{本账};\qquad t\gg\tau_{\rm inter}\Rightarrow 1\ \text{本账}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>六条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>份额账</strong>（定理 2.1）：份额和恒为 1，任何行动的份额增量精确零和；这不需要「集体」，只需要一个公共分母。</li>
+<li><strong>零和是真空约束</strong>（定理 2.2）：零和条件固定余维 1，且对行动集不排除任何行动——任何行动的份额像自动满足 <span class="math inline">\(\sum\Delta s=0\)</span>。所以「个体不服从零和」的精确形式是<strong>零和对个体行动没有内容</strong>，不是个体能违反它。</li>
+<li><strong>分界在通道与源，不在个体与集体</strong>（命题 2.4）：纯交换在总量上零和，正和只能来自源、边界通量、当量不对称或新层；任何层级都同时含通道与源。</li>
+<li><strong>账数由连通分量定</strong>（定理 3.1）：<span class="math inline">\(c\)</span> 个分量给 <span class="math inline">\(c\)</span> 本守恒账；连通给 1 本。个体与集体是 <span class="math inline">\(c\)</span> 的两个取值，不是两个本体。</li>
+<li><strong>两个时间尺度</strong>（定理 3.2、推论 3.3）：块间耦合 <span class="math inline">\(\varepsilon\)</span> 给出谱隙 <span class="math inline">\(\lambda_1\propto\varepsilon\)</span>；<span class="math inline">\(t\ll\tau_{\rm inter}\)</span> 时各块各自守恒（个体层），<span class="math inline">\(t\gg\tau_{\rm inter}\)</span> 时只剩总账（集体层）。</li>
+<li><strong>聚合律</strong>（命题 3.4）：集体的输入按 <span class="math inline">\(k^n\)</span> 指数放大、记录按 <span class="math inline">\(\ln(1+\lambda/\kappa)\)</span> 封顶、份额归一到 1——三本账三种聚合，「集体」不是「个体之和」。</li>
+</ol>
+<p><strong>一处记账</strong>：把「个体＝舞台的一个连通分量、集体＝把分量连成连通舞台」是<strong>结构选择（I）</strong>；给定它，六条都是定理。<span class="math inline">\(\varepsilon\)</span>、块大小、分母与当量是<strong>具名条件（C）或观测（F）</strong>。</p>
+<hr />
+<h2 id="词与对象">§1 词与对象</h2>
+<h3 id="三个词各只一义">1.1 三个词，各只一义</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">词</th>
+<th style="text-align: left;">定义</th>
+<th style="text-align: left;">出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>账本</strong></td>
+<td style="text-align: left;">一本守恒账；在连通舞台上，一本账恰有一个线性守恒泛函</td>
+<td style="text-align: left;">Zb004 定理 4.2；Zs004 词表；Zb087 命题 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>分量</strong></td>
+<td style="text-align: left;">舞台的一个连通分量</td>
+<td style="text-align: left;">本篇定义 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>份额</strong></td>
+<td style="text-align: left;"><span class="math inline">\(s_v=x_v/Q\)</span>，<span class="math inline">\(Q=\sum_vx_v&gt;0\)</span></td>
+<td style="text-align: left;">Zs011 定义 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>读出</strong></td>
+<td style="text-align: left;">由某一层上的量导出的记号（比值、指数、偏置）</td>
+<td style="text-align: left;">Zb003 定义 1.1；Zb050 定理 1.2</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（个体与集体）.</strong> 取舞台 <span class="math inline">\(\Gamma=(V,E)\)</span>。 (a) <strong>个体</strong>：<span class="math inline">\(\Gamma\)</span> 的一个连通分量 <span class="math inline">\(A_i\)</span>；<span class="math inline">\(c\)</span> 个个体即 <span class="math inline">\(\Gamma\)</span> 有 <span class="math inline">\(c\)</span> 个连通分量，分量之间无边。 (b) <strong>集体</strong>：把 <span class="math inline">\(c\)</span> 个分量用边连成一张连通舞台（<span class="math inline">\(c=1\)</span>）后的整体。 (c) <strong>弱连通的集体</strong>：分量之间只有权 <span class="math inline">\(\varepsilon\)</span> 的边，<span class="math inline">\(\varepsilon\)</span> 小。</p>
+</blockquote>
+<p><strong>读法.</strong> 这个定义把「个体/集体」从本体论问题换成了<strong>分量数 <span class="math inline">\(c\)</span></strong> 与<strong>耦合强度 <span class="math inline">\(\varepsilon\)</span></strong> 两个可数的量。一个人当然可以同时是多个集体的成员（家庭、公司、国家），在本篇的读法里那是同一个人出现在<strong>不同的舞台</strong>上，每个舞台各有一组 <span class="math inline">\((c,\varepsilon)\)</span>；跨舞台的份额不可加（§2.3）。</p>
+<h3 id="读出面不是层">1.2 读出面不是层</h3>
+<p>Zb003 定义 1.1 的层链是 <span class="math inline">\(\mathrm L0/\mathrm L1/\mathrm L1&#39;/\mathrm L2\)</span>，读出面 <span class="math inline">\(\mathrm R\)</span> 是<strong>导出记号集</strong>，不是层：<span class="math inline">\(\mathrm R\)</span> 上每个记号都取自某一层，读数的含义由那一层的对象定义。故思想、倾向、偏好这类量，只能作为 <span class="math inline">\(\mathrm R\)</span> 上的记号出现，不能作为守恒账的对象。</p>
+<hr />
+<h2 id="份额账零和的正确位置">§2 份额账：零和的正确位置</h2>
+<h3 id="份额零和">2.1 份额零和</h3>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（份额零和）.</strong> 设 <span class="math inline">\(x\in\mathbb Z_{&gt;0}^{V}\)</span>，<span class="math inline">\(Q=\sum_vx_v\)</span>，<span class="math inline">\(s_v=x_v/Q\)</span>。对任意 <span class="math inline">\(a\in\mathbb Z^{V}\)</span>（使 <span class="math inline">\(x+a&gt;0\)</span>），记 <span class="math inline">\(\Delta s_v=(x_v+a_v)/Q&#39; -x_v/Q\)</span>，<span class="math inline">\(Q&#39;=\sum_v(x_v+a_v)\)</span>。则 <span class="math display">\[
+\sum_vs_v=1,\qquad \sum_v\Delta s_v=0 .
+\tag{2.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 第一式：<span class="math inline">\(\sum_vx_v/Q=Q/Q=1\)</span>。第二式：对 <span class="math inline">\(Q&#39;\)</span> 同样有 <span class="math inline">\(\sum_v(x_v+a_v)/Q&#39;=1\)</span>，两式相减。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (2.1) 不需要「集体」这个词：任何一组正数除以自己的和，份额和都是 1。零和在这里的位置是<strong>一个公共分母</strong>，不是一群人的意志。</p>
+<h3 id="零和是真空约束">2.2 零和是真空约束</h3>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（零和条件的余维与饱和）.</strong> 设 <span class="math inline">\(\pi:x\mapsto x/(\mathbf 1^{\mathsf T}x)\)</span>。 (i) 对一切 <span class="math inline">\(x&gt;0\)</span> 与一切使 <span class="math inline">\(x+a&gt;0\)</span> 的 <span class="math inline">\(a\)</span>，<span class="math inline">\(\sum_v(\pi(x+a)-\pi(x))_v=0\)</span>；故条件 <span class="math inline">\(\{a:\sum_v\Delta s_v=0\}\)</span> 等于整个行动集 <span class="math inline">\(\mathbb Z^{V}\)</span>。 (ii) <span class="math inline">\(\pi\)</span> 在单纯形上是满射：对任意 <span class="math inline">\(s&#39;\in\Delta^{V}\)</span> 存在 <span class="math inline">\(x&#39;\)</span> 使 <span class="math inline">\(\pi(x&#39;)=s&#39;\)</span>。 (iii) 零和条件作为等式只固定余维 1：<span class="math inline">\(H_Q=\{x:\mathbf 1^{\mathsf T}x=0\}\)</span> 的维数是 <span class="math inline">\(\lvert V\rvert-1\)</span>，且 <span class="math inline">\(\{e_j-e_1\}_{j\ge2}\)</span> 是一组基。 (iv) 若 <span class="math inline">\(\Gamma\)</span> 连通，则对任意 <span class="math inline">\(\delta\in H_Q\cap\mathbb Z^{V}\)</span> 存在整数流 <span class="math inline">\(f\in\mathbb Z^{E}\)</span> 使 <span class="math inline">\(Bf=\delta\)</span>；即零和位移在整数流下可达。</p>
+</blockquote>
+<p><em>证明.</em> (i) 是定理 2.1 的第二式。(ii) 取 <span class="math inline">\(x&#39;_v=s&#39;_vQ\)</span>，<span class="math inline">\(Q&gt;0\)</span>，则 <span class="math inline">\(\pi(x&#39;)=s&#39;\)</span>。(iii) <span class="math inline">\(H_Q\)</span> 是线性函数 <span class="math inline">\(\mathbf 1^{\mathsf T}\)</span> 的核，<span class="math inline">\(\mathbf 1\ne0\)</span>，故维数 <span class="math inline">\(\lvert V\rvert-1\)</span>；基的断言见 Zb008 定理 2.1。(iv) 见 Zb008 定理 3.1（<span class="math inline">\(\operatorname{im}B=H_Q\)</span>）与定理 3.2（整数可达）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 定理 2.2 是本篇的关键：一个<strong>对一切行动都成立</strong>的等式，排除不了任何行动。所以「个体不服从零和」若指「个体能做出使 <span class="math inline">\(\sum\Delta s\ne0\)</span> 的行动」，那在代数上是空集；若指「零和不妨碍我做什么」，那是对的，且它是定理而不是特权。零和真正约束的东西在别处：<strong>边界</strong>（<span class="math inline">\(\Delta Q_S=-\Phi_{\partial S}\)</span>，Zs001 定理 2.3）、<strong>权利/准入</strong>（Zs011 定理 5.1）、<strong>当量</strong>（Zs004 定理 2）。</p>
+<blockquote>
+<p id="cor-2-3"><strong>推论 2.3（余维 1 与饱和是同一件事的两面）.</strong> 零和条件既不多于余维 1（(iii)），也一分不少地可被实现（(iv)）。故它在<strong>描述</strong>上是紧的、在<strong>行动</strong>上是空的：它只说明「分布必须落在这张单纯形上」，不说明「谁能动、能动多少」。</p>
+</blockquote>
+<p><em>证明.</em> 由定理 2.2 (iii) 与 (iv)（后者在 <span class="math inline">\(\Gamma\)</span> 连通时）：条件定义了一个余维 1 的线性子空间，且该子空间中的每个整数点都有整数流实现。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="分界在通道与源">2.3 分界在通道与源</h3>
+<blockquote>
+<p id="prop-2-4"><strong>命题 2.4（通道零和、源正和）.</strong> 对任意舞台划分（个体或集体，<span class="math inline">\(c\)</span> 任意），只含交换的动力学保每块总量与总量：<span class="math inline">\(\Delta Q_A=-\nu\)</span>、<span class="math inline">\(\Delta Q_B=+\nu\)</span>、<span class="math inline">\(\Delta(Q_A+Q_B)=0\)</span>。总量增加只能来自源、边界通量、当量不对称或新层。故「某层级正和、另一层级零和」不是层级的性质。</p>
+</blockquote>
+<p><em>证明.</em> 交换的通量律与保总量见 Zs004 定理 1、定理 3；正和的四个出口见 Zs004 推论 3、推论 5 与 Zs001 定理 4.4；这些陈述都不含「层级」参数，故对任意划分同样成立。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 个体能「正和」，是因为个体是<strong>源</strong>（劳动、创新、思想传播、记录写入），不是因为他小；集体内「零和」，是因为集体的相对位置用<strong>份额</strong>记账，不是因为集体大。把这两件事读成「个体 vs 集体」，会把「源 vs 通道」这个真正的分界藏起来。</p>
+<h3 id="不服从的三种读法">2.4 「不服从」的三种读法</h3>
+<blockquote>
+<p id="def-2-5"><strong>定义 2.5（三种读法）.</strong> 对一句「<span class="math inline">\(X\)</span> 不服从零和」，有三种可能的意思： (a) <strong>范畴外</strong>：<span class="math inline">\(X\)</span> 不在任何守恒账的对象表里，故「服从/不服从」都无定义； (b) <strong>真空</strong>：<span class="math inline">\(X\)</span> 是行动，零和条件对它不排除任何取值； (c) <strong>可违反</strong>：存在 <span class="math inline">\(X\)</span> 使 <span class="math inline">\(\sum\Delta s\ne0\)</span>。</p>
+</blockquote>
+<blockquote>
+<p id="prop-2-6"><strong>命题 2.6（三种读法的落位）.</strong> (a) 思想、倾向、偏好属于 <span class="math inline">\(\mathrm R\)</span> 上的记号（§1.2），落在 (a)。(b) 个体的行动落在 (b)，由定理 2.2 (i)。(c) 是空集，由定理 2.2 (i)。</p>
+</blockquote>
+<p><em>证明.</em> (a) 由 Zb003 定义 1.1：<span class="math inline">\(\mathrm R\)</span> 是导出记号集，不是层，也不是守恒账；把思想写进守恒账需要先给它一个计数与一个分母，那是 I/C。(b)(c) 由定理 2.2 (i)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 用户的猜想在 (a)(b) 两处都是对的，在 (c) 处不成立——但 (c) 本来就不需要成立。这就是「个体不服从、集体服从」能够同时为真而不矛盾的原因：它们说的是两件不同的事（记号 vs 份额），不是两个互相否定的命题。</p>
+<hr />
+<h2 id="账数c-决定几本账">§3 账数：<span class="math inline">\(c\)</span> 决定几本账</h2>
+<h3 id="分量数与账数">3.1 分量数与账数</h3>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（账数＝分量数）.</strong> 设 <span class="math inline">\(\Gamma\)</span> 有 <span class="math inline">\(c\)</span> 个连通分量，<span class="math inline">\(B\)</span> 为定向关联矩阵。则 <span class="math display">\[
+\dim\ker B^{\mathsf T}=c .
+\tag{3.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(B^{\mathsf T}y=0\)</span> 的第 <span class="math inline">\(e=(i,j)\)</span> 行为 <span class="math inline">\(y_j-y_i=0\)</span>，故 <span class="math inline">\(y\)</span> 在每条边的两端相等；沿路径传递，<span class="math inline">\(y\)</span> 在每个连通分量上为常数。反之，分量上取常数的 <span class="math inline">\(y\)</span> 都在核里。故核的维数等于分量数。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> <span class="math inline">\(c=1\)</span>（集体）只有一本守恒账，其余可比量都是比值；<span class="math inline">\(c=N\)</span>（互不相连的个体）有 <span class="math inline">\(N\)</span> 本账，每人的总量各自守恒。<strong>零和语句在 <span class="math inline">\(c=N\)</span> 时没有定义</strong>：没有一个公共分母把所有 <span class="math inline">\(Q_i\)</span> 放在一起，除非先指定一个当量（§2.3、Zs004）。</p>
+<h3 id="弱耦合的谱隙">3.2 弱耦合的谱隙</h3>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（弱耦合谱隙）.</strong> 设 <span class="math inline">\(\Gamma\)</span> 由 <span class="math inline">\(N\)</span> 块 <span class="math inline">\(A_1,\dots,A_N\)</span> 组成，块内边权为正、每块内部连通；块 <span class="math inline">\(i,j\)</span> 之间有 <span class="math inline">\(k_{ij}\)</span> 条权 <span class="math inline">\(\varepsilon\)</span> 的边。记 <span class="math inline">\(K=(k_{ij})\)</span>、<span class="math inline">\(D_k=\operatorname{diag}(\sum_jk_{ij})\)</span>、<span class="math inline">\(M=\operatorname{diag}(\lvert A_i\rvert)\)</span>，<span class="math inline">\(\lambda_1^{\rm blk}\)</span> 为广义本征问题 <span class="math inline">\((D_k-K)c=\lambda Mc\)</span> 的最小非零本征值。则 <span class="math inline">\(L\)</span> 的最小非零本征值满足 <span class="math display">\[
+\lambda_1(L)=\varepsilon\,\lambda_1^{\rm blk}+O(\varepsilon^2),\qquad
+\tau_{\rm inter}:=\frac1{\lambda_1(L)}=O(\varepsilon^{-1}).
+\tag{3.2}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 记 <span class="math inline">\(L=L_0+\varepsilon L_1\)</span>，<span class="math inline">\(L_0\)</span> 为块内 Laplacian 的直和，<span class="math inline">\(\varepsilon L_1\)</span> 为块间部分。取慢子空间 <span class="math inline">\(V_{\rm s}=\operatorname{span}\{\mathbf 1_{A_i}\}\)</span>，<span class="math inline">\(\varphi=\sum_ic_i\mathbf 1_{A_i}\)</span>。块内边两端值相等，故 <span class="math inline">\(E_0(\varphi)=0\)</span>，而 <span class="math display">\[
+E(\varphi)=\varepsilon\sum_{i&lt;j}k_{ij}(c_i-c_j)^2=\varepsilon\,c^{\mathsf T}(D_k-K)c,\qquad
+\|\varphi\|^2=c^{\mathsf T}Mc .
+\tag{3.3}
+\]</span> 故 <span class="math inline">\(V_{\rm s}\)</span> 上的 Rayleigh 商的最小值给出上界 <span class="math inline">\(\lambda_1(L)\le\varepsilon\lambda_1^{\rm blk}\)</span>。下界：写 <span class="math inline">\(\varphi=\varphi_{\rm s}+\varphi_\perp\)</span>，<span class="math inline">\(\varphi_{\rm s}=P\varphi\)</span>。由 <span class="math inline">\(L_0\)</span> 块对角且 <span class="math inline">\(\varphi_{\rm s}\)</span> 块常数得 <span class="math inline">\(\langle\varphi_\perp,L_0\varphi_{\rm s}\rangle=0\)</span>；块内谱隙给出 <span class="math inline">\(E_0(\varphi_\perp)\ge\gamma\|\varphi_\perp\|^2\)</span>（<span class="math inline">\(\gamma=\min_i\lambda_2(L_i)&gt;0\)</span>，与 <span class="math inline">\(\varepsilon\)</span> 无关）；交叉项满足 <span class="math inline">\(\lvert E_1(\varphi_{\rm s},\varphi_\perp)\rvert\le C\varepsilon\|\varphi_{\rm s}\|\,\|\varphi_\perp\|\)</span>。于是 <span class="math display">\[
+E(\varphi)\ \ge\ E(\varphi_{\rm s})-C\varepsilon\|\varphi_{\rm s}\|\|\varphi_\perp\|+\gamma\|\varphi_\perp\|^2
+\ \ge\ E(\varphi_{\rm s})-\frac{C^2\varepsilon^2}{4\gamma}\|\varphi_{\rm s}\|^2 ,
+\tag{3.4}
+\]</span> 除以 <span class="math inline">\(\|\varphi\|^2\ge\|\varphi_{\rm s}\|^2\)</span> 并用 (3.3) 的二次型下界即得 <span class="math inline">\(\lambda_1(L)\ge\varepsilon\lambda_1^{\rm blk}-O(\varepsilon^2)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值核验</strong>（S6）：<span class="math inline">\(N=4\)</span> 块（大小 <span class="math inline">\(3,4,5,2\)</span>），<span class="math inline">\(\varepsilon\in[10^{-4},10^{-2}]\)</span>，<span class="math inline">\(\lambda_1\)</span> 对 <span class="math inline">\(\varepsilon\)</span> 的双对数斜率 <span class="math inline">\(0.9988\)</span>；相对偏差 <span class="math inline">\(0.62\varepsilon\)</span>（<span class="math inline">\(\varepsilon=10^{-4}\)</span> 时 <span class="math inline">\(6.2\times10^{-5}\)</span>，<span class="math inline">\(10^{-2}\)</span> 时 <span class="math inline">\(6.2\times10^{-3}\)</span>）。两块时与 Zb087 定理 2.3 的 <span class="math inline">\(k(1/\lvert A\rvert+1/\lvert B\rvert)\)</span> 逐位一致（<span class="math inline">\(0.9\)</span> 与 <span class="math inline">\(1.1667\)</span>）。</p>
+<h3 id="两个极限">3.3 两个极限</h3>
+<blockquote>
+<p id="cor-3-3"><strong>推论 3.3（个体层与集体层是两个时间尺度）.</strong> 在定理 3.2 的舞台上： (a) <span class="math inline">\(t\ll\tau_{\rm inter}\)</span> 时，每块总量相对变化 <span class="math inline">\(\le t/\tau_{\rm inter}\)</span>：<span class="math inline">\(N\)</span> 本账各自近似守恒，「个体」是记账单位； (b) <span class="math inline">\(t\gg\tau_{\rm inter}\)</span> 时，慢模已衰减，只剩总模 <span class="math inline">\(\lambda_0=0\)</span>：只有 <span class="math inline">\(\sum_iQ_i\)</span> 守恒，「集体」是记账单位，<span class="math inline">\(s_i=Q_i/\sum_jQ_j\)</span> 是慢坐标。</p>
+</blockquote>
+<p><em>证明.</em> 慢模按 <span class="math inline">\(e^{-t/\tau_{\rm inter}}\)</span> 衰减，故块总量 <span class="math inline">\(Q_i(t)=Q_i(\infty)+[Q_i(0)-Q_i(\infty)]e^{-t/\tau}+(\text{快模})\)</span>；<span class="math inline">\(t\ll\tau\)</span> 时相对变化 <span class="math inline">\(=1-e^{-t/\tau}\le t/\tau\)</span>；<span class="math inline">\(t\gg\tau\)</span> 时慢模为零，只剩 <span class="math inline">\(\lambda_0\)</span> 的常模。快模在 <span class="math inline">\(t\gg\tau_{\rm inter}\gg1/\gamma\)</span> 时已衰减。总模守恒由 Zb004 定理 4.2。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值核验</strong>（S7）：两块（<span class="math inline">\(5+4\)</span>，<span class="math inline">\(\varepsilon=10^{-3}\)</span>），<span class="math inline">\(\lambda_1=8.99\times10^{-4}\)</span>、<span class="math inline">\(\tau=1111.9\)</span>。<span class="math inline">\(t=10^{-3}\tau\)</span> 时块总量相对变化 <span class="math inline">\(9.995\times10^{-4}\)</span>；<span class="math inline">\(t=10\tau\)</span> 时 <span class="math inline">\(0.99995\)</span>；全局总量变化 <span class="math inline">\(\le4.6\times10^{-12}\)</span>。</p>
+<p><strong>读法.</strong> 「个体不服从、集体服从」的两半在<strong>同一个动力学</strong>里各占一个时间窗口：短窗口看是 <span class="math inline">\(N\)</span> 本账（跨块没有公共分母，零和无定义），长窗口看是 1 本账（份额归一，零和是恒等式）。中间不是一道墙，是一条 <span class="math inline">\(\tau_{\rm inter}\propto1/\varepsilon\)</span> 的过渡带。</p>
+<h3 id="聚合律集体不是个体之和">3.4 聚合律：集体不是个体之和</h3>
+<p>定理 3.2 合并的是<strong>守恒数</strong>；合并<strong>输入</strong>与<strong>记录</strong>是另外两件事。</p>
+<blockquote>
+<p id="prop-3-4"><strong>命题 3.4（三本账上的聚合）.</strong> 把 <span class="math inline">\(n\)</span> 个个体经端口连成集体： (a) <strong>输入账</strong>：<span class="math inline">\(n\)</span> 个端口、每端口 <span class="math inline">\(k\)</span> 个可区分读数，顺序读数给 <span class="math inline">\(nk\)</span> 个读数对，同时读数给 <span class="math inline">\(k^n\)</span> 种（Zb074 命题 5.6）；端口是带宽窗口，高频输入被截（Zb085 命题 2.2）。 (b) <strong>记录账</strong>：可分辨内容满足 <span class="math inline">\(I_{\rm rec}\le\ln(1+\lambda/\kappa)\)</span>，与 <span class="math inline">\(n\)</span> 无关（Zb085 命题 4.2）；计数只增无上界（Zb085 命题 4.1）。 (c) <strong>份额账</strong>：<span class="math inline">\(\sum_vs_v=1\)</span>（定理 2.1）。</p>
+</blockquote>
+<p><em>证明.</em> (a) 是 Zb074 命题 5.6（<span class="math inline">\(nk\)</span> 与 <span class="math inline">\(k^n\)</span>）与 Zb085 命题 2.2（带宽窗口）；(b) 是 Zb085 命题 4.1、命题 4.2；(c) 是定理 2.1。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> <span class="math inline">\(k^n\)</span> 对 <span class="math inline">\(nk\)</span>：<strong>输入是指数的，不是相加的</strong>；<span class="math inline">\(I_{\rm rec}\)</span> 与 <span class="math inline">\(n\)</span> 无关：<strong>记录是封顶的，不是相加的</strong>；份额是<strong>归一</strong>的。三本账三种聚合，故「集体」在任一方向上都不是「个体之和」。合并因果集合是免费的（Zb084 定理 2.2），合并记录不是（Zb085 命题 4.2）——这一条把「人多力量大」分成两半：人多的<strong>选项</strong>指数增长，人多的<strong>记录容量</strong>不变。</p>
+<hr />
+<h2 id="思想政治经济军事的落位">§4 思想、政治、经济、军事的落位</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">域</th>
+<th style="text-align: left;">物质账（总量）</th>
+<th style="text-align: left;">份额账</th>
+<th style="text-align: left;">记录账（只增）</th>
+<th style="text-align: left;">读出账</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>思想/倾向</strong></td>
+<td style="text-align: left;">无对象（不在守恒账）</td>
+<td style="text-align: left;">需先定分母（I/F）</td>
+<td style="text-align: left;">观念可写入（合法性、教义）</td>
+<td style="text-align: left;">是读出本身</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>经济</strong></td>
+<td style="text-align: left;">可正和（源/当量不对称）</td>
+<td style="text-align: left;">恒零和（定理 2.1）</td>
+<td style="text-align: left;">产权、契约、信誉</td>
+<td style="text-align: left;">价格比、基尼</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>军事</strong></td>
+<td style="text-align: left;">可负和（两战净利 <span class="math inline">\(-8.92\)</span>）</td>
+<td style="text-align: left;">恒零和（CINC 份额和 <span class="math inline">\(\approx1\)</span>）</td>
+<td style="text-align: left;">联盟、威慑信誉</td>
+<td style="text-align: left;">力量比、士气</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>政治</strong></td>
+<td style="text-align: left;">财政、领土（守恒/边界）</td>
+<td style="text-align: left;">席位、权力份额零和</td>
+<td style="text-align: left;">合法性、同意</td>
+<td style="text-align: left;">支持率、制度密度</td>
+</tr>
+</tbody>
+</table>
+<h3 id="思想与倾向">4.1 思想与倾向</h3>
+<p>思想、政治倾向、偏好是 <span class="math inline">\(\mathrm R\)</span> 上的记号（§1.2）：它们由计数、记录与舞台读出，不进入守恒账。更硬的一条：库内<strong>没有</strong>「思想／意识」这个对象，最接近的结构是<strong>自记录</strong>（Zb098 命题 8.2(iii) 与其 §8 的读法）；「人」本身也不立为对象，是自记录子系统的读法。故「个人的思想」不是被零和束缚、也不是被豁免，而是<strong>它在库内没有对应的守恒对象</strong>。要对它们写「零和」，必须先给出一个分母（总人口、总注意力、总发言量），分母是 I/F；给定分母后，份额零和由定理 2.1 自动成立，与「思想」的内容无关。</p>
+<p>思想传播不服从守恒律，但服从<strong>记录账</strong>：计数账无上界（Zs001 定理 4.2），可分辨账封顶 ln(1+λ/κ)（Zs001 定理 4.3）。故「思想的零和」若指内容增长，那是一本只增账，不是守恒账；把它写成守恒账（「观念总量固定」）是层错位。</p>
+<p>跨个体传播另受<strong>端口带宽</strong>限制：高频的部分被截（Zb085 命题 2.2），故「集体思想」是滤波后的记录，不是全体思想之和（命题 3.4）。</p>
+<h3 id="经济">4.2 经济</h3>
+<p>总量可以正和（生产、技术、新层、当量不对称，Zs004 推论 5），份额恒零和（定理 2.1）。两者不冲突：<span class="math inline">\(Q\)</span> 增长只是换一个分母。故「增长消除分配冲突」在份额账上不成立（Zs011 推论 2.2）。</p>
+<h3 id="军事">4.3 军事</h3>
+<p>军事是两种账同时出现的干净例子： (a) <strong>总量负和</strong>：两战 18 国的净利合计 <span class="math inline">\(-8.92\)</span>，只有 3 国为正（US 两次、Japan 一战）（S9）。 (b) <strong>份额零和</strong>：CINC 是各国物质能力占世界总量的比，份额和 <span class="math inline">\(\in[0.99999998,1.07472]\)</span>，1950 年后偏差 <span class="math inline">\(\le1.64\%\)</span>（2016 年覆盖 195 国；1816 年只有 23 国，偏差 <span class="math inline">\(7.47\%\)</span> 是覆盖缺口）；同期该数据集的世界军费总量从 <span class="math inline">\(5.59\times10^{4}\)</span> 增到 <span class="math inline">\(1.50\times10^{9}\)</span>（<span class="math inline">\(\times26888\)</span>）（S8）。</p>
+<p><strong>读法.</strong> 「战争是零和博弈」是把份额账当成总量账：份额在重新分配（零和），总量在减少（负和）。两者可以同时为真，因为它们是两本账。</p>
+<h3 id="政治">4.4 政治</h3>
+<p>席位、权力、职位是份额（和为 1），故政治竞争在份额账上零和；合法性、同意、同盟是记录（只增，Zs001 定理 3.1 背靠 Zb074 命题 1.2），故政治同时有正和的一本账（记录计数）。把「合法性」当守恒量会得到「零和合法性」的错误结论（Zs008 §3 的同一处判据）。</p>
+<hr />
+<h2 id="对猜想的逐条判定">§5 对猜想的逐条判定</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">猜想的分句</th>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">精确形式</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">个人的思想、政治倾向不服从零和</td>
+<td style="text-align: left;"><strong>成立（范畴外）</strong></td>
+<td style="text-align: left;">它们是 <span class="math inline">\(\mathrm R\)</span> 上的记号，不在守恒账；库内无「思想／意识」对象，最近的是自记录；写「零和」需先定分母（I/F）</td>
+<td style="text-align: left;">定义 2.5(a)、命题 2.6；Zb003 定义 1.1；Zb098 命题 8.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">个人的经济、军事不服从零和</td>
+<td style="text-align: left;"><strong>需重述（真空）</strong></td>
+<td style="text-align: left;">个体<strong>行动</strong>不被零和排除；个体<strong>份额</strong>仍 <span class="math inline">\(\sum s=1\)</span>；个体<strong>收益</strong>的正和来自源</td>
+<td style="text-align: left;">定理 2.2、命题 2.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">集体服从零和</td>
+<td style="text-align: left;"><strong>成立但为恒等式</strong></td>
+<td style="text-align: left;">连通舞台只有一本账；份额是剩余分配坐标；<span class="math inline">\(\sum\Delta s=0\)</span> 无预测力</td>
+<td style="text-align: left;">定理 2.1、定理 3.1、命题 3.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">需要人文社会、军事政治、经济的 Zero 理论</td>
+<td style="text-align: left;"><strong>成立，不需新公理</strong></td>
+<td style="text-align: left;">五件套迁移（§6）；对象换、形式不换</td>
+<td style="text-align: left;">§6；Zb087 是先例</td>
+</tr>
+<tr>
+<td style="text-align: left;">基础仍从 Zero 发展而来</td>
+<td style="text-align: left;"><strong>成立</strong></td>
+<td style="text-align: left;">承重件全部来自 Zb004/008/050/086/087 与 Zs001/004/008/011</td>
+<td style="text-align: left;">参考文献</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话</strong>：猜想的两半不是「个体 vs 集体」的对立，而是<strong>记号 vs 份额</strong>、<strong>真空约束 vs 恒等式</strong>、<strong>短时间 vs 长时间</strong>三组区分。个体与集体之间没有两种物理，只有两本账、两个时间窗口。</p>
+<hr />
+<h2 id="人文-zs-理论的接口五件套">§6 人文 Zs 理论的接口：五件套</h2>
+<p>把 Zero 的形式搬到人文/军事/政治，只需要五件，且没有一件是新公理：</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">件</th>
+<th style="text-align: left;">在 Zero 里的位置</th>
+<th style="text-align: left;">在人文/军事里读成</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>账数 <span class="math inline">\(c\)</span></strong></td>
+<td style="text-align: left;"><span class="math inline">\(\dim\ker B^{\mathsf T}=c\)</span>（定理 3.1）</td>
+<td style="text-align: left;">有几个独立账本（个人/家庭/国家）</td>
+<td style="text-align: left;">I（划分）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>边界 <span class="math inline">\(\Phi_{\partial S}\)</span></strong></td>
+<td style="text-align: left;">Zb086 定理 2.2、Zs001 定理 2.3</td>
+<td style="text-align: left;">关税、准入、封锁、边界重划</td>
+<td style="text-align: left;">I/C（边界取法）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>当量 <span class="math inline">\(\varepsilon\)</span></strong></td>
+<td style="text-align: left;">Zs004 定理 2（往返零增益 <span class="math inline">\(\iff\)</span> 当量单值）</td>
+<td style="text-align: left;">汇率、交换比、可兑换性</td>
+<td style="text-align: left;">F/I</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>记录 <span class="math inline">\(g\)</span></strong></td>
+<td style="text-align: left;">Zs001 定理 3.1（背靠 Zb074 命题 1.2）</td>
+<td style="text-align: left;">合法性、权利、身份、同盟</td>
+<td style="text-align: left;">F（写什么）／I（记录轴）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>选择 <span class="math inline">\(E\)</span></strong></td>
+<td style="text-align: left;">Zs011 定理 7.3（背靠 Zb044 定理 3.1）</td>
+<td style="text-align: left;">政治场、doctrine、路径依赖</td>
+<td style="text-align: left;">I/F</td>
+</tr>
+</tbody>
+</table>
+<p><strong>为什么不需要新公理.</strong> Zero 的公理只有两条（Zb001），对象是非负整数重数与局域补偿移动。人文对象不是新的公理对象：它们是<strong>舞台的选择（I）</strong>与<strong>读出面的记号（R）</strong>。Zb087 把天气接进同一形式（守恒数分层、边界通量定均值、零和振荡的偏斜）是同一操作的前例；本篇把社会接进来，用的仍是同一组承重件。</p>
+<p><strong>「有别于宇宙学」在哪里.</strong> 在<strong>对象与观测量（F）</strong>：宇宙学的舞台与观测量由物理给定，人文的舞台（谁算一个个体、谁算一个集体）与观测量（份额、记录、当量）是选择与观测。形式（账本、边界、当量、记录、选择）不变；这正是「基础仍从 Zero 来」的精确含义。</p>
+<hr />
+<h2 id="边界与记账">§7 边界与记账</h2>
+<ol type="1">
+<li><strong>具名条件（C）</strong>：块间耦合 <span class="math inline">\(\varepsilon\)</span>、边数 <span class="math inline">\(k_{ij}\)</span>、块大小 <span class="math inline">\(\lvert A_i\rvert\)</span>；分母（总人口/总注意力/世界总量）；当量；记录轴参数。</li>
+<li><strong>结构选择（I）</strong>：分量划分（谁算一个个体、谁算一个集体）；账本划分；舞台；读出选择；把思想放进读出账。</li>
+<li><strong>观测（F）</strong>：份额、总量、记录计数、CINC、军费、战争净利。</li>
+<li><strong>初值</strong>：各块总量 <span class="math inline">\(Q_i(0)\)</span>；它决定慢坐标的极限值，不改变 <span class="math inline">\(\sum s=1\)</span>。</li>
+<li><strong>锚</strong>：绝对量需锚，比值不需（Zb050 定理 1.2、定理 2.1）；本篇只用比值与份额。</li>
+<li><strong>开放（背靠 Zb087 定理 2.3）</strong>：具体社会系统的 <span class="math inline">\(\varepsilon\)</span> 与 <span class="math inline">\(\tau_{\rm inter}\)</span> 的测量；本篇只给 <span class="math inline">\(\lambda_1\propto\varepsilon\)</span> 的形式与数值核验。</li>
+<li><strong>开放（背靠 Zs001 定理 3.3）</strong>：哪些事件算「闭合写入」、哪些顶点被计数，是 I；容量上界是定理，映射不是。</li>
+<li><strong>不声称</strong>：不声称某个具体冲突可用本篇预测；不声称思想有守恒量；不声称个体的正和无来源；不声称「零和」是道德判断。</li>
+</ol>
+<hr />
+<h2 id="机器核验">§8 机器核验</h2>
+<p><code>src/zs012_individual_collective.py</code> → <code>data/zs012_individual_collective.json</code>：<strong>PASS 10/10</strong>。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">检查</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>S1_share_identity_exact</code></td>
+<td style="text-align: left;">500 组随机整数行动，<code>Fraction</code> 精确算 <span class="math inline">\(\sum\Delta s\)</span></td>
+<td style="text-align: left;">最大残差 <strong>0</strong>，排除行动 0 个</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>S2_share_surjective</code></td>
+<td style="text-align: left;">300 组目标份额，构造 <span class="math inline">\(x&#39;=s&#39;Q\)</span> 回代</td>
+<td style="text-align: left;">失败 0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>S3_integer_reachability</code></td>
+<td style="text-align: left;">300 组随机连通图与零和整数 <span class="math inline">\(\delta\)</span>，生成树上解 <span class="math inline">\(Bf=\delta\)</span></td>
+<td style="text-align: left;">失败 0（整数流精确实现）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>S4_component_accounts</code></td>
+<td style="text-align: left;">100 组随机图（<span class="math inline">\(c=1..4\)</span>），精确行秩</td>
+<td style="text-align: left;"><span class="math inline">\(\dim\ker B^{\mathsf T}=c\)</span> 失败 0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>S5_unit_relabel</code></td>
+<td style="text-align: left;">同一状态、只改 B 账单位</td>
+<td style="text-align: left;">账内比值不变（<span class="math inline">\(1.5\)</span>、<span class="math inline">\(0.8182\)</span>）；跨账份额 <span class="math inline">\(0.6\to0.3913\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>S6_spectral_gap</code></td>
+<td style="text-align: left;">4 块、<span class="math inline">\(\varepsilon\in[10^{-4},10^{-2}]\)</span></td>
+<td style="text-align: left;">斜率 <span class="math inline">\(0.9988\)</span>；相对偏差 <span class="math inline">\(0.62\varepsilon\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>S7_two_timescales</code></td>
+<td style="text-align: left;">两块 <span class="math inline">\(5+4\)</span>，<span class="math inline">\(\varepsilon=10^{-3}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\tau=1111.9\)</span>；<span class="math inline">\(10^{-3}\tau\)</span> 变化 <span class="math inline">\(0.1\%\)</span>，<span class="math inline">\(10\tau\)</span> 变化 <span class="math inline">\(99.995\%\)</span>；总量变化 <span class="math inline">\(\le4.6\times10^{-12}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>S8_cinc_milex</code></td>
+<td style="text-align: left;">NMC v7，1816–2022</td>
+<td style="text-align: left;">份额和 <span class="math inline">\([1.0000,1.0747]\)</span>，1950+ 偏差 <span class="math inline">\(\le1.64\%\)</span>；军费 <span class="math inline">\(\times26888\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>S9_war_net</code></td>
+<td style="text-align: left;">两战 18 国净利</td>
+<td style="text-align: left;">合计 <span class="math inline">\(-8.92\)</span>，3 国为正</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>S10_symbolic_independent</code></td>
+<td style="text-align: left;">sympy 精确代数独立复核：份额恒等、块常数二次型、零空间维数</td>
+<td style="text-align: left;">三项全过</td>
+</tr>
+</tbody>
+</table>
+<p>图 <code>figures/zs012_two_axes.png</code>：左，份额和（蓝，左轴）与全球军费（红，对数右轴）——份额平、总量涨；右，<span class="math inline">\(\lambda_1\)</span> 与 <span class="math inline">\(\varepsilon\lambda_1^{\rm blk}\)</span> 的双对数重合。</p>
+<hr />
+<h2 id="参考文献">参考文献</h2>
+<ul>
+<li>Zb003：四层与读出面（定义 1.1）、四条判读纪律（纪律 1.2）</li>
+<li>Zb004：守恒泛函一维（定理 4.2）</li>
+<li>Zb008：零和只固定余维 1（定理 2.1）、传输秩（定理 3.1）、整数可达（定理 3.2）</li>
+<li>Zb044：两个选择可交换的判据（定理 3.1）</li>
+<li>Zb050：比值分栏（定理 1.2）、锚的幂次分解（定理 2.1）</li>
+<li>Zb074：记录只增（命题 1.2）、端口（定义 5.1）、可区分输入数（命题 5.6）</li>
+<li>Zb084：归属（定理 2.2）、入档门（命题 4.3）</li>
+<li>Zb085：端口带宽（命题 2.2）、并行输入（推论 2.3）、计数只增（命题 4.1）、可分辨封顶（命题 4.2）</li>
+<li>Zb086：边界通量律（定理 2.2）、分栏（推论 2.3）</li>
+<li>Zb087：一层一维（命题 2.1）、两层两维（命题 2.2）、弱连接谱隙（定理 2.3）</li>
+<li>Zb098：身份三档（命题 8.2）；「人」与「思想／意识」不是库内对象</li>
+<li>Zs001：三本账（§1.2）、物质零和判据（定理 2.3）、记录只增（定理 3.1）、新可分辨性出口（定理 4.4）</li>
+<li>Zs004：层间通量（定理 1）、当量单值（定理 2）、纯交换保总量（定理 3）、正和档位（推论 5）</li>
+<li>Zs008：账数由连通分量定（定理 1）、三本账（定义 2）</li>
+<li>Zs011：份额零和（定理 2.1）、总量正和≠分配正和（推论 2.2）、边界捕获（定理 5.1）、路径依赖（定理 7.3）</li>
+</ul>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zs012,
+  title  = {个体与集体：零和属于份额账与慢时间极限},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zs012},
+  url    = {https://sdoygb.github.io/Zero/Zs012/}
+}</pre></div><div class="nav"><a href="../Zs011/">← Zs011</a><span></span></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

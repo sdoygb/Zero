@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zd048 · Tc 计算与实测差异的根源：相身份、AD 与 ME、第一批重算</title>
+<meta name="description" content="Tc 计算与实测差异的根源：相身份、AD 与 ME、第一批重算">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zd048 · Tc 计算与实测差异的根源：相身份、AD 与 ME、第一批重算</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（核查篇）</td></tr><tr><th>前置</th><td>Zd046（端到端跑）、Zd047（3DSC 前瞻）、Zb072 §11（$T_c$）、Zb037（能隙方程）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zd048_tc_gap.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zd048_tc_gap.json`；ME 表由脚本读取</div></details></td></tr><tr><th>登记日期</th><td>2026-12-04</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>第一批（74 对 JARVIS 实测）里，计算与实测差得大的对分三类根源：</p>
+<ol type="1">
+<li><strong>公式</strong>：AD 拟合在强耦合端失效。<span class="math inline">\(\mathrm{Nb_3Sn}\)</span> 的 AD 给 <span class="math inline">\(4.96\ \mathrm K\)</span>、精确 ME 给 <span class="math inline">\(16.58\ \mathrm K\)</span>（实测 <span class="math inline">\(17.87\)</span>）；<span class="math inline">\(\mathrm{B_2Mg}\)</span> 是 <span class="math inline">\(29.00\to34.39\)</span>（实测 <span class="math inline">\(38.55\)</span>）；<span class="math inline">\(\mathrm{NNb}\)</span> 是 <span class="math inline">\(7.47\to24.68\)</span>（实测 <span class="math inline">\(15.0\)</span>）。ME/AD 的比在 <span class="math inline">\(\lambda&gt;1.5\)</span> 可到 <span class="math inline">\(3.3\)</span>。<strong>AD 是近似，ME 是同一 <span class="math inline">\(\alpha^2F\)</span> 的线性化 Eliashberg 解</strong>；强耦合端用 AD 是低估的主因。</li>
+<li><strong>相身份</strong>：同式不同相。<span class="math inline">\(\mathrm{OTi}\)</span> 的 JARVIS 结构是 <span class="math inline">\(Pm\bar3m\)</span>（立方），3DSC 是 <span class="math inline">\(P\bar62m\)</span>（六方）；算 <span class="math inline">\(13.95\)</span>、实测 <span class="math inline">\(0.71\)</span>。<span class="math inline">\(\mathrm{BMo}\)</span> 是 <span class="math inline">\(Cmcm\)</span> vs <span class="math inline">\(I4_1/amd\)</span>；算 <span class="math inline">\(7.40\)</span>、实测 <span class="math inline">\(0.50\)</span>。这类对的「差异」不是 <span class="math inline">\(T_c\)</span> 公式的误差，是两边不是同一相。</li>
+<li><strong>输入 <span class="math inline">\(\lambda\)</span></strong>：相身份对得上的对里仍有大偏差——<span class="math inline">\(\mathrm{RhV_3}\)</span>（<span class="math inline">\(3.61\)</span> vs <span class="math inline">\(0.38\)</span>）、<span class="math inline">\(\mathrm{AlOs}\)</span>（<span class="math inline">\(3.64\)</span> vs <span class="math inline">\(0.39\)</span>）、<span class="math inline">\(\mathrm{Cr_3Ir}\)</span>（<span class="math inline">\(18.6\)</span> vs <span class="math inline">\(0.17\)</span>，unstable）、<span class="math inline">\(\mathrm{MoNiP}\)</span>（<span class="math inline">\(0.77\)</span> vs <span class="math inline">\(15.5\)</span>）、<span class="math inline">\(\mathrm{CNb_2}\)</span>（<span class="math inline">\(0.76\)</span> vs <span class="math inline">\(9.1\)</span>）。它们的 <span class="math inline">\(\lambda/\omega_{\log}\)</span> 与实测不相容；ME 表里 <span class="math inline">\(350/1058\)</span> 条因 <span class="math inline">\(\alpha^2F\)</span> 矩不一致被跳过，是同一类输入问题的信号。</li>
+</ol>
+<p><strong>第一批重算</strong>（相身份通过 ＋ ME 覆盖，<span class="math inline">\(n=28\)</span>）：中位比 <span class="math inline">\(1.472\)</span>、<span class="math inline">\([0.5,2]\)</span> 占 <span class="math inline">\(0.607\)</span>；同一子集的 AD 是 <span class="math inline">\(1.135\)</span>／<span class="math inline">\(0.536\)</span>。ME 把强耦合端的 <span class="math inline">\(\mathrm{Nb_3Sn}\)</span>、<span class="math inline">\(\mathrm{B_2Mg}\)</span> 拉回带内，top-50 的实测命中从 <span class="math inline">\(5/8\)</span> 到 <span class="math inline">\(6/8\)</span>（<span class="math inline">\(\mathrm{B_2Mg}\)</span>、<span class="math inline">\(\mathrm{NNb}\)</span>、<span class="math inline">\(\mathrm{SiV_3}\)</span>、<span class="math inline">\(\mathrm{Nb_3Sn}\)</span>、<span class="math inline">\(\mathrm{CNb}\)</span>、<span class="math inline">\(\mathrm{CTa}\)</span>）。</p>
+<p><strong>一条判定</strong>：<span class="math inline">\([0.5,2]\)</span> 的 <span class="math inline">\(0.607\)</span> 离「准」还差一截；剩下的 <span class="math inline">\(39.3\%\)</span> 不是 Tc 公式能修的，是相身份的行级配对与 <span class="math inline">\(\lambda\)</span> 输入校验。<strong>第一批先不扩</strong>；下一轮做行级相匹配与 <span class="math inline">\(\lambda\)</span> 的矩／软模校验，再重算。</p>
+<hr />
+<h2 id="三类根源">§1 三类根源</h2>
+<h3 id="公式ad-在强耦合端失效">1.1 公式：AD 在强耦合端失效</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">材料</th>
+<th style="text-align: right;"><span class="math inline">\(\lambda\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\omega_{\log}\)</span> (K)</th>
+<th style="text-align: right;">AD (K)</th>
+<th style="text-align: right;">ME (K)</th>
+<th style="text-align: right;">实测 (K)</th>
+<th style="text-align: right;">ME/AD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{Nb_3Sn}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.89\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(34.7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.96\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16.58\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(17.87\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.35\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{NNb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.38\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(62.2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7.47\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(24.68\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(15.00\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.31\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{B_2Mg}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.70\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(846\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(29.00\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(34.39\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(38.55\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.19\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{SiV_3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.98\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(239\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16.59\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(19.26\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16.84\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.16\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><em>证明.</em> AD 与 ME 都是同一 <span class="math inline">\(\alpha^2F\)</span> 的线性化方程解；AD 是 <span class="math inline">\(f_1f_2\)</span> 拟合，ME 是 Matsubara 解（ME 表，<span class="math inline">\(N=150\)</span>，<span class="math inline">\(\mu^*=0.10\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（两条）.</strong></p>
+<ol type="1">
+<li><strong>强耦合端的差距是 <span class="math inline">\(3\)</span> 倍级</strong>：<span class="math inline">\(\mathrm{Nb_3Sn}\)</span> 的 AD <span class="math inline">\(4.96\)</span>、ME <span class="math inline">\(16.58\)</span>，实测 <span class="math inline">\(17.87\)</span>；用 ME 后比值 <span class="math inline">\(0.93\)</span>，进 <span class="math inline">\([0.5,2]\)</span>。AD 的 <span class="math inline">\(f_1\)</span> 在 <span class="math inline">\(\lambda\gg1\)</span> 只给 <span class="math inline">\(\sqrt{\lambda}\)</span> 的饱和，ME 还含更高阶的 <span class="math inline">\(\lambda\)</span> 项。</li>
+<li><strong>ME 也会过</strong>：<span class="math inline">\(\mathrm{NNb}\)</span> 的 ME <span class="math inline">\(24.68\)</span> vs 实测 <span class="math inline">\(15.0\)</span>（比 <span class="math inline">\(1.65\)</span>）；<span class="math inline">\(\mathrm{V}\)</span> 的 ME <span class="math inline">\(19.48\)</span> vs <span class="math inline">\(5.24\)</span>（比 <span class="math inline">\(3.72\)</span>）。ME 是「给定 <span class="math inline">\(\alpha^2F\)</span> 的精确解」，输入 <span class="math inline">\(\lambda\)</span> 偏大时它照实放大；过与欠都要回到输入。</li>
+</ol>
+<h3 id="相身份同式不同相">1.2 相身份：同式不同相</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">材料</th>
+<th style="text-align: left;">JARVIS 空间群</th>
+<th style="text-align: left;">3DSC 空间群</th>
+<th style="text-align: right;">算 ME (K)</th>
+<th style="text-align: right;">实测 (K)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{OTi}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(Pm\bar3m\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(P\bar62m\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(13.95\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.71\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{BMo}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(Cmcm\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(I4_1/amd\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7.40\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.50\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{C_1Ta_1}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(P\bar6m2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(Fm\bar3m\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16.33\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10.16\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{LaN}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(P\bar6m2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(P6_3mc\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.00\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.18\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（三条）.</strong></p>
+<ol type="1">
+<li><strong><span class="math inline">\(V/N_{\rm atom}\)</span> 不够</strong>：<span class="math inline">\(\mathrm{OTi}\)</span> 的 <span class="math inline">\(V/N\)</span> 比 <span class="math inline">\(1.05\)</span>、<span class="math inline">\(\mathrm{BMo}\)</span> 是 <span class="math inline">\(0.97\)</span>，都在 <span class="math inline">\(5\%\)</span> 内；空间群不同。相身份要空间群，不要只比体积。</li>
+<li><strong>配对要行级</strong>：3DSC 同一式有多条（不同空间群、不同 <span class="math inline">\(T_c\)</span>）；本篇取式的最常见空间群，会造出假的不匹配（<span class="math inline">\(\mathrm{Al}\)</span>、<span class="math inline">\(\mathrm{BZr}\)</span>、<span class="math inline">\(\mathrm{Ta}\)</span>、<span class="math inline">\(\mathrm{Nb}\)</span> 的「mismatch」是符号/多形体造成）。行级配对是下一步。</li>
+<li><strong><span class="math inline">\(\mathrm{C_1Ta_1}\)</span> 是「算对但相不同」</strong>：JARVIS 是六方 <span class="math inline">\(P\bar6m2\)</span>、3DSC 是立方 <span class="math inline">\(Fm\bar3m\)</span>；ME 的 <span class="math inline">\(16.33\)</span> 与实测 <span class="math inline">\(10.16\)</span> 碰巧在带内，但两边的相不同，这个「对」不作公式的证据。</li>
+</ol>
+<h3 id="输入-lambda相内的大偏差">1.3 输入 <span class="math inline">\(\lambda\)</span>：相内的大偏差</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">材料</th>
+<th style="text-align: right;"><span class="math inline">\(\lambda\)</span></th>
+<th style="text-align: right;">ME (K)</th>
+<th style="text-align: right;">实测 (K)</th>
+<th style="text-align: right;">比</th>
+<th style="text-align: left;">stability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{Cr_3Ir}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.53\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(18.62\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.17\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(110.8\)</span></td>
+<td style="text-align: left;">unstable</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{RhV_3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.47\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.61\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.38\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.50\)</span></td>
+<td style="text-align: left;">stable</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{AlOs}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.55\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.64\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.39\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.33\)</span></td>
+<td style="text-align: left;">stable</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{MoNiP}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.35\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.77\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(15.50\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.05\)</span></td>
+<td style="text-align: left;">stable</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{CNb_2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.34\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.76\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.08\)</span></td>
+<td style="text-align: left;">stable</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{Sc}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.38\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.98\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.12\)</span></td>
+<td style="text-align: left;">stable</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（三条）.</strong></p>
+<ol type="1">
+<li><strong>上偏（算高、实测近零）</strong>：<span class="math inline">\(\mathrm{RhV_3}\)</span>、<span class="math inline">\(\mathrm{AlOs}\)</span>、<span class="math inline">\(\mathrm{Cr_3Ir}\)</span> 的 <span class="math inline">\(\lambda=0.47\)</span>–<span class="math inline">\(1.53\)</span>，ME 给 <span class="math inline">\(3.6\)</span>–<span class="math inline">\(18.6\)</span>，实测 <span class="math inline">\(0.17\)</span>–<span class="math inline">\(0.39\)</span>。<span class="math inline">\(\mathrm{Cr_3Ir}\)</span> 被标 unstable；<span class="math inline">\(\mathrm{RhV_3}\)</span>、<span class="math inline">\(\mathrm{AlOs}\)</span> 标 stable，但 <span class="math inline">\(\lambda\)</span> 与实测不相容——<span class="math inline">\(\alpha^2F\)</span> 可能含软模或属于另一相。</li>
+<li><strong>下偏（算低、实测高）</strong>：<span class="math inline">\(\mathrm{MoNiP}\)</span>（<span class="math inline">\(\lambda=0.35\)</span>、实测 <span class="math inline">\(15.5\)</span>）、<span class="math inline">\(\mathrm{CNb_2}\)</span>（<span class="math inline">\(0.34\)</span>、<span class="math inline">\(9.1\)</span>）、<span class="math inline">\(\mathrm{Sc}\)</span>（<span class="math inline">\(0.38\)</span>、<span class="math inline">\(8.2\)</span>）。实测 <span class="math inline">\(T_c\)</span> 要 <span class="math inline">\(\lambda\sim1\)</span>，<span class="math inline">\(0.35\)</span> 的 <span class="math inline">\(\lambda\)</span> 给 <span class="math inline">\(0.77\)</span>；输入 <span class="math inline">\(\lambda\)</span> 与实测不相容。</li>
+<li><strong>矩不一致是信号</strong>：ME 表的 <span class="math inline">\(1058\)</span> 条里 <span class="math inline">\(350\)</span> 条因 <span class="math inline">\(\alpha^2F\)</span> 的矩与表值不一致被跳过（<code>moments_mismatch</code>）。这些材料的 <span class="math inline">\(\lambda/\omega_{\log}\)</span> 与 <span class="math inline">\(\alpha^2F\)</span> 不同源，AD/ME 都不可靠。</li>
+</ol>
+<hr />
+<h2 id="第一批重算">§2 第一批重算</h2>
+<p><strong>口径</strong>：74 对；JARVIS 结构用 spglib（symprec <span class="math inline">\(0.01\)</span>）取空间群；3DSC 取式的最常见空间群；ME 取 ME 表的 <code>Tc_full</code>；AD 取 <code>Tc_db</code>；比 = 算/实测。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">子集</th>
+<th style="text-align: right;"><span class="math inline">\(n\)</span></th>
+<th style="text-align: right;">中位比</th>
+<th style="text-align: right;"><span class="math inline">\([0.5,2]\)</span></th>
+<th style="text-align: left;">同一子集 AD 中位／<span class="math inline">\([0.5,2]\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">全部（ME 覆盖）</td>
+<td style="text-align: right;"><span class="math inline">\(47\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.603\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.574\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.135\)</span>／<span class="math inline">\(0.500\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">相身份通过</td>
+<td style="text-align: right;"><span class="math inline">\(28\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.472\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.607\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.135\)</span>／<span class="math inline">\(0.536\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">相身份通过＋ME</td>
+<td style="text-align: right;"><span class="math inline">\(28\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.472\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.607\)</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>top-<span class="math inline">\(k\)</span>（ME 覆盖的 672 条按 <code>Tc_full</code> 排）</strong>：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(k\)</span></th>
+<th style="text-align: right;">命中</th>
+<th style="text-align: left;">式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{B_2Mg}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{B_2Mg}\)</span>、<span class="math inline">\(\mathrm{NNb}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(50\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{B_2Mg}\)</span>、<span class="math inline">\(\mathrm{NNb}\)</span>、<span class="math inline">\(\mathrm{SiV_3}\)</span>、<span class="math inline">\(\mathrm{Nb_3Sn}\)</span>、<span class="math inline">\(\mathrm{CNb}\)</span>、<span class="math inline">\(\mathrm{CTa}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（三条）.</strong></p>
+<ol type="1">
+<li><strong>ME 把强耦合拉回带内</strong>：<span class="math inline">\(\mathrm{Nb_3Sn}\)</span> 的 AD 比 <span class="math inline">\(0.354\)</span>、ME 比 <span class="math inline">\(0.927\)</span>；<span class="math inline">\(\mathrm{NNb}\)</span> 是 <span class="math inline">\(0.80\to1.65\)</span>；<span class="math inline">\(\mathrm{SiV_3}\)</span> 是 <span class="math inline">\(0.99\to1.14\)</span>。<span class="math inline">\([0.5,2]\)</span> 从 <span class="math inline">\(0.536\)</span> 到 <span class="math inline">\(0.607\)</span>。</li>
+<li><strong>top-50 的实测命中从 <span class="math inline">\(5/8\)</span> 到 <span class="math inline">\(6/8\)</span></strong>：<span class="math inline">\(\mathrm{Nb_3Sn}\)</span> 从 rank <span class="math inline">\(190\)</span> 升到 <span class="math inline">\(33\)</span>；<span class="math inline">\(\mathrm{CNb}\)</span> 从 <span class="math inline">\(40\)</span> 到 <span class="math inline">\(35\)</span>、<span class="math inline">\(\mathrm{CTa}\)</span> 从 <span class="math inline">\(44\)</span> 到 <span class="math inline">\(36\)</span>；<span class="math inline">\(\mathrm{NNb}\)</span> 从 <span class="math inline">\(48\)</span> 到 <span class="math inline">\(13\)</span>。</li>
+<li><strong>剩余 <span class="math inline">\(39.3\%\)</span> 不是公式</strong>：<span class="math inline">\(\mathrm{RhV_3}\)</span>、<span class="math inline">\(\mathrm{AlOs}\)</span>、<span class="math inline">\(\mathrm{Cr_3Ir}\)</span> 的 ME 比是 <span class="math inline">\(9.5\)</span>、<span class="math inline">\(9.3\)</span>、<span class="math inline">\(110.8\)</span>，<span class="math inline">\(\mathrm{MoNiP}\)</span>、<span class="math inline">\(\mathrm{CNb_2}\)</span>、<span class="math inline">\(\mathrm{Sc}\)</span> 是 <span class="math inline">\(0.05\)</span>、<span class="math inline">\(0.08\)</span>、<span class="math inline">\(0.12\)</span>；这些对的 <span class="math inline">\(\lambda\)</span> 与实测不相容，公式换 ME 也修不了。</li>
+</ol>
+<hr />
+<h2 id="判定">§3 判定</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">问题</th>
+<th style="text-align: left;">答案</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">强耦合低估的主因？</td>
+<td style="text-align: left;">AD 拟合；ME 是同一 <span class="math inline">\(\alpha^2F\)</span> 的精确解</td>
+<td style="text-align: left;">定理（模型内）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{Nb_3Sn}\)</span> 的 <span class="math inline">\(4.96\to17.87\)</span> 修了吗？</td>
+<td style="text-align: left;">ME 给 <span class="math inline">\(16.58\)</span>（比 <span class="math inline">\(0.93\)</span>）</td>
+<td style="text-align: left;">数值</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{B_2Mg}\)</span> 的 <span class="math inline">\(29.0\to38.55\)</span> 修了吗？</td>
+<td style="text-align: left;">ME 给 <span class="math inline">\(34.39\)</span>（比 <span class="math inline">\(0.89\)</span>）</td>
+<td style="text-align: left;">数值</td>
+</tr>
+<tr>
+<td style="text-align: left;">假阳性的主因？</td>
+<td style="text-align: left;">相身份（<span class="math inline">\(\mathrm{OTi}\)</span>、<span class="math inline">\(\mathrm{BMo}\)</span>）＋<span class="math inline">\(\lambda\)</span> 输入（<span class="math inline">\(\mathrm{RhV_3}\)</span>、<span class="math inline">\(\mathrm{AlOs}\)</span>、<span class="math inline">\(\mathrm{Cr_3Ir}\)</span>）</td>
+<td style="text-align: left;">判定</td>
+</tr>
+<tr>
+<td style="text-align: left;">第一批「准」了吗？</td>
+<td style="text-align: left;"><span class="math inline">\([0.5,2]\)</span> 占 <span class="math inline">\(0.607\)</span>；离 <span class="math inline">\(0.7\)</span> 差 <span class="math inline">\(0.093\)</span></td>
+<td style="text-align: left;">判定</td>
+</tr>
+<tr>
+<td style="text-align: left;">下一批能开吗？</td>
+<td style="text-align: left;">先修行级相身份与 <span class="math inline">\(\lambda\)</span> 校验；第一批重算到 <span class="math inline">\([0.5,2]\ge0.7\)</span> 再扩</td>
+<td style="text-align: left;">判定</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定</strong>：差异的<strong>理论根源</strong>有三条——AD 的强耦合近似、相身份（同式不同相）、<span class="math inline">\(\lambda\)</span> 输入与 <span class="math inline">\(\alpha^2F\)</span> 不同源。<strong>理论闭合</strong>也对应三条：强耦合用 ME；相用 spglib 空间群（行级）；<span class="math inline">\(\lambda\)</span> 用 <span class="math inline">\(\alpha^2F\)</span> 矩／软模校验。第一批的 ME＋相身份把 <span class="math inline">\([0.5,2]\)</span> 从 <span class="math inline">\(0.500\)</span> 推到 <span class="math inline">\(0.607\)</span>，<span class="math inline">\(\mathrm{Nb_3Sn}\)</span>、<span class="math inline">\(\mathrm{B_2Mg}\)</span> 进带；但 <span class="math inline">\(0.607\)</span> 还没到「准」，<strong>其他批次先不算</strong>。</p>
+<hr />
+<h2 id="边界">§4 边界</h2>
+<ol type="1">
+<li><strong>74 对是 JARVIS 的</strong>：MP 的 <span class="math inline">\(7608\)</span> 条没有实测对；第一批的结论不直接外推到 MP。</li>
+<li><strong>3DSC 空间群是式级最常见值</strong>：同一式多相会造出假 mismatch（<span class="math inline">\(\mathrm{Al}\)</span>、<span class="math inline">\(\mathrm{BZr}\)</span>、<span class="math inline">\(\mathrm{Ta}\)</span>、<span class="math inline">\(\mathrm{Nb}\)</span>）；行级配对是下一轮。</li>
+<li><strong>spglib 的 symprec <span class="math inline">\(0.01\)</span></strong>：改 symprec 会动空间群判定；对高对称结构稳，对畸变结构敏感。</li>
+<li><strong>ME 覆盖 <span class="math inline">\(47/74\)</span></strong>：<code>moments_mismatch</code> 的 <span class="math inline">\(350\)</span> 条没有 ME；这些对的 AD 比不可靠，不作公式证据。</li>
+<li><strong>AD 与 ME 的 <span class="math inline">\(\mu^*\)</span></strong>：两者都取 <span class="math inline">\(0.10\)</span>；ME 的 <span class="math inline">\(N=150\)</span>；换 <span class="math inline">\(\mu^*\)</span> 或 <span class="math inline">\(N\)</span> 会动数值，不动「强耦合端 AD 低估」的方向。</li>
+<li><strong>相内偏差的 <span class="math inline">\(\lambda\)</span></strong>：<span class="math inline">\(\mathrm{RhV_3}\)</span>、<span class="math inline">\(\mathrm{AlOs}\)</span> 的 <span class="math inline">\(\alpha^2F\)</span> 可能含软模；本篇只报「<span class="math inline">\(\lambda\)</span> 与实测不相容」，软模判据是下一轮。</li>
+</ol>
+<hr />
+<h2 id="复跑">复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zd048_tc_gap.py</span></code></pre></div>
+<p><strong>核对数</strong>：74 对；ME 覆盖 <span class="math inline">\(47\)</span>；相身份通过 <span class="math inline">\(28\)</span>；ME 中位 <span class="math inline">\(1.472\)</span>、<span class="math inline">\([0.5,2]\)</span> <span class="math inline">\(0.607\)</span>；AD 同一子集 <span class="math inline">\(1.135\)</span>／<span class="math inline">\(0.536\)</span>；<span class="math inline">\(\mathrm{Nb_3Sn}\)</span> AD <span class="math inline">\(4.96\)</span>→ME <span class="math inline">\(16.58\)</span>（实测 <span class="math inline">\(17.87\)</span>）；<span class="math inline">\(\mathrm{B_2Mg}\)</span> <span class="math inline">\(29.00\)</span>→<span class="math inline">\(34.39\)</span>（<span class="math inline">\(38.55\)</span>）。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">§1.1 表</td>
+<td style="text-align: left;">AD vs ME 的强耦合差</td>
+<td style="text-align: left;">数值（同一 <span class="math inline">\(\alpha^2F\)</span>）</td>
+<td style="text-align: left;">ME 表、脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§1.2 表</td>
+<td style="text-align: left;">相身份（空间群）</td>
+<td style="text-align: left;">数据＋判定</td>
+<td style="text-align: left;">spglib、脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§1.3 表</td>
+<td style="text-align: left;"><span class="math inline">\(\lambda\)</span> 输入的上下偏</td>
+<td style="text-align: left;">数据＋判定</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§2 表</td>
+<td style="text-align: left;">第一批重算</td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3 表</td>
+<td style="text-align: left;">根源与闭合</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§1–§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4 边界</td>
+<td style="text-align: left;">六条</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zd048,
+  title  = {Tc 计算与实测差异的根源：相身份、AD 与 ME、第一批重算},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zd048},
+  url    = {https://sdoygb.github.io/Zero/Zd048/}
+}</pre></div><div class="nav"><a href="../Zd047/">← Zd047</a><a href="../Zd049/">Zd049 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

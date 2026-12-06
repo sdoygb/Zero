@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zd051 · 三维拓扑界面网络：局部厚度、环秩与通量指纹</title>
+<meta name="description" content="三维拓扑界面网络：局部厚度、环秩与通量指纹">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zd051 · 三维拓扑界面网络：局部厚度、环秩与通量指纹</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zd016（网络保留）、Zd028（超晶格几何）、Zd029（界面链与 Ag/GO）、Zd031（$\lambda$ 的收敛定义与 $M_{\rm eff}$）、Zd043（制备窗口）、Zb004（整数流）、Zb026（通量量子化）、Zb037（$h/2e$）、Zb072 §11（$T_c$）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zd051_3d_network.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>2 项</summary><div>`ZeroGPU/results/zd051_3d_network.json`、`ZeroGPU/results/fig_zd051.png`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-05</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>把 A／B 平面超晶格换成<strong>两相都三维连通</strong>的双连续网络（gyroid、柱阵、骨架涂层）。三组结果：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{几何}:\quad f=1\iff \text{相 B 的局部厚度}\le2\xi\quad(\text{与网络拓扑无关});\\
+&amp;\textbf{界面}:\quad (S/V)_{\rm gyroid}=3.09/a,\qquad (S/V)_{\rm planar}=1/d_B;\\
+&amp;\textbf{拓扑}:\quad \beta_1=|E|-|V|+1,\qquad \Delta B=\Phi_0/|A_{\rm vec}| .
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>三条结论</strong>：</p>
+<ol type="1">
+<li><strong>几何窗口不变</strong>：<span class="math inline">\(f=1\)</span> 是局部判据。平面对称叠层给周期上界 <span class="math inline">\(a\le4\xi\)</span>，gyroid 给 <span class="math inline">\(a\le4.03\xi\)</span>——三维化不放松 <span class="math inline">\(d\le2\xi\)</span>（Zd028）。</li>
+<li><strong>界面面积是信号量，不是 <span class="math inline">\(\lambda\)</span></strong>：同周期下 gyroid 的界面面积是平面的 <span class="math inline">\(1.55\)</span> 倍；但 <span class="math inline">\(\lambda\)</span> 按每电子计，<span class="math inline">\(f=1\)</span> 时饱和，<span class="math inline">\(S/V\)</span> 不进 <span class="math inline">\(\lambda\)</span>。每电子的强耦合模数 <span class="math inline">\(M_{\rm eff}\)</span> 是结构选择（I）（Zd031 命题 4.1）。</li>
+<li><strong>拓扑给新的可测量</strong>：环秩每原胞 <span class="math inline">\(\beta_1\)</span>＝sc <span class="math inline">\(3\)</span>／bcc <span class="math inline">\(7\)</span>／fcc <span class="math inline">\(21\)</span>／金刚石 <span class="math inline">\(9\)</span>；通量量子数落在 <span class="math inline">\(\mathbb Z^{\beta_1}\)</span>（Zb026 定理 1.2）；平面连续膜 <span class="math inline">\(\beta_1=0\)</span>。Little–Parks 场周期 <span class="math inline">\(\Delta B=\Phi_0/|A_{\rm vec}|\)</span>：金刚石骨架 <span class="math inline">\(a=100\ \mathrm{nm}\)</span> 给 <span class="math inline">\(0.478\ \mathrm T\)</span>、<span class="math inline">\(a=300\ \mathrm{nm}\)</span> 给 <span class="math inline">\(0.053\ \mathrm T\)</span>。</li>
+</ol>
+<p><strong>一条判定</strong>：三维拓扑化改的是<strong>可测性、可制备性与拓扑指纹</strong>，不是 <span class="math inline">\(T_c\)</span> 与 <span class="math inline">\(\lambda\)</span> 的上限。它把第一关（<span class="math inline">\(20\)</span>–<span class="math inline">\(50\ \mathrm K\)</span>，<span class="math inline">\(2\xi=25\)</span>–<span class="math inline">\(73\ \mathrm{nm}\)</span>）放到现有工艺（去合金 <span class="math inline">\(5\)</span>–<span class="math inline">\(50\ \mathrm{nm}\)</span>、嵌段共聚 <span class="math inline">\(10\)</span>–<span class="math inline">\(50\ \mathrm{nm}\)</span>、ALD <span class="math inline">\(1\)</span>–<span class="math inline">\(10\ \mathrm{nm}\)</span>）的尺度上；增强倍数仍由 <span class="math inline">\(M_{\rm eff}\)</span>（I）与界面成相（Zd016／Zd043）定。</p>
+<hr />
+<h2 id="几何局部厚度判据">§1 几何：局部厚度判据</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（增强鞘与体积分数）.</strong> 相 B 的每一点 <span class="math inline">\(x\)</span> 到界面 <span class="math inline">\(\Sigma\)</span> 的距离记为 <span class="math inline">\(d(x)\)</span>。增强鞘 <span class="math inline">\(S_\xi:=\{x\in B:\ d(x)\le\xi\}\)</span>， <span class="math display">\[f:=\frac{\operatorname{Vol}S_\xi}{\operatorname{Vol}B},\qquad \xi=\frac{\hbar v_F}{\pi\Delta}.\]</span> <span class="math inline">\(\xi\)</span> 取 Zd028 定义 1.1（BCS 干净极限）。</p>
+</blockquote>
+<blockquote>
+<p id="prop-1-1"><strong>命题 1.1（局部厚度判据）.</strong> <span class="math inline">\(f=1\iff\max_{x\in B}d(x)\le\xi\)</span>。等价地，相 B 的局部厚度（<span class="math inline">\(2\max d\)</span>）<span class="math inline">\(\le2\xi\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(f=1\)</span> 即 <span class="math inline">\(B\subseteq S_\xi\)</span>，逐点展开定义 1.1。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 判据只用 <span class="math inline">\(B\)</span> 内部到界面的距离，不用 <span class="math inline">\(S/V\)</span>、不用环秩——<strong>拓扑不进入 <span class="math inline">\(f\)</span></strong>。三维化改变的是”局部厚度怎么分布”，不是”多大厚度算薄”。</p>
+<blockquote>
+<p id="prop-1-2"><strong>命题 1.2（平面是特例）.</strong> 对称 A／B 超晶格（层厚 <span class="math inline">\(d_A=d_B=d\)</span>，周期 <span class="math inline">\(a=2d\)</span>）：<span class="math inline">\(f=\min(1,2\xi/d)\)</span>，<span class="math inline">\(S/V=1/d\)</span>。不对称层厚（<span class="math inline">\(d_A\ne d_B\)</span>）：<span class="math inline">\(f=\min(1,2\xi/d_B)\)</span>，<span class="math inline">\(S/V=2/(d_A+d_B)\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 每层两侧各有一层厚 <span class="math inline">\(\xi\)</span> 的鞘；<span class="math inline">\(d_B\ge2\xi\)</span> 时鞘占 <span class="math inline">\(2\xi/d_B\)</span>，否则占满。界面数每周期 <span class="math inline">\(2\)</span>，面积除以周期体积。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-1-3"><strong>命题 1.3（涂层的厚度上界）.</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">几何</th>
+<th style="text-align: left;"><span class="math inline">\(f=1\)</span> 的条件</th>
+<th style="text-align: center;">界面数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">平面膜（两侧都是 A）</td>
+<td style="text-align: left;"><span class="math inline">\(t\le2\xi\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">实心柱／实心骨架</td>
+<td style="text-align: left;"><span class="math inline">\(D\le2\xi\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span>（柱面）</td>
+</tr>
+<tr>
+<td style="text-align: left;">单面涂层（一侧 A、一侧真空／封装）</td>
+<td style="text-align: left;"><span class="math inline">\(t\le\xi\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">双面涂层／夹心</td>
+<td style="text-align: left;"><span class="math inline">\(t\le2\xi\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><em>证明.</em> 单面涂层里，涂层内一点到界面的最大距离就是涂层厚度 <span class="math inline">\(t\)</span>；双面涂层是 <span class="math inline">\(t/2\)</span>；实心柱是半径 <span class="math inline">\(D/2\)</span>。代入命题 1.1。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 单面涂层比平面膜苛刻一倍（<span class="math inline">\(\xi\)</span> 对 <span class="math inline">\(2\xi\)</span>）。三维骨架要拿回这一倍，得让涂层两侧都有 A：同轴包覆、或骨架两面都镀。</p>
+<h3 id="gyroid-的数">§1.1 gyroid 的数</h3>
+<p>水平集 <span class="math inline">\(\sin x\cos y+\sin y\cos z+\sin z\cos x=0\)</span>（周期 <span class="math inline">\(a=2\pi\)</span>），<span class="math inline">\(160^3\)</span> 网格，距离变换：</p>
+<p><span class="math display">\[
+(S/V)_{\rm gyroid}=3.09/a,\qquad \varphi_B=0.500,\qquad \max d=0.248a,\qquad \text{厚度}=0.496a .
+\tag{1.1}
+\]</span></p>
+<p>面积与解析值 <span class="math inline">\(3.09a^2\)</span> 每胞一致到 <span class="math inline">\(0.1\%\)</span>；两相在 <span class="math inline">\(2\times2\times2\)</span> 平铺中各是一个连通块（最大块占比 <span class="math inline">\(1.0000\)</span>，脚本核验）。</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(\xi/r_{\max}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0.125\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0.25\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0.50\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0.75\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1.00\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(f\)</span>（gyroid）</td>
+<td style="text-align: right;"><span class="math inline">\(0.180\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.369\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.691\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.916\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.000\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(f\)</span>（平面，同 <span class="math inline">\(\xi/d\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(0.250\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.500\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.000\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.000\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.000\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（两条）</strong>：</p>
+<ol type="1">
+<li><strong>窗口相同</strong>：gyroid 的 <span class="math inline">\(f=1\)</span> 在 <span class="math inline">\(\xi\ge0.248a\)</span>，即 <span class="math inline">\(a\le4.03\xi\)</span>；平面对称叠层是 <span class="math inline">\(a\le4\xi\)</span>。差 <span class="math inline">\(0.8\%\)</span>，不构成设计自由。</li>
+<li><strong>部分覆盖时 gyroid 更省</strong>：<span class="math inline">\(\xi\)</span> 只有半厚度的一半时，gyroid 已有 <span class="math inline">\(0.691\)</span> 的体积在鞘内，平面只有 <span class="math inline">\(0.500\)</span>。这个差只在 <span class="math inline">\(f&lt;1\)</span> 的区间有用；<span class="math inline">\(R=0\)</span> 要 <span class="math inline">\(f\approx1\)</span>（Zd028 判据 2.1），故它不进主判据。</li>
+</ol>
+<hr />
+<h2 id="界面密度与-lambda-的分工">§2 界面密度与 <span class="math inline">\(\lambda\)</span> 的分工</h2>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（<span class="math inline">\(S/V\)</span> 的三种几何）.</strong></p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">几何</th>
+<th style="text-align: left;"><span class="math inline">\(S/V\)</span></th>
+<th style="text-align: left;">同厚度时的比值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">平面（对称）</td>
+<td style="text-align: left;"><span class="math inline">\(1/d_B\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">柱阵（体积分数 <span class="math inline">\(\varphi\)</span>、直径 <span class="math inline">\(D\)</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(4\varphi/D\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2\varphi\)</span>（<span class="math inline">\(D=2d_B\)</span> 时）</td>
+</tr>
+<tr>
+<td style="text-align: left;">gyroid（周期 <span class="math inline">\(a\)</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(3.09/a\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.55\)</span>（同 <span class="math inline">\(a\)</span>）</td>
+</tr>
+</tbody>
+</table>
+<p><em>证明.</em> 平面每周期两个界面、周期体积 <span class="math inline">\(2d_B\)</span>；柱面面积 <span class="math inline">\(2\pi rL\)</span> 除以柱体积 <span class="math inline">\(\pi r^2L/\varphi\)</span>；gyroid 由 §1.1 的数值。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-2"><strong>命题 2.2（<span class="math inline">\(\lambda\)</span> 按每电子计）.</strong> 电声耦合 <span class="math display">\[\lambda=N(0)\frac{\langle g^2\rangle}{M\langle\omega^2\rangle}\]</span> 是每个电子的量。界面面积 <span class="math inline">\(S/V\)</span> 只乘总耦合（广延量）；每个电子看到的界面模数是 <span class="math inline">\(M_{\rm eff}\)</span>（Zd031 命题 4.1），由界面结构定，不由 <span class="math inline">\(S/V\)</span> 定。<span class="math inline">\(f=1\)</span> 时每个电子都已在某个界面的 <span class="math inline">\(\xi\)</span> 内，再增大 <span class="math inline">\(S/V\)</span> 不改变 <span class="math inline">\(\lambda\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\lambda\)</span> 的定义按费米面平均，<span class="math inline">\(N(0)\)</span> 是每自旋每体积的态密度；<span class="math inline">\(S/V\)</span> 不进这个平均。<span class="math inline">\(M_{\rm eff}\)</span> 的定义见 Zd031 §4.2。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（三条）</strong>：</p>
+<ol type="1">
+<li><strong>面积买信号，不买 <span class="math inline">\(T_c\)</span></strong>：<span class="math inline">\(1.55\)</span> 倍的界面面积提高的是超流密度、<span class="math inline">\(I_c\)</span>、Raman 与输运信号的绝对幅度，不是 <span class="math inline">\(T_c\)</span>。这与”<span class="math inline">\(\lambda\propto N\)</span> 不成立”是同一条（<span class="math inline">\(\lambda\)</span> 是强度量；空间分开的通道不加 <span class="math inline">\(\lambda\)</span>）。</li>
+<li><strong>薄涂层改 <span class="math inline">\(M_{\rm eff}\)</span></strong>：涂层压到 <span class="math inline">\(t\le\xi\)</span> 后，涂层里的模数随 <span class="math inline">\(t\)</span> 减小（Zd031 §5.2：slab 六个模、单层一至二个模）。净变化是 <span class="math inline">\(C\)</span>／I，不是几何的结论。三维化<strong>不提供</strong>新的 <span class="math inline">\(\lambda\)</span> 来源。</li>
+<li><strong><span class="math inline">\(M_{\rm eff}\)</span> 是第一关的判决量</strong>：Ag/GO 标定给 <span class="math inline">\(\lambda=0.0600M_{\rm eff}\)</span>；<span class="math inline">\(M_{\rm eff}=6\)</span> 给 <span class="math inline">\(8.9\ \mathrm K\)</span>、<span class="math inline">\(10\)</span> 给 <span class="math inline">\(65\ \mathrm K\)</span>（Zd029 §4）。<span class="math inline">\(20\)</span>–<span class="math inline">\(50\ \mathrm K\)</span> 的第一关要 <span class="math inline">\(M_{\rm eff}\approx8\)</span>–<span class="math inline">\(9\)</span>。</li>
+</ol>
+<hr />
+<h2 id="连通环秩与通量指纹">§3 连通、环秩与通量指纹</h2>
+<h3 id="连通">§3.1 连通</h3>
+<blockquote>
+<p id="crit-3-1"><strong>判据 3.1（双连续）.</strong> 体超导要求相 B 在三维中渗透，且增强鞘 <span class="math inline">\(S_\xi\)</span> 连通。两相各占一半的双连续网络（gyroid）自动满足；稀疏柱阵要求 <span class="math inline">\(\varphi_B&gt;\varphi_c\)</span>。</p>
+</blockquote>
+<p><strong>数.</strong> 三维简立方位点渗流的跨越阈值：教材值 <span class="math inline">\(0.3116\)</span>；本文脚本 <span class="math inline">\(L=48\)</span>、每点 <span class="math inline">\(120\)</span> 样本给 <span class="math inline">\(50\%\)</span> 跨越在 <span class="math inline">\(0.310\)</span>–<span class="math inline">\(0.312\)</span>（<span class="math inline">\(p=0.31\)</span> 给 <span class="math inline">\(0.417\)</span>、<span class="math inline">\(p=0.3116\)</span> 给 <span class="math inline">\(0.617\)</span>、<span class="math inline">\(p=0.32\)</span> 给 <span class="math inline">\(0.942\)</span>）。gyroid 的 <span class="math inline">\(\varphi_B=0.500\)</span> 在阈值之上，两相都连通（§1.1 的连通块核验）。</p>
+<h3 id="环秩">§3.2 环秩</h3>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（环秩）.</strong> 超导相若是图 <span class="math inline">\(G=(V,E)\)</span>（1-复形），独立回路数 <span class="math display">\[\beta_1(G)=|E|-|V|+1 .\]</span></p>
+</blockquote>
+<p><em>证明.</em> 图的同调 <span class="math inline">\(H_1(G;\mathbb Z)\cong\mathbb Z^{\beta_1}\)</span>，<span class="math inline">\(\beta_1=|E|-|V|+c\)</span>，<span class="math inline">\(c\)</span> 为连通分支数；每原胞取 <span class="math inline">\(c=1\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">网络</th>
+<th style="text-align: right;"><span class="math inline">\(V\)</span>／胞</th>
+<th style="text-align: right;"><span class="math inline">\(E\)</span>／胞</th>
+<th style="text-align: right;"><span class="math inline">\(\beta_1\)</span></th>
+<th style="text-align: right;">最短环</th>
+<th style="text-align: right;"><span class="math inline">\(|A_{\rm vec}|/l^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">简立方</td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.000\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">体心立方</td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.667\)</span>–<span class="math inline">\(0.943\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">面心立方</td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(24\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(21\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.433\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">金刚石</td>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.309\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（<span class="math inline">\(l\)</span> 为键长；<span class="math inline">\(|A_{\rm vec}|\)</span> 是闭合多边形的向量面积模。金刚石的六元环不是零面积；逐环值见脚本。）</p>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（通量量子数）.</strong> 单值相位在每个独立回路上给一个整数： <span class="math display">\[\oint_{\gamma_i}\nabla\theta\cdot d\ell=2\pi n_i,\qquad (n_1,\dots,n_{\beta_1})\in\mathbb Z^{\beta_1}.\]</span> 平面连续膜可缩，<span class="math inline">\(\beta_1=0\)</span>，没有这组量子数；三维骨架 <span class="math inline">\(\beta_1&gt;0\)</span>，有。</p>
+</blockquote>
+<p><em>证明.</em> Zb026 定理 1.2 对每个闭合回路给整 <span class="math inline">\(2\pi\)</span> 倍；回路到 <span class="math inline">\(\mathbb Z\)</span> 的映射过 <span class="math inline">\(H_1(G;\mathbb Z)\)</span> 分解，独立标签数为 <span class="math inline">\(\beta_1\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-3"><strong>命题 3.3（Little–Parks 周期）.</strong> 回路向量面积 <span class="math inline">\(A_{\rm vec}\)</span>、外场 <span class="math inline">\(B\)</span> 时，穿过回路的通量 <span class="math inline">\(\Phi=B\cdot A_{\rm vec}\)</span>；配对荷 <span class="math inline">\(2e\)</span> 给 <span class="math inline">\(\Phi_0=h/2e\)</span>（Zb037 定理 3.1），故 <span class="math display">\[\Delta B=\frac{\Phi_0}{|\hat B\cdot A_{\rm vec}|}.\]</span></p>
+</blockquote>
+<p><em>证明.</em> Zb026 定理 2.2 取 <span class="math inline">\(q=2e\)</span>：<span class="math inline">\(\Phi=n\Phi_0\)</span>；<span class="math inline">\(n\)</span> 变一所需的场增量即周期。<span class="math inline">\(\blacksquare\)</span></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">骨架</th>
+<th style="text-align: right;"><span class="math inline">\(a=50\ \mathrm{nm}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(100\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(200\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(300\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">简立方 <span class="math inline">\(\Delta B\)</span> (T)</td>
+<td style="text-align: right;"><span class="math inline">\(0.827\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.207\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.052\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.023\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">面心立方</td>
+<td style="text-align: right;"><span class="math inline">\(3.82\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.955\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.239\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.106\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">金刚石</td>
+<td style="text-align: right;"><span class="math inline">\(1.91\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.478\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.119\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.053\)</span></td>
+</tr>
+</tbody>
+</table>
+<figure>
+<img src="ZeroGPU/results/fig_zd051.png" alt="三维界面网络的几何与通量指纹" />
+<figcaption aria-hidden="true">三维界面网络的几何与通量指纹</figcaption>
+</figure>
+<p><strong>读法（三条）</strong>：</p>
+<ol type="1">
+<li><strong>场尺度可及</strong>：<span class="math inline">\(100\)</span>–<span class="math inline">\(300\ \mathrm{nm}\)</span> 周期的 <span class="math inline">\(\Delta B\)</span> 在 <span class="math inline">\(0.02\)</span>–<span class="math inline">\(1\ \mathrm T\)</span>，普通超导磁体覆盖。</li>
+<li><strong>三维网络给的是多周期指纹，不是单周期</strong>：均匀场对不同取向的回路给不同通量，自由能是各回路周期项的叠加；单一周期要二维环阵或场沿高对称方向。可测的是振荡谱的<strong>周期族</strong>——这正好是网络的环面积分布，可当拓扑指纹。</li>
+<li><strong>振幅条件</strong>：Little–Parks 要求回路导线的截面 <span class="math inline">\(\lesssim\xi\)</span>（一维极限）。<span class="math inline">\(20\)</span>–<span class="math inline">\(50\ \mathrm K\)</span> 时 <span class="math inline">\(\xi=12.7\)</span>–<span class="math inline">\(36.7\ \mathrm{nm}\)</span>（<span class="math inline">\(50\ \mathrm K\)</span>）／<span class="math inline">\(31.8\)</span>–<span class="math inline">\(91.8\ \mathrm{nm}\)</span>（<span class="math inline">\(20\ \mathrm K\)</span>），<span class="math inline">\(10\)</span>–<span class="math inline">\(30\ \mathrm{nm}\)</span> 的骨架线宽落在里面；<span class="math inline">\(300\ \mathrm K\)</span> 时 <span class="math inline">\(\xi=2.1\)</span>–<span class="math inline">\(6.1\ \mathrm{nm}\)</span>，同一条回路已是 <span class="math inline">\(16\)</span>–<span class="math inline">\(50\xi\)</span>，振幅受抑制。</li>
+</ol>
+<hr />
+<h2 id="窗口第一关与-300-k">§4 窗口：第一关与 300 K</h2>
+<p><strong>数.</strong> <span class="math inline">\(2\xi\)</span>（Zd028 §3 的 <span class="math inline">\(v_F\)</span> 两端）：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(T_c\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(10\ \mathrm K\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(20\ \mathrm K\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(50\ \mathrm K\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(100\ \mathrm K\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(300\ \mathrm K\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(2\xi\)</span> (nm)</td>
+<td style="text-align: right;"><span class="math inline">\(127\)</span>–<span class="math inline">\(368\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(63.5\)</span>–<span class="math inline">\(184\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(25.4\)</span>–<span class="math inline">\(73.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12.7\)</span>–<span class="math inline">\(36.7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.2\)</span>–<span class="math inline">\(12.2\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>工艺尺度（F，量级）</strong>：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">工艺</th>
+<th style="text-align: left;">特征尺度 (nm)</th>
+<th style="text-align: left;">与窗口的重叠</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">ALD 保形涂层</td>
+<td style="text-align: left;"><span class="math inline">\(1\)</span>–<span class="math inline">\(10\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(300\ \mathrm K\)</span>（单面 <span class="math inline">\(t\le\xi=2.1\)</span>–<span class="math inline">\(6.1\)</span>）在边缘；<span class="math inline">\(100\)</span>–<span class="math inline">\(300\ \mathrm K\)</span> 可</td>
+</tr>
+<tr>
+<td style="text-align: left;">去合金纳米多孔金属</td>
+<td style="text-align: left;"><span class="math inline">\(5\)</span>–<span class="math inline">\(50\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(50\)</span>–<span class="math inline">\(100\ \mathrm K\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">嵌段共聚物自组装</td>
+<td style="text-align: left;"><span class="math inline">\(10\)</span>–<span class="math inline">\(50\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(50\)</span>–<span class="math inline">\(100\ \mathrm K\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">电子束光刻骨架</td>
+<td style="text-align: left;"><span class="math inline">\(20\)</span>–<span class="math inline">\(200\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(20\)</span>–<span class="math inline">\(50\ \mathrm K\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">双光子光刻骨架</td>
+<td style="text-align: left;"><span class="math inline">\(100\)</span>–<span class="math inline">\(300\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(20\ \mathrm K\)</span>（配 ALD 薄涂层）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（两条）</strong>：</p>
+<ol type="1">
+<li><strong>第一关（<span class="math inline">\(20\)</span>–<span class="math inline">\(50\ \mathrm K\)</span>）的几何是宽松的</strong>：<span class="math inline">\(2\xi=25\)</span>–<span class="math inline">\(73\ \mathrm nm\)</span>，去合金、嵌段共聚、光刻骨架都在里面。这一关的瓶颈不是几何，是 <span class="math inline">\(M_{\rm eff}\)</span>（§2）与界面成相（Zd016／Zd043）。</li>
+<li><strong><span class="math inline">\(300\ \mathrm K\)</span> 的几何可行、化学是瓶颈</strong>：<span class="math inline">\(t\le4.2\)</span>–<span class="math inline">\(12.2\ \mathrm{nm}\)</span>（双面）或 <span class="math inline">\(\le2.1\)</span>–<span class="math inline">\(6.1\ \mathrm{nm}\)</span>（单面），ALD 够得着；但 C–M 界面要在 <span class="math inline">\(300\ \mathrm K\)</span> 保一年（<span class="math inline">\(E_a\ge1.26\ \mathrm{eV}\)</span>）且在 <span class="math inline">\(T_{\rm prep}\le T_f=585\)</span>–<span class="math inline">\(1169\ \mathrm K\)</span> 下制备（Zd043）。这两条由界面化学定，三维几何不改它们。</li>
+</ol>
+<p><strong>两条修正（量级）</strong>：</p>
+<ul>
+<li><strong>曲率对界面模</strong>：<span class="math inline">\(\Delta\omega\sim v_s/R\)</span>；<span class="math inline">\(R=50\ \mathrm{nm}\)</span>、<span class="math inline">\(v_s=5\)</span>–<span class="math inline">\(20\ \mathrm{km/s}\)</span> 给 <span class="math inline">\(0.07\)</span>–<span class="math inline">\(0.26\ \mathrm{meV}\)</span>（<span class="math inline">\(0.8\)</span>–<span class="math inline">\(3\ \mathrm K\)</span>），相对 <span class="math inline">\(1300\)</span>–<span class="math inline">\(1700\ \mathrm K\)</span> 的界面模可忽略（脚本）。</li>
+<li><strong>涂层应变</strong>：单面涂层的外表面相对界面有 <span class="math inline">\(\sim t/R\)</span> 的周向应变（<span class="math inline">\(t=5\ \mathrm{nm}\)</span>、<span class="math inline">\(R=50\)</span>–<span class="math inline">\(100\ \mathrm{nm}\)</span> 给 <span class="math inline">\(5\%\)</span>–<span class="math inline">\(10\%\)</span>），它移动涂层体模、不移动界面键本身（界面在零应变处）。这是二阶修正，未进上述数。</li>
+</ul>
+<hr />
+<h2 id="可检测性">§5 可检测性</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判据</th>
+<th style="text-align: left;">平面超晶格</th>
+<th style="text-align: left;">三维双连续网络</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">输运各向异性</td>
+<td style="text-align: left;">面内／跨面两套判据（Zd028 判据 2.1／2.4）</td>
+<td style="text-align: left;">各向同性，一套 <span class="math inline">\(R(T)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">界面面积（同周期）</td>
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.55\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">拓扑量子数</td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\beta_1\)</span>（<span class="math inline">\(3\)</span>–<span class="math inline">\(21\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">厚度扫描</td>
+<td style="text-align: left;">每个厚度一个样品</td>
+<td style="text-align: left;">固定骨架，ALD 循环改 <span class="math inline">\(t\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Raman 界面模</td>
+<td style="text-align: left;">面积 <span class="math inline">\(S\)</span></td>
+<td style="text-align: left;">面积 <span class="math inline">\(1.55S\)</span>（同体积）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Meissner 分数</td>
+<td style="text-align: left;">高（<span class="math inline">\(\varphi_B=0.5\)</span>）</td>
+<td style="text-align: left;">低（薄涂层 <span class="math inline">\(\varphi\sim0.05\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">外延／晶格匹配</td>
+<td style="text-align: left;">需要</td>
+<td style="text-align: left;">不需要（保形包覆）</td>
+</tr>
+</tbody>
+</table>
+<p id="crit-5-1"><strong>判据 5.1（第一关的五条指纹）.</strong> 一个三维 C–M（或 C–Ag）双连续网络算”过第一关”，当且仅当：</p>
+<ol type="1">
+<li><strong><span class="math inline">\(T_c\ge20\ \mathrm K\)</span></strong>，且 <span class="math inline">\(R(T)\)</span> 各向同性（无面内／跨面之分）；</li>
+<li><strong><span class="math inline">\(T_c(t)\)</span> 随涂层厚度 <span class="math inline">\(t\)</span> 减小而升</strong>，并在 <span class="math inline">\(t\lesssim2\xi\)</span> 饱和——界面来源的判据（与 Zd029 判据 6.1 第 2 条同型）；</li>
+<li><strong>界面模在 <span class="math inline">\(1300\)</span>–<span class="math inline">\(1700\ \mathrm K\)</span></strong>（Raman／非弹性散射），体相里没有；</li>
+<li><strong>C 同位素替换移动 <span class="math inline">\(T_c\)</span></strong>（<span class="math inline">\(\alpha_{\rm C}\ne0\)</span>）；</li>
+<li><strong>Little–Parks 周期族</strong>与骨架的环面积分布一致（<span class="math inline">\(\Delta B=\Phi_0/|A_{\rm vec}|\)</span>）。</li>
+</ol>
+<p><strong>读法（两条）</strong>：</p>
+<ol type="1">
+<li><strong>信号走输运，不走磁化</strong>：薄涂层的超导体积分数只有百分之几，Meissner 信号弱；<span class="math inline">\(R=0\)</span>、<span class="math inline">\(I_c\)</span>、Little–Parks 是干净的。</li>
+<li><strong>五条里 2–5 是”是不是界面”，不是”过不过”</strong>：只过 1 可能是接触或其它机制；2–5 才把 <span class="math inline">\(T_c\)</span> 归因到界面（与 Zd028 判据 5.1 的分工相同）。</li>
+</ol>
+<hr />
+<h2 id="判定">§6 判定</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">问题</th>
+<th style="text-align: left;">本库的答案</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">三维化放松 <span class="math inline">\(d\le2\xi\)</span> 吗？</td>
+<td style="text-align: left;">不放松：<span class="math inline">\(f=1\iff\)</span> 局部厚度 <span class="math inline">\(\le2\xi\)</span>；平面 <span class="math inline">\(a\le4\xi\)</span>、gyroid <span class="math inline">\(a\le4.03\xi\)</span></td>
+<td style="text-align: left;">定理（几何）</td>
+</tr>
+<tr>
+<td style="text-align: left;">三维化提高 <span class="math inline">\(\lambda\)</span> 吗？</td>
+<td style="text-align: left;">不提高：<span class="math inline">\(\lambda\)</span> 按每电子计，<span class="math inline">\(f=1\)</span> 饱和；<span class="math inline">\(S/V\)</span> 只进广延量</td>
+<td style="text-align: left;">定理（模型内）＋Zd031</td>
+</tr>
+<tr>
+<td style="text-align: left;">三维化给什么？</td>
+<td style="text-align: left;">各向同性、可制备性、<span class="math inline">\(\beta_1\)</span> 通量指纹、<span class="math inline">\(1.55\)</span> 倍界面面积（信号）</td>
+<td style="text-align: left;">判定</td>
+</tr>
+<tr>
+<td style="text-align: left;">第一关的几何？</td>
+<td style="text-align: left;"><span class="math inline">\(20\)</span>–<span class="math inline">\(50\ \mathrm K\)</span>：<span class="math inline">\(2\xi=25\)</span>–<span class="math inline">\(73\ \mathrm{nm}\)</span>，与去合金／嵌段共聚／光刻骨架重叠</td>
+<td style="text-align: left;">数</td>
+</tr>
+<tr>
+<td style="text-align: left;">第一关的判决量？</td>
+<td style="text-align: left;"><span class="math inline">\(M_{\rm eff}\approx8\)</span>–<span class="math inline">\(9\)</span>（Ag/GO 标定给 <span class="math inline">\(20\)</span>–<span class="math inline">\(50\ \mathrm K\)</span>）</td>
+<td style="text-align: left;">数（Zd029）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(300\ \mathrm K\)</span>？</td>
+<td style="text-align: left;">几何可行（<span class="math inline">\(t\le4\)</span>–<span class="math inline">\(12\ \mathrm{nm}\)</span>，ALD），瓶颈是界面成相（Zd016／Zd043）</td>
+<td style="text-align: left;">判定</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 三维拓扑化的增量在”测量”与”制备”，不在”增强”。它把界面机制的第一关从外延超晶格搬到自组装／光刻骨架上，并用 <span class="math inline">\(\beta_1\)</span> 给一个平面膜没有的可测量；<span class="math inline">\(T_c\)</span> 的天花板仍是 <span class="math inline">\(0.275\omega_{\log}\)</span>，增强倍数仍由 <span class="math inline">\(M_{\rm eff}\)</span> 与界面成相定。</p>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(f\)</span> 的判据是几何的</strong>：界面粗糙度（<span class="math inline">\(1\)</span>–<span class="math inline">\(2\)</span> 个原子层）与脏极限（<span class="math inline">\(\ell&lt;\xi\)</span> 时 <span class="math inline">\(\xi\to\sqrt{\xi_0\ell}\)</span>）会缩小有效窗口（Zd028 边界 1–2）。</li>
+<li><strong><span class="math inline">\(M_{\rm eff}\)</span> 是 I</strong>：三维网络的 <span class="math inline">\(M_{\rm eff}\)</span> 没有算；不能从界面面积推（命题 2.2）。<span class="math inline">\(f=1\)</span> 时涂层变薄可能减模，净效应是 <span class="math inline">\(C\)</span>／I。</li>
+<li><strong>Little–Parks 的振幅未算</strong>：周期由命题 3.3 给，振幅受回路电感、相位涨落与无序抑制；大回路（<span class="math inline">\(300\ \mathrm{nm}\)</span>）在 <span class="math inline">\(50\ \mathrm K\)</span> 的振幅要另算。</li>
+<li><strong>曲率修正是量级</strong>：<span class="math inline">\(R=50\)</span>–<span class="math inline">\(100\ \mathrm{nm}\)</span> 时 Gibbs–Thomson 与涂层应变合计 <span class="math inline">\(5\)</span>–<span class="math inline">\(18\ \mathrm{meV}/\)</span>原子（Zd052 §2）；<span class="math inline">\(R\le20\ \mathrm{nm}\)</span> 时约 <span class="math inline">\(100\ \mathrm{meV}\)</span>。这是 <span class="math inline">\(C\)</span>，未进本篇模型。</li>
+<li><strong>工艺尺度是 F</strong>：ALD／去合金／嵌段共聚／光刻的尺度是量级读数，具体体系的窗口要按实际孔径分布与保形性定。</li>
+<li><strong>渗流阈值是理想格</strong>：<span class="math inline">\(0.3116\)</span> 是无缺陷简立方；实际骨架的缺陷、死端与配位不均会提高阈值。</li>
+</ol>
+<hr />
+<h2 id="复跑">复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zd051_3d_network.py</span></code></pre></div>
+<p><strong>核对数</strong>：gyroid <span class="math inline">\(S/V=3.09/a\)</span>、厚度 <span class="math inline">\(0.496a\)</span>、<span class="math inline">\(f(0.5r_{\max})=0.691\)</span>；<span class="math inline">\(\beta_1\)</span>＝sc <span class="math inline">\(3\)</span>／bcc <span class="math inline">\(7\)</span>／fcc <span class="math inline">\(21\)</span>／金刚石 <span class="math inline">\(9\)</span>；金刚石 <span class="math inline">\(a=100\ \mathrm{nm}\)</span> 的 <span class="math inline">\(\Delta B=0.478\ \mathrm T\)</span>；渗流 <span class="math inline">\(50\%\)</span> 跨越在 <span class="math inline">\(0.310\)</span>–<span class="math inline">\(0.312\)</span>；曲率模移 <span class="math inline">\(R=50\ \mathrm{nm}\)</span> 给 <span class="math inline">\(0.07\)</span>–<span class="math inline">\(0.26\ \mathrm{meV}\)</span>。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 1.1</td>
+<td style="text-align: left;">增强鞘、<span class="math inline">\(f\)</span>、<span class="math inline">\(\xi\)</span></td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">Zd028 定义 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 1.1</td>
+<td style="text-align: left;"><span class="math inline">\(f=1\iff\)</span> 局部厚度 <span class="math inline">\(\le2\xi\)</span></td>
+<td style="text-align: left;">定理（几何）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 1.2</td>
+<td style="text-align: left;">平面是特例</td>
+<td style="text-align: left;">定理（几何）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 1.3</td>
+<td style="text-align: left;">四种几何的厚度上界</td>
+<td style="text-align: left;">定理（几何）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">§1.1</td>
+<td style="text-align: left;">gyroid 的 <span class="math inline">\(S/V\)</span>、厚度、<span class="math inline">\(f\)</span> 表</td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.1</td>
+<td style="text-align: left;"><span class="math inline">\(S/V\)</span> 的三种几何</td>
+<td style="text-align: left;">定理（几何）＋数值</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.2</td>
+<td style="text-align: left;"><span class="math inline">\(\lambda\)</span> 按每电子计</td>
+<td style="text-align: left;">定理（模型内）</td>
+<td style="text-align: left;">Zd031 命题 4.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">判据 3.1</td>
+<td style="text-align: left;">双连续</td>
+<td style="text-align: left;">判据</td>
+<td style="text-align: left;">§3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.1–3.3</td>
+<td style="text-align: left;">环秩、通量量子数、<span class="math inline">\(\Delta B\)</span></td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">Zb026、Zb037</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3 表</td>
+<td style="text-align: left;"><span class="math inline">\(\beta_1\)</span>、环长、<span class="math inline">\(|A_{\rm vec}|\)</span></td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4 表</td>
+<td style="text-align: left;"><span class="math inline">\(2\xi\)</span> 与工艺尺度</td>
+<td style="text-align: left;">数（F）</td>
+<td style="text-align: left;">Zd028、外部工艺</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5 判据 5.1</td>
+<td style="text-align: left;">第一关五条</td>
+<td style="text-align: left;">判据</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">判定表</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§1–§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7</td>
+<td style="text-align: left;">边界六条</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zd051,
+  title  = {三维拓扑界面网络：局部厚度、环秩与通量指纹},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zd051},
+  url    = {https://sdoygb.github.io/Zero/Zd051/}
+}</pre></div><div class="nav"><a href="../Zd050/">← Zd050</a><a href="../Zd052/">Zd052 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

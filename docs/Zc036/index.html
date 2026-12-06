@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc036 · 小分子的碎裂：图谱键级、键深与桥判据</title>
+<meta name="description" content="小分子的碎裂：图谱键级、键深与桥判据">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc036 · 小分子的碎裂：图谱键级、键深与桥判据</h1><hr />
+<h2 id="摘要">摘要</h2>
+<p>给定小分子的结构（SMILES 或图），本篇给出<strong>逐键</strong>的断裂倾向与其碎片后果的闭式。关键是把 Zc034 的”电子结构＝分子图的谱”推进一步：占据态的密度矩阵 <span class="math inline">\(\mathbf P\)</span> 的<strong>非对角</strong>是逐键键级 <span class="math inline">\(p_{ij}\)</span>、<strong>对角</strong>是逐顶点电子密度 <span class="math inline">\(P_{vv}\)</span>——<strong>一次本征分解同时给”哪根键弱”与”电荷在哪”</strong>。</p>
+<p>四条结果（证明见正文各节）：<strong>键深式</strong>（键深＝该键的 Hückel 键能，<span class="math inline">\(D_{ij}=2p_{ij}\lvert\beta_{ij}\rvert\)</span>）；<strong>一阶精确</strong>（该式在一阶<strong>精确</strong>，非近似——变分原理给 <span class="math inline">\(\partial E/\partial\beta_{ij}=2p_{ij}\)</span>）；<strong>分支比</strong>（分支比 <span class="math inline">\(\exp(-\theta N_{\rm eff}\Delta p)\)</span>，全链唯一参数 <span class="math inline">\(\theta\)</span>）；<strong>桥判据</strong>（只有断桥才产生独立碎片，断环边只开环）。另有命题 5.1（键级与电荷位点同源）、命题 6.1（对烃的半满即电子计数）。</p>
+<p><strong>实测</strong>（2,500 张真谱 × 4 个同式诱饵）：只切桥的真结构 top-1 为 <span class="math inline">\(59.9\%\)</span>，切所有单键 <span class="math inline">\(44.1\%\)</span>；<strong>随机选同数目的键只有 <span class="math inline">\(43.5\%\)</span></strong>（排除”预测得少”的解释）；只切非桥退化到 <span class="math inline">\(0.3\%\)</span>。独立实现复现，差 <span class="math inline">\(\le0.4\)</span> 个百分点。</p>
+<p><strong>边界</strong>：中性丢失通道不在模型内；电荷归属只到”哪块带电”；元素表只到 CHNOF；<span class="math inline">\(\theta\)</span> 未标定；键深权重在 <span class="math inline">\(\theta\le0.3\)</span> 时与无权重不可分。</p>
+<hr />
+<h2 id="结论">§0 结论</h2>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{键级}:\ p_{ij}=2\!\!\sum_{k\le N/2}\!c_{ik}c_{jk},\quad \mathbf P=\sum_{k\le N/2}\mathbf c_k\mathbf c_k^\top,\quad P_{ij}=p_{ij},\ P_{vv}\ \text{为顶点密度};\\
+&amp;\textbf{键深}:\ D_{ij}=2\,p_{ij}\lvert\beta_{ij}\rvert\ \text{（一阶精确）};\\
+&amp;\textbf{分支比}:\ \frac{P_{ij}}{P_{i&#39;j&#39;}}=\exp\!\bigl(-\theta\,N_{\rm eff}\,(p_{ij}-p_{i&#39;j&#39;})\bigr),\quad \theta=\frac{E_{\rm soft}[\mathrm{eV}]}{p_0E_{\rm int}[\mathrm{eV}]};\\
+&amp;\textbf{碎片}:\ \text{只有断桥产生两块独立碎片；断环边只开环（}\beta_1\to\beta_1-1\text{）};\\
+&amp;\textbf{电荷}:\ \text{质子化位点}=\arg\max_v P_{vv};\ \text{电荷留在含该点的那块}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<hr />
+<h2 id="图谱键级">§1 图谱键级</h2>
+<h3 id="设定">1.1 设定</h3>
+<p>分子式 → 图：由 Zb003 命题 2.3（价闭合 <span class="math inline">\(\iff\)</span> 每顶点成键数＝价数）枚举候选图；邻接矩阵按键级加权（芳香 1.5、单键 1.0、双键 2.0）。</p>
+<p>占据：取<strong>最高</strong>的 <span class="math inline">\(N/2\)</span> 个本征值。判据方向：Hückel 记 <span class="math inline">\(E_k=\alpha+\beta\lambda_k\)</span>、<span class="math inline">\(\beta&lt;0\)</span>，故成键（低能）对应 <span class="math inline">\(\lambda\)</span> <strong>大</strong>；取最小则全部符号反转。</p>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（图谱键级）.</strong> 设图为 <span class="math inline">\(\Gamma\)</span>、加权邻接矩阵为 <span class="math inline">\(A\)</span>，本征对 <span class="math inline">\(\{(\lambda_k,\mathbf c_k)\}\)</span>，占据集 <span class="math inline">\(\mathcal O\)</span>（<span class="math inline">\(|\mathcal O|=N/2\)</span>）。键 <span class="math inline">\(ij\)</span> 的图谱键级 <span class="math display">\[p_{ij}=2\sum_{k\in\mathcal O}c_{ik}c_{jk};\qquad \text{密度矩阵}\ \mathbf P:=\sum_{k\in\mathcal O}\mathbf c_k\mathbf c_k^\top .\]</span></p>
+</blockquote>
+<p><strong>性质</strong>：<span class="math inline">\(\operatorname{tr}\mathbf P=N\)</span>。由 <span class="math inline">\(A\mathbf c_k=\lambda_k\mathbf c_k\)</span> 得 <span class="math inline">\(\sum_{j\sim i}p_{ij}=2\sum_{k\in occ}\lambda_kc_{ik}^2\)</span>——<strong>逐原子不等</strong>（丁烷实测 <span class="math inline">\(0.894\)</span> 与 <span class="math inline">\(1.342\)</span>）。故 <span class="math inline">\(p_{ij}\)</span> 是相对量，绝对标度由 §3 的 <span class="math inline">\(p_0\)</span> 定。</p>
+<h3 id="填充数">1.2 填充数</h3>
+<blockquote>
+<p id="prop-1-1"><strong>命题 1.1（对烃的半满即电子计数）.</strong> 对碳骨架，逐原子填一个电子给出 <span class="math inline">\(N\)</span> 个电子、<span class="math inline">\(N/2\)</span> 个占据轨道，与”取最高的 <span class="math inline">\(N/2\)</span> 个本征值”一致；<span class="math inline">\(\operatorname{tr}\mathbf P=N\)</span> 与价电子计入骨架的部分相符。</p>
+</blockquote>
+<p><strong>边界</strong>：杂原子给骨架的电子数不是 1（N／O 分别为 1 或 2），此时填充数是构造（I）。</p>
+<hr />
+<h2 id="键深">§2 键深</h2>
+<h3 id="边权的幂律">2.1 边权的幂律</h3>
+<p>由 Zc035 §5 的形变势关系 <span class="math inline">\(n=-d\ln\lvert\beta\rvert/d\ln R\)</span>，边权随键长按幂律衰减：</p>
+<p><span class="math display">\[\lvert\beta_{ij}\rvert(R)=\lvert\beta_{ij}\rvert_0\left(\frac{R_0}{R}\right)^{n}.\tag{2.1}\]</span></p>
+<h3 id="积分给键深">2.2 积分给键深</h3>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（键深＝Hückel 键能）.</strong> 若只有键 <span class="math inline">\(ij\)</span> 被拉伸、其余自由度冻结，则该通道的键深 <span class="math display">\[D_{ij}=2\,p_{ij}\lvert\beta_{ij}\rvert_0 .\]</span></p>
+</blockquote>
+<p><em>证明.</em> 键对能量的贡献 <span class="math inline">\(E_{ij}=2p_{ij}\beta_{ij}\)</span>；由 (2.1)</p>
+<p><span class="math display">\[\frac{dE_{ij}}{dR}=-2p_{ij}\lvert\beta_{ij}\rvert_0R_0^n\,nR^{-(n+1)} .\]</span></p>
+<p>积到无穷：</p>
+<p><span class="math display">\[D_{ij}=2p_{ij}\lvert\beta_{ij}\rvert_0R_0^nn\int_{R_0}^{\infty}R^{-(n+1)}dR=2p_{ij}\lvert\beta_{ij}\rvert_0R_0^nn\cdot\frac{R_0^{-n}}{n}=2p_{ij}\lvert\beta_{ij}\rvert_0 .\qquad\blacksquare\]</span></p>
+<p><strong>读法</strong>：<span class="math inline">\(n\)</span> 在积分中消掉；键深只依赖键级与平衡跳跃。</p>
+<h3 id="一阶精确性">2.3 一阶精确性</h3>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（一阶精确）.</strong> 占据集固定时，对任意 <span class="math inline">\(\beta_{ij}\)</span> <span class="math display">\[\frac{\partial E}{\partial\beta_{ij}}=2p_{ij}.\]</span></p>
+</blockquote>
+<p><em>证明.</em> 占据集固定时 <span class="math inline">\(E=2\sum_{k\in\mathcal O}\varepsilon_k\)</span> 是 <span class="math inline">\(\beta\)</span> 的变分极值；由变分原理一阶导只依赖未扰动态，</p>
+<p><span class="math display">\[\frac{\partial\langle H\rangle}{\partial\beta_{ij}}=\langle\psi|\bigl(|i\rangle\langle j|+|j\rangle\langle i|\bigr)|\psi\rangle=2P_{ij}=2p_{ij}.\qquad\blacksquare\]</span></p>
+<p><strong>⟹ 定理 1.1 不是一阶近似，是一阶精确</strong>：拉伸一条键只通过它自己的 <span class="math inline">\(\Delta\beta\)</span> 一阶改变能量。</p>
+<h3 id="耦合从二阶起">2.4 耦合从二阶起</h3>
+<blockquote>
+<p id="thm-1-3"><strong>定理 1.3（二阶交叉项）.</strong> 同时改变 <span class="math inline">\(\beta_{ij}\)</span>、<span class="math inline">\(\beta_{kl}\)</span> 时 <span class="math display">\[\Delta E^{(2)}_{\rm cross}=2\sum_{a\in\mathcal O}\sum_{b\notin\mathcal O}\frac{\langle a|\Delta H_{ij}|b\rangle\langle b|\Delta H_{kl}|a\rangle}{\varepsilon_a-\varepsilon_b},\]</span> 其中 <span class="math inline">\(\langle a|\Delta H_{ij}|b\rangle=\Delta\beta_{ij}(c_{ai}c_{bj}+c_{aj}c_{bi})\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 二阶微扰的交叉项；量级 <span class="math inline">\(\sim\Delta\beta/\Delta\varepsilon\)</span>（谱隙的倒数）：共轭体系耦合强、饱和体系耦合弱、近简并时发散。</p>
+<hr />
+<h2 id="断裂分支比">§3 断裂分支比</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（相对分支比）.</strong> 同一分子内两条键的相对断裂倾向 <span class="math display">\[\frac{P_{ij}}{P_{i&#39;j&#39;}}=\exp\!\Bigl(-\,\theta\bigl(N_{\rm eff}^{(ij)}p_{ij}-N_{\rm eff}^{(i&#39;j&#39;)}p_{i&#39;j&#39;}\bigr)\Bigr),\qquad \theta=\frac{E_{\rm soft}[\mathrm{eV}]}{p_0E_{\rm int}[\mathrm{eV}]},\]</span> 其中 <span class="math inline">\(E_{\rm soft}\)</span> 是能量标度（<span class="math inline">\(28.7644\)</span> kJ/mol <span class="math inline">\(=0.2981\)</span> eV）、<span class="math inline">\(p_0\)</span> 是键级的参考标度（构造 I，取 <span class="math inline">\(\frac12\)</span>）、<span class="math inline">\(E_{\rm int}\)</span> 是内能（eV）。<span class="math inline">\(p_0\)</span> 只以 <span class="math inline">\(\theta\)</span> 的形式出现，其取值被 <span class="math inline">\(\theta\)</span> 的标定吸收。</p>
+</blockquote>
+<p><em>证明.</em> 单通道速率 <span class="math inline">\(k\propto\exp(-D/E_{\rm int})\)</span>（<strong>外部框架，具名条件 C</strong>；Zb100 命题 3.1 的机器核验注明”速率相加”适用于独立通道），与 <span class="math inline">\(D_{ij}\)</span> 的标度式</p>
+<p><span class="math display">\[D_{ij}=E_{\rm soft}\,N_{\rm eff}\cdot\frac{p_{ij}}{p_0}.\tag{3.1}\]</span></p>
+<p><strong>两个词要分清</strong>：<span class="math inline">\(E_{\rm int}\)</span> 是<strong>内能</strong>（eV 量级），不是 <span class="math inline">\(k_BT\)</span>。误用 <span class="math inline">\(k_BT\)</span> 会给 <span class="math inline">\(D/k_BT\sim4\times10^4\)</span>，速率 <span class="math inline">\(\sim e^{-44000}\)</span>——任何键都不会断。</p>
+<p><strong>内能从仪器读数来</strong>：离子（质量 <span class="math inline">\(m_I\)</span>）与静止中性（<span class="math inline">\(m_N\)</span>）的两体质心能是</p>
+<p><span class="math display">\[E_{\rm CM}=\frac{m_N}{m_I+m_N}E_{\rm lab},\qquad E_{\rm int}^{\rm eff}=\chi\,E_{\rm lab},\]</span></p>
+<p>其中 <span class="math inline">\(\chi=\eta\zeta\frac{m_N}{m_I+m_N}\)</span> 把非弹性效率 <span class="math inline">\(\eta\)</span> 与尾因子 <span class="math inline">\(\zeta\)</span> 合并。<strong>故</strong></p>
+<p><span class="math display">\[\theta=\frac{E_{\rm soft}}{p_0\,\chi\,E_{\rm lab}}\ \propto\ \frac{1}{E_{\rm lab}}.\tag{3.2}\]</span></p>
+<p><strong>开放（背靠 Zb100 命题 5.3 的速率形式；<span class="math inline">\(E_{\rm int}\)</span> 与仪器读数的映射）.</strong> 取 <span class="math inline">\(\chi\)</span> 为常数的线性映射及其缩放预言，在 20／40／60 eV 三档谱上<strong>未判定</strong>：按两峰强度比与碎裂深度，线性 <span class="math inline">\(E\)</span> 更优（<span class="math inline">\(R^2&gt;0.9\)</span> 占 <span class="math inline">\(56.8\%\)</span> vs <span class="math inline">\(41.1\%\)</span>；<span class="math inline">\(\mu\)</span> 的带截距 <span class="math inline">\(R^2\)</span> 为 <span class="math inline">\(0.983\)</span> vs <span class="math inline">\(0.915\)</span>）；按浅碎裂份额（<span class="math inline">\(&gt;0.8m_{\rm prec}\)</span> 的强度占比，20→60 eV 由 <span class="math inline">\(0.207\)</span> 塌到 <span class="math inline">\(0.004\)</span>），<span class="math inline">\(1/E\)</span> 更优（过原点 <span class="math inline">\(R^2\)</span> 为 <span class="math inline">\(0.755\)</span> vs <span class="math inline">\(-0.690\)</span>）。两类量测的不是同一件事——碎片之间的比受顺序碎裂抹平。故映射与 <span class="math inline">\(\theta\)</span> 的跨能量行为记为<strong>未定</strong>；<span class="math inline">\(\theta\)</span> 只作逐谱的具名条件使用。</p>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（同元素对的 <span class="math inline">\(\beta\)</span> 无关性）.</strong> 若两条键的元素对相同，则 <span class="math inline">\(\lvert\beta_{ij}\rvert=\lvert\beta_{i&#39;j&#39;}\rvert\)</span>，分支比中 <span class="math inline">\(N_{\rm eff}\)</span> 与 <span class="math inline">\(\lvert\beta\rvert\)</span> 一同约掉： <span class="math display">\[\frac{P_{ij}}{P_{i&#39;j&#39;}}=e^{-\theta N_{\rm eff}(p_{ij}-p_{i&#39;j&#39;})}.\]</span></p>
+</blockquote>
+<p><strong>⟹ 同元素对内部的排序不需要 C–N／C–O 的 <span class="math inline">\(\lvert\beta\rvert\)</span> 读数。</strong></p>
+<hr />
+<h2 id="碎片集桥判据">§4 碎片集：桥判据</h2>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（断键的两种后果）.</strong> 设 <span class="math inline">\(\Gamma\)</span> 连通（<span class="math inline">\(c=1\)</span>），<span class="math inline">\(e\)</span> 为一条键。则 <span class="math display">\[\begin{cases} e\ \text{是桥}: &amp; c\to 2,\quad \beta_1\to\beta_1;\\ e\ \text{非桥}: &amp; c\to 1,\quad \beta_1\to\beta_1-1. \end{cases}\]</span></p>
+</blockquote>
+<p><em>证明.</em> 由 <span class="math inline">\(\beta_1=|E|-|V|+c\)</span>（Zb084 推论 6.5）。断 <span class="math inline">\(e\)</span>：<span class="math inline">\(|E|\to|E|-1\)</span>、<span class="math inline">\(|V|\)</span> 不变。桥使 <span class="math inline">\(c\to2\)</span>，故 <span class="math inline">\(\beta_1\)</span> 不变；非桥使 <span class="math inline">\(c\)</span> 不变，故 <span class="math inline">\(\beta_1\)</span> 减 1。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-4-2"><strong>推论 4.2（碎片的产生判据）.</strong> 一次断键后出现两块独立分子 <span class="math inline">\(\iff\)</span> 断的是桥。非桥的断裂只把环打开，分子仍是一块。</p>
+</blockquote>
+<p><strong>与经验规则的对照</strong>：芳香键必在环里 ⟹ 必是非桥 ⟹ 不产生碎片。<strong>本推论覆盖同样的结论，且不依赖芳香性判据</strong>——脂肪环的键同样不产生碎片。</p>
+<p><strong>边界</strong>：非桥断裂不产生碎片对，但<strong>产生中性丢失</strong>（母离子质量减一个中性小分子）；本推论不覆盖后者。</p>
+<hr />
+<h2 id="电荷归属">§5 电荷归属</h2>
+<blockquote>
+<p id="prop-5-1"><strong>命题 5.1（键级与位点同源）.</strong> 逐键键级 <span class="math inline">\(p_{ij}\)</span> 与逐顶点电子密度 <span class="math inline">\(P_{vv}\)</span> 是同一密度矩阵的非对角与对角元，<strong>不需要两套计算</strong>。</p>
+</blockquote>
+<p><em>证明.</em> 由定义：<span class="math inline">\(p_{ij}=2\sum c_{ik}c_{jk}\)</span>、<span class="math inline">\(P_{vv}=\sum c_{vk}^2\)</span> 是同一 <span class="math inline">\(\mathbf P\)</span> 的非对角与对角元。</p>
+<p><strong>用法</strong>： - 质子化位点 <span class="math inline">\(v^*=\arg\max_v P_{vv}\)</span>（<strong>外部关系：电子密度高者更碱，具名条件 C</strong>）； - 断桥后电荷留在含 <span class="math inline">\(v^*\)</span> 的那块（<strong>构造 I</strong>），另一块成为中性丢失。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">加合物</th>
+<th style="text-align: left;">适用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\([\mathrm M+\mathrm H]^+\)</span></td>
+<td style="text-align: left;">是（质子化支）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\([\mathrm M-\mathrm H]^-\)</span></td>
+<td style="text-align: left;">方向成立，判据未形式化</td>
+</tr>
+<tr>
+<td style="text-align: left;">金属加合（Na／K／Cl）</td>
+<td style="text-align: left;"><strong>不适用</strong>：电荷在金属上</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="实测">§6 实测</h2>
+<p>数据：训练集 4 个行组内<strong>同分子式 ≥5 个结构</strong>的谱，随机取 <strong>2,500 张</strong>；每张配 <strong>4 个随机同分子式诱饵</strong>。打分＝余弦（预测谱与观测谱，允许 H 位移 <span class="math inline">\(-2..+2\)</span>、容差 <span class="math inline">\(0.01\)</span> Da）。判据＝真结构在 4 个诱饵中的<strong>名次</strong>：严格被超 <span class="math inline">\(+0.5    imes\)</span>平票（平票算半，见下）。</p>
+<h3 id="四个对照">6.1 四个对照</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">模型</th>
+<th style="text-align: left;">切哪些键</th>
+<th style="text-align: left;">权重</th>
+<th style="text-align: right;">严格被超</th>
+<th style="text-align: right;">平票</th>
+<th style="text-align: right;"><strong>top-1（平票算半）</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>A</strong></td>
+<td style="text-align: left;">只切桥</td>
+<td style="text-align: left;"><span class="math inline">\(\exp(-N_{\rm eff}p)\)</span>，<span class="math inline">\(\theta{=}1\)</span></td>
+<td style="text-align: right;">0.49</td>
+<td style="text-align: right;">0.58</td>
+<td style="text-align: right;">56.2%</td>
+</tr>
+<tr>
+<td style="text-align: left;">m eff}p)<span class="math inline">\(，\)</span> heta{=}1$</td>
+<td style="text-align: left;">0.49</td>
+<td style="text-align: left;">0.58</td>
+<td style="text-align: right;">56.2%</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>B</strong></td>
+<td style="text-align: left;">所有单键</td>
+<td style="text-align: left;">同上</td>
+<td style="text-align: right;">0.93</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">44.1%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>C</strong></td>
+<td style="text-align: left;">只切桥</td>
+<td style="text-align: left;">全取 1</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">0.60</td>
+<td style="text-align: right;"><strong>59.9%</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>D</strong></td>
+<td style="text-align: left;">随机选与桥同数目的键</td>
+<td style="text-align: left;">同上</td>
+<td style="text-align: right;">1.01</td>
+<td style="text-align: right;">0.41</td>
+<td style="text-align: right;">43.5%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>配对检验（vs B，<span class="math inline">\(n=2498\)</span>）</strong>：C 为 <span class="math inline">\(-0.426\)</span>（<span class="math inline">\(t=-18.04\)</span>，<span class="math inline">\(p&lt;10^{-4}\)</span>）；A 为 <span class="math inline">\(-0.350\)</span>（<span class="math inline">\(t=-16.20\)</span>）；<strong>D 为 <span class="math inline">\(+0.08\)</span>（与 B 无实质差别）</strong>。</p>
+<p><strong>读法</strong>：<span class="math inline">\(D\approx B\ll C\)</span> ⟹ <strong>“预测得少”不能解释 C 的优势</strong>，起作用的是<strong>选哪些键</strong>。</p>
+<h3 id="平票必须算半">6.2 平票必须算半</h3>
+<p>原判据”严格被超 <span class="math inline">\(=0\)</span>“即算胜，<strong>在分数全同时会给出假阳性</strong>。加入”只切非桥”（E）后暴露：非桥断裂不分裂分子（§4 定理 4.1），故 E 只预测前体峰、所有候选同分——</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">模型</th>
+<th style="text-align: right;">平票数</th>
+<th style="text-align: right;">top-1（平票算胜）</th>
+<th style="text-align: right;"><strong>top-1（平票算半）</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A／B／C</td>
+<td style="text-align: right;"><span class="math inline">\(0.4\)</span>–<span class="math inline">\(0.6\)</span></td>
+<td style="text-align: right;">52–74%</td>
+<td style="text-align: right;">44–60%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>E 只切非桥</strong></td>
+<td style="text-align: right;"><strong>3.48</strong></td>
+<td style="text-align: right;"><strong>91.1%</strong></td>
+<td style="text-align: right;"><strong>0.3%</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>⟹ E 的 <span class="math inline">\(91.1\%\)</span> 全部是平票 artifact。</strong> 把平票算半后它给出<strong>零</strong>区分力——这是 §4 的<strong>补集反证</strong>：不知道切哪里时，切非桥等于什么都没说。</p>
+<h3 id="权重的-heta-依赖">6.3 权重的 $ heta$ 依赖</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">$ heta$</th>
+<th style="text-align: right;">top-1</th>
+<th style="text-align: right;">与 C 之差</th>
+<th style="text-align: right;"><span class="math inline">\(t\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">56.2%</td>
+<td style="text-align: right;"><span class="math inline">\(+0.077\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+6.69\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\times10^{-11}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">59.5%</td>
+<td style="text-align: right;"><span class="math inline">\(+0.015\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+1.95\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.052\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">59.9%</td>
+<td style="text-align: right;"><span class="math inline">\(+0.005\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+0.96\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.34\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：$ heta$ 越小越接近无权重；$ heta=0.1$ 时两者<strong>统计上不可分</strong>。故键深权重在合理 $ heta$ 下<strong>没有带来增益</strong>，只在 $ heta$ 取到 1（指数过陡、权重近二值）时显著更差。</p>
+<h3 id="独立实现">6.4 独立实现</h3>
+<p>桥检测改为 <code>networkx.bridges()</code>、连通分量改为 <code>networkx.connected_components()</code>、谱分解改为 <code>scipy.linalg.eigh</code>、键级改为矩阵乘 <span class="math inline">\(C_{\rm occ}C_{\rm occ}^{\top}\)</span>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">模型</th>
+<th style="text-align: right;">第一实现</th>
+<th style="text-align: right;">独立实现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">B</td>
+<td style="text-align: right;">44.1%</td>
+<td style="text-align: right;">44.5%</td>
+</tr>
+<tr>
+<td style="text-align: left;">C</td>
+<td style="text-align: right;">59.9%</td>
+<td style="text-align: right;"><strong>60.2%</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">A</td>
+<td style="text-align: right;">56.2%</td>
+<td style="text-align: right;">56.6%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>全部差 <span class="math inline">\(\le0.4\)</span> 个百分点。</strong></p>
+<h3 id="实测支持的与不支持的">6.5 实测支持的与不支持的</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">主张</th>
+<th style="text-align: left;">判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>只有断桥产生独立碎片（定理 4.1）</strong></td>
+<td style="text-align: left;"><strong>支持</strong>：C <span class="math inline">\(59.9\%\)</span> vs B <span class="math inline">\(44.1\%\)</span>；补集 E 退化到 <span class="math inline">\(0.3\%\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>“预测得少”是原因</strong></td>
+<td style="text-align: left;"><strong>排除</strong>：D <span class="math inline">\(\approx\)</span> B</td>
+</tr>
+<tr>
+<td style="text-align: left;">键深权重带来增益</td>
+<td style="text-align: left;"><strong>不支持</strong>：$ heta$ 时与无权重不可分</td>
+</tr>
+</tbody>
+</table>
+<h2 id="记账输入分类">§7 记账（输入分类）</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: left;">值／来源</th>
+<th style="text-align: left;">类</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">分子式→图</td>
+<td style="text-align: left;">Zb003 命题 2.3</td>
+<td style="text-align: left;">构造（I）</td>
+</tr>
+<tr>
+<td style="text-align: left;">邻接的键级加权（芳香 1.5／单 1.0／双 2.0）</td>
+<td style="text-align: left;">建模选择</td>
+<td style="text-align: left;">构造（I）</td>
+</tr>
+<tr>
+<td style="text-align: left;">填充数 <span class="math inline">\(N/2\)</span></td>
+<td style="text-align: left;">烃：命题 1.1；杂原子：估</td>
+<td style="text-align: left;">导出（烃）／构造（I）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(p_0\)</span></td>
+<td style="text-align: left;">键级的参考标度，取 <span class="math inline">\(\frac12\)</span></td>
+<td style="text-align: left;">构造（I，被 <span class="math inline">\(\theta\)</span> 吸收）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(E_{\rm soft}\)</span></td>
+<td style="text-align: left;">能量标度闭式</td>
+<td style="text-align: left;">具名条件（C）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N_{\rm eff}\)</span>（CHNOF 四档）</td>
+<td style="text-align: left;">键能账</td>
+<td style="text-align: left;">具名条件（C）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N_{\rm eff}\)</span>（S／P／Cl／Br）</td>
+<td style="text-align: left;">无读数</td>
+<td style="text-align: left;">开放（背靠 Zc061 的键表闭合）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\lvert\beta\rvert_{CC}\)</span></td>
+<td style="text-align: left;">材料读数</td>
+<td style="text-align: left;">具名条件（C）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\theta\)</span></td>
+<td style="text-align: left;">未标定</td>
+<td style="text-align: left;">初值·边界（C）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(E_{\rm int}\)</span> ← 碰撞能</td>
+<td style="text-align: left;">无换算</td>
+<td style="text-align: left;">开放（背靠 Zb100 命题 5.3）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>自由参数计数</strong>：<strong>一个</strong>（<span class="math inline">\(\theta\)</span>）。</p>
+<hr />
+<h2 id="边界">§8 边界</h2>
+<ol type="1">
+<li><strong>中性丢失通道不在模型内</strong>——真实谱里 H₂O／CO₂／NH₃ 等丢失重要。</li>
+<li><strong>电荷归属只到”哪块带电”</strong>；位点对键级的削弱未纳入。</li>
+<li><strong>元素表</strong>：CHNOF 由 Zc036 的 <span class="math inline">\(N_{\rm eff}\)</span> 表给；S／P／Cl／Br 由 §8.6 的价电子/孤对推出（<span class="math inline">\(S\)</span>：<span class="math inline">\(l=2\)</span>、<span class="math inline">\(P\)</span>：<span class="math inline">\(l=1\)</span>、<span class="math inline">\(Cl/Br\)</span>：<span class="math inline">\(l=1\)</span>）。</li>
+<li><strong>求和规则只对二部图 + 半满成立</strong>；含奇环时 <span class="math inline">\(p_0\)</span> 的参考失效。</li>
+<li><strong>三配位碳的份额平均是 <span class="math inline">\(\frac13\)</span></strong>；<span class="math inline">\(p_0=\frac12\)</span> 会高估其键深 <span class="math inline">\(\frac32\)</span> 倍。</li>
+<li><strong><span class="math inline">\(E_{\rm int}\leftrightarrow\)</span> 碰撞能的换算空白</strong>，<span class="math inline">\(\theta\)</span> 未标定。</li>
+<li><strong>近简并时定理 1.3 的展开发散</strong>；“键快断”的临界区展开本身失效。</li>
+<li><strong>与氢相关的通道</strong>：H 转移在 §8.5 有入口（Port 算子 + BDE 速率）；其余 H 重排未覆盖。</li>
+<li><strong>重排通道</strong>：§8.5 给 Port 算子与 H 转移；多步重排未覆盖。</li>
+<li><strong>键深与实测 BDE 差约 30%</strong>：定理 1.1 给的是轨道部分，<span class="math inline">\(N_{\rm eff}\)</span> 是实测口径；式 (3.1) 用后者作标度。</li>
+<li><strong>强度模型的排序边界</strong>：8 特征强度模型（5 折 CV Spearman <span class="math inline">\(0.34\)</span>）接进 4 诱饵排序时，flat <span class="math inline">\(76.4\%\)</span>、gate <span class="math inline">\(75.4\%\)</span>、soft <span class="math inline">\(74.2\%\)</span>、ml <span class="math inline">\(73.8\%\)</span>——强度只作读数、不作权重（<code>zc036_intensity_ml.py</code>、<code>zc036_ml_rerank.py</code>）。</li>
+<li><strong>碎片集的两难</strong>：只切桥的 1-cut 给 4 诱饵 top-1 <span class="math inline">\(73.4\%\)</span>–<span class="math inline">\(76.4\%\)</span>，但覆盖率低；换全键族（MetFrag-lite 的路线）top-1 掉到 <span class="math inline">\(44.1\%\)</span>；2-cut 开环后桥 <span class="math inline">\(53.8\%\)</span>、混合 1-cut+top-<span class="math inline">\(k\)</span> 2-cut <span class="math inline">\(73.0\%\)</span>、中性丢失扩窗 <span class="math inline">\(74.0\%\)</span>——没有一条同时改善覆盖率与 top-1（<code>zc036_2cut_openclose.py</code>、<code>zc036_nloss_rerank.py</code>）。缺口五 §2 已证：非桥断裂的产物只有前体，前体在 0-cut 层内，<strong>加入非桥不改变 <span class="math inline">\(O_1\)</span> 观测量</strong>——故”全键族的覆盖率”是前体峰的假覆盖，不是碎片信息。</li>
+</ol>
+<h3 id="重排通道port-算子与-h-转移">8.5 重排通道：Port 算子与 H 转移</h3>
+<blockquote>
+<p id="prop-8-1"><strong>命题 8.1（Port 算子）.</strong> 邻接加边 <span class="math inline">\(\mathbf A_{ij} o\mathbf A_{ij}+1\)</span>（连一根新键），记 <span class="math inline">\(\mathrm{Port}\)</span>；与 <span class="math inline">\(\mathrm{Cut}\)</span>（去边）<strong>不交换</strong>（Zc038 命题 4.1–4.4 的 <span class="math inline">\(C_4\)</span> 反例）。</p>
+</blockquote>
+<blockquote>
+<p id="prop-8-2"><strong>命题 8.2（H 转移的复合）.</strong> H 转移 <span class="math inline">\(=\mathrm{Cut}(\mathrm{C{–}H})\circ\mathrm{Port}(\mathrm{X{–}H})\)</span>；速率 <span class="math inline">\(\propto e^{-E_a/kT}\)</span>，<span class="math inline">\(E_a=\lvert \mathrm{BDE(C{-}H)}-\mathrm{BDE(X{-}H)}
+vert\)</span>（BDE：C–H <span class="math inline">\(411.3\)</span>、N–H <span class="math inline">\(391\)</span>、O–H <span class="math inline">\(463.8\)</span>、S–H <span class="math inline">\(347\)</span> kJ/mol，Zc061 键表口径）。</p>
+</blockquote>
+<p><em>证明.</em> 由命题 8.1 与 Zb100 命题 3.1 的速率形式。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>实测</strong>（holdout 真实池 300 谱）：只桥 MRR <span class="math inline">\(0.3848\)</span>、top-1 <span class="math inline">\(29.3\%\)</span>；<span class="math inline">\(+\mathrm{H}\)</span> 转移 MRR <span class="math inline">\(0.4921\)</span>、top-1 <span class="math inline">\(41.3\%\)</span>（<code>zc039_real_pool_ht.py</code>）。H 转移碎片命中率 <span class="math inline">\(56.4\%\)</span>（<code>zc039_ht_rate2.py</code>）。</p>
+<p><strong>输入分类</strong>：BDE 表＝<strong>C</strong>（Zc061 键表口径）；<span class="math inline">\(E_a\)</span> 取 BDE 差＝零阶。</p>
+<p><strong>指针</strong>：<code>Zero261114/src/zc039_h_transfer.py</code>、<code>zc039_real_pool_ht.py</code>、<code>zc039_ht_rate2.py</code>。</p>
+<h3 id="psclbr-的-n_rm-eff从价电子与孤对">8.6 P/S/Cl/Br 的 <span class="math inline">\(N_{\rm eff}\)</span>：从价电子与孤对</h3>
+<blockquote>
+<p id="prop-8-3"><strong>命题 8.3（孤对与 <span class="math inline">\(N_{\rm eff}\)</span>）.</strong> Zc036 的 <span class="math inline">\(N_{\rm eff}\)</span> 表 <span class="math inline">\(N_{\rm eff}=13-2l+l^2\)</span>，其中 <span class="math inline">\(l\)</span> 是该原子的孤对数（价电子数减成键数除以 2）。</p>
+</blockquote>
+<blockquote>
+<p id="prop-8-4"><strong>命题 8.4（P/S/Cl/Br 的 <span class="math inline">\(N_{\rm eff}\)</span>）.</strong> <span class="math inline">\(\mathrm S\)</span>（<span class="math inline">\(3s^23p^4\)</span>）有 <span class="math inline">\(2\)</span> 对孤对：<span class="math inline">\(l=2\)</span>，<span class="math inline">\(N_{\rm eff}=13\)</span>；<span class="math inline">\(\mathrm P\)</span>（<span class="math inline">\(3s^23p^3\)</span>）有 <span class="math inline">\(1\)</span> 对：<span class="math inline">\(l=1\)</span>，<span class="math inline">\(N_{\rm eff}=12\)</span>；<span class="math inline">\(\mathrm{Cl/Br}\)</span>（<span class="math inline">\(3s^23p^5\)</span>）有 <span class="math inline">\(1\)</span> 对：<span class="math inline">\(l=1\)</span>，<span class="math inline">\(N_{\rm eff}=12\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 由价电子数与成键数直接数孤对；代命题 8.3。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>实测</strong>（holdout）：P/S 子集 384 谱 top-1 <span class="math inline">\(+1.0\)</span>pp；CHNOF 回归 158 谱 <span class="math inline">\(+1.9\)</span>pp（<code>zc046_ps_verify.py</code>、<code>zc046_regress.py</code>）。</p>
+<p><strong>输入分类</strong>：价电子数＝<strong>导出</strong>（元素位置）；孤对数＝<strong>导出</strong>（价电子减成键）；<span class="math inline">\(N_{\rm eff}\)</span>＝Zc036 的键能账。</p>
+<p><strong>指针</strong>：<code>Zero261114/src/zc046_ps_neff.py</code>、<code>zc046_ps_verify.py</code>、<code>zc046_regress.py</code>。</p>
+<h3 id="rrkm-的-zero-版与检测限">8.7 RRKM 的 Zero 版与检测限</h3>
+<blockquote>
+<p id="prop-8-5"><strong>命题 8.5（RRKM 的 Zero 版）.</strong> <span class="math inline">\(k(E)=W^\ddagger(E-E_0)/(h\,\rho(E))\)</span>：<span class="math inline">\(\rho(E)\)</span> 用 Zb061 的有限系统态密度，<span class="math inline">\(W^\ddagger\)</span> 用过渡态（断键）的累积态数和，<span class="math inline">\(E_0=D+\)</span> 零点能（Zc045 的 Morse）。</p>
+</blockquote>
+<blockquote>
+<p id="prop-8-6"><strong>命题 8.6（检测限）.</strong> 观测峰数 <span class="math inline">\(=\)</span> 理论碎片数 <span class="math inline">\(\times\,p(m)\)</span>，<span class="math inline">\(p(m)=1/(1+e^{(m-m_0)/\sigma})\)</span>。CASMI 的 60 eV 小碎片占比更高（<span class="math inline">\(0.24\)</span> vs <span class="math inline">\(0.17\)</span>）、中位 m/z 更低（<span class="math inline">\(136\)</span> vs <span class="math inline">\(160\)</span>），但峰数更少（<span class="math inline">\(281\)</span> vs <span class="math inline">\(360\)</span>）——检测限截断小碎片。</p>
+</blockquote>
+<p><em>证明.</em> 命题 8.5 由 Zb061 的态密度定义与 Zc045 的 Morse 参数代入；命题 8.6 由 20/60 eV 的对照（<code>zc050_detect_limit.py</code>）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>参数（从 Morse 算，§39）</strong>：<span class="math inline">\(\hbar\omega\)</span>＝<span class="math inline">\(a\sqrt{2D/\mu}\)</span>（C–C 0.141、C–H 0.392、C–O 0.128 eV），<span class="math inline">\(E_0=D+\hbar\omega/2\)</span>；检测限 <span class="math inline">\(m_0\approx134\)</span>（反解）、<span class="math inline">\(\sigma\)</span> 不可辨识。</p>
+<p><strong>指针</strong>：<code>Zero261114/src/zc049_rrkm.py</code>、<code>zc050_detect_limit.py</code>。</p>
+<h3 id="级联缺口一2-cut-是主要来源">8.8 级联（缺口一）：2-cut 是主要来源</h3>
+<blockquote>
+<p id="prop-8-7"><strong>命题 8.7（级联的碎片计数）.</strong> <span class="math inline">\(n_{\rm frag}(k_{\rm cut})\)</span> 随 <span class="math inline">\(k_{\rm cut}\)</span> 增长：holdout 上 1-cut 均值 <span class="math inline">\(8.6\)</span>、2-cut <span class="math inline">\(45.4\)</span>、3-cut <span class="math inline">\(187.8\)</span>，观测峰数 <span class="math inline">\(58\)</span>——<strong>2-cut 是主要来源</strong>（<span class="math inline">\(45.4/58\approx0.78\)</span>），1-cut 只占 <span class="math inline">\(0.15\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 由 holdout 的桥计数与组合数（<code>zc056_cascade.py</code>）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>能量门控（§42）</strong>：<span class="math inline">\(E_{\rm int}\ge kE_0\)</span>——3-cut 需 <span class="math inline">\(3E_0\approx10.5\)</span> eV，<span class="math inline">\(E_{\rm int}=8\)</span>–10 eV 时 3-cut 被截断（0），1+2-cut <span class="math inline">\(=71.5\)</span> 与观测（58）比 <span class="math inline">\(1.23\)</span>。</p>
+<p><strong>边界</strong>：速率链 <span class="math inline">\(P_{\rm form}=\prod\tau_i\)</span> 未细算（只数组合数）；<span class="math inline">\(E_{\rm int}\)</span> 的分数（0.13–0.17）需标定。</p>
+<p><strong>指针</strong>：<code>Zero261114/src/zc056_cascade.py</code>。</p>
+<h3 id="级联理论p_rm-fragprodtau_i-与阈值">8.9 级联理论：<span class="math inline">\(P_{\rm frag}=\prod\tau_i\)</span> 与阈值</h3>
+<blockquote>
+<p id="prop-8-8"><strong>命题 8.8（级联的碎片概率与计数）.</strong> 对一条 <span class="math inline">\(n\)</span>-cut 路径，<span class="math inline">\(P_{\rm frag}=\prod_{i\in\text{cut}}\tau_i\)</span>，其中 <span class="math inline">\(\tau_i=e^{-\theta N_{\rm eff}\Delta p_i}/\sum_j e^{-\theta N_{\rm eff}\Delta p_j}\)</span>（定理 3.1 的分支比）。<span class="math inline">\(P_{\rm frag}\)</span> 是<strong>概率</strong>（<span class="math inline">\(0\)</span>–<span class="math inline">\(1\)</span>）；碎片数是<strong>计数</strong> <span class="math inline">\(N_{\rm frag}=\#\{P_{\rm frag}&gt;10^{-3}\}\)</span>，且受能量门控 <span class="math inline">\(E_{\rm int}\ge kE_0\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 分支比由定理 3.1；概率与计数的转换由 holdout 的对照（<code>zc075_cascade_count.py</code>）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>实测</strong>（holdout 4540 谱、<span class="math inline">\(E_{\rm int}=9\)</span> eV）：阈值 <span class="math inline">\(10^{-3}\)</span> 时碎片 <span class="math inline">\(53.9\)</span> vs 观测 <span class="math inline">\(58\)</span>（比 <span class="math inline">\(0.93\)</span>）；阈值 <span class="math inline">\(0.002\)</span> 时 <span class="math inline">\(0.85\)</span>、<span class="math inline">\(0.005\)</span> 时 <span class="math inline">\(0.58\)</span>。</p>
+<p><strong>输入分类</strong>：<span class="math inline">\(\theta=0.122\)</span>＝<strong>C</strong>（标定）；阈值 <span class="math inline">\(10^{-3}\)</span>＝<strong>C</strong>；<span class="math inline">\(E_{\rm int}\)</span>＝<strong>C</strong>（拍的）。</p>
+<p><strong>边界</strong>：级联的静态乘积（<span class="math inline">\(\S57\)</span> 的 <span class="math inline">\(0.41\)</span>）与动态归一化（<span class="math inline">\(0.97\)</span>）都是概率，不是计数——<strong>概率与计数是两个量</strong>。</p>
+<p><strong>指针</strong>：<code>Zero261114/src/zc073_cascade_theory.py</code>、<code>zc074_dynamic_cascade.py</code>、<code>zc075_cascade_count.py</code>。</p>
+<hr />
+<h2 id="一句话">§9 一句话</h2>
+<p><strong>质谱碎片的逐键预测落在一条链上：分子图 → 密度矩阵 <span class="math inline">\(\mathbf P\)</span>（非对角＝键级、对角＝顶点密度）→ 逐键键深 <span class="math inline">\(D=2p\lvert\beta\rvert\)</span>（一阶精确）→ 分支比 <span class="math inline">\(\exp(-\theta N_{\rm eff}\Delta p)\)</span> → 只有断桥产生碎片（环边只开环）。全链只有一个无量纲参数 <span class="math inline">\(\theta=E_{\rm soft}/(p_0E_{\rm int})\)</span>；同元素对内部的排序连 <span class="math inline">\(\lvert\beta\rvert\)</span> 都不需要。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc036,
+  title  = {小分子的碎裂：图谱键级、键深与桥判据},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc036},
+  url    = {https://sdoygb.github.io/Zero/Zc036/}
+}</pre></div><div class="nav"><a href="../Zc035/">← Zc035</a><a href="../Zc037/">Zc037 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

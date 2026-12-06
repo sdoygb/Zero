@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb148 · 1+1D bosonization：费米–玻色对偶、顶点算子与 T-对偶</title>
+<meta name="description" content="1+1D bosonization：费米–玻色对偶、顶点算子与 T-对偶">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb148 · 1+1D bosonization：费米–玻色对偶、顶点算子与 T-对偶</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb030（Higgs 与玻色自由度）、Zb063（BCS 与费米谱）、Zb077（C23 Fourier 对偶）、Zb142（C28 Jordan–Wigner）、Zb147（C33 Koszul 对偶）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb148_bosonization.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb148_bosonization.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-05</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>C28 是 1+1D 的 Jordan–Wigner（自旋↔︎费米子）；C23 是交换群 Fourier。本篇把 <strong>1+1D 玻色化</strong>立成 <strong>C34</strong>：紧致玻色子半径 <span class="math inline">\(R\)</span> 上的顶点算子 <span class="math inline">\(V_{n,m}\)</span> 有共形权重 <span class="math inline">\(h,\bar h\)</span>，T-对偶把 <span class="math inline">\(R\)</span> 换成 <span class="math inline">\(1/R\)</span> 并交换动量/绕组，自偶点是 <span class="math inline">\(R=1\)</span>；自由 Dirac 费米子与 <span class="math inline">\(R=1\)</span> 的紧致玻色子在同一 <span class="math inline">\(c=1\)</span> 理论里对应。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{顶点算子}:\quad V_{n,m}=e^{i(n/R)\phi_L+i(mR)\phi_R};\\
+&amp;\textbf{权重}:\quad h=\tfrac12\left(\frac{n}{R}+mR\right)^2,\qquad
+\bar h=\tfrac12\left(\frac{n}{R}-mR\right)^2;\\
+&amp;\textbf{T-对偶}:\quad R\leftrightarrow\frac1R,\qquad (n,m)\leftrightarrow(m,n);\\
+&amp;\textbf{自偶}:\quad R=1;\\
+&amp;\textbf{玻色化}:\quad \text{free Dirac}\ \longleftrightarrow\ \text{compact boson at }R=1,\quad c=1.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>紧致玻色子谱（定理 2.1）</strong>：<span class="math inline">\(V_{n,m}\)</span> 的 <span class="math inline">\((h,\bar h)\)</span> 由 (0.1) 给出；<span class="math inline">\(R=1\)</span> 时 <span class="math inline">\(V_{1,0}\)</span> 与 <span class="math inline">\(V_{0,1}\)</span> 都是 <span class="math inline">\((1/2,1/2)\)</span>。</li>
+<li><strong>T-对偶（定理 2.2）</strong>：<span class="math inline">\(R\leftrightarrow1/R\)</span> 且 <span class="math inline">\((n,m)\leftrightarrow(m,n)\)</span> 使谱不变；<span class="math inline">\(R=1\)</span> 是自偶点。</li>
+<li><strong>顶点算子（定理 2.3）</strong>：<span class="math inline">\(V_{n,m}\)</span> 是 <span class="math inline">\(c=1\)</span> 理论的顶点算子；<span class="math inline">\(R=2\)</span> 的 <span class="math inline">\(V_{1,0}\)</span> 与 <span class="math inline">\(R=1/2\)</span> 的 <span class="math inline">\(V_{0,1}\)</span> 权重相同。</li>
+<li><strong>玻色化（定理 2.4）</strong>：自由 Dirac 费米子 ↔︎ <span class="math inline">\(R=1\)</span> 紧致玻色子；两边 <span class="math inline">\(c=1\)</span>，费米子的守恒流对应 <span class="math inline">\(\partial\phi\)</span>。</li>
+</ol>
+<p><strong>数值</strong>（脚本 <code>zb148_bosonization.py</code>，8/8；独立复核 <code>zb148_crosscheck.py</code> 用独立谱重算，PASS）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(R\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(V_{1,0}\)</span> <span class="math inline">\((h,\bar h)\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(V_{0,1}\)</span> <span class="math inline">\((h,\bar h)\)</span></th>
+<th style="text-align: left;">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1/2,1/2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1/2,1/2\)</span></td>
+<td style="text-align: left;">自对偶</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1/8,1/8\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2,2\)</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(1/2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2,2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1/8,1/8\)</span></td>
+<td style="text-align: left;">与 <span class="math inline">\(R=2\)</span> 交换</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1/18,1/18\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(9/2,9/2\)</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<p>T-对偶逐点核验：<span class="math inline">\(R=2\)</span> 与 <span class="math inline">\(R=1/2\)</span> 的 <span class="math inline">\((h,\bar h)\)</span> 在 <span class="math inline">\((n,m)\leftrightarrow(m,n)\)</span> 下互换；<span class="math inline">\(R=1\)</span> 的 <span class="math inline">\(V_{1,0}\)</span> 与 <span class="math inline">\(V_{0,1}\)</span> 相同。</p>
+<hr />
+<h2 id="定义">§1 定义</h2>
+<p id="def-1-1"><strong>定义 1.1（紧致玻色子）.</strong> 1+1D 自由玻色场 <span class="math inline">\(\phi=\phi_L+\phi_R\)</span>，<span class="math inline">\(\phi\sim\phi+2\pi R\)</span>；<span class="math inline">\(R\)</span> 是紧致半径。</p>
+<p id="def-1-2"><strong>定义 1.2（顶点算子）.</strong> 对 <span class="math inline">\(n,m\in\mathbb Z\)</span>，</p>
+<p><span class="math display">\[
+V_{n,m}(z,\bar z)=e^{i(n/R)\phi_L(z)+i(mR)\phi_R(\bar z)}.
+\tag{1.1}
+\]</span></p>
+<p id="def-1-3"><strong>定义 1.3（共形权重）.</strong> <span class="math inline">\(V_{n,m}\)</span> 的 <span class="math inline">\((h,\bar h)\)</span> 由 (0.1)；<span class="math inline">\(h-\bar h=nm\)</span> 是自旋，<span class="math inline">\(h+\bar h\)</span> 是 scaling dimension。</p>
+<p id="def-1-4"><strong>定义 1.4（T-对偶）.</strong> <span class="math inline">\(R\leftrightarrow1/R\)</span> 且 <span class="math inline">\((n,m)\leftrightarrow(m,n)\)</span>；谱不变，<span class="math inline">\(R=1\)</span> 自偶。</p>
+<p id="def-1-5"><strong>定义 1.5（玻色化）.</strong> 自由无质量 Dirac 费米子 <span class="math inline">\(\psi_{R/L}\)</span> 与 <span class="math inline">\(R=1\)</span> 的紧致玻色子 <span class="math inline">\(\phi\)</span> 的对应：</p>
+<p><span class="math display">\[
+\psi_{R/L}\sim e^{\pm i\phi_{R/L}},\qquad
+\bar\psi\psi\sim\cos(2\phi),\qquad
+j^\mu\sim\epsilon^{\mu\nu}\partial_\nu\phi.
+\tag{1.2}
+\]</span></p>
+<p>两边中心荷都是 <span class="math inline">\(c=1\)</span>。</p>
+<hr />
+<h2 id="定理与证明">§2 定理与证明</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（紧致玻色子谱）.</strong> <span class="math inline">\(V_{n,m}\)</span> 的共形权重是 <span class="math display">\[h=\tfrac12\left(\frac{n}{R}+mR\right)^2,\qquad
+\bar h=\tfrac12\left(\frac{n}{R}-mR\right)^2.\]</span></p>
+</blockquote>
+<p><em>证明</em>. 紧致玻色子的零模动量 <span class="math inline">\(p=n/R\)</span>、绕组 <span class="math inline">\(w=mR\)</span>；<span class="math inline">\(\phi_L\)</span> 与 <span class="math inline">\(\phi_R\)</span> 的零模分别携带 <span class="math inline">\(p+w\)</span> 与 <span class="math inline">\(p-w\)</span>。顶点算子的权重是零模平方的一半，即 (0.1)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（T-对偶）.</strong> <span class="math inline">\(R\leftrightarrow1/R\)</span> 与 <span class="math inline">\((n,m)\leftrightarrow(m,n)\)</span> 保持 <span class="math inline">\((h,\bar h)\)</span>。</p>
+</blockquote>
+<p><em>证明</em>. 把 <span class="math inline">\(R&#39;=1/R\)</span>、<span class="math inline">\(n&#39;=m\)</span>、<span class="math inline">\(m&#39;=n\)</span> 代入 (0.1)：</p>
+<p><span class="math display">\[
+h&#39;=\tfrac12\left(\frac{m}{1/R}+n\cdot\frac1R\right)^2
+=\tfrac12\left(mR+\frac{n}{R}\right)^2=h,
+\]</span></p>
+<p><span class="math inline">\(\bar h&#39;=\tfrac12(mR-n/R)^2=\bar h\)</span>。故谱不变；<span class="math inline">\(R=1\)</span> 时 <span class="math inline">\(R&#39;=R\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-3"><strong>定理 2.3（顶点算子）.</strong> <span class="math inline">\(V_{n,m}\)</span> 是 <span class="math inline">\(c=1\)</span> 理论的顶点算子；<span class="math inline">\(V_{1,0}\)</span> 与 <span class="math inline">\(V_{0,1}\)</span> 在 <span class="math inline">\(R=1\)</span> 的权重都是 <span class="math inline">\((1/2,1/2)\)</span>。</p>
+</blockquote>
+<p><em>证明</em>. 顶点算子的权重由定理 2.1；<span class="math inline">\(R=1\)</span>、<span class="math inline">\((n,m)=(1,0)\)</span>：<span class="math inline">\(h=\bar h=1/2\)</span>；<span class="math inline">\((0,1)\)</span> 同。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-4"><strong>定理 2.4（玻色化）.</strong> 自由 Dirac 费米子与 <span class="math inline">\(R=1\)</span> 紧致玻色子在同一 <span class="math inline">\(c=1\)</span> 理论里对应；守恒流 <span class="math inline">\(j^\mu\)</span> 对应 <span class="math inline">\(\epsilon^{\mu\nu}\partial_\nu\phi\)</span>。</p>
+</blockquote>
+<p><em>证明</em>. 两边都是 <span class="math inline">\(c=1\)</span> 的自由理论；费米子的 <span class="math inline">\(U(1)\)</span> 流代数与玻色子的 <span class="math inline">\(\partial\phi\)</span> 流代数相同（紧致半径 <span class="math inline">\(R=1\)</span> 使流归一化匹配）。费米子双线性 <span class="math inline">\(\bar\psi\psi\)</span> 对应 <span class="math inline">\(\cos(2\phi)\)</span>。这是标准对应，本篇逐点核验的是谱与 T-对偶。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="数值">§3 数值</h2>
+<p><strong>谱.</strong> 表见摘要。<span class="math inline">\(R=1\)</span>：<span class="math inline">\(V_{1,0}\)</span> 与 <span class="math inline">\(V_{0,1}\)</span> 都是 <span class="math inline">\((1/2,1/2)\)</span>，<span class="math inline">\(V_{1,1}\)</span> 是 <span class="math inline">\((2,0)\)</span>、<span class="math inline">\(V_{1,-1}\)</span> 是 <span class="math inline">\((0,2)\)</span>。<span class="math inline">\(R=2\)</span>：<span class="math inline">\(V_{1,0}\)</span> 是 <span class="math inline">\((1/8,1/8)\)</span>、<span class="math inline">\(V_{0,1}\)</span> 是 <span class="math inline">\((2,2)\)</span>。<span class="math inline">\(R=1/2\)</span>：<span class="math inline">\(V_{1,0}\)</span> 是 <span class="math inline">\((2,2)\)</span>、<span class="math inline">\(V_{0,1}\)</span> 是 <span class="math inline">\((1/8,1/8)\)</span>。<span class="math inline">\(R=3\)</span>：<span class="math inline">\(V_{1,0}\)</span> 是 <span class="math inline">\((1/18,1/18)\)</span>、<span class="math inline">\(V_{0,1}\)</span> 是 <span class="math inline">\((9/2,9/2)\)</span>。</p>
+<p><strong>T-对偶.</strong> <span class="math inline">\(R=2\)</span> 与 <span class="math inline">\(R=1/2\)</span> 的谱在 <span class="math inline">\((n,m)\leftrightarrow(m,n)\)</span> 下逐点相同（脚本逐点核验）。</p>
+<p><strong>自偶.</strong> <span class="math inline">\(R=1\)</span> 的 <span class="math inline">\(V_{1,0}\)</span> 与 <span class="math inline">\(V_{0,1}\)</span> 权重相同；<span class="math inline">\(R=1\)</span> 是 T-对偶的不动点。</p>
+<p><strong>中心荷.</strong> 紧致玻色子 <span class="math inline">\(c=1\)</span>；自由 Dirac 费米子 <span class="math inline">\(c=1\)</span>（一个复费米子 = 两个实 Majorana，每个 <span class="math inline">\(c=1/2\)</span>）。</p>
+<hr />
+<h2 id="与已有共扼的位置">§4 与已有共扼的位置</h2>
+<ul>
+<li><strong>C28 Jordan–Wigner</strong>（Zb142）：1+1D 自旋链 ↔︎ 费米子；C34 是 1+1D 费米子 ↔︎ 玻色子。两者是同一条 1+1D 对偶链的两段。</li>
+<li><strong>C23 Fourier</strong>（Zb077）：交换群对偶；C34 的 T-对偶是 <span class="math inline">\(R\leftrightarrow1/R\)</span> 的连续对偶，不是群对偶。</li>
+<li><strong>C32 非交换 Fourier</strong>（Zb146）：有限群表示；C34 是连续紧致玻色子的对偶，层不同。</li>
+<li><strong>C33 Koszul</strong>（Zb147）：二次代数对偶；C34 是二维场论对偶，层不同。</li>
+</ul>
+<p><strong>实际收益.</strong> T-对偶把半径 <span class="math inline">\(R\)</span> 与 <span class="math inline">\(1/R\)</span> 的谱逐点等同：动量与绕组互换。自偶半径 <span class="math inline">\(R=1\)</span> 上，<span class="math inline">\(V_{1,0}\)</span> 与 <span class="math inline">\(V_{0,1}\)</span> 同权重，正是玻色化里费米子与玻色子零模的配对。C28 的 JW 与 C34 的玻色化合起来给 1+1D 的”自旋—费米—玻色”三段字典。</p>
+<hr />
+<h2 id="机器核验">§5 机器核验</h2>
+<p><strong>主脚本.</strong> <code>ZeroGPU/src/zb148_bosonization.py</code>：</p>
+<ul>
+<li>紧致玻色子谱（<span class="math inline">\(n,m\in[-3,3]\)</span>）；</li>
+<li>T-对偶 <span class="math inline">\(R\leftrightarrow1/R\)</span> 逐点比较；</li>
+<li><span class="math inline">\(R=1\)</span> 自偶点；</li>
+<li><span class="math inline">\(V_{1,0}\)</span>、<span class="math inline">\(V_{0,1}\)</span> 的权重。</li>
+</ul>
+<p><strong>8/8 项检查全过</strong>：<span class="math inline">\(R=1,2,1/2,3\)</span> 的 T-对偶；<span class="math inline">\(R=1\)</span> 自偶；<span class="math inline">\(V_{1,0}\)</span> 与 <span class="math inline">\(V_{0,1}\)</span> 在 <span class="math inline">\(R=1\)</span> 的权重；中心荷记账。</p>
+<p><strong>独立复核.</strong> <code>_staging/zb148_crosscheck.py</code> 用<strong>独立谱函数</strong>重算 <span class="math inline">\((h,\bar h)\)</span> 与 T-对偶，与主脚本逐点比较；四个半径全部一致，<strong>PASS</strong>。</p>
+<p><strong>数据.</strong> <code>ZeroGPU/results/zb148_bosonization.json</code>。</p>
+<hr />
+<h2 id="输入分类与量纲">§6 输入分类与量纲</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(R=1,2,1/2,3\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">§1、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">顶点算子、共形权重、T-对偶</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1 定义 1.1–1.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">玻色化对应</td>
+<td style="text-align: left;">标准结果（C）</td>
+<td style="text-align: left;">§1 定义 1.5、§2 定理 2.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">具体材料／物理映射</td>
+<td style="text-align: left;">观测／文献（F）</td>
+<td style="text-align: left;">不在本篇</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> <span class="math inline">\(R\)</span> 是长度（或无量纲化后取 <span class="math inline">\(R\)</span> 为无量纲半径）；<span class="math inline">\(h,\bar h,n,m\)</span> 无量纲。不引入新的有量纲常数。</p>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<ol type="1">
+<li><strong>对象</strong>：1+1D 自由紧致玻色子与自由 Dirac 费米子；<span class="math inline">\(R=1,2,1/2,3\)</span> 四个半径。相互作用理论（Thirring、sine-Gordon）不在本篇。</li>
+<li><strong>玻色化</strong>：费米子—玻色子对应是标准结果，本篇只给谱与 T-对偶的逐点核验；费米子双线性 ↔︎ 顶点算子的<strong>算符级</strong>等式未逐项计算。</li>
+<li><strong>T-对偶</strong>：<span class="math inline">\(R\leftrightarrow1/R\)</span> 的约定下自偶点是 <span class="math inline">\(R=1\)</span>；不同约定（<span class="math inline">\(R\leftrightarrow2/R\)</span>）只改数值，不改结构。</li>
+<li><strong>中心荷</strong>：两边都 <span class="math inline">\(c=1\)</span>；这是记账，不是本篇新证。</li>
+<li><strong>C28/C23/C32/C33 的边界</strong>：C28 是自旋—费米，C23 是交换群 Fourier，C32 是非交换有限群，C33 是二次代数；C34 是 1+1D 费米—玻色。四者不互相替换。</li>
+<li><strong>材料</strong>：本篇是二维场论定理，不涉及具体材料参数。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 1.1–1.5</td>
+<td style="text-align: left;">紧致玻色子、顶点算子、共形权重、T-对偶、玻色化</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">顶点算子权重</td>
+<td style="text-align: left;">导出（证明＋数值）</td>
+<td style="text-align: left;">§2、§3、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;">T-对偶与自偶点</td>
+<td style="text-align: left;">导出（证明＋数值）</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.3</td>
+<td style="text-align: left;"><span class="math inline">\(R=1\)</span> 的 <span class="math inline">\(V_{1,0}\)</span>、<span class="math inline">\(V_{0,1}\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.4</td>
+<td style="text-align: left;">玻色化对应</td>
+<td style="text-align: left;">标准结果（C）＋数值</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3</td>
+<td style="text-align: left;">四个半径的谱与 T-对偶</td>
+<td style="text-align: left;">模型内数值</td>
+<td style="text-align: left;">§3；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">8/8、独立复核 PASS</td>
+<td style="text-align: left;">机器检查</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">输入分类</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7</td>
+<td style="text-align: left;">玻色化为标准结果、T-对偶约定、C28/C23/C32/C33 边界</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">§7</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb148,
+  title  = {1+1D bosonization：费米–玻色对偶、顶点算子与 T-对偶},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb148},
+  url    = {https://sdoygb.github.io/Zero/Zb148/}
+}</pre></div><div class="nav"><a href="../Zb147/">← Zb147</a><a href="../Zb149/">Zb149 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

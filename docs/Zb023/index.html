@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb023 · 场与观察者：局域代数、门、以及观察者作为子系统</title>
+<meta name="description" content="场与观察者：局域代数、门、以及观察者作为子系统">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb023 · 场与观察者：局域代数、门、以及观察者作为子系统</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb018（读出）、Zb021（测量与无信号）、Zb022（复合与纠缠）</td></tr><tr><th>登记日期</th><td>2026-10-30</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把”场”与”观察者”都写成<strong>子系统</strong>，并给出三条可算的结论：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{局域代数}:\ \mathcal A_A=\mathcal B(\mathcal H_A)\otimes I_B,\quad \mathcal A_B=I_A\otimes\mathcal B(\mathcal H_B);\\
+&amp;\textbf{局域交换}:\ [\mathcal A_A,\mathcal A_B]=0\ \Longrightarrow\ \text{两侧读出互不干扰};\\
+&amp;\textbf{观察者}:\ \text{观察者是被耦合的子系统，其&quot;记录&quot;是它自身的态}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>三条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>局域交换（定理 1.2）</strong>：两侧局域算子交换，故两侧的读数互不改变。</li>
+<li><strong>门（定理 2.2）</strong>：任何保迹、保正（完全正）的映射都可实现为”系统-辅助耦合 + 部分迹”，这是测量的普遍模型。</li>
+<li><strong>观察者即子系统（命题 3.2）</strong>：把观察者当作第三子系统后，“读出”就是它与系统的关联；退相干公式（Zb021 定理 3.2）直接适用。</li>
+</ol>
+<p><strong>一处记账</strong>：切分”系统 / 环境 / 观察者”是<strong>结构选择（I）</strong>；给定切分，全部结论是定理。</p>
+<hr />
+<h2 id="局域代数">§1 局域代数</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（局域算子）.</strong> 在 <span class="math inline">\(\mathcal H_A\otimes\mathcal H_B\)</span> 上，</p>
+</blockquote>
+<p><span class="math display">\[
+\mathcal A_A:=\{\,X\otimes I_B\ :\ X\in\mathcal B(\mathcal H_A)\,\},\qquad
+\mathcal A_B:=\{\,I_A\otimes Y\ :\ Y\in\mathcal B(\mathcal H_B)\,\}.
+\tag{1.1}
+\]</span></p>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（局域交换）.</strong> 对任意 <span class="math inline">\(X\otimes I_B\in\mathcal A_A\)</span> 与 <span class="math inline">\(I_A\otimes Y\in\mathcal A_B\)</span>：</p>
+</blockquote>
+<p><span class="math display">\[
+[X\otimes I_B,\ I_A\otimes Y]=0 .
+\tag{1.2}
+\]</span></p>
+<p><em>证明.</em> 用 Kronecker 乘积的乘法规则 <span class="math inline">\((X\otimes Y)(X&#39;\otimes Y&#39;)=(XX&#39;)\otimes(YY&#39;)\)</span>：</p>
+<p><span class="math display">\[
+(X\otimes I)(I\otimes Y)=X\otimes Y=(I\otimes Y)(X\otimes I).
+\]</span></p>
+<p><span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-1-3"><strong>推论 1.3（局域读出互不干扰）.</strong> 对任意态 <span class="math inline">\(\rho_{AB}\)</span>：</p>
+</blockquote>
+<p><span class="math display">\[
+\operatorname{tr}\bigl(\rho_{AB}(X\otimes Y)\bigr)=\operatorname{tr}\bigl(\rho_{AB}(I\otimes Y)(X\otimes I)\bigr),
+\tag{1.3}
+\]</span></p>
+<p>即两侧的读数乘积与”谁先读”无关。</p>
+<p><em>证明.</em> 由 (1.2) 交换次序，再取迹。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这条与 Zb021 定理 2.2（无信号）是同一件事的两个面：无信号说的是”远端测量的选择不影响本地统计”，局域交换说的是”两侧算子可交换”。后者是前者的代数根源。</p>
+<hr />
+<h2 id="门与普遍测量">§2 门与普遍测量</h2>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（量子门）.</strong> 作用在系统上的<strong>门</strong>是保迹、完全正的线性映射</p>
+</blockquote>
+<p><span class="math display">\[
+\Phi:\mathcal B(\mathcal H_S)\to\mathcal B(\mathcal H_S),\qquad \operatorname{tr}\Phi(\rho)=\operatorname{tr}\rho .
+\tag{2.1}
+\]</span></p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（门＝耦合＋部分迹）.</strong> 任给门 <span class="math inline">\(\Phi\)</span>，存在辅助系统 <span class="math inline">\(E\)</span>、辅助态 <span class="math inline">\(\lvert 0\rangle\langle0\rvert\)</span> 与酉 <span class="math inline">\(U\)</span>，使</p>
+</blockquote>
+<p><span class="math display">\[
+\Phi(\rho)=\operatorname{tr}_E\Bigl[U(\rho\otimes\lvert 0\rangle\langle0\rvert)U^\ast\Bigr].
+\tag{2.2}
+\]</span></p>
+<p><em>证明（结构性构造）.</em> 取 <span class="math inline">\(E\)</span> 的维数不小于 Kraus 秩。设 <span class="math inline">\(\Phi(\rho)=\sum_kM_k\rho M_k^\ast\)</span>（<span class="math inline">\(\sum_kM_k^\ast M_k=I\)</span>，Kraus 表示）。令 <span class="math inline">\(U\)</span> 在基 <span class="math inline">\(\lvert s\rangle\otimes\lvert k\rangle\)</span> 上定义为 <span class="math inline">\(U(\lvert s\rangle\otimes\lvert0\rangle)=\sum_k(M_k\lvert s\rangle)\otimes\lvert k\rangle\)</span>；由 <span class="math inline">\(\sum_kM_k^\ast M_k=I\)</span> 知 <span class="math inline">\(U\)</span> 保范数，可延拓为酉。代入 (2.2) 并对 <span class="math inline">\(E\)</span> 取部分迹（基正交）得 <span class="math inline">\(\sum_kM_k\rho M_k^\ast=\Phi(\rho)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-3"><strong>推论 2.3（测量是门 ＋ 读出）.</strong> 任何效应族测量都可写成”先用 <span class="math inline">\(U\)</span> 与指针系统耦合、再对指针取部分迹、再读指针”。故 Zb021 的效应模型与”耦合”是同一件事。</p>
+</blockquote>
+<p><em>证明.</em> 取 <span class="math inline">\(E\)</span> 为指针系统、<span class="math inline">\(M_k=\sqrt{E_k}\)</span>；由 <span class="math inline">\(\sum_kE_k=I\)</span> 得 <span class="math inline">\(\sum_kM_k^\ast M_k=I\)</span> 成立，套用定理 2.2。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> “测量”不需要额外的坍缩机制：它是<strong>耦合 + 部分迹</strong>。指针系统的态就是记录。</p>
+<hr />
+<h2 id="观察者作为子系统">§3 观察者作为子系统</h2>
+<blockquote>
+<p id="def-3-1"><strong>定义 3.1（观察者）.</strong> 把观察者当作子系统 <span class="math inline">\(O\)</span>，它与被观系统 <span class="math inline">\(S\)</span> 的耦合给出联合态 <span class="math inline">\(\rho_{SO}\)</span>；观察者的”记录”是 <span class="math inline">\(\rho_O\)</span> 的读出。</p>
+</blockquote>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（读出＝关联）.</strong> 若 <span class="math inline">\(S\)</span> 与 <span class="math inline">\(O\)</span> 在正交基上耦合，</p>
+</blockquote>
+<p><span class="math display">\[
+\lvert\Psi\rangle_{SO}=\sum_kc_k\lvert s_k\rangle\lvert o_k\rangle,\qquad\langle o_j\rvert o_k\rangle=\delta_{jk},
+\tag{3.1}
+\]</span></p>
+<p>则</p>
+<p><span class="math display">\[
+\rho_S=\sum_k|c_k|^2\lvert s_k\rangle\langle s_k\rvert,\qquad
+\rho_O=\sum_k|c_k|^2\lvert o_k\rangle\langle o_k\rvert ,
+\tag{3.2}
+\]</span></p>
+<p>且两侧的读出计数<strong>同谱</strong>：<span class="math inline">\(\Pr_S(k)=\Pr_O(k)=|c_k|^2\)</span>。</p>
+<p><em>证明.</em> 由 Zb021 定理 3.2（环境正交 ⟹ 非对角元为零）分别对 <span class="math inline">\(S\)</span>、<span class="math inline">\(O\)</span> 取部分迹；两式的系数都是 <span class="math inline">\(|c_k|^2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-3-3"><strong>推论 3.3（观察者的位置可换）.</strong> 在 (3.1) 的耦合下，“谁记录谁”不改变计数比：把 <span class="math inline">\(S\)</span> 与 <span class="math inline">\(O\)</span> 的角色互换，得到同一组 <span class="math inline">\(|c_k|^2\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> (3.2) 两式系数相同，交换 <span class="math inline">\(S\leftrightarrow O\)</span> 只是交换两行。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 观察者在本库是<strong>普通子系统</strong>：它没有特权地位，读取到的就是它与系统的关联。这解释了为什么”测量问题”在代数层面是”选哪个切分”的问题——切分是结构选择（I）。</p>
+<hr />
+<h2 id="场的写法">§4 场的写法</h2>
+<blockquote>
+<p id="def-4-1"><strong>定义 4.1（场）.</strong> 若指标集是空间的点，则 <span class="math inline">\(\{A(x)\}\)</span> 是一族局域算子；两个不同点上的算子满足</p>
+</blockquote>
+<p><span class="math display">\[
+[A(x),A(y)]=0\qquad(x\ne y)\quad(\text{玻色型}) ,
+\tag{4.1}
+\]</span></p>
+<p>或反对易（费米型）。前者是”局域性”的代数表述。</p>
+<blockquote>
+<p id="prop-4-2"><strong>命题 4.2（局域性与无信号一致）.</strong> 若 <span class="math inline">\(A(x)\)</span>、<span class="math inline">\(A(y)\)</span> 交换，则在 <span class="math inline">\(x\)</span> 处的测量不改变 <span class="math inline">\(y\)</span> 处的统计。</p>
+</blockquote>
+<p><em>证明.</em> 与定理 1.2／推论 1.3 同一论证（把 <span class="math inline">\(x,y\)</span> 当作 <span class="math inline">\(A,B\)</span> 两侧）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 场的”局域性”在本库不是公设，而是<strong>算子交换性</strong>；它与 Zb022 的纠缠并不冲突：纠缠说的是态的不可分，局域性说的是算子的可交换。两者分属不同对象，这一点必须分开记账。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">对象</th>
+<th style="text-align: left;">陈述</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">态</td>
+<td style="text-align: left;">可以不可分（纠缠，Schmidt 秩 <span class="math inline">\(&gt;1\)</span>）</td>
+<td style="text-align: left;">Zb022 命题 1.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">算子</td>
+<td style="text-align: left;">不同点的算子交换</td>
+<td style="text-align: left;">命题 4.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">读数</td>
+<td style="text-align: left;">远端测量不改本地统计</td>
+<td style="text-align: left;">Zb021 定理 2.2</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="记账">§5 记账</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">系统/环境/观察者的切分</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">切分方式决定”谁是观察者”</td>
+</tr>
+<tr>
+<td style="text-align: left;">每点一个局域代数</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">空间点集由舞台（Zb006）给出</td>
+</tr>
+<tr>
+<td style="text-align: left;">局域交换、门＝耦合＋部分迹</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">定理 1.2、2.2</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="量纲">§6 量纲</h2>
+<ul>
+<li>全部为无量纲算子；观测量纲由具体物理量决定。</li>
+<li>本篇不引入有量纲常数。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.2</td>
+<td style="text-align: left;">局域算子交换</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 1.3</td>
+<td style="text-align: left;">读数乘积与次序无关</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;">门＝耦合＋部分迹</td>
+<td style="text-align: left;">导出（Kraus 构造）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.2</td>
+<td style="text-align: left;">读出＝关联；两侧同谱</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.2</td>
+<td style="text-align: left;">场局域性＝交换性</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb023,
+  title  = {场与观察者：局域代数、门、以及观察者作为子系统},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb023},
+  url    = {https://sdoygb.github.io/Zero/Zb023/}
+}</pre></div><div class="nav"><a href="../Zb022/">← Zb022</a><a href="../Zb024/">Zb024 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

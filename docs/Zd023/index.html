@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zd023 · 模型谱的强耦合端：slab 的 $T_c$ 从 Allen–Dynes 到全谱</title>
+<meta name="description" content="模型谱的强耦合端：slab 的 $T_c$ 从 Allen–Dynes 到全谱">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zd023 · 模型谱的强耦合端：slab 的 $T_c$ 从 Allen–Dynes 到全谱</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（模型篇）</td></tr><tr><th>前置</th><td>Zd018（slab 模型与 AD 的 $T_c$）、Zd022（全谱 Eliashberg 的检验、强耦合段无稳定谱）、Zb037（能隙方程）、Zb072 §11（AD 形式）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`src/slab_eliashberg.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`data/slab_eliashberg.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-22</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zd018 §5 的 slab（<span class="math inline">\(4\times4\times16\)</span>，8 层 C＋8 层 W）给的谱落在 <span class="math inline">\((\lambda,\omega_{\log})\approx(3.3\text{–}4.7,\ 990\text{–}1090\ \mathrm K)\)</span>——<strong>AD 未被验证的强耦合段</strong>（Zd022 已说明库里没有这个段的稳定谱）。本篇把同一组模式写成 <span class="math inline">\(\alpha^2F\)</span>，用 Zd022 的线性化 Eliashberg 求解器重算：</p>
+<p><strong>两条结果</strong>（本篇的 <span class="math inline">\(\lambda\)</span> 是 Zd018 §5 超胞总和；每原胞归一见 Zd031）：</p>
+<ol type="1">
+<li><strong>AD 在强耦合端低估</strong>：<span class="math inline">\(D_I=5\)</span>（<span class="math inline">\(\lambda=3.3\)</span>–<span class="math inline">\(4.7\)</span>）时 <span class="math inline">\(T_c^{\rm AD}=199\)</span>–<span class="math inline">\(213\ \mathrm K\)</span>，<span class="math inline">\(T_c^{\rm full}=278\)</span>–<span class="math inline">\(314\ \mathrm K\)</span>，比值 <span class="math inline">\(1.40\)</span>–<span class="math inline">\(1.51\)</span>；<span class="math inline">\(D_I=10\)</span>（<span class="math inline">\(\lambda=13\)</span>–<span class="math inline">\(19\)</span>）时 <span class="math inline">\(2.49\)</span>–<span class="math inline">\(2.71\)</span>。</li>
+<li><strong>slab 的”差 1 K”只在 AD 内成立</strong>：AD 给 <span class="math inline">\(196\)</span>–<span class="math inline">\(271\ \mathrm K\)</span>；全谱给 <span class="math inline">\(278\)</span>–<span class="math inline">\(314\ \mathrm K\)</span>——<span class="math inline">\(D_I=5\)</span>、<span class="math inline">\(\kappa=2\)</span>–<span class="math inline">\(3\)</span> 的两格已过 <span class="math inline">\(300\ \mathrm K\)</span>。</li>
+</ol>
+<p><strong>一条判定</strong>：强耦合端的 <span class="math inline">\(T_c\)</span> 对形式敏感（AD 到全谱差 <span class="math inline">\(40\%\)</span>–<span class="math inline">\(50\%\)</span>，<span class="math inline">\(\lambda&gt;10\)</span> 差 <span class="math inline">\(2.5\)</span> 倍）；任何”<span class="math inline">\(T_c\)</span> 差一点”的结论都必须标明用哪个形式。slab 的 300 K 判定因此从”卡在 <span class="math inline">\(\omega_{\log}\)</span>“变成”AD 内卡在 <span class="math inline">\(\omega_{\log}\)</span>，全谱内已过线”。</p>
+<hr />
+<h2 id="构造与核对">§1 构造与核对</h2>
+<p>slab 的谱（Zd018 §5）：模式 <span class="math inline">\((\omega_i,g_i)\)</span>，<span class="math inline">\(g_i=D_Iq\,u_i\)</span>，<span class="math inline">\(u_i=\sqrt{\hbar/(2m_C\omega_i)}\sqrt{W_i}\)</span>；写成 <span class="math display">\[\alpha^2F(\omega)=N_B\sum_i g_i^2\,\delta(\omega-\omega_i),\]</span> 高斯展宽 <span class="math inline">\(\sigma=0.04\,\omega_{\max}\)</span>；<span class="math inline">\(\omega\)</span> 与 <span class="math inline">\(g\)</span> 全部用 meV 归一（<span class="math inline">\(\lambda=2\int\alpha^2F/\omega\,d\omega\)</span> 无量纲）。</p>
+<p><strong>核对</strong>：由 <span class="math inline">\(\alpha^2F\)</span> 重算的 <span class="math inline">\((\lambda,\omega_{\log})\)</span> 与 Zd018 的逐模式求和一致到 <span class="math inline">\(1.5\%\)</span>（<span class="math inline">\(\kappa=3\)</span>：<span class="math inline">\(4.15/4.14\)</span>、<span class="math inline">\(1049/1056\ \mathrm K\)</span>；<span class="math inline">\(\kappa=8\)</span>：<span class="math inline">\(3.48/3.45\)</span>、<span class="math inline">\(1077/1092\ \mathrm K\)</span>）。</p>
+<p><strong>求解器</strong>：Zd022 的线性化 Eliashberg（<span class="math inline">\(\mu^*=0.12\)</span>、<span class="math inline">\(N=200\)</span>、<span class="math inline">\(\omega_{\rm cut}=10\omega_{\max}\)</span>、<span class="math inline">\(T\in[50,1000]\ \mathrm K\)</span>）；BCS 极限自检 <span class="math inline">\(+1.6\%\)</span>。</p>
+<hr />
+<h2 id="结果">§2 结果</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(\kappa\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(D_I\)</span> (eV)</th>
+<th style="text-align: right;"><span class="math inline">\(\lambda\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\omega_{\log}\)</span> (K)</th>
+<th style="text-align: right;"><span class="math inline">\(T_c^{\rm AD}\)</span> (K)</th>
+<th style="text-align: right;"><span class="math inline">\(T_c^{\rm full}\)</span> (K)</th>
+<th style="text-align: right;">比值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.66\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(990\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(208\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(314\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.51\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(18.64\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(990\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(255\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(692\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.71\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.15\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1049\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(213\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(309\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.45\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16.61\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1049\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(268\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(688\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.57\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.72\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1081\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(212\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(299\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.41\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(14.89\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1081\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(274\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(682\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.49\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.48\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1077\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(206\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(288\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.40\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(13.91\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1077\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(271\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(675\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.49\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.35\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1057\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(199\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(278\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.40\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(13.38\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1057\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(265\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(665\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.51\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（三条）.</strong></p>
+<ol type="1">
+<li><strong>比值随 <span class="math inline">\(\lambda\)</span> 涨</strong>：<span class="math inline">\(\lambda\approx3.4\)</span>–<span class="math inline">\(4.7\)</span> 给 <span class="math inline">\(1.40\)</span>–<span class="math inline">\(1.51\)</span>；<span class="math inline">\(\lambda\approx13\)</span>–<span class="math inline">\(19\)</span> 给 <span class="math inline">\(2.49\)</span>–<span class="math inline">\(2.71\)</span>。方向与”AD 是弱中耦合的拟合”一致，量级比 Zd022 在不稳定谱上看到的 <span class="math inline">\(1.5\)</span> 还大——那批谱的 <span class="math inline">\(\lambda\)</span> 只有 <span class="math inline">\(1.5\)</span>–<span class="math inline">\(3\)</span>。</li>
+<li><strong><span class="math inline">\(\omega_{\log}\)</span> 的依赖弱</strong>：同一 <span class="math inline">\(D_I\)</span> 下，<span class="math inline">\(\kappa\)</span> 从 <span class="math inline">\(2\)</span> 到 <span class="math inline">\(12\)</span>（<span class="math inline">\(\omega_{\log}\)</span> 从 <span class="math inline">\(990\)</span> 到 <span class="math inline">\(1081\ \mathrm K\)</span>）几乎不动比值；主导变量是 <span class="math inline">\(\lambda\)</span>。</li>
+<li><strong>slab 的窗口判定翻转</strong>：AD 下 <span class="math inline">\(D_I=5\)</span> 全部在 <span class="math inline">\(300\ \mathrm K\)</span> 以下（<span class="math inline">\(199\)</span>–<span class="math inline">\(213\)</span>）；全谱下 <span class="math inline">\(278\)</span>–<span class="math inline">\(314\)</span>，<span class="math inline">\(\kappa=2\)</span>、<span class="math inline">\(3\)</span> 两格过线。<strong>“差 1 K”只在 AD 内成立。</strong></li>
+</ol>
+<hr />
+<h2 id="判定">§3 判定</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">问题</th>
+<th style="text-align: left;">答案</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">AD 在 slab 的 <span class="math inline">\(\lambda=3\)</span>–<span class="math inline">\(5\)</span> 段准吗？</td>
+<td style="text-align: left;">不准：低估 <span class="math inline">\(40\%\)</span>–<span class="math inline">\(50\%\)</span></td>
+<td style="text-align: left;">数值（模型谱）</td>
+</tr>
+<tr>
+<td style="text-align: left;">在 <span class="math inline">\(\lambda&gt;10\)</span> 呢？</td>
+<td style="text-align: left;">低估 <span class="math inline">\(2.5\)</span> 倍</td>
+<td style="text-align: left;">数值（模型谱）</td>
+</tr>
+<tr>
+<td style="text-align: left;">slab 的 <span class="math inline">\(T_c\)</span> 是多少？</td>
+<td style="text-align: left;">AD <span class="math inline">\(196\)</span>–<span class="math inline">\(271\ \mathrm K\)</span>；全谱 <span class="math inline">\(278\)</span>–<span class="math inline">\(314\ \mathrm K\)</span>（<span class="math inline">\(D_I=5\)</span>）；<span class="math inline">\(665\)</span>–<span class="math inline">\(692\ \mathrm K\)</span>（<span class="math inline">\(D_I=10\)</span>）</td>
+<td style="text-align: left;">模型（两形式）</td>
+</tr>
+<tr>
+<td style="text-align: left;">300 K 过得了吗？</td>
+<td style="text-align: left;">AD 内不过（差 <span class="math inline">\(1\ \mathrm K\)</span>）；全谱内 <span class="math inline">\(D_I=5\)</span>、<span class="math inline">\(\kappa=2\)</span>–<span class="math inline">\(3\)</span> 过线</td>
+<td style="text-align: left;">模型判定</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§4 边界</h2>
+<ol type="1">
+<li><strong>谱是模型</strong>：slab 的 <span class="math inline">\(\alpha^2F\)</span> 是中心弹簧＋<span class="math inline">\(4\times4\times16\)</span> 簇的本征模，不是第一性谱；真实界面谱的峰形与展宽会改这个比值。</li>
+<li><strong>强耦合外推</strong>：求解器本身在 <span class="math inline">\(\lambda=3\)</span>–<span class="math inline">\(19\)</span> 没有实验谱校核（Zd022 §4：库里没有稳定样本）；本篇给的是”同一求解器下”的对照，不是绝对 <span class="math inline">\(T_c\)</span>。</li>
+<li><strong><span class="math inline">\(\mu^*=0.12\)</span></strong>：两式同用；<span class="math inline">\(\mu^*\)</span> 的 <span class="math inline">\(0.02\)</span> 变化在 <span class="math inline">\(\lambda=3\)</span> 处给 <span class="math inline">\(\sim4\%\)</span>（Zd003 的敏感度表），不改比值。</li>
+<li><strong><span class="math inline">\(\omega_{\rm cut}\)</span></strong>：<span class="math inline">\(\mu^*\)</span> 的截断取 <span class="math inline">\(10\omega_{\max}\)</span>；换截断会移动绝对值（<span class="math inline">\(\lambda=3\)</span> 处估计 <span class="math inline">\(&lt;10\%\)</span>），比值的方向不变。</li>
+<li><strong>“过 300 K”是模型内的</strong>：它依赖 <span class="math inline">\(D_I\)</span>、<span class="math inline">\(N_B\)</span>、<span class="math inline">\(\kappa\)</span> 三个输入。<span class="math inline">\(D_I\)</span> 现已由 C–W 结构估到 <span class="math inline">\(8.9\ \mathrm{eV}\)</span>（Zd024），比本篇用的 <span class="math inline">\(5\ \mathrm{eV}\)</span> 高约 <span class="math inline">\(1.8\)</span> 倍；<span class="math inline">\(N_B\)</span> 与 <span class="math inline">\(\kappa\)</span> 仍是输入（Zd018 §4 的四件界面量）。</li>
+</ol>
+<hr />
+<h2 id="复跑">复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero261117</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/slab_eliashberg.py     <span class="co"># 约 2 分钟</span></span></code></pre></div>
+<p><strong>核对数</strong>：<span class="math inline">\(\kappa=3\)</span>：<span class="math inline">\(\lambda=4.15\)</span>（模式 <span class="math inline">\(4.14\)</span>）、<span class="math inline">\(\omega_{\log}=1049\)</span>（<span class="math inline">\(1056\)</span>）；比值 <span class="math inline">\(1.40\)</span>–<span class="math inline">\(1.51\)</span>（<span class="math inline">\(D_I=5\)</span>）、<span class="math inline">\(2.49\)</span>–<span class="math inline">\(2.71\)</span>（<span class="math inline">\(D_I=10\)</span>）。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">§1 构造</td>
+<td style="text-align: left;"><span class="math inline">\(\alpha^2F\)</span> 与模式求和一致到 <span class="math inline">\(1.5\%\)</span></td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§2 表</td>
+<td style="text-align: left;">十个配置的 AD／全谱</td>
+<td style="text-align: left;">数值（模型谱）</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3 判定</td>
+<td style="text-align: left;">强耦合端的比值与 slab 的 300 K</td>
+<td style="text-align: left;">模型判定</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4 边界</td>
+<td style="text-align: left;">五条</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zd023,
+  title  = {模型谱的强耦合端：slab 的 $T_c$ 从 Allen–Dynes 到全谱},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zd023},
+  url    = {https://sdoygb.github.io/Zero/Zd023/}
+}</pre></div><div class="nav"><a href="../Zd022/">← Zd022</a><a href="../Zd024/">Zd024 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

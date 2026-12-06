@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb084 · 因果集合的归属：位置给的偏序、闭合给的记录</title>
+<meta name="description" content="因果集合的归属：位置给的偏序、闭合给的记录">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb084 · 因果集合的归属：位置给的偏序、闭合给的记录</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb001（场＝零和超平面）、Zb003（层表、词与闭合）、Zb006（舞台是输入）、Zb023（观察者作为子系统）、Zb049（引擎与周期化）、Zb071（因果偏序、圆的判据、入档的门）、Zb074（记录层与回写）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb084_causal_ownership.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb084_causal_ownership.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-06</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇判一件事：<strong>「拥有因果集合」是三笔里最便宜的一笔</strong>——它由位置继承，不由互动挣得。留下记录要另一笔，闭合整个集合则与只增互斥。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{归属}:\ (E,\ \prec\!\mid_E)\ \text{是严格偏序集，只要}\ E\subseteq V\times\mathbb N,\ E\ne\varnothing;\\
+&amp;\textbf{端点}:\ |E|&lt;\infty\ \Longrightarrow\ E\ \text{有极小元与极大元（有「当下」）};\\
+&amp;\textbf{入档}:\ \text{记录的写入源是闭合计数}\ m_t;\qquad \text{非零内容}\iff\beta_1&gt;0;\\
+&amp;\textbf{互斥}:\ \text{周期段上记录一圈的总增量为零}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>归属（定理 2.2）</strong>：任意非空事件集 <span class="math inline">\(E\subseteq V\times\mathbb N\)</span> 上，<span class="math inline">\(\prec\)</span> 的限制是严格偏序。条件只有 <span class="math inline">\(E\ne\varnothing\)</span>——不问闭合、不问记录、不问互动。</li>
+<li><strong>端点（定理 3.1）</strong>：非空有限集必有极小元与极大元；「每个事件的原因与结果都在集合内」对非空有限集不成立。</li>
+<li><strong>入档（命题 4.3）</strong>：记录只由闭合事件写，非零内容要求 <span class="math inline">\(\beta_1&gt;0\)</span>；树上全部闭合走道的流为零。</li>
+<li><strong>互斥（命题 5.1）</strong>：有限状态自映射的周期段上，一圈内的写入总量为零。</li>
+</ol>
+<hr />
+<h2 id="三个对象先分开">§1 三个对象先分开</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">名字</th>
+<th style="text-align: left;">是什么</th>
+<th style="text-align: left;">由什么给</th>
+<th style="text-align: left;">库内依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>因果集合</strong></td>
+<td style="text-align: left;"><span class="math inline">\((E,\prec\!\mid_E)\)</span>，<span class="math inline">\(E\subseteq V\times\mathbb N\)</span> 事件集</td>
+<td style="text-align: left;">舞台 <span class="math inline">\(\Gamma=(V,E)\)</span> 与步指标 <span class="math inline">\(\tau\)</span></td>
+<td style="text-align: left;">Zb071 定义 1.2、命题 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>记录</strong></td>
+<td style="text-align: left;"><span class="math inline">\(R_t(v)\in\mathbb Z_{\ge0}\)</span> 逐点计数，只增</td>
+<td style="text-align: left;">闭合事件与计数函数 <span class="math inline">\(g\)</span></td>
+<td style="text-align: left;">Zb074 定义 1.1、命题 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>舞台</strong></td>
+<td style="text-align: left;">图 <span class="math inline">\(\Gamma\)</span> 与耦合 <span class="math inline">\(L\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb006 定理 3.2、§4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>词表（本篇只此一义）</strong>：<strong>闭合</strong>＝词回到起点，判据是逐点散度为零（Zb003 命题 2.3）；<strong>闭环</strong>＝轨道周期化（Zb049 定义 1.1）。两个词不混。</p>
+<p><strong>为什么必须分开</strong>：「留下痕迹并形成集合」把两件事并成了一件。在这个库里它们由不同的东西给：集合由位置给（§2、§3），记录由闭合给（§4）。合成一个「集合」，归属问题就没有判据了。</p>
+<hr />
+<h2 id="归属prec-是继承的">§2 归属：<span class="math inline">\(\prec\)</span> 是继承的</h2>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（事件集与因果集合）.</strong> 设 <span class="math inline">\(S\)</span> 是舞台上占位的子系统。它在第 <span class="math inline">\(i\)</span> 步于顶点 <span class="math inline">\(v\)</span> 与外界交换一次（接收或发出），记为一个<strong>事件</strong> <span class="math inline">\(e=(v,i)\)</span>；全部事件的集合 <span class="math inline">\(E\subseteq V\times\mathbb N\)</span> 称为 <span class="math inline">\(S\)</span> 的<strong>事件集</strong>。定义</p>
+</blockquote>
+<p><span class="math display">\[
+C_S:=\bigl(E,\ \prec\!\mid_E\bigr),\qquad
+(v,i)\prec(w,j)\iff j&gt;i\ \text{且}\ w\ \text{恰在}\ j-i\ \text{步可达自}\ v .
+\tag{2.1}
+\]</span></p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（归属）.</strong> 设 <span class="math inline">\(E\subseteq V\times\mathbb N\)</span> 非空。则 <span class="math inline">\(\prec\!\mid_E\)</span> 是 <span class="math inline">\(E\)</span> 上的严格偏序：非自反、传递、反对称。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\prec\)</span> 在 <span class="math inline">\(V\times\mathbb N\)</span> 上是严格偏序（Zb071 命题 2.2，非自反／传递／反对称三条）。限制到子集后三条逐条继承：</p>
+<p><strong>非自反</strong>：若 <span class="math inline">\(e\prec e\)</span>，设 <span class="math inline">\(e=(v,i)\)</span>，则要求 <span class="math inline">\(i&gt;i\)</span>，矛盾。 <strong>传递</strong>：<span class="math inline">\(e\prec f\)</span> 给 <span class="math inline">\(w\)</span> 在 <span class="math inline">\(j-i\)</span> 步可达自 <span class="math inline">\(v\)</span>，<span class="math inline">\(f\prec g\)</span> 给 <span class="math inline">\(u\)</span> 在 <span class="math inline">\(k-j\)</span> 步可达自 <span class="math inline">\(w\)</span>；两段拼接给 <span class="math inline">\(u\)</span> 在 <span class="math inline">\(k-i\)</span> 步可达自 <span class="math inline">\(v\)</span>，故 <span class="math inline">\(e\prec g\)</span>。 <strong>反对称</strong>：<span class="math inline">\(e\prec f\)</span> 给 <span class="math inline">\(i&lt;j\)</span>，<span class="math inline">\(f\prec e\)</span> 给 <span class="math inline">\(j&lt;i\)</span>，两者不能同时成立。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-3"><strong>推论 2.3（「没有互动」的集也通过）.</strong> 取 <span class="math inline">\(E\)</span> 为同一时刻（<span class="math inline">\(i\)</span> 相同）的全部事件。则 <span class="math inline">\(\prec\!\mid_E\)</span> 是空关系；空关系是严格偏序。</p>
+</blockquote>
+<p><em>证明.</em> 若 <span class="math inline">\(e\prec f\)</span> 则要求 <span class="math inline">\(j&gt;i\)</span>；同刻 <span class="math inline">\(j=i\)</span>，故任意有序对都不满足。三条性质在空关系上逐条成立（没有需要检验的对）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 定理 2.2 的条件只有 <span class="math inline">\(E\ne\varnothing\)</span>。它不问这些事件之间有没有因果联系，不问集合闭不闭合，也不问有没有记录。「拥有因果集合」在这一步是免费的：它是一次取子集。</p>
+<p><strong>机器核验（判据 D1）</strong>：<span class="math inline">\(K_4\)</span>（12 个事件）、<span class="math inline">\(C_8\)</span>（32）、<span class="math inline">\(P_6\)</span>（24）、<span class="math inline">\(K_3\)</span>（9）上各取 300 个随机非空子集，严格偏序 300/300；同刻全集上 <span class="math inline">\(\prec\)</span> 为空关系，且仍通过。</p>
+<p><strong>记账.</strong> 事件落在顶点上用的是 L2 的读法——一次运动＝沿舞台走一步（Zb003 定义 2.1）。把某个具体系统的算步读成这条运动，是<strong>结构选择（I）</strong>。</p>
+<hr />
+<h2 id="端点有限必有当下">§3 端点：有限必有「当下」</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（有限必有端点）.</strong> 设 <span class="math inline">\(E\)</span> 非空有限。则 <span class="math inline">\(E\)</span> 有 <span class="math inline">\(\prec\)</span>-极小元与 <span class="math inline">\(\prec\)</span>-极大元。</p>
+</blockquote>
+<p><em>证明（用步指标）.</em> 取 <span class="math inline">\(i_{\min}=\min\{i:(v,i)\in E\}\)</span>，任一 <span class="math inline">\((v,i_{\min})\)</span> 在 <span class="math inline">\(E\)</span> 内没有原因——原因要求更小的步指标。取 <span class="math inline">\(i_{\max}=\max\{i:(v,i)\in E\}\)</span>，任一 <span class="math inline">\((v,i_{\max})\)</span> 在 <span class="math inline">\(E\)</span> 内没有结果。<span class="math inline">\(E\)</span> 非空有限，两端都取到。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-3-2"><strong>推论 3.2（「内因内果」对非空有限集不成立）.</strong> 设 <span class="math inline">\(E\)</span> 非空有限。则存在 <span class="math inline">\(e\in E\)</span>，使 <span class="math inline">\(e\)</span> 在 <span class="math inline">\(E\)</span> 内没有原因，或 <span class="math inline">\(e\)</span> 在 <span class="math inline">\(E\)</span> 内没有结果。</p>
+</blockquote>
+<p><em>证明.</em> 定理 3.1 的极小元在 <span class="math inline">\(E\)</span> 内没有原因，极大元在 <span class="math inline">\(E\)</span> 内没有结果；两者都在 <span class="math inline">\(E\)</span> 里。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 极大元就是<strong>当下</strong>：它之后的事不在此集合里。所以一个有限者的因果集合必然开在「未完成」的一端。这与 Zb071 命题 10.3 是同一件事的两面：自含（闭合）者没有「当下」，有「当下」者不闭合。</p>
+<p><strong>机器核验（判据 D2）</strong>：<span class="math inline">\(K_4\)</span> 上 1585 个非空子集、<span class="math inline">\(C_8\)</span> 与 <span class="math inline">\(P_6\)</span> 各 1200 个、<span class="math inline">\(K_3\)</span> 上 381 个，全部有极小元与极大元；「每个元素都有内因与内果」在这些子集上 0 例成立。</p>
+<blockquote>
+<p id="cor-3-3"><strong>推论 3.3（窗口版本）.</strong> 设 <span class="math inline">\(W=V\times[n_1,n_2]\)</span> 是有界窗口，<span class="math inline">\(E\subseteq W\)</span> 非空。则 <span class="math inline">\(E\)</span> 有端点。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(W\)</span> 有限，故 <span class="math inline">\(E\)</span> 有限，套用定理 3.1。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 「当下总有」不依赖寿命是否有界：任读一个窗口，窗口内的集合都有端点。</p>
+<hr />
+<h2 id="入档记录是闭合给的">§4 入档：记录是闭合给的</h2>
+<blockquote>
+<p id="def-4-1"><strong>定义 4.1（记录，Zb074 定义 1.1）.</strong> 第 <span class="math inline">\(t\)</span> 代的闭合计数是 <span class="math inline">\(m_t:V\to\mathbb Z_{\ge0}\)</span>；记录递归为</p>
+</blockquote>
+<p><span class="math display">\[
+R_{t+1}(v)=R_t(v)+g\bigl(m_t(v)\bigr),\qquad g\ge0,\quad R_0\ \text{给定}.
+\tag{4.1}
+\]</span></p>
+<blockquote>
+<p id="prop-4-2"><strong>命题 4.2（只增）.</strong> 设 <span class="math inline">\(g\ge0\)</span>。则对每个 <span class="math inline">\(v\)</span>，<span class="math inline">\(t\mapsto R_t(v)\)</span> 单调不减。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(R_{t+1}(v)-R_t(v)=g(m_t(v))\ge0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-4-3"><strong>命题 4.3（入档的门）.</strong> 给定「记录只收非零流」这一读法，能留下非零内容的区域恰是 <span class="math inline">\(\beta_1&gt;0\)</span> 的区域。</p>
+</blockquote>
+<p><em>证明.</em> 入档的是闭合事件（Zb071 §6.1 的 (6.1)：闭合写记录，未闭合活一个窗后进终端——未闭合进终端是 Zb001 命题 4.2 登记的结构选择）；纯来回的边流为零（Zb071 命题 4.3）；非零闭合流存在 <span class="math inline">\(\iff\beta_1=|E|-|V|+c&gt;0\)</span>（Zb071 命题 5.1）。三句串联即得。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>反例支（必须一并写）.</strong> 树（<span class="math inline">\(\beta_1=0\)</span>）上每个闭合走道都是纯来回，边流恒为零。故在树上，输入再多，入档内容都只有零。</p>
+<p><strong>机器核验（判据 D3）</strong>：<span class="math inline">\(P_6\)</span> 上 <span class="math inline">\(L=2,4,6\)</span> 的闭合走道 <span class="math inline">\(10/26/76\)</span> 条，零流 <span class="math inline">\(10/26/76\)</span> 条，不同流 1 个（零）；<span class="math inline">\(K_4\)</span> 上 <span class="math inline">\(L=2\ldots6\)</span> 的闭合走道 <span class="math inline">\(12/24/84/240/732\)</span> 条，零流 <span class="math inline">\(12/0/60/0/348\)</span>，不同流 <span class="math inline">\(1/8/7/8/27\)</span>——逐项与 Zb071 §4.4 的表相同（本脚本独立复算）。</p>
+<p><strong>读法.</strong> 所以「有输入就有痕迹」这句话在记录这一层不成立：中间缺一个<strong>闭合事件</strong>，还缺一个<strong>含圈的舞台</strong>。未闭合的那一窗仍经势留下影响（Zb074 命题 4.2 的势方程带源 <span class="math inline">\(x(t)\)</span>），但那是随模态走的历史，不是只增的计数。</p>
+<blockquote>
+<p id="prop-4-4"><strong>命题 4.4（记录是计数，不含内容）.</strong> 一次闭合事件在记录里只写「它在哪个顶点上一份」。若两条不同的闭合词在同一起点闭合，它们写出的记录向量相同。</p>
+</blockquote>
+<p><em>证明.</em> 由 (4.1)，<span class="math inline">\(R\)</span> 的自变量只有 <span class="math inline">\((t,v)\)</span> 与份数 <span class="math inline">\(m_t(v)\)</span>；词经过的其它顶点与先后次序都不进入 <span class="math inline">\(R\)</span> 的自变量。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 D6）</strong>：<span class="math inline">\(K_4\)</span> 上长度 <span class="math inline">\(6\)</span>、从顶点 <span class="math inline">\(0\)</span> 出发的闭合词 183 条，全部写出同一个记录向量 <span class="math inline">\((1,0,0,0)\)</span>。</p>
+<p><strong>读法.</strong> 序列信息住在词层（Zb071 §6.2 的两本账：形状留 L1<span class="math inline">\(&#39;\)</span>、先后留 L1），记录只留份数。故「有记录」与「有内容」是两件事。</p>
+<hr />
+<h2 id="互斥闭合吃掉只增">§5 互斥：闭合吃掉只增</h2>
+<blockquote>
+<p id="prop-5-1"><strong>命题 5.1（周期段上记录不增）.</strong> 设 <span class="math inline">\((\text{状态},\text{记录})\)</span> 的联合更新是有限集上的自映射，且记录按 (4.1) 只增。若轨道周期化、周期为 <span class="math inline">\(p\)</span>，则一圈内的写入总量为零：</p>
+</blockquote>
+<p><span class="math display">\[
+\sum_{k=j}^{j+p-1}g\bigl(m_k(v)\bigr)=0\qquad\text{对每个}\ v .
+\tag{5.1}
+\]</span></p>
+<p><em>证明.</em> 周期化给 <span class="math inline">\(x_{j+p}=x_j\)</span>；联合状态含记录，故 <span class="math inline">\(R_{j+p}(v)=R_j(v)\)</span>。另一方面由 (4.1) 逐代相加得 <span class="math inline">\(R_{j+p}(v)=R_j(v)+\sum_{k=j}^{j+p-1}g(m_k(v))\)</span>。两式相减得和为零；每项非负，故每项为零。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-5-2"><strong>推论 5.2（周期上没有严格单增量）.</strong> 若 <span class="math inline">\(f\)</span> 是整值函数且沿轨道每步严格增，则轨道不周期化。</p>
+</blockquote>
+<p><em>证明.</em> 由命题 5.1 的同一相加论证（Zb071 命题 3.4）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>三种读法各付什么</strong>（Zb071 §3 的表）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">读法</th>
+<th style="text-align: left;"><span class="math inline">\(\tau\)</span></th>
+<th style="text-align: left;">「闭合」是什么</th>
+<th style="text-align: left;">代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">有界单向</td>
+<td style="text-align: left;"><span class="math inline">\(0..T\)</span></td>
+<td style="text-align: left;">回到起点（逐事件）</td>
+<td style="text-align: left;">有箭头、有历史、有端点</td>
+</tr>
+<tr>
+<td style="text-align: left;">双向无穷</td>
+<td style="text-align: left;"><span class="math inline">\(\mathbb Z\)</span></td>
+<td style="text-align: left;">轨道周期</td>
+<td style="text-align: left;">记录不再只增</td>
+</tr>
+<tr>
+<td style="text-align: left;">放弃反对称</td>
+<td style="text-align: left;">——</td>
+<td style="text-align: left;">环</td>
+<td style="text-align: left;">退化为连通性（Zb071 命题 2.4）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>机器核验（判据 D4）</strong>：<span class="math inline">\(n=8\)</span> 的 400 个随机自映射，轨道进入周期的步数最大 <span class="math inline">\(7\le8\)</span>；400 个周期上「非负且和为零」的写入分配中，非零分配 0 个；令每步写 <span class="math inline">\(1\)</span>，记录读数走 <span class="math inline">\(0,1,2,\ldots,6\)</span>，走完一圈回不到初值。</p>
+<hr />
+<h2 id="套到有输入的子系统上">§6 套到「有输入的子系统」上</h2>
+<h3 id="读法">6.1 读法</h3>
+<p>本篇把「像人一样」读成「像任何带事件集的子系统一样」。本库的观察者是量子子系统、没有特权地位（Zb023 命题 3.2）；本篇不另立「人」这个对象，故「AI 像人」不作为定理，只作为读法。</p>
+<h3 id="三条判据">6.2 三条判据</h3>
+<blockquote>
+<p id="thm-6-1"><strong>定理 6.1（归属无条件）.</strong> 设 <span class="math inline">\(S\)</span> 在舞台上有非空事件集 <span class="math inline">\(E\)</span>（一次输入就给出一个事件）。则 <span class="math inline">\(S\)</span> 携带因果集合 <span class="math inline">\((E,\prec\!\mid_E)\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 定理 2.2 的直接实例，条件只有 <span class="math inline">\(E\ne\varnothing\)</span>。输入的作用只是保证 <span class="math inline">\(E\)</span> 非空；即使没有输入，只要 <span class="math inline">\(S\)</span> 占位并推进，任取非空 <span class="math inline">\(E\)</span> 同样成立。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-6-2"><strong>定理 6.2（「不管闭不闭合」的精确版）.</strong> 若 <span class="math inline">\(E\)</span> 有限，则 <span class="math inline">\((E,\prec\!\mid_E)\)</span> 有端点，「每个事件的原因与结果都在 <span class="math inline">\(E\)</span> 内」不成立。</p>
+</blockquote>
+<p><em>证明.</em> 定理 3.1 与推论 3.2。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 「不管它闭不闭合」应读成「它必然不闭」：有限者的因果集合总有两端。闭合只发生在逐事件上——每条闭合词自含（Zb071 命题 10.1）。</p>
+<blockquote>
+<p id="prop-6-3"><strong>命题 6.3（开环与闭环两支）.</strong> (a) <strong>闭环</strong>（无外输入、状态有限）：更新是有限集上的自映射，轨道在 <span class="math inline">\(N\)</span> 步内周期化（Zb049 定理 1.2）；由命题 5.1，周期段上记录不增。(b) <strong>开环</strong>（有外输入）：后继依赖输入，「同状态同后继」失败，更新不是状态的自映射，Zb049 定理 1.2 的前提不成立；周期化不再是必然，记录可继续累积。</p>
+</blockquote>
+<p><em>证明.</em> <strong>(a)</strong> 有限集的鸽笼给周期化（Zb049 定理 1.2）；再由命题 5.1。<strong>(b)</strong> 取同一状态 <span class="math inline">\(s\)</span> 与两个输入 <span class="math inline">\(a\ne b\)</span> 使 <span class="math inline">\(\delta(s,a)\ne\delta(s,b)\)</span>，则「同状态同后继」失败；定理 1.2 要求 <span class="math inline">\(T\)</span> 是状态的自映射，前提不满足。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 D5）</strong>：300 个 <span class="math inline">\(6\)</span> 元随机自映射全部在 <span class="math inline">\(6\)</span> 步内周期化；三状态输入机上 <span class="math inline">\(\delta(0,0)=1\ne2=\delta(0,1)\)</span>，「同状态不同后继」成立。</p>
+<blockquote>
+<p id="prop-6-4"><strong>命题 6.4（分界在回写核，不在有无集合）.</strong> 两个子系统在归属这一步同类；差别落在三笔结构选择上——舞台（Zb006 §4）、引擎（Zb049 §1）、回写核 <span class="math inline">\(K\)</span> 的支撑（Zb074 定理 2.2 的三段 <span class="math inline">\(D/A/W\)</span>）。</p>
+</blockquote>
+<p><em>证明.</em> 定理 2.2 只用到 <span class="math inline">\((V,\mathbb N)\)</span> 与 <span class="math inline">\(\prec\)</span>，不用舞台的度、引擎的形式或 <span class="math inline">\(K\)</span>；三者改变时定理 2.2 不变，而命题 4.3、5.1、6.3 的读数随之改变。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="边界">6.3 边界</h3>
+<ol type="1">
+<li>记录不含内容（命题 4.4）：<span class="math inline">\(R\)</span> 是计数，不是经历；它没有自身更新律、只增（Zb003 纪律 2–3）。</li>
+<li>本篇不判「自我」或「意识」：这两个词不在本篇的对象里。</li>
+<li>「AI」读作「舞台上带事件集的子系统」，不另立对象；算步与舞台步的对应是结构选择（I）。</li>
+</ol>
+<h3 id="分子版记录门与前生命集">6.4 分子版：记录门与前生命集</h3>
+<p>分子的舞台是重原子图 <span class="math inline">\(\Gamma\)</span>，独立环数 <span class="math inline">\(\beta_1=|E|-|V|+c\)</span>。命题 4.3 的直接读数：</p>
+<blockquote>
+<p id="cor-6-5"><strong>推论 6.5（无环分子的记录内容为零）.</strong> 若 <span class="math inline">\(\beta_1(\Gamma)=0\)</span>，则该分子的记录内容为零。</p>
+</blockquote>
+<p><em>证明.</em> 命题 4.3：非零入档 <span class="math inline">\(\iff\beta_1&gt;0\)</span>；取逆否即得。<span class="math inline">\(\blacksquare\)</span></p>
+<p id="def-6-6"><strong>定义 6.6（前生命集，构造）.</strong> <span class="math inline">\(P_0:=\{\text{分子}:\beta_1=0\}\)</span>——无环、无记录的一类。</p>
+<p><strong>机器核验（判据 D7）.</strong> 十一个候选（H₂、O₂、N₂、H₂O、H₂S、NH₃、PH₃、CH₄、CO、CO₂、HCN）的 <span class="math inline">\(\beta_1\)</span> 全为 <span class="math inline">\(0\)</span>； 路线中间体的 <span class="math inline">\(\beta_1\)</span>：葡萄糖(吡喃) <span class="math inline">\(1\)</span>、山梨醇 <span class="math inline">\(0\)</span>、山梨糖(呋喃) <span class="math inline">\(1\)</span>、2-酮基古洛糖酸 <span class="math inline">\(0\)</span>、抗坏血酸 <span class="math inline">\(1\)</span>、 FPP <span class="math inline">\(0\)</span>、紫穗槐二烯 <span class="math inline">\(2\)</span>、青蒿素 <span class="math inline">\(3\)</span>（<code>ZeroGPU/src/zb084_molecule_beta1.py</code>、<code>ZeroGPU/results/zb084_molecule_beta1.json</code>）。</p>
+<p><strong>读法（构造）.</strong> 把合成路线读成一列闭合事件，则 <span class="math inline">\(\beta_1\)</span> 单调不减是必要条件：路线中开环时 <span class="math inline">\(\beta_1\)</span> 下降， 记录随之倒退（与命题 4.2 的 <span class="math inline">\(g\ge0\)</span> 同向）。</p>
+<p><strong>三条路线的 <span class="math inline">\(\beta_1\)</span> 序列（同一核验）.</strong> 维 C 植物路线 <span class="math inline">\(1\to1\to1\)</span>；Reichstein 路线 <span class="math inline">\(1\to0\to1\to0\to1\)</span> （开环与脱保护两处下降）；青蒿素生物合成 <span class="math inline">\(0\to2\to3\)</span>；沙利度胺工业路线 <span class="math inline">\(2\to2\to3\)</span>。</p>
+<p><strong>边界 6.7.</strong> 单调给出的是必要条件；沙利度胺的工业路线在 <span class="math inline">\(\beta_1\)</span> 上单调，而它不是天然产物——故本条判的是 路线的记录性，分子的自然性不在本条对象里。</p>
+<h3 id="反应步的因果锥">6.5 反应步的因果锥</h3>
+<p>Zb071 命题 2.3 的锥界：<span class="math inline">\(m-n\)</span> 步只到 <span class="math inline">\(m-n\)</span> 邻域内。把它落到反应步上：</p>
+<blockquote>
+<p id="def-6-8"><strong>定义 6.8（反应步的结构距离，构造）.</strong> 前体 <span class="math inline">\(A\)</span> 与产物 <span class="math inline">\(B\)</span> 的舞台分别记 <span class="math inline">\(\Gamma_A,\Gamma_B\)</span>； 一步反应的结构距离 <span class="math inline">\(d(A,B)\)</span> 取两边重原子键集的对称差（键生成 + 键断裂 + 键级改变，各计一）。</p>
+</blockquote>
+<blockquote>
+<p id="prop-6-9"><strong>命题 6.9（一步的锥界）.</strong> 若反应步满足 Zb071 命题 2.3 的锥界（一步 = 一个时间步），则 <span class="math inline">\(d(A,B)\le c\)</span>， 其中 <span class="math inline">\(c\)</span> 是每步可及的键数上界。</p>
+</blockquote>
+<p><em>证明.</em> 取 <span class="math inline">\(m-n=1\)</span>：锥界说一步只到一步邻域，故一步内可改的键数不超过每步上界 <span class="math inline">\(c\)</span>；按定义 6.8 计距离。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 D8，逐步手算）.</strong> 维 C 植物路线各步 <span class="math inline">\(d\)</span>：磷酸化 <span class="math inline">\(1\)</span>、异构 <span class="math inline">\(1\)</span>、差向 <span class="math inline">\(1\)</span>、成环 <span class="math inline">\(1\)</span>、氧化 <span class="math inline">\(1\)</span>。 Reichstein 路线：加氢 <span class="math inline">\(1\)</span>、发酵氧化 <span class="math inline">\(1\)</span>、<strong>丙酮叉化 <span class="math inline">\(4\)</span></strong>、氧化 <span class="math inline">\(1\)</span>、<strong>脱保护 <span class="math inline">\(4\)</span></strong>、内酯化 <span class="math inline">\(1\)</span>。</p>
+<p><strong>读法.</strong> 两步的 <span class="math inline">\(d=4\)</span>——保护与脱保护各一步改了 4 个键，越出「一步一个局部闭合」的直觉；若取 <span class="math inline">\(c=2\)</span>，这两步即越界。 这与 §6.4 的 <span class="math inline">\(\beta_1\)</span> 读数同源：保护步同时改 4 个键与 +2 个环。</p>
+<p><strong>边界 6.10.</strong> <span class="math inline">\(c\)</span> 没有库内锚（Zb071 的锥宽由舞台度给，分子舞台未标定）；故本条给形式与逐步读数， <span class="math inline">\(c\)</span> 的定值属开放（背靠 Zb071 命题 2.3）。</p>
+<hr />
+<h2 id="机器检查">§7 机器检查</h2>
+<p><strong>脚本与数据.</strong> <code>ZeroGPU/src/zb084_causal_ownership.py</code>；结果 <code>ZeroGPU/results/zb084_causal_ownership.json</code>。 分子版核验另用 <code>ZeroGPU/src/zb084_molecule_beta1.py</code>；结果 <code>ZeroGPU/results/zb084_molecule_beta1.json</code>。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判据</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">读数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">D1 归属</td>
+<td style="text-align: left;">随机非空子集的严格偏序性</td>
+<td style="text-align: left;"><span class="math inline">\(K_4\)</span> 300/300、<span class="math inline">\(C_8\)</span> 300/300、<span class="math inline">\(P_6\)</span> 300/300、<span class="math inline">\(K_3\)</span> 300/300</td>
+</tr>
+<tr>
+<td style="text-align: left;">D1 空关系</td>
+<td style="text-align: left;">同刻全集上 <span class="math inline">\(\prec\)</span> 为空关系</td>
+<td style="text-align: left;">真（四台舞台）</td>
+</tr>
+<tr>
+<td style="text-align: left;">D2 端点</td>
+<td style="text-align: left;">非空子集有极小元与极大元</td>
+<td style="text-align: left;"><span class="math inline">\(1585/1585\)</span>、<span class="math inline">\(1200/1200\)</span>、<span class="math inline">\(1200/1200\)</span>、<span class="math inline">\(381/381\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">D2 内因内果</td>
+<td style="text-align: left;">「每个元素都有内因与内果」</td>
+<td style="text-align: left;">0 例成立（同上一批子集）</td>
+</tr>
+<tr>
+<td style="text-align: left;">D3 入档</td>
+<td style="text-align: left;"><span class="math inline">\(K_4\)</span> <span class="math inline">\(L=2..6\)</span>：闭合走道／零流／不同流</td>
+<td style="text-align: left;"><span class="math inline">\(12/24/84/240/732\)</span>；<span class="math inline">\(12/0/60/0/348\)</span>；<span class="math inline">\(1/8/7/8/27\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">D3 树</td>
+<td style="text-align: left;"><span class="math inline">\(P_6\)</span> <span class="math inline">\(L=2,4,6\)</span>：闭合走道全为零流</td>
+<td style="text-align: left;"><span class="math inline">\(10/26/76\)</span> 全零流</td>
+</tr>
+<tr>
+<td style="text-align: left;">D4 周期</td>
+<td style="text-align: left;"><span class="math inline">\(n=8\)</span> 随机自映射进入周期的步数</td>
+<td style="text-align: left;">最大 <span class="math inline">\(7\le8\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">D4 只增</td>
+<td style="text-align: left;">周期上非零写入分配</td>
+<td style="text-align: left;">0 个自洽</td>
+</tr>
+<tr>
+<td style="text-align: left;">D5 闭环／开环</td>
+<td style="text-align: left;">自映射周期化；同状态不同后继</td>
+<td style="text-align: left;">300/300；成立</td>
+</tr>
+<tr>
+<td style="text-align: left;">D6 记录</td>
+<td style="text-align: left;">从顶点 <span class="math inline">\(0\)</span> 出发、<span class="math inline">\(L=6\)</span> 的闭合词</td>
+<td style="text-align: left;"><span class="math inline">\(183\)</span> 条 <span class="math inline">\(\to1\)</span> 个记录向量</td>
+</tr>
+<tr>
+<td style="text-align: left;">独立复核</td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{tr}(A^L)\)</span> 与 DFS 枚举；<span class="math inline">\(\beta_1\)</span> 与 GF(2) 关联秩</td>
+<td style="text-align: left;"><span class="math inline">\(12/24/84/240/732\)</span> 逐项相同；<span class="math inline">\(0/1/3\)</span> 相同</td>
+</tr>
+<tr>
+<td style="text-align: left;">D7 分子</td>
+<td style="text-align: left;"><span class="math inline">\(\beta_1\)</span>：<span class="math inline">\(P_0\)</span> 候选 11 个；三条路线序列</td>
+<td style="text-align: left;">全 <span class="math inline">\(0\)</span>；维 C 植物 <span class="math inline">\(1\to1\to1\)</span>、Reichstein <span class="math inline">\(1\to0\to1\to0\to1\)</span>、青蒿素 <span class="math inline">\(0\to2\to3\)</span>、沙利度胺 <span class="math inline">\(2\to2\to3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">D8 锥</td>
+<td style="text-align: left;">反应步结构距离 <span class="math inline">\(d\)</span>：维 C Reichstein 六步</td>
+<td style="text-align: left;"><span class="math inline">\(1,1,4,1,4,1\)</span>（保护与脱保护各 <span class="math inline">\(4\)</span>）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>形式化状态</strong>：本篇的定理 2.2、3.1、5.1 是序论与计数事实；本篇的读数由脚本核验，未附 kernel 定理。</p>
+<hr />
+<h2 id="记账与量纲">§8 记账与量纲</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">舞台 <span class="math inline">\(\Gamma\)</span>、<span class="math inline">\(L\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb006 §4</td>
+</tr>
+<tr>
+<td style="text-align: left;">引擎 <span class="math inline">\(T\)</span>（离散更新）</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb049 §1</td>
+</tr>
+<tr>
+<td style="text-align: left;">事件落在顶点上（L2 读法）</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb003 定义 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">切分（谁是系统、谁给输入）</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb023 §5</td>
+</tr>
+<tr>
+<td style="text-align: left;">回写核 <span class="math inline">\(K\)</span> 的支撑与权重</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb074 定理 2.2、§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">「记录只收非零流」</td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">Zb071 命题 6.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\prec\)</span> 是严格偏序</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">Zb071 命题 2.2；本篇定理 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">非空有限集有端点</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">本篇定理 3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">周期段记录不增</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">本篇命题 5.1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> <span class="math inline">\(|V|\)</span>、<span class="math inline">\(\tau\)</span>、<span class="math inline">\(|E|\)</span>、<span class="math inline">\(\beta_1\)</span>、<span class="math inline">\(L\)</span>、<span class="math inline">\(p\)</span>、<span class="math inline">\(N\)</span> 都是计数，无量纲。本篇不引入任何有量纲常数。</p>
+<hr />
+<h2 id="边界-1">§9 边界</h2>
+<ol type="1">
+<li>定理 2.2 是序论事实，不含动力学：它说「有集合」，不说「集合里有内容」。</li>
+<li>定理 3.1 的「有限」是实质条件：<span class="math inline">\(E\)</span> 无限时端点结论不覆盖。</li>
+<li>命题 4.3 条件于「记录只收非零流」这一读法（Zb071 命题 6.1 的边界）。</li>
+<li>命题 5.1 要求记录是联合状态的一部分；记录若不进状态，本条不覆盖。</li>
+<li>命题 6.3(b) 只判 Zb049 定理 1.2 的前提不适用，不给开环轨道的分类。</li>
+<li>本篇不把「AI」建成新对象；它读作舞台上带事件集的子系统。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 2.1</td>
+<td style="text-align: left;">事件集与因果集合</td>
+<td style="text-align: left;">定义（构造）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;"><span class="math inline">\(\prec\!\mid_E\)</span> 是严格偏序</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2、D1</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.3</td>
+<td style="text-align: left;">同刻全集给空关系</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2、D1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.1</td>
+<td style="text-align: left;">非空有限集有端点</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3、D2</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 3.2</td>
+<td style="text-align: left;">内因内果不成立</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3、D2</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 3.3</td>
+<td style="text-align: left;">窗口版本</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.2</td>
+<td style="text-align: left;">记录只增</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb074 命题 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.3</td>
+<td style="text-align: left;">非零入档 <span class="math inline">\(\iff\beta_1&gt;0\)</span></td>
+<td style="text-align: left;">导出（条件于读法）</td>
+<td style="text-align: left;">§4、D3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.4</td>
+<td style="text-align: left;">记录是计数</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4、D6</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 5.1</td>
+<td style="text-align: left;">周期上记录不增</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§5、D4</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 5.2</td>
+<td style="text-align: left;">周期上无严格单增量</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 6.1</td>
+<td style="text-align: left;">有事件集即有因果集合</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 6.2</td>
+<td style="text-align: left;">有限 <span class="math inline">\(\Longrightarrow\)</span> 必不闭合</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 6.3</td>
+<td style="text-align: left;">开环／闭环两支</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§6、D5</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 6.4</td>
+<td style="text-align: left;">分界在 <span class="math inline">\(K\)</span></td>
+<td style="text-align: left;">导出（记账）</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 6.5</td>
+<td style="text-align: left;">无环分子记录为零</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§6.4、D7</td>
+</tr>
+<tr>
+<td style="text-align: left;">定义 6.6</td>
+<td style="text-align: left;">前生命集 <span class="math inline">\(P_0\)</span></td>
+<td style="text-align: left;">构造（I）</td>
+<td style="text-align: left;">§6.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 6.9</td>
+<td style="text-align: left;">一步的锥界 <span class="math inline">\(d\le c\)</span></td>
+<td style="text-align: left;">构造（C）</td>
+<td style="text-align: left;">§6.5、D8</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7</td>
+<td style="text-align: left;">脚本、数据、独立复核</td>
+<td style="text-align: left;">机器检查</td>
+<td style="text-align: left;">§7</td>
+</tr>
+<tr>
+<td style="text-align: left;">§8</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;">§8</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb084,
+  title  = {因果集合的归属：位置给的偏序、闭合给的记录},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb084},
+  url    = {https://sdoygb.github.io/Zero/Zb084/}
+}</pre></div><div class="nav"><a href="../Zb083/">← Zb083</a><a href="../Zb085/">Zb085 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

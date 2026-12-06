@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb133 · 共扼的固定扇区：闭合词熵的半比特律与面积律系数</title>
+<meta name="description" content="共扼的固定扇区：闭合词熵的半比特律与面积律系数">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb133 · 共扼的固定扇区：闭合词熵的半比特律与面积律系数</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb003（闭合词计数）、Zb067（词统计）、Zb076（词反序与取反）、Zb122（闭合词熵与面积律）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb133_conj_words.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb133_conj_words.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-05</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zb122 把闭合词的<strong>总数</strong>变成一个广延熵：<span class="math inline">\(\ln|\mathcal W_L|=L\ln2-\frac12\ln(\pi L/2)+\cdots\)</span>，面积律的主项系数是 <span class="math inline">\(\ln2/\ell^2\)</span>。本篇算这个熵在<strong>共扼群</strong>下的固定扇区。取</p>
+<p><span class="math display">\[
+N(w)=-w,\qquad R(w)=w^R,\qquad G=\{1,N,R,NR\}\cong Z_2\times Z_2 .
+\tag{0.1}
+\]</span></p>
+<p><span class="math inline">\(N\)</span> 与 <span class="math inline">\(R\)</span> 都是 <span class="math inline">\(\mathcal W_L\)</span> 上的双射，故<strong>总熵与面积律系数在共扼下不变</strong>（稳定子档）。固定扇区给出新的定量内容：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\operatorname{Fix}(N)=\varnothing;\\
+&amp;\operatorname{Fix}(R)=\{w:w=w^R,\ \textstyle\sum w=0\},\qquad
+|\operatorname{Fix}(R)|=\binom{L/2}{L/4}\ \ (L\equiv0\bmod4);\\
+&amp;\operatorname{Fix}(NR)=\{w:w=-w^R\},\qquad
+|\operatorname{Fix}(NR)|=2^{L/2};\\
+&amp;\ln|\operatorname{Fix}(R)|=\frac{L}{2}\ln2-\frac12\ln\frac{\pi L}{4}+\cdots,\qquad
+\ln|\operatorname{Fix}(NR)|=\frac{L}{2}\ln2\ \text{（精确）}.
+\end{aligned}\;}
+\tag{0.2}
+\]</span></p>
+<p><strong>三条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>固定扇区计数（定理 2.1）</strong>：<span class="math inline">\(\operatorname{Fix}(R)\)</span> 是回文闭合词，计数 <span class="math inline">\(\binom{L/2}{L/4}\)</span>（<span class="math inline">\(L\equiv0\bmod4\)</span>）；<span class="math inline">\(\operatorname{Fix}(NR)\)</span> 是反回文词，计数 <span class="math inline">\(2^{L/2}\)</span>，且全部闭合；<span class="math inline">\(\operatorname{Fix}(N)\)</span> 为空。</li>
+<li><strong>半比特律（定理 3.1）</strong>：总熵每步 <span class="math inline">\(\ln2\)</span>；两个固定扇区每步 <span class="math inline">\(\frac12\ln2\)</span>。回文扇区带 <span class="math inline">\(-\frac12\ln(\pi L/4)\)</span> 的对数修正，反回文扇区精确为 <span class="math inline">\(\frac{L}{2}\ln2\)</span>。</li>
+<li><strong>面积律系数减半（定理 3.2）</strong>：总系数 <span class="math inline">\(\ln2/\ell^2\)</span>；固定扇区系数 <span class="math inline">\(\frac{1}{2}\ln2/\ell^2\)</span>。回文扇区的对数修正为 <span class="math inline">\(-\frac12\ln(\pi A/(4\ell^2))\)</span>，反回文扇区无对数修正。</li>
+</ol>
+<p><strong>轨道分解（推论 2.2）</strong>：固定扇区互不相交；<span class="math inline">\(N\)</span> 保留每个固定扇区；其余是自由四轨道。精确计数满足</p>
+<p><span class="math display">\[
+|\mathcal W_L|=|\operatorname{Fix}(R)|+|\operatorname{Fix}(NR)|+4F,
+\tag{0.3}
+\]</span></p>
+<p><span class="math inline">\(F\)</span> 是自由四轨道数。<span class="math inline">\(L=4,8,12,16\)</span> 的读数为 <span class="math inline">\((6,2,4,0)\)</span>、<span class="math inline">\((70,6,16,12)\)</span>、<span class="math inline">\((924,20,64,210)\)</span>、<span class="math inline">\((12870,70,256,3136)\)</span>。</p>
+<p><strong>读法</strong>：固定扇区在测度上指数小，在熵上却仍是广延的——每步半比特。总熵是共扼的稳定子档读数；固定扇区给出共扼的<strong>半比特字典</strong>：<span class="math inline">\(\ln2\mapsto\frac12\ln2\)</span>、<span class="math inline">\(\ell^{-2}\ln2\mapsto\frac{1}{2\ell^2}\ln2\)</span>。</p>
+<p><strong>边界</strong>：词模型、边界识别与 <span class="math inline">\(\ell^2=4G\ln2\)</span> 的标定按 Zb122 的记账；本篇算计数与熵，不含量子引力的微观态。</p>
+<hr />
+<h2 id="共扼群与总熵">§1 共扼群与总熵</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（闭合词与两个共扼）.</strong> 取偶长度 <span class="math inline">\(L\)</span>。闭合词集 <span class="math display">\[
+\mathcal W_L:=\Bigl\{w\in\{\pm1\}^L:\ \sum_{i=1}^Lw_i=0\Bigr\},
+\tag{1.1}
+\]</span> （Zb003 定义 3.0）。两个共扼是 <span class="math display">\[
+N(w)_i:=-w_i,\qquad R(w)_i:=w_{L+1-i}.
+\tag{1.2}
+\]</span></p>
+</blockquote>
+<blockquote>
+<p id="prop-1-1"><strong>命题 1.1（群结构与闭合性）.</strong> <span class="math inline">\(N^2=R^2=1\)</span>，<span class="math inline">\(NR=RN\)</span>，故 <span class="math inline">\(G\cong Z_2\times Z_2\)</span>。<span class="math inline">\(N\)</span> 与 <span class="math inline">\(R\)</span> 都把 <span class="math inline">\(\mathcal W_L\)</span> 双射到自身。</p>
+</blockquote>
+<p><em>证明.</em> 逐分量验证 <span class="math inline">\(N^2=R^2=1\)</span> 与 <span class="math inline">\(NR=RN\)</span>。闭合性是 <span class="math inline">\(\sum_iw_i=0\)</span>：取反逐项变号、求和仍为零；反序只重排求和。两者都是对合，故为双射。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>总熵（Zb122 定理 1.1）.</strong> 对偶数 <span class="math inline">\(L\ge2\)</span>， <span class="math display">\[
+\ln|\mathcal W_L|
+=L\ln2-\frac12\ln\frac{\pi L}{2}-\frac{1}{4L}+O(L^{-3}).
+\tag{1.3}
+\]</span> 每步 <span class="math inline">\(\ln2\)</span>；面积律（Zb122 定理 3.2）为 <span class="math display">\[
+S=\frac{A}{\ell^2}\ln2-\frac12\ln\frac{\pi A}{2\ell^2}+O\Bigl(\frac{\ell^2}{A}\Bigr).
+\tag{1.4}
+\]</span></p>
+<p><strong>稳定子档.</strong> <span class="math inline">\(N\)</span> 与 <span class="math inline">\(R\)</span> 是 <span class="math inline">\(\mathcal W_L\)</span> 上的双射，所以总熵 (1.3)、面积律主项系数 <span class="math inline">\(\ln2/\ell^2\)</span>、对数修正系数 <span class="math inline">\(-\frac12\)</span> 在共扼下都不变。Zb076 定理 2.1–2.2 已给面积、runs、sector、weight 的奇偶；这里的新可观测量是<strong>计数与熵</strong>。总熵的共扼定理是稳定子型的：它只断言不变性。</p>
+<p><strong>固定扇区是新的读数.</strong> 总熵不变，并不表示每个扇区都不变。把 <span class="math inline">\(\mathcal W_L\)</span> 按 <span class="math inline">\(G\)</span> 的固定点切开，固定扇区有自己的计数律；这是本篇的定量内容。</p>
+<hr />
+<h2 id="固定扇区的计数">§2 固定扇区的计数</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（三个固定扇区）.</strong> 对偶数 <span class="math inline">\(L\ge2\)</span>：</p>
+</blockquote>
+<ol type="1">
+<li><span class="math inline">\(\operatorname{Fix}(N)=\varnothing\)</span>；</li>
+<li>当 <span class="math inline">\(L\equiv0\pmod4\)</span>， <span class="math display">\[
+|\operatorname{Fix}(R)|=\binom{L/2}{L/4};
+\tag{2.1}
+\]</span> 当 <span class="math inline">\(L\equiv2\pmod4\)</span>，<span class="math inline">\(\operatorname{Fix}(R)=\varnothing\)</span>；</li>
+<li><span class="math inline">\(\operatorname{Fix}(NR)\)</span> 由反回文词组成，全部闭合，且 <span class="math display">\[
+|\operatorname{Fix}(NR)|=2^{L/2}.
+\tag{2.2}
+\]</span></li>
+</ol>
+<p><em>证明.</em> (1) <span class="math inline">\(N(w)=w\)</span> 要求 <span class="math inline">\(w_i=-w_i\)</span>，即 <span class="math inline">\(w_i=0\)</span>，与 <span class="math inline">\(w_i=\pm1\)</span> 矛盾；<span class="math inline">\(L\ge2\)</span> 时无解。</p>
+<ol start="2" type="1">
+<li><p><span class="math inline">\(w=w^R\)</span> 由前 <span class="math inline">\(L/2\)</span> 位决定。设前半和为 <span class="math inline">\(s\)</span>；后半是前半的反序，和也是 <span class="math inline">\(s\)</span>；总闭合要求 <span class="math inline">\(2s=0\)</span>，即前半平衡。前半长度 <span class="math inline">\(m=L/2\)</span>：<span class="math inline">\(m\)</span> 为奇数时，<span class="math inline">\(\pm1\)</span> 的奇数和不能为 <span class="math inline">\(0\)</span>，无解；<span class="math inline">\(m\)</span> 为偶数（<span class="math inline">\(L\equiv0\bmod4\)</span>）时，从前 <span class="math inline">\(m\)</span> 位选 <span class="math inline">\(m/2\)</span> 个 <span class="math inline">\(+1\)</span>，计数 <span class="math inline">\(\binom{m}{m/2}=\binom{L/2}{L/4}\)</span>。每一位的选择唯一决定整个回文词，故计数即此。</p></li>
+<li><p><span class="math inline">\(w=-w^R\)</span> 由前 <span class="math inline">\(L/2\)</span> 位决定；每一对 <span class="math inline">\((w_i,w_{L+1-i})\)</span> 满足 <span class="math inline">\(w_i=-w_{L+1-i}\)</span>，故每对之和为零，总和自动为零。前 <span class="math inline">\(L/2\)</span> 位可任取 <span class="math inline">\(\pm1\)</span>，计数 <span class="math inline">\(2^{L/2}\)</span>。<span class="math inline">\(\blacksquare\)</span></p></li>
+</ol>
+<p><strong>读法（两种计数机制）.</strong> 回文扇区的计数是<strong>带约束的</strong>：前一半必须平衡，故是二项式；反回文扇区的计数是<strong>自由的</strong>：前一半任取，配对自动抵消，故是 <span class="math inline">\(2^{L/2}\)</span>。两者的前导比特率相同（下一节），但对数修正不同：回文扇区带 Stirling 的 <span class="math inline">\(-\frac12\ln\)</span>，反回文扇区精确无修正。这是两个固定扇区最要紧的差别。</p>
+<blockquote>
+<p id="cor-2-2"><strong>推论 2.2（轨道分解）.</strong> 三个固定扇区互不相交；<span class="math inline">\(N\)</span> 保留 <span class="math inline">\(\operatorname{Fix}(R)\)</span> 与 <span class="math inline">\(\operatorname{Fix}(NR)\)</span>；其余词构成自由四轨道。于是 <span class="math display">\[
+|\mathcal W_L|=|\operatorname{Fix}(R)|+|\operatorname{Fix}(NR)|+4F,
+\tag{2.3}
+\]</span> 其中 <span class="math inline">\(F\)</span> 是自由四轨道数。精确读数：</p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(L\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(|\mathcal W_L|\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(|\operatorname{Fix}(R)|\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(|\operatorname{Fix}(NR)|\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(F\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">924</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">210</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">12870</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">3136</td>
+</tr>
+</tbody>
+</table>
+<p><em>证明.</em> 固定扇区互不相交：<span class="math inline">\(N\)</span> 无固定点；<span class="math inline">\(R\)</span> 与 <span class="math inline">\(NR\)</span> 的固定条件分别是 <span class="math inline">\(w=w^R\)</span> 与 <span class="math inline">\(w=-w^R\)</span>，同时成立要求 <span class="math inline">\(w=-w\)</span>，在 <span class="math inline">\(\pm1\)</span> 词上无解。<span class="math inline">\(N\)</span> 与 <span class="math inline">\(R\)</span> 交换，故 <span class="math inline">\(N\)</span> 把 <span class="math inline">\(R\)</span>-固定词送到 <span class="math inline">\(R\)</span>-固定词、把 <span class="math inline">\(NR\)</span>-固定词送到 <span class="math inline">\(NR\)</span>-固定词（不交换两个扇区）。非固定词的稳定子是平凡的，故轨道大小为 <span class="math inline">\(|G|=4\)</span>；按轨道计数得 (2.3)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（固定扇区不交换）.</strong> <span class="math inline">\(N\)</span> 保留每个固定扇区；两个半比特扇区是<strong>独立</strong>的，彼此不交换。它们的共同点是前导比特率，不是群作用的传递性。</p>
+<hr />
+<h2 id="半比特律与面积律系数">§3 半比特律与面积律系数</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（熵展开）.</strong> 对偶数 <span class="math inline">\(L\ge2\)</span>： <span class="math display">\[
+\ln|\mathcal W_L|
+=L\ln2-\frac12\ln\frac{\pi L}{2}+O(L^{-1});
+\tag{3.1}
+\]</span> 当 <span class="math inline">\(L\equiv0\pmod4\)</span>， <span class="math display">\[
+\ln|\operatorname{Fix}(R)|
+=\frac{L}{2}\ln2-\frac12\ln\frac{\pi L}{4}+O(L^{-1});
+\tag{3.2}
+\]</span> 对一切偶数 <span class="math inline">\(L\)</span>， <span class="math display">\[
+\ln|\operatorname{Fix}(NR)|=\frac{L}{2}\ln2.
+\tag{3.3}
+\]</span> 因此每步熵为 <span class="math display">\[
+\lim_{L\to\infty}\frac{\ln|\mathcal W_L|}{L}=\ln2,\qquad
+\lim_{L\to\infty}\frac{\ln|\operatorname{Fix}(R)|}{L}
+=\lim_{L\to\infty}\frac{\ln|\operatorname{Fix}(NR)|}{L}
+=\frac12\ln2.
+\tag{3.4}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> (3.1) 是 Zb122 定理 1.1。(3.2) 把 <span class="math inline">\(m=L/2\)</span> 代入 <span class="math inline">\(\ln\binom{m}{m/2}\)</span> 的 Stirling 展开：<span class="math inline">\(m\ln2-\frac12\ln(\pi m/2)+O(1/m)\)</span>，再用 <span class="math inline">\(m=L/2\)</span>。(3.3) 由 <span class="math inline">\(2^{L/2}\)</span> 直接取对数。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（半比特）.</strong> 总熵每步一比特；固定扇区每步半比特。回文扇区有对数修正，反回文扇区没有——因为前者的计数是二项式，后者是纯指数。</p>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（固定扇区的面积律）.</strong> 在 Zb122 命题 3.1 的边界识别下（<span class="math inline">\(N=A/\ell^2\)</span>，结构选择 I）， <span class="math display">\[
+S_{\rm tot}=\frac{A}{\ell^2}\ln2-\frac12\ln\frac{\pi A}{2\ell^2}+O\Bigl(\frac{\ell^2}{A}\Bigr),
+\tag{3.5}
+\]</span> <span class="math display">\[
+S_R=\frac{A}{2\ell^2}\ln2-\frac12\ln\frac{\pi A}{4\ell^2}+O\Bigl(\frac{\ell^2}{A}\Bigr),
+\tag{3.6}
+\]</span> <span class="math display">\[
+S_{NR}=\frac{A}{2\ell^2}\ln2.
+\tag{3.7}
+\]</span> 前导系数从 <span class="math inline">\(\ln2/\ell^2\)</span> 减半为 <span class="math inline">\(\frac{1}{2}\ln2/\ell^2\)</span>；对数修正按扇区不同：回文扇区有 <span class="math inline">\(-\frac12\ln\)</span>，反回文扇区没有。</p>
+</blockquote>
+<p><em>证明.</em> 把 <span class="math inline">\(N=A/\ell^2\)</span> 分别代入 (3.1)–(3.3)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（系数不是扇区无关的常数）.</strong> 总熵的面积律系数是 <span class="math inline">\(\ln2/\ell^2\)</span>；固定扇区的系数是 <span class="math inline">\(\frac{1}{2}\ln2/\ell^2\)</span>。把“边界词落在一个共扼固定扇区”作为附加条件，面积律的强度减半；对数修正还依赖是哪一个固定扇区。系数在总集合上是共扼不变的，在固定扇区上是<strong>减半</strong>的。</p>
+<blockquote>
+<p id="cor-3-3"><strong>推论 3.3（测度与熵）.</strong> 固定扇区在 <span class="math inline">\(\mathcal W_L\)</span> 中的比例为 <span class="math display">\[
+\frac{|\operatorname{Fix}(R)|}{|\mathcal W_L|}\sim2^{-L/2}\sqrt2\ \ (L\equiv0\bmod4),\qquad
+\frac{|\operatorname{Fix}(NR)|}{|\mathcal W_L|}\sim2^{-L/2}\sqrt{\frac{\pi L}{2}}\ \ (L\ \text{偶}).
+\tag{3.8}
+\]</span> 两者都指数小；但每步熵都是 <span class="math inline">\(\frac12\ln2\)</span>。测度小与熵广延是两件事。</p>
+</blockquote>
+<p><em>证明.</em> 用 <span class="math inline">\(\binom{L}{L/2}\sim2^L/\sqrt{\pi L/2}\)</span> 与 <span class="math inline">\(\binom{L/2}{L/4}\sim2^{L/2}/\sqrt{\pi L/4}\)</span> 相除；<span class="math inline">\(2^{L/2}\)</span> 同理。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 固定扇区是测度上的小集合，熵上的大集合：比例指数小，熵仍 <span class="math inline">\(\propto L\)</span>。这两条读数必须分开记账。</p>
+<blockquote>
+<p id="cor-3-4"><strong>推论 3.4（<span class="math inline">\(N\)</span>-商）.</strong> <span class="math inline">\(N\)</span> 在 <span class="math inline">\(\mathcal W_L\)</span> 上自由，故商集有 <span class="math inline">\(|\mathcal W_L|/2\)</span> 个元素，且 <span class="math display">\[
+\ln|\mathcal W_L/N|
+=L\ln2-\frac12\ln\frac{\pi L}{2}-\ln2+O(L^{-1}).
+\tag{3.9}
+\]</span> 前导系数仍是 <span class="math inline">\(\ln2\)</span>；自由作用只改变常数项，不改变每步比特率。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(N\)</span> 无固定点，每条轨道两个元素，故商集大小为一半；取对数用 (3.1)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（自由作用 vs 固定扇区）.</strong> 商掉 <span class="math inline">\(N\)</span> 把集合减半，每步熵仍是一比特；停在 <span class="math inline">\(R\)</span> 或 <span class="math inline">\(NR\)</span> 的固定扇区，每步熵减半。集合大小减半与比特率减半是两种不同的“半”。</p>
+<hr />
+<h2 id="字典与档位">§4 字典与档位</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">扇区</th>
+<th style="text-align: left;">计数</th>
+<th style="text-align: left;">每步熵</th>
+<th style="text-align: left;">面积系数</th>
+<th style="text-align: left;">测度比例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">总 <span class="math inline">\(\mathcal W_L\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\binom{L}{L/2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\ln2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\ln2/\ell^2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Fix}(R)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\binom{L/2}{L/4}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\frac12\ln2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\frac{1}{2}\ln2/\ell^2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sim2^{-L/2}\sqrt2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Fix}(NR)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2^{L/2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\frac12\ln2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\frac{1}{2}\ln2/\ell^2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sim2^{-L/2}\sqrt{\pi L/2}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathcal W_L/N\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\frac12\binom{L}{L/2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\ln2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\ln2/\ell^2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1/2\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>档位.</strong> 总熵是<strong>稳定子档</strong>：<span class="math inline">\(N\)</span>、<span class="math inline">\(R\)</span> 是双射，总熵与面积律系数不变。固定扇区是共扼的<strong>固定点扇区</strong>：前导比特率减半、面积系数减半。Zb131 处理对偶档（补图 Laplacian、因果反转、奇次 Hodge），Zb132 处理局部档（反扭结、指标反号、手征翻转），本篇处理稳定子档的固定扇区。三档的读数不同：对偶档给谱/参数字典，局部档给指标，稳定子档给不变性与固定扇区的半比特律。</p>
+<p><strong>字典.</strong> 共扼把总量送到固定扇区时，字典是 <span class="math display">\[
+\ln2\mapsto\frac12\ln2,\qquad
+\frac{\ln2}{\ell^2}\mapsto\frac{1}{2}\frac{\ln2}{\ell^2},\qquad
+-\frac12\ln\frac{\pi A}{2\ell^2}\mapsto
+\begin{cases}
+-\frac12\ln\frac{\pi A}{4\ell^2}, &amp; \operatorname{Fix}(R),\\
+0, &amp; \operatorname{Fix}(NR).
+\end{cases}
+\tag{4.1}
+\]</span> 前导系数减半是两条固定扇区共有的；对数修正的有无是两条固定扇区的差别。</p>
+<p><strong>与 Zb122 的关系.</strong> Zb122 的总熵与面积律是<strong>总集合</strong>的读数；本篇的固定扇区读数是它的共扼细化。总集合上的系数 <span class="math inline">\(\ln2/\ell^2\)</span> 是共扼不变的；固定扇区上的系数 <span class="math inline">\(\frac{1}{2}\ln2/\ell^2\)</span> 是共扼的固定点读数。两处都从同一个计数 <span class="math inline">\(\binom{L}{L/2}\)</span> 来，但扇区限制把可用的词数减半。</p>
+<hr />
+<h2 id="机器核验">§5 机器核验</h2>
+<p><strong>脚本与数据.</strong> <code>ZeroGPU/src/zb133_conj_words.py</code>；结果 <code>ZeroGPU/results/zb133_conj_words.json</code>。脚本执行 <span class="math inline">\(81\)</span> 项检查，全部通过：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">组</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">读数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">计数</td>
+<td style="text-align: left;"><span class="math inline">\(L=2,4,\ldots,16\)</span> 枚举闭合词；总数、三个固定扇区、自由四轨道</td>
+<td style="text-align: left;">全部与公式逐项相同</td>
+</tr>
+<tr>
+<td style="text-align: left;">轨道</td>
+<td style="text-align: left;">固定扇区互不相交；<span class="math inline">\(N\)</span> 保留每个固定扇区；自由轨道大小 <span class="math inline">\(4\)</span></td>
+<td style="text-align: left;">通过</td>
+</tr>
+<tr>
+<td style="text-align: left;">反回文</td>
+<td style="text-align: left;">所有反回文词闭合</td>
+<td style="text-align: left;">通过</td>
+</tr>
+<tr>
+<td style="text-align: left;">回文</td>
+<td style="text-align: left;">回文词闭合 <span class="math inline">\(\iff\)</span> 前半平衡</td>
+<td style="text-align: left;">通过</td>
+</tr>
+<tr>
+<td style="text-align: left;">群关系</td>
+<td style="text-align: left;"><span class="math inline">\(N^2=R^2=1\)</span>、<span class="math inline">\(NR=RN\)</span></td>
+<td style="text-align: left;">通过</td>
+</tr>
+<tr>
+<td style="text-align: left;">熵</td>
+<td style="text-align: left;"><span class="math inline">\(L=100,200,1000,2000,4000\)</span> 的展开与每步极限</td>
+<td style="text-align: left;">总 <span class="math inline">\(\to\ln2\)</span>；固定 <span class="math inline">\(\to\frac12\ln2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">面积</td>
+<td style="text-align: left;"><span class="math inline">\(N=100,1000,4000\)</span> 的系数</td>
+<td style="text-align: left;">总 <span class="math inline">\(\to\ln2\)</span>；固定 <span class="math inline">\(\to\frac12\ln2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">测度</td>
+<td style="text-align: left;">固定扇区比例</td>
+<td style="text-align: left;"><span class="math inline">\(L=100\)</span>：<span class="math inline">\(1.25\times10^{-15}\)</span>、<span class="math inline">\(1.12\times10^{-14}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>精确读数：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(L\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\ln|\mathcal W_L|\)</span></th>
+<th style="text-align: right;">每步</th>
+<th style="text-align: right;"><span class="math inline">\(\ln|\operatorname{Fix}(R)|\)</span></th>
+<th style="text-align: right;">每步</th>
+<th style="text-align: right;"><span class="math inline">\(\ln|\operatorname{Fix}(NR)|\)</span></th>
+<th style="text-align: right;">每步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">689.467262</td>
+<td style="text-align: right;">0.689467</td>
+<td style="text-align: right;">343.239995</td>
+<td style="text-align: right;">0.343240</td>
+<td style="text-align: right;">346.573590</td>
+<td style="text-align: right;">0.346574</td>
+</tr>
+<tr>
+<td style="text-align: right;">4000</td>
+<td style="text-align: right;">2768.215844</td>
+<td style="text-align: right;">0.692054</td>
+<td style="text-align: right;">1382.267994</td>
+<td style="text-align: right;">0.345567</td>
+<td style="text-align: right;">1386.294361</td>
+<td style="text-align: right;">0.346574</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(\frac12\ln2=0.3465735903\)</span>；反回文扇区在 <span class="math inline">\(L=1000\)</span> 与 <span class="math inline">\(4000\)</span> 都在双精度内与它相同。</p>
+<p><strong>独立复核.</strong> <code>_staging/zb133_crosscheck.py</code> 用另一套枚举（全 <span class="math inline">\(\pm1\)</span> 词过滤净荷）重新枚举，逐项核验计数公式、轨道分解、反回文闭合、回文平衡、群关系；熵展开用 <code>mpmath</code> 独立计算，<span class="math inline">\(L=100,400,1000,4000\)</span> 的残差都小于 <span class="math inline">\(0.01\)</span>。复核全部 PASS。</p>
+<p><strong>一处小 <span class="math inline">\(L\)</span> 口径.</strong> <span class="math inline">\(L=4\)</span> 时三个固定扇区已经覆盖全部 <span class="math inline">\(6\)</span> 个闭合词（<span class="math inline">\(2+4+4F=6\)</span>，<span class="math inline">\(F=0\)</span>），没有自由四轨道；<span class="math inline">\(L=8\)</span> 才有 <span class="math inline">\(12\)</span> 条自由四轨道。测度比例 (3.8) 是 <span class="math inline">\(L\to\infty\)</span> 的渐近式，<span class="math inline">\(L=4\)</span> 的“比例”不具代表性。</p>
+<hr />
+<h2 id="输入分类与量纲">§6 输入分类与量纲</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">词模型与 <span class="math inline">\(L\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb003 定义 3.0；Zb067</td>
+</tr>
+<tr>
+<td style="text-align: left;">边界识别 <span class="math inline">\(N=A/\ell^2\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb122 命题 3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">单元面积 <span class="math inline">\(\ell^2\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb122 §3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\ell^2=4G\ln2\)</span></td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">Zb122 §4：把 Bekenstein–Hawking 当标定</td>
+</tr>
+<tr>
+<td style="text-align: left;">闭合词计数 <span class="math inline">\(\binom{L}{L/2}\)</span></td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">Zb003 定理 3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">固定扇区计数</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">本篇定理 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">熵展开</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">本篇定理 3.1；Zb122 定理 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">面积律</td>
+<td style="text-align: left;">定理（在识别 I 下）</td>
+<td style="text-align: left;">本篇定理 3.2；Zb122 定理 3.2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> <span class="math inline">\(L\)</span> 无量纲；<span class="math inline">\(\ell\)</span> 长度；<span class="math inline">\(A\)</span> 面积；熵无量纲。<span class="math inline">\(\ell^2=4G\ln2\)</span> 只把 <span class="math inline">\(\ell\)</span> 与 <span class="math inline">\(G\)</span> 对齐，不引入新的有量纲常数。</p>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<ol type="1">
+<li><strong>对象</strong>：<span class="math inline">\(\pm1\)</span> 闭合词、偶长度 <span class="math inline">\(L\)</span>、<span class="math inline">\(G\)</span> 的两个生成元 <span class="math inline">\(N\)</span>、<span class="math inline">\(R\)</span>。其它词模型与其它共扼不在本篇。</li>
+<li><strong>固定扇区</strong>：<span class="math inline">\(R\)</span>-固定只在 <span class="math inline">\(L\equiv0\pmod4\)</span> 非空；<span class="math inline">\(NR\)</span>-固定对一切偶数 <span class="math inline">\(L\)</span> 非空；<span class="math inline">\(N\)</span>-固定为空。三个固定扇区互不相交，<span class="math inline">\(N\)</span> 保留每个固定扇区。</li>
+<li><strong>轨道分解</strong>：固定扇区加自由四轨道构成整个 <span class="math inline">\(\mathcal W_L\)</span>；<span class="math inline">\(F=(|\mathcal W_L|-|\operatorname{Fix}(R)|-|\operatorname{Fix}(NR)|)/4\)</span> 对偶数 <span class="math inline">\(L\)</span> 是整数。</li>
+<li><strong>半比特律</strong>：每步极限 <span class="math inline">\(\frac12\ln2\)</span> 对两个固定扇区都成立；回文扇区的对数修正是 <span class="math inline">\(-\frac12\ln(\pi L/4)\)</span>，反回文扇区精确无修正。<span class="math inline">\(L=4\)</span> 时自由四轨道为零，渐近比例从更大的 <span class="math inline">\(L\)</span> 读。</li>
+<li><strong>面积律</strong>：主项系数减半是计数结果；对数修正按扇区不同。边界识别与 <span class="math inline">\(\ell^2=4G\ln2\)</span> 的标定按 Zb122 的记账，分别是 I 与 C。</li>
+<li><strong>测度与熵</strong>：固定扇区在测度上指数小、在熵上广延；两条读数分开记账。<span class="math inline">\(N\)</span>-商把集合减半但每步熵仍是一比特，与固定扇区的半比特是两种不同的“半”。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 1.1</td>
+<td style="text-align: left;">闭合词、<span class="math inline">\(N\)</span>、<span class="math inline">\(R\)</span></td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1；Zb003 定义 3.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 1.1</td>
+<td style="text-align: left;"><span class="math inline">\(G\cong Z_2\times Z_2\)</span>；闭合性</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">三个固定扇区的计数</td>
+<td style="text-align: left;">导出＋枚举</td>
+<td style="text-align: left;">§2；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.2</td>
+<td style="text-align: left;">轨道分解与精确表</td>
+<td style="text-align: left;">导出＋枚举</td>
+<td style="text-align: left;">§2；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.1</td>
+<td style="text-align: left;">半比特律与熵展开</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§3；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.2</td>
+<td style="text-align: left;">固定扇区的面积律系数</td>
+<td style="text-align: left;">导出（在识别 I 下）</td>
+<td style="text-align: left;">§3；Zb122 命题 3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 3.3</td>
+<td style="text-align: left;">测度比例</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§3；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 3.4</td>
+<td style="text-align: left;"><span class="math inline">\(N\)</span>-商</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4</td>
+<td style="text-align: left;">字典与三档位置</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">81 项脚本检查、独立复核</td>
+<td style="text-align: left;">机器检查</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">输入分类</td>
+<td style="text-align: left;">§6</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb133,
+  title  = {共扼的固定扇区：闭合词熵的半比特律与面积律系数},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb133},
+  url    = {https://sdoygb.github.io/Zero/Zb133/}
+}</pre></div><div class="nav"><a href="../Zb132/">← Zb132</a><a href="../Zb134/">Zb134 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

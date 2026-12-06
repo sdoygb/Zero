@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb063 · 多体与凝聚态的有效模型：张量积、有限图 BCS 与参数边界</title>
+<meta name="description" content="多体与凝聚态的有效模型：张量积、有限图 BCS 与参数边界">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb063 · 多体与凝聚态的有效模型：张量积、有限图 BCS 与参数边界</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb028（张量积）、Zb037（超导与配对）、Zb020（全同粒子与交换）</td></tr><tr><th>登记日期</th><td>2026-10-31</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zero 的多体<strong>运动学</strong>来自张量积（Zb028）：</p>
+<p><span class="math display">\[
+\mathcal H=\bigotimes_{x\in\Gamma}\mathcal H_x,\qquad
+\mathcal A_{\rm loc}=\bigotimes_xM_{d_x}\cong M_{\prod_xd_x}.
+\tag{0.1}
+\]</span></p>
+<p>给定这个结构，本篇把 BCS 作为<strong>有效模型</strong>接上，并算清它的参数边界：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{有限能级 BCS}:\ 1=V\sum_{k=1}^K\frac{1}{2E_k},\quad E_k=\sqrt{\varepsilon_k^2+\Delta^2};\\
+&amp;\textbf{阈值}:\ V_c:=\frac{2}{\sum_k1/|\varepsilon_k|},\qquad V&gt;V_c\iff \Delta&gt;0;\\
+&amp;\textbf{连续极限}:\ \Delta=\frac{\omega_D}{\sinh(1/\lambda)}\quad(\text{Zb037 的能隙公式}).
+\end{aligned}\;}
+\tag{0.2}
+\]</span></p>
+<p><strong>四处记账</strong>：张量积是<strong>结构选择（I）</strong>；平均场替换是<strong>结构选择（I_MF）</strong>，能隙方程由它导出（§2.5）；配对相互作用 <span class="math inline">\(V\)</span>、能级 <span class="math inline">\(\varepsilon_k\)</span>、cutoff <span class="math inline">\(\omega_D\)</span>、声子机制是<strong>具名条件（C）</strong>；有限谱没有连续费米面，BCS 是有效模型，不是 Zero 的定理。§2.6 补上精确谱的块结构：<span class="math inline">\([H,N]=[H,P]=0\)</span>，<span class="math inline">\(K=2\)</span> 的谱有闭式，<span class="math inline">\(P=1\)</span> 扇区在连续极限下的束缚态是指数 <span class="math inline">\(e^{-2/\lambda}\)</span> 的 Cooper 型。</p>
+<hr />
+<h2 id="多体运动学张量积给出什么">§1 多体运动学：张量积给出什么</h2>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（多体载体）.</strong> 若每点纤维 <span class="math inline">\(\dim\mathcal H_x=d_x\)</span>，则</p>
+</blockquote>
+<p><span class="math display">\[
+\dim\mathcal H=\prod_{x\in\Gamma}d_x,\qquad
+[\mathcal A_x,\mathcal A_y]=0\quad(x\ne y).
+\tag{1.1}
+\]</span></p>
+<p><em>证明.</em> 见 Zb028 定理 1.2、3.1：张量积的维数是各因子维数之积；不同点的算子张量积交换。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (1.1) 是<strong>运动学</strong>：它给出“多体 Hilbert 空间长什么样”，不给出“多体怎么演化”。要写多体动力学，必须再给一个哈密顿量 <span class="math inline">\(H\)</span>；<span class="math inline">\(H\)</span> 是<strong>输入（I）</strong>，不是张量积的推论。</p>
+<hr />
+<h2 id="有限能级-bcs模型与阈值">§2 有限能级 BCS：模型与阈值</h2>
+<blockquote>
+<p><strong>模型 2.1（有限能级配对）.</strong> 取 <span class="math inline">\(K\)</span> 个配对能级 <span class="math inline">\(\varepsilon_k\)</span>（<span class="math inline">\(k=1,\dots,K\)</span>）——单粒子能级相对化学势的偏差，<span class="math inline">\(\varepsilon_k\ne0\)</span>，正负皆可出现。配对哈密顿量</p>
+</blockquote>
+<p><span class="math display">\[
+H=\sum_{k=1}^K\varepsilon_k(n_k+n_{-k})
+-V\sum_{k,l=1}^Kc_k^\dagger c_{-k}^\dagger c_{-l}c_l .
+\tag{2.1}
+\]</span></p>
+<p><span class="math inline">\(V&gt;0\)</span> 是吸引强度。在 §2.5 的平均场替换（结构选择 I_MF）后，能隙 <span class="math inline">\(\Delta\)</span> 满足</p>
+<p><span class="math display">\[
+1=V\sum_{k=1}^K\frac{1}{2\sqrt{\varepsilon_k^2+\Delta^2}} .
+\tag{2.2}
+\]</span></p>
+<p><strong>读法（模型的性质）.</strong> (2.1) 是<strong>有效模型</strong>：<span class="math inline">\(V\)</span> 是输入（C），<span class="math inline">\(\varepsilon_k\)</span> 是输入（I/C），声子机制不在 (2.1) 内。下面两条定理只在这个模型内成立；它们不说 Zero 必然给出 (2.1)。</p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（零温阈值）.</strong> 令</p>
+</blockquote>
+<p><span class="math display">\[
+V_c:=\frac{2}{\sum_{k=1}^K1/|\varepsilon_k|}.
+\tag{2.3}
+\]</span></p>
+<p>则 (2.2) 有正解 <span class="math inline">\(\Delta&gt;0\)</span> 当且仅当 <span class="math inline">\(V&gt;V_c\)</span>；<span class="math inline">\(V\le V_c\)</span> 时只有 <span class="math inline">\(\Delta=0\)</span>。</p>
+<p><em>证明.</em> 令</p>
+<p><span class="math display">\[
+F(\Delta):=V\sum_{k=1}^K\frac{1}{2\sqrt{\varepsilon_k^2+\Delta^2}} .
+\]</span></p>
+<p><span class="math inline">\(F\)</span> 在 <span class="math inline">\(\Delta\ge0\)</span> 上连续、严格递减，<span class="math inline">\(F(0)=V/V_c\)</span>，<span class="math inline">\(F(\infty)=0\)</span>。</p>
+<ul>
+<li><strong><span class="math inline">\(V\le V_c\)</span></strong>：<span class="math inline">\(F(0)\le1\)</span>；对 <span class="math inline">\(\Delta&gt;0\)</span>，<span class="math inline">\(F(\Delta)&lt;F(0)\le1\)</span>，故 (2.2) 无正解。</li>
+<li><strong><span class="math inline">\(V&gt;V_c\)</span></strong>：<span class="math inline">\(F(0)&gt;1\)</span>，<span class="math inline">\(F(\infty)=0\)</span>；由介值定理存在 <span class="math inline">\(\Delta&gt;0\)</span> 使 <span class="math inline">\(F(\Delta)=1\)</span>；严格单调给出唯一性。<span class="math inline">\(\blacksquare\)</span></li>
+</ul>
+<p><strong>例（<span class="math inline">\(K=3\)</span>）.</strong> 取 <span class="math inline">\(\varepsilon=(1,2,3)\)</span>，<span class="math inline">\(V_c=12/11=1.090909\ldots\)</span>。数值解 (2.2)：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(V\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\Delta\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(1.1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.162905586232\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(1.2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.592675695558\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(1.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.303395771871\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.268153134300\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>核验.</strong> 逐点代入 (2.2)，残差 <span class="math inline">\(&lt;10^{-10}\)</span>；<span class="math inline">\(V=1.0&lt;V_c\)</span> 时只有 <span class="math inline">\(\Delta=0\)</span>。</p>
+<p><strong>读法.</strong> 有限能级模型给出的是<strong>阈值</strong>：<span class="math inline">\(V\)</span> 超过 <span class="math inline">\(V_c\)</span> 才有非零能隙。这不是“相变”，而是有限系统的 crossover（Zb062）；<span class="math inline">\(V_c\)</span> 依赖能级分布，是模型参数。</p>
+<hr />
+<h2 id="从哈密顿量到能隙方程平均场替换与-bogoliubov-对角化">§2.5 从哈密顿量到能隙方程：平均场替换与 Bogoliubov 对角化</h2>
+<p>§2 的 (2.2) 与 §4 的 (4.1) 此前写作“平均场近似下”的直接结果。本节把这一步补成推导：先做一次平均场替换（结构选择），再在替换后的二次哈密顿量内证明对角化、基态、自洽方程与阈值。</p>
+<blockquote>
+<p><strong>结构选择 I_MF（平均场替换）.</strong> 记 <span class="math inline">\(B=\sum_kc_{-k}c_k\)</span>。把 (2.1) 的四费米项按 <span class="math display">\[B^\dagger B\ \longrightarrow\ \langle B^\dagger\rangle B+B^\dagger\langle B\rangle-|\langle B\rangle|^2\]</span> 替换，并记 <span class="math inline">\(\Delta:=V\langle B\rangle\)</span>（取实数），得二次型 <span class="math display">\[H_{\rm MF}(\Delta)=\sum_{k=1}^K\varepsilon_k(n_k+n_{-k})-\Delta\sum_{k=1}^K\bigl(c^\dagger_kc^\dagger_{-k}+c_{-k}c_k\bigr)+\frac{\Delta^2}{V}. \tag{2.4}\]</span> <strong>记账.</strong> I_MF 是<strong>结构选择</strong>：它把四费米项截到二次，不是 (2.1) 的等价变形。<span class="math inline">\(V\)</span> 仍是具名条件（C）。以下定理都在 <span class="math inline">\(H_{\rm MF}\)</span> 内；它们不自动对 (2.1) 成立——差多少由命题 2.7 给出。</p>
+</blockquote>
+<blockquote>
+<p id="thm-2-4"><strong>定理 2.4（Bogoliubov 对角化）.</strong> 设 <span class="math inline">\(\Delta&gt;0\)</span>，<span class="math inline">\(E_k:=\sqrt{\varepsilon_k^2+\Delta^2}\)</span>，取 <span class="math display">\[u_k=\sqrt{\frac12\Bigl(1+\frac{\varepsilon_k}{E_k}\Bigr)},\qquad
+v_k=\sqrt{\frac12\Bigl(1-\frac{\varepsilon_k}{E_k}\Bigr)},\qquad
+u_kv_k=\frac{\Delta}{2E_k},\]</span> 并令 <span class="math display">\[\gamma_k=u_kc_k-v_kc^\dagger_{-k},\qquad \gamma_{-k}=u_kc_{-k}+v_kc^\dagger_k .\]</span> 则 <span class="math inline">\(\{\gamma_\alpha,\gamma^\dagger_\beta\}=\delta_{\alpha\beta}\)</span>，且 <span class="math display">\[H_{\rm MF}=E_0+\sum_{k=1}^K E_k\bigl(\gamma^\dagger_k\gamma_k+\gamma^\dagger_{-k}\gamma_{-k}\bigr),\qquad
+E_0=\sum_{k=1}^K(\varepsilon_k-E_k)+\frac{\Delta^2}{V}. \tag{2.5}\]</span> 满足 <span class="math inline">\(\gamma_k|0_\gamma\rangle=0\)</span>（<span class="math inline">\(\forall k\)</span>）的态 <span class="math inline">\(|0_\gamma\rangle\)</span> 是 <span class="math inline">\(H_{\rm MF}\)</span> 的基态。</p>
+</blockquote>
+<p><em>证明.</em> 记 <span class="math inline">\(h_k=\varepsilon_k(n_k+n_{-k})-\Delta(c^\dagger_kc^\dagger_{-k}+c_{-k}c_k)\)</span>，则 <span class="math inline">\(H_{\rm MF}=\Delta^2/V+\sum_kh_k\)</span>。不同 <span class="math inline">\(k\)</span> 的 <span class="math inline">\(h_k\)</span> 含不同费米子且都是偶数个费米子算符之积，故对易，可逐对对角化。固定 <span class="math inline">\(k\)</span>，在四维子空间上 <span class="math display">\[h_k|0\rangle=-\Delta|1_k1_{-k}\rangle,\qquad
+h_k|1_k1_{-k}\rangle=-\Delta|0\rangle+2\varepsilon_k|1_k1_{-k}\rangle,\qquad
+h_k|1_{\pm k}\rangle=\varepsilon_k|1_{\pm k}\rangle .\]</span> 偶扇区的 <span class="math inline">\(2\times2\)</span> 矩阵 <span class="math inline">\(\begin{pmatrix}0&amp;-\Delta\\-\Delta&amp;2\varepsilon_k\end{pmatrix}\)</span> 有本征值 <span class="math inline">\(\varepsilon_k\pm E_k\)</span>、本征矢 <span class="math inline">\((u_k,v_k)\)</span> 与 <span class="math inline">\((-v_k,u_k)\)</span>；奇扇区的两个态各给 <span class="math inline">\(\varepsilon_k\)</span>。故 <span class="math inline">\(h_k\)</span> 的四个本征值是 <span class="math inline">\(\varepsilon_k-E_k,\ \varepsilon_k,\ \varepsilon_k,\ \varepsilon_k+E_k\)</span>。直接代入还给出 <span class="math inline">\(\gamma_k(u_k|0\rangle+v_k|1_k1_{-k}\rangle)=0\)</span>，且 <span class="math inline">\(\gamma^\dagger_k\)</span> 把它送到 <span class="math inline">\(|1_k\rangle\)</span>（相差相位）；<span class="math inline">\(\gamma_{-k}\)</span> 同理。于是 (2.5) 两边在同一本征基上取相同值。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-5"><strong>定理 2.5（自洽 ⇒ 能隙方程）.</strong> 在 <span class="math inline">\(|0_\gamma\rangle\)</span> 上 <span class="math inline">\(\langle B\rangle=\sum_ku_kv_k\)</span>。故自洽条件 <span class="math inline">\(\Delta=V\langle B\rangle\)</span> 与 <span class="math inline">\(\Delta&gt;0\)</span> 一起等价于 <span class="math display">\[1=V\sum_{k=1}^K\frac1{2E_k}, \tag{2.6}\]</span> 即 §2 的 (2.2)。</p>
+</blockquote>
+<p><em>证明.</em> 由 (2.5) 的逆变换 <span class="math inline">\(c_k=u_k\gamma_k+v_k\gamma^\dagger_{-k}\)</span>、<span class="math inline">\(c_{-k}=u_k\gamma_{-k}-v_k\gamma^\dagger_k\)</span>，得 <span class="math display">\[c_{-k}c_k=u_k^2\gamma_{-k}\gamma_k+u_kv_k(1-N_k-N_{-k})-v_k^2\gamma^\dagger_k\gamma^\dagger_{-k}.\]</span> 在 <span class="math inline">\(\gamma\)</span> 真空上取期望只剩中间项：<span class="math inline">\(\langle c_{-k}c_k\rangle=u_kv_k=\Delta/(2E_k)\)</span>。求和乘 <span class="math inline">\(V\)</span>，再用 <span class="math inline">\(\Delta=V\langle B\rangle\)</span>；<span class="math inline">\(\Delta&gt;0\)</span> 时两边除以 <span class="math inline">\(\Delta\)</span> 即得。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-6"><strong>命题 2.6（阈值的来源）.</strong> 记 <span class="math inline">\(E_0(\Delta)\)</span> 为 (2.5) 的基态能量。则 <span class="math display">\[E_0(\Delta)-E_0(0)=\Delta^2\Bigl(\frac1V-\frac1{V_c}\Bigr)+O(\Delta^4),\qquad
+V_c=\frac2{\sum_k1/|\varepsilon_k|}. \tag{2.7}\]</span> 故 <span class="math inline">\(V&lt;V_c\)</span> 时 <span class="math inline">\(\Delta=0\)</span> 是局部极小；<span class="math inline">\(V&gt;V_c\)</span> 时 <span class="math inline">\(\Delta=0\)</span> 不稳定、非零 <span class="math inline">\(\Delta\)</span> 降低能量。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\sqrt{\varepsilon_k^2+\Delta^2}=|\varepsilon_k|+\Delta^2/(2|\varepsilon_k|)+O(\Delta^4)\)</span>，逐项代入 (2.5) 的 <span class="math inline">\(E_0\)</span> 并减去 <span class="math inline">\(\Delta=0\)</span> 的值。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这条把 §2 的阈值 <span class="math inline">\(V_c\)</span> 从“方程有正解的条件”改读成<strong>正常态二阶变分的符号</strong>：<span class="math inline">\(1/V-1/V_c\)</span> 就是 <span class="math inline">\(\Delta^2\)</span> 项的系数。</p>
+<blockquote>
+<p id="prop-2-7"><strong>命题 2.7（平均场能量与真实能量的差）.</strong> 在 <span class="math inline">\(|0_\gamma\rangle\)</span> 上（<span class="math inline">\(\Delta\)</span> 取自洽方程 (2.6)）， <span class="math display">\[\langle H\rangle=E_0(\Delta)-V\sum_kv_k^4. \tag{2.8}\]</span> 故 I_MF 的误差是一个显式项；真实基态能量 <span class="math inline">\(\le\langle H\rangle\)</span>（变分原理）。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\langle B^\dagger B\rangle=\sum_{kl}\langle b^\dagger_kb_l\rangle\)</span>。对角项 <span class="math inline">\(\langle b^\dagger_kb_k\rangle=v_k^2\)</span>，非对角项 <span class="math inline">\(\langle b^\dagger_k\rangle\langle b_l\rangle=u_kv_ku_lv_l\)</span>，故 <span class="math display">\[\langle B^\dagger B\rangle=\Bigl(\sum_ku_kv_k\Bigr)^2+\sum_k\bigl(v_k^2-u_k^2v_k^2\bigr)=\Bigl(\sum_ku_kv_k\Bigr)^2+\sum_kv_k^4 .\]</span> 又由 (2.6) 可得 <span class="math inline">\(\sum_k1/E_k=2/V\)</span>，故 <span class="math inline">\(E_0=\sum_k\varepsilon_k-\sum_k\varepsilon_k^2/E_k-\Delta^2/V=\sum_k2\varepsilon_kv_k^2-\Delta^2/V\)</span>。代入 (2.1) 即得。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验.</strong> <span class="math inline">\(K=3\)</span>、<span class="math inline">\(\varepsilon=(1,2,3)\)</span>、<span class="math inline">\(V=1.5\)</span>：<span class="math inline">\(\Delta=1.30340\)</span>，<span class="math inline">\(\langle H\rangle=-0.23824\)</span>，<span class="math inline">\(E_0=-0.16839\)</span>，差 <span class="math inline">\(-V\sum_kv_k^4=-0.06985\)</span>（逐位相符）；精确对角化基态 <span class="math inline">\(-1.05640\)</span>，在 <span class="math inline">\(\langle H\rangle\)</span> 之下。<span class="math inline">\(K=4\)</span>、<span class="math inline">\(V=1.2\)</span> 同式成立（差 <span class="math inline">\(-0.26926\)</span>）。脚本 <code>_staging/BCS_平均场闭合_核验_20261106.py</code>。</p>
+<blockquote>
+<p id="prop-2-8"><strong>命题 2.8（有限温度的自洽）.</strong> 取 <span class="math inline">\(H_{\rm MF}\)</span> 的吉布斯态，则 <span class="math inline">\(\langle c_{-k}c_k\rangle=u_kv_k\tanh(E_k/2T)\)</span>，故自洽条件给 <span class="math display">\[1=V\sum_{k=1}^K\frac{\tanh(E_k/2T)}{2E_k}, \tag{2.9}\]</span> 即 §4 的 (4.1)。</p>
+</blockquote>
+<p><em>证明.</em> 由定理 2.5 证明里的展开，<span class="math inline">\(\langle c_{-k}c_k\rangle=u_kv_k(1-2n_k)\)</span>，<span class="math inline">\(n_k=(e^{E_k/T}+1)^{-1}\)</span>；用 <span class="math inline">\(1-2n_k=\tanh(E_k/2T)\)</span> 即得。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>边界（必须写）.</strong> 本节把“能隙方程从哪来”补成推导，但<strong>没有</strong>把平均场变成定理：I_MF 仍是结构选择，命题 2.7 的 <span class="math inline">\(V\sum_kv_k^4\)</span> 就是它的代价。有限 <span class="math inline">\(K\)</span> 上这一项不可忽略（核验给出 <span class="math inline">\(0.07\)</span>–<span class="math inline">\(0.27\)</span>），故本节不写“BCS 是 (2.1) 的定理”。</p>
+<hr />
+<h2 id="精确谱的块结构配对数与费米子数">§2.6 精确谱的块结构：配对数与费米子数</h2>
+<p>§2.5 的平均场把不同配对数的态叠在一起（BCS 态是 <span class="math inline">\(P\)</span> 的本征叠加）。精确模型不这样：<span class="math inline">\(P\)</span> 与 <span class="math inline">\(N\)</span> 都严格守恒。</p>
+<blockquote>
+<p id="def-2-9"><strong>定义 2.9（两个计数算符）.</strong> <span class="math inline">\(N:=\sum_k(n_k+n_{-k})\)</span>（费米子数）、<span class="math inline">\(P:=\sum_kn_kn_{-k}\)</span>（配对数）。</p>
+</blockquote>
+<blockquote>
+<p id="thm-2-10"><strong>定理 2.10（精确守恒）.</strong> <span class="math inline">\([H,N]=[H,P]=0\)</span>。故 <span class="math inline">\(H\)</span> 的本征态有确定的 <span class="math inline">\((N,P)\)</span>，谱按 <span class="math inline">\((N,P)\)</span> 分块；BCS 态（<span class="math inline">\(P\)</span> 的叠加）不是 <span class="math inline">\(H\)</span> 的本征态。</p>
+</blockquote>
+<p><em>证明.</em> 动能项对角，与两者都对易；相互作用 <span class="math inline">\(B^\dagger B=\sum_{kl}b^\dagger_kb_l\)</span> 的每一项把一个对从 <span class="math inline">\(l\)</span> 搬到 <span class="math inline">\(k\)</span>，<span class="math inline">\(N\)</span> 与 <span class="math inline">\(P\)</span> 都不变。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-11"><strong>命题 2.11（<span class="math inline">\(K=2\)</span> 的精确谱）.</strong> 设 <span class="math inline">\(K=2\)</span>。则 (i) <span class="math inline">\(P=1\)</span> 块：<span class="math inline">\(\begin{pmatrix}2\varepsilon_1-V&amp;-V\\-V&amp;2\varepsilon_2-V\end{pmatrix}\)</span>，本征值 <span class="math display">\[\varepsilon_1+\varepsilon_2-V\pm\sqrt{(\varepsilon_1-\varepsilon_2)^2+V^2};\]</span> (ii) <span class="math inline">\(P=2\)</span> 块是单态，能量 <span class="math inline">\(2\varepsilon_1+2\varepsilon_2-2V\)</span>；(iii) <span class="math inline">\(P=0\)</span> 是真空，能量 <span class="math inline">\(0\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 在 <span class="math inline">\(P=1\)</span> 的基 <span class="math inline">\(\{b^\dagger_1|0\rangle,\,b^\dagger_2|0\rangle\}\)</span> 上，动能给 <span class="math inline">\(2\varepsilon_k\)</span>、相互作用给 <span class="math inline">\(B^\dagger B\,b^\dagger_k|0\rangle=b^\dagger_1|0\rangle+b^\dagger_2|0\rangle\)</span>；<span class="math inline">\(P=2\)</span> 只有 <span class="math inline">\(b^\dagger_1b^\dagger_2|0\rangle\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验.</strong> <span class="math inline">\(K=2\)</span>、<span class="math inline">\(\varepsilon=(1,2)\)</span>、<span class="math inline">\(V=1.5\)</span>：<span class="math inline">\(P=1\)</span> 块的本征值 <span class="math inline">\(-0.302776\)</span>、<span class="math inline">\(3.302776\)</span>，与公式 <span class="math inline">\(\varepsilon_1+\varepsilon_2-V\pm\sqrt{1+2.25}\)</span> 逐位相同；<span class="math inline">\(P=2\)</span> 给 <span class="math inline">\(3\)</span>。<span class="math inline">\(K=2,3,4\)</span> 的 ED 谱按 <span class="math inline">\((N,P)\)</span> 分组：基态都在 <span class="math inline">\(P=1\)</span>、<span class="math inline">\(N=2\)</span>；第一个偶宇称激发分别是 <span class="math inline">\(P=0\)</span>（<span class="math inline">\(K=2,3\)</span>）与 <span class="math inline">\(P=2\)</span>（<span class="math inline">\(K=4\)</span>）；<span class="math inline">\([H,P]\)</span> 与 <span class="math inline">\([H,N]\)</span> 的残差都是 <span class="math inline">\(0.0\)</span>。脚本 <code>_staging/超导_精确谱核验_20261106.py</code>。</p>
+<blockquote>
+<p id="prop-2-12"><strong>命题 2.12（<span class="math inline">\(P=1\)</span> 块的一般形态）.</strong> 设 <span class="math inline">\(\lambda\)</span> 满足 <span class="math inline">\(2\varepsilon_k-\lambda\ne0\)</span>（<span class="math inline">\(\forall k\)</span>）且 <span class="math display">\[1=V\sum_{k=1}^K\frac1{2\varepsilon_k-\lambda}. \tag{2.10}\]</span> 则 <span class="math inline">\(v_k:=1/(2\varepsilon_k-\lambda)\)</span> 是 <span class="math inline">\(P=1\)</span> 块的本征向量，本征值 <span class="math inline">\(\lambda\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\((Mv)_k=2\varepsilon_kv_k-V\sum_lv_l\)</span>；由 (2.10) 得 <span class="math inline">\(V\sum_lv_l=1\)</span>，又 <span class="math inline">\(v_k(2\varepsilon_k-\lambda)=1\)</span>，故 <span class="math inline">\((Mv)_k=\lambda v_k\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-13"><strong>命题 2.13（<span class="math inline">\(P=1\)</span> 扇区的连续极限）.</strong> 取常数态密度 <span class="math inline">\(N(0)\)</span>、单粒子窗口 <span class="math inline">\([-\omega,\omega]\)</span>，记 <span class="math inline">\(\lambda=VN(0)\)</span>。则最低 <span class="math inline">\(P=1\)</span> 本征值（束缚态）与束缚能为 <span class="math display">\[E_{\rm pair}=-2\omega\coth\frac1\lambda,\qquad -2\omega-E_{\rm pair}=\frac{4\omega}{e^{2/\lambda}-1}\approx4\omega e^{-2/\lambda}. \tag{2.11}\]</span></p>
+</blockquote>
+<p><em>证明.</em> 把 (2.10) 换成积分：<span class="math inline">\(1=VN(0)\int_{-\omega}^{\omega}\frac{d\varepsilon}{2\varepsilon-E}\)</span>；对 <span class="math inline">\(E&lt;-2\omega\)</span> 积分得 <span class="math inline">\(\ln\frac{2\omega-E}{-2\omega-E}=2/\lambda\)</span>，解出 (2.11)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验.</strong> <span class="math inline">\(\omega=1\)</span>、<span class="math inline">\(\lambda=0.5\)</span>：<span class="math inline">\(K=200/800/2000\)</span> 的 <span class="math inline">\(P=1\)</span> 最低本征值为 <span class="math inline">\(-2.08330/-2.07683/-2.07551\)</span>，公式给 <span class="math inline">\(-2.07463\)</span>（偏差按 <span class="math inline">\(1/K\)</span> 缩小）；<span class="math inline">\(\lambda=0.3\)</span>、<span class="math inline">\(K=800\)</span> 给 <span class="math inline">\(-2.00737\)</span> vs 公式 <span class="math inline">\(-2.00510\)</span>。脚本 <code>_staging/超导_精确谱核验_20261106.py</code>。</p>
+<p><strong>读法.</strong> 平均场的 <span class="math inline">\(2\Delta\)</span> 门槛属于<strong>破缺后的准粒子图像</strong>；精确模型里 <span class="math inline">\(N\)</span> 守恒、没有单准粒子态，偶宇称跃迁是 <span class="math inline">\((N,P)\)</span> 扇区之间的跃迁。命题 2.13 还说明：单对束缚的指数是 <span class="math inline">\(e^{-2/\lambda}\)</span>，而 Zb037 的 BCS 能隙是 <span class="math inline">\(e^{-1/\lambda}\)</span>（推论 2.3）——<strong>单对束缚、集体能隙、<span class="math inline">\(2\Delta\)</span> 是三个不同的量</strong>，弱耦合下不能互相替代。</p>
+<hr />
+<h2 id="连续极限回到-zb037">§3 连续极限：回到 Zb037</h2>
+<blockquote>
+<p><strong>条件 3.1（连续极限）.</strong> 取能级密度 <span class="math inline">\(N(0)\)</span> 在费米面附近为常数，把求和换成积分</p>
+</blockquote>
+<p><span class="math display">\[
+\sum_{k=1}^K\longrightarrow N(0)\int_{-\omega_D}^{\omega_D}d\xi,
+\qquad \lambda:=VN(0).
+\tag{3.1}
+\]</span></p>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（Zb037 能隙）.</strong> 在 (3.1) 下，(2.2) 变为</p>
+</blockquote>
+<p><span class="math display">\[
+1=\lambda\int_0^{\omega_D}\frac{d\xi}{\sqrt{\xi^2+\Delta^2}},
+\qquad
+\Delta=\frac{\omega_D}{\sinh(1/\lambda)} .
+\tag{3.2}
+\]</span></p>
+<p><em>证明.</em> 由定理 2.5，<span class="math inline">\(1=V\sum_k1/(2E_k)\)</span>；按 (3.1) 把求和换成 <span class="math inline">\(N(0)\int_{-\omega_D}^{\omega_D}d\xi/(2\sqrt{\xi^2+\Delta^2})\)</span>，被积函数为偶，即得 (3.2) 左式。积分本身（令 <span class="math inline">\(\xi=\Delta\sinh u\)</span>）化为 <span class="math inline">\(\operatorname{arsinh}(\omega_D/\Delta)=1/\lambda\)</span>，解出闭式——这一步是纯分析，与 Zb037 定理 2.2 同一计算。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (3.2) 是 (2.2) 的<strong>连续极限</strong>，不是另一条独立定理。极限成立需要三个条件：常数态密度、尖锐 cutoff、<span class="math inline">\(K\to\infty\)</span>；三者都是<strong>输入（C/I）</strong>。有限谱没有连续费米面，故 (3.2) 的“费米面附近任意弱吸引都有束缚对”不能原样搬到有限图。</p>
+<hr />
+<h2 id="有限温度与-tc-的参数边界">§4 有限温度与 Tc 的参数边界</h2>
+<blockquote>
+<p id="prop-4-1"><strong>命题 4.1（有限温度能隙方程）.</strong> 在平均场近似下，</p>
+</blockquote>
+<p><span class="math display">\[
+1=V\sum_{k=1}^K\frac{\tanh\bigl(E_k/(2T)\bigr)}{2E_k},
+\qquad E_k=\sqrt{\varepsilon_k^2+\Delta^2}.
+\tag{4.1}
+\]</span></p>
+<p>临界温度 <span class="math inline">\(T_c\)</span> 由 <span class="math inline">\(\Delta\to0\)</span> 的极限给出：</p>
+<p><span class="math display">\[
+1=V\sum_{k=1}^K\frac{\tanh\bigl(|\varepsilon_k|/(2T_c)\bigr)}{2|\varepsilon_k|}.
+\tag{4.2}
+\]</span></p>
+<p><em>证明.</em> 见 §2.5 命题 2.8：由 (2.5) 的准粒子谱取吉布斯占据，自洽条件 <span class="math inline">\(\Delta=V\langle B\rangle\)</span> 即给 (4.1)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>边界 4.2（Tc 不是普适预言）.</strong></p>
+</blockquote>
+<ol type="1">
+<li><strong>前因子是积分常数</strong>：连续极限下 <span class="math inline">\(T_c\approx1.13\,\omega_D e^{-1/\lambda}\)</span>；<span class="math inline">\(1.13\)</span> 由 Zb072 命题 11.3′ 的定积分给出（<span class="math inline">\(2e^\gamma/\pi\)</span>），不是独立物理常数；但它依赖常数态密度近似。</li>
+<li><strong><span class="math inline">\(V\)</span> 与 <span class="math inline">\(\omega_D\)</span> 是输入</strong>：换材料换参数；Zero 不给它们的值。</li>
+<li><strong>有限谱没有连续费米面</strong>：<span class="math inline">\(K\)</span> 有限时 (4.1) 是有限和，(4.2) 给的是 crossover 温度，不是非解析的 <span class="math inline">\(T_c\)</span>（Zb062）。</li>
+</ol>
+<p><strong>读法.</strong> BCS 在 Zero 里是<strong>有效模型</strong>：张量积给多体运动学，Zb020 给 Pauli 阻断，Zb037 给连续极限的能隙公式；但配对相互作用、声子机制、能级密度是外部输入。把这些输入误写成“Zero 导出”，就是把有效模型当成了第一原理。</p>
+<hr />
+<h2 id="记账">§5 记账</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">张量积多体载体</td>
+<td style="text-align: left;">定理（引 Zb028）</td>
+<td style="text-align: left;">结构选择（I）</td>
+</tr>
+<tr>
+<td style="text-align: left;">配对哈密顿量 (2.1)</td>
+<td style="text-align: left;">模型（C）</td>
+<td style="text-align: left;"><span class="math inline">\(V\)</span>、声子机制是输入</td>
+</tr>
+<tr>
+<td style="text-align: left;">平均场替换 I_MF</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">§2.5；误差由命题 2.7 的 <span class="math inline">\(V\sum v_k^4\)</span> 给出</td>
+</tr>
+<tr>
+<td style="text-align: left;">能隙方程 (2.2)、(4.1)</td>
+<td style="text-align: left;">定理（在 <span class="math inline">\(H_{\rm MF}\)</span> 内）</td>
+<td style="text-align: left;">定理 2.5、命题 2.8</td>
+</tr>
+<tr>
+<td style="text-align: left;">阈值 <span class="math inline">\(V_c\)</span></td>
+<td style="text-align: left;">定理（能量展开）</td>
+<td style="text-align: left;">定理 2.2；命题 2.6 给二阶变分读法</td>
+</tr>
+<tr>
+<td style="text-align: left;">有限能级能隙方程</td>
+<td style="text-align: left;">模型内定理（§2.5 导出）</td>
+<td style="text-align: left;">平均场替换＋Bogoliubov</td>
+</tr>
+<tr>
+<td style="text-align: left;">精确谱的 <span class="math inline">\((N,P)\)</span> 守恒</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">定理 2.10</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K=2\)</span> 的精确谱</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">命题 2.11</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(P=1\)</span> 块的一般形态</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">命题 2.12</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(P=1\)</span> 扇区的连续极限</td>
+<td style="text-align: left;">定理（积分）＋数值</td>
+<td style="text-align: left;">命题 2.13</td>
+</tr>
+<tr>
+<td style="text-align: left;">阈值 <span class="math inline">\(V_c\)</span></td>
+<td style="text-align: left;">模型内定理</td>
+<td style="text-align: left;">依赖 <span class="math inline">\(\varepsilon_k\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">连续极限 (3.2)</td>
+<td style="text-align: left;">条件极限（C/I）</td>
+<td style="text-align: left;">常数态密度、cutoff</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(T_c\)</span> 公式</td>
+<td style="text-align: left;">条件近似</td>
+<td style="text-align: left;">前因子非普适</td>
+</tr>
+<tr>
+<td style="text-align: left;">有限谱无连续费米面</td>
+<td style="text-align: left;">结构事实</td>
+<td style="text-align: left;"><span class="math inline">\(K&lt;\infty\)</span></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="量纲">§6 量纲</h2>
+<ul>
+<li><span class="math inline">\(\varepsilon_k,\Delta,\omega_D,T\)</span> 同量纲（能量）。</li>
+<li><span class="math inline">\(V\)</span> 具有<strong>能量</strong>量纲：<span class="math inline">\(H\)</span> 与 <span class="math inline">\(\varepsilon_k\)</span> 同量纲，产生/湮灭算符无量纲，故 (2.1) 的四费米项系数是能量；自洽方程 (2.2) 的两边无量纲，<span class="math inline">\(V\sum1/(2E_k)\)</span> 中求和项是能量的倒数，与 <span class="math inline">\(V\)</span> 相消。连续极限下无量纲耦合是 <span class="math inline">\(\lambda=VN(0)\)</span>，态密度 <span class="math inline">\(N(0)\)</span> 的量纲是能量的倒数。</li>
+<li>本篇不引入新的有量纲常数；<span class="math inline">\(\omega_D\)</span> 是输入 cutoff。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.1</td>
+<td style="text-align: left;">多体载体维数、局域交换</td>
+<td style="text-align: left;">导出（引 Zb028）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;">有限能级 BCS 阈值</td>
+<td style="text-align: left;">模型内导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.4</td>
+<td style="text-align: left;">Bogoliubov 对角化、准粒子谱</td>
+<td style="text-align: left;">平均场内定理</td>
+<td style="text-align: left;">§2.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.5</td>
+<td style="text-align: left;">自洽 ⇒ 能隙方程</td>
+<td style="text-align: left;">平均场内定理</td>
+<td style="text-align: left;">§2.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.6</td>
+<td style="text-align: left;">阈值 = 正常态二阶变分的符号</td>
+<td style="text-align: left;">平均场内定理</td>
+<td style="text-align: left;">§2.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.7</td>
+<td style="text-align: left;">平均场与真实能量的差 <span class="math inline">\(V\sum v_k^4\)</span></td>
+<td style="text-align: left;">平均场内定理</td>
+<td style="text-align: left;">§2.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.8</td>
+<td style="text-align: left;">有限温度自洽方程</td>
+<td style="text-align: left;">平均场内定理</td>
+<td style="text-align: left;">§2.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.10</td>
+<td style="text-align: left;"><span class="math inline">\(H\)</span> 精确守恒 <span class="math inline">\(N\)</span> 与 <span class="math inline">\(P\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.11</td>
+<td style="text-align: left;"><span class="math inline">\(K=2\)</span> 的精确谱（<span class="math inline">\(P=1\)</span> 块闭式）</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.12</td>
+<td style="text-align: left;"><span class="math inline">\(P=1\)</span> 块的本征向量与久期方程</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.13</td>
+<td style="text-align: left;">连续极限的 Cooper 束缚态 <span class="math inline">\(E=-2\omega\coth(1/\lambda)\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§2.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">例（<span class="math inline">\(K=3\)</span>）</td>
+<td style="text-align: left;">数值解与 <span class="math inline">\(V_c\)</span></td>
+<td style="text-align: left;">模型内导出＋数值</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.2</td>
+<td style="text-align: left;">连续极限回到 Zb037</td>
+<td style="text-align: left;">条件导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.1</td>
+<td style="text-align: left;">有限温度能隙方程</td>
+<td style="text-align: left;">模型内导出（命题 2.8）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">边界 4.2</td>
+<td style="text-align: left;">Tc 前因子非普适</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb063,
+  title  = {多体与凝聚态的有效模型：张量积、有限图 BCS 与参数边界},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb063},
+  url    = {https://sdoygb.github.io/Zero/Zb063/}
+}</pre></div><div class="nav"><a href="../Zb062/">← Zb062</a><a href="../Zb064/">Zb064 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

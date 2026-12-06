@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc067 · 强关联地板的结构：记录–纤维分解、舞台基与记录数</title>
+<meta name="description" content="强关联地板的结构：记录–纤维分解、舞台基与记录数">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc067 · 强关联地板的结构：记录–纤维分解、舞台基与记录数</h1><hr />
+<h2 id="结论七条">§0 结论（七条）</h2>
+<ol type="1">
+<li><strong>行列式 = 记录 × 纤维</strong>（定义 1.1、1.2）：空间占据型 <span class="math inline">\(r=(\text{双占集},\text{单占集})\)</span> 是逐点计数；同一 <span class="math inline">\(r\)</span> 下的行列式只差自旋标号。</li>
+<li><strong>三段不等式</strong>（定理 2.1）：<span class="math inline">\(k_{\rm rec}(\varepsilon)\le k_{\rm CSF}(\varepsilon)\le\sum_r\dim_0(s_r)\le k_{\rm det}(\varepsilon)\)</span>。自旋适配的收益上界是 <span class="math inline">\(k_{\rm det}/k_{\rm rec}\)</span>。</li>
+<li><strong>强关联是一个记录</strong>（测量 3.2）：N<span class="math inline">\(_2\)</span>/STO-3G <span class="math inline">\(R=3.0\)</span> 舞台基下，一个记录（<span class="math inline">\(4\)</span> 双占＋<span class="math inline">\(6\)</span> 单占＝原子构型）承载 <span class="math inline">\(0.99784\)</span>；<span class="math inline">\(k_{\rm det}(10^{-3})=24\)</span>，与该记录的 Sz=0 标号数 <span class="math inline">\(\binom63=20\)</span> 同量级。</li>
+<li><strong>商掉纤维</strong>（测量 3.2）：同体系舞台基 <span class="math inline">\(k_{\rm rec}=3\)</span>、<span class="math inline">\(k_{\rm CSF}=6\)</span>；对自然轨道 <span class="math inline">\(44\)</span> 是 <span class="math inline">\(7.3\)</span> 倍。Boys、Löwdin 两套独立局域化都给 <span class="math inline">\(6\)</span>。</li>
+<li><strong>地板不由 1-RDM 决定</strong>（测量 3.4）：自然轨道在简并子空间内不唯一，四种混合给 <span class="math inline">\(k_{\rm det}(10^{-3})=79\)</span>–<span class="math inline">\(98\)</span>（N<span class="math inline">\(_2\)</span> <span class="math inline">\(R=1.1\)</span>，能量逐位相同）。</li>
+<li><strong>舞台基的定则是空间局域</strong>（测量 1.1、定则 1.2）：Löwdin 正交化 AO 与 Boys 的轨道中心落在核上，Pipek–Mezey 不落；取 Löwdin（唯一、无需优化），Boys 复核。</li>
+<li><strong>种子免费</strong>（定义 2.1、测量 2.3）：SCF 占据数直接给记录；N<span class="math inline">\(_2\)</span> <span class="math inline">\(R=3.0\)</span> 种子（<span class="math inline">\(20\)</span> 个行列式、<span class="math inline">\(5\)</span> 个 CSF）给 <span class="math inline">\(1.355\)</span> mHa（全空间最低）／<span class="math inline">\(1.492\)</span> mHa（单态）；逐行列式 PT2 要 <span class="math inline">\(551\)</span> 个（舞台基）／<span class="math inline">\(151\)</span> 个（正则基）。</li>
+<li><strong>记录数指数增长</strong>（测量 4.1、4.3、4.4）：H<span class="math inline">\(_2\)</span>O 序列 <span class="math inline">\(k_{\rm rec}(99.9\%)\)</span> 从 <span class="math inline">\(57\)</span> 到 <span class="math inline">\(10109\)</span>（每轨道 <span class="math inline">\(\ln\)</span> 增 <span class="math inline">\(0.863\)</span>）；Hubbard 链 <span class="math inline">\(L=6\)</span>–<span class="math inline">\(12\)</span> 为 <span class="math inline">\(91,487,2454,11774\)</span>（<span class="math inline">\(0.84\to0.78\)</span>）；记录熵线性（<span class="math inline">\(0.435\)</span>/轨道）；<span class="math inline">\(U\)</span> 扫描 <span class="math inline">\(5987\to104\)</span>。</li>
+</ol>
+<hr />
+<h2 id="记录与纤维">§1 记录与纤维</h2>
+<h3 id="舞台上的计数">§1.1 舞台上的计数</h3>
+<p>Zb001 定理 2.2：连通舞台上 <span class="math inline">\(\ker L=\operatorname{span}\{\mathbf 1\}\)</span>，场是零和超平面。Zb001 命题 1.2：不设概率 ⟹ 舞台上可用的测度只有计数测度。Zb084 定义 4.1：记录 <span class="math inline">\(R_t(v)\)</span> 逐点计数、只增；命题 4.4：记录是计数、不含内容。</p>
+<blockquote>
+<p><strong>读法 1.1（I）.</strong> 对电子载体，把「一处几份」读成该轨道的占据数 <span class="math inline">\(n_v\)</span>。这条对应不是定理，是读法。</p>
+</blockquote>
+<h3 id="定义">§1.2 定义</h3>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（空间记录型）.</strong> 行列式 <span class="math inline">\(D=(A,B)\)</span>，<span class="math inline">\(A\)</span> 向上、<span class="math inline">\(B\)</span> 向下的占据集。记 <span class="math display">\[r(D):=\bigl(A\cap B,\;A\triangle B\bigr).\]</span></p>
+</blockquote>
+<blockquote>
+<p id="def-1-2"><strong>定义 1.2（纤维与单态耦合数）.</strong> 记录 <span class="math inline">\(r\)</span> 的单占数 <span class="math inline">\(s\)</span>。同一 <span class="math inline">\(r\)</span> 下 Sz=0 的行列式有 <span class="math inline">\(N_{\rm fib}(s)=\binom{s}{s/2}\)</span> 个；其中 <span class="math inline">\(S=0\)</span> 的耦合数为 <span class="math display">\[\dim_0(s)=\binom{s}{s/2}-\binom{s}{s/2-1}\ (s\ \text{偶}),\qquad \dim_0(0)=1,\]</span> <span class="math inline">\(s\)</span> 奇时 <span class="math inline">\(\dim_0(s)=0\)</span>。</p>
+</blockquote>
+<h3 id="纤维从哪里来">§1.3 纤维从哪里来</h3>
+<p>Zb028 定理 1.2：载体是逐点纤维的张量积。Zb020 定理 1.2：自旋由 <span class="math inline">\(\mathfrak{su}(2)\)</span> 的不可约表示标号；定理 3.3：两个自旋-<span class="math inline">\(\tfrac12\)</span> 分解为三重态与单态。故每点纤维是 <span class="math inline">\(\mathbb C^2\)</span>，<span class="math inline">\(s\)</span> 个单占点的自旋部分是 <span class="math inline">\((\mathbb C^2)^{\otimes s}\)</span>，其 <span class="math inline">\(S=0\)</span> 子空间维数正是 <span class="math inline">\(\dim_0(s)\)</span>。</p>
+<h3 id="层对不齐之处">§1.4 层对不齐之处</h3>
+<p>Zb003 定义 1.1 与纪律 1.2：L1<span class="math inline">\(&#39;\)</span> 是闭合类层（记录、计数），L2 是演化层；比较前对齐层。一个行列式 = 一个记录 + 一个自旋标号；地板 <span class="math inline">\(k_{\rm det}\)</span> 数的是这个乘积。</p>
+<hr />
+<h2 id="三段不等式">§2 三段不等式</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（记录—纤维分解）.</strong> 设权重按记录 <span class="math inline">\(r\)</span> 分组，<span class="math inline">\(k_{\rm rec}(\varepsilon)\)</span> 为承载 <span class="math inline">\(1-\varepsilon\)</span> 记录权重所需的最少记录数，<span class="math inline">\(k_{\rm CSF}(\varepsilon)\)</span> 为承载 <span class="math inline">\(1-\varepsilon\)</span> 所需的 <span class="math inline">\(S=0\)</span> 耦合数。则 <span class="math display">\[k_{\rm rec}(\varepsilon)\;\le\;k_{\rm CSF}(\varepsilon)\;\le\;\sum_{r\in\text{前若干记录}}\dim_0(s_r)\;\le\;k_{\rm det}(\varepsilon).\]</span></p>
+</blockquote>
+<p><em>证明.</em> <strong>右端</strong>：行列式按记录分组，一组内行列式数 <span class="math inline">\(=\binom{s_r}{s_r/2}\ge\dim_0(s_r)\)</span>。 <strong>中间</strong>：一个记录内的 CSF 张成该记录的 <span class="math inline">\(S=0\)</span> 子空间，维数 <span class="math inline">\(\dim_0(s_r)\)</span>；取前若干记录的全部 CSF 必承载 <span class="math inline">\(1-\varepsilon\)</span> 权重。 <strong>左端</strong>：CSF 是同一记录内的组合，记录内 CSF 权重之和等于该记录权重。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-2"><strong>推论 2.2（自旋适配的收益上界）.</strong> 自旋适配最多把地板压 <span class="math inline">\(k_{\rm det}/k_{\rm rec}\)</span> 倍；<span class="math inline">\(s=0\)</span> 时 <span class="math inline">\(\dim_0=1\)</span>，压不动。</p>
+</blockquote>
+<blockquote>
+<p id="cor-2-3"><strong>推论 2.3（地板不由 1-RDM 决定）.</strong> 自然轨道是 1-RDM 的本征基，简并子空间内不唯一，故同一 1-RDM 可给不同的 <span class="math inline">\(k_{\rm det}\)</span>。</p>
+</blockquote>
+<hr />
+<h2 id="舞台基与记录种子">§3 舞台基与记录种子</h2>
+<h3 id="三种局域化的实测">§3.1 三种局域化的实测</h3>
+<blockquote>
+<p id="meas-1-1"><strong>测量 1.1（N<span class="math inline">\(_2\)</span>/STO-3G <span class="math inline">\(R=3.0\)</span>，轨道中心与弥散）</strong></p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">方案</th>
+<th style="text-align: left;">中心（Bohr）</th>
+<th style="text-align: right;">弥散</th>
+<th style="text-align: right;">每核轨道数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Boys</td>
+<td style="text-align: left;">恰在 <span class="math inline">\(z=0\)</span> 与 <span class="math inline">\(z=5.67\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.13\)</span>（<span class="math inline">\(1s\)</span>）／<span class="math inline">\(1.98\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5+5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Löwdin AO</td>
+<td style="text-align: left;">恰在 <span class="math inline">\(z=0\)</span> 与 <span class="math inline">\(z=5.67\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.09\)</span>／<span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5+5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Pipek–Mezey</td>
+<td style="text-align: left;">离轴（<span class="math inline">\(x=-0.39,0.54\)</span>，<span class="math inline">\(y=0.27,0.19\)</span> 等）</td>
+<td style="text-align: right;"><span class="math inline">\(0.09\)</span>–<span class="math inline">\(1.95\)</span></td>
+<td style="text-align: right;">不分明</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：三种方案都叫「局域化」，判据不同。舞台的顶点是位置，故判据是<strong>轨道中心落在顶点上</strong>——Boys 与 Löwdin 满足，PM 不满足（它优化 Mulliken 布居）。</p>
+<blockquote>
+<p><strong>定则 1.2（舞台基，I）.</strong> 舞台基取 <span class="math inline">\(\mathrm{AO}\)</span> 的 Löwdin 正交化 <span class="math inline">\(X=S^{-1/2}\)</span>；复核用 Boys 局域 MO。Pipek–Mezey 不作候选。</p>
+<p><strong>记账.</strong> 结构选择（I）：Boys 与 Löwdin 给同一记录权重（<span class="math inline">\(0.99784\)</span> / <span class="math inline">\(0.99781\)</span>，表 1），故定则不改变判定，只改变可复算性。</p>
+</blockquote>
+<h3 id="记录种子">§3.2 记录种子</h3>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（记录种子）.</strong> 舞台基下 SCF 密度对角为占据数 <span class="math inline">\(n_v\)</span>。记 <span class="math display">\[r_{\rm SCF}=\bigl(\{v:n_v&gt;1.5\},\ \{v:0.5&lt;n_v\le1.5\}\bigr),\]</span> 种子 <span class="math inline">\(\mathcal V_0\)</span> 为 <span class="math inline">\(r_{\rm SCF}\)</span> 的全部 <span class="math inline">\(S_z=0\)</span> 行列式，<span class="math inline">\(|\mathcal V_0|=\binom{s}{s/2}\)</span>。 <strong>合法性判据</strong>：<span class="math inline">\(\max_v|n_v-\operatorname{round}(n_v)|\le0.25\)</span>；不满足则退回 HF 单参考种子。</p>
+</blockquote>
+<p><strong>为什么需要种子</strong>：<span class="math inline">\(R=3.0\)</span> 时精确态 <span class="math inline">\(99.78\%\)</span> 在一个记录上，而该记录离 HF 很远；逐行列式选择器从 HF 出发要先爬过许多中间行列式（这就是它要 <span class="math inline">\(551\)</span> 个的原因）。种子把该记录整块放进初始空间。</p>
+<blockquote>
+<p id="meas-2-3"><strong>测量 2.3（种子已过化学精度）.</strong> <span class="math inline">\(R=3.0\)</span> 的种子空间：全空间最低 <span class="math inline">\(1.355\)</span> mHa、<span class="math inline">\(S=0\)</span> 最低 <span class="math inline">\(1.492\)</span> mHa；再加一块（<span class="math inline">\(|V|=40\)</span>）为 <span class="math inline">\(1.264\)</span> mHa。逐行列式 PT2 到 <span class="math inline">\(1.6\)</span> mHa 要 <span class="math inline">\(551\)</span> 个（舞台基）／<span class="math inline">\(151\)</span> 个（正则基）⟹ 相对舞台基 PT2 少 <span class="math inline">\(27\)</span> 倍、相对正则基少 <span class="math inline">\(7.5\)</span> 倍。</p>
+</blockquote>
+<blockquote>
+<p id="meas-2-4"><strong>测量 2.4（种子的适用范围）.</strong> <span class="math inline">\(R=2.0\)</span> 种子合法（占据偏离 <span class="math inline">\(0.029\)</span>）但要到 <span class="math inline">\(|V|=300\)</span> 才过判据；<span class="math inline">\(R=1.1\)</span> 占据偏离 <span class="math inline">\(0.358\)</span>（不再是 <span class="math inline">\(2/1\)</span>），种子被拒、退回 HF。故这条构造覆盖解离区，不覆盖平衡区。</p>
+</blockquote>
+<h3 id="扩展到-6-31giao-恢复整数型占据">§3.3 扩展到 6-31G：IAO 恢复整数型占据</h3>
+<p>定则 1.2 的 Löwdin 正交化在极小基里中心落在核上；扩展到 6-31G 后，外层函数把占据数劈开。</p>
+<blockquote>
+<p id="meas-3-4"><strong>测量 3.4（<span class="math inline">\(N_2\)</span>/6-31G，<span class="math inline">\(R=2.0\)</span>，占据偏离）</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">基</th>
+<th style="text-align: left;">方案</th>
+<th style="text-align: right;"><span class="math inline">\(\max\lvert n_v-\mathrm{round}(n_v)\rvert\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">STO-3G</td>
+<td style="text-align: left;">Löwdin</td>
+<td style="text-align: right;"><span class="math inline">\(0.029\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">STO-3G</td>
+<td style="text-align: left;">IAO</td>
+<td style="text-align: right;"><span class="math inline">\(0.040\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">6-31G</td>
+<td style="text-align: left;">Löwdin</td>
+<td style="text-align: right;"><span class="math inline">\(0.492\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">6-31G</td>
+<td style="text-align: left;">IAO</td>
+<td style="text-align: right;"><span class="math inline">\(0.039\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：6-31G 的 Löwdin 占据是 <span class="math inline">\(0.508/0.508/0.534/0.492\)</span>——劈成两半，记录定则失效（种子合法性判据 <span class="math inline">\(0.25\)</span>）。IAO（<span class="math inline">\(⟨\)</span>minao<span class="math inline">\(⟩\)</span>，正交化后）给 <span class="math inline">\(2.000/1.961/0.996/0.996/1.038\)</span>，偏离 <span class="math inline">\(0.039\)</span>，<strong>判据恢复</strong>；IAO 的 10 个轨道承载全部 14 个电子，其余 8 个外层轨道占据 <span class="math inline">\(\approx0\)</span>、按定则归虚轨道、不进记录。</p>
+<p><strong>口径</strong>：占据按 <span class="math inline">\(P=C^{\mathsf T}SDSC\)</span> 的对角算（<span class="math inline">\(C\)</span> 为正交化后的轨道）。</p>
+<blockquote>
+<p><strong>定则 3.5（扩展基的舞台基，I）.</strong> 对扩展基，舞台基取 IAO（minao 投影 + 正交化），Löwdin 退为极小基的备用方案。理由：判据是空间局域（轨道中心落在顶点）而记录种子另需整数型占据；IAO 同时满足两条，Löwdin 在扩展基只满足第一条。</p>
+</blockquote>
+<p><strong>记账.</strong> 结构选择（I）：IAO 的选取不改变任何定理，只改变记录种子在扩展基上是否可用。</p>
+<hr />
+<h2 id="测量地板与记录数">§4 测量：地板与记录数</h2>
+<h3 id="设置">§4.1 设置</h3>
+<ul>
+<li>体系：N<span class="math inline">\(_2\)</span>/STO-3G（<span class="math inline">\(R=3.0,2.0,1.1\)</span> Å）、C<span class="math inline">\(_2\)</span>/STO-3G、H<span class="math inline">\(_2\)</span>O/STO-3G、H<span class="math inline">\(_2\)</span>O/3-21G。</li>
+<li>三族基：正则 MO、自然轨道、舞台基（Löwdin；Boys 复核）。</li>
+<li>FCI：<code>fix_spin_(shift=1, ss=0)</code>、<code>max_cycle=4000</code>、<code>conv_tol=1e-12</code>；每块打印 <span class="math inline">\(\langle S^2\rangle\)</span> 作自检（N<span class="math inline">\(_2\)</span> <span class="math inline">\(R=3.0\)</span> 的单态—三态间隙 <span class="math inline">\(1.66\times10^{-4}\)</span> Ha，单根 Davidson 会落到三重态）。</li>
+<li>判据：<span class="math inline">\(\varepsilon=10^{-3}\)</span> 与 <span class="math inline">\(10^{-4}\)</span>。<strong><span class="math inline">\(k\)</span> 对尾部敏感</strong>：比较用同一协议下的比值，不用绝对值。</li>
+<li>脚本：<code>src/n2r30_singlet.py</code>、<code>src/final_table.py</code>、<code>src/csf_floor.py</code>、<code>src/record_count.py</code>、<code>src/h2o_fci.py</code>、<code>src/hubbard_records.py</code>；数据 <code>data/n2r30_singlet.json</code>、<code>data/csf_floor.json</code>、<code>data/record_count.json</code>、<code>data/hubbard_records.json</code>、<code>data/hubbard_uscale.json</code>。</li>
+</ul>
+<h3 id="n_2-r3.0-主表">§4.2 N<span class="math inline">\(_2\)</span> <span class="math inline">\(R=3.0\)</span> 主表</h3>
+<blockquote>
+<p><strong>表 1 · N<span class="math inline">\(_2\)</span>/STO-3G <span class="math inline">\(R=3.0\)</span>（单态，<span class="math inline">\(\langle S^2\rangle=0\)</span>）</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">基</th>
+<th style="text-align: right;"><span class="math inline">\(k_{\rm det}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(k_{\rm rec}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(k_{\rm CSF}\)</span></th>
+<th style="text-align: right;">最大记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">正则 MO</td>
+<td style="text-align: right;">96 / 215</td>
+<td style="text-align: right;">34 / 62</td>
+<td style="text-align: right;">44 / 89</td>
+<td style="text-align: right;"><span class="math inline">\(0.073\)</span>（两组记录近简并）</td>
+</tr>
+<tr>
+<td style="text-align: left;">自然轨道</td>
+<td style="text-align: right;">44 / 44</td>
+<td style="text-align: right;">14 / 14</td>
+<td style="text-align: right;">20 / 20</td>
+<td style="text-align: right;"><span class="math inline">\(0.0927\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">舞台（Boys）</td>
+<td style="text-align: right;"><strong>24 / 61</strong></td>
+<td style="text-align: right;"><strong>3 / 8</strong></td>
+<td style="text-align: right;"><strong>6 / 20</strong></td>
+<td style="text-align: right;"><strong><span class="math inline">\(0.99784\)</span></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">舞台（Löwdin）</td>
+<td style="text-align: right;">24 / 66</td>
+<td style="text-align: right;">3 / 7</td>
+<td style="text-align: right;"><strong>6 / 18</strong></td>
+<td style="text-align: right;"><span class="math inline">\(0.99781\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（每格 <span class="math inline">\(10^{-3}\)</span> / <span class="math inline">\(10^{-4}\)</span>。四族基给同一能量 <span class="math inline">\(-107.438490853\)</span> Ha、<span class="math inline">\(\langle S^2\rangle=0\)</span>；CSF 权重和 <span class="math inline">\(=1.000000\)</span>。）</p>
+<p><strong>读法</strong>：舞台基的最大记录是（<span class="math inline">\(4\)</span> 双占，<span class="math inline">\(6\)</span> 单占）＝原子构型；<span class="math inline">\(k_{\rm det}=24\)</span> 与 <span class="math inline">\(\binom63=20\)</span> 同量级——地板几乎全是纤维；第二、第三记录是单电荷转移（权重 <span class="math inline">\(0.00096\)</span>）。</p>
+<blockquote>
+<p><strong>表 2 · <span class="math inline">\(\varepsilon=10^{-3}\)</span>，<span class="math inline">\(k_{\rm det}\)</span> / <span class="math inline">\(k_{\rm CSF}\)</span></strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">体系</th>
+<th style="text-align: right;">正则 MO</th>
+<th style="text-align: right;">自然轨道</th>
+<th style="text-align: right;">舞台（Boys）</th>
+<th style="text-align: right;">舞台最大记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">N<span class="math inline">\(_2\)</span> <span class="math inline">\(R=3.0\)</span></td>
+<td style="text-align: right;">96 / 44</td>
+<td style="text-align: right;">44 / 20</td>
+<td style="text-align: right;"><strong>24 / 6</strong></td>
+<td style="text-align: right;"><span class="math inline">\(0.998\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">N<span class="math inline">\(_2\)</span> <span class="math inline">\(R=2.0\)</span></td>
+<td style="text-align: right;">231 / 103</td>
+<td style="text-align: right;">85 / 44</td>
+<td style="text-align: right;">685 / 227</td>
+<td style="text-align: right;"><span class="math inline">\(0.264\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">N<span class="math inline">\(_2\)</span> <span class="math inline">\(R=1.1\)</span></td>
+<td style="text-align: right;">98 / 49</td>
+<td style="text-align: right;">76 / 39</td>
+<td style="text-align: right;">758 / 343</td>
+<td style="text-align: right;"><span class="math inline">\(0.157\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">C<span class="math inline">\(_2\)</span></td>
+<td style="text-align: right;">313 / 123</td>
+<td style="text-align: right;">257 / 105</td>
+<td style="text-align: right;">2624 / 877</td>
+<td style="text-align: right;"><span class="math inline">\(0.187\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O</td>
+<td style="text-align: right;">20 / 12</td>
+<td style="text-align: right;">13 / 9</td>
+<td style="text-align: right;">130 / 64</td>
+<td style="text-align: right;"><span class="math inline">\(0.227\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：舞台基只在解离区占优，<span class="math inline">\(R=2.0\)</span> 起自然轨道最好——这是交叉，不是普遍优劣。弱关联体系最大记录是（<span class="math inline">\(5\)</span> 双占，<span class="math inline">\(0\)</span> 单占），<span class="math inline">\(s=0\)</span>、纤维退化，自旋适配只压 <span class="math inline">\(1.4\)</span> 倍（H<span class="math inline">\(_2\)</span>O：<span class="math inline">\(13\to9\)</span>）。</p>
+<blockquote>
+<p><strong>表 3 · N<span class="math inline">\(_2\)</span> <span class="math inline">\(R=1.1\)</span>：同一 1-RDM、简并子空间内四种随机混合</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">混合</th>
+<th style="text-align: right;">能量（Ha）</th>
+<th style="text-align: right;"><span class="math inline">\(k_{\rm det}(10^{-3})\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">0</td>
+<td style="text-align: right;"><span class="math inline">\(-107.654122448\)</span></td>
+<td style="text-align: right;">94</td>
+</tr>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: right;"><span class="math inline">\(-107.654122448\)</span></td>
+<td style="text-align: right;">96</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: right;"><span class="math inline">\(-107.654122448\)</span></td>
+<td style="text-align: right;">98</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: right;"><span class="math inline">\(-107.654122448\)</span></td>
+<td style="text-align: right;">79</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：能量逐位相同，地板在 <span class="math inline">\(79\)</span>–<span class="math inline">\(98\)</span> 之间变 ⟹ <span class="math inline">\(k_{\rm det}\)</span> 不是 1-RDM 的函数（推论 2.3 的实测）。</p>
+<h3 id="记录数分子">§4.3 记录数：分子</h3>
+<blockquote>
+<p><strong>表 4 · <span class="math inline">\(99.9\%\)</span> 权重，记录数随轨道数的增长</strong></p>
+</blockquote>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">体系</th>
+<th style="text-align: right;">轨道 <span class="math inline">\(L\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(k_{\rm rec}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(k_{\rm det}\)</span></th>
+<th style="text-align: right;">纤维因子</th>
+<th style="text-align: right;"><span class="math inline">\(H_{\rm rec}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O/STO-3G</td>
+<td style="text-align: right;"><span class="math inline">\(7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(57\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(130\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.18\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">N<span class="math inline">\(_2\)</span> 解离点</td>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(24\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.06\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O/3-21G</td>
+<td style="text-align: right;"><span class="math inline">\(13\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10109\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(81039\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.05\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：H<span class="math inline">\(_2\)</span>O 序列每轨道 <span class="math inline">\(\ln k_{\rm rec}\)</span> 增 <span class="math inline">\(0.863\)</span>、<span class="math inline">\(\ln k_{\rm det}\)</span> 增 <span class="math inline">\(1.073\)</span>；记录数不是 <span class="math inline">\(O(1)\)</span>。N<span class="math inline">\(_2\)</span> 解离点是强关联端（一个记录），不能拿来定增长率。</p>
+<h3 id="记录数hubbard-模型曲线">§4.4 记录数：Hubbard 模型曲线</h3>
+<blockquote>
+<p><strong>表 5 · 半满 Hubbard 链，<span class="math inline">\(U/t=4\)</span>，开边界</strong></p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(L\)</span></th>
+<th style="text-align: right;">行列式</th>
+<th style="text-align: right;">记录</th>
+<th style="text-align: right;"><span class="math inline">\(k_{\rm rec}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(k_{\rm det}\)</span></th>
+<th style="text-align: right;">纤维因子</th>
+<th style="text-align: right;"><span class="math inline">\(H_{\rm rec}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(w_{\rm dom}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(400\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(141\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(91\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(289\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.19\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.538\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4900\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1107\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(487\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2570\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.06\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.425\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(63504\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8953\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2454\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(22364\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.93\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.335\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(853776\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(73789\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(11774\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(188429\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.80\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.264\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：每轨道 <span class="math inline">\(\ln k_{\rm rec}/2\)</span> 从 <span class="math inline">\(0.838\)</span> 缓降到 <span class="math inline">\(0.784\)</span>（不是纯指数）；<span class="math inline">\(\ln k_{\rm det}/2\)</span> 从 <span class="math inline">\(1.093\)</span> 到 <span class="math inline">\(1.066\)</span>；熵增量恒 <span class="math inline">\(\approx0.435\)</span>/轨道（<strong>线性</strong>，广延），而 <span class="math inline">\(k_{\rm rec}(99.9\%)\)</span> 数的是尾部，指数更高。</p>
+<blockquote>
+<p><strong>表 6 · <span class="math inline">\(L=10\)</span> 扫 <span class="math inline">\(U\)</span>（<span class="math inline">\(99.9\%\)</span>）</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(U\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(k_{\rm rec}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(w_{\rm dom}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5987\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.023\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(400\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.21\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2454\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.335\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(441\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.61\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(104\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.906\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：强关联把记录数压下去；H<span class="math inline">\(_2\)</span>O 的 <span class="math inline">\(0.863\)</span>/<span class="math inline">\(1.073\)</span> 落在模型曲线范围内（<span class="math inline">\(0.78\)</span>–<span class="math inline">\(0.84\)</span> / <span class="math inline">\(1.07\)</span>–<span class="math inline">\(1.09\)</span>）。</p>
+<hr />
+<h2 id="记账">§5 记账</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">舞台、零＝<span class="math inline">\(\ker L\)</span>、计数测度</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">Zb001 定理 2.2、命题 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">记录＝逐点计数、不含内容</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">Zb084 定义 4.1、命题 4.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">记录＝轨道占据数</td>
+<td style="text-align: left;"><strong>读法（I）</strong></td>
+<td style="text-align: left;">读法 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">每点纤维、<span class="math inline">\(\mathfrak{su}(2)\)</span> 标号</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">Zb028 定理 1.2、Zb020 定理 1.2、3.3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\dim_0(s)\)</span>、<span class="math inline">\(N_{\rm fib}(s)\)</span></td>
+<td style="text-align: left;"><strong>导出（组合计数）</strong></td>
+<td style="text-align: left;">定义 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1、推论 2.2、2.3</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">舞台基（Löwdin）</td>
+<td style="text-align: left;"><strong>结构选择（I）</strong></td>
+<td style="text-align: left;">定则 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">种子定义与合法性判据</td>
+<td style="text-align: left;"><strong>定义（I）</strong></td>
+<td style="text-align: left;">定义 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">基组、几何、链长、<span class="math inline">\(U\)</span></td>
+<td style="text-align: left;"><strong>I／初值·边界</strong></td>
+<td style="text-align: left;">STO-3G、3-21G；键长；<span class="math inline">\(U/t=4\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">FCI 能量与权重</td>
+<td style="text-align: left;"><strong>外部判据</strong></td>
+<td style="text-align: left;">pyscf</td>
+</tr>
+<tr>
+<td style="text-align: left;">表 1–6</td>
+<td style="text-align: left;"><strong>测量</strong></td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<ol type="1">
+<li><strong>记录数的界开放</strong>（背靠 Zb047 定理：账本熵给上界 <span class="math inline">\(\ln N\)</span> 与粗粒化不减；Zb061：有限系统系综）：测量给了每轨道 <span class="math inline">\(0.8\)</span> 的指数，没有与之挂钩的界；两个分子体系不足以下结论。</li>
+<li><strong>舞台基只在解离区占优</strong>（表 2）：平衡区自然轨道更好；定则 1.2 的选择不改变判定，但「舞台基最好」不是普遍陈述。</li>
+<li><strong>扩展基的记录权重未测</strong>（背靠 §3.3）：IAO 修好了占据判据（<span class="math inline">\(0.039\)</span> vs Löwdin <span class="math inline">\(0.492\)</span>），但 6-31G 的 FCI 维数（<span class="math inline">\(\binom{18}{7}^2\approx10^9\)</span>）超出直接验证，记录权重只在极小基上核过。</li>
+<li><strong><span class="math inline">\(k\)</span> 对尾部敏感</strong>：不同收敛容差可让 <span class="math inline">\(k_{\rm det}(10^{-3})\)</span> 变 <span class="math inline">\(10\)</span>–<span class="math inline">\(20\%\)</span>；比较只用同一协议的比值。</li>
+<li><strong>数据点少</strong>：Hubbard 的指数缓降只有 <span class="math inline">\(L=6\)</span>–<span class="math inline">\(12\)</span>；分子只有两条水系曲线。</li>
+<li><strong>简并自然轨道的规范未定</strong>：表 3 只说明 <span class="math inline">\(k_{\rm det}\)</span> 依赖混合，没有给「最优混合」的判据。</li>
+</ol>
+<hr />
+<h2 id="自检">§7 自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">条目</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">三段不等式</td>
+<td style="text-align: left;">导出（证明在 §2）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">表 1</td>
+<td style="text-align: left;">四族基的地板</td>
+<td style="text-align: left;">测量</td>
+<td style="text-align: left;"><code>src/n2r30_singlet.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">表 4–6</td>
+<td style="text-align: left;">记录数增长</td>
+<td style="text-align: left;">测量</td>
+<td style="text-align: left;"><code>src/record_count.py</code>、<code>src/hubbard_records.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">测量 1.1</td>
+<td style="text-align: left;">三种局域化</td>
+<td style="text-align: left;">测量</td>
+<td style="text-align: left;">§3.1</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="复跑">§8 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/Downloads/Zero261114</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="va">PYTHONPATH</span><span class="op">=</span>/tmp/pyscf-lib <span class="ex">python3</span> src/n2r30_singlet.py    <span class="co"># 表 1</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="va">PYTHONPATH</span><span class="op">=</span>/tmp/pyscf-lib <span class="ex">python3</span> src/final_table.py      <span class="co"># 表 2</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="va">PYTHONPATH</span><span class="op">=</span>/tmp/pyscf-lib <span class="ex">python3</span> src/record_count.py     <span class="co"># 表 4</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="va">PYTHONPATH</span><span class="op">=</span>/tmp/pyscf-lib <span class="ex">python3</span> src/hubbard_records.py  <span class="co"># 表 5、6</span></span></code></pre></div>
+<ul>
+<li>数据：<code>data/n2r30_singlet.json</code>、<code>data/csf_floor.json</code>、<code>data/record_count.json</code>、<code>data/hubbard_records.json</code>、<code>data/hubbard_uscale.json</code></li>
+<li>对照：Zc069（记录内自旋模型）、Zc072（成本账与截断）</li>
+</ul>
+<p><strong>一句话</strong>：地板 = 记录 × 纤维；强关联是「一个记录 ＋ 大纤维」（N<span class="math inline">\(_2\)</span> 解离：地板 <span class="math inline">\(24\)</span> 里 <span class="math inline">\(20\)</span> 个是纤维），弱关联是「多记录 ＋ 小纤维」（H<span class="math inline">\(_2\)</span>O：<span class="math inline">\(13/9=1.4\)</span>）；记录数每轨道指数 <span class="math inline">\(0.8\)</span>，与地板同阶。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc067,
+  title  = {强关联地板的结构：记录–纤维分解、舞台基与记录数},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc067},
+  url    = {https://sdoygb.github.io/Zero/Zc067/}
+}</pre></div><div class="nav"><a href="../Zc066/">← Zc066</a><a href="../Zc069/">Zc069 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zd030 · 化学键的 Zero 骨架：键级、键深、力常数与界面模</title>
+<meta name="description" content="化学键的 Zero 骨架：键级、键深、力常数与界面模">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zd030 · 化学键的 Zero 骨架：键级、键深、力常数与界面模</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zc034 §4.5（力常数＝键能的二阶导）、Zc036 定义 1.1／定理 1.1／定理 1.2（图谱键级、键深、一阶精确）、Zc038 命题 6.4（价闭合）、Zc035 §5.7（形变势与衰减率）、Zb005（锚与单锚记账）、Zb042（$1/r$ 势）、Zb020（交换）、Zb008（二次型能量） 库外草稿（只作读数，不引正文）：`_staging/casmi/键能分层_推导稿_v3.md`（$N_{\rm eff}$ 抛物线、$E_{\rm soft}$）</td></tr><tr><th>关联脚本</th><td><details><summary>3 项</summary><div>`src/bond_chain_zd030.py`、`src/interface_bond_order.py`、`src/bond_depth_omega.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>3 项</summary><div>`data/bond_chain_zd030.json`、`data/interface_bond_order.json`、`data/bond_depth_omega.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-23</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zd029 的界面链要一个数：键深 <span class="math inline">\(D\)</span>。本篇把化学键接进 Zero 的四步，并给出每一步的定理位置与输入分档：</p>
+<p><span class="math display">\[
+\boxed{\begin{aligned}
+&amp;\textbf{键级}:\ p_{ij}=2\!\!\sum_{k\in\mathcal O}c_{ik}c_{jk}\quad(\text{Zc036 定义 1.1});\\
+&amp;\textbf{键深}:\ D_{ij}=2\,p_{ij}\lvert\beta_{ij}\rvert_0\quad(\text{Zc036 定理 1.1，一阶精确});\\
+&amp;\textbf{力常数}:\ \Phi=E_b&#39;&#39;(R_0)=2Da^2\quad(\text{Zc034 §4.5，Morse});\\
+&amp;\textbf{界面模}:\ \omega=\sqrt{\Phi/\mu},\quad \mu=m_C/\nu\ \text{与}\ m_M\ \text{的约化}\quad(\text{Zc038 命题 6.4}).
+\end{aligned}}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条结果</strong>：</p>
+<ol type="1">
+<li><strong>键级是谱量</strong>：苯的六元环给 <span class="math inline">\(p=2/3\)</span>（精确），核验占据约定。</li>
+<li><strong>C–C 的闭式自洽</strong>：<span class="math inline">\(D=3.6\ \mathrm{eV}\)</span>、<span class="math inline">\(a=2.33\ \mathrm{\AA^{-1}}\)</span> 给 <span class="math inline">\(\Phi=626\ \mathrm{N/m}\)</span>、<span class="math inline">\(\omega=1331\ \mathrm{cm^{-1}}\)</span>（实测 <span class="math inline">\(1332\)</span>，差 <span class="math inline">\(0.08\%\)</span>）。</li>
+<li><strong>键深有两个标度</strong>：轨道部分 <span class="math inline">\(2p\lvert\beta\rvert\)</span> 与实测键能账的比 <span class="math inline">\(\kappa=1.30\)</span>–<span class="math inline">\(2.30\)</span>（随孤对数上升）——<strong><span class="math inline">\(2p\lvert\beta\rvert\)</span> 是轨道部分的代理，不是键能本身</strong>。</li>
+<li><strong>C–Ag 界面模</strong>：<span class="math inline">\(p=0.602\)</span>（谱计算，4 环以上收敛）、<span class="math inline">\(t_I=1.72\ \mathrm{eV}\)</span>、<span class="math inline">\(\kappa=1.30\)</span>（<span class="math inline">\(l=0\)</span>）、<span class="math inline">\(a=2.27\ \mathrm{\AA^{-1}}\)</span> ⟹ <span class="math inline">\(D=2.69\ \mathrm{eV}\)</span>、<span class="math inline">\(\Phi=443\ \mathrm{N/m}\)</span>、<span class="math inline">\(\omega=2012\ \mathrm K\)</span>。</li>
+</ol>
+<p><strong>一条判定</strong>：化学键在 Zero 里的记账位置是<strong>图上的边权</strong>（Zc036），它的”值”由两部分构成——轨道部分（<span class="math inline">\(2p\lvert\beta\rvert\)</span>，可算）与芯/孤对的标度（<span class="math inline">\(\kappa\)</span>，实测口径）。<strong>键长与键角是源（输入）</strong>，不是导出；本篇不声称键能可从公理推出。</p>
+<hr />
+<h2 id="记账位置">§1 记账位置</h2>
+<p>Zb005 命题 4.2：有量纲量 <span class="math inline">\(=(\text{锚})^n\times\)</span> 纯数。化学键在这个记账里的位置有三条：</p>
+<blockquote>
+<p id="prop-1-1"><strong>命题 1.1（键的几何是源）.</strong> 键长与键角在 Zero 里是<strong>源坐标</strong>，其数值是能量泛函的极小，不是不变量。</p>
+</blockquote>
+<p><em>依据.</em> 库内对照表把”键长、键角”记为源（输入），几何只作源的呈现；球面排斥模型在给定配位与孤对之后算角的值。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-1-2"><strong>命题 1.2（键能是边权）.</strong> 键能属于图 <span class="math inline">\(\Gamma\)</span> 的<strong>边权</strong>；改键即改图（断键/重组），故键垒是改图的能量差。</p>
+</blockquote>
+<p><em>依据.</em> Zc034 §1 的四步链（分子式→图→角度→能量极小）把能量记为”键能账＋角度能”；Zc036 把键深写成边权的函数。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 键的<strong>几何</strong>是源，键的<strong>能量</strong>是边权——两者都是输入侧，但性质不同：几何由泛函极小定（给定源），能量由轨道部分＋标度定（给定图）。</p>
+<hr />
+<h2 id="键级谱定义">§2 键级：谱定义</h2>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（图谱键级，Zc036 定义 1.1）.</strong> 图为 <span class="math inline">\(\Gamma\)</span>、加权邻接矩阵 <span class="math inline">\(\mathbf A\)</span>、本征对 <span class="math inline">\(\{(\lambda_k,\mathbf c_k)\}\)</span>、占据集 <span class="math inline">\(\mathcal O\)</span>（<span class="math inline">\(\lvert\mathcal O\rvert=N/2\)</span>）： <span class="math display">\[p_{ij}=2\sum_{k\in\mathcal O}c_{ik}c_{jk},\qquad \mathbf P:=\sum_{k\in\mathcal O}\mathbf c_k\mathbf c_k^\top,\quad P_{ij}=p_{ij}.\]</span></p>
+</blockquote>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（苯的键级）.</strong> 六元环（<span class="math inline">\(N=6\)</span>、<span class="math inline">\(\lvert\beta\rvert=1\)</span>、占据 <span class="math inline">\(3\)</span> 个最高本征值）给每条键 <span class="math inline">\(p=2/3\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 环的本征值为 <span class="math inline">\(2\cos(2\pi k/6)\)</span> 即 <span class="math inline">\(\{2,1,1,-1,-1,-2\}\)</span>；占据最高的三个，密度矩阵的非对角在所有邻接对上相同。代入 <span class="math inline">\(\mathbf A\mathbf c_k=\lambda_k\mathbf c_k\)</span> 与正交归一直接算得 <span class="math inline">\(p=2\times\frac13=2/3\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（脚本）</strong>：<span class="math inline">\(\lambda=\{-2,-1,-1,1,1,2\}\)</span>、<span class="math inline">\(p=0.6667\)</span>——与标准值逐位一致。<strong>这条核验的意义是钉住”占据最高的 <span class="math inline">\(N/2\)</span> 个”这一约定</strong>：取最低的会给出 <span class="math inline">\(-2/3\)</span>（反键），符号错。</p>
+<p><strong>边界</strong>：<span class="math inline">\(p\)</span> 是<strong>相对量</strong>（逐原子不等），绝对标度由 §3 的 <span class="math inline">\(N_{\rm eff}\)</span> 给。</p>
+<hr />
+<h2 id="键深定理与两个标度">§3 键深：定理与两个标度</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（键深＝Hückel 键能，Zc036 定理 1.1）.</strong> 若只有键 <span class="math inline">\(ij\)</span> 被拉伸、其余自由度冻结，且 <span class="math inline">\(\lvert\beta_{ij}\rvert(R)=\lvert\beta\rvert_0(R_0/R)^n\)</span>，则该通道的键深 <span class="math display">\[D_{ij}=2\,p_{ij}\lvert\beta_{ij}\rvert_0 .\]</span></p>
+</blockquote>
+<p><em>证明.</em> 键对能量的贡献 <span class="math inline">\(E_{ij}=2p_{ij}\beta_{ij}\)</span>；<span class="math inline">\(dE_{ij}/dR=-2p_{ij}\lvert\beta\rvert_0R_0^nnR^{-(n+1)}\)</span>；积到无穷，<span class="math inline">\(n\)</span> 在积分中消掉。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（一阶精确，Zc036 定理 1.2）.</strong> 占据集固定时，对任意 <span class="math inline">\(\beta_{ij}\)</span>： <span class="math display">\[\frac{\partial E}{\partial\beta_{ij}}=2p_{ij}.\]</span></p>
+</blockquote>
+<p><em>证明.</em> 占据集固定时 <span class="math inline">\(E=2\sum_{k\in\mathcal O}\varepsilon_k\)</span> 是 <span class="math inline">\(\beta\)</span> 的变分极值；由变分原理，一阶导只依赖未扰动态。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（关键区分）</strong>：定理 3.1 的 <span class="math inline">\(D\)</span> 是<strong>单电子对的稳定化</strong>，<strong>不含</strong>芯排斥、电子–电子排斥、孤对屏蔽。同元素对的四个键（C–C／C–N／C–O／C–F）把这一点量化了：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">键</th>
+<th style="text-align: right;"><span class="math inline">\(l\)</span>（孤对数）</th>
+<th style="text-align: right;"><span class="math inline">\(N_{\rm eff}=13-2l+l^2\)</span></th>
+<th style="text-align: right;">实测</th>
+<th style="text-align: right;">差</th>
+<th style="text-align: right;"><span class="math inline">\(2p\lvert\beta\rvert\)</span>（轨道）</th>
+<th style="text-align: right;"><span class="math inline">\(\kappa\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">C–C</td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(13\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12.79\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+1.6\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.92\ \mathrm{eV}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{1.30}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">C–N</td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12.10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.8\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.63\ \mathrm{eV}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.37\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">C–O</td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(13\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(13.14\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.1\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.34\ \mathrm{eV}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.68\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">C–F</td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(15.77\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+1.5\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.05\ \mathrm{eV}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.30\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（<span class="math inline">\(E_{\rm soft}=28.7644\ \mathrm{kJ/mol}\)</span>；<span class="math inline">\(\lvert\beta\rvert\)</span> 取 C–C 的 <span class="math inline">\(2.866\ \mathrm{eV}\)</span> 按元素递减，是估值，C。）</p>
+<p><strong>读法</strong>：<span class="math inline">\(\kappa=D^{\rm 实测}/D^{\rm 轨道}\)</span> <strong>随孤对数上升</strong>（<span class="math inline">\(1.30\to2.30\)</span>）——这说得通：孤对越多，芯/孤对的相对贡献越大，而轨道部分不变。故<strong>定理 3.1 是”轨道部分”的闭式</strong>；实际使用的键深需要一个标度因子，而 <span class="math inline">\(\kappa\)</span> 随元素对变，<strong>不是普适常数</strong>。</p>
+<p><strong>边界（这条必须写明）</strong>：<span class="math inline">\(\kappa\)</span> 的数值依赖 <span class="math inline">\(\lvert\beta\rvert\)</span> 的估值，只有量级意义；<strong>趋势（随 <span class="math inline">\(l\)</span> 上升）不依赖估值</strong>，因为 <span class="math inline">\(N_{\rm eff}\)</span> 本身随 <span class="math inline">\(l\)</span> 上升得比线性快。</p>
+<hr />
+<h2 id="力常数">§4 力常数</h2>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（力常数＝键能的二阶导，Zc034 §4.5）.</strong> 平衡点 <span class="math inline">\(R_0\)</span> 处 <span class="math display">\[\Phi=\frac{\partial^2E_b}{\partial R^2}\Big|_{R_0},\qquad \omega_0=\sqrt{\frac{\Phi}{\mu}},\qquad \mu=\frac{m_1m_2}{m_1+m_2}.\]</span></p>
+</blockquote>
+<p><em>证明.</em> 势能在极小点的二阶展开给振子；<span class="math inline">\(\omega=\sqrt{\Phi/\mu}\)</span> 是两体相对振动的频率。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-4-2"><strong>推论 4.2（Morse 的曲率）.</strong> 键势取 Morse 型 <span class="math inline">\(E_b=D(1-e^{-a(R-R_0)})^2\)</span> 时 <span class="math display">\[\Phi=2Da^2,\qquad \omega_0=a\sqrt{2D/\mu}.\]</span></p>
+</blockquote>
+<p><em>证明.</em> 对 <span class="math inline">\(R\)</span> 求二阶导并在 <span class="math inline">\(R_0\)</span> 取值：<span class="math inline">\(E_b&#39;&#39;=2Da^2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（C–C 金刚石）</strong>：<span class="math inline">\(D=3.6\ \mathrm{eV}\)</span>、<span class="math inline">\(a=2.33\ \mathrm{\AA^{-1}}\)</span>、<span class="math inline">\(\mu=m_C/2=6\)</span> amu ⟹</p>
+<p><span class="math display">\[\Phi=626\ \mathrm{N/m},\qquad \omega=1331\ \mathrm{cm^{-1}}\quad(\text{实测 }1332,\ \text{差 }0.08\%).\]</span></p>
+<p><strong>读法</strong>：这条核验的<strong>内容是</strong>：Morse 的两个参数（<span class="math inline">\(D\)</span>、<span class="math inline">\(a\)</span>）与实测 <span class="math inline">\(\omega\)</span> 满足同一组关系，<span class="math inline">\(\Phi=626\ \mathrm{N/m}\)</span> 落在共价键的经典区间（<span class="math inline">\(400\)</span>–<span class="math inline">\(600\)</span>）的上侧。<strong>它的边界是</strong>：<span class="math inline">\(a\)</span> 由（<span class="math inline">\(D\)</span>，实测 <span class="math inline">\(\omega\)</span>）反解，故这一步是<strong>自洽性核验，不是独立预言</strong>——独立预言要另给 <span class="math inline">\(a\)</span> 的来源，而 <span class="math inline">\(a\)</span> 是键程（电子云重叠），属源。</p>
+<hr />
+<h2 id="界面键的四个数">§5 界面键的四个数</h2>
+<p>把 §2–§4 接到界面上（Zd024 的 <span class="math inline">\(t_I\)</span>、Zc038 命题 6.4 的振子质量）：</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: left;">值</th>
+<th style="text-align: left;">来源</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(t_I(\text{C–Ag})\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.72\ \mathrm{eV}\)</span></td>
+<td style="text-align: left;">Zd024 的轨道衰减链（几何平均）</td>
+<td style="text-align: left;">导出</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(p_{\rm C{-}Ag}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.602\)</span></td>
+<td style="text-align: left;">Zc036 定义 1.1 的谱计算，4 环以上收敛 <span class="math inline">\(\pm1\%\)</span></td>
+<td style="text-align: left;">导出（给定图 I）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\kappa(\text{C–Ag})\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.30\)</span></td>
+<td style="text-align: left;">§3 的标度：<span class="math inline">\(l=0\)</span>（Ag 的 <span class="math inline">\(4d^{10}\)</span> 记芯、<span class="math inline">\(Z_v=1\)</span>、<span class="math inline">\(d_v=1\)</span>）</td>
+<td style="text-align: left;">I</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\nu\)</span>（碳的键数）</td>
+<td style="text-align: left;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: left;">Zc038 命题 6.4</td>
+<td style="text-align: left;">导出</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(a\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2.27\ \mathrm{\AA^{-1}}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(a=n/R_0\)</span>（<span class="math inline">\(n=5.03\)</span>、<span class="math inline">\(R_0=2.22\)</span>）；C–C 核验 <span class="math inline">\(2.42\)</span> vs <span class="math inline">\(2.33\)</span></td>
+<td style="text-align: left;">I（核验支持）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>结果</strong>：</p>
+<p><span class="math display">\[
+D=\kappa\cdot2p\lvert\beta\rvert=1.30\times1.30\times1.72=2.69\ \mathrm{eV},\quad
+\Phi=2Da^2=443\ \mathrm{N/m},\quad
+\omega=2012\ \mathrm K .
+\]</span></p>
+<p><strong>读法（三条）</strong>：</p>
+<ol type="1">
+<li><strong><span class="math inline">\(\kappa\)</span> 与 <span class="math inline">\(p\)</span> 一个是标度一个是位置</strong>：<span class="math inline">\(p\)</span> 只改键深的相对值（§3 的 <span class="math inline">\(N_{\rm eff}\)</span> 给绝对标度），<span class="math inline">\(\kappa\)</span> 是”实测/轨道”的比——两者相乘才是可用的键深。</li>
+<li><strong><span class="math inline">\(D_I\ne D\)</span></strong>：<span class="math inline">\(D_I=n_It_I=8.65\ \mathrm{eV}\)</span> 是<strong>形变势</strong>；<span class="math inline">\(D\approx2.69\ \mathrm{eV}\)</span> 是<strong>键深</strong>。两者相差 <span class="math inline">\(n_I\)</span> 与 <span class="math inline">\(\kappa\)</span> 两个因子。</li>
+<li><strong><span class="math inline">\(a\)</span> 现在有来路</strong>：<span class="math inline">\(a=n/R_0\)</span> 把 Morse 程与轨道衰减程认同（I），C–C 的 <span class="math inline">\(3.9\%\)</span> 偏差是它的误差指示。</li>
+</ol>
+<p><strong>核验（谱计算的收敛）</strong>：界面图的键级从 1 环到 6 环给 <span class="math inline">\(0.6061\to0.6014\to0.6023\to0.6022\to0.6022\to0.6022\)</span>——尺寸效应小于 <span class="math inline">\(1\%\)</span>。</p>
+<h2 id="边界">§6 边界</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(\kappa\)</span> 是标定</strong>：<span class="math inline">\(D^{\rm 实测}/D^{\rm 轨道}\)</span> 的比值随元素对变；本篇给趋势，不给普适值。<strong>这是 Zc036 定理 3.1 的适用范围边界</strong>（它只计轨道部分）。</li>
+<li><strong><span class="math inline">\(a\)</span> 的外推</strong>：C–Ag 的键程用 C–C 的反解；<span class="math inline">\(a\)</span> 的独立来源（电子云重叠的量化）未做。</li>
+<li><strong>图的形状是结构选择（I）</strong>：2 环＋桥接 Ag 是最小界面单元；真实界面是二维片，<span class="math inline">\(p\)</span> 随配位环境变。</li>
+<li><strong>键长/键角是源（命题 1.1）</strong>：本篇不声称几何可从零推出；只把<strong>能量</strong>写成边权的函数。</li>
+<li><strong><span class="math inline">\(\lvert\beta\rvert\)</span> 的元素递减是估值（C）</strong>：<span class="math inline">\(\kappa\)</span> 的数值因此只有量级意义。</li>
+<li><strong><span class="math inline">\(N_{\rm eff}\)</span> 的抛物线是库外草稿的读数</strong>：它覆盖 CHNOF；C–Ag 不在表内，故 §5 走的是定理 3.1 而非 <span class="math inline">\(N_{\rm eff}\)</span>。</li>
+</ol>
+<hr />
+<h2 id="复跑">复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero261117</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/bond_chain_zd030.py       <span class="co"># 苯／C–C／N_eff／C–Ag／κ 五项核验</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/interface_bond_order.py   <span class="co"># 界面键级的谱计算</span></span></code></pre></div>
+<p><strong>核对数</strong>：苯 <span class="math inline">\(p=0.6667\)</span>；C–C <span class="math inline">\(\Phi=626\ \mathrm{N/m}\)</span>、<span class="math inline">\(\omega=1331\ \mathrm{cm^{-1}}\)</span>（实测 <span class="math inline">\(1332\)</span>）；<span class="math inline">\(\kappa=1.30\)</span>–<span class="math inline">\(2.30\)</span>；C–Ag <span class="math inline">\(\omega=1744\ \mathrm K\)</span>。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">命题 1.1</td>
+<td style="text-align: left;">键长/键角是源</td>
+<td style="text-align: left;">依据（库内对照表）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 1.2</td>
+<td style="text-align: left;">键能是边权</td>
+<td style="text-align: left;">依据（Zc034 四步链）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定义 2.1</td>
+<td style="text-align: left;">图谱键级</td>
+<td style="text-align: left;">定义（Zc036）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.1</td>
+<td style="text-align: left;">苯的 <span class="math inline">\(p=2/3\)</span></td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.1</td>
+<td style="text-align: left;"><span class="math inline">\(D=2p\lvert\beta\rvert\)</span></td>
+<td style="text-align: left;">定理（Zc036，一阶精确）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.2</td>
+<td style="text-align: left;">一阶精确性</td>
+<td style="text-align: left;">定理（Zc036）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.1</td>
+<td style="text-align: left;"><span class="math inline">\(\Phi=E_b&#39;&#39;(R_0)\)</span></td>
+<td style="text-align: left;">定理（Zc034 §4.5）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 4.2</td>
+<td style="text-align: left;">Morse 的 <span class="math inline">\(\Phi=2Da^2\)</span></td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5 表</td>
+<td style="text-align: left;">界面键的四个数</td>
+<td style="text-align: left;">导出＋C 输入</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6 边界</td>
+<td style="text-align: left;">六条</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zd030,
+  title  = {化学键的 Zero 骨架：键级、键深、力常数与界面模},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zd030},
+  url    = {https://sdoygb.github.io/Zero/Zd030/}
+}</pre></div><div class="nav"><a href="../Zd029/">← Zd029</a><a href="../Zd031/">Zd031 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

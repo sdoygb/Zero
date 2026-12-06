@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zd002 · 临界温度的四个材料数：$T_c=T_c(\lambda,\omega_{\log},a,M)$</title>
+<meta name="description" content="临界温度的四个材料数：$T_c=T_c(\lambda,\omega_{\log},a,M)$">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zd002 · 临界温度的四个材料数：$T_c=T_c(\lambda,\omega_{\log},a,M)$</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zd001（三条判据）、Zb005（舞台谱与唯一锚）、Zb036（$\alpha$）、Zb063（有限能级 BCS 与 $T_c$ 边界）、Zb065（$m_p/m_e$）、Zb072 §11（$T_c$ 的形式、$\mu^*$ 的导出）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`src/rt_window.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`data/rt_window.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-17</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>把 Zd001 的 <span class="math inline">\(\Delta\)</span> 接到温度上，临界温度在平均场链上是</p>
+<p><span class="math display">\[
+T_c=\frac{\omega_{\log}}{1.2}\exp\Bigl[-\frac{1.04(1+\lambda)}{\lambda-\mu^*(1+0.62\lambda)}\Bigr],
+\qquad
+\mu^*=\frac{\mu}{1+\mu\ln L},
+\tag{0.1}
+\]</span></p>
+<p>其中 <span class="math inline">\(\mu\)</span> 与 <span class="math inline">\(L\)</span> 由<strong>几何</strong>给：</p>
+<p><span class="math display">\[
+\mu=\mu(\hat e^2),\qquad \hat e^2=\frac{2(a/a_B)}{(a k_F)^2},\qquad
+L=(ak_F)\sqrt{\frac{M}{2m_e}} .
+\tag{0.2}
+\]</span></p>
+<p><strong>三条正面结果</strong>：</p>
+<ol type="1">
+<li><strong><span class="math inline">\(\mu^*\)</span> 不是自由参数</strong>：Thomas–Fermi 恒等式给 <span class="math inline">\(N(0)V_C(q\to0)\equiv1\)</span>（命题 2.1），费米面平均给 <span class="math inline">\(\mu=\mu(\hat e^2)\)</span>（命题 2.2），电声尺度分离给 <span class="math inline">\(L=(ak_F)\sqrt{M/2m_e}\)</span>（命题 2.3）。故 <span class="math inline">\(\mu^*\)</span> 由 <span class="math inline">\((a,M)\)</span> 与 <span class="math inline">\(\alpha\)</span>、<span class="math inline">\(m_p/m_e\)</span> 复合而成（命题 2.4）。</li>
+<li><strong>材料只需四个数</strong>：<span class="math inline">\(T_c=T_c(\lambda,\omega_{\log},a,M)\)</span>；其余中间量全部由本库给（命题 3.1）。</li>
+<li><strong>端到端核验</strong>：对 1058 条 JARVIS-SuperConDB 的 <span class="math inline">\((\lambda,\omega_{\log},a,M)\)</span> 逐条代入，与库的计算值中位比 <span class="math inline">\(0.884\)</span>（<span class="math inline">\([0.5,2]\)</span> 内 <span class="math inline">\(92.0\%\)</span>），与实测 <span class="math inline">\(T_c\)</span> 的中位比 <span class="math inline">\(0.992\)</span>（Zb072 命题 11.14–11.15）。</li>
+</ol>
+<p><strong>一条判定</strong>：<span class="math inline">\(\lambda\)</span> 与 <span class="math inline">\(\omega_{\log}\)</span> 仍是<strong>材料输入（F）</strong>；本篇不把它们从 Zero 导出。故 (0.1) 是”给全四个数就能算”，不是”从结构算出四个数”。</p>
+<hr />
+<h2 id="t_c-的定义与形状">§1 <span class="math inline">\(T_c\)</span> 的定义与形状</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（临界温度）.</strong> <span class="math inline">\(T_c\)</span> 是能隙方程 <span class="math display">\[1=V\sum_k\frac{\tanh\bigl(E_k/(2T_c)\bigr)}{2E_k},\qquad E_k=\sqrt{\varepsilon_k^2+\Delta^2}\]</span> 在 <span class="math inline">\(\Delta\to0\)</span> 的极限下的解（Zb063 式 (4.2)）。</p>
+</blockquote>
+<p><strong>边界（随定义写）.</strong> 有限谱上这是<strong>crossover 温度</strong>，不是非解析点（Zb062 定理 2.2、Zb063 边界 4.2）。<span class="math inline">\(T_c\)</span> 的”临界”读法是：<span class="math inline">\(\Delta(T)\)</span> 单调降到零的位置。</p>
+<blockquote>
+<p id="prop-1-2"><strong>命题 1.2（<span class="math inline">\(T_c\)</span> 的形状）.</strong> 当 <span class="math inline">\(\omega_D\)</span> 远小于带宽时， <span class="math display">\[T_c=\omega_D\,F(\lambda,\ \text{填充}),\]</span> 其中 <span class="math inline">\(F\)</span> 无量纲、只依赖舞台谱与填充。</p>
+</blockquote>
+<p><em>证明.</em> 在定义 1.1 中作代换 <span class="math inline">\(x=(\varepsilon-\varepsilon_F)/\omega_D\)</span>、<span class="math inline">\(\tau=T_c/\omega_D\)</span>：方程化为 <span class="math inline">\(1=\lambda\int_0^1 dx\,\tilde N(x)\tanh(x/2\tau)/x\)</span>，<span class="math inline">\(\tilde N\)</span> 只依赖 <span class="math inline">\(\lambda_k\)</span> 的谱形状；故 <span class="math inline">\(\tau\)</span> 只依赖 <span class="math inline">\(\lambda\)</span> 与填充。<span class="math inline">\(\blacksquare\)</span>（Zb072 命题 11.3。）</p>
+<blockquote>
+<p id="prop-1-3"><strong>命题 1.3（弱耦合前因子）.</strong> 常数态密度、<span class="math inline">\(\omega_D\)</span> 远小于带宽时， <span class="math display">\[T_c=\frac{2e^\gamma}{\pi}\,\omega_D\,e^{-1/\lambda}\bigl(1+o(1)\bigr),\qquad \frac{2e^\gamma}{\pi}=1.1338659\ldots\]</span></p>
+</blockquote>
+<p><em>证明.</em> 令 <span class="math inline">\(x=(\varepsilon-\varepsilon_F)/(2T)\)</span>，方程化为 <span class="math inline">\(1=\lambda\int_0^{\omega_D/2T}\tanh x/x\,dx\)</span>；该积分满足 <span class="math inline">\(\int_0^X\tanh x/x\,dx=\ln X+C+O(e^{-2X})\)</span>，<span class="math inline">\(C=0.8187801402\ldots\)</span>，且 <span class="math inline">\(e^C/2=2e^\gamma/\pi\)</span>。解出即得。<span class="math inline">\(\blacksquare\)</span>（Zb072 命题 11.3′。）</p>
+<p><strong>读法.</strong> <span class="math inline">\(1.134\)</span> 不是外部常数，是常数态密度窗口的积分常数。它与 (0.1) 的 <span class="math inline">\(1/1.2\)</span> 不是同一个数：前者是 BCS 极限（<span class="math inline">\(\mu^*=0\)</span>、<span class="math inline">\(\lambda\ll1\)</span>）的积分值，后者是 Allen–Dynes 形式的参数化；两者的差别在指数里（<span class="math inline">\(1.04\)</span> 对 <span class="math inline">\(1\)</span>），在整个 <span class="math inline">\(\lambda\)</span> 段上的中位比值是 <span class="math inline">\(7.94\)</span>（Zb072 命题 11.6）。</p>
+<hr />
+<h2 id="mu-的几何来源">§2 <span class="math inline">\(\mu^*\)</span> 的几何来源</h2>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（Thomas–Fermi 恒等式）.</strong> 取 <span class="math inline">\(e^2=4\pi\alpha\)</span> 与屏蔽波数 <span class="math inline">\(\kappa^2=4\pi e^2N(0)\)</span>，则 <span class="math display">\[N(0)\,V_C(q\to0)=N(0)\cdot\frac{4\pi e^2}{\kappa^2}=1 .\]</span></p>
+</blockquote>
+<p><em>证明.</em> 把 <span class="math inline">\(\kappa^2\)</span> 代入右端，<span class="math inline">\(e^2\)</span> 与 <span class="math inline">\(N(0)\)</span> 同时约去。<span class="math inline">\(\blacksquare\)</span>（Zb072 命题 11.8。）</p>
+<blockquote>
+<p id="prop-2-2"><strong>命题 2.2（<span class="math inline">\(\mu\)</span> 的费米面平均）.</strong> <span class="math inline">\(\mu=N(0)\langle V_C\rangle_{\rm FS}\)</span>，且只依赖一个无量纲组合 <span class="math display">\[\hat e^2\equiv\frac{e^2}{at}=\frac{2(a/a_B)}{(ak_F)^2},\qquad a_B=\frac{\hbar^2}{m_ee^2}.\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(V_C\)</span> 只依赖 <span class="math inline">\(q^2/\kappa^2\)</span>，而 <span class="math inline">\(\kappa^2=4\pi e^2N(0)\)</span>；把 <span class="math inline">\(e^2\)</span> 与 <span class="math inline">\(a,t\)</span> 无量纲化得 <span class="math inline">\(\hat e^2\)</span>。第二式由裸带 <span class="math inline">\(t=\varepsilon_F=\hbar^2k_F^2/2m_e\)</span> 直接代入。<span class="math inline">\(\blacksquare\)</span>（Zb072 命题 11.9、11.12。）</p>
+<blockquote>
+<p id="prop-2-3"><strong>命题 2.3（电声尺度分离）.</strong> 取 <span class="math inline">\(\omega_D\simeq\sqrt{K/M}\)</span>、<span class="math inline">\(K=\varepsilon_F/a^2\)</span>、<span class="math inline">\(\varepsilon_F=\hbar^2k_F^2/2m_e\)</span>，则 <span class="math display">\[\frac{\varepsilon_F}{\omega_D}=(ak_F)\sqrt{\frac{M}{2m_e}} .\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\omega_D=\sqrt{\varepsilon_F/(Ma^2)}=\hbar k_F/(a\sqrt{2m_eM})\)</span>；除以 <span class="math inline">\(\varepsilon_F\)</span> 即得。<span class="math inline">\(\blacksquare\)</span>（Zb072 命题 11.11。）</p>
+<blockquote>
+<p id="prop-2-4"><strong>命题 2.4（<span class="math inline">\(\mu^*\)</span> 的闭式）.</strong> 记 <span class="math inline">\(\mu=\mu(\hat e^2)\)</span>（命题 2.2 的单调函数），<span class="math inline">\(L\)</span> 如命题 2.3，则 <span class="math display">\[\mu^*=\frac{\mu}{1+\mu\ln L}.\]</span> 对 <span class="math inline">\(M=m_p\)</span>、<span class="math inline">\(a=3\ \text{\AA}\)</span>，<span class="math inline">\(\mu^*=0.100\)</span>；对 <span class="math inline">\(M=50\)</span>–<span class="math inline">\(100\,m_p\)</span>，<span class="math inline">\(\mu^*=0.084\)</span>–<span class="math inline">\(0.081\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 把 <span class="math inline">\(\mu\)</span> 与 <span class="math inline">\(\ln L\)</span> 代入 <span class="math inline">\(\mu^*=\mu/(1+\mu\ln(\varepsilon_F/\omega_D))\)</span>；数值由 Zb072 命题 11.13 的表给出。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 三个”材料参数”里，<span class="math inline">\(\mu^*\)</span> 不是独立的第四个：它由 <span class="math inline">\(a\cdot t\)</span>（格距乘带宽）与 <span class="math inline">\(\varepsilon_F/\omega_D\)</span> 复合而成。故 (0.1) 的输入从五个降到四个。</p>
+<hr />
+<h2 id="四个数与端到端核验">§3 四个数与端到端核验</h2>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（材料只需四个数）.</strong> 在命题 1.2、2.4 与 (0.1) 的链上， <span class="math display">\[T_c=T_c(\lambda,\ \omega_{\log},\ a,\ M),\]</span> 其余中间量——<span class="math inline">\(\mu\)</span>、<span class="math inline">\(\mu^*\)</span>、<span class="math inline">\(L\)</span>、<span class="math inline">\(\hat e^2\)</span>——都由 <span class="math inline">\((a,M)\)</span> 与导出的 <span class="math inline">\(\alpha\)</span>、<span class="math inline">\(m_p/m_e\)</span> 给出。</p>
+</blockquote>
+<p><em>证明.</em> 逐项代入：<span class="math inline">\(\alpha\)</span> 由 Zb036 定理 5.3 给，<span class="math inline">\(m_p/m_e\)</span> 由 Zb065 定理 1.1 给，<span class="math inline">\(\mu\)</span>、<span class="math inline">\(\mu^*\)</span>、<span class="math inline">\(L\)</span> 由命题 2.2–2.4 给。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（脚本 <code>src/rt_window.py</code>，1058 条）.</strong> 用 (0.2) 重算 <span class="math inline">\(\mu^*\)</span>，与表内值的最大偏差 <span class="math inline">\(9.3\times10^{-3}\)</span>；用 (0.1) 重算 <span class="math inline">\(T_c\)</span>，与表内计算值的中位相对偏差 <span class="math inline">\(9.0\times10^{-2}\)</span>。<strong>差是常数口径的差</strong>：表内 <span class="math inline">\(\mu^*\)</span> 列用的是旧常数 <span class="math inline">\(0.3713\)</span>，本篇用 <span class="math inline">\(2c_N=0.2854\)</span>（<span class="math inline">\(c_N=0.1427\)</span> 是单自旋半满态密度，屏蔽的 <span class="math inline">\(dn/d\mu\)</span> 计两自旋）；换回旧常数即回到 <span class="math inline">\(5.9\times10^{-5}\)</span> 的逐条一致。统一后 <span class="math inline">\(\mu^*\)</span> 系统偏低约 <span class="math inline">\(10\%\)</span>、<span class="math inline">\(T_c\)</span> 系统偏高约 <span class="math inline">\(9\%\)</span>——这是 Zd002 与库表的<strong>已知偏移</strong>，不是模型的差。</p>
+<p><strong>核验（Zb072 的端到端）.</strong> 把同一组四个数代入 (0.1)，与库计算值的比值中位 <span class="math inline">\(0.884\)</span>、<span class="math inline">\([0.5,2]\)</span> 内 <span class="math inline">\(92.0\%\)</span>；与实测 <span class="math inline">\(T_c\)</span> 的比值中位 <span class="math inline">\(0.992\)</span>、<span class="math inline">\([0.5,2]\)</span> 内 <span class="math inline">\(52.7\%\)</span>；去掉 13 条离群后 <span class="math inline">\(\ln\)</span> 相关 <span class="math inline">\(0.687\)</span>（Zb072 命题 11.14–11.15）。</p>
+<p><strong>读法（误差从哪来）.</strong> 中位无偏（<span class="math inline">\(0.992\)</span>），散布来自 <span class="math inline">\(\lambda\)</span>：<span class="math inline">\(\lambda\)</span> 单独与实测的 <span class="math inline">\(\ln\)</span> 相关是 <span class="math inline">\(0.408\)</span>，经 <span class="math inline">\(T_c\propto e^{-1/\lambda}\)</span> 之后降到 <span class="math inline">\(0.243\)</span>——指数把 <span class="math inline">\(\lambda\)</span> 的误差放大（Zb072 §11.11）。</p>
+<hr />
+<h2 id="记账">§4 记账</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">输入</th>
+<th style="text-align: left;">出处</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\lambda\)</span>（电声耦合）</td>
+<td style="text-align: left;">材料的 <span class="math inline">\(\alpha^2F\)</span></td>
+<td style="text-align: left;"><strong>观测（F）／材料</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\omega_{\log}\)</span></td>
+<td style="text-align: left;">材料的声子谱</td>
+<td style="text-align: left;"><strong>观测（F）／材料</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(a\)</span>（格距）</td>
+<td style="text-align: left;">结构</td>
+<td style="text-align: left;"><strong>观测（F）／几何</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(M\)</span>（离子质量）</td>
+<td style="text-align: left;">元素</td>
+<td style="text-align: left;"><strong>观测（F）／几何</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">填充（<span class="math inline">\(\to ak_F\)</span>）</td>
+<td style="text-align: left;">计数</td>
+<td style="text-align: left;"><strong>计数</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\alpha\)</span></td>
+<td style="text-align: left;">Zb036 定理 5.3</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(m_p/m_e\)</span></td>
+<td style="text-align: left;">Zb065 定理 1.1</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mu\)</span>、<span class="math inline">\(\mu^*\)</span></td>
+<td style="text-align: left;">命题 2.2–2.4</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">舞台</td>
+<td style="text-align: left;">Zb006</td>
+<td style="text-align: left;"><strong>结构选择（I）</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">配对相互作用</td>
+<td style="text-align: left;">Zb037 §5</td>
+<td style="text-align: left;"><strong>具名条件（C）</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">平均场替换</td>
+<td style="text-align: left;">Zb063 §2.5</td>
+<td style="text-align: left;"><strong>结构选择（I_MF）</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§5 边界</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(\lambda\)</span> 与 <span class="math inline">\(\omega_{\log}\)</span> 是输入</strong>：本篇不把它们从结构导出；“给全四个数就能算”不等于”从结构算出四个数”。</li>
+<li><strong>(0.1) 在 <span class="math inline">\(\lambda&gt;1.5\)</span> 是外推</strong>：Zb072 §11.12 已记系统偏差（<span class="math inline">\(\lambda&gt;1.5\)</span> 带的中位比 <span class="math inline">\(4.28\)</span> 倍）；强耦合端需要 Eliashberg 修正，本篇不用。</li>
+<li><strong>相的身份是另一个几何输入</strong>：同一化学式不同结构给 <span class="math inline">\(T_c\)</span> 的极差中位 <span class="math inline">\(1.42\)</span>、最大 <span class="math inline">\(74\)</span>（Zb072 §11.11）；比 <span class="math inline">\(a\)</span> 会失败，比每原子体积 <span class="math inline">\(V/N_{\rm atom}\)</span> 才能对齐相。</li>
+<li><strong><span class="math inline">\(a,t\)</span> 的近似</strong>：命题 2.2 取裸带 <span class="math inline">\(t=\varepsilon_F\)</span>、命题 2.3 取 <span class="math inline">\(K=\varepsilon_F/a^2\)</span>；真实金属差一个因子，故 <span class="math inline">\(\mu^*\)</span> 有 <span class="math inline">\(O(1)\)</span> 模型误差（<span class="math inline">\(a\)</span> 从 <span class="math inline">\(2\)</span> 到 <span class="math inline">\(4\ \text{\AA}\)</span> 给 <span class="math inline">\(\mu^*\)</span> 的 <span class="math inline">\(0.067\)</span>–<span class="math inline">\(0.087\)</span>）。</li>
+<li><strong>端到端的”对实测”只到 74 条</strong>：匹配按化学式，不按结构相；样本小，相关 <span class="math inline">\(0.687\)</span> 是去离群后的值。</li>
+<li><strong>与库表的常数差</strong>：库表 <code>_staging/批量Tc_全表.csv</code> 的 <span class="math inline">\(\mu^*\)</span> 列与 <span class="math inline">\(T_c\)</span> 列用旧常数 <span class="math inline">\(0.3713\)</span> 算；本篇统一到 <span class="math inline">\(2c_N=0.2854\)</span>（见 <code>src/constants.py</code>、<code>src/dos_constant.py</code>）。两套数并列时以本篇的为准，差约 <span class="math inline">\(9\%\)</span>。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 1.1</td>
+<td style="text-align: left;"><span class="math inline">\(T_c\)</span> 的能隙方程定义</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">Zb063 式 (4.2)</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 1.2</td>
+<td style="text-align: left;"><span class="math inline">\(T_c=\omega_D F\)</span></td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">Zb072 命题 11.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 1.3</td>
+<td style="text-align: left;"><span class="math inline">\(1.134\,\omega_De^{-1/\lambda}\)</span></td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">Zb072 命题 11.3′</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.1</td>
+<td style="text-align: left;">Thomas–Fermi 恒等式</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">Zb072 命题 11.8</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.2</td>
+<td style="text-align: left;"><span class="math inline">\(\mu(\hat e^2)\)</span></td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">Zb072 命题 11.9、11.12</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.3</td>
+<td style="text-align: left;">电声尺度分离</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">Zb072 命题 11.11</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.4</td>
+<td style="text-align: left;"><span class="math inline">\(\mu^*\)</span> 闭式</td>
+<td style="text-align: left;">定理＋数值</td>
+<td style="text-align: left;">Zb072 命题 11.13</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.1</td>
+<td style="text-align: left;">四个数</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3 核验</td>
+<td style="text-align: left;">5.9e-5／3.8e-4</td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5 边界</td>
+<td style="text-align: left;">五条</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zd002,
+  title  = {临界温度的四个材料数：$T_c=T_c(\lambda,\omega_{\log},a,M)$},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zd002},
+  url    = {https://sdoygb.github.io/Zero/Zd002/}
+}</pre></div><div class="nav"><a href="../Zd001/">← Zd001</a><a href="../Zd003/">Zd003 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

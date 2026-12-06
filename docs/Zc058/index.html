@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc058 · 6-31G* 全链路、拉伸几何、N$_2$ 解离曲线（单参考翻车）</title>
+<meta name="description" content="6-31G* 全链路、拉伸几何、N$_2$ 解离曲线（单参考翻车）">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc058 · 6-31G* 全链路、拉伸几何、N$_2$ 解离曲线（单参考翻车）</h1><hr />
+<h2 id="结论三条">§0 结论（三条）</h2>
+<ol type="1">
+<li><strong>6-31G* 全链路（19 基，笛卡尔 <span class="math inline">\(d\)</span>）</strong>：H<span class="math inline">\(_2\)</span>O 的 RHF <span class="math inline">\(-76.01052592\)</span> vs pyscf <span class="math inline">\(-76.01052525\)</span>（差 <span class="math inline">\(6.6\times10^{-7}\)</span>）；<span class="math inline">\(S/h\)</span> 在归一化＋分量重排后差 <span class="math inline">\(4.9\times10^{-8}\)</span>／<span class="math inline">\(4.9\times10^{-7}\)</span>。</li>
+<li><strong>拉伸几何</strong>（O–H 拉长 15%，STO-3G）：整链（自研积分→RHF→稀疏 FCI）给 RHF 差 <span class="math inline">\(3\times10^{-8}\)</span>、FCI 差 <span class="math inline">\(2\times10^{-8}\)</span>。</li>
+<li><strong>N<span class="math inline">\(_2\)</span> 解离曲线</strong>：<span class="math inline">\(R=1.1/1.4/2.0/3.0\)</span> 的 FCI 平滑（<span class="math inline">\(-107.654\to-107.623\to-107.455\to-107.438\)</span>）；RHF 与 CCSD(T) 在 <span class="math inline">\(R\ge2.0\)</span> 翻车（CCSD(T) 低于 FCI 变分下界）。</li>
+</ol>
+<hr />
+<h2 id="g-的-rhf">§1 6-31G* 的 RHF</h2>
+<p>**表 1 · H<span class="math inline">\(_2\)</span>O/6-31G*（笛卡尔，19 基）**</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: right;">本引擎</th>
+<th style="text-align: right;">pyscf</th>
+<th style="text-align: right;">差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(S\)</span>（归一化＋重排后）</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><span class="math inline">\(4.9\times10^{-8}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(h\)</span>（归一化＋重排后）</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><span class="math inline">\(4.9\times10^{-7}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(E_{\rm RHF}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-76.01052592\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-76.01052525\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-6.6\times10^{-7}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：<span class="math inline">\(S/h\)</span> 的逐元差异来自 pyscf 的笛卡尔 <span class="math inline">\(d\)</span> <strong>归一化约定</strong>（它不归一化，<span class="math inline">\(d_{xx}\)</span> 对角 <span class="math inline">\(2.5133\)</span>）与分量顺序（xx,xy,xz,yy,yz,zz vs xx,yy,zz,xy,xz,yz）；按对角归一化＋重排后到 <span class="math inline">\(10^{-8}\)</span>/<span class="math inline">\(10^{-7}\)</span>。RHF 能量不依赖这些约定，差 <span class="math inline">\(6.6\times10^{-7}\)</span> 是 lambdify 浮点的量级。</p>
+<hr />
+<h2 id="拉伸几何sto-3g">§2 拉伸几何（STO-3G）</h2>
+<p><strong>表 2 · H<span class="math inline">\(_2\)</span>O 拉伸 15%</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: right;">本引擎</th>
+<th style="text-align: right;">pyscf</th>
+<th style="text-align: right;">差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(E_{\rm RHF}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-74.94145762\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-74.94145759\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3\times10^{-8}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(E_{\rm FCI}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-75.01243505\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-75.01243503\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-2\times10^{-8}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：整链（自研 <span class="math inline">\(s/p\)</span> 积分 → RHF → 稀疏 FCI）在非平衡几何同样闭合。</p>
+<hr />
+<h2 id="n_2-解离曲线">§3 N<span class="math inline">\(_2\)</span> 解离曲线</h2>
+<p><strong>表 3 · N<span class="math inline">\(_2\)</span>/STO-3G（Ha）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(R\)</span>（Å）</th>
+<th style="text-align: right;">RHF</th>
+<th style="text-align: right;">CCSD(T)</th>
+<th style="text-align: right;">CAS(6,6)</th>
+<th style="text-align: right;">FCI（本引擎）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1.1</td>
+<td style="text-align: right;"><span class="math inline">\(-107.4965\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-107.6519\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-107.6382\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-107.6541\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">1.4</td>
+<td style="text-align: right;"><span class="math inline">\(-107.3578\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-107.6144\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-107.6088\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-107.6232\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">2.0</td>
+<td style="text-align: right;"><span class="math inline">\(-106.8715\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-107.5636\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-107.4523\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-107.4552\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">3.0</td>
+<td style="text-align: right;"><span class="math inline">\(-106.4798\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-106.9009\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-107.4374\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-107.4384\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：<span class="math inline">\(R=2.0\)</span> 时 CCSD(T) 比 FCI 低 <span class="math inline">\(0.108\)</span> Ha（<span class="math inline">\(-107.5636\)</span> vs <span class="math inline">\(-107.4552\)</span>）——<strong>低于变分下界</strong>，是解离区单参考方法崩溃的典型表现；CAS(6,6) 在 <span class="math inline">\(R=2.0\)</span> 只差 <span class="math inline">\(2.9\)</span> mHa（<span class="math inline">\(-107.4523\)</span> vs <span class="math inline">\(-107.4552\)</span>），<span class="math inline">\(R=3.0\)</span> 差 <span class="math inline">\(1.0\)</span> mHa——小活性空间的 CAS 已抓住主要静态关联。FCI 曲线从 <span class="math inline">\(-107.654\)</span> 到 <span class="math inline">\(-107.438\)</span> 平滑单调。图：<code>data/n2_dissociation.png</code>。</p>
+<hr />
+<h2 id="记账ci">§4 记账（C／I）</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">基组、几何</td>
+<td style="text-align: left;"><strong>I／初值·边界</strong></td>
+<td style="text-align: left;">6-31G*/STO-3G、平衡/拉伸</td>
+</tr>
+<tr>
+<td style="text-align: left;">MO 积分</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">本引擎（<span class="math inline">\(s/p/d\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">链式表</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">Zc055 的 <span class="math inline">\(G\)</span> 的任意阶链式（含零值因子通道）</td>
+</tr>
+<tr>
+<td style="text-align: left;">pyscf 参考</td>
+<td style="text-align: left;"><strong>外部判据</strong></td>
+<td style="text-align: left;">不进本库定理</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§5 边界</h2>
+<ol type="1">
+<li><strong>6-31G* 的 eri 逐元未做归一化对照</strong>：RHF 已闭合（<span class="math inline">\(6.6\times10^{-7}\)</span>），但 ERI 的直接差 <span class="math inline">\(4.14\)</span> 是归一化/顺序造成的；逐元归一化对照留待。</li>
+<li><strong>CAS 已对（CASSCF(6,6)）</strong>：见表 3；更大的活性空间（8,8）未做。</li>
+<li><strong>6-31G* 的 FCI 未做</strong>：19 基的 <span class="math inline">\(S_z=0\)</span> 维数 <span class="math inline">\(1.35\times10^8\)</span>，超出稀疏/表。</li>
+<li><strong>cc-pVDZ/cc-pVTZ</strong> 超出本实现规模（<span class="math inline">\(\sim10^{11}\)</span> 维）。</li>
+</ol>
+<hr />
+<h2 id="复跑">§6 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero261114</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/p_sym_631gs.py   <span class="co"># 6-31G* 的 S/h/eri + RHF</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> /tmp/stretch.py      <span class="co"># 拉伸几何（脚本在 /tmp）</span></span></code></pre></div>
+<p><strong>核对数</strong>（<code>data/fci_631gs.json</code>、<code>data/fci_stretch.json</code>、<code>data/n2_dissociation.json</code>）：</p>
+<ul>
+<li>6-31G*：RHF <span class="math inline">\(-76.01052592\)</span>（差 <span class="math inline">\(-6.6\times10^{-7}\)</span>）；<span class="math inline">\(S/h\)</span> 归一化后 <span class="math inline">\(4.9\times10^{-8}\)</span>/<span class="math inline">\(4.9\times10^{-7}\)</span>。</li>
+<li>拉伸 15%：RHF 差 <span class="math inline">\(-3\times10^{-8}\)</span>、FCI 差 <span class="math inline">\(-2\times10^{-8}\)</span>。</li>
+<li>N<span class="math inline">\(_2\)</span> 解离：<span class="math inline">\(R=2.0\)</span> 的 CCSD(T) <span class="math inline">\(-107.5636\)</span> vs FCI <span class="math inline">\(-107.4552\)</span>。</li>
+</ul>
+<p><strong>一句话</strong>：**6-31G*（19 基）的 RHF 到 <span class="math inline">\(6.6\times10^{-7}\)</span>、拉伸几何的整链到 <span class="math inline">\(10^{-8}\)</span>；N<span class="math inline">\(_2\)</span> 解离曲线上 CCSD(T) 在 <span class="math inline">\(R\ge2.0\)</span> 低于 FCI 变分下界（单参考翻车的直接证据），FCI 平滑——“解离曲线”这条试金石通了。**</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc058,
+  title  = {6-31G* 全链路、拉伸几何、N$_2$ 解离曲线（单参考翻车）},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc058},
+  url    = {https://sdoygb.github.io/Zero/Zc058/}
+}</pre></div><div class="nav"><a href="../Zc057/">← Zc057</a><a href="../Zc059/">Zc059 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

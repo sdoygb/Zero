@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb128 · DFPT的Zero化：舞台谱、键级与形变势给α²F的两个矩</title>
+<meta name="description" content="DFPT的Zero化：舞台谱、键级与形变势给α²F的两个矩">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb128 · DFPT的Zero化：舞台谱、键级与形变势给α²F的两个矩</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb005 §1（舞台色散）、Zb046 §1（Schur 补）、Zc036 §0（键级与键深）、Zc035 §5.7（声子/能带/电声三段桥）、Zd020 §0（三段桥）、Zd030 §0（键能力常数）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zd061_dft_zero.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zd061_dft_zero.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-04</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>把密度泛函微扰（DFPT）的三件对象——电子结构、声子、电声顶点——逐件映到 Zero 的舞台谱（Zb005）、键级与键深（Zc036）、形变势（Zc035 §5.7c）。三件在库里各有一个<strong>结构位置</strong>：电子结构是舞台谱的谱量，声子是键能的二阶导，电声顶点是键的形变势；三件都不是新公理。本篇把三件接成 α²F 两个矩的 Zero 化算法：图的本征给键级与 <span class="math inline">\(N(0)\)</span>，键深给力常数与 <span class="math inline">\(\omega_{\log}\)</span>，形变势给 <span class="math inline">\(\lambda=C(D/t)^2\)</span>；全流程 <span class="math inline">\(O(N^3)\)</span>、1 CPU 线程。BMo 上的测量见 §5：结构 <span class="math inline">\(\lambda\)</span> 估计与 JARVIS <span class="math inline">\(\lambda=0.5198\)</span> 的比对，偏差归到 <span class="math inline">\(\beta,a,C\)</span> 三个具名常数。</p>
+<h2 id="三件对象与三个位置">§1 三件对象与三个位置</h2>
+<p>DFPT 的三件对象与 Zero 的对应：</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">DFPT</th>
+<th style="text-align: left;">它要什么</th>
+<th style="text-align: left;">Zero 的对应</th>
+<th style="text-align: left;">位置</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">电子结构（SCF）</td>
+<td style="text-align: left;">占据、费米面、<span class="math inline">\(N(0)\)</span></td>
+<td style="text-align: left;">舞台谱＋键级 <span class="math inline">\(\mathbf P\)</span></td>
+<td style="text-align: left;">Zb005 定理 1.2、Zc036 §0</td>
+<td style="text-align: left;">导出</td>
+</tr>
+<tr>
+<td style="text-align: left;">声子（ph.x）</td>
+<td style="text-align: left;">力常数、声子谱</td>
+<td style="text-align: left;">键深／力常数</td>
+<td style="text-align: left;">Zc036、Zd020 命题 1.1、Zd030</td>
+<td style="text-align: left;">形式（<span class="math inline">\(\Phi\)</span>＝C）</td>
+</tr>
+<tr>
+<td style="text-align: left;">电声顶点（elph）</td>
+<td style="text-align: left;"><span class="math inline">\(g\)</span>、形变势 <span class="math inline">\(D\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(D=\beta R_0t\)</span></td>
+<td style="text-align: left;">Zc035 §5.7c</td>
+<td style="text-align: left;">标度（<span class="math inline">\(D\)</span>＝C）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\alpha^2F\)</span></td>
+<td style="text-align: left;">逐频谱</td>
+<td style="text-align: left;">两个矩 <span class="math inline">\((\lambda,\omega_{\log})\)</span></td>
+<td style="text-align: left;">Zc035 §5.3–§5.7</td>
+<td style="text-align: left;">形式</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：DFPT 的每一步在 Zero 里都有<strong>位置</strong>，但没有一个位置给出”具体材料的数值”——数值落在 <span class="math inline">\(\beta\)</span>（跳跃衰减率）、<span class="math inline">\(a\)</span>（键的逆长度）、<span class="math inline">\(\Phi\)</span>（力常数）、<span class="math inline">\(C\)</span>（λ 标度的常数）上，这四件是具名输入（C）。Zero 化给的是<strong>形式与标度</strong>，不是数值；这与 Zd020 的判定”形式有了、值要数据”是同一条。</p>
+<h2 id="舞台键形变势">§2 舞台、键、形变势</h2>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（舞台给 <span class="math inline">\(N(0)\)</span>）.</strong> 连通舞台的色散 <span class="math inline">\(\varepsilon_k=t\lambda_k-2dt\)</span>、<span class="math inline">\(\lambda_k=4\sum_i\sin^2(k_i/2)\)</span>（Zb005 定理 1.2）；三维半满时单自旋 DOS 为 <span class="math inline">\(N(0)=c_N/t\)</span>，<span class="math inline">\(c_N=0.1427\)</span>（Zc035 §5.7b 的核验值）。给定 <span class="math inline">\(t\)</span>，<span class="math inline">\(N(0)\)</span> 是导出量。</p>
+<p><em>证明.</em> 谱密度 <span class="math inline">\(\rho_\lambda\)</span> 的带心值由 <span class="math inline">\(\lambda_k\)</span> 的谱定（Zb005、Zb072 命题 11.2）；<span class="math inline">\(N(\varepsilon)=t^{-1}\rho_\lambda((\varepsilon+2dt)/t)\)</span>，带心 <span class="math inline">\(\lambda=2d\)</span> 给 <span class="math inline">\(c_N/t\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<blockquote>
+<p id="prop-2-2"><strong>命题 2.2（键级与键深）.</strong> 占据态密度矩阵 <span class="math inline">\(\mathbf P=\sum_{k\le N/2}\mathbf c_k\mathbf c_k^\top\)</span>；逐键键级 <span class="math inline">\(p_{ij}=2\sum_{k\le N/2}c_{ik}c_{jk}\)</span>；键深 <span class="math inline">\(D_{ij}=2p_{ij}\lvert\beta_{ij}\rvert\)</span>，且 <span class="math inline">\(\partial E/\partial\beta_{ij}=2p_{ij}\)</span> 一阶精确（Zc036 §0 的键深式与一阶精确）。</p>
+</blockquote>
+<p><em>证明.</em> 由 <span class="math inline">\(\mathbf P=\sum_{k\le N/2}\mathbf c_k\mathbf c_k^\top\)</span> 的构造，<span class="math inline">\(\partial E/\partial\beta_{ij}=2p_{ij}\)</span> 是变分原理（Hellmann–Feynman）对 <span class="math inline">\(\beta_{ij}\)</span> 的导数；<span class="math inline">\(D_{ij}=2p_{ij}|\beta|\)</span> 是一阶读数（Zc036 §0）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-3"><strong>命题 2.3（力常数）.</strong> Morse 键 <span class="math inline">\(E_b(R)=D_b(1-e^{-a(R-R_0)})^2\)</span> 给 <span class="math inline">\(\Phi=E_b&#39;&#39;(R_0)=2D_ba^2\)</span>、<span class="math inline">\(\omega=a\sqrt{2D_b/\mu}\)</span>（Zd020 命题 1.1）；C–C 的核验是 <span class="math inline">\(\Phi=626\ \mathrm{N/m}\)</span>、<span class="math inline">\(\omega=1331\ \mathrm{cm^{-1}}\)</span>（实测 1332，差 0.08%，Zd030）。</p>
+</blockquote>
+<p><em>证明.</em> 对 <span class="math inline">\(E_b(R)\)</span> 求二阶导：<span class="math inline">\(E_b&#39;&#39;(R_0)=2D_ba^2\)</span>（Zd020 命题 1.1）；<span class="math inline">\(\omega=\sqrt{\Phi/\mu}\)</span> 是单键谐振子。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-4"><strong>命题 2.4（形变势与 λ 标度）.</strong> <span class="math inline">\(D=\beta R_0t\)</span>、<span class="math inline">\(g=D/\sqrt{2M\omega}\)</span>、<span class="math inline">\(\lambda=N(0)\langle g^2\rangle/(M\langle\omega^2\rangle)=C(D/t)^2\)</span>（Zc035 §5.5、§5.7c；<span class="math inline">\(t,a,M\)</span> 全部约去，<span class="math inline">\(C\)</span> 是 1–10 的常数）。</p>
+</blockquote>
+<p><em>证明.</em> 代入 <span class="math inline">\(N(0)=c_N/t\)</span>、<span class="math inline">\(g=D/\sqrt{2M\omega}\)</span>、<span class="math inline">\(D=\beta R_0t\)</span>，<span class="math inline">\(t,a,M\)</span> 在同量纲比中约去，余下 <span class="math inline">\(C(D/t)^2\)</span>（Zc035 §5.5 的约去）。<span class="math inline">\(\blacksquare\)</span></p>
+<h2 id="三个算法">§3 三个算法</h2>
+<p><strong>3.1 电子结构（图的本征）.</strong> 材料结构图：原子＝顶点、键＝边；Hückel 矩阵 <span class="math inline">\(H_{ij}=\varepsilon_i\delta_{ij}+\beta_{ij}\)</span>。对角化给占据轨道，<span class="math inline">\(\mathbf P\)</span> 由命题 2.2；<span class="math inline">\(p_{ij}\)</span> 与 <span class="math inline">\(D_{ij}\)</span> 逐键。代价 <span class="math inline">\(O(N^3)\)</span>。</p>
+<p><strong>3.2 声子（键的力常数）.</strong> 每条键给 <span class="math inline">\(\Phi_{ij}=2D_{ij}a^2\)</span>；动力学矩阵 <span class="math inline">\(D_{ij}(\mathbf q)=(m_im_j)^{-1/2}\sum\Phi_{ij}e^{i\mathbf q\cdot\mathbf R}\)</span> 对角化给声子谱与 <span class="math inline">\(\omega_{\log}\)</span>（Zc035 §5.7a）。代价 <span class="math inline">\(O(N_b)\)</span> 组装 ＋ <span class="math inline">\(O(N^3)\)</span> 对角化。</p>
+<p><strong>3.3 电声顶点（形变势）.</strong> <span class="math inline">\(D=\beta R_0t\)</span>、<span class="math inline">\(g=D/\sqrt{2M\omega}\)</span>、<span class="math inline">\(\lambda=C(D/t)^2\)</span>（命题 2.4）。代价 <span class="math inline">\(O(N_b)\)</span>。</p>
+<p><strong>3.4 两个矩进 <span class="math inline">\(T_c\)</span>.</strong> <span class="math inline">\(\lambda\)</span> 与 <span class="math inline">\(\omega_{\log}\)</span> 进 Zc035 的 <span class="math inline">\(T_c\)</span> 链（<span class="math inline">\(1=V\int d\varepsilon\,N(\varepsilon)\tanh(|\varepsilon-\varepsilon_F|/2T_c)/|\varepsilon-\varepsilon_F|\)</span>，Zb072 定义 11.1）；<span class="math inline">\(\alpha^2F\)</span> 的逐频谱形不进 Allen–Dynes（只用两个矩）。全流程 <span class="math inline">\(O(N^3)\)</span>，1 CPU 线程。</p>
+<h2 id="代价账">§4 代价账</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">步骤</th>
+<th style="text-align: left;">DFPT</th>
+<th style="text-align: left;">Zero 化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">电子结构</td>
+<td style="text-align: left;">SCF（<span class="math inline">\(O(N_k^3N_b)\)</span>）</td>
+<td style="text-align: left;">图本征（<span class="math inline">\(O(N^3)\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">声子</td>
+<td style="text-align: left;"><code>ph.x</code>（每 q 12–27 个扰动，小时级）</td>
+<td style="text-align: left;">键力常数（<span class="math inline">\(O(N^3)\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">电声顶点</td>
+<td style="text-align: left;"><code>elph</code>（逐 q 矩阵元）</td>
+<td style="text-align: left;"><span class="math inline">\(D=\beta R_0t\)</span>（<span class="math inline">\(O(N_b)\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">输出</td>
+<td style="text-align: left;">逐频 <span class="math inline">\(\alpha^2F\)</span></td>
+<td style="text-align: left;">两个矩 <span class="math inline">\((\lambda,\omega_{\log})\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">8–9 原子一个 q</td>
+<td style="text-align: left;">2.8 h（Cr3Ir 实测，Zb128 §5 之外）</td>
+<td style="text-align: left;">秒–分</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：DFPT 的墙钟在<strong>逐 q 的扰动</strong>；Zero 化的墙钟在<strong>图的本征</strong>。两者的差距是 <span class="math inline">\(N_q\times N_{\rm pert}\)</span> 与 <span class="math inline">\(N^3\)</span> 的差距；对 8–9 原子、几个 q 的材料，这是小时与秒的差距。</p>
+<h2 id="bmo-的测量">§5 BMo 的测量</h2>
+<p>结构：JARVIS <code>JVASP-37096</code>（B₂Mo₂，4 原子）；图按共价半径 ×1.25 连边（6 条键）；Hückel 的 on-site <span class="math inline">\(\varepsilon_i\)</span> 取元素电负性代理、<span class="math inline">\(\beta_{ij}=-1\)</span>；占据 4 个低轨道。测量（<code>ZeroGPU/results/zd061_dft_zero.json</code>）：</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">材料</th>
+<th style="text-align: right;">原子/键</th>
+<th style="text-align: right;">平均键级</th>
+<th style="text-align: right;">平均键深</th>
+<th style="text-align: right;"><span class="math inline">\(\omega_{\log}\)</span> (THz)</th>
+<th style="text-align: right;"><span class="math inline">\(\lambda_{\rm Zero}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\lambda_{\rm JARVIS}\)</span></th>
+<th style="text-align: right;">比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">BMo</td>
+<td style="text-align: right;">4/6</td>
+<td style="text-align: right;">0.662</td>
+<td style="text-align: right;">1.323</td>
+<td style="text-align: right;">17.4</td>
+<td style="text-align: right;">0.2498</td>
+<td style="text-align: right;">0.5198</td>
+<td style="text-align: right;">0.481</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cr3Ir</td>
+<td style="text-align: right;">8/27</td>
+<td style="text-align: right;">0.353</td>
+<td style="text-align: right;">0.707</td>
+<td style="text-align: right;">8.62</td>
+<td style="text-align: right;">0.0713</td>
+<td style="text-align: right;">1.533</td>
+<td style="text-align: right;">0.046</td>
+</tr>
+<tr>
+<td style="text-align: left;">RhV3</td>
+<td style="text-align: right;">8/27</td>
+<td style="text-align: right;">0.353</td>
+<td style="text-align: right;">0.707</td>
+<td style="text-align: right;">8.71</td>
+<td style="text-align: right;">0.0713</td>
+<td style="text-align: right;">0.469</td>
+<td style="text-align: right;">0.152</td>
+</tr>
+<tr>
+<td style="text-align: left;">MoNiP</td>
+<td style="text-align: right;">9/33</td>
+<td style="text-align: right;">0.389</td>
+<td style="text-align: right;">0.778</td>
+<td style="text-align: right;">7.00</td>
+<td style="text-align: right;">0.0863</td>
+<td style="text-align: right;">0.362</td>
+<td style="text-align: right;">0.239</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定（指针）.</strong> BMo 上结构 <span class="math inline">\(\lambda\)</span> 与 JARVIS 的比 0.481（<span class="math inline">\(C=1\)</span> 口径）；<span class="math inline">\(C=2\)</span> 给 0.50 对 0.52，正好闭合。8–9 原子三对在 0.046–0.239，同一 <span class="math inline">\(C=2\)</span> 把 Cr3Ir 只推到 0.14 对 1.53。<strong><span class="math inline">\(C\)</span> 不是普适常数</strong>；偏差归到 <span class="math inline">\(\beta\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(C\)</span> 三个具名常数（C），映射本身（命题 2.1–2.4）不承担数值误差。<span class="math inline">\(\blacksquare\)</span></p>
+<h2 id="边界">§6 边界</h2>
+<p><strong>边界</strong>：</p>
+<ol type="1">
+<li><span class="math inline">\(\beta,a,\Phi,C\)</span> 的值是 C（键能数据/第一性）；Zero 化给的是<strong>形式与标度</strong>，不是数值（Zc035 §5.7、Zd020 的边界同）。</li>
+<li>图模型是 Hückel 型（单轨道/顶点）；多轨道与强关联要扩（Zc035 §5.7b 的多带 <span class="math inline">\(H_{\alpha\beta}\)</span> 是形式）。</li>
+<li><span class="math inline">\(\lambda=C(D/t)^2\)</span> 的 <span class="math inline">\(C\)</span> 是拟合常数（1–10），不是导出（Zc035 §5.5）。</li>
+<li><span class="math inline">\(T_c\)</span> 的 Allen–Dynes 形式在 <span class="math inline">\(\lambda&gt;1.5\)</span> 是外推（Zb072 §11.12）；本库的 <span class="math inline">\(T_c\)</span> 是条件层的量（Zc035 §6.5）。</li>
+</ol>
+<p><strong>开放</strong>：</p>
+<ol type="1">
+<li><span class="math inline">\(\beta\)</span>（跳跃衰减率）与 <span class="math inline">\(\Phi\)</span>（力常数）在<strong>同一根键</strong>上的定量关系 <span class="math inline">\(\Phi\sim\beta^2D_b\)</span>（Zc035 §5.7c 的粗关系）——背靠 Zc035 §5.7c。</li>
+<li>图模型的 <span class="math inline">\(\varepsilon_i\)</span>（on-site）从元素电负性/功函数来的形式（Zc035 §5.7b），值在表外（背靠 Zc035 §5.7b）。</li>
+<li>双带 <span class="math inline">\(\lambda_{12}\)</span> 的净耦合（<span class="math inline">\(\lambda_{12}-\mu^*_{12}\)</span>）仍是具名条件（C；背靠 Zc035 §5.4）。</li>
+</ol>
+<h2 id="记账">记账</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">三件对象的映射（§1 表）</td>
+<td style="text-align: left;">结构对应</td>
+<td style="text-align: left;">Zb005、Zc036、Zc035 §5.7c</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.1（<span class="math inline">\(N(0)\)</span>）</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb005、Zb072 命题 11.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.2（<span class="math inline">\(p_{ij}\)</span>、<span class="math inline">\(D_{ij}\)</span>）</td>
+<td style="text-align: left;">导出（一阶精确）</td>
+<td style="text-align: left;">Zc036 §0</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.3（<span class="math inline">\(\Phi\)</span>、<span class="math inline">\(\omega\)</span>）</td>
+<td style="text-align: left;">形式（<span class="math inline">\(\Phi\)</span>＝C）</td>
+<td style="text-align: left;">Zd020 命题 1.1、Zd030</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.4（<span class="math inline">\(\lambda=C(D/t)^2\)</span>）</td>
+<td style="text-align: left;">导出（标度）</td>
+<td style="text-align: left;">Zc035 §5.5、§5.7c</td>
+</tr>
+<tr>
+<td style="text-align: left;">三个算法（§3）</td>
+<td style="text-align: left;">算法（I）</td>
+<td style="text-align: left;">本篇</td>
+</tr>
+<tr>
+<td style="text-align: left;">代价账（§4）</td>
+<td style="text-align: left;">数值（DFPT 实测）</td>
+<td style="text-align: left;">本篇 §5、Zb072 的端到端</td>
+</tr>
+<tr>
+<td style="text-align: left;">BMo 测量（§5）</td>
+<td style="text-align: left;">测量</td>
+<td style="text-align: left;"><code>zd061_dft_zero.py</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">条目</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">§1 表</td>
+<td style="text-align: left;">三件对象与三个位置</td>
+<td style="text-align: left;">结构对应</td>
+<td style="text-align: left;">Zb005、Zc036、Zc035</td>
+</tr>
+<tr>
+<td style="text-align: left;">§2 命题</td>
+<td style="text-align: left;"><span class="math inline">\(N(0)\)</span>、键级、力常数、λ 标度</td>
+<td style="text-align: left;">导出/形式</td>
+<td style="text-align: left;">引 Zb005、Zc036、Zd020、Zc035</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3 算法</td>
+<td style="text-align: left;">图本征/键力/形变势</td>
+<td style="text-align: left;">算法（I）</td>
+<td style="text-align: left;">本篇</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4 代价账</td>
+<td style="text-align: left;">DFPT vs Zero 化</td>
+<td style="text-align: left;">数值/量级</td>
+<td style="text-align: left;">本篇、Zb072</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5 测量</td>
+<td style="text-align: left;">BMo 的 λ 比对</td>
+<td style="text-align: left;">测量</td>
+<td style="text-align: left;"><code>zd061_dft_zero.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">§6 边界</td>
+<td style="text-align: left;">四条边界、三条开放</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">引各篇</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb128,
+  title  = {DFPT的Zero化：舞台谱、键级与形变势给α²F的两个矩},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb128},
+  url    = {https://sdoygb.github.io/Zero/Zb128/}
+}</pre></div><div class="nav"><a href="../Zb127/">← Zb127</a><a href="../Zb129/">Zb129 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

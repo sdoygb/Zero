@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb086 · 偏置量：子系统的非中心分量只由边界通量改变</title>
+<meta name="description" content="偏置量：子系统的非中心分量只由边界通量改变">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb086 · 偏置量：子系统的非中心分量只由边界通量改变</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb004（连续性方程与守恒泛函唯一）、Zb050（比值可内生、绝对量需锚）、Zb051（中心力与两体记账）、Zb054（均匀即零、零模维数）、Zb017（源·舞台·传播·锚）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb086_bias_offset.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb086_bias_offset.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-07</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把”一个子系统偏离零”这件事写成一个<strong>可算的量</strong>，并给出它唯一的动力学律：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{定义}:\ b_S:=\frac{\mathbf 1_S^{\mathsf T}W\varphi}{|S|_W},\quad |S|_W:=\mathbf 1_S^{\mathsf T}W\mathbf 1_S,\quad \varphi|_S=b_S\mathbf 1_S+\varphi_\perp,\quad \mathbf 1_S^{\mathsf T}W\varphi_\perp=0;\\
+&amp;\textbf{内部}:\ S=V\ \Longrightarrow\ b(\tau)=b(0)\quad(\text{任何历史});\\
+&amp;\textbf{边界}:\ S\subsetneq V\ \Longrightarrow\ b_S(\tau)-b_S(0)=-\frac{\Phi_{\partial S}}{|S|_W};\\
+&amp;\textbf{太阳}:\ b_\odot/R_\odot=1.067\ \text{（木星单独）}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>定名与分栏（§1）</strong>：<span class="math inline">\(b_S\)</span> 是场沿 Zb054 零模方向的 <span class="math inline">\(W\)</span>-加权幅值；它与库内三个近名（零模、中心态、非中心态）分属不同对象，本篇用”偏置量”指它。</li>
+<li><strong>无边界不动（定理 2.1）</strong>：<span class="math inline">\(S=V\)</span> 时任何 <span class="math inline">\(x(\tau)=x(0)+Bf\)</span> 都给 <span class="math inline">\(b(\tau)=b(0)\)</span>——这是 Zb004 定理 2.2 在 <span class="math inline">\(W=I\)</span> 时除以 <span class="math inline">\(|V|\)</span> 的形式；加权版的内部不动由 <span class="math inline">\(\mathbf 1^{\mathsf T}B=0\)</span> 直接给出。</li>
+<li><strong>边界通量律（定理 1.3；<span class="math inline">\(W=I\)</span> 时定理 2.2）</strong>：真子系统的偏置只能经割边改变，改变量恰是净流出除以 <span class="math inline">\(|S|_W\)</span>；判据方向的反例见 S3。</li>
+<li><strong>太阳偏置（表 3.1、命题 3.1）</strong>：八行星按两体零模解给出的太阳偏置中，木星单独使 <span class="math inline">\(b_\odot/R_\odot=1.067\)</span>；比值是纯数，<span class="math inline">\(b\)</span> 的绝对标度随长度锚走（S5）。</li>
+</ol>
+<hr />
+<h2 id="对象一个量三个近名">§1 对象：一个量，三个近名</h2>
+<p>库内已经有三个带”中心”的词，指的不是同一个对象：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">词</th>
+<th style="text-align: left;">指什么</th>
+<th style="text-align: left;">出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">均匀构型／零模</td>
+<td style="text-align: left;"><span class="math inline">\(\bar\varphi\mathbf 1\)</span>，<span class="math inline">\(\dim\ker L=1\)</span></td>
+<td style="text-align: left;">Zb054 定义 1.1、推论 1.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">中心态</td>
+<td style="text-align: left;">块内标量（最大混合）的态</td>
+<td style="text-align: left;">Zb019 命题 4.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">非中心态</td>
+<td style="text-align: left;">质量公式中的相位偏离</td>
+<td style="text-align: left;">Zb042 设定 3.5</td>
+</tr>
+</tbody>
+</table>
+<p>本篇的对象是<strong>第一个</strong>的那条方向上的<strong>幅值</strong>，它此前没有独立的名字：</p>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（偏置量）.</strong> 设容度矩阵 <span class="math inline">\(W=\operatorname{diag}(w_1,\dots,w_n)&gt;0\)</span>，对 <span class="math inline">\(S\subseteq V\)</span> <span class="math display">\[
+b_S(\varphi):=\frac{\mathbf 1_S^{\mathsf T}W\varphi}{\mathbf 1_S^{\mathsf T}W\mathbf 1_S},\qquad |S|_W:=\mathbf 1_S^{\mathsf T}W\mathbf 1_S .
+\tag{1.1}
+\]</span> 取 <span class="math inline">\(W=I\)</span> 即算术平均；取 <span class="math inline">\(W=\operatorname{diag}(C_i)\)</span> 即热容加权；取 <span class="math inline">\(W=\operatorname{diag}(M,m_p)\)</span> 即两体质量加权。</p>
+</blockquote>
+<blockquote>
+<p id="prop-1-2"><strong>命题 1.2（分解）.</strong> 对任何 <span class="math inline">\(\varphi\)</span>，写 <span class="math inline">\(\varphi|_S=b_S\mathbf 1_S+\varphi_\perp\)</span>，则 <span class="math inline">\(\mathbf 1_S^{\mathsf T}W\varphi_\perp=0\)</span>，且分解唯一。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\mathbf 1_S^{\mathsf T}W\varphi_\perp=\mathbf 1_S^{\mathsf T}W\varphi-b_S(\mathbf 1_S^{\mathsf T}W\mathbf 1_S)=|S|_Wb_S-b_S|S|_W=0\)</span>；唯一性由 <span class="math inline">\(b_S\)</span> 的定义直接给出。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="加权形式一个算子三种容度">1.3 加权形式：一个算子，三种容度</h3>
+<blockquote>
+<p id="thm-1-3"><strong>定理 1.3（加权边界通量律）.</strong> 设 <span class="math inline">\(W\varphi_{\rm new}=W\varphi+Bf\)</span>。则 <span class="math display">\[
+b_S^{\rm new}-b_S=-\frac{\Phi_{\partial S}}{|S|_W}.
+\tag{1.2}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 左乘 <span class="math inline">\(\mathbf 1_S^{\mathsf T}\)</span>：<span class="math inline">\(\Delta(\mathbf 1_S^{\mathsf T}W\varphi)=\mathbf 1_S^{\mathsf T}Bf=-\Phi_{\partial S}\)</span>，分母是常数。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值核验</strong>（随机图＋随机正容度，300 组，S6）：<span class="math inline">\(\max\lvert\Delta b_S+\Phi_{\partial S}/\lvert S\rvert_W\rvert=8.9\times10^{-16}\)</span>，<span class="math inline">\(\max\lvert\mathbf 1_S^{\mathsf T}W\varphi_\perp\rvert=2.4\times10^{-15}\)</span>。</p>
+<p><strong>读法.</strong> 定理 1.3 把三处看似不同的写法收成同一个算子： Zb087 的热容加权平均是 <span class="math inline">\(W=\operatorname{diag}(C_i)\)</span>；命题 3.1 的两体偏置是 <span class="math inline">\(W=\operatorname{diag}(M,m_p)\)</span> 且全图零模约束 <span class="math inline">\(\mathbf 1^{\mathsf T}Wx=0\)</span> 下的<strong>解</strong>；<span class="math inline">\(W=I\)</span> 回到算术平均。</p>
+<p><strong>读法.</strong> <span class="math inline">\(S=V\)</span>、<span class="math inline">\(W=I\)</span> 时，命题 1.2 就是 Zb054 定理 2.1 的正交分解那一半；<span class="math inline">\(S\subsetneq V\)</span> 时它只是 <span class="math inline">\(W\)</span>-正交投影，<strong>不再</strong>有 <span class="math inline">\(L(H_Q)\subseteq H_Q\)</span> 的封闭性——这正是 §2 两条命题差别的来源。</p>
+<hr />
+<h2 id="两条命题">§2 两条命题</h2>
+<p>本节取 <span class="math inline">\(W=I\)</span>（即 <span class="math inline">\(x=W\varphi=\varphi\)</span>），把割边性质写成最简形式；一般正定容度 <span class="math inline">\(W\)</span> 由定理 1.3 统摄。</p>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（无边界不动）.</strong> 设舞台连通、<span class="math inline">\(S=V\)</span>。则对任何满足 <span class="math inline">\(x(\tau)=x(0)+Bf\)</span>（<span class="math inline">\(f\in\mathbb Z^E\)</span>）的历史， <span class="math display">\[
+b(\tau)=b(0).
+\tag{2.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> Zb004 定理 2.2 的证明给出 <span class="math inline">\(\mathbf 1^{\mathsf T}B=0\)</span>，故 <span class="math inline">\(\mathbf 1^{\mathsf T}x\)</span> 沿历史不变；<span class="math inline">\(b=\mathbf 1^{\mathsf T}x/|V|\)</span>，结论成立。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（边界通量律）.</strong> 设 <span class="math inline">\(S\subsetneq V\)</span>。记割边集 <span class="math inline">\(\partial S:=\{e=(i,j):\ (i\in S)\ne(j\in S)\}\)</span>，并对每条割边取定向 <span class="math inline">\(i\to j\)</span> 时 <span class="math display">\[
+\Phi_{\partial S}:=\sum_{e\in\partial S}\sigma_e f_e,\qquad
+\sigma_e=\begin{cases}+1,&amp; i\in S,\ j\notin S\ (\text{流出}),\\-1,&amp; i\notin S,\ j\in S\ (\text{流入}).\end{cases}
+\tag{2.2}
+\]</span> 则 <span class="math display">\[
+b_S(\tau)-b_S(0)=-\frac1{|S|}\Phi_{\partial S}.
+\tag{2.3}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 把 <span class="math inline">\(\mathbf 1_S^{\mathsf T}B\)</span> 按列看。列 <span class="math inline">\(e=(i,j)\)</span> 的两个分量是 <span class="math inline">\(-1\)</span>（在 <span class="math inline">\(i\)</span>）与 <span class="math inline">\(+1\)</span>（在 <span class="math inline">\(j\)</span>）。三种情形：两端都在 <span class="math inline">\(S\)</span> 内 <span class="math inline">\(\Rightarrow 0\)</span>；两端都在 <span class="math inline">\(S\)</span> 外 <span class="math inline">\(\Rightarrow 0\)</span>；恰一端在 <span class="math inline">\(S\)</span> 内 <span class="math inline">\(\Rightarrow \mp1\)</span>。故 <span class="math inline">\(\mathbf 1_S^{\mathsf T}B=-\sigma^{\mathsf T}\)</span>，其中 <span class="math inline">\(\sigma\)</span> 只在割边上非零、符号如 (2.2)。左乘 <span class="math inline">\(\mathbf 1_S^{\mathsf T}\)</span> 到 <span class="math inline">\(x(\tau)-x(0)=Bf\)</span> 并除以 <span class="math inline">\(|S|\)</span> 即得 (2.3)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-3"><strong>推论 2.3（分栏）.</strong> <span class="math inline">\(b_S\)</span> 对真子系统是 <strong>初值·边界</strong> 类的量：内部零和动力学不改变它，改变只经 <span class="math inline">\(\partial S\)</span>。它的<strong>绝对标度</strong>另需锚（Zb050），<strong>比值</strong> <span class="math inline">\(b_S/b_{S&#39;}\)</span> 是纯数。</p>
+</blockquote>
+<p><strong>判据方向（为什么必须是割边）.</strong> 若把 (2.2) 的求和换成”全部边”，恒等式立刻失效：S3 里同一批随机流的残差从 <span class="math inline">\(4.4\times10^{-16}\)</span> 跳到 <span class="math inline">\(11.3\)</span>。故”只用割边”不是记账选择的自由，是恒等式的成立条件。</p>
+<hr />
+<h2 id="太阳系把-b-算出来">§3 太阳系：把 <span class="math inline">\(b\)</span> 算出来</h2>
+<p>取 <span class="math inline">\(S=\)</span> 太阳本体，<span class="math inline">\(b\)</span> 就是太阳相对系统质心的偏移。两体按容度 <span class="math inline">\(W=\operatorname{diag}(M,m_p)\)</span> 的零模解：</p>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（单行星偏置）.</strong> 取两节点图 <span class="math inline">\(V=\{\odot,p\}\)</span>、容度 <span class="math inline">\(W=\operatorname{diag}(M,m_p)\)</span>。在全图零模不动的中心基准 <span class="math inline">\(b_V=0\)</span>（结构选择 I：取系统质心为原点，即 <span class="math inline">\(Mx_\odot+m_px_p=0\)</span>）下，给定边长读出 <span class="math inline">\(a_p=x_p-x_\odot\)</span>，第 <span class="math inline">\(p\)</span> 颗行星造成的太阳偏置幅值唯一确定为 <span class="math display">\[
+b_p:=|x_\odot|=a_p\,\frac{m_p}{M+m_p}.
+\tag{3.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 由定义 1.1，<span class="math inline">\(b_\odot=x_\odot\)</span>，<span class="math inline">\(b_V=(Mx_\odot+m_px_p)/(M+m_p)=0\)</span>；与 <span class="math inline">\(x_p=x_\odot+a_p\)</span> 联立得 <span class="math inline">\((M+m_p)x_\odot=-m_pa_p\)</span>，取绝对值即 (3.1)。<span class="math inline">\(\blacksquare\)</span></p>
+<p>其中 <span class="math inline">\(a_p\)</span> 与 <span class="math inline">\(m_p/M\)</span> 是<strong>观测量（F）</strong>；公式由定义 1.1 与零模约束 <span class="math inline">\(b_V=0\)</span> 联立解出，不引入新的有量纲常数。</p>
+<p><strong>表 3.1</strong>（<span class="math inline">\(M_\odot=1047.3486\,M_{\rm Jup}\)</span>，<span class="math inline">\(R_\odot=6.957\times10^8\)</span> m，脚本 S4）：</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">行星</th>
+<th style="text-align: right;"><span class="math inline">\(a_p\)</span>[AU]</th>
+<th style="text-align: right;"><span class="math inline">\(m_p\)</span>[<span class="math inline">\(M_{\rm Jup}\)</span>]</th>
+<th style="text-align: right;">太阳偏置 <span class="math inline">\(b_p\)</span>[km]</th>
+<th style="text-align: right;"><span class="math inline">\(b_p/R_\odot\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">木星</td>
+<td style="text-align: right;">5.20288</td>
+<td style="text-align: right;">1.000000</td>
+<td style="text-align: right;"><strong>742 444</strong></td>
+<td style="text-align: right;"><strong>1.067</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">土星</td>
+<td style="text-align: right;">9.53667</td>
+<td style="text-align: right;">0.299400</td>
+<td style="text-align: right;">407 717</td>
+<td style="text-align: right;">0.586</td>
+</tr>
+<tr>
+<td style="text-align: left;">海王星</td>
+<td style="text-align: right;">30.06992</td>
+<td style="text-align: right;">0.053720</td>
+<td style="text-align: right;">230 717</td>
+<td style="text-align: right;">0.332</td>
+</tr>
+<tr>
+<td style="text-align: left;">天王星</td>
+<td style="text-align: right;">19.18916</td>
+<td style="text-align: right;">0.045720</td>
+<td style="text-align: right;">125 308</td>
+<td style="text-align: right;">0.180</td>
+</tr>
+<tr>
+<td style="text-align: left;">地球</td>
+<td style="text-align: right;">1.00000</td>
+<td style="text-align: right;">0.003147</td>
+<td style="text-align: right;">449</td>
+<td style="text-align: right;">0.0006</td>
+</tr>
+</tbody>
+</table>
+<p>八行星同向（最坏情形）合计 <span class="math inline">\(b\le0.010074\)</span> AU＝1 506 980 km＝<strong>2.166</strong> <span class="math inline">\(R_\odot\)</span>。</p>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（比值与锚）.</strong> <span class="math inline">\(b_\odot/R_\odot\)</span> 是纯数：把全部长度同乘一个因子，它不变而 <span class="math inline">\(b_\odot\)</span> 的绝对值同比变。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(b_\odot\)</span> 与 <span class="math inline">\(R_\odot\)</span> 同量纲（都是长度）。长度标度整体乘 <span class="math inline">\(c\)</span> 时，<span class="math inline">\(b_\odot\mapsto cb_\odot\)</span>、<span class="math inline">\(R_\odot\mapsto cR_\odot\)</span>，故比值 <span class="math inline">\((cb_\odot)/(cR_\odot)=b_\odot/R_\odot\)</span> 不变，而 <span class="math inline">\(b_\odot\)</span> 本身按 <span class="math inline">\(c\)</span> 变。数值复核见 S5：<span class="math inline">\(c=10^6\)</span> 时比值前后都是 <span class="math inline">\(1.0671894\)</span>（差 <span class="math inline">\(&lt;10^{-12}\)</span>），<span class="math inline">\(b_\odot\)</span> 同比变。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 表 3.1 给的是一个数：太阳质心到系统质心的距离超过太阳半径（木星单独就够）。这是<strong>观测值代入命题 3.1</strong> 的结果，不是框架的预言；框架在这一节只提供分栏——比值内生、绝对量随锚。</p>
+<hr />
+<h2 id="机器检查">§4 机器检查</h2>
+<p><code>ZeroGPU/src/zb086_bias_offset.py</code>，结果在 <code>ZeroGPU/results/zb086_bias_offset.json</code>，七组全 PASS：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">组</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">S1</td>
+<td style="text-align: left;"><span class="math inline">\(S=V\)</span>：200 次随机整数流，<span class="math inline">\(\max\lvert\Delta b\rvert\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span>（精确）</td>
+</tr>
+<tr>
+<td style="text-align: left;">S2</td>
+<td style="text-align: left;"><span class="math inline">\(S\subsetneq V\)</span>：200 次，<span class="math inline">\(\max\lvert\Delta b_S+\Phi_{\partial S}/\lvert S\rvert\rvert\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(4.4\times10^{-16}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">S3</td>
+<td style="text-align: left;">反例：改用全部边求和</td>
+<td style="text-align: left;">残差 <span class="math inline">\(11.3\)</span>（如期失效）</td>
+</tr>
+<tr>
+<td style="text-align: left;">S4</td>
+<td style="text-align: left;">八行星 <span class="math inline">\(b_p\)</span> 与 <span class="math inline">\(b_p/R_\odot\)</span></td>
+<td style="text-align: left;">见表 3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">S5</td>
+<td style="text-align: left;">长度单位改标 <span class="math inline">\(10^6\)</span> 倍</td>
+<td style="text-align: left;">比值不变、绝对值同比变</td>
+</tr>
+<tr>
+<td style="text-align: left;">S6</td>
+<td style="text-align: left;">随机正定容度 <span class="math inline">\(W\)</span>：<span class="math inline">\(\Delta b_S+\Phi_{\partial S}/\lvert S\rvert_W\)</span>；<span class="math inline">\(\mathbf 1_S^{\mathsf T}W\varphi_\perp\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(8.9\times10^{-16}\)</span>；<span class="math inline">\(2.4\times10^{-15}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">S7</td>
+<td style="text-align: left;">两体零模解：<span class="math inline">\(Mx_\odot+m_px_p\)</span>；<span class="math inline">\(x_p-x_\odot-a_p\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(4.3\times10^{-19}\)</span>（逐行星最大）</td>
+</tr>
+</tbody>
+</table>
+<p>S2／S6 的残差是浮点求和顺序造成的，判据取 <span class="math inline">\(&lt;10^{-12}\)</span>；S3 的作用是证明判据方向不可换。</p>
+<hr />
+<h2 id="记账与量纲">§5 记账与量纲</h2>
+<ol type="1">
+<li><span class="math inline">\(b_S\)</span> 的量纲随场 <span class="math inline">\(\varphi\)</span> 走；太阳系里 <span class="math inline">\(\varphi\)</span> 读成位置，<span class="math inline">\(b\)</span> 就是长度。</li>
+<li>有量纲量按 Zb005 的锚纪律：<span class="math inline">\(b=c_b\,v^{n_b}\)</span>，<span class="math inline">\(v\)</span> 是唯一有量纲锚；本篇只用长度的同一个锚，不引入第二个。</li>
+<li>比值 <span class="math inline">\(b/R_\odot\)</span> 无量纲，与锚无关（命题 3.2）。</li>
+<li>行星质量比与半长轴是观测量（F）；本篇不给它们任何框架值。</li>
+</ol>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<ol type="1">
+<li>定理 2.1／2.2 的范围是 Zb004 的离散边流（整数、总量层面）；连续介质版本要先用 Zb064 的边—顶点配对，那是<strong>结构选择（I）</strong>。</li>
+<li>太阳风不在本篇：稳态只给结构式”边界通量被内部源抵消”（推论 2.3 ＋ Zb017 的源位），幅度、谱、与太阳活动的关系都未建立。</li>
+<li><span class="math inline">\(b\)</span> 与极端事件（太阳活动、地球气候）之间的因果链未建立；本篇只给出 <span class="math inline">\(b\)</span> 的动力学律，不给传递函数。</li>
+<li>表 3.1 用命题 3.1 的两体零模解，未计入太阳系外层天体与星系潮汐；这些是<strong>边界项</strong>，落在 (2.3) 的 <span class="math inline">\(\Phi_{\partial S}\)</span> 里，不由本篇定值。</li>
+<li>行星轨道参数是观测量（F）；壳层判据（<span class="math inline">\(r_n=r_02^n\)</span>）不由本篇重审（Zb050 已审）。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 1.1</td>
+<td style="text-align: left;">偏置量的定义</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 1.2</td>
+<td style="text-align: left;"><span class="math inline">\(W\)</span>-正交分解与唯一性</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1；S6</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 1.3</td>
+<td style="text-align: left;">加权边界通量律</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1.3；S6</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;"><span class="math inline">\(S=V\)</span> 时 <span class="math inline">\(b\)</span> 不动</td>
+<td style="text-align: left;">导出（<span class="math inline">\(W=I\)</span>）</td>
+<td style="text-align: left;">Zb004 定理 2.2；S1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;">边界通量律</td>
+<td style="text-align: left;">导出（<span class="math inline">\(W=I\)</span>）</td>
+<td style="text-align: left;">§2；S2</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.3</td>
+<td style="text-align: left;">初值·边界类，绝对需锚</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb050；S5</td>
+</tr>
+<tr>
+<td style="text-align: left;">判据方向</td>
+<td style="text-align: left;">必须只用割边</td>
+<td style="text-align: left;">导出（反例）</td>
+<td style="text-align: left;">S3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.1</td>
+<td style="text-align: left;">单行星偏置（两体零模解）</td>
+<td style="text-align: left;">导出（给定 <span class="math inline">\(b_V=0\)</span>）</td>
+<td style="text-align: left;">§3；S7</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.2</td>
+<td style="text-align: left;">比值与锚分栏</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">S5</td>
+</tr>
+<tr>
+<td style="text-align: left;">表 3.1</td>
+<td style="text-align: left;">八行星数值</td>
+<td style="text-align: left;">观测（F）代入</td>
+<td style="text-align: left;">S4</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb086,
+  title  = {偏置量：子系统的非中心分量只由边界通量改变},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb086},
+  url    = {https://sdoygb.github.io/Zero/Zb086/}
+}</pre></div><div class="nav"><a href="../Zb085/">← Zb085</a><a href="../Zb087/">Zb087 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

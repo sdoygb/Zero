@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb123 · 六个断裂层的子类细分与存在性-强度分离</title>
+<meta name="description" content="六个断裂层的子类细分与存在性-强度分离">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb123 · 六个断裂层的子类细分与存在性-强度分离</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（核查篇）</td></tr><tr><th>前置</th><td>Zc036（图谱键级与桥判据）、Zc038（七格 Cut/Port）、Zc076（七类通道并集覆盖）</td></tr><tr><th>关联脚本</th><td><details><summary>7 项</summary><div>`../Zero261114/src/zc125_layers.py`、`../Zero261114/src/zc126_bondtype.py`、`../Zero261114/src/zc127_layer_intensity.py`、`../Zero261114/src/zc128_sub_intensity.py`、`../Zero261114/src/zc130_charge_cut.py`、`../Zero261114/src/zc131_edge_refine.py`、`../Zero261114/src/zc132_intensity.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>7 项</summary><div>`../Zero261114/data/casmi26/layers.json`、`../Zero261114/data/casmi26/bondtype.json`、`../Zero261114/data/casmi26/layer_intensity.json`、`../Zero261114/data/casmi26/sub_intensity.json`、`../Zero261114/data/casmi26/charge_cut.json`、`../Zero261114/data/casmi26/edge_refine.json`、`../Zero261114/data/casmi26/intensity_rank.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-03</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>六个断裂层（① 电荷/H、② 1/2/3-cut、③ 开环、④ 重排、⑤ 中性丢失、⑥ 级联强度）在 CASMI 2026 的 1,213 谱上逐子类测覆盖与强度覆盖。细分后：<strong>重排层的强度覆盖几乎全部来自 H 转移（12.0%），McLafferty/互变异构/逆 D-A 合计 &lt;2pp</strong>；<strong>五类中性丢失并列（6.2–9.7%）</strong>；<strong>1-cut 的卤素与 O-P 键全为零覆盖</strong>，删掉后 1-cut 命中率 7.00%→7.38%；<strong>C-P 的命中只在中性块上（43.75%），在电荷块上为 0.0%</strong>；<strong>存在性分 p_exist 与观测强度的 Spearman 只有 0.005–0.16</strong>，存在性不能替代强度。</p>
+<h2 id="一六层的子类覆盖">一、六层的子类覆盖</h2>
+<p><code>zc125_layers.py</code>（峰计数）与 <code>zc127_layer_intensity.py</code>（强度覆盖），1,213 谱：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">层</th>
+<th style="text-align: right;">峰计数覆盖</th>
+<th style="text-align: right;">强度覆盖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">中性丢失 5 类</td>
+<td style="text-align: right;">29.1%</td>
+<td style="text-align: right;">27.2%</td>
+</tr>
+<tr>
+<td style="text-align: left;">3-cut</td>
+<td style="text-align: right;">20.2%</td>
+<td style="text-align: right;">19.0%</td>
+</tr>
+<tr>
+<td style="text-align: left;">开环 2-cut</td>
+<td style="text-align: right;">16.9%</td>
+<td style="text-align: right;">15.9%</td>
+</tr>
+<tr>
+<td style="text-align: left;">2-cut</td>
+<td style="text-align: right;">15.1%</td>
+<td style="text-align: right;">14.1%</td>
+</tr>
+<tr>
+<td style="text-align: left;">重排四类</td>
+<td style="text-align: right;">9.2%</td>
+<td style="text-align: right;">12.1%</td>
+</tr>
+<tr>
+<td style="text-align: left;">1-cut</td>
+<td style="text-align: right;">5.6%</td>
+<td style="text-align: right;">5.1%</td>
+</tr>
+</tbody>
+</table>
+<p>强度覆盖普遍略低于计数覆盖，<strong>唯一的正差是重排层（+2.9pp）</strong>：重排产物是少而强的通道。</p>
+<h2 id="二子类细分">二、子类细分</h2>
+<p><code>zc128_sub_intensity.py</code> 把重排四类、断键三类、开环、五类丢失拆开（强度覆盖）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">子类</th>
+<th style="text-align: right;">强度覆盖</th>
+<th style="text-align: right;">碎片数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">3-cut</td>
+<td style="text-align: right;">19.0%</td>
+<td style="text-align: right;">56,327</td>
+</tr>
+<tr>
+<td style="text-align: left;">开环</td>
+<td style="text-align: right;">15.9%</td>
+<td style="text-align: right;">46,650</td>
+</tr>
+<tr>
+<td style="text-align: left;">2-cut</td>
+<td style="text-align: right;">14.1%</td>
+<td style="text-align: right;">39,657</td>
+</tr>
+<tr>
+<td style="text-align: left;">H 转移</td>
+<td style="text-align: right;">12.0%</td>
+<td style="text-align: right;">18,076</td>
+</tr>
+<tr>
+<td style="text-align: left;">H₂O 丢失</td>
+<td style="text-align: right;">9.7%</td>
+<td style="text-align: right;">23,486</td>
+</tr>
+<tr>
+<td style="text-align: left;">HCOOH 丢失</td>
+<td style="text-align: right;">8.6%</td>
+<td style="text-align: right;">22,539</td>
+</tr>
+<tr>
+<td style="text-align: left;">NH₃ 丢失</td>
+<td style="text-align: right;">8.5%</td>
+<td style="text-align: right;">23,486</td>
+</tr>
+<tr>
+<td style="text-align: left;">CO 丢失</td>
+<td style="text-align: right;">7.3%</td>
+<td style="text-align: right;">22,999</td>
+</tr>
+<tr>
+<td style="text-align: left;">CO₂ 丢失</td>
+<td style="text-align: right;">6.2%</td>
+<td style="text-align: right;">22,569</td>
+</tr>
+<tr>
+<td style="text-align: left;">1-cut</td>
+<td style="text-align: right;">5.1%</td>
+<td style="text-align: right;">14,583</td>
+</tr>
+<tr>
+<td style="text-align: left;">互变异构</td>
+<td style="text-align: right;">0.9%</td>
+<td style="text-align: right;">597</td>
+</tr>
+<tr>
+<td style="text-align: left;">McLafferty</td>
+<td style="text-align: right;">0.7%</td>
+<td style="text-align: right;">652</td>
+</tr>
+<tr>
+<td style="text-align: left;">逆 D-A</td>
+<td style="text-align: right;">0.2%</td>
+<td style="text-align: right;">47</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定 2.1.</strong> 重排四类里 H 转移贡献 12.0pp，其余三类合计 &lt;2pp：重排层 = H 转移层。</p>
+<p><strong>判定 2.2.</strong> 五类中性丢失的强度覆盖在 6.2–9.7% 同一量级：五类并列，无主通道。</p>
+<h2 id="三键型与电荷侧">三、键型与电荷侧</h2>
+<p><code>zc126_bondtype.py</code>（500 谱、8,052 个 1-cut）：C-C 4,033（7.5%）、C-O 1,742（6.5%）、C-N 1,233（7.5%）、C-S 216（5.1%）、C-Si 154（5.2%）、C-P 128（21.9%）；<strong>C-F 188、C-Cl 108、O-P 102 全为 0.0%</strong>。</p>
+<p><code>zc131_edge_refine.py</code> 删掉卤素/O-P 后：1-cut 候选 8,052→7,647，命中率 7.00%→7.38%（+0.38pp）。</p>
+<p><code>zc130_charge_cut.py</code> 的 ①×② 交叉：<strong>C-P 在中性块上命中 43.75%（64 个），在电荷块上 0.0%（64 个）</strong>；卤素与 O-P 两侧均 0.0%。</p>
+<p><strong>判定 3.1.</strong> 卤素与 O-P 不是 1-cut 通道，应从边集移出；P-O 走中性丢失。</p>
+<p><strong>判定 3.2.</strong> 电荷在位点不是对全部键型的正向筛：C-P 的命中只在中性块一侧，键型决定电荷落在哪一侧。</p>
+<h2 id="四存在性-强度分离">四、存在性-强度分离</h2>
+<p><code>zc132_intensity.py</code> 对每层已匹配的碎片，算 p_exist 与观测强度的 Spearman：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">层</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">Spearman</th>
+<th style="text-align: right;">p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">被截断层</td>
+<td style="text-align: right;">11,632</td>
+<td style="text-align: right;">0.158</td>
+<td style="text-align: right;">1e-66</td>
+</tr>
+<tr>
+<td style="text-align: left;">McLafferty</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">0.307</td>
+<td style="text-align: right;">0.004</td>
+</tr>
+<tr>
+<td style="text-align: left;">nloss</td>
+<td style="text-align: right;">27,158</td>
+<td style="text-align: right;">0.062</td>
+<td style="text-align: right;">1e-25</td>
+</tr>
+<tr>
+<td style="text-align: left;">开环</td>
+<td style="text-align: right;">23,700</td>
+<td style="text-align: right;">0.005</td>
+<td style="text-align: right;">0.46</td>
+</tr>
+<tr>
+<td style="text-align: left;">互变异构</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">0.038</td>
+<td style="text-align: right;">0.81</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定 4.1.</strong> p_exist 与强度的相关性在六层里都弱（0.005–0.16）：存在性分回答”在不在”，不回答”强不强”；⑥ 级联/强度层必须单独建，不能复用 ④ 的排序分。</p>
+<h2 id="五开放">五、开放</h2>
+<blockquote>
+<p><strong>开放（背靠 Zc036 定理 4.1）.</strong> ⑥ 的强度模型（层内速率→强度）未建；本篇只测了”存在性 ≠ 强度”，没有给出强度公式。</p>
+</blockquote>
+<blockquote>
+<p><strong>开放（背靠 Zc038 命题 4.1）.</strong> ② 的边集重构只做了删除卤素/O-P，排序（电荷侧偏好 + 键深 + PA 加权）未做。</p>
+</blockquote>
+<blockquote>
+<p><strong>范围.</strong> 1,213 谱为 CASMI 2026 公开测试集；键型为 500 谱（8,052 个 1-cut）；强度覆盖的分母为观测峰总强度。</p>
+</blockquote>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb123,
+  title  = {六个断裂层的子类细分与存在性-强度分离},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb123},
+  url    = {https://sdoygb.github.io/Zero/Zb123/}
+}</pre></div><div class="nav"><a href="../Zb122/">← Zb122</a><a href="../Zb124/">Zb124 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zd049 · 行级相身份与 $\mu^*$ 检验：第一批的剩余误差是输入</title>
+<meta name="description" content="行级相身份与 $\mu^*$ 检验：第一批的剩余误差是输入">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zd049 · 行级相身份与 $\mu^*$ 检验：第一批的剩余误差是输入</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（核查篇）</td></tr><tr><th>前置</th><td>Zd048（三类根源）、Zd046／047（端到端与 3DSC）、Zb072 §11（$T_c$）</td></tr><tr><th>关联脚本</th><td><details><summary>2 项</summary><div>`ZeroGPU/src/zd049_row_phase.py`、`ZeroGPU/src/zd052_lattice_phase.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>2 项</summary><div>`ZeroGPU/results/zd049_row_phase.json`、`ZeroGPU/results/zd052_lattice_phase.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-04</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zd048 把第一批（74 对）的差异拆成公式（AD vs ME）、相身份、<span class="math inline">\(\lambda\)</span> 输入三类，ME＋式级相身份把 <span class="math inline">\([0.5,2]\)</span> 从 <span class="math inline">\(0.500\)</span> 推到 <span class="math inline">\(0.607\)</span>。本篇做三层更严格的检验：</p>
+<ol type="1">
+<li><strong>行级相身份</strong>：3DSC 同一式有多行（不同空间群/晶格/<span class="math inline">\(T_c\)</span>）。按「JARVIS 的 spglib 空间群相等 ＋ <span class="math inline">\(V/N\)</span> 比在 <span class="math inline">\(0.85\)</span>–<span class="math inline">\(1.15\)</span>」选行，<span class="math inline">\(41/74\)</span> 有行级匹配；行级＋ME 的 <span class="math inline">\(28\)</span> 对：中位比 <span class="math inline">\(1.532\)</span>、<span class="math inline">\([0.5,2]\)</span> 占 <span class="math inline">\(0.538\)</span>。再按<strong>晶格级</strong>（spglib 标准胞三条长度 5% 容差）复核：<span class="math inline">\(29/74\)</span> 通过，ME <span class="math inline">\(18\)</span>，中位 <span class="math inline">\(1.919\)</span>、<span class="math inline">\([0.5,2]\)</span> <span class="math inline">\(0.500\)</span>。同相仍偏高的是 <span class="math inline">\(\mathrm{Cr_3Ir}\)</span>、<span class="math inline">\(\mathrm{BMo}\)</span>、<span class="math inline">\(\mathrm{RhV_3}\)</span>、<span class="math inline">\(\mathrm{AlOs}\)</span>；<span class="math inline">\(\mathrm{OTi}\)</span> 的 JARVIS 是立方 <span class="math inline">\(Pm\bar3m\)</span>（<span class="math inline">\(4.036\)</span>）、3DSC 是六方 <span class="math inline">\(P\bar62m\)</span>（<span class="math inline">\(2.882,5.019\)</span>）——V/atom 单判据的匹配是假匹配，按晶格排除。</li>
+<li><strong><span class="math inline">\(\mu^*\)</span> 与磁性／稳定性</strong>：<span class="math inline">\(\mu^*=0.08/0.10/0.12/0.15\)</span> 的 AD <span class="math inline">\([0.5,2]\)</span> 是 <span class="math inline">\(0.514/0.514/0.541/0.405\)</span>；<span class="math inline">\(\mathrm{Nb_3Sn}\)</span> 的 AD 从 <span class="math inline">\(8.4\)</span> 到 <span class="math inline">\(7.0\)</span>、<span class="math inline">\(\mathrm{B_2Mg}\)</span> 从 <span class="math inline">\(35.3\)</span> 到 <span class="math inline">\(18.5\)</span>。<span class="math inline">\(\mu^*\)</span> 调不出 <span class="math inline">\(3\)</span> 倍的强耦合差，也修不了假阳性。3DSC 匹配行的磁性全是 NM、<code>e_above_hull</code> 也都在 <span class="math inline">\(0\)</span>–<span class="math inline">\(0.021\)</span>；磁性态与热力学稳定度都不是解释。</li>
+</ol>
+<p><strong>一条判定</strong>：<strong>公式层（AD→ME）与身份层（spglib 空间群＋晶格）已经闭合；剩余 <span class="math inline">\([0.5,2]\)</span> 的 <span class="math inline">\(0.462\)</span>–<span class="math inline">\(0.393\)</span> 是输入层</strong>——JARVIS 的 <span class="math inline">\(\lambda/\alpha^2F\)</span> 与 3DSC 的实测 <span class="math inline">\(T_c\)</span> 在相身份对上时仍不一致。第一批的诚实数是 <span class="math inline">\(0.500\)</span>（晶格级）到 <span class="math inline">\(0.607\)</span>（式级），<strong>没到「准」；不扩批</strong>。下一步是输入校验/重算（DFPT 对实测相、化学计量、样品元数据），不是再换 <span class="math inline">\(T_c\)</span> 公式。</p>
+<hr />
+<h2 id="行级与晶格级相身份">§1 行级与晶格级相身份</h2>
+<p><strong>方法</strong>：3DSC 每行取 <code>spacegroup_2</code>、<code>cell_volume_2/nsites_2</code>、<code>tc</code>；JARVIS 结构用 spglib（symprec <span class="math inline">\(0.01\)</span>）取空间群、表值 <span class="math inline">\(V/N\)</span>。判据：空间群符号（去空格/下划线、小写）相等，且 <span class="math inline">\(0.85\le (V/N)_{\rm 3DSC}/(V/N)_{\rm JARVIS}\le1.15\)</span>。匹配行的 <span class="math inline">\(T_c\)</span> 取中位；无匹配行退回式级中位并标 <code>formula_median</code>。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">模式</th>
+<th style="text-align: right;">对数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>row_sg_v</code>（空间群＋体积）</td>
+<td style="text-align: right;"><span class="math inline">\(41\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>row_v_only</code>（只体积）</td>
+<td style="text-align: right;"><span class="math inline">\(14\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>formula_median</code>（无行）</td>
+<td style="text-align: right;"><span class="math inline">\(19\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>行级＋ME（<span class="math inline">\(n=28\)</span>，ME 覆盖 <span class="math inline">\(26\)</span>）</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">中位比</td>
+<td style="text-align: right;"><span class="math inline">\(1.532\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\([0.5,2]\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.538\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">同子集 AD 中位／<span class="math inline">\([0.5,2]\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.389\)</span>／<span class="math inline">\(0.462\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>行级后仍大的对</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">材料</th>
+<th style="text-align: right;"><span class="math inline">\(\lambda\)</span></th>
+<th style="text-align: right;">行级实测 (K)</th>
+<th style="text-align: right;">ME (K)</th>
+<th style="text-align: right;">比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{Cr_3Ir}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.53\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.26\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(18.61\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(72.7\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{BMo}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.52\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.25\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7.40\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(29.6\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{OTi}\)</span>（相不同）</td>
+<td style="text-align: right;"><span class="math inline">\(0.92\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.72\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(13.95\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(19.4\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{RhV_3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.47\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.19\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.61\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(19.0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{AlOs}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.55\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.39\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.64\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{MoNiP}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.35\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(15.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.77\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.05\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{CNb_2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.34\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.76\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.08\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{Sc}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.38\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.98\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.12\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（三条）.</strong></p>
+<ol type="1">
+<li><strong>同相的对</strong>：<span class="math inline">\(\mathrm{Cr_3Ir}\)</span>（<span class="math inline">\(Pm\bar3n\)</span>）、<span class="math inline">\(\mathrm{RhV_3}\)</span>（<span class="math inline">\(Pm\bar3n\)</span>）、<span class="math inline">\(\mathrm{BMo}\)</span>（<span class="math inline">\(I4_1/amd\)</span> 的标准胞）的 JARVIS 空间群与 3DSC 匹配行相同；它们不是「算错相」，是同一相上 <span class="math inline">\(\lambda\)</span> 与实测 <span class="math inline">\(T_c\)</span> 不一致。<span class="math inline">\(\mathrm{OTi}\)</span> 是 V/atom 单判据的假匹配：JARVIS 立方 <span class="math inline">\(Pm\bar3m\)</span>、3DSC 六方 <span class="math inline">\(P\bar62m\)</span>；晶格级把它排除。</li>
+<li><strong>行级比式级更差</strong>：式级中位把多行混在一起，<span class="math inline">\(\mathrm{BMo}\)</span> 的式级 <span class="math inline">\(0.50\)</span>、行级 <span class="math inline">\(0.25\)</span>；<span class="math inline">\(\mathrm{RhV_3}\)</span> 是 <span class="math inline">\(0.38\)</span>→<span class="math inline">\(0.19\)</span>。行级按同一空间群配对，<span class="math inline">\(0.607\)</span> 里有一部分是式级混合的「平滑」。</li>
+<li><strong>下偏的三条在行级仍低</strong>：<span class="math inline">\(\mathrm{MoNiP}\)</span>（<span class="math inline">\(\lambda=0.35\)</span>、实测 <span class="math inline">\(15.5\)</span>）、<span class="math inline">\(\mathrm{CNb_2}\)</span>（<span class="math inline">\(0.34\)</span>、<span class="math inline">\(9.1\)</span>）、<span class="math inline">\(\mathrm{Sc}\)</span>（<span class="math inline">\(0.38\)</span>、<span class="math inline">\(8.2\)</span>）——<span class="math inline">\(\lambda=0.35\)</span> 的声子超导给不出 <span class="math inline">\(15\ \mathrm K\)</span>，输入 <span class="math inline">\(\lambda\)</span> 与实测不相容。</li>
+</ol>
+<p><strong>晶格级复核（spglib 标准胞）.</strong> 取 <code>standardize_cell</code> 的常规胞，三条长度排序后 5% 容差、空间群相等：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">模式</th>
+<th style="text-align: right;">对数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>sg_lat</code>（空间群＋长度）</td>
+<td style="text-align: right;"><span class="math inline">\(29\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sg_only</code>（只空间群，长度差 <span class="math inline">\(&gt;5\%\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(12\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>formula_median</code>（无长度匹配行）</td>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>no_row</code>（无同式行）</td>
+<td style="text-align: right;"><span class="math inline">\(17\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>晶格级＋ME（<span class="math inline">\(n=18\)</span>）：中位比 <span class="math inline">\(1.919\)</span>、<span class="math inline">\([0.5,2]\)</span> <span class="math inline">\(0.500\)</span>；同子集 AD <span class="math inline">\(1.222\)</span>／<span class="math inline">\(0.500\)</span>。</p>
+<p><strong>读法（两条）.</strong></p>
+<ol type="1">
+<li><strong>V/atom 单判据有假匹配</strong>：<span class="math inline">\(\mathrm{OTi}\)</span> 的 JARVIS 立方 <span class="math inline">\(a=4.036\)</span> 与 3DSC 六方 <span class="math inline">\(2.882,5.019\)</span> 不是同一相；V/atom 窗口 <span class="math inline">\(0.85\)</span>–<span class="math inline">\(1.15\)</span> 把它放进 <code>row_v_only</code>，晶格级排除。</li>
+<li><strong>晶格级子集更严、准确率更低</strong>：<span class="math inline">\(29\)</span> 对里 ME <span class="math inline">\(18\)</span> 对，中位 <span class="math inline">\(1.919\)</span>、<span class="math inline">\([0.5,2]\)</span> <span class="math inline">\(0.500\)</span>；<span class="math inline">\(12\)</span> 条 <code>sg_only</code>（<span class="math inline">\(\mathrm{C_{1}Nb_{1}}\)</span>、<span class="math inline">\(\mathrm{Hf_{1}N_{1}}\)</span>、<span class="math inline">\(\mathrm{N_{1}Ti_{1}}\)</span> 等）按相不同计，不进入子集。三个口径的 <span class="math inline">\([0.5,2]\)</span>：晶格级 <span class="math inline">\(0.500\)</span>、V/atom 行级 <span class="math inline">\(0.538\)</span>、式级 <span class="math inline">\(0.607\)</span>。</li>
+</ol>
+<hr />
+<h2 id="mu-与磁性">§2 <span class="math inline">\(\mu^*\)</span> 与磁性</h2>
+<p><strong><span class="math inline">\(\mu^*\)</span> 网格（AD，<span class="math inline">\(r=1.17\)</span>）</strong>：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(\mu^*\)</span></th>
+<th style="text-align: right;">中位比</th>
+<th style="text-align: right;"><span class="math inline">\([0.5,2]\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\mathrm{Nb_3Sn}\)</span> (K)</th>
+<th style="text-align: right;"><span class="math inline">\(\mathrm{B_2Mg}\)</span> (K)</th>
+<th style="text-align: right;"><span class="math inline">\(\mathrm{NNb}\)</span> (K)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.08\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.293\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.514\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.40\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(35.26\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16.82\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.057\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.514\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7.97\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(30.02\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16.00\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.940\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.541\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7.58\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(25.13\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(15.23\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.15\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.651\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.405\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7.02\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(18.53\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(14.15\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（两条）.</strong></p>
+<ol type="1">
+<li><strong><span class="math inline">\(\mu^*\)</span> 是 10–20% 的旋钮</strong>：<span class="math inline">\(\mathrm{Nb_3Sn}\)</span> 从 <span class="math inline">\(8.4\)</span> 到 <span class="math inline">\(7.0\)</span>、<span class="math inline">\(\mathrm{B_2Mg}\)</span> 从 <span class="math inline">\(35.3\)</span> 到 <span class="math inline">\(18.5\)</span>；<span class="math inline">\([0.5,2]\)</span> 最多到 <span class="math inline">\(0.541\)</span>。强耦合的 <span class="math inline">\(3\)</span> 倍差是 ME 的项，不是 <span class="math inline">\(\mu^*\)</span>。</li>
+<li><strong>没有单一 <span class="math inline">\(\mu^*\)</span> 同时修好两端</strong>：降 <span class="math inline">\(\mu^*\)</span> 帮强耦合、帮不了假阳性；升 <span class="math inline">\(\mu^*\)</span> 压 <span class="math inline">\(\mathrm{B_2Mg}\)</span> 又压坏 <span class="math inline">\(\mathrm{Nb_3Sn}\)</span>。<span class="math inline">\(\mu^*\)</span> 不是这批差异的闭合参数。</li>
+</ol>
+<p><strong>磁性</strong>：3DSC 匹配行的 <code>magnetic_type_2</code> 对 <span class="math inline">\(\mathrm{AlOs}\)</span>、<span class="math inline">\(\mathrm{BMo}\)</span>、<span class="math inline">\(\mathrm{Cr_3Ir}\)</span>、<span class="math inline">\(\mathrm{OTi}\)</span>、<span class="math inline">\(\mathrm{RhV_3}\)</span>、<span class="math inline">\(\mathrm{Nb_3Os}\)</span> 全是 NM；JARVIS 的声子计算也是非磁。<strong>磁性态不是这些假阳性的解释</strong>。</p>
+<p><strong>热力学稳定性</strong>：3DSC 匹配行的 <code>e_above_hull</code> 对 <span class="math inline">\(\mathrm{AlOs}\)</span> 是 <span class="math inline">\(0.021\)</span>、<span class="math inline">\(\mathrm{Cr_3Ir}\)</span> 是 <span class="math inline">\(0.018\)</span>、<span class="math inline">\(\mathrm{RhV_3}\)</span>／<span class="math inline">\(\mathrm{OTi}\)</span>／<span class="math inline">\(\mathrm{BMo}\)</span>／<span class="math inline">\(\mathrm{MoNiP}\)</span> 是 <span class="math inline">\(0\)</span>；<span class="math inline">\(\mathrm{B_2Mg}\)</span>／<span class="math inline">\(\mathrm{Nb_3Sn}\)</span> 也是 <span class="math inline">\(0\)</span>。稳定度不分假阳性与好对——它不是这批差异的独立判据。</p>
+<hr />
+<h2 id="判定">§3 判定</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">问题</th>
+<th style="text-align: left;">答案</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">相身份能修假阳性吗？</td>
+<td style="text-align: left;">同相确认后 <span class="math inline">\(\mathrm{Cr_3Ir}\)</span>／<span class="math inline">\(\mathrm{BMo}\)</span>／<span class="math inline">\(\mathrm{RhV_3}\)</span>／<span class="math inline">\(\mathrm{AlOs}\)</span> 仍偏高；<span class="math inline">\(\mathrm{OTi}\)</span> 是 V/atom 假匹配，晶格级排除</td>
+<td style="text-align: left;">判定</td>
+</tr>
+<tr>
+<td style="text-align: left;">相身份＋ME 的 <span class="math inline">\([0.5,2]\)</span>？</td>
+<td style="text-align: left;">晶格级 <span class="math inline">\(0.500\)</span>／V/atom <span class="math inline">\(0.538\)</span>／式级 <span class="math inline">\(0.607\)</span></td>
+<td style="text-align: left;">数值</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mu^*\)</span> 能闭合吗？</td>
+<td style="text-align: left;"><span class="math inline">\([0.5,2]\)</span> 最多 <span class="math inline">\(0.541\)</span>；强耦合差 <span class="math inline">\(3\)</span> 倍不归 <span class="math inline">\(\mu^*\)</span></td>
+<td style="text-align: left;">数值</td>
+</tr>
+<tr>
+<td style="text-align: left;">磁性态能解释吗？</td>
+<td style="text-align: left;">匹配行全 NM；不能</td>
+<td style="text-align: left;">数据</td>
+</tr>
+<tr>
+<td style="text-align: left;">第一批「准」了吗？</td>
+<td style="text-align: left;">没到；<span class="math inline">\(0.500\)</span>–<span class="math inline">\(0.607\)</span></td>
+<td style="text-align: left;">判定</td>
+</tr>
+<tr>
+<td style="text-align: left;">下一步？</td>
+<td style="text-align: left;">输入校验/重算：DFPT 对实测相、化学计量、样品元数据；不换 <span class="math inline">\(T_c\)</span> 公式</td>
+<td style="text-align: left;">判定</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定</strong>：差异的理论根源在<strong>公式层（AD→ME）</strong>与<strong>身份层（式级→行级 spglib＋晶格）</strong>已经闭合；两层闭合后，剩下的 <span class="math inline">\(0.462\)</span>–<span class="math inline">\(0.393\)</span> 是<strong>输入层</strong>——JARVIS 的 <span class="math inline">\(\lambda/\alpha^2F\)</span> 与 3DSC 的实测 <span class="math inline">\(T_c\)</span> 在同一空间群上仍不一致。第一批的诚实数是 <span class="math inline">\(0.500\)</span>（晶格级）／<span class="math inline">\(0.607\)</span>（式级），<strong>没到「准」；其他批次不扩</strong>。下一轮的工作是输入校验/重算，不是再找一个 <span class="math inline">\(T_c\)</span> 公式。</p>
+<hr />
+<h2 id="边界">§4 边界</h2>
+<ol type="1">
+<li><strong>3DSC 行级匹配的符号归一</strong>：去空格/下划线；<span class="math inline">\(\mathrm{Al}\)</span>、<span class="math inline">\(\mathrm{BZr}\)</span>、<span class="math inline">\(\mathrm{Ta}\)</span> 的式级「mismatch」是符号/多形体造成，行级用空间群＋体积已减少但不能全消。</li>
+<li><strong><span class="math inline">\(V/N\)</span> 比 <span class="math inline">\(0.85\)</span>–<span class="math inline">\(1.15\)</span></strong>：宽到能容多形体，窄到能排大晶格错配；换窗口会动 <span class="math inline">\(41/14/19\)</span> 的分配。<strong>晶格级</strong>用标准胞长度 5% 容差：它把 <span class="math inline">\(\mathrm{OTi}\)</span> 判为相不同，把 <span class="math inline">\(12\)</span> 条 <code>sg_only</code> 排除；容差换 3%／10% 会动 <span class="math inline">\(29/12/16/17\)</span> 的分配。</li>
+<li><strong>行级实测 <span class="math inline">\(T_c\)</span> 取中位</strong>：同一式匹配行多条时取中位；单条时就是该行值。</li>
+<li><strong><span class="math inline">\(17\)</span> 对无同式行、<span class="math inline">\(16\)</span> 对无长度匹配行</strong>：退回式级中位并标 <code>formula_median</code>；这一部分不是行级或晶格级结论。</li>
+<li><strong>ME 覆盖</strong>：V/atom 行级 <span class="math inline">\(26/28\)</span>；晶格级 <span class="math inline">\(18/29\)</span>。<code>moments_mismatch</code> 的对没有 ME；它们的 AD 比不作公式证据。</li>
+<li><strong><span class="math inline">\(\mu^*\)</span> 网格是 AD</strong>：ME 的 <span class="math inline">\(\mu^*\)</span> 只有 <span class="math inline">\(0.10\)</span>；<span class="math inline">\(\mu^*\)</span> 的 ME 扫描是另一件事，本篇只用 AD 说明「<span class="math inline">\(\mu^*\)</span> 不是 <span class="math inline">\(3\)</span> 倍差的来源」。</li>
+</ol>
+<hr />
+<h2 id="复跑">复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zd049_row_phase.py</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zd052_lattice_phase.py</span></code></pre></div>
+<p><strong>核对数</strong>：<span class="math inline">\(41/14/19\)</span>（V/atom 行级）；晶格级 <span class="math inline">\(29/12/16/17\)</span>；晶格级＋ME <span class="math inline">\(n=18\)</span>、中位 <span class="math inline">\(1.919\)</span>、<span class="math inline">\([0.5,2]\)</span> <span class="math inline">\(0.500\)</span>；V/atom 行级＋ME <span class="math inline">\(n=28\)</span>、中位 <span class="math inline">\(1.532\)</span>、<span class="math inline">\([0.5,2]\)</span> <span class="math inline">\(0.538\)</span>；<span class="math inline">\(\mu^*\)</span> 网格 <span class="math inline">\(0.514/0.514/0.541/0.405\)</span>；<span class="math inline">\(\mathrm{Nb_3Sn}\)</span> AD <span class="math inline">\(8.4\)</span>→<span class="math inline">\(7.0\)</span>；<span class="math inline">\(\mathrm{B_2Mg}\)</span> <span class="math inline">\(35.3\)</span>→<span class="math inline">\(18.5\)</span>。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">§1 表</td>
+<td style="text-align: left;">行级与晶格级模式、比值</td>
+<td style="text-align: left;">数据</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§1 表</td>
+<td style="text-align: left;">行级后仍大的对；<span class="math inline">\(\mathrm{OTi}\)</span> 为 V/atom 假匹配</td>
+<td style="text-align: left;">数据</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§2 表</td>
+<td style="text-align: left;"><span class="math inline">\(\mu^*\)</span> 网格</td>
+<td style="text-align: left;">数值（AD）</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§2 磁性</td>
+<td style="text-align: left;">匹配行 NM</td>
+<td style="text-align: left;">数据</td>
+<td style="text-align: left;">3DSC</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3 表</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§1–§2、Zd048</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4 边界</td>
+<td style="text-align: left;">六条</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zd049,
+  title  = {行级相身份与 $\mu^*$ 检验：第一批的剩余误差是输入},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zd049},
+  url    = {https://sdoygb.github.io/Zero/Zd049/}
+}</pre></div><div class="nav"><a href="../Zd048/">← Zd048</a><a href="../Zd050/">Zd050 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

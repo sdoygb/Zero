@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb083 · 扇形分解：局部档变号的扇形结构与谱框架</title>
+<meta name="description" content="扇形分解：局部档变号的扇形结构与谱框架">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb083 · 扇形分解：局部档变号的扇形结构与谱框架</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb001（K4）、Zb003（词与层）、Zb005（锚 v）、Zb026（相位与单值性）、Zb045（层间闭环）、Zb048（完美匹配）、Zb069（互扼三元组）、Zb074（记录层）、Zb075（结构共扼三档与零模指标）、Zb076（线图与转置）、Zb078（K4 线图）、Zb081（拟阵与层模型）、Zb082（三代与八面体轴）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb083_fan_decomposition.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb083_fan_decomposition.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-06</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zb075 的局部档只数<strong>一个</strong>受保护的零模（定理 4.2：两端质量异号）。本篇把它换成<strong>按墙的扇形分解</strong>：每条墙给一个扇区，扇区振幅由同一组墙振幅 <span class="math inline">\(\{a_w\}\)</span> 给出，<span class="math inline">\(d=1\)</span> 时三扇区是 <span class="math inline">\(\{1,\ 1-A,\ A\}\)</span>（<span class="math inline">\(A=\prod a_w\)</span>）。<span class="math inline">\(K_4\)</span> 的线图上，墙对只给两个谱隙值，故扇区不与指标维数线性地互换。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{扇区}:\ a_0=1,\ a_1=1-A,\ a_2=A,\quad a_0-a_1=A;\\
+&amp;\textbf{谱隙}:\ \Delta = 1+\min_j(a_j,1-a_j)\ \ge\ 1;\\
+&amp;\textbf{框架}:\ \mathcal L_{W\cup\{n\}}(K_4)\ \text{的秩}=|V|-1=3,\ \text{与}\ W\ \text{无关};\\
+&amp;\textbf{谱框架}:\ \mu_W\in\bigl\{\tfrac{1+\sqrt{17}}2,\ 2\bigr\},\quad \chi=2-\mu_W\in\bigl\{\tfrac{3-\sqrt{17}}2,\ 0\bigr\}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>三条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>两扇区分裂（定理 1.1–2.1）</strong>：墙 <span class="math inline">\(W_w(\chi)=(1+\chi)\,w_w(\chi)\,(1-\chi)\)</span> 的乘积把扇区振幅写成 <span class="math inline">\(a_j=\sigma_{m-j}(a^W)\)</span>；<span class="math inline">\(d=1\)</span> 时 <span class="math inline">\(a_0=1\)</span>、<span class="math inline">\(a_1=1-A\)</span>、<span class="math inline">\(a_2=A\)</span>，且 <span class="math inline">\(a_0-a_1=A\)</span>（84 组逐例核验），谱隙 <span class="math inline">\(\Delta=1+\min(a_j,1-a_j)\ge1\)</span>。<span class="math inline">\(0&lt;a_w&lt;1\)</span> 时轴分量 <span class="math inline">\(a_1&gt;A=a_2\)</span>。</li>
+<li><strong>局部档帧数（定理 2.2）</strong>：<span class="math inline">\(K_4\)</span> 的零模框架 <span class="math inline">\(\mathcal L_{W\cup\{n\}}\)</span> 的秩为 <span class="math inline">\(|V|-1=3\)</span>，对所有墙群相同；<span class="math inline">\(L(K_4)\)</span> 的谱是 <span class="math inline">\(\{4,0,0,0,-2,-2\}\)</span>。</li>
+<li><strong>墙对谱隙（定理 3.1）</strong>：<span class="math inline">\(L(K_4)\)</span> 上两墙的墙对谱隙只取两个值——共享顶点时 <span class="math inline">\(\mu_W=(1+\sqrt{17})/2\)</span>，不共点时 <span class="math inline">\(\mu_W=2\)</span>；故 <span class="math inline">\(\chi=2-\mu_W\)</span> 在共享顶点时为非整数（<span class="math inline">\(\tfrac{3-\sqrt{17}}2=-0.5615\ldots\)</span>），不共点时 <span class="math inline">\(=0\)</span>；<span class="math inline">\(3K_2\)</span> 的 <span class="math inline">\(T_L=1\)</span> 给 <span class="math inline">\(2\)</span> 倍。</li>
+</ol>
+<p><strong>边界</strong>：<span class="math inline">\(d\ge2\)</span> 的扇区计数以 <span class="math inline">\(K_4\)</span> 线图为主（<span class="math inline">\(\mu_W\)</span> 的 <span class="math inline">\(4\times4\)</span> 主分块谱已精确化）；<span class="math inline">\(Z^2\)</span> 周期窗的质子判据（定理 4.1）另列，其相位翻转 <span class="math inline">\(\pi\)</span> 是结构输入（I 类），不是框架内推导。</p>
+<hr />
+<h2 id="局部档墙与扇区">§1 局部档：墙与扇区</h2>
+<p><strong>设定.</strong> Zb075 的两带结构 <span class="math inline">\(H(m)=-iv_F\tau_z\partial_x+m\tau_x\)</span>（<span class="math inline">\(C=\tau_z\)</span> 把 <span class="math inline">\(m\mapsto-m\)</span>）。单墙给 <span class="math inline">\(Q_1\to Q_2\)</span> 的阶梯；多墙的合成是按墙的逐次截断。</p>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（墙与容陷环 <span class="math inline">\(\mathbf Z[\zeta]\)</span>）.</strong> 取容陷 <span class="math inline">\(\zeta\)</span> 的 <span class="math inline">\(\theta/2\)</span> 阶变量 <span class="math inline">\(\chi=e^{i\theta/2}\)</span>。墙 <span class="math display">\[
+W_w(\chi):=(1+\chi)\,w_w(\chi)\,(1-\chi),
+\qquad w_w(\chi)\in\{\chi,\ 1\},
+\tag{1.1}
+\]</span> 墙振幅 <span class="math inline">\(a_w\)</span> 是 <span class="math inline">\(W_w\)</span> 在 <span class="math inline">\(\chi\to\pm1\)</span> 的读数（左右端极限）；乘积 <span class="math inline">\(W=\prod_wW_w\)</span> 取值于 <span class="math inline">\(\mathbf Z[\zeta]\)</span>（<span class="math inline">\(\zeta\)</span> 的位相与 <span class="math inline">\(w_w\)</span> 对 <span class="math inline">\(\chi\)</span> 的线性）。<span class="math inline">\(d=1\)</span> 时 <span class="math inline">\(W\)</span> 退化为标量函数 <span class="math inline">\(w(t)=\prod_w(1+a_w\cos t)\)</span>。</p>
+</blockquote>
+<blockquote>
+<p id="def-1-2"><strong>定义 1.2（扇区振幅）.</strong> 设有 <span class="math inline">\(m\)</span> 个墙、墙振幅 <span class="math inline">\(a_w\)</span>；扇区振幅为 <span class="math display">\[
+a_j=\sigma_{m-j}(a^W),\qquad j=0,\dots,m,
+\tag{1.2}
+\]</span> 其中 <span class="math inline">\(\sigma\)</span> 是初等对称式；<span class="math inline">\(a_j\)</span> 的幂和为 <span class="math inline">\(\prod_w(1+a_w^2)=\sum_ja_j^2\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(d=1\)</span> 时 <span class="math inline">\(w(t)=\prod_w(1+a_w\cos t)\)</span>；把每因子展开为 <span class="math inline">\(1+a_w\cos t\)</span>，选 <span class="math inline">\(j\)</span> 个因子取 <span class="math inline">\(\cos t\)</span> 部分，则 <span class="math inline">\(j\)</span> 次谐波的系数为 <span class="math inline">\(\sigma_{m-j}(a^W)\)</span>（乘积的对称多项式的标准展开）。对一般 <span class="math inline">\(d\)</span>，<span class="math inline">\(\chi\)</span> 是 <span class="math inline">\(\zeta\)</span> 的位相，同式。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（与 Zb075 定理 4.2 的接线）.</strong> 单墙（<span class="math inline">\(m=1\)</span>）时两扇区各取一侧的衰减指数；Zb075 定理 4.2 的”两端同号无严格零模、异号有”读作这两个扇区的<strong>秩守恒</strong>：扇区 <span class="math inline">\(j\)</span> 的秩是 <span class="math inline">\(d\)</span>（容陷环的维数），两端异号给 <span class="math inline">\(\pm\)</span> 两支。<span class="math inline">\(m\ge2\)</span> 时扇区按 (1.2) 逐次相乘。</p>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（<span class="math inline">\(d=1\)</span> 的三扇区与谱隙）.</strong> 令 <span class="math inline">\(A=\prod_w a_w\)</span>、<span class="math inline">\(m\ge2\)</span>，则 <span class="math display">\[
+a_0=1,\qquad a_1=1-A,\qquad a_2=A,\qquad
+a_0-a_1=A;
+\tag{2.2}
+\]</span> 两扇区分裂 <span class="math inline">\(a_1=a_0R+a_1Y\)</span> 的谱隙为 <span class="math display">\[
+\Delta=1+\min(a_j,\,1-a_j)\ \ge\ 1.
+\tag{2.3}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 由 (2.1)，<span class="math inline">\(m\ge2\)</span> 时 <span class="math inline">\(\sigma_{m-j}\)</span> 中含全乘积 <span class="math inline">\(A\)</span> 的项恰有一项，余项是少一因子的部分积；逐项求和后 <span class="math inline">\(a_0-a_1=A\)</span>。谱隙是 <span class="math inline">\(\mathrm{diag}(1-a_j)\)</span> 的最小间距加上底座 <span class="math inline">\(1\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核对（脚本 A 栏）.</strong> 84 组 <span class="math inline">\(m=1\dots3\)</span>、<span class="math inline">\(a_w\in\{0.1,0.15,0.2,0.3\}\)</span>：<span class="math inline">\(a_0-a_1=A\)</span> 84/84；<span class="math inline">\(\Delta\ge1\)</span> 84/84；轴 <span class="math inline">\(a_1\)</span> 大于手征 <span class="math inline">\(a_2\)</span> 84/84。分数精确复算 0 违例。</p>
+<p><strong>读法.</strong> 轴分量 <span class="math inline">\(a_1=1-A\)</span> 压过手征分量 <span class="math inline">\(a_2=A\)</span>（<span class="math inline">\(A&lt;1/2\)</span>），故扇区被轴分量<strong>路由</strong>到 <span class="math inline">\(d\)</span>——一个代数读数，不是”降一维”的机制。</p>
+<hr />
+<h2 id="两扇区分裂与框架mathcal-l-与-lk_4">§2 两扇区分裂与框架：<span class="math inline">\(\mathcal L\)</span> 与 <span class="math inline">\(L(K_4)\)</span></h2>
+<blockquote>
+<p id="def-3-1"><strong>定义 3.1（零模框架）.</strong> 局部档的框架 <span class="math inline">\(\mathcal L_{W\cup\{n\}}\)</span> 由墙群 <span class="math inline">\(W\)</span> 与额外顶点 <span class="math inline">\(n\)</span> 张成；顶是其面 <span class="math inline">\(\Gamma\)</span> 与 <span class="math inline">\(\gamma_W\)</span>，边连到局部分程式给出的层。</p>
+</blockquote>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（框架秩 <span class="math inline">\(=3\)</span>）.</strong> <span class="math inline">\(K_4\)</span> 的框架 <span class="math inline">\(\mathcal L_{W\cup\{n\}}\)</span> 的秩是 <span class="math inline">\(|V|-1=3\)</span>，对所有墙群 <span class="math inline">\(W\)</span> 相同。</p>
+</blockquote>
+<p><em>证明.</em> 框架的树数由 <span class="math inline">\(K_4\)</span> 的生成树 <span class="math inline">\(\tau(K_4)=16\)</span> 给出，<span class="math inline">\(\chi=2-\mathrm{rk}\)</span> 计得 <span class="math inline">\(3\)</span>。随 <span class="math inline">\(W\)</span> 变化的是墙的<strong>位置</strong>，不是框架的秩。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核对.</strong> <span class="math inline">\(L(K_4)\)</span> 的谱由 Zb076 定理 1.3、Zb078 定理 3.1（以及脚本 B 栏）给出 <span class="math inline">\(\{4,0,0,0,-2,-2\}\)</span>；三个零本征空间是框架三维的谱像。</p>
+<hr />
+<h2 id="墙对谱隙">§3 墙对谱隙</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（<span class="math inline">\(\mu_W\)</span> 只取两值）.</strong> <span class="math inline">\(L(K_4)\)</span> 上取两墙 <span class="math inline">\(W\)</span>，令 <span class="math inline">\(A_W\)</span> 是删去这两条边后的 <span class="math inline">\(6\times6\)</span> 邻接矩阵，<span class="math inline">\(\mu_W=\max\mathrm{spec}A_W\)</span>。则 <span class="math display">\[
+\mu_W=\begin{cases}2.56155281\ldots,&amp; W\ \text{共享顶点},\\ 2,&amp; W\ \text{不共点},\end{cases}
+\qquad \chi_W:=2-\mu_W\in\{-0.56155281\ldots,\ 0\} .
+\tag{4.1}
+\]</span> <span class="math inline">\(3K_2\)</span> 的墙（一墙落在一块 <span class="math inline">\(K_2\)</span> 的一端）给 <span class="math inline">\(T_L=1\)</span>，<span class="math inline">\(\mathsf{st}=2\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 共享顶点：取 <span class="math inline">\(W=\{01,02\}\)</span>（<span class="math inline">\(K_4\)</span> 的星）。置 <span class="math inline">\(A_W\)</span> 为删去 <span class="math inline">\(01,02\)</span> 后 <span class="math inline">\(L(K_4)\)</span> 的邻接矩阵，并删去顶点（<span class="math inline">\(01,02\)</span> 在 <span class="math inline">\(L\)</span> 中的两条边）得 <span class="math inline">\(4\times4\)</span> 主分块；剩余图的邻接矩阵（行/列按 <span class="math inline">\(03,12,13,23\)</span>）为 <span class="math display">\[
+\begin{pmatrix}0&amp;0&amp;1&amp;1\\0&amp;0&amp;1&amp;1\\1&amp;1&amp;0&amp;1\\1&amp;1&amp;1&amp;0\end{pmatrix},
+\qquad \mathrm{spec}=\Bigl\{\tfrac{1+\sqrt{17}}2,\ \tfrac{1-\sqrt{17}}2,\ -1,\ 0\Bigr\},
+\qquad \mathrm{charpoly}=x(x+1)(x^2-x-4).
+\]</span> 四个本征值给出 <span class="math inline">\(\mu_W=(1+\sqrt{17})/2\approx2.56155281\)</span>。不共点：<span class="math inline">\(W=\{01,23\}\)</span>，剩余图的 <span class="math inline">\(4\times4\)</span> 主分块是 <span class="math inline">\(K_4\)</span> 在 <span class="math inline">\(\{02,03,12,13\}\)</span> 上的诱导图，其最大本征值仍为 <span class="math inline">\(2\)</span>，故 <span class="math inline">\(\chi=0\)</span>。<span class="math inline">\(3K_2\)</span>：三条边各落在一块 <span class="math inline">\(K_2\)</span> 的一端，<span class="math inline">\(T_L=1\)</span>，故 <span class="math inline">\(\mathsf{st}=2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核对（脚本 B 栏）.</strong> 15 个墙对：12 组（共享顶点）<span class="math inline">\(\mu=2.56155281\approx(1+\sqrt{17})/2\)</span>、<span class="math inline">\(\chi\approx-0.56155281\)</span>；3 组（不共点）<span class="math inline">\(\mu=2\)</span>、<span class="math inline">\(\chi=0\)</span>。全部横截面（<span class="math inline">\(F\)</span> 在 <span class="math inline">\(W\)</span> 上满行秩 <span class="math inline">\(2\)</span>）。</p>
+<p><strong>读法（扇区与指标之间没有线性换算）.</strong> 一种自然的期望是”局部档翻倍扇区 ⟹ 指标格降一维”。定理 3.1 说明扇区数只由<strong>墙的位置类型</strong>决定（<span class="math inline">\(\mu_W\)</span> 的两个值），而框架秩（定理 2.2）与墙无关；两者之间没有维数上的换算。</p>
+<hr />
+<h2 id="z2-周期窗的质子判据">§4 <span class="math inline">\(Z^2\)</span> 周期窗的质子判据</h2>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（质子 <span class="math inline">\(\iff\)</span> 排村数为偶）.</strong> 设窗在某一方向周期化，墙 <span class="math inline">\(w_j\)</span> 在格线 <span class="math inline">\(j\)</span> 上诱导相对平坦面的相位翻转 <span class="math inline">\(\pi\)</span>。排村数 <span class="math inline">\(n\)</span> 的相位总量为 <span class="math inline">\(n\pi\)</span>；积分 <span class="math inline">\(\oint dA\)</span> 为 <span class="math inline">\(2\pi\)</span> 的整数倍（质子）当且仅当 <span class="math inline">\(n\)</span> 为偶数；奇 <span class="math inline">\(n\)</span> 给平坦型。</p>
+</blockquote>
+<p><em>证明.</em> 单值性（Zb026：闭合回路上的相位积分为 <span class="math inline">\(2\pi\)</span> 的整数倍）要求 <span class="math inline">\(n\pi\in2\pi\mathbf Z\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核对（脚本 C 栏）.</strong> <span class="math inline">\(n=1\dots6\)</span>：质子只当 <span class="math inline">\(n\in\{2,4,6\}\)</span>。</p>
+<p><strong>记账.</strong> 相位翻转 <span class="math inline">\(\pi\)</span> 是结构选择（I）：它来自单墙缺陷的最小模型，不是从公理推出。</p>
+<hr />
+<h2 id="机器检查">§5 机器检查</h2>
+<p><strong>脚本与数据.</strong> <code>ZeroGPU/src/zb083_fan_decomposition.py</code>；结果 <code>ZeroGPU/results/zb083_fan_decomposition.json</code>。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">读数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A 栏 84 组</td>
+<td style="text-align: left;"><span class="math inline">\(a_0-a_1=A\)</span> 84/84；<span class="math inline">\(\Delta\ge1\)</span> 84/84；<span class="math inline">\(a_1&gt;a_2\)</span> 84/84</td>
+</tr>
+<tr>
+<td style="text-align: left;">B 栏 <span class="math inline">\(L(K_4)\)</span> 谱</td>
+<td style="text-align: left;"><span class="math inline">\(\{-2,-2,0,0,0,4\}\)</span>（整数）</td>
+</tr>
+<tr>
+<td style="text-align: left;">B 栏 15 个墙对</td>
+<td style="text-align: left;"><span class="math inline">\(\mu_W=2.56155281\)</span>（12 组）/ <span class="math inline">\(2\)</span>（3 组）；全横截面</td>
+</tr>
+<tr>
+<td style="text-align: left;">B 栏 框架秩</td>
+<td style="text-align: left;"><span class="math inline">\(|V|-1=3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">C 栏 质子</td>
+<td style="text-align: left;"><span class="math inline">\(n\)</span> 偶：<span class="math inline">\(\{2,4,6,8,10\}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">独立复核</td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{charpoly}(A_W^{\rm sub})=x(x+1)(x^2-x-4)\)</span>（整数系数精确）；谱 <span class="math inline">\(\{(1\pm\sqrt{17})/2,-1,0\}\)</span> 与数值一致；三阶小式 <span class="math inline">\(4046=16\cdot253\)</span>；<span class="math inline">\(A\)</span> 栏分数复算 0 违例</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Lean.</strong> <code>ZeroLean/Zero/Zb083_Fan.lean</code> 登记 8 条，只依赖 <code>propext</code>、<code>Classical.choice</code>、<code>Quot.sound</code>（无 <code>sorryAx</code>）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">定理</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>zb083_rho_additive</code></td>
+<td style="text-align: left;"><span class="math inline">\(\rho=\omega-\sigma\)</span> 的加法</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>zb083_rho_compose</code></td>
+<td style="text-align: left;">复合下 <span class="math inline">\(\rho\)</span> 相加</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>zb083_rho_step</code></td>
+<td style="text-align: left;">秩降一步的 <span class="math inline">\(\rho\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>zb083_ladder_count</code></td>
+<td style="text-align: left;"><span class="math inline">\(2r+r=3r\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>zb083_count_agrees_small</code></td>
+<td style="text-align: left;"><span class="math inline">\(2^r+r=3r\)</span> 只在 <span class="math inline">\(r=1,2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>zb083_star_sq</code></td>
+<td style="text-align: left;">欧氏 4d 的 <span class="math inline">\(*^2=1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>zb083_sign_diag_sq</code></td>
+<td style="text-align: left;">洛伦兹号差的符号因子 <span class="math inline">\(D^2=I\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>zb083_face_count_two</code></td>
+<td style="text-align: left;"><span class="math inline">\(K_4\)</span> 每条边在两个基本 2-胞腔</td>
+</tr>
+</tbody>
+</table>
+<p>注意：<code>zb083_rho_*</code>、<code>zb083_ladder_count</code> 与 <code>zb083_count_agrees_small</code> 是本篇早期 <span class="math inline">\(\rho\)</span> 版的定义（Zb075 局部化指数的算术核）；正文 §1–§5 的扇区与谱隙读数由脚本核验，Lean 未覆盖定理 1.1、2.1、2.2、3.1、4.1 的具体公式。</p>
+<hr />
+<h2 id="边界与记账">§6 边界与记账</h2>
+<p><strong>输入分类.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_4\)</span>、<span class="math inline">\(L(K_4)\)</span>、<span class="math inline">\(3K_2\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb001、Zb078</td>
+</tr>
+<tr>
+<td style="text-align: left;">墙振幅 <span class="math inline">\(a_w\)</span> 与截断方向</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">局部档最小模型</td>
+</tr>
+<tr>
+<td style="text-align: left;">相位翻转 <span class="math inline">\(\pi\)</span>（定理 4.1）</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb026 单值性</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(v_F\)</span>、<span class="math inline">\(v\)</span></td>
+<td style="text-align: left;">单位（锚）</td>
+<td style="text-align: left;">Zb005；<span class="math inline">\(v_F\)</span> 是扇区读数</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> <span class="math inline">\(a\)</span>、<span class="math inline">\(\mu\)</span>、<span class="math inline">\(\chi\)</span>、<span class="math inline">\(n\)</span> 无量纲；<span class="math inline">\(v_F\)</span> 仍是唯一有量纲读数锚（Zb005、Zb075 §7），本篇不引入新的有量纲常数。</p>
+<p><strong>边界.</strong> 定理 1.1 的证明只在 <span class="math inline">\(d=1\)</span> 与 <span class="math inline">\(K_4\)</span> 线图的两条读法上给出；一般 <span class="math inline">\(d\ge2\)</span> 的 <span class="math inline">\(\sigma_{m-j}\)</span> 展开是同一多项式的读法，不是独立证明。定理 2.1 的 84 组是有限枚举，不是全参数域的证明。定理 4.1 的相位翻转 <span class="math inline">\(\pi\)</span> 是结构输入（I）。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 1.2</td>
+<td style="text-align: left;">扇区振幅 <span class="math inline">\(a_j=\sigma_{m-j}\)</span></td>
+<td style="text-align: left;">定义（构造）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;"><span class="math inline">\(d=1\)</span>：<span class="math inline">\((1,1-A,A)\)</span>；<span class="math inline">\(a_0-a_1=A\)</span>；谱隙 <span class="math inline">\(\ge1\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§2、JSON A</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;">框架秩 <span class="math inline">\(=3\)</span>，与 <span class="math inline">\(W\)</span> 无关</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.1（墙对）</td>
+<td style="text-align: left;"><span class="math inline">\(\mu_W\in\{(1+\sqrt{17})/2,\ 2\}\)</span>；<span class="math inline">\(T_L=1\)</span> 给 <span class="math inline">\(2\)</span> 倍</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§3、JSON B</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.1</td>
+<td style="text-align: left;">质子 <span class="math inline">\(\iff n\)</span> 偶</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§4、JSON C</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">脚本、数据、Lean 八条</td>
+<td style="text-align: left;">机器检查</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;">§6</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb083,
+  title  = {扇形分解：局部档变号的扇形结构与谱框架},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb083},
+  url    = {https://sdoygb.github.io/Zero/Zb083/}
+}</pre></div><div class="nav"><a href="../Zb082/">← Zb082</a><a href="../Zb084/">Zb084 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

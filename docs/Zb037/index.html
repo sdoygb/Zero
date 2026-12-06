@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb037 · 超导与配对：库珀对的能隙方程、指数小能隙、以及 $h/2e$ 的通量量子</title>
+<meta name="description" content="超导与配对：库珀对的能隙方程、指数小能隙、以及 $h/2e$ 的通量量子">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb037 · 超导与配对：库珀对的能隙方程、指数小能隙、以及 $h/2e$ 的通量量子</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb020（全同粒子与交换）、Zb026（相位与通量量子化）、Zb030（破缺）、Zb036（氢原子与 $\alpha$）、Zb063（有限能级 BCS 与平均场推导）</td></tr><tr><th>登记日期</th><td>2026-10-30</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇给出配对态的三个可算事实：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{配对}:\ \text{连续极限下任意弱的吸引都给束缚对（Cooper）};\\
+&amp;\textbf{能隙}:\ \frac1\lambda=\int_0^{\omega_D}\frac{d\xi}{\sqrt{\xi^2+\Delta^2}}\ \Longrightarrow\ \Delta=\frac{\omega_D}{\sinh(1/\lambda)};\\
+&amp;\textbf{通量}:\ \text{配对电荷 }2e\ \Longrightarrow\ \Phi_0=\frac{h}{2e}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>三条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>能隙方程（定理 2.2）</strong>：积分可化为 <span class="math inline">\(\operatorname{arsinh}\)</span>，给出闭式 <span class="math inline">\(\Delta=\omega_D/\sinh(1/\lambda)\)</span>。</li>
+<li><strong>指数小（推论 2.3）</strong>：弱耦合 <span class="math inline">\(\lambda\ll1\)</span> 时 <span class="math inline">\(\Delta\approx2\omega_D e^{-1/\lambda}\)</span>——<strong>所有阶的幂级数给出零</strong>，故配对是非微扰现象。</li>
+<li><strong>通量量子（定理 3.1）</strong>：把 Zb026 的通量量子化中的 <span class="math inline">\(q\)</span> 换成 <span class="math inline">\(2e\)</span>，得 <span class="math inline">\(\Phi_0=h/(2e)\)</span>。</li>
+</ol>
+<p><strong>两处记账</strong>：吸引相互作用（声子机制）是<strong>具名条件（C）</strong>；电子成对而非单体的原因（费米面 + Pauli）是 Zb020 的交换结构。</p>
+<p><strong>舞台</strong>：摘要三条都在<strong>连续极限</strong>（Zb063 条件 3.1：常数态密度、尖锐 cutoff、<span class="math inline">\(K\to\infty\)</span>）下陈述。有限谱上配对有阈值 <span class="math inline">\(V&gt;V_c\)</span>（Zb063 定理 2.2），“任意弱吸引”不能原样搬到有限图。</p>
+<hr />
+<h2 id="为什么配对">§1 为什么配对</h2>
+<blockquote>
+<p id="prop-1-1"><strong>命题 1.1（费米面附近的态密度）.</strong> 在 Fermi 能 <span class="math inline">\(\varepsilon_F\)</span> 附近，单粒子态密度近似为常数 <span class="math inline">\(N(0)\)</span>。</p>
+</blockquote>
+<p><em>证明（结构）.</em> 三维自由气体 <span class="math inline">\(\varepsilon=\frac{\hbar^2k^2}{2m}\)</span>，<span class="math inline">\(N(\varepsilon)\propto\sqrt\varepsilon\)</span>；在 <span class="math inline">\(\varepsilon_F\)</span> 附近把它展开到零阶，得常数。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-1-2"><strong>命题 1.2（Pauli 阻断）.</strong> 两个电子要散射到新态，末态必须<strong>空</strong>。费米面以下全满，故只有费米面附近能量窗口 <span class="math inline">\(\pm\omega_D\)</span> 内的散射可行。</p>
+</blockquote>
+<p><em>证明.</em> 由 Pauli 原理（Zb020 定理 3.9），两电子交换后态变号；占据态被填满时散射振幅为零。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这两条说明：配对只发生在<strong>薄壳层</strong>（厚度 <span class="math inline">\(\omega_D\)</span>）里。能隙方程的作用就是把这一壳层积分。</p>
+<hr />
+<h2 id="能隙方程">§2 能隙方程</h2>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（BCS 能隙方程）.</strong> 设配对相互作用强度 <span class="math inline">\(\lambda=VN(0)&gt;0\)</span>（吸引），能量窗口 <span class="math inline">\(\omega_D\)</span>。能隙 <span class="math inline">\(\Delta\)</span> 满足</p>
+</blockquote>
+<p><span class="math display">\[
+1=\lambda\int_0^{\omega_D}\frac{d\xi}{\sqrt{\xi^2+\Delta^2}} .
+\tag{2.1}
+\]</span></p>
+<p><strong>来源（不是独立假设）.</strong> (2.1) 是 Zb063 §2.5 的有限能级自洽方程 (2.6) 在连续极限（Zb063 条件 3.1）下的形式：那里用平均场替换（结构选择 I_MF）把四费米项截到二次，再经 Bogoliubov 对角化得 <span class="math inline">\(\Delta=V\sum_ku_kv_k\)</span> 与 (2.6)。故本篇余下各条的前提是两项——<strong>平均场替换 I_MF</strong> 与<strong>连续极限</strong>；两者都已登记，不另算新假设。</p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（闭式解）.</strong> 方程 (2.1) 有唯一正解</p>
+</blockquote>
+<p><span class="math display">\[
+\Delta=\frac{\omega_D}{\sinh(1/\lambda)} .
+\tag{2.2}
+\]</span></p>
+<p><em>证明.</em> 积分：令 <span class="math inline">\(\xi=\Delta\sinh u\)</span>，<span class="math inline">\(d\xi=\Delta\cosh u\,du\)</span>，<span class="math inline">\(\sqrt{\xi^2+\Delta^2}=\Delta\cosh u\)</span>，被积函数 <span class="math inline">\(=du\)</span>。故</p>
+<p><span class="math display">\[
+\int_0^{\omega_D}\frac{d\xi}{\sqrt{\xi^2+\Delta^2}}=\operatorname{arsinh}\frac{\omega_D}{\Delta}
+=\ln\Bigl(\frac{\omega_D}{\Delta}+\sqrt{1+\frac{\omega_D^2}{\Delta^2}}\Bigr).
+\]</span></p>
+<p>(2.1) 即 <span class="math inline">\(\operatorname{arsinh}(\omega_D/\Delta)=1/\lambda\)</span>，故 <span class="math inline">\(\omega_D/\Delta=\sinh(1/\lambda)\)</span>，解出 (2.2)。唯一性：右边对 <span class="math inline">\(\Delta\)</span> 严格单调递减（被积函数随 <span class="math inline">\(\Delta\)</span> 增大而减小），故解唯一。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-3"><strong>推论 2.3（弱耦合的指数小）.</strong> <span class="math inline">\(\lambda\ll1\)</span> 时</p>
+</blockquote>
+<p><span class="math display">\[
+\Delta\approx 2\omega_D\,e^{-1/\lambda}\Bigl(1+O(e^{-2/\lambda})\Bigr).
+\tag{2.3}
+\]</span></p>
+<p><em>证明.</em> <span class="math inline">\(\sinh x=\frac{e^x-e^{-x}}2\)</span>，<span class="math inline">\(x=1/\lambda\gg1\)</span> 时 <span class="math inline">\(\sinh x\approx\frac12e^{x}\)</span>，故 <span class="math inline">\(\Delta\approx\omega_D/(\frac12e^{1/\lambda})=2\omega_D e^{-1/\lambda}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-4"><strong>命题 2.4（非微扰）.</strong> (2.3) 的 <span class="math inline">\(\Delta\)</span> 作为 <span class="math inline">\(\lambda\)</span> 的函数在原点的所有阶导数都为零。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(e^{-1/\lambda}\)</span> 在原点的 Taylor 系数全为零（<span class="math inline">\(e^{-1/\lambda}\)</span> 是 <span class="math inline">\(C^\infty\)</span> 但非解析的经典例子）。故任何有限阶微扰展开都给 <span class="math inline">\(\Delta=0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (2.3) 与命题 2.4 合起来说明：<strong>配对不能由微扰得到</strong>。这是超导被称为”非微扰现象”的精确含义。</p>
+<hr />
+<h2 id="通量量子">§3 通量量子</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（<span class="math inline">\(h/2e\)</span>）.</strong> 超导环中的磁通量量子为</p>
+</blockquote>
+<p><span class="math display">\[
+\Phi_0=\frac{h}{2e}=\frac{2\pi\hbar}{2e}.
+\tag{3.1}
+\]</span></p>
+<p><em>证明.</em> 由 Zb026 定理 2.2，单值性给 <span class="math inline">\(\Phi=\frac{2\pi\hbar}{q}n\)</span>。配对态携带电荷 <span class="math inline">\(q=2e\)</span>（两个电子），代入得 (3.1)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（<span class="math inline">\(\Phi_0\)</span> 的数值）.</strong> 取 <span class="math inline">\(\hbar=1.0546\times10^{-34}\)</span> J·s、<span class="math inline">\(e=1.6022\times10^{-19}\)</span> C：</p>
+</blockquote>
+<p><span class="math display">\[
+\Phi_0=\frac{6.6261\times10^{-34}}{2\times1.6022\times10^{-19}}\approx2.0678\times10^{-15}\ \text{Wb}.
+\tag{3.2}
+\]</span></p>
+<p><em>证明.</em> 直接代入 <span class="math inline">\(h=6.6261\times10^{-34}\)</span>、<span class="math inline">\(2e=3.2044\times10^{-19}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 通量量子是 <span class="math inline">\(h/2e\)</span> 而<strong>不是</strong> <span class="math inline">\(h/e\)</span>——这个因子 <span class="math inline">\(2\)</span> 是”配对”的直接证据。单电子环给 <span class="math inline">\(h/e\)</span>，超导环给 <span class="math inline">\(h/2e\)</span>；两者的比值就是配对电荷。</p>
+<hr />
+<h2 id="与破缺的联系">§4 与破缺的联系</h2>
+<blockquote>
+<p id="prop-4-1"><strong>命题 4.1（配对态 = 破缺的真空）.</strong> 把 Cooper 对 condensate 读作 Zb030 的 <span class="math inline">\(\phi\)</span>，配对强度给真空期望值 <span class="math inline">\(v\)</span>，则 Zb030 的 Higgs 机制直接适用：规范场获得质量，能隙 <span class="math inline">\(\Delta\)</span> 对应 <span class="math inline">\(qv\)</span> 的同类量。</p>
+</blockquote>
+<p><em>证明.</em> 这是对应论证：Zb030 命题 3.3 给出 <span class="math inline">\(m_A=qv\)</span>；此处配对电荷 <span class="math inline">\(q=2e\)</span>、<span class="math inline">\(v\)</span> 由凝聚体密度定。两处的代数结构相同：都是”复标量获得真空期望值”。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 超导是 Higgs 机制的<strong>材料内版本</strong>：不是基本场，而是电子对凝聚。这一对应是类比，不是同一对象——记账时必须分开：Zb030 的 <span class="math inline">\(v\)</span> 是 SM 的破缺尺度，此处的 <span class="math inline">\(v\)</span> 是材料参数。</p>
+<hr />
+<h2 id="记账">§5 记账</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">吸引相互作用（声子）</td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">给定它，配对结论成立；<strong>§5.5 把它拆开</strong>：谱是导出、耦合是输入</td>
+</tr>
+<tr>
+<td style="text-align: left;">能隙方程与闭式解</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">定理 2.2；方程来源 Zb063 §2.5（I_MF ＋ 连续极限）</td>
+</tr>
+<tr>
+<td style="text-align: left;">指数小、非微扰</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">推论 2.3、命题 2.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">通量量子 <span class="math inline">\(h/2e\)</span></td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">定理 3.1（由 Zb026）</td>
+</tr>
+<tr>
+<td style="text-align: left;">与 Higgs 的对应</td>
+<td style="text-align: left;">类比（记账）</td>
+<td style="text-align: left;">代数结构相同，对象不同</td>
+</tr>
+</tbody>
+</table>
+<p><strong>指针.</strong> 能隙在本库还有一处用处：它是<strong>电流耗散的门槛</strong>。配对项与电流对易，且电流的谱权在 <span class="math inline">\(\omega&lt;2\Delta\)</span> 上为零，故浴若无低能谱权则电流不衰减（<span class="math inline">\(\Gamma=0\)</span>）。这一条写在 Zb072 §9（命题 9.3–9.5、推论 9.5），本篇不重复。</p>
+<hr />
+<h2 id="声子机制里哪一半是结构哪一半是输入">§5.5 声子机制里哪一半是结构、哪一半是输入</h2>
+<p>§5 把”吸引相互作用（声子）“整笔记为具名条件。这一节把它<strong>拆开</strong>——拆开之后，有一半其实是本库已有的。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">成分</th>
+<th style="text-align: left;">是什么</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>声子谱</strong></td>
+<td style="text-align: left;">舞台的图 Laplacian 谱：<span class="math inline">\(\omega_k=c\sqrt{\lambda_k}\)</span></td>
+<td style="text-align: left;"><strong>导出</strong>（Zb005 定理 2.2、Zb006 定理 2.3）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Debye 温度</strong></td>
+<td style="text-align: left;"><span class="math inline">\(\Theta_D\propto\omega_{\max}=c\sqrt{\lambda_{\max}}\)</span></td>
+<td style="text-align: left;"><strong>导出</strong>（同上；一格点给 <span class="math inline">\(\omega_{\max}=2c\)</span>，二维方格给 <span class="math inline">\(2\sqrt2c\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">电子-声子耦合 <span class="math inline">\(\lambda_{ep}\)</span></td>
+<td style="text-align: left;">一个无量纲强度</td>
+<td style="text-align: left;"><strong>输入</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Coulomb 赝势 <span class="math inline">\(\mu^*\)</span></td>
+<td style="text-align: left;">一个无量纲强度</td>
+<td style="text-align: left;"><strong>输入</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（拆开之后变强了）.</strong> “声子<strong>为什么</strong>能把电子配起来”需要的是<strong>一个能提供吸引的谱</strong>——而那个谱是舞台给的，不需要新假设。真正外来的只有两个<strong>无量纲强度</strong>（<span class="math inline">\(\lambda_{ep}\)</span>、<span class="math inline">\(\mu^*\)</span>）。故本节把 §5 的那一行细分，而不是推翻它：</p>
+<p><span class="math display">\[
+\underbrace{\omega_k=c\sqrt{\lambda_k}}_{\text{结构}}+\underbrace{\lambda_{ep},\ \mu^*}_{\text{两个输入}}\ \Longrightarrow\ \text{配对}.
+\]</span></p>
+<p><strong>边界</strong>：这条<strong>不说</strong>”吸引相互作用是导出的”——谱是导出的，<strong>吸引本身</strong>仍需要 <span class="math inline">\(\lambda_{ep}&gt;0\)</span> 这一条输入。给定 <span class="math inline">\(\lambda_{ep}\)</span> 与谱，定理 2.2 的能隙方程与推论 2.3 的指数小都是定理。</p>
+<p><strong>自算核验（口径）.</strong> 一格点上 <span class="math inline">\(\lambda_{\max}=4\)</span>、<span class="math inline">\(\omega_{\max}=2c\)</span>（Zb005 命题 2.3）；二维周期方格上 <span class="math inline">\(\lambda_{\max}=8\)</span>、<span class="math inline">\(\omega_{\max}=2\sqrt2c\)</span>（Zb006 推论 2.4）。故 <span class="math inline">\(\Theta_D\)</span> 的<strong>比值</strong>在不同舞台间是可算的。</p>
+<hr />
+<h2 id="量纲">§6 量纲</h2>
+<ul>
+<li><span class="math inline">\(\Delta\)</span>、<span class="math inline">\(\omega_D\)</span>：能量；<span class="math inline">\(\lambda\)</span> 无量纲。</li>
+<li><span class="math inline">\(\Phi_0\)</span>：磁通（Wb）；<span class="math inline">\(h/2e\)</span> 同量纲。</li>
+<li>本篇不引入新的有量纲常数（数值由 <span class="math inline">\(h\)</span> 与 <span class="math inline">\(e\)</span> 组合）。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">命题 1.1／1.2</td>
+<td style="text-align: left;">常数态密度；Pauli 阻断</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;"><span class="math inline">\(\Delta=\omega_D/\sinh(1/\lambda)\)</span></td>
+<td style="text-align: left;">导出（方程来源 Zb063 定理 2.5）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.3／命题 2.4</td>
+<td style="text-align: left;"><span class="math inline">\(2\omega_De^{-1/\lambda}\)</span>；非微扰</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.1／命题 3.2</td>
+<td style="text-align: left;"><span class="math inline">\(\Phi_0=h/2e\)</span> 与数值</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.1</td>
+<td style="text-align: left;">与 Higgs 的对应</td>
+<td style="text-align: left;">类比</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5.5</td>
+<td style="text-align: left;">声子机制的结构与输入分离：谱与 <span class="math inline">\(\Theta_D\)</span> 是导出，<span class="math inline">\(\lambda_{ep}\)</span>、<span class="math inline">\(\mu^*\)</span> 是输入</td>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;">§5.5</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb037,
+  title  = {超导与配对：库珀对的能隙方程、指数小能隙、以及 $h/2e$ 的通量量子},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb037},
+  url    = {https://sdoygb.github.io/Zero/Zb037/}
+}</pre></div><div class="nav"><a href="../Zb036/">← Zb036</a><a href="../Zb038/">Zb038 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

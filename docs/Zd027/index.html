@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zd027 · 界面配对的宇称选择：判据与 C–M 的形状因子</title>
+<meta name="description" content="界面配对的宇称选择：判据与 C–M 的形状因子">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zd027 · 界面配对的宇称选择：判据与 C–M 的形状因子</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zd020（多带紧束）、Zd024（界面键）、Zb020（交换与空间宇称）、Zb063（有限谱的 $(N,P)$ 扇区）、Zb072（引理 9.0 的费米子数宇称、命题 9.4 的谱权门槛）、Zb073（配对通道＝核的形状因子）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`src/parity_form_factor.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`data/parity_form_factor.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-22</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>“宇称为零的电子对”要做的是<strong>在界面选配对通道</strong>。本篇给判据，并算 C–M 界面的形状因子：</p>
+<p><strong>四条结论</strong>：</p>
+<ol type="1">
+<li><strong>三个宇称要分开</strong>：费米子数宇称 <span class="math inline">\(P=(-1)^N\)</span>（Zb072 引理 9.0，定理）、空间宇称 <span class="math inline">\((-1)^\ell\)</span>（Zb020 推论 3.7）、子带宇称（Zd019，模型）。作”零宇称对”用的是<strong>第二个</strong>。</li>
+<li><strong>配对通道的宇称＝两轨道宇称之积</strong>（命题 1.1）；<strong>同一轨道内的对恒为偶</strong>——故”做成零宇称”只对<strong>跨轨道/跨界面</strong>的对有内容。</li>
+<li><strong>C–M 界面的形状因子是 <span class="math inline">\(25\%\)</span> 偶、<span class="math inline">\(75\%\)</span> 奇</strong>（命题 2.1–2.2）：沿 <span class="math inline">\(z\)</span> 的键只允许 <span class="math inline">\(s\)</span>–<span class="math inline">\(d_{z^2}\)</span>（σ，偶）与 <span class="math inline">\(p_z\)</span>–<span class="math inline">\(d_{z^2}\)</span>（σ，奇）、<span class="math inline">\(p_{x,y}\)</span>–<span class="math inline">\(d_{xz,yz}\)</span>（π，奇）；C 侧 sp<span class="math inline">\(^3\)</span> 悬挂键的权重是 <span class="math inline">\(s\,1/4\)</span>、<span class="math inline">\(p_z\,3/4\)</span>。</li>
+<li><strong>判据</strong>：全 gap（“宇称为零”）要求偶分量支配（<span class="math inline">\(w_{A_1}&gt;1/2\)</span>）。C–M 的自然界面给 <span class="math inline">\(1/4\)</span>——<strong>差一半</strong>；要过判据，界面态必须以 <span class="math inline">\(s\)</span> 为主（<span class="math inline">\(s\)</span> 带金属侧／<span class="math inline">\(sp^2\)</span> 或重构的 C 面）。</li>
+</ol>
+<p><strong>一条判定</strong>：C–M 界面<strong>不是</strong>天然的零宇称对；它是奇分量主导（<span class="math inline">\(3/4\)</span>）。要”零宇称”，改的不是超导机制，是<strong>界面轨道的杂化</strong>（原子侧的那一步）。</p>
+<hr />
+<h2 id="设置">§1 设置</h2>
+<p>C(001)／M(001) 界面：点群 <span class="math inline">\(C_{4v}\)</span>，宇称算符取界面镜面 <span class="math inline">\(M_z:z\mapsto-z\)</span>。轨道宇称：</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">轨道</th>
+<th style="text-align: right;"><span class="math inline">\(s\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p_z\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p_x,p_y\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(d_{z^2}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(d_{xz},d_{yz}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(d_{xy}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(d_{x^2-y^2}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(M_z\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>沿界面法向（<span class="math inline">\(z\)</span>）的键：由角因子，只有四类轨道对有重叠——<span class="math inline">\(s\)</span>–<span class="math inline">\(d_{z^2}\)</span>（σ）、<span class="math inline">\(p_z\)</span>–<span class="math inline">\(d_{z^2}\)</span>（σ）、<span class="math inline">\(p_x\)</span>–<span class="math inline">\(d_{xz}\)</span>（π）、<span class="math inline">\(p_y\)</span>–<span class="math inline">\(d_{yz}\)</span>（π）。</p>
+<hr />
+<h2 id="两条命题">§2 两条命题</h2>
+<blockquote>
+<p id="prop-1-1"><strong>命题 1.1（配对通道的宇称）.</strong> 若对的两个电子分别占据轨道 <span class="math inline">\(\alpha\)</span>（C 侧）与 <span class="math inline">\(\beta\)</span>（M 侧），则对算符 <span class="math inline">\(c_\alpha c_\beta\)</span> 在 <span class="math inline">\(M_z\)</span> 下的宇称是 <span class="math inline">\(p_\alpha p_\beta\)</span>。同一轨道内的对（<span class="math inline">\(\alpha=\beta\)</span>）恒为偶。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(M_z c_\alpha M_z^{-1}=p_\alpha c_\alpha\)</span>（轨道宇称的定义）；对两个算符取积。<span class="math inline">\(p_\alpha^2=+1\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p id="cor-1-2"><strong>推论 1.2.</strong> 常规超导（同带内配对）不需要”做成零宇称”——它自动是偶的；<strong>奇分量只在跨轨道/跨界面的对里出现</strong>。</p>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（<span class="math inline">\(C_{4v}\)</span> 下的通道）.</strong> 界面核的形状因子按 <span class="math inline">\(C_{4v}\)</span> 的 irreps 分解（Zb073 命题 2.7）；全对称通道 <span class="math inline">\(A_1\)</span>（偶、无节点）与奇通道（<span class="math inline">\(A_2\)</span> 或 <span class="math inline">\(E\)</span>）不混。哪个通道先过门由核在两个 irrep 里的本征值定。</p>
+</blockquote>
+<blockquote>
+<p id="prop-2-2"><strong>命题 2.2（C–M 的 σ 通道）.</strong> C 侧悬挂键取 sp<span class="math inline">\(^3\)</span> 杂化 <span class="math inline">\(\frac12 s+\frac{\sqrt3}{2}p_z\)</span>，M 侧取 <span class="math inline">\(d_{z^2}\)</span>（σ 键）。则跨界面对的偶权重 <span class="math inline">\(w_{A_1}=\frac14\)</span>、奇权重 <span class="math inline">\(\frac34\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 由命题 1.1 与 §1 的宇称表：<span class="math inline">\(s\)</span>–<span class="math inline">\(d_{z^2}\)</span> 的积为 <span class="math inline">\(+\)</span>、<span class="math inline">\(p_z\)</span>–<span class="math inline">\(d_{z^2}\)</span> 的积为 <span class="math inline">\(-\)</span>；sp<span class="math inline">\(^3\)</span> 的权重是 <span class="math inline">\(\frac14\)</span>（<span class="math inline">\(s\)</span>）与 <span class="math inline">\(\frac34\)</span>（<span class="math inline">\(p_z\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="判据">§3 判据</h2>
+<blockquote>
+<p id="crit-3-1"><strong>判据 3.1（零宇称对的条件）.</strong> 界面态若独立成带并配对，其通道的偶权重 <span class="math display">\[w_{A_1}&gt;\tfrac12\]</span> 时全对称分量支配、gap 无节点；<span class="math inline">\(w_{A_1}&lt;\tfrac12\)</span> 时奇分量支配，界面平面附近出现符号变化。</p>
+</blockquote>
+<p><strong>说明.</strong> 这条是<strong>书写的判据</strong>（结构选择），不是定理：真正的节点结构要解界面能带（<span class="math inline">\(C_{4v}\)</span> 的 <span class="math inline">\(k_\parallel\)</span> 依赖）；这里只用宇称的权重做必要条件。</p>
+<p><strong>C–M 的读数</strong>：<span class="math inline">\(w_{A_1}=1/4&lt;1/2\)</span> → 不满足 → 自然界面不是零宇称对。</p>
+<hr />
+<h2 id="要把-w_a_1-抬过-12改什么">§4 要把 <span class="math inline">\(w_{A_1}\)</span> 抬过 <span class="math inline">\(1/2\)</span>，改什么</h2>
+<p><span class="math inline">\(w_{A_1}\)</span> 由界面 C 侧轨道的 <span class="math inline">\(s\)</span> 权重定：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">界面 C 侧</th>
+<th style="text-align: right;"><span class="math inline">\(s\)</span> 权重</th>
+<th style="text-align: right;"><span class="math inline">\(w_{A_1}\)</span></th>
+<th style="text-align: left;">判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">sp<span class="math inline">\(^3\)</span> 悬挂键（金刚石 (001)）</td>
+<td style="text-align: right;"><span class="math inline">\(1/4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.25\)</span></td>
+<td style="text-align: left;">不过</td>
+</tr>
+<tr>
+<td style="text-align: left;">sp<span class="math inline">\(^2\)</span>（石墨／C<span class="math inline">\(_3\)</span>N<span class="math inline">\(_4\)</span> 面内 σ）</td>
+<td style="text-align: right;"><span class="math inline">\(1/3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.33\)</span></td>
+<td style="text-align: left;">不过</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(s\)</span> 主导（<span class="math inline">\(s\)</span> 带金属侧，如 Cu 的 4s）</td>
+<td style="text-align: right;"><span class="math inline">\(&gt;1/2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(&gt;0.5\)</span></td>
+<td style="text-align: left;">过</td>
+</tr>
+<tr>
+<td style="text-align: left;">重构掉悬挂键（界面 C 全配位）</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: left;">另算（<span class="math inline">\(d_{z^2}\)</span> 通道消失）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> “零宇称对”的杠杆是<strong>界面的原子轨道</strong>，不是超导机制：要 <span class="math inline">\(s\)</span> 主导的界面态。这正好是 Zd020 §5.7 的”轨道取舍”那一栏——轻网络的 sp 带边（高 <span class="math inline">\(\omega\)</span>、低 DOS）与 <span class="math inline">\(s\)</span> 主导的界面态<strong>不冲突</strong>，但要求界面 C 的杂化不是 sp<span class="math inline">\(^3\)</span>。</p>
+<hr />
+<h2 id="边界">§5 边界</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(w_{A_1}&gt;1/2\)</span> 是必要条件，不是充分条件</strong>：真正的节点要解界面能带（<span class="math inline">\(k_\parallel\)</span> 的色散与自旋轨道耦合未进）。</li>
+<li><strong>界面轨道权重是 C</strong>：sp<span class="math inline">\(^3\)</span>/sp<span class="math inline">\(^2\)</span> 的 <span class="math inline">\(1/4\)</span>／<span class="math inline">\(1/3\)</span> 是理想杂化；真实界面的电荷转移（Zd020 §4）会改权重。</li>
+<li><strong>奇分量不等于”没有超导”</strong>：奇宇称（<span class="math inline">\(p\)</span> 波）也能有全 gap；判据说的是”零宇称”这条设计路线，不是”奇宇称不能超导”。</li>
+<li><strong>费米子数宇称那条（Zb072 引理 9.0）与本篇无关</strong>：它管的是激发谱的宇称选择（偶激发 <span class="math inline">\(\ge2\Delta\)</span>，平均值），是本篇的前提而非结论。</li>
+</ol>
+<hr />
+<h2 id="复跑">复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero261117</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/parity_form_factor.py     <span class="co"># 宇称表、键表、sp³ 权重、25/75</span></span></code></pre></div>
+<p><strong>核对数</strong>：sp<span class="math inline">\(^3\)</span> 权重 <span class="math inline">\(1/4\)</span>／<span class="math inline">\(3/4\)</span>；<span class="math inline">\(w_{A_1}=0.25\)</span>；判据 <span class="math inline">\(&gt;1/2\)</span>。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">命题 1.1</td>
+<td style="text-align: left;">通道宇称＝轨道宇称之积</td>
+<td style="text-align: left;">定理（模型内）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.1</td>
+<td style="text-align: left;"><span class="math inline">\(C_{4v}\)</span> 通道分解</td>
+<td style="text-align: left;">定理（引 Zb073）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.2</td>
+<td style="text-align: left;">C–M 的 <span class="math inline">\(25\%/75\%\)</span></td>
+<td style="text-align: left;">定理（模型内）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">判据 3.1</td>
+<td style="text-align: left;"><span class="math inline">\(w_{A_1}&gt;1/2\)</span></td>
+<td style="text-align: left;">判据（I）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4 表</td>
+<td style="text-align: left;">改杂化抬 <span class="math inline">\(w_{A_1}\)</span></td>
+<td style="text-align: left;">判据</td>
+<td style="text-align: left;">§3</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zd027,
+  title  = {界面配对的宇称选择：判据与 C–M 的形状因子},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zd027},
+  url    = {https://sdoygb.github.io/Zero/Zd027/}
+}</pre></div><div class="nav"><a href="../Zd026/">← Zd026</a><a href="../Zd028/">Zd028 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

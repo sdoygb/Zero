@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc047 · 组态相互作用的 Zero 化：组态图、局域性、Hückel 极限与波包变分</title>
+<meta name="description" content="组态相互作用的 Zero 化：组态图、局域性、Hückel 极限与波包变分">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc047 · 组态相互作用的 Zero 化：组态图、局域性、Hückel 极限与波包变分</h1><hr />
+<h2 id="结论五条">§0 结论（五条）</h2>
+<ol type="1">
+<li><strong>组态图</strong>：<span class="math inline">\(N\)</span> 电子在 <span class="math inline">\(2K\)</span> 个自旋轨道上的组态空间是 Johnson 图 <span class="math inline">\(J(2K,N)\)</span>；顶点数 <span class="math inline">\(\binom{2K}{N}\)</span>（Zc041 定理 1.1），<span class="math inline">\(S_z\)</span> 块是 <span class="math inline">\(\binom{K}{N_\uparrow}\binom{K}{N_\downarrow}\)</span>。图的边不是”激发”，而是”相差一个自旋轨道的对换”；每点的度＝单激发数。</li>
+<li><strong>局域性</strong>（定理 2.1）：1–2 体 <span class="math inline">\(H\)</span> 的矩阵元非零<strong>只在</strong>组态距离 <span class="math inline">\(d\le2\)</span> 的对上；行度＝单激发数＋双激发数（组合预算）。故”行列式墙”是<strong>边的墙</strong>，不是态的墙：稀疏口径下成本 <span class="math inline">\(\propto\)</span> 非零元数。</li>
+<li><strong>Hückel 极限</strong>（定理 3.1）：两体项 <span class="math inline">\(V=0\)</span> 时，每个行列式都是 <span class="math inline">\(H_0\)</span> 的本征态，FCI 谱＝单粒子谱的 <span class="math inline">\(N\)</span> 重反对称和，关联能恰为 <span class="math inline">\(0\)</span>。<strong>Zc034 的图谱电子结构就是这一极限</strong>：打开两体项，组态图上出现 <span class="math inline">\(d=2\)</span> 的边，FCI 才离开单组态。</li>
+<li><strong>关联＝双激发边</strong>（定理 4.1、命题 4.2）：<span class="math inline">\(H_2\)</span> 的 3 构型矩阵的双激发元是<strong>交换型</strong> <span class="math inline">\((gu|gu)=0.18121\)</span>，给关联能 <span class="math inline">\(-0.02052\)</span> Ha（对照 <span class="math inline">\(-0.0205\)</span>）；库仑型 <span class="math inline">\((gg|uu)=0.66371\)</span> 与它差 <span class="math inline">\(3.7\)</span> 倍，用后者给 <span class="math inline">\(-0.2419\)</span> Ha。Brillouin 定理在图上就是”HF 处的 <span class="math inline">\(d=1\)</span> 边为零”（<span class="math inline">\(F_{01}=6.7\times10^{-8}\)</span>）。</li>
+<li><strong>波包变分</strong>（定理 5.1–5.2、命题 5.3）：波包＝<span class="math inline">\(H|D_c\rangle\)</span> 的支撑 <span class="math inline">\(\subseteq\)</span> 组态距离 <span class="math inline">\(\le2\)</span> 的球；Rayleigh–Ritz 给下界与单调；残差为零 <span class="math inline">\(\iff\)</span> 精确本征态。H<span class="math inline">\(_2\)</span>（4 维）<span class="math inline">\(1\)</span> 个波包到 FCI；Hubbard <span class="math inline">\(L=4\)</span>（36 维）<span class="math inline">\(20\)</span> 个波包单调收敛到精确值。</li>
+</ol>
+<hr />
+<h2 id="组态图">§1 组态图</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（组态与距离）.</strong> 固定 <span class="math inline">\(m=2K\)</span> 个自旋轨道与 <span class="math inline">\(N\)</span> 个电子。一个组态是占据集 <span class="math inline">\(A\subset\{1,\dots,m\}\)</span>，<span class="math inline">\(|A|=N\)</span>；用 bitmask 记 <span class="math inline">\(D=\sum_{p\in A}2^{p}\)</span>。两个组态的距离 <span class="math display">\[d(D,D&#39;)=\tfrac12\,|A\triangle A&#39;|=\#\{\text{一个占据一个空的对换数}\}.\]</span></p>
+</blockquote>
+<blockquote>
+<p id="def-1-2"><strong>定义 1.2（组态图）.</strong> 顶点＝固定 <span class="math inline">\(N\)</span>、固定 <span class="math inline">\(S_z\)</span> 的组态；边＝<span class="math inline">\(d=1\)</span> 的对。这是 Johnson 图 <span class="math inline">\(J(m,N)\)</span> 的 <span class="math inline">\(S_z\)</span> 块。</p>
+</blockquote>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（维数与度）.</strong> 全空间维数 <span class="math inline">\(\binom{2K}{N}\)</span>；<span class="math inline">\(S_z\)</span> 块维数 <span class="math inline">\(\binom{K}{N_\uparrow}\binom{K}{N_\downarrow}\)</span>。每个顶点的 <span class="math inline">\(d=1\)</span> 度＝<span class="math inline">\(N_\uparrow(K-N_\uparrow)+N_\downarrow(K-N_\downarrow)\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 维数是组合计数（Zc041 定理 1.1）。度：单激发＝“占据中取一个、空中取一个”且自旋不变；<span class="math inline">\(\uparrow\)</span> 与 <span class="math inline">\(\downarrow\)</span> 独立，故为两个乘积之和。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>表 1 · <span class="math inline">\(J(4,2)\)</span> 与 H<span class="math inline">\(_2\)</span> 的 <span class="math inline">\(S_z=0\)</span> 块</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: right;">值</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">顶点（<span class="math inline">\(K=2,N=2\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\binom42\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(d=1\)</span> 边</td>
+<td style="text-align: right;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: left;">每点度 <span class="math inline">\(2\)</span>（<span class="math inline">\(\uparrow\)</span>）<span class="math inline">\(+2\)</span>（<span class="math inline">\(\downarrow\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(d=2\)</span> 边</td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: left;">两个自旋同时换</td>
+</tr>
+<tr>
+<td style="text-align: left;">每点总度（<span class="math inline">\(d\le2\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(4+1\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：<span class="math inline">\(K=10,N=10\)</span> 的 <span class="math inline">\(S_z=0\)</span> 块是 <span class="math inline">\(6.35\times10^4\)</span> 维（Zc041 表 1），稠密矩阵 <span class="math inline">\(\sim4\times10^9\)</span> 项；但非零元只有”维数 × 行度”，行度由 <span class="math inline">\(K,N\)</span> 组合给出，与实现无关。<strong>把 FCI 的规模写成图，第一层结论就是：态数可枚举，而边数是物理预算。</strong></p>
+<hr />
+<h2 id="局域性dle2">§2 局域性：<span class="math inline">\(d\le2\)</span></h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（1–2 体 <span class="math inline">\(H\)</span> 的组态局域性）.</strong> 设 <span class="math display">\[H=\sum_{pq}h_{pq}\,a^\dagger_p a_q+\frac12\sum_{pqrs}\langle pq|rs\rangle\,a^\dagger_pa^\dagger_q a_s a_r .\]</span> 若 <span class="math inline">\(\langle D&#39;|H|D\rangle\neq0\)</span>，则 <span class="math inline">\(d(D,D&#39;)\le2\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 单体项 <span class="math inline">\(a^\dagger_pa_q\)</span> 湮灭一个、创建一个，对称差为 <span class="math inline">\(2\)</span>，<span class="math inline">\(d=1\)</span>（<span class="math inline">\(p=q\)</span> 时 <span class="math inline">\(d=0\)</span>）。两体项 <span class="math inline">\(a^\dagger_pa^\dagger_q a_s a_r\)</span> 湮灭两个、创建两个，对称差至多 <span class="math inline">\(4\)</span>，<span class="math inline">\(d\le2\)</span>（有重合指标时 <span class="math inline">\(d&lt;2\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-2"><strong>推论 2.2（行度）.</strong> 每行的非零目标数＝单激发数＋双激发数（含两体对角），由 <span class="math inline">\(K,N,S_z\)</span> 组合给出；对 H<span class="math inline">\(_2\)</span>/STO-3G 的 <span class="math inline">\(S_z=0\)</span> 块（4 维），非零分布是 <span class="math inline">\(d=0\)</span>: <span class="math inline">\(4\)</span>、<span class="math inline">\(d=1\)</span>: <span class="math inline">\(8\)</span>、<span class="math inline">\(d=2\)</span>: <span class="math inline">\(4\)</span>。</p>
+</blockquote>
+<p><strong>表 2 · 组态图的稀疏性（脚本 <code>fci_zero.py</code>）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">系统</th>
+<th style="text-align: right;">维数</th>
+<th style="text-align: left;">非零元（<span class="math inline">\(d=0\)</span>／<span class="math inline">\(d=1\)</span>／<span class="math inline">\(d=2\)</span>）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>/STO-3G（<span class="math inline">\(S_z=0\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(4\)</span>／<span class="math inline">\(8\)</span>／<span class="math inline">\(4\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Hubbard <span class="math inline">\(L=4\)</span>（4 电子，<span class="math inline">\(S_z=0\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(36\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(30\)</span>／<span class="math inline">\(144\)</span>／<span class="math inline">\(0\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：H<span class="math inline">\(_2\)</span> 的 <span class="math inline">\(d=1\)</span> 的 <span class="math inline">\(8\)</span> 个元是 <span class="math inline">\(6.7\times10^{-8}\)</span> 的机器零（Brillouin，见 §4）；Hubbard 的 <span class="math inline">\(H\)</span> 只有跳跃（<span class="math inline">\(d=1\)</span>）与 <span class="math inline">\(U n_\uparrow n_\downarrow\)</span>（<span class="math inline">\(d=0\)</span>），故 <span class="math inline">\(d=2\)</span> 边为零——这是”两体项的形状决定图上的边型”的最小实例。</p>
+<hr />
+<h2 id="hückel-极限zc034-的图谱是-fci-的-v0-像">§3 Hückel 极限：Zc034 的图谱是 FCI 的 <span class="math inline">\(V=0\)</span> 像</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（Hückel 极限）.</strong> 设两体项 <span class="math inline">\(V=0\)</span>，<span class="math inline">\(h\)</span> 是单粒子矩阵。取 <span class="math inline">\(h\)</span> 的本征基 <span class="math inline">\(\{p\}\)</span>，<span class="math inline">\(h_{pq}=\varepsilon_p\delta_{pq}\)</span>。则每个行列式 <span class="math inline">\(|D\rangle\)</span> 满足 <span class="math display">\[H_0|D\rangle=\Bigl(\sum_{p\in D}\varepsilon_p\Bigr)|D\rangle .\]</span> 故 FCI 谱＝单粒子谱的 <span class="math inline">\(N\)</span> 重反对称和，基态＝Pauli 填充的单个行列式（Zb020），关联能恰为 <span class="math inline">\(0\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(V=0\)</span> 时 <span class="math inline">\(H_0=\sum_p\varepsilon_p\,n_p\)</span>，<span class="math inline">\(n_p\)</span> 在行列式基对角。行列式的本征值即占据轨道能量之和。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>表 3 · H<span class="math inline">\(_2\)</span>/STO-3G 的 <span class="math inline">\(V=0\)</span> 谱（脚本 <code>fci_zero.py</code>）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">单态</th>
+<th style="text-align: right;">FCI（<span class="math inline">\(V=0\)</span>）</th>
+<th style="text-align: right;">单粒子谱和</th>
+<th style="text-align: right;">差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\sigma_g^2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.79151523\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.79151523\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\sigma_g\sigma_u\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.01327430\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.01327430\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\sigma_u^2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.23503336\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.23503336\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：Zc034 的”分子轨道＝图 Laplacian 的谱、占据按 Pauli”正是这张表的 <span class="math inline">\(\varepsilon_p\)</span> 与填充规则——<strong>它不是另一套理论，而是 FCI 的 <span class="math inline">\(V=0\)</span> 极限</strong>。打开 <span class="math inline">\(V\)</span>，组态图上出现 <span class="math inline">\(d=2\)</span> 的边（§4），基态才离开单个行列式；这就是”关联”在 Zero 语言里的位置。</p>
+<hr />
+<h2 id="关联双激发边">§4 关联＝双激发边</h2>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（Brillouin 的组态图形式）.</strong> 设 <span class="math inline">\(\{p\}\)</span> 是 HF 正则轨道，<span class="math inline">\(|D_{\rm HF}\rangle\)</span> 是占据行列式。则对任意单激发 <span class="math inline">\(|D_{i\to a}\rangle\)</span>（<span class="math inline">\(d=1\)</span>）， <span class="math display">\[\langle D_{\rm HF}|H|D_{i\to a}\rangle=0\iff F_{ia}=0 .\]</span> 即 <strong>HF 处的 <span class="math inline">\(d=1\)</span> 边全部为零</strong>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\langle D_{\rm HF}|H|D_{i\to a}\rangle=\pm F_{ia}\)</span>（Slater–Condon；<span class="math inline">\(i\)</span> 占据、<span class="math inline">\(a\)</span> 空）。Brillouin 定理给 <span class="math inline">\(F_{ia}=0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值核验</strong>：H<span class="math inline">\(_2\)</span>/STO-3G 的 <span class="math inline">\(F_{01}=6.7\times10^{-8}\)</span>（脚本 <code>fci_zero.py</code> 的 <code>brillouin.F01</code>），即机器零。</p>
+<blockquote>
+<p id="prop-4-2"><strong>命题 4.2（关联的第一条边）.</strong> 在 <span class="math inline">\(V\)</span> 打开后，基态与双激发行列式的耦合是 <span class="math display">\[\langle D_{ii}|V|D_{aa}\rangle=\pm(ia|ia),\]</span> 即<strong>交换型</strong> Slater 积分；它是关联能的一阶非零来源。<span class="math inline">\(2\times2\)</span> 的闭式由 Zc041 命题 2.1 给。</p>
+</blockquote>
+<p><em>证明.</em> 两电子同时从 <span class="math inline">\(i\)</span> 换到 <span class="math inline">\(a\)</span>：两个电子都在”同一个对”里换，Slater 规则给交换积分 <span class="math inline">\((ia|ia)\)</span>；库仑型 <span class="math inline">\((ii|aa)\)</span> 属于”两个电子各自不动”的对角项。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>表 4 · H<span class="math inline">\(_2\)</span>/STO-3G 的 3 构型矩阵（<span class="math inline">\(R=0.74\)</span> Å；Ha）</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: right;"><span class="math inline">\(\sigma_g^2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\sigma_u^2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\sigma_g\sigma_u\)</span>（单态）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\sigma_g^2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.116759\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.181210\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9\times10^{-8}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\sigma_u^2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.181210\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.462618\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\times10^{-8}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\sigma_g\sigma_u\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9\times10^{-8}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\times10^{-8}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.168352\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>最低本征值 <span class="math inline">\(-1.137284\)</span> Ha；关联能 <span class="math inline">\(-0.020525\)</span> Ha。对照：RHF <span class="math inline">\(-1.116759\)</span>、FCI <span class="math inline">\(-1.1373\)</span>，差 <span class="math inline">\(1.6\times10^{-5}\)</span> Ha。</p>
+<p><strong>读法</strong>：双激发元 <span class="math inline">\(0.181210=(gu|gu)\)</span> 是交换型；库仑型 <span class="math inline">\((gg|uu)=0.663711\)</span> 与它差 <span class="math inline">\(3.7\)</span> 倍（脚本 <code>eri_mo</code> 的两项）。用后者代入 <span class="math inline">\(2\times2\)</span> 给 <span class="math inline">\(-0.241874\)</span> Ha，与 <span class="math inline">\(-0.020525\)</span> 差一个量级——<strong>“双激发是哪一类积分”决定关联能的量级</strong>，这不是记号问题。</p>
+<blockquote>
+<p id="prop-4-3"><strong>命题 4.3（关联的闭路表示）.</strong> 取 HF 基使 <span class="math inline">\(H_0\)</span> 对角，<span class="math inline">\(|0\rangle=|D_{\rm HF}\rangle\)</span>，<span class="math inline">\(Q=1-|0\rangle\langle0|\)</span>。基态能量 <span class="math inline">\(E\)</span> 满足 <span class="math display">\[E-E_0=\langle0|\,V\Bigl[1-Q\,(E-H_0)^{-1}Q\,V\Bigr]^{-1}|0\rangle,\]</span> 其 Neumann 展开是组态图上<strong>从 <span class="math inline">\(|0\rangle\)</span> 出发、经 <span class="math inline">\(d\le2\)</span> 的边、回到 <span class="math inline">\(|0\rangle\)</span> 的闭路之和</strong>：边权＝矩阵元 <span class="math inline">\(V_e\)</span>，中间顶点权＝<span class="math inline">\((E-E_v)^{-1}\)</span>，<span class="math inline">\(E_v=\langle D_v|H_0|D_v\rangle\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 投影算符恒等式：<span class="math inline">\(P_0(H-E)P_0=P_0(H_0-E)P_0+P_0V\sum_{n\ge0}\bigl[Q(E-H_0)^{-1}QV\bigr]^n|0\rangle\langle0|\)</span>（<span class="math inline">\(P_0=|0\rangle\langle0|\)</span>，把 <span class="math inline">\(QHQ=QH_0Q+QVQ\)</span> 逐次展开）。左端在基态上为零，右端第一项 <span class="math inline">\(=E_0-E\)</span>，移项即得。展开的第 <span class="math inline">\(n\)</span> 项是从 <span class="math inline">\(|0\rangle\)</span> 出发、经 <span class="math inline">\(n\)</span> 条 <span class="math inline">\(V\)</span> 边与 <span class="math inline">\(n\)</span> 个 <span class="math inline">\(Q\)</span> 中顶点的路径；<span class="math inline">\(V\)</span> 只在 <span class="math inline">\(d\le2\)</span> 上非零（定理 2.1）。二阶项 <span class="math inline">\(n=1\)</span>：<span class="math inline">\(|0\rangle\to D\to|0\rangle\)</span>，<span class="math inline">\(D\)</span> 为双激发（<span class="math inline">\(d=2\)</span>），给 <span class="math inline">\(|V_{0D}|^2/(E-E_D)\)</span>；取 <span class="math inline">\(E\approx E_0\)</span> 即 Zc033 式 (4.1) 的 MP2 求和。<span class="math inline">\(2\times2\)</span> 的完整求和（所有阶）由 Zc041 命题 2.1 的闭式给。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：闭路的第一条边是 <span class="math inline">\(d=2\)</span> 的双激发（定理 4.1 说 <span class="math inline">\(d=1\)</span> 在 HF 处为零）；Zc033 的”环数 <span class="math inline">\(\beta_1\)</span>“给的是<strong>通道数</strong>，本命题给的是<strong>每条通道的权重</strong>：边权 <span class="math inline">\(V_e\)</span> 与顶点权 <span class="math inline">\((E-E_v)^{-1}\)</span>。<span class="math inline">\(2\times2\)</span> 是单边情形，闭式把全部阶求和成一个根号；多通道时它就是组态图上的 resolvent 方程。</p>
+<hr />
+<h2 id="波包变分wci">§5 波包变分（WCI）</h2>
+<blockquote>
+<p id="thm-5-1"><strong>定理 5.1（Rayleigh–Ritz）.</strong> 设 <span class="math inline">\(\mathcal V\)</span> 是有限维子空间，<span class="math inline">\(H_{\mathcal V}=P_{\mathcal V}HP_{\mathcal V}\)</span>，最低本征值 <span class="math inline">\(E_{\mathcal V}\)</span>。则 1. <span class="math inline">\(E_{\mathcal V}\ge E_0\)</span>（精确基态）； 2. <span class="math inline">\(\mathcal V\subseteq\mathcal V&#39;\Rightarrow E_{\mathcal V&#39;}\le E_{\mathcal V}\)</span>； 3. 对应本征向量 <span class="math inline">\(\in\mathcal V\)</span> 且 <span class="math inline">\(\langle\psi|H|\psi\rangle=E_{\mathcal V}\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 对任意 <span class="math inline">\(\psi\in\mathcal V\)</span>，<span class="math inline">\(\langle\psi|H|\psi\rangle/\langle\psi|\psi\rangle\ge E_0\)</span>；<span class="math inline">\(E_{\mathcal V}\)</span> 是该商的下确界。单调性由”更大的集合取下确界”给。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-5-2"><strong>定理 5.2（残差判据）.</strong> 若 <span class="math inline">\(|\psi\rangle\in\mathcal V\)</span> 是 <span class="math inline">\(H_{\mathcal V}\)</span> 的本征向量、本征值 <span class="math inline">\(E\)</span>，残差 <span class="math inline">\(r=H|\psi\rangle-E|\psi\rangle\)</span>。则 <span class="math display">\[P_{\mathcal V^\perp}r=0\iff H|\psi\rangle=E|\psi\rangle .\]</span> 特别地，若基态的支撑在 <span class="math inline">\(\mathcal V\)</span> 内，则有限步内 <span class="math inline">\(E=E_0\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(P_{\mathcal V}r=H_{\mathcal V}|\psi\rangle-E|\psi\rangle=0\)</span>；故 <span class="math inline">\(r=P_{\mathcal V^\perp}r\)</span>。<span class="math inline">\(r=0\)</span> 即本征方程。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-5-3"><strong>命题 5.3（波包支撑）.</strong> 以 <span class="math inline">\(|D_c\rangle\)</span> 为中心的波包 <span class="math inline">\(\mathcal W(D_c)=\{|D\rangle:d(D,D_c)\le2\}\)</span> 满足 <span class="math display">\[\operatorname{supp}\bigl(H|D_c\rangle\bigr)\subseteq\mathcal W(D_c).\]</span></p>
+</blockquote>
+<p><em>证明.</em> 定理 2.1 的直接推论。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>算法</strong>（WCI）：从中心 <span class="math inline">\(|D_0\rangle\)</span>（最低对角）出发，<span class="math inline">\(\mathcal V=\operatorname{supp}(H|D_0\rangle)\cup\{D_0\}\)</span>；每轮在 <span class="math inline">\(\mathcal V\)</span> 内 Rayleigh–Ritz，算空间外残差 <span class="math inline">\(r_{\rm out}\)</span>，若 <span class="math inline">\(\|r_{\rm out}\|&gt;\text{tol}\)</span> 取 <span class="math inline">\(|r_{\rm out}|\)</span> 最大的组态为新中心，加入它的波包；直到 <span class="math inline">\(r_{\rm out}=0\)</span>。</p>
+<p><strong>表 5 · WCI 的两个实例（脚本 <code>fci_zero.py</code>）</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">系统</th>
+<th style="text-align: right;">维数</th>
+<th style="text-align: right;">波包数</th>
+<th style="text-align: right;">变分空间</th>
+<th style="text-align: right;">最终误差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>/STO-3G（<span class="math inline">\(S_z=0\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span>（<span class="math inline">\(E=-1.137284\)</span> Ha）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hubbard <span class="math inline">\(L=4\)</span>，<span class="math inline">\(U=4t\)</span>（4 电子）</td>
+<td style="text-align: right;"><span class="math inline">\(36\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(36\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span>（<span class="math inline">\(E=-1.953145\)</span> Ha，精确对角化同值）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：H<span class="math inline">\(_2\)</span> 的 <span class="math inline">\(1\)</span> 个波包＝HF 中心加它的 <span class="math inline">\(d\le2\)</span> 球，覆盖全部 <span class="math inline">\(4\)</span> 维单态块——“单参考”的定量形式。Hubbard 的 <span class="math inline">\(20\)</span> 个波包逐步填满 <span class="math inline">\(36\)</span> 维，能量单调下降（<span class="math inline">\(-0.449\to-1.953\)</span> Ha），这是定理 5.1 的单调性与定理 5.2 的残差判据的联合核验。<strong>波包数不是”拟合参数”：它由残差驱动、由 <span class="math inline">\(\mathcal V\)</span> 的维数封顶。</strong></p>
+<hr />
+<h2 id="记账ci">§6 记账（C／I）</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">轨道基 <span class="math inline">\(\{\phi_p\}\)</span>、<span class="math inline">\(S_z\)</span> 块</td>
+<td style="text-align: left;"><strong>I</strong></td>
+<td style="text-align: left;">本库不建分子轨道；Zc034 的 <span class="math inline">\(\varepsilon_v,t\)</span> 是 C</td>
+</tr>
+<tr>
+<td style="text-align: left;">单粒子 <span class="math inline">\(h_{pq}\)</span>、两体 <span class="math inline">\((pq\|rs)\)</span></td>
+<td style="text-align: left;"><strong>C／SCF 导出</strong></td>
+<td style="text-align: left;">Zc030 的径向 SCF／Zc034 的图谱；本篇 H<span class="math inline">\(_2\)</span> 的积分由脚本自算</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(R\)</span>（核距）</td>
+<td style="text-align: left;"><strong>初值·边界</strong></td>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span> 的最小输入</td>
+</tr>
+<tr>
+<td style="text-align: left;">组态图、<span class="math inline">\(d\le2\)</span>、Hückel 极限、Brillouin</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">§1–§4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(2\times2\)</span> 闭式</td>
+<td style="text-align: left;"><strong>定理（Zc041）</strong></td>
+<td style="text-align: left;">命题 4.2 的单边情形</td>
+</tr>
+<tr>
+<td style="text-align: left;">波包、残差判据</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">通用 FCI 程序、多参考 k 标度</td>
+<td style="text-align: left;"><strong>开放</strong></td>
+<td style="text-align: left;">背靠 Zc041 §5 的记账；本篇给结构与最小实例</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<ol type="1">
+<li><strong>最小实例不是 Fe 的 CI</strong>：H<span class="math inline">\(_2\)</span>/STO-3G 只有 <span class="math inline">\(2\)</span> 个空间轨道；组态图 <span class="math inline">\(J(4,2)\)</span> 的 <span class="math inline">\(6\)</span> 个顶点是本篇的全部数值对象。多通道耦合（<span class="math inline">\(\binom{2K}{N}\)</span> 维）只给结构，不给数值。</li>
+<li><strong>Hubbard 是合成系统</strong>：<span class="math inline">\(U/t=4\)</span>、<span class="math inline">\(L=4\)</span> 的 <span class="math inline">\(36\)</span> 维块验证的是算法的单调与精确收敛，不是分子能量；Hubbard 的 <span class="math inline">\(d=2\)</span> 边为零（表 2），与分子的”双激发边主导”不同。</li>
+<li><strong>组态图的轨道基是 I</strong>：换基（正则／自然轨道）会改变边的权重与波包大小；定理 2.1 与定理 3.1 的证明（§2、§3）只用指标的对称差与 <span class="math inline">\(h\)</span> 的本征基，不依赖所选轨道基。</li>
+<li><strong>积分的口径</strong>：H<span class="math inline">\(_2\)</span> 的 <span class="math inline">\(2p\)</span>／<span class="math inline">\(3d\)</span> 基组不在本篇；Zb113 的 <span class="math inline">\(4\)</span> 函数 <span class="math inline">\(10\)</span> 构型 FCI（<span class="math inline">\(4.05\)</span> eV）是同一结构在更大基组上的实例。</li>
+<li><strong>波包数的标度</strong>：Hubbard 的 <span class="math inline">\(20\)</span> 个波包是 <span class="math inline">\(36\)</span> 维的 <span class="math inline">\(56\%\)</span>；更大维数的波包数标度不在本篇（开放，背靠 Zc041 §5）。</li>
+</ol>
+<hr />
+<h2 id="复跑">§8 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero261114</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/fci_zero.py</span></code></pre></div>
+<p><strong>核对数</strong>（<code>data/fci_zero.json</code>）：</p>
+<ul>
+<li>H<span class="math inline">\(_2\)</span>/STO-3G：<span class="math inline">\(S=0.659873\)</span>、<span class="math inline">\(E_{\rm RHF}=-1.116759\)</span>、<span class="math inline">\(E_{\rm FCI}=-1.137284\)</span>、<span class="math inline">\(E_{\rm corr}=-0.020525\)</span>；对照 <span class="math inline">\(-1.1168/-1.1373\)</span>。</li>
+<li>Hückel 极限：<span class="math inline">\(V=0\)</span> 谱 <span class="math inline">\((-1.791515,-1.013274,-0.235033)\)</span> 与单粒子谱和逐项相等。</li>
+<li>Brillouin：<span class="math inline">\(F_{01}=6.7\times10^{-8}\)</span>。</li>
+<li>组态图：<span class="math inline">\(6\)</span> 顶点、<span class="math inline">\(12\)</span> 条 <span class="math inline">\(d=1\)</span> 边、<span class="math inline">\(3\)</span> 条 <span class="math inline">\(d=2\)</span> 边、度 <span class="math inline">\(5\)</span>。</li>
+<li>Hubbard：<span class="math inline">\(36\)</span> 维、精确 <span class="math inline">\(-1.953145\)</span>；WCI <span class="math inline">\(20\)</span> 轮、波包 <span class="math inline">\(20\)</span>、误差 <span class="math inline">\(0\)</span>；<span class="math inline">\(L=2\)</span> 解析 <span class="math inline">\(-0.828427=U/2-\sqrt{(U/2)^2+4t^2}\)</span>。</li>
+<li>通用 FCI 对 H<span class="math inline">\(_2\)</span> 的独立复核：<span class="math inline">\(4\)</span> 维、<span class="math inline">\(-1.137284\)</span>，与 CSF 公式差 <span class="math inline">\(0\)</span>。</li>
+</ul>
+<p><strong>一句话</strong>：<strong>FCI 的 Zero 化是把行列式空间换成组态图：维数是 <span class="math inline">\(\binom{2K}{N}\)</span>，<span class="math inline">\(H\)</span> 只连 <span class="math inline">\(d\le2\)</span>，<span class="math inline">\(V=0\)</span> 时退化为 Zc034 的图谱（谱＝单粒子谱和），打开 <span class="math inline">\(V\)</span> 后关联从 <span class="math inline">\(d=2\)</span> 的交换型边进来（H<span class="math inline">\(_2\)</span>：<span class="math inline">\(0.1812\)</span> 给 <span class="math inline">\(-0.0205\)</span> Ha），波包变分在图上单调收敛到精确。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc047,
+  title  = {组态相互作用的 Zero 化：组态图、局域性、Hückel 极限与波包变分},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc047},
+  url    = {https://sdoygb.github.io/Zero/Zc047/}
+}</pre></div><div class="nav"><a href="../Zc046/">← Zc046</a><a href="../Zc048/">Zc048 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb096 · 光的波长、能量、波粒二象与交换：从色散到整数记录</title>
+<meta name="description" content="光的波长、能量、波粒二象与交换：从色散到整数记录">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb096 · 光的波长、能量、波粒二象与交换：从色散到整数记录</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb001（单位与锚）、Zb003（层表）、Zb005（色散与波长）、Zb008（差分能量）、Zb013（两个偏振）、Zb014（受迫稳态与频率锁定）、Zb018（读出计数与 Born 比值）、Zb021（无信号）、Zb026（相位与 $2\pi$）、Zb027（双缝与条纹）、Zb074（记录层、端口、存储能）、Zb095（光的定义）</td></tr><tr><th>关联脚本</th><td><details><summary>4 项</summary><div>`ZeroGPU/src/zb096_lattice_fringe_law.py`、`zb096_fringe_image.py`、`zb096_eikonal_check.py`、`zb096_single_photon_fringe.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>4 项</summary><div>`ZeroGPU/results/zb096_lattice_fringe_law.json`、`zb096_fringe_image.json`、`zb096_eikonal_check.json`、`zb096_single_photon_fringe.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-10</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>光的五件事——波长、能量、波粒二象、干涉、与物质的交换——在 Zero 里各自挂在不同的层上，串起来是两条链：</p>
+<p><span class="math display">\[
+\underbrace{q}_{\text{舞台相位}}\ \xrightarrow{\text{Zb005 定理 2.2}}\ \underbrace{\omega,\lambda}_{\text{波的量}}\ \xrightarrow{\hbar\ \text{是单位}}\ \underbrace{E,p}_{\text{能量的量}}\ \xrightarrow{\text{Zb074 定义 1.3}}\ \underbrace{\text{整数份}}_{\text{记录}}\ \xrightarrow{\text{Zb018 定理 2.2}}\ \underbrace{\text{率}=|A|^2}_{\text{条纹}}
+\tag{0.1}
+\]</span></p>
+<p><span class="math display">\[
+\underbrace{\text{光}}_{\text{零质量模}}\ \to\ \underbrace{\text{端口}}_{\text{边界一块}}\ \xrightarrow{\ \text{受迫项}\ }\ \underbrace{\text{频率锁定}}_{\text{Zb014}}\ \xrightarrow{\ \text{阻尼}\ }\ \underbrace{E_{\rm store}=\delta^{\mathsf T}L\delta}_{\text{记录的二次型}}\ \xrightarrow{\ \text{只增}\ }\ \text{不可逆}
+\tag{0.2}
+\]</span></p>
+<p>本篇给十条定理、四条推论、两条命题，全部带篇内证明：定理 2.1（<span class="math inline">\(\lambda f=v_{\rm ph}\)</span> 在格上是恒等式，修正系数 <span class="math inline">\(1/24\)</span>）、定理 3.1（<span class="math inline">\(E=\omega\)</span>，<span class="math inline">\(\hbar\)</span> 是单位）、定理 3.2（<span class="math inline">\(E=p\,v_{\rm ph}\le pc\)</span>）、定理 4.1（读出率 <span class="math inline">\(=\lvert A\rvert^2\)</span>）、定理 2.4（格上条纹间距用 <span class="math inline">\(\sin q\)</span>：修正因子 <span class="math inline">\(q/\sin q=1+q^2/6\)</span>）、定理 2.6（亮纹位置的精确式：驻相点）、定理 5.1（条纹可见度）、定理 6.1（自由光不改物质的条件）、定理 7.1（吸收功率 <span class="math inline">\(P=\gamma f^2\lVert U\rVert^2\)</span>）、定理 7.2（吸收线是洛伦兹线）、定理 7.3（积分吸收与 <span class="math inline">\(\gamma\)</span> 无关）、定理 9.1（发射只要求记录变均匀），以及推论 2.2／2.3／3.3／4.2／4.3／5.2／6.2／7.4／10.1、命题 8.1／8.2。</p>
+<p>两条结论：<strong>波粒二象不是两种对象，是同一个模在两层上的两种记法</strong>（<span class="math inline">\(\mathrm{L2}\)</span> 记连续振幅与相位，<span class="math inline">\(\mathrm{L1}&#39;\)</span> 记整数份）；<strong>交换不是”光被吃掉、又被吐出”，而是记录非均匀性的涨落</strong>——吸收是局部猛增，发射是全局填平。</p>
+<h2 id="一记号与层定位">一、记号与层定位</h2>
+<p>记舞台格距为 <span class="math inline">\(a\)</span>，<span class="math inline">\(c\)</span> 为每步位移（无量纲，Zb001 的单位表），故物理光速 <span class="math inline">\(c_{\rm phys}=ac\)</span>。Bloch 模的波数为 <span class="math inline">\(q\in(0,\pi)\)</span>，角频率 <span class="math inline">\(\omega(q)=2c\lvert\sin(q/2)\rvert\)</span>（Zb005 定理 2.2），<span class="math inline">\(f=\omega/2\pi\)</span>。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">记号</th>
+<th style="text-align: left;">所属层</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(q\)</span>、相位 <span class="math inline">\(\varphi\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{L1}\)</span>（词层的相位）</td>
+<td style="text-align: left;">Zb003 定义 2.1、Zb026</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\omega,f,\lambda\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{L2}\)</span>（模的量）</td>
+<td style="text-align: left;">Zb005 定理 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(E,p\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{L2}\)</span> 的量，经 <span class="math inline">\(\hbar\)</span> 换算</td>
+<td style="text-align: left;">Zb005 表 4.4（<span class="math inline">\(\hbar\)</span> 是单位）</td>
+</tr>
+<tr>
+<td style="text-align: left;">记录的”份”</td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{L1}&#39;\)</span>（闭合计数）</td>
+<td style="text-align: left;">Zb074 定义 1.1／定义 1.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">屏上的读数 <span class="math inline">\(N(P)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm R\)</span>（读出计数）</td>
+<td style="text-align: left;">Zb018 定理 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">端口（与物质耦合的那一块）</td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{L2}\)</span> 的切分</td>
+<td style="text-align: left;">Zb074 定义 5.1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>通俗地说</strong>：<span class="math inline">\(q\)</span> 是”波在每一格上走了多少相位”，<span class="math inline">\(a\)</span> 是”一格多长”，<span class="math inline">\(c\)</span> 是”一步走多少格”。这三个量定下之后，波长、频率、能量全都不是新的东西，只是同一件事的不同写法。</p>
+<h2 id="二波长">二、波长</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（波长-频率-速度：格上的恒等式）.</strong> 对 <span class="math inline">\(q\in(0,\pi)\)</span>，格上波长为 <span class="math inline">\(\lambda=2\pi a/q\)</span>，且 <span class="math display">\[\lambda f=a\,\omega(q)/q=ac\,\frac{\sin(q/2)}{q/2}=c_{\rm phys}\Bigl(1-\frac{q^2}{24}+O(q^4)\Bigr).\]</span></p>
+</blockquote>
+<p><em>证明.</em> 波长定义为相位每走 <span class="math inline">\(2\pi\)</span> 经过的长度：一格给相位 <span class="math inline">\(q\)</span>，故 <span class="math inline">\(2\pi\)</span> 给 <span class="math inline">\(2\pi a/q\)</span>（Zb005 推论 3.3）。频率 <span class="math inline">\(f=\omega/2\pi\)</span>，故 <span class="math inline">\(\lambda f=(2\pi a/q)(\omega/2\pi)=a\omega/q\)</span>。 代入 <span class="math inline">\(\omega=2c\lvert\sin(q/2)\rvert\)</span> 得 <span class="math inline">\(a\omega/q=ac\sin(q/2)/(q/2)\)</span>。由 <span class="math inline">\(\sin x=x-x^3/6+O(x^5)\)</span> 取 <span class="math inline">\(x=q/2\)</span> 得 <span class="math inline">\(\sin(q/2)/(q/2)=1-q^2/24+O(q^4)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>通俗地说</strong>：我们平常写的”波长乘频率等于速度”，在 Zero 里<strong>不是定义，而是一个恒等式</strong>——两边都由 <span class="math inline">\(q\)</span> 定出来，谁也离不开谁。而且它有个尾巴：短波端（<span class="math inline">\(q\)</span> 不小的时候）算出来的”速度”比光速小一点，差的东西是 <span class="math inline">\(q^2/24\)</span>，跟 Zb095 命题 9.3 给的是同一个函数。这不是误差，是格子本身的样子。</p>
+<blockquote>
+<p id="cor-2-2"><strong>推论 2.2（相速度与波长-频率同源）.</strong> 相速度 <span class="math inline">\(v_{\rm ph}:=\lambda f\)</span> 满足 <span class="math inline">\(v_{\rm ph}=c_{\rm phys}\sin(q/2)/(q/2)\le c_{\rm phys}\)</span>，等号只在 <span class="math inline">\(q\to0\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 由定理 2.1 立即得表达式；<span class="math inline">\(\sin x/x\le1\)</span>（<span class="math inline">\(x&gt;0\)</span>）给出不等式，等号只在 <span class="math inline">\(x\to0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>通俗地说</strong>：光在格子上”每一格都停一下”，所以走得比极限慢；只有波长足够长（<span class="math inline">\(q\)</span> 很小），它才像是毫无阻碍地跑。</p>
+<blockquote>
+<p id="cor-2-3"><strong>推论 2.3（条纹间距，接 Zb027）.</strong> 缝距 <span class="math inline">\(d\)</span>、屏距 <span class="math inline">\(L\)</span> 时，相邻亮纹间距 <span class="math inline">\(\Delta y=\lambda L/d=2\pi aL/(dq)\)</span>；屏的格距为 <span class="math inline">\(a\)</span> 时条纹可分辨当且仅当 <span class="math inline">\(\Delta y\ge 2a\)</span>（Zb027 定理 3.2、推论 3.3）。</p>
+</blockquote>
+<p><em>证明.</em> 首式即 Zb027 命题 2.2 代入定理 2.1 的 <span class="math inline">\(\lambda\)</span>。可分辨条件即 Zb027 推论 3.3。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>通俗地说</strong>：波长越长条纹越宽，缝距越大条纹越窄，屏越远条纹越宽——这三件事都由 <span class="math inline">\(\lambda\)</span> 一个量带着。而屏本身也是一格一格的，条纹窄到小于两格就”采样不出来”，这是格子给的硬底线，不是仪器不够好。 但这条是<strong>长波极限</strong>的式子；短波端要换成下面的定理 2.4。</p>
+<blockquote>
+<p id="thm-2-4"><strong>定理 2.4（格上条纹间距：用 <span class="math inline">\(\sin q\)</span>，不是 <span class="math inline">\(q\)</span>）.</strong> 两个同相点源相距 <span class="math inline">\(d\)</span>、屏距 <span class="math inline">\(L\)</span>，在二维方格子（格距 <span class="math inline">\(a\)</span>）上： <span class="math display">\[\Delta y=\frac{2\pi aL}{d\,\sin q}=\frac{\lambda_{\rm lat}L}{d}\cdot\frac{q}{\sin q},\qquad \frac{q}{\sin q}=1+\frac{q^2}{6}+O(q^4).\]</span> 精确形式：第 <span class="math inline">\(n\)</span> 级亮纹在 <span class="math inline">\(y_n=L\tan\bigl(\arcsin(n\lambda_{\rm eff}/d)\bigr)\)</span>，其中 <span class="math inline">\(\lambda_{\rm eff}:=2\pi a/\sin q\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 二维色散（Zb005 定理 2.2 的二维版）：<span class="math inline">\(\omega^2=c^2\bigl[\lambda(q_x)+\lambda(q_y)\bigr]\)</span>，<span class="math inline">\(\lambda(q)=4\sin^2(q/2)\)</span>。 点源到屏点的场由驻相点主导：相位 <span class="math inline">\(\Phi=q_xx+q_yy\)</span>，且群速度 <span class="math inline">\(\nabla_q\omega\propto(\sin q_x,\sin q_y)\)</span> 平行于位移 <span class="math inline">\((x,y)\)</span>。 小角下（<span class="math inline">\(y\ll L\)</span>，<span class="math inline">\(q_x\simeq q_0\)</span>、<span class="math inline">\(q_y\ll1\)</span>）：<span class="math inline">\(\sin q_y=\sin q_0\cdot(y/L)\)</span>，故 <span class="math display">\[\frac{\partial\Phi}{\partial y}=\sin q_0\cdot\frac yL ,\]</span> 即<strong>横向相位梯度是 <span class="math inline">\(\sin q_0\)</span>，不是 <span class="math inline">\(q_0\)</span></strong>。两源相距 <span class="math inline">\(d\)</span> 给相位差 <span class="math inline">\(\Delta\Phi=\sin(q_0)\,d\,y/L\)</span>；亮纹条件 <span class="math inline">\(\Delta\Phi=2\pi n\)</span> 给 <span class="math display">\[y_n=\frac{2\pi nL}{d\sin q_0}\quad\Longrightarrow\quad \Delta y=\frac{2\pi L}{d\sin q_0}.\]</span> 与 <span class="math inline">\(\lambda_{\rm lat}=2\pi/q_0\)</span> 相比得修正因子 <span class="math inline">\(q_0/\sin q_0\)</span>；由 <span class="math inline">\(\sin q=q-q^3/6+\cdots\)</span> 得 <span class="math inline">\(q/\sin q=1+q^2/6+O(q^4)\)</span>。 精确形式由 <span class="math inline">\(\sin\theta_n=n\lambda_{\rm eff}/d\)</span> 与 <span class="math inline">\(y=L\tan\theta\)</span> 联立得到。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>通俗地说</strong>：格子上条纹的”尺子”不是波数 <span class="math inline">\(q\)</span>，而是 <span class="math inline">\(\sin q\)</span>。长波时两者几乎相等（差 <span class="math inline">\(q^2/6\)</span>），短波时差得多——所以<strong>短波的条纹比教科书公式算的更宽</strong>，不是更窄。</p>
+<blockquote>
+<p id="cor-2-5"><strong>推论 2.5（等价形式：用群速度）.</strong> 记 <span class="math inline">\(\lambda_{\rm cont}:=2\pi c/\omega\)</span>、<span class="math inline">\(v_{\rm g}:=d\omega/dq=c\cos(q/2)\)</span>，则 <span class="math display">\[\Delta y=\frac{\lambda_{\rm cont}L}{d}\cdot\frac{c}{v_{\rm g}}.\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\sin q=2\sin(q/2)\cos(q/2)=(\omega/c)\cos(q/2)\)</span>（Zb005 定理 2.2），故 <span class="math inline">\(2\pi/(\sin q)=2\pi c/(\omega\cos(q/2))=\lambda_{\rm cont}\cdot c/v_{\rm g}\)</span>。代入定理 2.4。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>通俗地说</strong>：格子让光走得比极限慢（<span class="math inline">\(v_{\rm g}&lt;c\)</span>），而条纹的宽窄跟着”走得多慢”放大——走得越慢，条纹越宽。修正因子就是 <span class="math inline">\(c/v_{\rm g}\)</span>。</p>
+<p><strong>数值核验（判据 D3）.</strong> 二维格子、<span class="math inline">\(a=1\)</span>、<span class="math inline">\(c=1\)</span>、边缘加阻尼（耗散端口）、屏取在吸收层之前；两个同相受迫顶点（Zb014 定理 1.2 的稳态解），屏读数 <span class="math inline">\(N(y)=\lvert U_1+U_2\rvert^2\)</span>（Zb018 定理 2.2）。 以两路相位差的斜率定条纹周期，与定理 2.4 的闭式比较（<span class="math inline">\(L=410\)</span>）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(q\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\sin q\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(d=30\)</span>：测得 / 闭式</th>
+<th style="text-align: right;"><span class="math inline">\(d=50\)</span>：测得 / 闭式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">0.3429</td>
+<td style="text-align: right;">1.015</td>
+<td style="text-align: right;">1.011</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.4794</td>
+<td style="text-align: right;">1.008</td>
+<td style="text-align: right;">1.009</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.60</td>
+<td style="text-align: right;">0.5646</td>
+<td style="text-align: right;">1.007</td>
+<td style="text-align: right;">1.008</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.708</td>
+<td style="text-align: right;">0.6502</td>
+<td style="text-align: right;">1.006</td>
+<td style="text-align: right;">1.006</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.80</td>
+<td style="text-align: right;">0.7174</td>
+<td style="text-align: right;">1.005</td>
+<td style="text-align: right;">1.005</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.90</td>
+<td style="text-align: right;">0.7833</td>
+<td style="text-align: right;">1.004</td>
+<td style="text-align: right;">1.005</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读数</strong>：比值稳定在 <span class="math inline">\(1.005\)</span>–<span class="math inline">\(1.015\)</span>（偏差来自小角近似与拟合窗口），而用 <span class="math inline">\(\lambda_{\rm lat}L/d\)</span> 时比值随 <span class="math inline">\(q\)</span> 掉到 <span class="math inline">\(0.87\)</span>（<span class="math inline">\(q=0.9\)</span>）——<strong><span class="math inline">\(\sin q\)</span> 是正确的尺子，<span class="math inline">\(q\)</span> 不是</strong>。</p>
+<p><strong>成图（判据 D4）.</strong> 同一格点解直接画成明暗：<span class="math inline">\(q=0.7078\)</span>、<span class="math inline">\(d=150\)</span>、缝宽 <span class="math inline">\(7\)</span>、<span class="math inline">\(L=350\)</span>，屏上 <span class="math inline">\(9\)</span> 条亮纹、<span class="math inline">\(8\)</span> 条暗纹，测得可见度 <span class="math inline">\(V=0.987\)</span>，条纹周期与定理 2.4 的预测相差在 <span class="math inline">\(1\%\)</span> 内。图见 <code>ZeroGPU/results/zb096_fringe_lab_view.png</code>（左：舞台上的光强；右：屏上的明暗）与 <code>zb096_fringe_single_photon.png</code>（同一屏按 <span class="math inline">\(p\propto\lvert U_1+U_2\rvert^2\)</span> 逐份记录，<span class="math inline">\(200/2000/20000\)</span> 次）。亮度全部取自格点解；显示用的 <span class="math inline">\(\gamma\)</span> 只影响灰阶刻度，不改物理。</p>
+<blockquote>
+<p id="thm-2-6"><strong>定理 2.6（亮纹位置的精确式：驻相点）.</strong> 二维方格子上的受迫稳态，点源到屏点 <span class="math inline">\((L,y)\)</span> 的相位为 <span class="math display">\[\Phi(L,y)=q_xL+q_yy,\qquad \sin q_x=\lambda\frac{L}{r},\quad \sin q_y=\lambda\frac{y}{r},\quad r=\sqrt{L^2+y^2},\]</span> 其中 <span class="math inline">\(\lambda\in(0,1)\)</span> 由色散 <span class="math inline">\(4c^2\bigl[\sin^2(q_x/2)+\sin^2(q_y/2)\bigr]=\omega^2\)</span> 唯一确定。两源相距 <span class="math inline">\(d\)</span> 时，亮纹由 <span class="math display">\[\Phi(L,\,y+d/2)-\Phi(L,\,y-d/2)=2\pi n\]</span> 给出。</p>
+</blockquote>
+<p><em>证明.</em> 由驻相原理，点源的远场由<strong>群速度与位移平行</strong>的那个模主导：<span class="math inline">\(\nabla_q\omega\parallel(\Delta_x,\Delta_y)\)</span>。 二维格子 <span class="math inline">\(\nabla_q(\omega^2)=2c^2(\sin q_x,\sin q_y)\)</span>，故条件即 <span class="math inline">\(\sin q_x/\Delta_x=\sin q_y/\Delta_y=\lambda/r\)</span>。 该模在屏点的相位是 <span class="math inline">\(q\cdot\Delta=q_x\Delta_x+q_y\Delta_y\)</span>。两源叠加的干涉项为 <span class="math inline">\(\cos\Delta\Phi\)</span>，亮纹 <span class="math inline">\(\Delta\Phi=2\pi n\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>小角极限</strong>：<span class="math inline">\(q_y\ll1\)</span>、<span class="math inline">\(q_x\simeq q_0\)</span> 时 <span class="math inline">\(\sin q_y\simeq\lambda\,y/L\)</span> 且 <span class="math inline">\(\lambda=\sin q_0\)</span>，故 <span class="math inline">\(\Delta\Phi\simeq\sin(q_0)\,d\,y/L\)</span>——即定理 2.4 的 <span class="math inline">\(\sin\theta_n=n\lambda_{\rm eff}/d\)</span>，<span class="math inline">\(\lambda_{\rm eff}=2\pi a/\sin q_0\)</span>。</p>
+<p><strong>逐级对账（判据 D5）.</strong> 同一格点解（<span class="math inline">\(q=0.707832\)</span>、<span class="math inline">\(d=150\)</span>、<span class="math inline">\(L=350\)</span>，图见上），亮纹位置三种算法：</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">级 <span class="math inline">\(n\)</span></th>
+<th style="text-align: right;">实测（格）</th>
+<th style="text-align: right;">定理 2.6（驻相点）</th>
+<th style="text-align: right;">定理 2.4（小角闭式）</th>
+<th style="text-align: right;">教科书 <span class="math inline">\(\lambda L/d\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">22.90</td>
+<td style="text-align: right;">22.5</td>
+<td style="text-align: right;">20.7</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">45.98</td>
+<td style="text-align: right;">45.1</td>
+<td style="text-align: right;">41.4</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">69</td>
+<td style="text-align: right;">69.44</td>
+<td style="text-align: right;">67.6</td>
+<td style="text-align: right;">62.1</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">93</td>
+<td style="text-align: right;">93.48</td>
+<td style="text-align: right;">90.2</td>
+<td style="text-align: right;">82.8</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读数</strong>：定理 2.6 与实测差 <span class="math inline">\(\le0.48\)</span> 格（<span class="math inline">\(\le0.5\%\)</span>，即屏的半个格距内）；小角闭式差 <span class="math inline">\(0.5\)</span>–<span class="math inline">\(2.8\)</span> 格；教科书公式差 <span class="math inline">\(2.3\)</span>–<span class="math inline">\(10.2\)</span> 格，且<strong>偏差随级数增长</strong>（第 4 级差 <span class="math inline">\(11\%\)</span>）。 偏差增长的来源是双重近似：用 <span class="math inline">\(q\)</span> 代替 <span class="math inline">\(\sin q\)</span>（约 <span class="math inline">\(+9\%\)</span>）与用 <span class="math inline">\(\theta\)</span> 代替 <span class="math inline">\(\tan\theta\)</span>（随级数增大）。</p>
+<p><strong>通俗地说</strong>：教科书公式在”波长比缝距小得多、且条纹都在正前方”时才准。这里波长 <span class="math inline">\(8.9\)</span> 格、缝距 <span class="math inline">\(150\)</span> 格，比值不算小，条纹又排到偏角 <span class="math inline">\(15^\circ\)</span>，两个近似都开始失效——<strong>格点解把这两笔误差一起算对了</strong>。</p>
+<p><strong>通俗地说</strong>：这一条是”格子能看见、连续理论看不见”的地方。同一个装置，波长只要短到十几个格距，条纹就比 <span class="math inline">\(\lambda L/d\)</span> 算出来的宽百分之几到百分之十几；而且宽的方向与幅度都由 <span class="math inline">\(\sin q\)</span> 定死，不是自由参数。</p>
+<h2 id="三能量与动量">三、能量与动量</h2>
+<p><strong>关于 <span class="math inline">\(\hbar\)</span> 的记账</strong>：<span class="math inline">\(\hbar\)</span> 是<strong>单位</strong>（Zb005 表 4.4：约定 <span class="math inline">\(\hbar=1\)</span> 是单位选取），所以”能量”与”频率”在数值上同一件事，不是两条独立的物理。</p>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（模的能量-频率）.</strong> 取 <span class="math inline">\(\hbar=1\)</span>，则单模的能量与角频率同数：<span class="math inline">\(E(q)=\omega(q)=2c\lvert\sin(q/2)\rvert\)</span>；<span class="math inline">\(E\le 2c\)</span>，长波极限 <span class="math inline">\(E\simeq cq\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(E=\hbar\omega\)</span> 是 <span class="math inline">\(\hbar\)</span> 作单位时的换算（Zb005 表 4.4 的判据：换一次单位能变成 <span class="math inline">\(1\)</span> 的是单位）；取 <span class="math inline">\(\hbar=1\)</span> 得 <span class="math inline">\(E=\omega\)</span>。上界与极限由 <span class="math inline">\(\lvert\sin\rvert\le1\)</span> 与 <span class="math inline">\(\sin x\simeq x\)</span> 给出（Zb005 命题 2.3）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>通俗地说</strong>：光的”颜色”就是它的能量。这不是两个量碰巧成比例，而是在库里 <span class="math inline">\(\hbar\)</span> 被当成”米”那样的单位，所以颜色和能量本来就是一回事。</p>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（能量-动量，<span class="math inline">\(E=pc\)</span> 是长波极限）.</strong> 取 <span class="math inline">\(\hbar=1\)</span>，动量 <span class="math inline">\(p=q\)</span>，则 <span class="math display">\[E=p\,v_{\rm ph}=2c\sin\frac p{2c}=cp\,\frac{\sin(p/2c)}{p/2c}\ \le\ cp ,\]</span> 长波极限 <span class="math inline">\(E\simeq cp\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(p=\hbar q=q\)</span>。除以 <span class="math inline">\(p\)</span>：<span class="math inline">\(E/p=2c\sin(q/2)/q=c\sin(q/2)/(q/2)=v_{\rm ph}\)</span>（推论 2.2）。代入 <span class="math inline">\(q=p\)</span> 得第二式。 由 <span class="math inline">\(\sin x/x\le1\)</span> 得 <span class="math inline">\(E\le cp\)</span>；<span class="math inline">\(q\to0\)</span> 时 <span class="math inline">\(\sin x/x\to1\)</span> 得极限。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>通俗地说</strong>：这就是”光子没有质量却有动量”的答案。在 Zero 里，动量<strong>不是</strong>质量乘速度——它是舞台上波数 <span class="math inline">\(q\)</span>（相位每格变多少）。没有质量的东西当然也能有 <span class="math inline">\(q\)</span>，于是也有动量。而 <span class="math inline">\(E=pc\)</span> 只在长波端严格成立，短波端要打那个 <span class="math inline">\(\sin x/x\)</span> 的折扣。</p>
+<blockquote>
+<p id="cor-3-3"><strong>推论 3.3（份数与振幅平方）.</strong> 设模的经典能量为差分能量的二次型 <span class="math inline">\(\mathcal E(A)\)</span>（Zb008 定理 4.1），则”份数” <span class="math inline">\(n:=\mathcal E(A)/(\hbar\omega)\)</span> 与振幅平方成正比：<span class="math inline">\(\mathcal E(A)=\kappa A^2\Rightarrow n=\kappa A^2/(\hbar\omega)\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 由 Zb008 定理 4.1，能量是场的二次型，故与振幅平方成比例，比例常数 <span class="math inline">\(\kappa\)</span> 由舞台定。除以单份能量 <span class="math inline">\(\hbar\omega\)</span>（定理 3.1）即得。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>通俗地说</strong>：光的”亮度”（即振幅的平方）除以一份的能量，就是”有多少份”。同一束光里份数多，看起来就亮；份数少，就是”很暗的光”。这也解释了为什么弱光不等于低频率：亮度管份数，颜色管每份多大。</p>
+<p><strong>记账</strong>：把”一次闭合”与”一份 <span class="math inline">\(\hbar\omega\)</span>“对应起来，是本篇取的<strong>记账（C）</strong>——库里没有把闭合计数与能量绑定的定理（Zb074 定义 1.3 只说记录是计数、不含内容）。</p>
+<h2 id="四波粒二象两层上的两种记法">四、波粒二象：两层上的两种记法</h2>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（读出率由振幅平方给）.</strong> 设两路振幅在屏上一点 <span class="math inline">\(P\)</span> 贡献 <span class="math inline">\(\alpha_1e^{i\varphi_1},\alpha_2e^{i\varphi_2}\)</span>，屏上的读数是位置投影族 <span class="math inline">\(\{P_P\}\)</span>（按屏的分辨格正交），则 <span class="math display">\[N(P)=\operatorname{tr}(\rho P_P)=\bigl|\alpha_1e^{i\varphi_1}+\alpha_2e^{i\varphi_2}\bigr|^2=I(P).\]</span></p>
+</blockquote>
+<p><em>证明.</em> 由 Zb018 定理 2.2，读出计数 <span class="math inline">\(N_k=\operatorname{tr}(\rho P_k)\)</span>，比值 <span class="math inline">\(p_k=N_k/N\)</span>；纯态 <span class="math inline">\(\rho=\lvert\psi\rangle\langle\psi\rvert\)</span> 时 <span class="math inline">\(\operatorname{tr}(\rho P_P)=\lvert\langle P\lvert\psi\rangle\rvert^2\)</span>，而 <span class="math inline">\(\langle P\lvert\psi\rangle=\alpha_1e^{i\varphi_1}+\alpha_2e^{i\varphi_2}\)</span>（两路振幅相加，Zb027 定义 1.1）。展开即 <span class="math inline">\(I(P)\)</span>（Zb027 定理 1.2）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>通俗地说</strong>：屏上”有多亮”不是把两路的亮度加起来，而是把两路的<strong>振幅</strong>先加起来、再平方。这就是干涉的全部秘密——加的是”波”，看到的是”亮”。</p>
+<blockquote>
+<p id="cor-4-2"><strong>推论 4.2（二象是两层，不是两种东西）.</strong> 同一个模：在 <span class="math inline">\(\mathrm{L2}\)</span> 上它是连续的振幅与相位（决定率，定理 4.1）；在 <span class="math inline">\(\mathrm{L1}&#39;\)</span> 上它写成<strong>整数份</strong>的记录（Zb074 定义 1.1 的 <span class="math inline">\(g(m_t)\)</span> 是闭合数，定义 1.3 说记录只含”多少份”）。</p>
+</blockquote>
+<p><em>证明.</em> 由 Zb074 定义 1.1，<span class="math inline">\(R_{t+1}=R_t+g(m_t)\)</span>，<span class="math inline">\(g\)</span> 取值为非负整数，故记录是整数；由定理 4.1，单次事件的落点按 <span class="math inline">\(p(P)=\lvert A(P)\rvert^2\)</span> 抽样，故多次的平均是连续的。两层各记各的：一层连续、一层整数。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>通俗地说</strong>：<strong>波和粒子不是同一个东西的两种样子，而是同一件事的两个账本。</strong> 一个账本记”振幅多大、相位多少”（连续，决定概率），另一个账本记”这里被记了几分”（整数，数得清）。看哪一个账本，就得到哪一种描述——这就是”二象”为何看起来矛盾、实际不矛盾。</p>
+<blockquote>
+<p id="cor-4-3"><strong>推论 4.3（单量子干涉的机制）.</strong> 若光源弱到每次只有一份，则每次只在屏上留下<strong>一份</strong>记录（一个点）；<span class="math inline">\(N\)</span> 次之后，第 <span class="math inline">\(P\)</span> 点的记录数 <span class="math inline">\(\approx N\,p(P)=N\,I(P)/\sum I\)</span>，条纹按 <span class="math inline">\(I(P)\)</span> 调制，与 <span class="math inline">\(N\)</span> 的大小无关。</p>
+</blockquote>
+<p><em>证明.</em> 由推论 4.2，单次事件写一份整数记录，落点按定理 4.1 的 <span class="math inline">\(p(P)\)</span> 抽样；独立重复 <span class="math inline">\(N\)</span> 次的直方图期望为 <span class="math inline">\(Np(P)\)</span>。<span class="math inline">\(p(P)\propto I(P)\)</span> 与 <span class="math inline">\(N\)</span> 无关，故调制不变。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>通俗地说</strong>：这就是”一个光子也能干涉”的答案——不是它同时穿过两条缝，而是<strong>它落在哪里、由两路振幅的平方说了算</strong>；每次只留一个点，点多了就显出一条条亮暗。干涉从来不要求”同时走两条路”，只要求”落点由两条路的振幅共同定”。</p>
+<h2 id="五干涉的定量可见度与偏振">五、干涉的定量：可见度与偏振</h2>
+<blockquote>
+<p id="thm-5-1"><strong>定理 5.1（条纹可见度）.</strong> 取 <span class="math inline">\(I(\Delta\varphi)=I_1+I_2+2\sqrt{I_1I_2}\cos\Delta\varphi\)</span>（Zb027 定理 1.2），定义 <span class="math inline">\(V:=(I_{\max}-I_{\min})/(I_{\max}+I_{\min})\)</span>，则 <span class="math display">\[V=\frac{2\sqrt{I_1I_2}}{I_1+I_2}\ \le\ 1 ,\]</span> 等号当且仅当 <span class="math inline">\(I_1=I_2\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(I_{\max}=(\sqrt{I_1}+\sqrt{I_2})^2\)</span>、<span class="math inline">\(I_{\min}=(\sqrt{I_1}-\sqrt{I_2})^2\)</span>（<span class="math inline">\(\cos=\pm1\)</span>）。 故 <span class="math inline">\(I_{\max}-I_{\min}=4\sqrt{I_1I_2}\)</span>、<span class="math inline">\(I_{\max}+I_{\min}=2(I_1+I_2)\)</span>，相比得第一式。由算术-几何平均 <span class="math inline">\(2\sqrt{I_1I_2}\le I_1+I_2\)</span> 得 <span class="math inline">\(V\le1\)</span>，等号当且仅当 <span class="math inline">\(I_1=I_2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>通俗地说</strong>：两路越”势均力敌”，条纹越清楚；一路明显更强，条纹就变淡（背景太亮把暗纹填平了）。这叫”可见度”，取值范围从 <span class="math inline">\(0\)</span>（看不见条纹）到 <span class="math inline">\(1\)</span>（最清楚）。</p>
+<blockquote>
+<p id="cor-5-2"><strong>推论 5.2（正交偏振之间没有干涉项）.</strong> 若两路偏振矢量 <span class="math inline">\(\mathbf e_1\perp\mathbf e_2\)</span>，则 <span class="math inline">\(\lvert A\rvert^2=A_1^2+A_2^2\)</span>，条纹消失；而 <span class="math inline">\(d=3\)</span> 时横-无迹子空间维数为 <span class="math inline">\(2\)</span>（Zb013 定理 2.2），故光有两个独立偏振，同一偏振的两路才能干涉。</p>
+</blockquote>
+<p><em>证明.</em> 两路振幅为 <span class="math inline">\(\mathbf A=A_1\mathbf e_1e^{i\varphi_1}+A_2\mathbf e_2e^{i\varphi_2}\)</span>；<span class="math inline">\(\lvert\mathbf A\rvert^2=A_1^2+A_2^2+2A_1A_2(\mathbf e_1\cdot\mathbf e_2)\cos\Delta\varphi\)</span>，交叉项因 <span class="math inline">\(\mathbf e_1\cdot\mathbf e_2=0\)</span> 消失。 维数由 Zb013 定理 2.2 给出。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>通俗地说</strong>：两束光的”振动方向”如果不一致，它们就各走各的，屏幕上看不到条纹——不是谁挡了谁，而是两个方向的振幅没法相加。这也是为什么偏振片一转，条纹就可能消失。</p>
+<h2 id="六交换的入口端口">六、交换的入口：端口</h2>
+<p><strong>记账</strong>：物质与光的耦合放在<strong>端口</strong>上（Zb074 定义 5.1：端口是切分中与外部耦合的那一块），不是放在系统内部。</p>
+<blockquote>
+<p id="thm-6-1"><strong>定理 6.1（自由光不改物质：无信号的条件）.</strong> 设状态为积态 <span class="math inline">\(\rho=\rho_{\rm sys}\otimes\rho_{\rm port}\)</span>。对端口侧任意幺正 <span class="math inline">\(U\)</span>，系统的约化态不变；故”光到达”本身不改变物质状态，交换必须经耦合项。</p>
+</blockquote>
+<p><em>证明.</em> 即 Zb074 命题 5.2：<span class="math inline">\(\operatorname{tr}_{\rm port}[(I\otimes U)\rho(I\otimes U)^\ast]=\rho_{\rm sys}\)</span>。其证明在正交基下展开并做部分迹：<span class="math inline">\(\sum_aq_a u_{ca}u^\ast_{bc}=\delta_{cb}\)</span>。 耦合项（Zb014 定义 1.1 的源项）不是端口侧的幺正，故不在该命题的覆盖范围内——这正是交换得以发生的地方。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>通俗地说</strong>：光从旁边路过，物质是感觉不到的；只有”光与物质之间那一小块接口”真的连上（耦合项打开），能量才会过去。这也解释了为什么有些材料对某些光”透明”——接口没接上。</p>
+<blockquote>
+<p id="cor-6-2"><strong>推论 6.2（频率锁定：物质跟着光的频率走）.</strong> 在受迫方程（Zb014 定义 1.1）下，稳态频率恒为驱动频率 <span class="math inline">\(f\)</span>，与驱动幅度 <span class="math inline">\(g\)</span> 无关；幅度 <span class="math inline">\(U=gU_0\)</span> 与 <span class="math inline">\(g\)</span> 成正比。</p>
+</blockquote>
+<p><em>证明.</em> 即 Zb014 定理 1.2 与命题 1.3：稳态 <span class="math inline">\(u=\operatorname{Re}[Ue^{ift}]\)</span>，<span class="math inline">\(U=(c^2L-f^2+2i\gamma f)^{-1}ge_v\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>通俗地说</strong>：被推的东西最后一定按”推的节奏”晃，不管你推得多轻多重；只有幅度随力度线性变。这一条很重要——它意味着”频率”是光说了算，“幅度”是强度说了算，两件事分开管。</p>
+<h2 id="七吸收功率线形求和规则">七、吸收：功率、线形、求和规则</h2>
+<blockquote>
+<p id="thm-7-1"><strong>定理 7.1（吸收功率）.</strong> 取 Zb014 的受迫方程 <span class="math inline">\(\partial_t^2u+2\gamma\partial_tu=-c^2Lu+g\cos(ft)e_v\)</span>，能量 <span class="math inline">\(E_\varphi=\tfrac12\lVert\dot u\rVert^2+\tfrac{c^2}2\langle u,Lu\rangle\)</span>（Zb074 命题 10.4）。则稳态下驱动输入的平均功率为 <span class="math display">\[P_{\rm abs}=\gamma f^2\lVert U(f)\rVert^2 ,\]</span> 且稳态时它恰等于阻尼耗散的功率。</p>
+</blockquote>
+<p><em>证明.</em> 由 Zb074 命题 10.4 的能量恒等式，<span class="math inline">\(\dot E_\varphi=-\gamma\lVert\dot u\rVert^2+\langle \dot u,\,g\cos(ft)e_v\rangle\)</span>（阻尼项系数在本篇取 Zb014 的 <span class="math inline">\(2\gamma\)</span>，故耗散项为 <span class="math inline">\(-2\gamma\lVert\dot u\rVert^2\)</span>）。 稳态下一个周期内 <span class="math inline">\(\dot E_\varphi\)</span> 的平均为零，得 <span class="math inline">\(P_{\rm abs}=2\gamma\langle\lVert\dot u\rVert^2\rangle\)</span>。 代入 <span class="math inline">\(u=\operatorname{Re}[Ue^{ift}]\)</span> 有 <span class="math inline">\(\dot u=\operatorname{Re}[ifUe^{ift}]\)</span>，故 <span class="math inline">\(\langle\lVert\dot u\rVert^2\rangle=\tfrac12f^2\lVert U\rVert^2\)</span>。 于是 <span class="math inline">\(P_{\rm abs}=2\gamma\cdot\tfrac12f^2\lVert U\rVert^2=\gamma f^2\lVert U\rVert^2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>通俗地说</strong>：吸收多少，等于”阻尼吃掉多少”。阻尼越大、晃得越快、幅度越大，吸收就越猛——三件事乘在一起。</p>
+<blockquote>
+<p id="thm-7-2"><strong>定理 7.2（吸收线是洛伦兹线）.</strong> 设物质只有一个模参与（<span class="math inline">\(\varphi_0\)</span> 是 <span class="math inline">\(L\)</span> 的本征模、<span class="math inline">\(f_0^2=c^2\lambda(q_0)\)</span>），则 <span class="math display">\[\lvert U(f)\rvert^2=\frac{g^2\lvert\varphi_0(v)\rvert^2}{(f_0^2-f^2)^2+4\gamma^2f^2},\]</span> 在 <span class="math inline">\(f\simeq f_0\)</span> 处它是中心 <span class="math inline">\(f_0\)</span>、半高宽 <span class="math inline">\(\gamma\)</span> 的洛伦兹线，峰高 <span class="math inline">\(\propto g^2\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 把 Zb014 的 <span class="math inline">\((c^2L-f^2+2i\gamma f)U=ge_v\)</span> 在 <span class="math inline">\(L\)</span> 的本征基展开，单模取一项：<span class="math inline">\(U=g\varphi_0(v)\varphi_0/(c^2\lambda_0-f^2+2i\gamma f)\)</span>，取模方并代入 <span class="math inline">\(c^2\lambda_0=f_0^2\)</span> 得表达式。 在 <span class="math inline">\(f\simeq f_0\)</span> 处 <span class="math inline">\(f_0^2-f^2\simeq2f_0(f_0-f)\)</span>、<span class="math inline">\(4\gamma^2f^2\simeq4\gamma^2f_0^2\)</span>，故分母 <span class="math inline">\(\simeq4f_0^2[(f_0-f)^2+\gamma^2]\)</span>——洛伦兹形，<span class="math inline">\(f=f_0\pm\gamma\)</span> 处取峰值一半。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>通俗地说</strong>：物质只对”它自己的那个频率”敏感。差得越远，响应越弱；差到”半宽”那么远，响应掉一半。所以每种物质有自己的一组吸收线——这就是光谱线。</p>
+<blockquote>
+<p id="thm-7-3"><strong>定理 7.3（积分吸收与阻尼无关，<span class="math inline">\(\gamma\to0\)</span> 极限）.</strong> 承定理 7.2 的洛伦兹形， <span class="math display">\[\int P_{\rm abs}(f)\,df=\frac{\pi g^2\lvert\varphi_0(v)\rvert^2}{4}\quad(\gamma\to0),\]</span> 与 <span class="math inline">\(\gamma\)</span> 无关；精确积分的相对偏差为 <span class="math inline">\(O(\gamma)\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 由定理 7.2 与定理 7.1，<span class="math inline">\(f\simeq f_0\)</span> 处 <span class="math inline">\(P_{\rm abs}\simeq\gamma g^2\lvert\varphi_0\rvert^2\big/4\bigl[(f-f_0)^2+\gamma^2\bigr]\)</span>。用 <span class="math inline">\(\int_{\mathbb R}dx/(x^2+\gamma^2)=\pi/\gamma\)</span> 得积分 <span class="math inline">\(=\gamma g^2\lvert\varphi_0\rvert^2/4\cdot\pi/\gamma=\pi g^2\lvert\varphi_0(v)\rvert^2/4\)</span>。 数值核对：<span class="math inline">\(\gamma=0.05\)</span> 时精确积分与上式之比 <span class="math inline">\(0.9770\)</span>；<span class="math inline">\(\gamma=0.01\)</span> 时 <span class="math inline">\(0.9954\)</span>；<span class="math inline">\(\gamma=0.002\)</span> 时 <span class="math inline">\(0.9991\)</span>——偏差随 <span class="math inline">\(\gamma\)</span> 线性趋零。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>通俗地说</strong>：线越窄（阻尼越小）峰越高，线越宽峰越低，但<strong>线下总面积不变</strong>。所以”这条线有多强”和”这条线有多窄”是两件事：强度由耦合 <span class="math inline">\(g\)</span> 定，宽度由阻尼定。</p>
+<blockquote>
+<p id="cor-7-4"><strong>推论 7.4（吸收的份数）.</strong> 单位时间的吸收份数 <span class="math inline">\(\dot n=P_{\rm abs}/(\hbar f)=\gamma f\lVert U\rVert^2\)</span>（取 <span class="math inline">\(\hbar=1\)</span>）。</p>
+</blockquote>
+<p><em>证明.</em> 每份能量 <span class="math inline">\(\hbar f\)</span>（本篇定理 3.1），除定理 7.1 即得。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>记账</strong>：把”吸收的份数”与”写进记录的闭合数”对应起来，是<strong>记账（C）</strong>（同本篇推论 3.3 的口径）。</p>
+<h2 id="八吸收的能量存在哪记录的二次型">八、吸收的能量存在哪：记录的二次型</h2>
+<blockquote>
+<p id="prop-8-1"><strong>命题 8.1（存储能是记录的形状，不是总量）.</strong> 取 <span class="math inline">\(\delta:=R-\bar R\mathbf 1\)</span>，<span class="math inline">\(E_{\rm store}:=\delta^{\mathsf T}L\delta\)</span>。同一总量 <span class="math inline">\(H\)</span> 下不同形状给出不同 <span class="math inline">\(E_{\rm store}\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 即 Zb074 定义 11.1 与命题 11.2：<span class="math inline">\(E_{\rm store}\)</span> 是 <span class="math inline">\(\delta\)</span> 的正定二次型；固定 <span class="math inline">\(H\)</span> 只固定 <span class="math inline">\(\delta\)</span> 的一个仿射超平面，改变方向即改变二次型。K4 上 <span class="math inline">\(H=8\)</span> 的三例给 <span class="math inline">\(24/16/48\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-8-2"><strong>命题 8.2（均匀记录不存储：总量不是条件）.</strong> 若 <span class="math inline">\(R=\bar R\mathbf 1\)</span>，则 <span class="math inline">\(E_{\rm store}=0\)</span>，无论 <span class="math inline">\(\bar R\)</span> 多大。</p>
+</blockquote>
+<p><em>证明.</em> 即 Zb074 命题 11.1：<span class="math inline">\(\delta=0\)</span> 且 <span class="math inline">\(L\mathbf 1=0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>通俗地说</strong>：吸收的能量不是”摊在物质里”的，而是<strong>存在记录的不均匀上</strong>。记录到处一样多，能量就是零——就像一堆水，水位处处相同，就做不了功；高差才是能量。</p>
+<h2 id="九发射记录变均匀不必变少">九、发射：记录变均匀，不必变少</h2>
+<p><strong>一处需要分开看的地方</strong>：Zb074 命题 1.2 说记录逐点只增，而发射意味着存储能下降。两者并存——只增约束的是 <span class="math inline">\(R\)</span>，而存储能是 <span class="math inline">\(\delta\)</span> 的泛函；<span class="math inline">\(R\)</span> 增而 <span class="math inline">\(\delta\)</span> 减是可能的。</p>
+<blockquote>
+<p id="thm-9-1"><strong>定理 9.1（发射只要求均匀化，不要求减少）.</strong> 存在两个记录 <span class="math inline">\(R\le R&#39;\)</span>（逐点），使 <span class="math inline">\(E_{\rm store}(R&#39;)&lt;E_{\rm store}(R)\)</span>。 具体地，K4 上 <span class="math inline">\(R=(5,1,1,1)\)</span> 给 <span class="math inline">\(E=48\)</span>，而 <span class="math inline">\(R&#39;=(5,2,2,2)\ge R\)</span> 给 <span class="math inline">\(E=27\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> K4 的 <span class="math inline">\(L=4I-J\)</span>，故对 <span class="math inline">\(\sum\delta=0\)</span> 有 <span class="math inline">\(\delta^{\mathsf T}L\delta=4\lVert\delta\rVert^2\)</span>。 <span class="math inline">\(R=(5,1,1,1)\)</span>：<span class="math inline">\(\bar R=2\)</span>、<span class="math inline">\(\delta=(3,-1,-1,-1)\)</span>、<span class="math inline">\(\lVert\delta\rVert^2=12\)</span>，<span class="math inline">\(E=48\)</span>。 <span class="math inline">\(R&#39;=(5,2,2,2)\)</span>：<span class="math inline">\(\bar R=\tfrac{11}4\)</span>、<span class="math inline">\(\delta=(\tfrac94,-\tfrac34,-\tfrac34,-\tfrac34)\)</span>、<span class="math inline">\(\lVert\delta\rVert^2=\tfrac{81}{16}+3\cdot\tfrac9{16}=\tfrac{108}{16}=6.75\)</span>，<span class="math inline">\(E=27\)</span>。 逐点 <span class="math inline">\(R&#39;\ge R\)</span> 显然。故记录只增而存储能下降。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>通俗地说</strong>：发射不等于”把账擦掉”。账本只能往后加，但<strong>可以加得均匀</strong>——原来一个地方记了很多、别处很少（高差大），后来每个地方都加一点、高差变小，存储能就降下来了。所以”发光”在 Zero 里的样子是：<strong>记录被填平</strong>。</p>
+<p><strong>读法</strong>：吸收与发射的区别不在”记录增/减”，而在<strong>记录增得均不均匀</strong>。吸收是”局部猛增”（高差变大），发射是”全局填平”（高差变小）。</p>
+<h2 id="十交换的不可逆">十、交换的不可逆</h2>
+<blockquote>
+<p id="cor-10-1"><strong>推论 10.1（吸收不可逆）.</strong> 吸收写进记录后，<span class="math inline">\(R\)</span> 逐点不减（Zb074 命题 1.2）；故任何后续过程只能继续增加记录或改变其形状，不能把已写的计数抹去。</p>
+</blockquote>
+<p><em>证明.</em> Zb074 命题 1.2：<span class="math inline">\(R_{t+1}(v)-R_t(v)=g(m_t(v))\ge0\)</span>。抹掉记录属于换层操作（Zb003 纪律 1.2-3），不是层内演化。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>通俗地说</strong>：这就是物质会有”记忆”的原因——每一次吸收都在账上留了一个数，后来的发射能把账填平，但不能把那个数擦掉。所以同一块材料被照过和没被照过，<strong>记录不同</strong>，哪怕现在看起来一样亮。</p>
+<h2 id="十一边界">十一、边界</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(E=\hbar\omega\)</span> 是单位约定</strong>（Zb005 表 4.4），本篇不由此给能量数值；给的只是”能量与频率同数”这层记账。</li>
+<li><strong>“一份 = 一次闭合”是记账（C）</strong>：Zb074 定义 1.3 说记录只含”多少份”，不含能量；把份与 <span class="math inline">\(\hbar\omega\)</span> 对应起来是额外的一步，库里没有把它绑定的定理。</li>
+<li><strong>单量子干涉给的是机制与率，不含”路径信息”</strong>：库内没有”测量哪条缝”的模型，故”哪条路”这一支<strong>开放（背靠 Zb021 的无信号与读出结构）</strong>。</li>
+<li><strong>偏振只到自由度计数</strong>（Zb013 定理 2.2）：具体偏振态的演化、偏振片的作用不在本篇。</li>
+<li><strong>相干长度与谱宽</strong>：Zb074 命题 7.4 的半深分辨判据说的是<strong>端口能否分开两个事件</strong>，不是相干时间；两者未接通。</li>
+<li><strong>阻尼 <span class="math inline">\(\gamma\)</span> 是结构选择（I）</strong>（Zb014 的记账）：库里没有耗散的微观机制，故定理 7.1–7.3 依赖 <span class="math inline">\(\gamma\)</span> 这一输入；本篇给的是”给定 <span class="math inline">\(\gamma\)</span> 之后”的结论。</li>
+<li><strong>“耗散的能量进入 <span class="math inline">\(E_{\rm store}\)</span>”是记账（C）</strong>：Zb074 命题 10.4 只说耗散使场能量下降，没说能量去了哪里；把它指认为记录的二次型是额外一步。</li>
+<li><strong>自发发射</strong>：需要真空涨落的机制；本库只有受迫响应，真空侧属开放（背靠 Zb074 命题 10.4 的耗散形式；Zb054 的真空能读法给出边界）。</li>
+<li><strong>受激发射（增益）在库里没有对象</strong>：需要负阻尼（<span class="math inline">\(\gamma&lt;0\)</span>）或场的放大项，Zb014 定义 1.1 只取 <span class="math inline">\(\gamma&gt;0\)</span>。</li>
+<li><strong>多模/多原子集体效应</strong>（超辐射、集体 Lamb 位移）不在本篇。</li>
+<li><strong>格距 <span class="math inline">\(a\)</span> 是否物理，被数据压住</strong>：把 Zb057 命题 1.2 的 <span class="math inline">\(\lambda_{\min}=2a\)</span> 与 <span class="math inline">\(\omega_{\max}=2c\)</span> 换成能量，得格边 <span class="math inline">\(E_{\max}=2\hbar c/a\)</span>。取库内 <span class="math inline">\(a=2.7334\times10^{-13}\)</span> m（Zb005 §4）给 <span class="math inline">\(E_{\max}=1.4438\)</span> MeV、<span class="math inline">\(\lambda_{\min}=547\)</span> fm；而 <span class="math inline">\(\lambda_{\min}\)</span> 给出的上界是 <span class="math inline">\(a\le hc/(2E)\)</span>——用 MeV–PeV 光子的存在把它压到 <span class="math inline">\(a\lesssim10^{-21}\)</span> m。故本篇的 <span class="math inline">\(\sin q\)</span> 修正是<strong>格点结构的结果</strong>（任何离散波动方程都有），在 <span class="math inline">\(a\)</span> 取该上界时不可观测。<span class="math inline">\(a\)</span> 的物理取值属<strong>开放（背靠 Zb005 §4 的锚链与 Zb057 命题 1.2）</strong>。</li>
+</ol>
+<h2 id="十二与库内的连线">十二、与库内的连线</h2>
+<ul>
+<li><strong>Zb005</strong>：色散与波长；本篇定理 2.1 是它的直接改写，定理 3.1 的 <span class="math inline">\(E=\omega\)</span> 用到它的单位表。</li>
+<li><strong>Zb008</strong>：差分能量是二次型（定理 4.1）；本篇推论 3.3 与命题 8.1 的定义基础。</li>
+<li><strong>Zb014</strong>：受迫方程（定义 1.1）、频率锁定（定理 1.2）、幅度线性（命题 1.3）；本篇第六、七章的响应函数 <span class="math inline">\(U(f)\)</span> 是它的直接使用。</li>
+<li><strong>Zb018</strong>：读出计数与 Born 比值；本篇定理 4.1 把”率 <span class="math inline">\(=\lvert A\rvert^2\)</span>“落成它的一个实例。</li>
+<li><strong>Zb021</strong>：无信号与退相干的结构（定理 2.2），与定理 6.1 同源。</li>
+<li><strong>Zb027</strong>：双缝的条纹、间距与 Nyquist 极限；本篇推论 2.3 与定理 4.1 直接引用，不重做。</li>
+<li><strong>Zb074</strong>：记录的整数性（定义 1.1／1.3）、端口（定义 5.1）、无信号（命题 5.2）、耗散恒等式（命题 10.4）、存储能与释放（定义 11.1、命题 11.4）、记录只增（命题 1.2）。本篇第四、六、八、九、十章都取自它。</li>
+<li><strong>Zb013</strong>：<span class="math inline">\(d=3\)</span> 时两个偏振；本篇推论 5.2。</li>
+<li><strong>Zb095</strong>：光的定义与短波色散；本篇定理 2.1 的 <span class="math inline">\(1/24\)</span> 与它命题 9.3 是同一个函数。</li>
+<li><strong>Zb072</strong>：耗散与吸收谱的另一个实例（Mattis–Bardeen 吸收谱），可作对照。</li>
+</ul>
+<h2 id="十三可检验的五条">十三、可检验的五条</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(\lambda f\)</span> 的短波修正</strong>：若在短波端测到 <span class="math inline">\(\lambda f/c_{\rm phys}\)</span> 偏离 <span class="math inline">\(1\)</span> 且形如 <span class="math inline">\(1-q^2/24\)</span>，则支持定理 2.1；若严格等于 <span class="math inline">\(1\)</span>，则舞台在这一侧要重定。</li>
+<li><strong>可见度公式</strong>：两路强度比已知时，条纹可见度应等于 <span class="math inline">\(2\sqrt{I_1I_2}/(I_1+I_2)\)</span>（定理 5.1）。</li>
+<li><strong>弱光条纹</strong>：把强度降到每次一份，条纹调制应保持（推论 4.3）；若条纹随强度下降而消失，则”率 <span class="math inline">\(=\lvert A\rvert^2\)</span>“这一条在此系统上不成立。</li>
+<li><strong>吸收线形与求和规则</strong>：单模吸收谱应是洛伦兹形、半高宽 <span class="math inline">\(=\gamma\)</span>、峰高 <span class="math inline">\(\propto g^2\)</span>（定理 7.2）；把阻尼改大，线变矮变宽、<strong>总面积不变</strong>（定理 7.3）。</li>
+<li><strong>记忆</strong>：同一材料”照过再放”与”没照过”的存储能不同（推论 10.1）；若两者完全不可区分，则”记录只增”在这一系统上不成立。</li>
+</ol>
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据（证明/核验）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;"><span class="math inline">\(\lambda f=v_{\rm ph}\)</span> 的格上恒等式与 <span class="math inline">\(1/24\)</span> 修正</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§二 证明（Zb005 定理 2.2／推论 3.3）</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.2</td>
+<td style="text-align: left;"><span class="math inline">\(v_{\rm ph}\le c_{\rm phys}\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§二 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.3</td>
+<td style="text-align: left;">条纹间距与 Nyquist 下限</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§二 证明（Zb027 命题 2.2／定理 3.2）</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.4</td>
+<td style="text-align: left;">格上条纹间距 <span class="math inline">\(\Delta y=2\pi aL/(d\sin q)\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§二 证明；判据 D3 的比值 1.005–1.015</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.5</td>
+<td style="text-align: left;">等价形式 <span class="math inline">\(\Delta y=(\lambda_{\rm cont}L/d)(c/v_{\rm g})\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§二 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">判据 D4</td>
+<td style="text-align: left;">条纹明暗成图，<span class="math inline">\(V=0.987\)</span>，<span class="math inline">\(9\)</span> 亮 <span class="math inline">\(8\)</span> 暗</td>
+<td style="text-align: left;">机器核验</td>
+<td style="text-align: left;">§二 判据 D4；<code>zb096_fringe_image.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.6</td>
+<td style="text-align: left;">亮纹位置的精确式（驻相点）</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§二 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">判据 D5</td>
+<td style="text-align: left;">定理 2.6 与实测差 <span class="math inline">\(\le0.48\)</span> 格；教科书差到 <span class="math inline">\(10.2\)</span> 格</td>
+<td style="text-align: left;">机器核验</td>
+<td style="text-align: left;">§二 逐级对账；<code>zb096_eikonal_check.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.1</td>
+<td style="text-align: left;"><span class="math inline">\(E=\omega\)</span>（<span class="math inline">\(\hbar\)</span> 是单位），<span class="math inline">\(E\le2c\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§三 证明（Zb005 表 4.4、命题 2.3）</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.2</td>
+<td style="text-align: left;"><span class="math inline">\(E=p\,v_{\rm ph}\le pc\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§三 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 3.3</td>
+<td style="text-align: left;">份数 <span class="math inline">\(\propto\)</span> 振幅平方</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§三 证明（Zb008 定理 4.1）</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.1</td>
+<td style="text-align: left;">读出率 <span class="math inline">\(=\lvert A\rvert^2\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§四 证明（Zb018 定理 2.2、Zb027 定理 1.2）</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 4.2</td>
+<td style="text-align: left;">二象是两层（连续／整数）</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§四 证明（Zb074 定义 1.1／1.3）</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 4.3</td>
+<td style="text-align: left;">单量子干涉的机制</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§四 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 5.1</td>
+<td style="text-align: left;">可见度 <span class="math inline">\(V=2\sqrt{I_1I_2}/(I_1+I_2)\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§五 证明（Zb027 定理 1.2）</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 5.2</td>
+<td style="text-align: left;">正交偏振无干涉项；两个偏振</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§五 证明（Zb013 定理 2.2）</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 6.1</td>
+<td style="text-align: left;">自由光不改物质（无信号的条件）</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§六 证明（Zb074 命题 5.2）</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 6.2</td>
+<td style="text-align: left;">频率锁定、幅度线性</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§六 证明（Zb014 定理 1.2／命题 1.3）</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 7.1</td>
+<td style="text-align: left;">吸收功率 <span class="math inline">\(=\gamma f^2\lVert U\rVert^2\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§七 证明（Zb074 命题 10.4）</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 7.2</td>
+<td style="text-align: left;">吸收线为洛伦兹线，半宽 <span class="math inline">\(\gamma\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§七 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 7.3</td>
+<td style="text-align: left;">积分吸收与 <span class="math inline">\(\gamma\)</span> 无关（<span class="math inline">\(\gamma\to0\)</span>）</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§七 证明；数值偏差 <span class="math inline">\(0.9770/0.9954/0.9991\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 7.4</td>
+<td style="text-align: left;">吸收份数 <span class="math inline">\(\dot n=\gamma f\lVert U\rVert^2\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§七 证明（本篇定理 3.1）</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 8.1</td>
+<td style="text-align: left;">存储能是记录形状</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§八 证明（Zb074 定义 11.1／命题 11.2）</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 8.2</td>
+<td style="text-align: left;">均匀记录不存储</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§八 证明（Zb074 命题 11.1）</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 9.1</td>
+<td style="text-align: left;">发射只要求均匀化</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§九 证明（K4 显式两例）</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 10.1</td>
+<td style="text-align: left;">吸收不可逆</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§十 证明（Zb074 命题 1.2）</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb096,
+  title  = {光的波长、能量、波粒二象与交换：从色散到整数记录},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb096},
+  url    = {https://sdoygb.github.io/Zero/Zb096/}
+}</pre></div><div class="nav"><a href="../Zb095/">← Zb095</a><a href="../Zb097/">Zb097 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

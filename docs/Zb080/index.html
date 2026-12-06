@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb080 · 4d Hodge 对偶：2-形式的星算子、自对偶分解与电磁对偶</title>
+<meta name="description" content="4d Hodge 对偶：2-形式的星算子、自对偶分解与电磁对偶">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb080 · 4d Hodge 对偶：2-形式的星算子、自对偶分解与电磁对偶</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb015（四维 Lorentzian 与 ADM）、Zb029（规范原理）、Zb032（离散拓扑荷）、Zb075（结构共扼三档）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb080_hodge_duality.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb080_hodge_duality.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-05</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把 Zb075 的<strong>对偶档</strong>推到 4d 的 2-形式上：Hodge 星算子 <span class="math inline">\(*:\Lambda^2\to\Lambda^2\)</span> 是结构共扼，它的平方在欧氏/洛伦兹两种号差下分别是 <span class="math inline">\(+1\)</span> 与 <span class="math inline">\(-1\)</span>；由此得到自对偶/反自对偶分解与电磁对偶。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{欧氏}:\ *^2=1,\quad \Lambda^2=\Lambda^2_+\oplus\Lambda^2_-,\quad \dim\Lambda^2_\pm=3;\\
+&amp;\textbf{洛伦兹}:\ *^2=-1,\quad *\ \text{是复结构},\quad \Lambda^2\otimes\mathbb C=\Lambda^2_+\oplus\Lambda^2_-;\\
+&amp;\textbf{拓扑}:\ F\wedge F=|F_+|^2-|F_-|^2;\\
+&amp;\textbf{对偶}:\ F\mapsto *F\ \text{交换}\ dF=0\ \text{与}\ d*F=0.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>定理 2.1</strong>：欧氏 4d 的 <span class="math inline">\(*\)</span> 在 2-形式上满足 <span class="math inline">\(*^2=1\)</span>；本征值 <span class="math inline">\(\pm1\)</span> 各三重。</li>
+<li><strong>定理 2.2</strong>：<span class="math inline">\(F\wedge F=|F_+|^2-|F_-|^2\)</span>（<span class="math inline">\(F_\pm\)</span> 是自对偶/反自对偶部分）。</li>
+<li><strong>定理 3.1</strong>：洛伦兹 4d 的 <span class="math inline">\(*\)</span> 满足 <span class="math inline">\(*^2=-1\)</span>；<span class="math inline">\(*\)</span> 是 6 维 2-形式空间上的复结构。</li>
+<li><strong>定理 4.1</strong>：取 4-立方体上平移不变的 2-形式方向空间，六个方向对按 <span class="math inline">\(*\)</span> 配成 3 对，<span class="math inline">\(*^2=1\)</span>。完整 4-立方体有 <span class="math inline">\(24\)</span> 个正方形 2-面；本节的机器实现域是六维方向类子空间，完整离散复形需另建每个面的对偶和边界算子。</li>
+</ol>
+<p><strong>边界</strong>：本篇给的是 2-形式的代数核与 4-立方体上的六方向类常系数子空间；完整 24 个正方形 2-面的离散 Hodge 复形不在本篇实现。连续流形上的分析（<span class="math inline">\(d\)</span>、<span class="math inline">\(\delta\)</span>、椭圆性）只引用标准结果，不在本篇重证。物理对号（瞬子、电磁对偶）按外部框架（C）记账。</p>
+<hr />
+<h2 id="形式与星算子">§1 2-形式与星算子</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（2-形式空间）.</strong> 在 <span class="math inline">\(\mathbb R^4\)</span> 的标准基 <span class="math inline">\(e_1,\dots,e_4\)</span> 下，<span class="math inline">\(\Lambda^2\)</span> 以 <span class="math display">\[
+e_{12},e_{13},e_{14},e_{23},e_{24},e_{34}
+\tag{1.1}
+\]</span> 为基，维数 <span class="math inline">\(6\)</span>。</p>
+</blockquote>
+<blockquote>
+<p id="def-1-2"><strong>定义 1.2（Hodge 星，欧氏）.</strong> 取标准定向 <span class="math inline">\(\varepsilon_{1234}=1\)</span>，定义 <span class="math display">\[
+*(e_\mu\wedge e_\nu)=\tfrac12\varepsilon_{\mu\nu\rho\sigma}\,e_\rho\wedge e_\sigma.
+\tag{1.2}
+\]</span> 在基 (1.1) 下： <span class="math display">\[
+*(12)=34,\quad *(13)=-24,\quad *(14)=23,\quad *(23)=14,\quad *(24)=-13,\quad *(34)=12.
+\tag{1.3}
+\]</span></p>
+</blockquote>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（欧氏 <span class="math inline">\(*^2=1\)</span>）.</strong> 在 <span class="math inline">\(\Lambda^2\)</span> 上 <span class="math inline">\(*^2=1\)</span>；<span class="math inline">\(*\)</span> 的本征值为 <span class="math inline">\(\pm1\)</span>，各三重。</p>
+</blockquote>
+<p><em>证明.</em> 由 (1.3) 逐项检查：<span class="math inline">\(*(34)=12\)</span> 故 <span class="math inline">\(*^2(12)=12\)</span>；<span class="math inline">\(*(24)=-13\)</span> 故 <span class="math inline">\(*^2(13)=13\)</span>；<span class="math inline">\(*(23)=14\)</span> 故 <span class="math inline">\(*^2(14)=14\)</span>。其余三项由对称性同样成立。故 <span class="math inline">\(*^2=1\)</span>。对称矩阵 <span class="math inline">\(*\)</span> 的谱只能是 <span class="math inline">\(\pm1\)</span>；迹为 <span class="math inline">\(0\)</span>（对角元全 <span class="math inline">\(0\)</span>），故 <span class="math inline">\(\pm1\)</span> 各三重。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> <span class="math inline">\(*\)</span> 是 2-形式空间上的一个对合；它的 <span class="math inline">\(+1\)</span> 本征空间是自对偶 2-形式，<span class="math inline">\(-1\)</span> 本征空间是反自对偶 2-形式。</p>
+<hr />
+<h2 id="自对偶分解与拓扑项">§2 自对偶分解与拓扑项</h2>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（<span class="math inline">\(3+3\)</span> 分解与 <span class="math inline">\(F\wedge F\)</span>）.</strong> 记 <span class="math display">\[
+P_\pm=\tfrac12(1\pm*),
+\tag{2.1}
+\]</span> 则 <span class="math inline">\(P_\pm^2=P_\pm\)</span>，<span class="math inline">\(P_+P_-=0\)</span>，<span class="math inline">\(P_++P_-=1\)</span>；对 <span class="math inline">\(F\in\Lambda^2\)</span>，<span class="math inline">\(F_\pm=P_\pm F\)</span>，且 <span class="math display">\[
+F\wedge F=|F_+|^2-|F_-|^2.
+\tag{2.2}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 由 <span class="math inline">\(*^2=1\)</span> 直接得 <span class="math inline">\(P_\pm\)</span> 是正交投影且互补。取自对偶基 <span class="math display">\[
+s_1=\tfrac{12+34}{\sqrt2},\quad s_2=\tfrac{13-24}{\sqrt2},\quad s_3=\tfrac{14+23}{\sqrt2},
+\tag{2.3}
+\]</span> 反自对偶基 <span class="math display">\[
+a_1=\tfrac{12-34}{\sqrt2},\quad a_2=\tfrac{13+24}{\sqrt2},\quad a_3=\tfrac{14-23}{\sqrt2}.
+\tag{2.4}
+\]</span> 逐项代入 <span class="math inline">\(*(s_i)=s_i\)</span>、<span class="math inline">\(*(a_i)=-a_i\)</span>；在 <span class="math inline">\(\{s_i,a_i\}\)</span> 基下 <span class="math inline">\(F\wedge F\)</span> 的交叉项相消，得 (2.2)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> <span class="math inline">\(F\wedge F\)</span> 是拓扑项（瞬子数密度）；它在自对偶部分为正、反自对偶部分为负。<span class="math inline">\(F\)</span> 自对偶（<span class="math inline">\(F=F_+\)</span>）时 <span class="math inline">\(F\wedge F=|F|^2\)</span>。</p>
+<hr />
+<h2 id="洛伦兹型与电磁对偶">§3 洛伦兹型与电磁对偶</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（洛伦兹 <span class="math inline">\(*^2=-1\)</span>）.</strong> 在号差 <span class="math inline">\((-,+,+,+)\)</span> 下，2-形式上的 Hodge 星满足 <span class="math display">\[
+*^2=-1.
+\tag{3.1}
+\]</span> 故 <span class="math inline">\(*\)</span> 是 <span class="math inline">\(\Lambda^2\)</span> 上的复结构；<span class="math inline">\(\Lambda^2\otimes\mathbb C\)</span> 分解为 <span class="math inline">\(*\)</span> 的 <span class="math inline">\(\pm i\)</span> 本征空间，各三维。</p>
+</blockquote>
+<p><em>证明.</em> Hodge 星的一般符号是 <span class="math inline">\(*^2=(-1)^{k(n-k)+s}\)</span>（<span class="math inline">\(n=4\)</span>、<span class="math inline">\(k=2\)</span>、<span class="math inline">\(s=1\)</span> 个时间方向），故 <span class="math inline">\(*^2=(-1)^{4+1}=-1\)</span>。复结构的标准分解给出 <span class="math inline">\(\pm i\)</span> 本征空间，维数由迹为 <span class="math inline">\(0\)</span> 与 <span class="math inline">\(\det\)</span> 给出各 <span class="math inline">\(3\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（电磁旋转）.</strong> 对 <span class="math inline">\(\theta\in\mathbb R\)</span> 定义 <span class="math display">\[
+F(\theta)=\cos\theta\,F+\sin\theta\,*F.
+\tag{3.2}
+\]</span> 则 <span class="math inline">\(F(\theta+\pi/2)=*F(\theta)\)</span>；在真空方程 <span class="math inline">\(dF=0\)</span>、<span class="math inline">\(d*F=0\)</span> 上，<span class="math inline">\(F\mapsto*F\)</span> 交换这两个方程。</p>
+</blockquote>
+<p><em>证明.</em> 由 <span class="math inline">\(*^2=-1\)</span>，<span class="math inline">\(\cos(\theta+\pi/2)F(\theta)+\sin(\theta+\pi/2)*F(\theta)\)</span> 的计算给出 <span class="math inline">\(F(\theta+\pi/2)=*F(\theta)\)</span>。对第二句：<span class="math inline">\(d(*F)=0\)</span> 在 <span class="math inline">\(F\mapsto*F\)</span> 下变成 <span class="math inline">\(d(*^2F)=-dF=0\)</span>；反之亦然。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 电磁对偶是 <span class="math inline">\(F\)</span> 与 <span class="math inline">\(*F\)</span> 的轮换；在洛伦兹号差下 <span class="math inline">\(*\)</span> 是复结构，所以这不是一个 <span class="math inline">\(Z_2\)</span> 对合，而是一个 <span class="math inline">\(U(1)\)</span> 旋转。<span class="math inline">\(\theta=\pi/2\)</span> 是“电 ↔︎ 磁”的交换点。</p>
+<hr />
+<h2 id="d-超立方体的离散实现">§4 4d 超立方体的离散实现</h2>
+<blockquote>
+<p id="def-4-1"><strong>定义 4.1（4-立方体的方向对子空间）.</strong> 顶点为 <span class="math inline">\(\{0,1\}^4\)</span>。完整 4-立方体有 <span class="math display">\[
+\binom42 2^2=24
+\]</span> 个正方形 2-面：先选两个方向，再固定其余两个坐标。若只保留平移不变系数，则只剩六个方向对 <span class="math display">\[
+01,02,03,12,13,23.
+\tag{4.1}
+\]</span></p>
+</blockquote>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（方向对子空间上的 <span class="math inline">\(*^2=1\)</span>）.</strong> 在平移不变方向对空间上定义 Hodge 作用 <span class="math display">\[
+*(01)=23,\quad *(02)=-13,\quad *(03)=12,
+\tag{4.2}
+\]</span> 并延拓为线性映射。则 <span class="math inline">\(*^2=1\)</span>；六个方向类按此作用配成三对。这是连续 2-形式代数核在常系数扇区上的实现，不是完整离散 Hodge 复形。</p>
+</blockquote>
+<p><em>证明.</em> 由 (4.2)：<span class="math inline">\(*(23)=01\)</span>，<span class="math inline">\(*(-13)=02\)</span>，<span class="math inline">\(*(12)=03\)</span>，故 <span class="math inline">\(*^2=1\)</span>。三对为 <span class="math inline">\((01,23),(02,13),(03,12)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 六方向对的三组配对就是欧氏 4d 的 <span class="math inline">\((12,34),(13,24),(14,23)\)</span>；符号由定向决定。完整的 <span class="math inline">\(24\)</span> 个 2-面若要进入 Hodge 复形，还需给出每个具体面到对偶面的映射与边界算子。</p>
+<hr />
+<h2 id="结构共扼读法">§5 结构共扼读法</h2>
+<p>按 Zb075 定义 2.3，Hodge 星是<strong>对偶档</strong>的结构共扼：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">对象</th>
+<th style="text-align: left;">共扼</th>
+<th style="text-align: left;">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">2-形式</td>
+<td style="text-align: left;"><span class="math inline">\(*\)</span></td>
+<td style="text-align: left;">欧氏对合；洛伦兹复结构</td>
+</tr>
+<tr>
+<td style="text-align: left;">本征空间</td>
+<td style="text-align: left;"><span class="math inline">\(F_\pm=P_\pm F\)</span></td>
+<td style="text-align: left;">自对偶/反自对偶，<span class="math inline">\(3+3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">拓扑项</td>
+<td style="text-align: left;"><span class="math inline">\(F\wedge F\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(|F_+|^2-|F_-|^2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">方程</td>
+<td style="text-align: left;"><span class="math inline">\(F\mapsto*F\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(dF=0\leftrightarrow d*F=0\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>不动点.</strong> 欧氏情形下 <span class="math inline">\(F=\pm*F\)</span> 是 <span class="math inline">\(*\)</span> 的不动点（自对偶/反自对偶瞬子）。洛伦兹情形下 <span class="math inline">\(*\)</span> 没有实不动点（<span class="math inline">\(*^2=-1\)</span>），只有复本征空间；电磁对偶是 <span class="math inline">\(U(1)\)</span> 旋转，不是 <span class="math inline">\(Z_2\)</span> 对合。</p>
+<p><strong>物理对号（外部框架，C）.</strong> 自对偶瞬子（<span class="math inline">\(F=*F\)</span>）、电磁对偶、磁单极；<span class="math inline">\(F\wedge F\)</span> 是瞬子数密度/<span class="math inline">\(\theta\)</span> 项。这些是已过检验的框架，本篇给的是 2-形式代数核与六方向类常系数子空间，不外推。</p>
+<hr />
+<h2 id="机器检查">§6 机器检查</h2>
+<p><strong>脚本与数据.</strong> <code>ZeroGPU/src/zb080_hodge_duality.py</code>；结果 <code>ZeroGPU/results/zb080_hodge_duality.json</code>。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">读数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(*^2=1\)</span>（欧氏）</td>
+<td style="text-align: left;">true</td>
+</tr>
+<tr>
+<td style="text-align: left;">本征值</td>
+<td style="text-align: left;"><span class="math inline">\(\{-1,-1,-1,1,1,1\}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">投影 <span class="math inline">\(P_\pm\)</span></td>
+<td style="text-align: left;">正交、完备、幂等均为 true</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(F\wedge F\)</span> 恒等式</td>
+<td style="text-align: left;">随机 <span class="math inline">\(F\)</span>：<span class="math inline">\(-2.2716102469=-2.2716102469\)</span>，true</td>
+</tr>
+<tr>
+<td style="text-align: left;">洛伦兹复结构</td>
+<td style="text-align: left;"><span class="math inline">\(J^2=-1\)</span> true；本征值 <span class="math inline">\(\pm i\)</span>（各三重）</td>
+</tr>
+<tr>
+<td style="text-align: left;">4-立方体</td>
+<td style="text-align: left;">完整正方形 2-面 <span class="math inline">\(24\)</span> 个；当前只核验六方向对子空间：<span class="math inline">\((01,23),(02,13),(03,12)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Lean.</strong> <code>ZeroLean/Zero/Zb080_Hodge.lean</code>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">定理</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>zb080_star_sq</code></td>
+<td style="text-align: left;">欧氏 <span class="math inline">\(*^2=1\)</span>（<span class="math inline">\(6\times6\)</span> 整数矩阵）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>zb080_J_sq</code></td>
+<td style="text-align: left;">洛伦兹模型 <span class="math inline">\(J^2=-1\)</span>（<span class="math inline">\(6\times6\)</span> 整数矩阵）</td>
+</tr>
+</tbody>
+</table>
+<p>两条都只依赖 <code>propext, Classical.choice, Quot.sound</code>（无 <code>sorryAx</code>）。</p>
+<hr />
+<h2 id="边界与记账">§7 边界与记账</h2>
+<p><strong>输入分类.</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">4d 舞台/号差</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb015</td>
+</tr>
+<tr>
+<td style="text-align: left;">2-形式与 Hodge 星</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">标准微分几何</td>
+</tr>
+<tr>
+<td style="text-align: left;">电磁场 <span class="math inline">\(F\)</span></td>
+<td style="text-align: left;">条件构造</td>
+<td style="text-align: left;">Zb029 的规范场</td>
+</tr>
+<tr>
+<td style="text-align: left;">4-立方体六方向类子空间</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">常系数组合模型；非完整离散复形</td>
+</tr>
+<tr>
+<td style="text-align: left;">瞬子/电磁对偶/磁单极</td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">外部已观测框架</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> <span class="math inline">\(F\)</span> 的量纲由 Zb029 的规范场定；<span class="math inline">\(*\)</span>、<span class="math inline">\(\theta\)</span>、<span class="math inline">\(F\wedge F\)</span> 的系数无量纲。本篇不引入新的有量纲常数。</p>
+<p><strong>边界.</strong> 定理 2.1–4.1 是 2-形式代数与 4-立方体组合的等式；连续流形上的 <span class="math inline">\(d\)</span>、<span class="math inline">\(\delta\)</span>、椭圆性只引用标准结果。物理对号按外部框架（C）记账，不外推。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">欧氏 <span class="math inline">\(*^2=1\)</span>；<span class="math inline">\(\pm1\)</span> 各三重</td>
+<td style="text-align: left;">导出＋Lean</td>
+<td style="text-align: left;">§2、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;"><span class="math inline">\(3+3\)</span> 分解；<span class="math inline">\(F\wedge F=|F_+|^2-|F_-|^2\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§2、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.1</td>
+<td style="text-align: left;">洛伦兹 <span class="math inline">\(*^2=-1\)</span>；复结构</td>
+<td style="text-align: left;">导出＋Lean</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.2</td>
+<td style="text-align: left;">电磁旋转；<span class="math inline">\(dF=0\leftrightarrow d*F=0\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.1</td>
+<td style="text-align: left;">六方向类子空间 <span class="math inline">\(*^2=1\)</span>；完整 4-立方体有 <span class="math inline">\(24\)</span> 个 2-面</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§4、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">对偶档读法；瞬子/电磁对偶属外部框架</td>
+<td style="text-align: left;">判定＋具名条件（C）</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;">§7</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb080,
+  title  = {4d Hodge 对偶：2-形式的星算子、自对偶分解与电磁对偶},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb080},
+  url    = {https://sdoygb.github.io/Zero/Zb080/}
+}</pre></div><div class="nav"><a href="../Zb079/">← Zb079</a><a href="../Zb081/">Zb081 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

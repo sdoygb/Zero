@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb122 · 闭合词的一比特：熵的广延性与面积律的计数来源</title>
+<meta name="description" content="闭合词的一比特：熵的广延性与面积律的计数来源">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb122 · 闭合词的一比特：熵的广延性与面积律的计数来源</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb003（闭合词计数）、Zb047（账本熵）、Zb050（分栏与锚）、Zb103（格距标定）、Zb121（闭合的倾斜）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb122_closed_word_entropy.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb122_closed_word_entropy.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-03</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>面积律此前被记成”缺一个动力学度规”。本篇把它的<strong>计数侧</strong>算出来：Zb003 的闭合词计数本身就是一个广延的熵，每一长步一比特。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{展开}:\ \ln|\mathcal W_L|=L\ln2-\tfrac12\ln\frac{\pi L}{2}-\frac{1}{4L}+\frac{1}{24L^{3}}+O(L^{-5});\\
+&amp;\textbf{广延}:\ S/L\to\ln2\ \text{（每步一比特）};\qquad \text{闭合只花掉}\ \tfrac12\log;\\
+&amp;\textbf{面积律}:\ N=\frac{A}{\ell^{2}}\ \Longrightarrow\ S=\frac{A}{\ell^{2}}\ln2-\tfrac12\ln\frac{\pi A}{2\ell^{2}}+O(\ell^{2}/A).
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>三处记账</strong>：每步一比特与对数修正系数 <span class="math inline">\(-\frac12\)</span> 是<strong>定理</strong>（<span class="math inline">\(\S1\)</span>）；“边界配置＝跨面的 <span class="math inline">\(\pm1\)</span> 记录、次穿越一单元”是<strong>结构选择（I）</strong>（<span class="math inline">\(\S3\)</span>）；<span class="math inline">\(\ell^{2}=4G\ln2\)</span> 是把 Bekenstein–Hawking 当<strong>标定</strong>之后的输入（<span class="math inline">\(\S4\)</span>），不是导出。</p>
+<hr />
+<h2 id="闭合词的计数展开">§1 闭合词的计数展开</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（闭合词）.</strong> 取 Zb003 定义 3.0：长度 <span class="math inline">\(L\)</span> 的<strong>闭合词</strong>是净荷为零的 <span class="math inline">\(\pm1\)</span> 词， <span class="math display">\[
+\mathcal W_L:=\Bigl\{w\in\{\pm1\}^L:\ \sum_{i=1}^Lw_i=0\Bigr\},\qquad L\ \text{偶}.
+\tag{1.1}
+\]</span></p>
+</blockquote>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（展开）.</strong> 对偶数 <span class="math inline">\(L\ge2\)</span>， <span class="math display">\[
+\ln|\mathcal W_L|
+=L\ln2-\frac12\ln\frac{\pi L}{2}-\frac{1}{4L}+\frac{1}{24L^{3}}+O(L^{-5}).
+\tag{1.2}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 由 Zb003 定理 3.1，<span class="math inline">\(|\mathcal W_L|=\binom{L}{L/2}\)</span>。用 Stirling <span class="math display">\[
+\ln n!=n\ln n-n+\tfrac12\ln(2\pi n)+\frac{1}{12n}-\frac{1}{360n^{3}}+O(n^{-5}),
+\]</span> 则 <span class="math display">\[
+\ln\binom{L}{L/2}
+=L\ln L-L+\tfrac12\ln(2\pi L)+\frac{1}{12L}-\frac{1}{360L^{3}}
+-\Bigl[L\ln\tfrac L2-L+\ln(\pi L)+\frac{1}{3L}-\frac{2}{45L^{3}}\Bigr]+O(L^{-5}).
+\]</span> 合并：<span class="math inline">\(L\ln2\)</span>；对数项 <span class="math inline">\(\tfrac12\ln(2\pi L)-\ln(\pi L)=-\tfrac12\ln\frac{\pi L}{2}\)</span>；<span class="math inline">\(1/L\)</span> 项 <span class="math inline">\(\frac1{12}-\frac13=-\frac14\)</span>；<span class="math inline">\(L^{-3}\)</span> 项 <span class="math inline">\(-\frac1{360}+\frac{2}{45}=\frac{15}{360}=\frac1{24}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-1-2"><strong>推论 1.2（每步一比特）.</strong> <span class="math inline">\(\displaystyle\lim_{L\to\infty}\frac{\ln|\mathcal W_L|}{L}=\ln2\)</span>。即<strong>每个字长一比特</strong>，与图、与起点无关。</p>
+</blockquote>
+<blockquote>
+<p id="cor-1-3"><strong>推论 1.3（闭合的代价是一个对数）.</strong> 开词总数为 <span class="math inline">\(2^{L}\)</span>，故 <span class="math display">\[
+\ln 2^{L}-\ln|\mathcal W_L|=\tfrac12\ln\frac{\pi L}{2}+\frac{1}{4L}+O(L^{-3}).
+\tag{1.3}
+\]</span> “净荷零”这条约束在<strong>计数</strong>上花掉 <span class="math inline">\(\frac12\log\)</span>；密度上它不改变熵的强度（<span class="math inline">\(\S2\)</span>）。</p>
+</blockquote>
+<p><strong>读法.</strong> Zb121 说闭合在局部时间的二阶矩上只给一阶倾斜；这里说闭合在计数上只花一个对数。两处同向：<strong>闭合是一个低阶约束</strong>——这既是它作为结构选择的便宜处，也是它作为”新基入口”的障碍。</p>
+<hr />
+<h2 id="广延与亚广延两个熵不能混用">§2 广延与亚广延：两个熵不能混用</h2>
+<p>Zb047 的账本熵 <span class="math inline">\(H(p)\le\ln N\)</span>（命题 5.2：<span class="math inline">\(H/L\to0\)</span>）是<strong>固定账本</strong>（多重集）的熵，亚广延。本篇的 <span class="math inline">\(\ln|\mathcal W_L|\)</span> 是<strong>词集大小</strong>的熵，广延于 <span class="math inline">\(L\)</span>。</p>
+<p>两者都用 <span class="math inline">\(-\sum p\ln p\)</span> 的函数形式，但对象不同：前者是账本上的分布，后者是词集的基数。按”同一个字不许指两个对象”，后续引用必须写明是哪一个，不共用裸 <span class="math inline">\(H\)</span>。</p>
+<hr />
+<h2 id="面积律识别">§3 面积律：识别</h2>
+<p>取一个闭合曲面（“边界”），被 <span class="math inline">\(N\)</span> 个单元覆盖，每单元面积 <span class="math inline">\(\ell^{2}\)</span>。一条闭合路径穿过它：每次穿越记 <span class="math inline">\(+1\)</span>（出）或 <span class="math inline">\(-1\)</span>（入）。</p>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（边界配置＝零净荷记录，结构选择 I）.</strong> 若每条闭合路径的每次穿越记一步，且闭合（净荷零）是边界配置的相容条件，则边界配置数等于 <span class="math inline">\(|\mathcal W_N|=\binom{N}{N/2}\)</span>。</p>
+</blockquote>
+<p><strong>读法.</strong> 这就是 Zb003 的闭合词在”穿过边界”这一读出下的样子：<span class="math inline">\(+1\)</span>/<span class="math inline">\(-1\)</span> 是出/入，净荷零是进出相等。<strong>这一步是识别，不是定理</strong>——它把”词”与”边界”接起来，标为结构选择（I）。</p>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（面积律的计数形式）.</strong> 在命题 3.1 下，令 <span class="math inline">\(A=N\ell^{2}\)</span>。则 <span class="math display">\[
+S:=\ln|\mathcal W_N|
+=\frac{A}{\ell^{2}}\ln2-\frac12\ln\frac{\pi A}{2\ell^{2}}+O\Bigl(\frac{\ell^{2}}{A}\Bigr).
+\tag{3.1}
+\]</span> 即<strong>面积律加对数修正</strong>：主项 <span class="math inline">\(\propto A\)</span>，修正项 <span class="math inline">\(-\frac12\log A\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 把 <span class="math inline">\(N=A/\ell^{2}\)</span> 代入定理 1.1。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（这条买回了什么）.</strong> 面积律的<strong>强度</strong>（<span class="math inline">\(\propto A\)</span>）来自计数；<strong>系数</strong>来自每穿越一比特；<strong>对数修正</strong>来自 Stirling。三者都不需要量度规的方程。</p>
+<hr />
+<h2 id="对账bekensteinhawking-给的是单元尺寸">§4 对账：Bekenstein–Hawking 给的是单元尺寸</h2>
+<p>Bekenstein–Hawking 写 <span class="math inline">\(S_{\rm BH}=A/(4G)\)</span>。把它当作<strong>标定</strong>（而不是导出），与 (3.1) 的主项对齐： <span class="math display">\[
+\frac{\ln2}{\ell^{2}}=\frac{1}{4G}
+\qquad\Longrightarrow\qquad
+\boxed{\ \ell^{2}=4G\ln2\ },\qquad \ell=2\sqrt{G\ln2}\approx1.665\,\ell_P .
+\tag{4.1}
+\]</span></p>
+<p><strong>记账.</strong> (4.1) 不是”Zero 推出了 BH 熵”，而是”把 BH 熵当作标定后，单元的尺寸被定死”。每步一比特是定理 1.1；<span class="math inline">\(\ell^{2}=4G\ln2\)</span> 是输入（单位/锚一栏）。</p>
+<p><strong>一处约定.</strong> 若”一次穿越记两步”（进、出各一步），则 <span class="math inline">\(\ell^{2}=8G\ln2\)</span>。<span class="math inline">\(\S3\)</span> 取”一次穿越一步”，因子 2 属约定，不属预言。</p>
+<hr />
+<h2 id="层级ell-与-zb103-的-a-是两个对象">§5 层级：<span class="math inline">\(\ell\)</span> 与 Zb103 的 <span class="math inline">\(a\)</span> 是两个对象</h2>
+<p>Zb103 §1 的格距标定是 <span class="math inline">\(a=273.34\ \mathrm{fm}\)</span>，由锚 <span class="math inline">\(v\)</span> 定。本节的 <span class="math inline">\(\ell\approx1.665\,\ell_P\approx2.7\times10^{-35}\ \mathrm{m}\)</span>。两者之比约 <span class="math inline">\(1.7\times10^{22}\)</span>。</p>
+<p><strong>记账.</strong> 这是<strong>两个不同的长度</strong>，不许互换。若 <span class="math inline">\(a\)</span> 是 <span class="math inline">\(\ell\)</span> 的粗粒化（<span class="math inline">\(a=N_{\rm block}^{1/3}\ell\)</span>），则 <span class="math inline">\(N_{\rm block}\sim10^{66}\)</span> 是一个输入；若不粗粒化，则”舞台格距”与”边界单元”在同一套坐标下不相容，需要另一套记账。这一条留给 <span class="math inline">\(\S7\)</span> 的开放项。</p>
+<hr />
+<h2 id="数值核验">§6 数值核验</h2>
+<p>脚本 <code>zb122_closed_word_entropy.py</code>（FAIL 语义写在脚本头），数据 <code>zb122_closed_word_entropy.json</code>。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(L\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\ln|\mathcal W_L|\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(S/L\)</span></th>
+<th style="text-align: right;">四项后的残差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5.529429</td>
+<td style="text-align: right;">0.552942909</td>
+<td style="text-align: right;"><span class="math inline">\(-4.9\times10^{-7}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">12.126791</td>
+<td style="text-align: right;">0.606339566</td>
+<td style="text-align: right;"><span class="math inline">\(-1.6\times10^{-8}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">66.783842</td>
+<td style="text-align: right;">0.667838417</td>
+<td style="text-align: right;"><span class="math inline">\(-5.1\times10^{-12}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">135.753236</td>
+<td style="text-align: right;">0.678766180</td>
+<td style="text-align: right;"><span class="math inline">\(-1.7\times10^{-13}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">689.467262</td>
+<td style="text-align: right;">0.689467262</td>
+<td style="text-align: right;"><span class="math inline">\(-1.1\times10^{-13}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4000</td>
+<td style="text-align: right;">2768.215844</td>
+<td style="text-align: right;">0.692053961</td>
+<td style="text-align: right;"><span class="math inline">\(4.1\times10^{-12}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(S/L\to\ln2=0.6931471806\)</span>（最大 <span class="math inline">\(L\)</span> 处偏差 <span class="math inline">\(1.1\times10^{-3}\)</span>，由 <span class="math inline">\(\frac12\ln L/L\)</span> 控制）。残差在 <span class="math inline">\(L\ge200\)</span> 已进双精度底噪——四项展开（含 <span class="math inline">\(-1/(4L)\)</span> 与 <span class="math inline">\(1/(24L^3)\)</span>）是精确的。</p>
+<hr />
+<h2 id="记账">§7 记账</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">结论</th>
+<th style="text-align: left;">类别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">每步一比特 <span class="math inline">\(\ln2\)</span></td>
+<td style="text-align: left;">推论 1.2</td>
+<td style="text-align: left;">导出</td>
+</tr>
+<tr>
+<td style="text-align: left;">对数修正 <span class="math inline">\(-\frac12\)</span></td>
+<td style="text-align: left;">定理 1.1</td>
+<td style="text-align: left;">导出</td>
+</tr>
+<tr>
+<td style="text-align: left;">闭合的代价 <span class="math inline">\(\frac12\log\)</span></td>
+<td style="text-align: left;">推论 1.3</td>
+<td style="text-align: left;">导出</td>
+</tr>
+<tr>
+<td style="text-align: left;">边界配置＝零净荷的 <span class="math inline">\(\pm1\)</span> 记录</td>
+<td style="text-align: left;">命题 3.1</td>
+<td style="text-align: left;"><strong>结构选择（I）</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">一次穿越一单元、单元面积 <span class="math inline">\(\ell^{2}\)</span></td>
+<td style="text-align: left;">§3</td>
+<td style="text-align: left;"><strong>结构选择（I）</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\ell^{2}=4G\ln2\)</span></td>
+<td style="text-align: left;">(4.1)</td>
+<td style="text-align: left;"><strong>输入</strong>（把 BH 当标定）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\ell\)</span> 与 <span class="math inline">\(a\)</span> 的层级</td>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;"><strong>输入</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="开放">§8 开放</h2>
+<ol type="1">
+<li><strong>边界单元与穿越的一一对应</strong>：命题 3.1 把它作为识别取定。为什么穿越数恰好等于单元数（而不是覆盖数或重数），需要一条计数判据——<strong>开放（背靠 Zb003 定理 3.1）</strong>。</li>
+<li><strong>层级</strong>：<span class="math inline">\(\ell\)</span> 与 <span class="math inline">\(a\)</span> 相差 <span class="math inline">\(\sim10^{22}\)</span>。若 <span class="math inline">\(a\)</span> 是粗粒化，粗粒化因子是输入；若不是，两套长度需要统一记账——<strong>开放（背靠 Zb050 定理 2.1）</strong>。</li>
+</ol>
+<p><strong>本篇的范围.</strong> 词长的计数熵、面积律的计数形式、以及与 Bekenstein–Hawking 的标定对账。动力学度规、视界的实际微观态、以及对数修正与场内容的依赖，都在本篇之外。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb122,
+  title  = {闭合词的一比特：熵的广延性与面积律的计数来源},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb122},
+  url    = {https://sdoygb.github.io/Zero/Zb122/}
+}</pre></div><div class="nav"><a href="../Zb121/">← Zb121</a><a href="../Zb123/">Zb123 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

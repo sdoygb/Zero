@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb131 · 结构共扼：补图 Laplacian、因果反转与奇次 Hodge 的共扼定理</title>
+<meta name="description" content="结构共扼：补图 Laplacian、因果反转与奇次 Hodge 的共扼定理">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb131 · 结构共扼：补图 Laplacian、因果反转与奇次 Hodge 的共扼定理</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb075（结构共扼三档）、Zb076（第一批）、Zb077（第二批）、Zb080（2-形式 Hodge）、Zb081（拟阵与偏序模型）、Zb083（局部档扇形）、Zb104（1+1 维锥序）、Zb105（因果网络与 Born）、Zb106（规范因果网络与 Wilson 回路）、Zb107（统一网络）、Zb122（闭合词熵）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb131_conj_batch3.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb131_conj_batch3.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-05</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zb075 把结构共扼分成三档：稳定子、对偶、局部。本篇取三组已证定理，给出它们的<strong>共扼定理</strong>：把原定理的结构 <span class="math inline">\(S\)</span> 换成共扼结构 <span class="math inline">\(C(S)\)</span>，再给出可观测量上的字典 <span class="math inline">\(D\)</span>。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{补图 Laplacian}:\ L(G^c)=nI-J-L(G),\\
+&amp;\qquad \operatorname{spec}L(G^c)=\{0\}\cup\{n^{c(G)-1}\}\cup\{n-\mu:\mu\in\operatorname{spec}L(G),\ \mu\ne0\};\\
+&amp;\textbf{因果反转}:\ \mathcal N\mapsto\mathcal N^{\rm op};\quad
+\text{链/反链不变，Born 偶，通道取伴随（反变），和乐取逆};\\
+&amp;\textbf{奇次 Hodge}:\ *^2=-1\ (\text{欧氏}),\ +1\ (\text{洛伦兹})\ \text{在}\ p=1,3;\\
+&amp;\qquad \text{紧的对偶旋转在欧氏号差下搬到奇次对，在洛伦兹号差下留在中间次数}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>三条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>补图 Laplacian（§2）</strong>：<span class="math inline">\(k\)</span>-正则图的补图 Laplacian 满足 <span class="math inline">\(L(G^c)=nI-J-L(G)\)</span>；谱由 <span class="math inline">\(G\)</span> 的 Laplacian 谱经 <span class="math inline">\(\mu\mapsto n-\mu\)</span> 传输，<span class="math inline">\(1^\perp\)</span> 上的本征向量不变。由此得到核/顶交换 <span class="math inline">\(c(G^c)=1+m_n(L(G))\)</span>、间隙反转、共扼 Kirchhoff 公式。</li>
+<li><strong>因果反转（§3）</strong>：把因果序反向得到 <span class="math inline">\(\mathcal N^{\rm op}\)</span>；链与反链的集合不变，反链上的 Born 权重逐项不变，链上的通道取 Heisenberg 伴随（复合反序），回路的和乐取逆。V 形偏序是对偶档的见证，<span class="math inline">\(1+1\)</span> 维锥序是稳定子档的见证。</li>
+<li><strong>奇次 Hodge（§4）</strong>：4d 中 <span class="math inline">\(*^2=(-1)^{p(4-p)+s}\)</span>；<span class="math inline">\(p=1,3\)</span> 给出 Zb080 的 <span class="math inline">\(p=2\)</span> 的共扼符号。奇次对上 <span class="math inline">\(*\)</span> 在欧氏号差下是复结构、在洛伦兹号差下是实对合；紧的对偶旋转因此从中间次数搬到奇次对。</li>
+</ol>
+<p><strong>边界</strong>：三条都是结构层的等式；物理对号（电磁对偶、T/CPT）按外部成熟框架记 <strong>C</strong>，不是本篇的预言。</p>
+<hr />
+<h2 id="共扼的五种用法与结构共扼的判据">§1 共扼的五种用法与结构共扼的判据</h2>
+<p><strong>术语约定.</strong> 本篇的「共扼」一律指<strong>结构共扼</strong>（定义 1.1）；库内用「共扼」写这个结构义，标准数学写法「共轭」在复共轭、共轭转置、共轭类、化学共轭体系里另有对象。两者不混用。</p>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（结构共扼，Zb075 定义 2.1）.</strong> 设 <span class="math inline">\(\mathsf{Str}\)</span> 是一个结构类。结构共扼是一个可逆映射 <span class="math display">\[
+C:\mathsf{Str}\to\mathsf{Str},
+\tag{1.1}
+\]</span> 连同可观测量上的字典 <span class="math inline">\(D\)</span>，使得 <span class="math display">\[
+\operatorname{Obs}\bigl(C(S)\bigr)=D\bigl(\operatorname{Obs}(S)\bigr).
+\tag{1.2}
+\]</span> <span class="math inline">\(C\)</span> 是<strong>载体推送</strong>型，若存在双射 <span class="math inline">\(\varphi:X_S\to X_{C(S)}\)</span> 使 <span class="math inline">\(C(S)=\varphi_*S\)</span>；否则是<strong>结构空间对合</strong>型。</p>
+</blockquote>
+<blockquote>
+<p id="def-1-2"><strong>定义 1.2（三档，Zb075 定义 2.3）.</strong> 对结构共扼 <span class="math inline">\(C\)</span>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">档</th>
+<th style="text-align: left;">条件</th>
+<th style="text-align: left;">输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">稳定子档</td>
+<td style="text-align: left;"><span class="math inline">\(C(S)\cong S\)</span></td>
+<td style="text-align: left;">不变性（重标记）</td>
+</tr>
+<tr>
+<td style="text-align: left;">对偶档</td>
+<td style="text-align: left;"><span class="math inline">\(C(S)\not\cong S\)</span></td>
+<td style="text-align: left;">字典 <span class="math inline">\(D\)</span>（谱映射、参数映射）</td>
+</tr>
+<tr>
+<td style="text-align: left;">局部档</td>
+<td style="text-align: left;"><span class="math inline">\(C\)</span> 定义在开覆盖上，转移函数非平凡</td>
+<td style="text-align: left;">缺陷：和乐／指标／零模</td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+<blockquote>
+<p><strong>判定 1.3（共扼定理的模板）.</strong> 设原定理断言 <span class="math inline">\(P(S)\)</span>，<span class="math inline">\(P\)</span> 是可观测量。它的共扼定理断言 <span class="math display">\[
+P\bigl(C(S)\bigr)=D\bigl(P(S)\bigr).
+\tag{1.3}
+\]</span> 推送型 <span class="math inline">\(C\)</span> 由 Zb075 定理 2.2 给出重标记，共扼定理与原定理同义；对偶型 <span class="math inline">\(C\)</span> 给出可算的字典，是新的等式；局部型 <span class="math inline">\(C\)</span> 给出缺陷，是新的指标。</p>
+</blockquote>
+<p><em>论证.</em> 展开 (1.1)–(1.2)：<span class="math inline">\(P\)</span> 是 <span class="math inline">\(\operatorname{Obs}\)</span> 的一个分量，故 <span class="math inline">\(P(C(S))\)</span> 是 <span class="math inline">\(D(P(S))\)</span> 的对应分量。推送型时 <span class="math inline">\(C(S)=\varphi_*S\)</span>，Zb075 定理 2.2 给一阶公式的真值不变，故 (1.3) 退化为重标记。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>库内「共扼／共轭」的五种用法.</strong> 写下一个词前先问它指哪个对象；下表把四种用法分开。</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">用法</th>
+<th style="text-align: left;">对象</th>
+<th style="text-align: left;">库内位置</th>
+<th style="text-align: left;">与本篇的关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">结构共扼</td>
+<td style="text-align: left;">结构类上的映射 <span class="math inline">\(C\)</span></td>
+<td style="text-align: left;">Zb075–Zb083</td>
+<td style="text-align: left;">本篇的对象</td>
+</tr>
+<tr>
+<td style="text-align: left;">正则共轭</td>
+<td style="text-align: left;">一对算子 <span class="math inline">\((x,p)\)</span>，<span class="math inline">\([x,p]=i\hbar\cos(a\hat p_{\rm ex}/\hbar)\)</span></td>
+<td style="text-align: left;">Zb020 定理 2.7、Zb108 命题 1.1</td>
+<td style="text-align: left;">不同对象：算子对，不是结构映射</td>
+</tr>
+<tr>
+<td style="text-align: left;">复共轭／共轭转置／共轭表示</td>
+<td style="text-align: left;">域自同构、转置、<span class="math inline">\(\rho\mapsto\bar\rho\)</span></td>
+<td style="text-align: left;">Zb076 定理 1.1、Zb077 定理 2.1–2.2、Zb032 §1.5</td>
+<td style="text-align: left;">不同对象：线性代数与表示论</td>
+</tr>
+<tr>
+<td style="text-align: left;">共轭类／共轭稳定子</td>
+<td style="text-align: left;">群作用的共轭</td>
+<td style="text-align: left;">Zb076 定理 3.2</td>
+<td style="text-align: left;">不同对象：群论</td>
+</tr>
+<tr>
+<td style="text-align: left;">互扼</td>
+<td style="text-align: left;">三扇区的相互制衡</td>
+<td style="text-align: left;">Zb069 定义 1.1、判定 7.3</td>
+<td style="text-align: left;">近邻但不同：互扼是句法层的呈现，不是结构共扼</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（为什么这三组定理是共扼定理）.</strong> 三组原定理都作用在<strong>结构</strong>上：Zb075 定理 3.3 作用在补图的邻接谱上，Zb105 定理 2.1 与 Zb106 定理 2.2 作用在因果网络的事件序与回路上，Zb080 定理 2.1／3.1 作用在 2-形式的星算子上。本篇把各自的结构换到共扼结构上，再把可观测量按字典送过去；得到的是新等式，不是同一等式的改写。</p>
+<hr />
+<h2 id="补图-laplacianzb075-定理-3.3-的共扼">§2 补图 Laplacian：Zb075 定理 3.3 的共扼</h2>
+<p><strong>设定.</strong> <span class="math inline">\(G\)</span> 是 <span class="math inline">\(n\)</span> 个顶点的简单 <span class="math inline">\(k\)</span>-正则图，邻接矩阵 <span class="math inline">\(A\)</span>，Laplacian <span class="math display">\[
+L(G)=kI-A.
+\tag{2.1}
+\]</span> 补图 <span class="math inline">\(G^c\)</span> 的邻接矩阵是 <span class="math inline">\(J-I-A\)</span>，名义度 <span class="math inline">\(n-1-k\)</span>，Laplacian 记为 <span class="math inline">\(L(G^c)\)</span>。补图共扼 <span class="math inline">\(C(A)=J-I-A\)</span>（Zb075 定义 3.1）是对合（Zb075 定理 3.2）。</p>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（补图 Laplacian 的字典）.</strong> <span class="math display">\[
+L(G^c)=nI-J-L(G).
+\tag{2.2}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 展开： <span class="math display">\[
+L(G^c)=(n-1-k)I-(J-I-A)=(n-k)I-J+A=nI-J-(kI-A).
+\]</span> 最后一步用 <span class="math inline">\(A=kI-L(G)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（与 Zb075 定理 3.3 的对照）.</strong> Zb075 定理 3.3 给的是<strong>邻接</strong>谱的字典 <span class="math inline">\(\lambda\mapsto-1-\lambda\)</span>；本定理给的是<strong>Laplacian</strong>谱的字典 <span class="math inline">\(\mu\mapsto n-\mu\)</span>。两者不是同一个等式的两种写法：邻接谱的 Perron 方向 <span class="math inline">\(k\)</span> 被送到 <span class="math inline">\(n-1-k\)</span>，而 Laplacian 的核方向 <span class="math inline">\(0\)</span> 被送到 <span class="math inline">\(0\)</span>。补图共扼在 Laplacian 上<strong>固定核</strong>，在邻接上<strong>移动 Perron 值</strong>——这是两种字典的差别。</p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（谱传输，通式）.</strong> 设 <span class="math inline">\(c(G)\)</span> 是 <span class="math inline">\(G\)</span> 的连通分支数，<span class="math inline">\(m_n(L(G))\)</span> 是 <span class="math inline">\(L(G)\)</span> 的本征值 <span class="math inline">\(n\)</span> 的重数。则 <span class="math display">\[
+\operatorname{spec}L(G^c)
+=\{0\}\ \cup\ \{n^{c(G)-1}\}\ \cup\ \{n-\mu:\mu\in\operatorname{spec}L(G),\ \mu\ne0\},
+\tag{2.3}
+\]</span> 其中 <span class="math inline">\(\{n^{c(G)-1}\}\)</span> 表示 <span class="math inline">\(n\)</span> 取 <span class="math inline">\(c(G)-1\)</span> 重（<span class="math inline">\(c(G)=1\)</span> 时为空）。等价地，<span class="math inline">\(1^\perp\)</span> 上 <span class="math display">\[
+L(G^c)v=nv-L(G)v.
+\tag{2.4}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 分解 <span class="math inline">\(\mathbb R^n=\operatorname{span}(\mathbf 1)\oplus\mathbf 1^\perp\)</span>。在 <span class="math inline">\(\operatorname{span}(\mathbf 1)\)</span> 上，<span class="math inline">\(L(G)\mathbf 1=0\)</span>、<span class="math inline">\(J\mathbf 1=n\mathbf 1\)</span>、<span class="math inline">\(L(G^c)\mathbf 1=n\mathbf 1-n\mathbf 1-0=0\)</span>。在 <span class="math inline">\(\mathbf 1^\perp\)</span> 上，<span class="math inline">\(J=0\)</span>，故 <span class="math display">\[
+L(G^c)=nI-L(G).
+\tag{2.5}
+\]</span> 取 <span class="math inline">\(L(G)\)</span> 的本征向量 <span class="math inline">\(v\)</span>：若 <span class="math inline">\(\mu\ne0\)</span>，则 <span class="math inline">\(L(G^c)v=(n-\mu)v\)</span>；若 <span class="math inline">\(\mu=0\)</span> 且 <span class="math inline">\(v\perp\mathbf 1\)</span>，则 <span class="math inline">\(L(G^c)v=nv\)</span>。<span class="math inline">\(L(G)\)</span> 的核维数是 <span class="math inline">\(c(G)\)</span>，其中一维是 <span class="math inline">\(\mathbf 1\)</span>，其余 <span class="math inline">\(c(G)-1\)</span> 维给本征值 <span class="math inline">\(n\)</span>；非零本征值给 <span class="math inline">\(n-\mu\)</span>。计数：<span class="math inline">\(1+(c(G)-1)+(n-c(G))=n\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（核与顶的交换）.</strong> (2.3) 把 <span class="math inline">\(G\)</span> 的核（<span class="math inline">\(c(G)\)</span> 维）拆成两部分：<span class="math inline">\(\mathbf 1\)</span> 留在核里，其余 <span class="math inline">\(c(G)-1\)</span> 维变成 <span class="math inline">\(G^c\)</span> 的本征值 <span class="math inline">\(n\)</span>。反过来，<span class="math inline">\(G\)</span> 的本征值 <span class="math inline">\(n\)</span>（若有）变成 <span class="math inline">\(G^c\)</span> 的核。两个方向合起来是：</p>
+<blockquote>
+<p id="cor-2-3"><strong>推论 2.3（核／顶交换）.</strong> <span class="math display">\[
+c(G^c)=1+m_n(L(G)),\qquad m_n(L(G^c))=c(G)-1.
+\tag{2.6}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(L(G^c)\)</span> 的核由 <span class="math inline">\(\mathbf 1\)</span> 与 <span class="math inline">\(L(G)\)</span> 的 <span class="math inline">\(n\)</span>-本征空间组成，故核维数 <span class="math inline">\(=1+m_n(L(G))\)</span>；对 Laplacian，核维数等于连通分支数。<span class="math inline">\(n\)</span>-本征值只来自 <span class="math inline">\(L(G)\)</span> 的零本征值（<span class="math inline">\(n-\mu=n\iff\mu=0\)</span>），除去 <span class="math inline">\(\mathbf 1\)</span> 后剩 <span class="math inline">\(c(G)-1\)</span> 维。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-4"><strong>推论 2.4（间隙反转）.</strong> 若 <span class="math inline">\(G^c\)</span> 有非零本征值，则 <span class="math display">\[
+\lambda_1(L(G^c))=n-\max\{\mu\in\operatorname{spec}L(G):\mu&lt;n\},
+\tag{2.7}
+\]</span> 其中 <span class="math inline">\(\lambda_1\)</span> 是最小非零本征值。若 <span class="math inline">\(G=K_n\)</span>（<span class="math inline">\(G^c\)</span> 为空图），<span class="math inline">\(\lambda_1(L(G^c))=0\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 由 (2.3)，非零本征值是 <span class="math inline">\(n-\mu\)</span>（<span class="math inline">\(\mu\ne0\)</span>）与 <span class="math inline">\(n^{c(G)-1}\)</span>（当 <span class="math inline">\(c(G)\ge2\)</span>）。后者等于 <span class="math inline">\(n\)</span>，不小于前者（<span class="math inline">\(\mu\ge0\)</span>）；故最小非零值是 <span class="math inline">\(n-\max\{\mu&lt;n\}\)</span>。<span class="math inline">\(K_n\)</span> 的补图没有非零本征值。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（为什么是反转）.</strong> <span class="math inline">\(G\)</span> 的谱隙 <span class="math inline">\(\lambda_1(L(G))\)</span> 由<strong>最小</strong>非零本征值控制；<span class="math inline">\(G^c\)</span> 的谱隙由 <span class="math inline">\(G\)</span> 的<strong>最大</strong>（严格小于 <span class="math inline">\(n\)</span> 的）本征值控制。完全图 <span class="math inline">\(K_n\)</span> 的 <span class="math inline">\(L\)</span> 谱是 <span class="math inline">\(\{0,n^{n-1}\}\)</span>，补图空图的间隙为 <span class="math inline">\(0\)</span>；Petersen 图的 <span class="math inline">\(\mu_{\max}=5\)</span>，补图的间隙是 <span class="math inline">\(10-5=5\)</span>，比原图的 <span class="math inline">\(2\)</span> 大。这不是“补图更连通”的断言，而是两个谱量在同一字典下的精确交换。</p>
+<blockquote>
+<p id="cor-2-5"><strong>推论 2.5（共扼 Kirchhoff）.</strong> 记 <span class="math inline">\(\tau(G)\)</span> 为生成树数。若 <span class="math inline">\(G^c\)</span> 连通，则 <span class="math display">\[
+\tau(G^c)=n^{c(G)-2}\prod_{\mu\in\operatorname{spec}L(G),\ \mu\ne0}(n-\mu);
+\tag{2.8}
+\]</span> 若 <span class="math inline">\(G^c\)</span> 不连通，<span class="math inline">\(\tau(G^c)=0\)</span>。特别地，<span class="math inline">\(G\)</span> 连通时 <span class="math display">\[
+\tau(G^c)=\frac1n\prod_{\mu\ne0}(n-\mu).
+\tag{2.9}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 对连通图用 Kirchhoff 矩阵树定理：<span class="math inline">\(\tau(H)=\frac1n\prod_{\nu\ne0}\nu\)</span>，<span class="math inline">\(\nu\)</span> 取 <span class="math inline">\(L(H)\)</span> 的非零本征值。把 (2.3) 的非零本征值代入：<span class="math inline">\(L(G^c)\)</span> 的非零本征值是 <span class="math inline">\(n^{c(G)-1}\)</span> 与 <span class="math inline">\(n-\mu\)</span>（<span class="math inline">\(\mu\ne0\)</span>），故 <span class="math display">\[
+\tau(G^c)=\frac1n\cdot n^{c(G)-1}\prod_{\mu\ne0}(n-\mu)
+=n^{c(G)-2}\prod_{\mu\ne0}(n-\mu).
+\]</span> <span class="math inline">\(G^c\)</span> 不连通时生成树数为 <span class="math inline">\(0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-6"><strong>命题 2.6（两套字典的相容性）.</strong> 在 <span class="math inline">\(\mathbf 1^\perp\)</span> 上，记 <span class="math inline">\(A\)</span> 的本征值为 <span class="math inline">\(\lambda\)</span>、<span class="math inline">\(L(G)\)</span> 的本征值为 <span class="math inline">\(\mu\)</span>，补图的对应本征值为 <span class="math inline">\(\lambda_c\)</span>、<span class="math inline">\(\mu_c\)</span>。则 <span class="math display">\[
+\lambda_c+\mu_c=n-1-k=d_c,
+\tag{2.10}
+\]</span> 其中 <span class="math inline">\(d_c\)</span> 是补图的度。</p>
+</blockquote>
+<p><em>证明.</em> Zb075 定理 3.3 给 <span class="math inline">\(\lambda_c=-1-\lambda\)</span>；定理 2.2 给 <span class="math inline">\(\mu_c=n-\mu\)</span>；<span class="math inline">\(L(G)=kI-A\)</span> 给 <span class="math inline">\(\lambda+\mu=k\)</span>。相加： <span class="math display">\[
+\lambda_c+\mu_c=n-1-(\lambda+\mu)=n-1-k.
+\]</span> 在全 <span class="math inline">\(\mathbf 1\)</span> 方向上，<span class="math inline">\((k,0)\mapsto(n-1-k,0)\)</span>，和同样为 <span class="math inline">\(n-1-k\)</span>；两个方向合起来覆盖全空间。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (2.10) 说明补图共扼同时作用在邻接与 Laplacian 上时，两套字典不是独立的：它们的和恰是补图的度算子。这正是 <span class="math inline">\(L(G^c)=D_c-A_c\)</span> 的谱版本。Zb075 定理 3.3 与本篇定理 2.2 因此是同一共扼的两个分量，而不是两条互不相干的公式。</p>
+<p><strong>例 2.7（九个图的逐项核验）.</strong> 数值见 <code>ZeroGPU/results/zb131_conj_batch3.json</code> 的 <code>graph</code> 块；下表取六个代表。</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(G\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(n\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(k\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(\operatorname{spec}L(G)\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(\operatorname{spec}L(G^c)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(c(G^c)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(m_n(L(G))\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\tau(G)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\tau(G^c)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_4\)</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;"><span class="math inline">\(\{0,4^3\}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{0^4\}\)</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">八面体 <span class="math inline">\(K_{2,2,2}\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;"><span class="math inline">\(\{0,4^3,6^2\}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{0^3,2^3\}\)</span></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">384</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_6\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;"><span class="math inline">\(\{0,1^2,3^2,4\}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{0,2,3^2,5^2\}\)</span></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">75</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_{3,3}\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;"><span class="math inline">\(\{0,3^4,6\}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{0^2,3^4\}\)</span></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">81</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(2K_2\)</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;"><span class="math inline">\(\{0^2,2^2\}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{0,2^2,4\}\)</span></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;">Petersen</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;"><span class="math inline">\(\{0,2^5,5^4\}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{0,5^4,8^5\}\)</span></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: right;">2048000</td>
+</tr>
+</tbody>
+</table>
+<p><em>核验.</em> 表内每一行都满足 (2.3)、(2.6)、(2.7)、(2.8)；脚本另核 <span class="math inline">\(K_5\)</span>、<span class="math inline">\(2K_3\)</span>、<span class="math inline">\(Q_3\)</span>，并逐项核验 <span class="math inline">\(1^\perp\)</span> 上的本征向量不变性与 <span class="math inline">\(C(C(A))=A\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>边界（补图 Laplacian）.</strong> 定理 2.1–2.5 对简单 <span class="math inline">\(k\)</span>-正则图成立。加权图、多重图与有向图的补图需要另建字典：它们的“补”不是 <span class="math inline">\(J-I-A\)</span>，共扼的载体也随之改变。<span class="math inline">\(K_n\)</span> 的补图是空图，是 (2.7) 的退化端；<span class="math inline">\(G^c\)</span> 的连通性由 (2.6) 精确给出；它与 <span class="math inline">\(G\)</span> 的连通性是两个量。</p>
+<hr />
+<h2 id="因果反转zb105zb107-的共扼">§3 因果反转：Zb105–Zb107 的共扼</h2>
+<p><strong>设定.</strong> 因果网络是三元组 <span class="math display">\[
+\mathcal N=(E,\prec,\{\mathcal A_e\}_{e\in E}),
+\tag{3.1}
+\]</span> 其中 <span class="math inline">\((E,\prec)\)</span> 是严格偏序集，<span class="math inline">\(\mathcal A_e=M_{d_e}(\mathbb C)\)</span> 是事件 <span class="math inline">\(e\)</span> 的局域代数（Zb105 定义 1.1）。装饰网络另带格点图 <span class="math inline">\(\Gamma\)</span>、面集 <span class="math inline">\(\mathcal F\)</span> 与联络 <span class="math inline">\(\{U_a\}\)</span>（Zb106 定义 1.1）。</p>
+<blockquote>
+<p id="def-3-1"><strong>定义 3.1（反转网络）.</strong> 反转网络 <span class="math display">\[
+\mathcal N^{\rm op}=(E,\succ,\{\mathcal A_e\}_{e\in E}),\qquad e\succ f\iff f\prec e.
+\tag{3.2}
+\]</span> 对装饰网络，反转同时把每条有向边反向：<span class="math inline">\(a:e\to f\)</span> 变为 <span class="math inline">\(a^{-1}:f\to e\)</span>，并约定 <span class="math inline">\(U_{a^{-1}}=U_a^{-1}\)</span>。反转是结构共扼 <span class="math inline">\(C:\mathcal N\mapsto\mathcal N^{\rm op}\)</span>。</p>
+</blockquote>
+<p><strong>读法（为什么反转是共扼）.</strong> <span class="math inline">\(C\)</span> 作用在结构（序、边、联络）上，可观测量（链、反链、Born 权重、通道、和乐）按下面的定理变换。它一般不是推送型：<span class="math inline">\(V\)</span> 形偏序与其反转不同构（定理 3.6 的表）。故反转属于对偶档；在 <span class="math inline">\(1+1\)</span> 维锥序上它恰好是稳定子档。</p>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（链与反链的集合不变）.</strong> 子集 <span class="math inline">\(A\subseteq E\)</span> 是 <span class="math inline">\(\mathcal N\)</span> 的链，当且仅当它是 <span class="math inline">\(\mathcal N^{\rm op}\)</span> 的链；是反链，当且仅当它是 <span class="math inline">\(\mathcal N^{\rm op}\)</span> 的反链。反转把链的次序倒过来，反链的集合逐点不变。</p>
+</blockquote>
+<p><em>证明.</em> 可比性 <span class="math inline">\(e\prec f\)</span> 或 <span class="math inline">\(f\prec e\)</span> 只依赖无序对 <span class="math inline">\(\{e,f\}\)</span>：反转把 <span class="math inline">\(e\prec f\)</span> 换成 <span class="math inline">\(f\succ e\)</span>，仍是同一对可比。故“任意两点可比”与“任意两点不可比”都在反转下不变。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-3-3"><strong>定理 3.3（Born 偶）.</strong> 设 <span class="math inline">\(A\)</span> 是反链，<span class="math inline">\(\rho_A\)</span> 是 <span class="math inline">\(\bigotimes_{e\in A}\mathcal A_e\)</span> 上的态，<span class="math inline">\(\{P_k\}\)</span> 是正交分解。则 <span class="math inline">\(\mathcal N\)</span> 与 <span class="math inline">\(\mathcal N^{\rm op}\)</span> 上的 Born 权重逐项相等： <span class="math display">\[
+p_k^{\rm op}=\operatorname{tr}(\rho_A P_k)=p_k.
+\tag{3.3}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 定理 3.2 给 <span class="math inline">\(A\)</span> 在 <span class="math inline">\(\mathcal N^{\rm op}\)</span> 中仍是反链；局域代数、态与投影子是同一组数据，反转不移动它们。故迹逐项相等。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (3.3) 的内容不是“动力学时间反演不变”，而是<strong>同时读出的地址在反转下不变</strong>：Born 权重住在反链上，反链是反转的固定集。这与链上的通道形成对照（定理 3.4）。</p>
+<blockquote>
+<p id="thm-3-4"><strong>定理 3.4（通道取伴随，复合反变）.</strong> 设 <span class="math inline">\(\Phi:\mathcal A_e\to\mathcal A_f\)</span> 是 CPTP 通道，Kraus 表示 <span class="math inline">\(\Phi(\rho)=\sum_iK_i\rho K_i^\dagger\)</span>。定义 Heisenberg 伴随 <span class="math display">\[
+\Phi^*:\mathcal A_f\to\mathcal A_e,\qquad \Phi^*(X)=\sum_iK_i^\dagger XK_i.
+\tag{3.4}
+\]</span> 则：</p>
+</blockquote>
+<ol type="1">
+<li><span class="math inline">\(\Phi^*\)</span> 是 CP 的、单位的：<span class="math inline">\(\Phi^*(\mathbf 1)=\mathbf 1\)</span>；</li>
+<li>复合反变：<span class="math inline">\((\Psi\circ\Phi)^*=\Phi^*\circ\Psi^*\)</span>；</li>
+<li>酉通道 <span class="math inline">\(\Phi=\operatorname{ad}_U\)</span> 时，<span class="math inline">\(\Phi^*=\operatorname{ad}_{U^\dagger}=\Phi^{-1}\)</span>。</li>
+</ol>
+<p><em>证明.</em> (1) Kraus 形式给出 CP；<span class="math inline">\(\Phi\)</span> 保迹给 <span class="math inline">\(\sum_iK_i^\dagger K_i=\mathbf 1\)</span>，故 <span class="math inline">\(\Phi^*(\mathbf 1)=\mathbf 1\)</span>。(2) 直接展开： <span class="math display">\[
+(\Psi\circ\Phi)^*(X)=\sum_{i,j}K_i^\dagger L_j^\dagger XL_jK_i
+=\Phi^*\Bigl(\sum_jL_j^\dagger XL_j\Bigr)=\Phi^*(\Psi^*(X)).
+\]</span> (3) <span class="math inline">\(\operatorname{ad}_U^*=\operatorname{ad}_{U^\dagger}\)</span>，且 <span class="math inline">\(U^\dagger=U^{-1}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（反变是什么意思）.</strong> 反转把链 <span class="math inline">\(e_0\prec\cdots\prec e_m\)</span> 换成 <span class="math inline">\(e_m\succ\cdots\succ e_0\)</span>；链上的通道数据按 (3.4) 送到伴随，复合的次序反过来。<span class="math inline">\(\Phi^*\)</span> 是 CP、单位的；它一般不是 CPTP（TP 要求 <span class="math inline">\(\Phi\)</span> 单位）。酉通道给出 CPTP 的情形：此时伴随就是逆通道。</p>
+<blockquote>
+<p id="thm-3-5"><strong>定理 3.5（和乐取逆）.</strong> 设回路 <span class="math inline">\(C=(a_1,\dots,a_m)\)</span> 的边都是酉联络，<span class="math inline">\(U(C)=U_{a_m}\cdots U_{a_1}\)</span>。反转给 <span class="math inline">\(C^{-1}=(a_m^{-1},\dots,a_1^{-1})\)</span>，且 <span class="math display">\[
+U(C^{-1})=U(C)^{-1},\qquad
+W(C^{-1})=\operatorname{tr}U(C)^{-1}=\overline{\operatorname{tr}U(C)}.
+\tag{3.5}
+\]</span> 故 <span class="math inline">\(|W(C)|\)</span> 在反转下不变；若表示是自共轭的（迹为实），<span class="math inline">\(W(C)\)</span> 本身不变。</p>
+</blockquote>
+<p><em>证明.</em> 沿反向回路逐边取逆，乘积次序反转： <span class="math display">\[
+U(C^{-1})=U_{a_1}^{-1}\cdots U_{a_m}^{-1}=(U_{a_m}\cdots U_{a_1})^{-1}.
+\]</span> 取迹并用 <span class="math inline">\(\operatorname{tr}(A^{-1})=\overline{\operatorname{tr}A}\)</span>（<span class="math inline">\(A\)</span> 酉）得 (3.5)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（Born 偶、通道伴随、和乐逆）.</strong> 三条合起来是一句话：<strong>反转在同时读出上是偶的，在过程上是反变的</strong>。Born 权重住在反链（固定集）上，故逐项不变；通道住在链上，故取伴随、复合反序；和乐住在回路上，故取逆、模长不变。这是 T/CPT 结构的骨架：物理上的反幺正 <span class="math inline">\(T\)</span> 与 CPT 定理按外部框架记 <strong>C</strong>，本篇证的是网络上的结构版本。</p>
+<p id="thm-3-6"><strong>定理 3.6（三档的见证）.</strong> 反转的档位是具体偏序的性质，不是操作本身的属性。</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">结构</th>
+<th style="text-align: left;"><span class="math inline">\(C\)</span></th>
+<th style="text-align: left;">档</th>
+<th style="text-align: left;">见证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(V\)</span>：<span class="math inline">\(0\prec1,\ 0\prec2\)</span></td>
+<td style="text-align: left;">序反转</td>
+<td style="text-align: left;">对偶</td>
+<td style="text-align: left;">极小/极大计数 <span class="math inline">\((1,2)\)</span> 与 <span class="math inline">\((2,1)\)</span>，故 <span class="math inline">\(V\not\cong V^{\rm op}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">菱形：<span class="math inline">\(0\prec1,0\prec2,1\prec3,2\prec3\)</span></td>
+<td style="text-align: left;">序反转</td>
+<td style="text-align: left;">稳定子</td>
+<td style="text-align: left;"><span class="math inline">\(0\leftrightarrow3\)</span>、<span class="math inline">\(1\leftrightarrow2\)</span> 给同构</td>
+</tr>
+<tr>
+<td style="text-align: left;">四元链</td>
+<td style="text-align: left;">序反转</td>
+<td style="text-align: left;">稳定子</td>
+<td style="text-align: left;">链的逆转给同构</td>
+</tr>
+<tr>
+<td style="text-align: left;">四元反链</td>
+<td style="text-align: left;">序反转</td>
+<td style="text-align: left;">稳定子</td>
+<td style="text-align: left;">恒等映射给同构</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm S_1=(\mathbb Z^2,\prec)\)</span> 的锥序</td>
+<td style="text-align: left;"><span class="math inline">\(t\mapsto-t\)</span></td>
+<td style="text-align: left;">稳定子</td>
+<td style="text-align: left;"><span class="math inline">\(t\mapsto-t\)</span> 是到相反序的同构</td>
+</tr>
+<tr>
+<td style="text-align: left;">随机六元偏序</td>
+<td style="text-align: left;">序反转</td>
+<td style="text-align: left;">对偶</td>
+<td style="text-align: left;">穷举 <span class="math inline">\(6!=720\)</span> 个置换无同构</td>
+</tr>
+</tbody>
+</table>
+<p><em>证明.</em> 菱形、四元链、四元反链三行的同构由表中的置换直接核验；<span class="math inline">\(V\)</span> 行用极小/极大计数：同构必须把极小元送到极小元、极大元送到极大元，<span class="math inline">\((1,2)\)</span> 与 <span class="math inline">\((2,1)\)</span> 不匹配。<span class="math inline">\(\mathrm S_1\)</span> 行用锥序定义：<span class="math inline">\((x,t)\prec(y,s)\iff s&gt;t,\ |y-x|\le s-t\)</span>，在 <span class="math inline">\(t\mapsto-t\)</span> 下变成 <span class="math inline">\((y,-s)\)</span> 与 <span class="math inline">\((x,-t)\)</span> 的反向比较，故是到相反序的同构。随机行由脚本穷举 <span class="math inline">\(6!=720\)</span> 个置换核验。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>例 3.7（链／反链计数）.</strong> 脚本对每个偏序枚举全部子集，得到</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">偏序</th>
+<th style="text-align: right;">链数</th>
+<th style="text-align: right;">反链数</th>
+<th style="text-align: left;">与反转同构</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(V\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">否</td>
+</tr>
+<tr>
+<td style="text-align: left;">菱形</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">是</td>
+</tr>
+<tr>
+<td style="text-align: left;">四元链</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">是</td>
+</tr>
+<tr>
+<td style="text-align: left;">四元反链</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: left;">是</td>
+</tr>
+<tr>
+<td style="text-align: left;">随机六元</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: left;">否</td>
+</tr>
+</tbody>
+</table>
+<p>计数在反转下逐项相等（定理 3.2）；“否”行的计数相同但结构不同构，说明计数不是同构判据。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>边界（因果反转）.</strong> 反转的对象是<strong>装饰网络</strong>：序、格点边、联络一起反。定理 3.5 的对象是整体反转（序、边、联络一起反）；只反序时回路不变向。<span class="math inline">\(\Phi^*\)</span> 是 CP、单位的，一般不是 CPTP；酉通道是逆通道的精确特例。反转是否稳定子档由具体偏序定（<span class="math inline">\(V\)</span> 对偶、<span class="math inline">\(\mathrm S_1\)</span> 稳定子），两种档位都在库内出现。</p>
+<hr />
+<h2 id="奇次-hodgezb080-的共扼">§4 奇次 Hodge：Zb080 的共扼</h2>
+<p><strong>设定.</strong> 4d 流形，号差 <span class="math inline">\((s,4-s)\)</span>，<span class="math inline">\(s=0\)</span> 欧氏、<span class="math inline">\(s=1\)</span> 洛伦兹。Hodge 星 <span class="math display">\[
+*:\Omega^p\to\Omega^{4-p},\qquad
+*^2=(-1)^{p(4-p)+s}.
+\tag{4.1}
+\]</span> Zb080 定理 2.1 与 3.1 处理 <span class="math inline">\(p=2\)</span>：欧氏 <span class="math inline">\(*^2=+1\)</span>，洛伦兹 <span class="math inline">\(*^2=-1\)</span>。本篇处理与它共扼的奇次 <span class="math inline">\(p=1,3\)</span>。</p>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（奇次符号表）.</strong> 在 4d：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(p\)</span></th>
+<th style="text-align: right;">0</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">欧氏 <span class="math inline">\(*^2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">洛伦兹 <span class="math inline">\(*^2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>故 <span class="math inline">\(p=1,3\)</span> 的符号是 Zb080 的 <span class="math inline">\(p=2\)</span> 符号的相反数；<span class="math inline">\(p\)</span> 与 <span class="math inline">\(4-p\)</span> 的符号相同。</p>
+</blockquote>
+<p><em>证明.</em> 逐项代入 (4.1)：<span class="math inline">\(p=1,3\)</span> 给 <span class="math inline">\(p(4-p)=3\)</span>，欧氏 <span class="math inline">\((-1)^3=-1\)</span>、洛伦兹 <span class="math inline">\((-1)^4=+1\)</span>；<span class="math inline">\(p=2\)</span> 给 <span class="math inline">\(p(4-p)=4\)</span>，欧氏 <span class="math inline">\(+1\)</span>、洛伦兹 <span class="math inline">\(-1\)</span>。<span class="math inline">\(p\)</span> 与 <span class="math inline">\(4-p\)</span> 的 <span class="math inline">\(p(4-p)\)</span> 相同。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（为什么奇次是共扼）.</strong> 2-形式是 4d 的中间次数，<span class="math inline">\(*\)</span> 把它送回自身；欧氏号差下有实的自对偶／反自对偶分解（Zb080 §2），洛伦兹号差下 <span class="math inline">\(*\)</span> 是复结构（Zb080 §3）。奇次 <span class="math inline">\(1,3\)</span> 被 <span class="math inline">\(*\)</span> 互换，<span class="math inline">\(*\)</span> 不把 <span class="math inline">\(\Omega^1\)</span> 送回自身；要谈自对偶，必须看直和 <span class="math inline">\(\Omega^1\oplus\Omega^3\)</span>。这正是共扼的意思：同一个 <span class="math inline">\(*\)</span>，在偶次与奇次上给出互补的代数结构。</p>
+<blockquote>
+<p id="thm-4-2"><strong>定理 4.2（奇次对的结构）.</strong> 在 <span class="math inline">\(\Omega^1\oplus\Omega^3\)</span>（实维数 <span class="math inline">\(8\)</span>）上：</p>
+</blockquote>
+<ol type="1">
+<li><strong>欧氏</strong>：<span class="math inline">\(*^2=-1\)</span>，<span class="math inline">\(*\)</span> 是复结构；<span class="math inline">\(\pm i\)</span> 本征空间各为复维数 <span class="math inline">\(4\)</span>；<span class="math inline">\(-i\)</span> 本征空间由 <span class="math inline">\(A+i*A\)</span> 张成，<span class="math inline">\(+i\)</span> 本征空间由 <span class="math inline">\(A-i*A\)</span> 张成（<span class="math inline">\(A\in\Omega^1\)</span>）。</li>
+<li><strong>洛伦兹</strong>：<span class="math inline">\(*^2=+1\)</span>，<span class="math inline">\(*\)</span> 是实对合；<span class="math inline">\(\pm1\)</span> 本征空间各为实维数 <span class="math inline">\(4\)</span>，由 <span class="math inline">\(A\pm*A\)</span> 张成。</li>
+</ol>
+<p><em>证明.</em> (4.1) 给 <span class="math inline">\(*^2=-1\)</span>（欧氏）与 <span class="math inline">\(+1\)</span>（洛伦兹）。欧氏：<span class="math inline">\(*(A+i*A)=*A+i*^2A=*A-iA=-i(A+i*A)\)</span>，故 <span class="math inline">\(A+i*A\)</span> 是 <span class="math inline">\(-i\)</span> 本征向量；同理 <span class="math inline">\(A-i*A\)</span> 是 <span class="math inline">\(+i\)</span> 本征向量。<span class="math inline">\(A\in\Omega^1\)</span> 有 <span class="math inline">\(4\)</span> 个实维，复化后每个本征空间给 <span class="math inline">\(4\)</span> 个复维。洛伦兹：<span class="math inline">\(*(A\pm*A)=*A\pm*^2A=*A\pm A=\pm(A\pm*A)\)</span>，故 <span class="math inline">\(A\pm*A\)</span> 是 <span class="math inline">\(\pm1\)</span> 本征向量；<span class="math inline">\(A\)</span> 的 <span class="math inline">\(4\)</span> 个实维给 <span class="math inline">\(4\)</span> 维本征空间。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 欧氏号差下，奇次对是复结构；洛伦兹号差下，奇次对是实极化。<span class="math inline">\(A\)</span> 与 <span class="math inline">\(*A\)</span> 是同一对偶对的两半：欧氏把两半合成复向量，洛伦兹把两半分成自对偶与反自对偶的实组合。</p>
+<blockquote>
+<p id="thm-4-3"><strong>定理 4.3（对偶旋转的紧性交换）.</strong> 记 <span class="math inline">\(\theta\mapsto e^{\theta*}\)</span>。</p>
+</blockquote>
+<ol type="1">
+<li><strong>欧氏</strong>：<span class="math inline">\(e^{\theta*}\)</span> 在 <span class="math inline">\(\Omega^1\oplus\Omega^3\)</span> 上是 <span class="math inline">\(2\pi\)</span>-周期的 <span class="math inline">\(U(1)\)</span> 旋转；在 <span class="math inline">\(\Omega^2\)</span> 上不是周期的（<span class="math inline">\(*^2=+1\)</span> 给双曲型），但 <span class="math inline">\(*\)</span> 本身是 <span class="math inline">\(\Omega^2\)</span> 上的对合。</li>
+<li><strong>洛伦兹</strong>：<span class="math inline">\(e^{\theta*}\)</span> 在 <span class="math inline">\(\Omega^2\)</span> 上是 <span class="math inline">\(2\pi\)</span>-周期的 <span class="math inline">\(U(1)\)</span> 旋转（Zb080 定理 3.2）；在 <span class="math inline">\(\Omega^1\oplus\Omega^3\)</span> 上不是周期的（<span class="math inline">\(*^2=+1\)</span> 给双曲型），但 <span class="math inline">\(*\)</span> 本身是奇次对上的对合。</li>
+</ol>
+<p><em>证明.</em> 若 <span class="math inline">\(S^2=-1\)</span>，则 <span class="math inline">\(e^{2\pi S}=I\)</span>，故周期 <span class="math inline">\(2\pi\)</span>；若 <span class="math inline">\(S^2=+1\)</span>，则 <span class="math inline">\(e^{2\pi S}=\cosh(2\pi)I+\sinh(2\pi)S\ne I\)</span>，故非周期。<span class="math inline">\(S^2=+1\)</span> 时 <span class="math inline">\(S\)</span> 本身是对合。把 <span class="math inline">\(S\)</span> 取为各次数上的 <span class="math inline">\(*\)</span>，用定理 4.1 的符号即得。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（紧性从哪搬到哪）.</strong> 在洛伦兹号差下，紧的 <span class="math inline">\(U(1)\)</span> 对偶旋转住在中间次数 <span class="math inline">\(\Omega^2\)</span>——这就是 Zb080 的电磁对偶。在欧氏号差下，它搬到奇次对 <span class="math inline">\(\Omega^1\oplus\Omega^3\)</span>；中间次数的 <span class="math inline">\(*\)</span> 变成离散对合。这就是“共扼”的可观测内容：<strong>同一个星算子，随号差把连续对偶旋转在偶次与奇次之间交换</strong>。<span class="math inline">\(p\)</span> 与 <span class="math inline">\(4-p\)</span> 的符号相同，所以这个交换不是把 <span class="math inline">\(p\)</span> 送到 <span class="math inline">\(4-p\)</span>，而是按 <span class="math inline">\(p\)</span> 的奇偶分栏。</p>
+<p><strong>物理读法（外部框架）.</strong> 2-形式的 <span class="math inline">\(F\mapsto*F\)</span> 是 Zb080 的电磁对偶（洛伦兹 <span class="math inline">\(U(1)\)</span>）；奇次对的 <span class="math inline">\(1\)</span>-形式势 <span class="math inline">\(A\)</span> 与 <span class="math inline">\(3\)</span>-形式对偶 <span class="math inline">\(*A\)</span> 在欧氏号差下带复结构，在洛伦兹号差下带实极化。这是自由 Hodge 复形上的代数结构；与具体作用量、相互作用或 2-形式规范场的对偶化接线属外部框架（C），本篇不把它写成预言。</p>
+<p><strong>边界（奇次 Hodge）.</strong> 定理 4.1–4.3 对恒定号差的 4d 流形成立；<span class="math inline">\(*\)</span> 的符号约定（定向、<span class="math inline">\(\varepsilon_{0123}=+1\)</span>）是结构选择（I）。Zb080 §4 的 4-立方体离散实现只覆盖 2-形式的方向类子空间；奇次对的离散实现需要另建 1-形式与 3-形式的离散复形，本篇不搬。定理给的是自由 Hodge 复形的代数对称，不是相互作用理论的对偶。</p>
+<hr />
+<h2 id="机器检查">§5 机器检查</h2>
+<p><strong>脚本与数据.</strong> <code>ZeroGPU/src/zb131_conj_batch3.py</code>；结果 <code>ZeroGPU/results/zb131_conj_batch3.json</code>。脚本执行 <span class="math inline">\(128\)</span> 项检查，全部通过：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">组</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: right;">检查数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">图</td>
+<td style="text-align: left;">9 个 <span class="math inline">\(k\)</span>-正则图：<span class="math inline">\(K_4,K_5\)</span>、八面体、<span class="math inline">\(C_6,K_{3,3}\)</span>、Petersen、<span class="math inline">\(Q_3,2K_2,2K_3\)</span>；恒等式 (2.2)、谱公式 (2.3)、本征向量字典、度字典、补图对合、(2.6)、(2.7)、(2.8)</td>
+<td style="text-align: right;">81</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hodge</td>
+<td style="text-align: left;">两种号差、<span class="math inline">\(p=0,\dots,4\)</span> 的 <span class="math inline">\(*^2\)</span>；<span class="math inline">\(p=2\)</span> 对照 Zb080；奇次块的 <span class="math inline">\(4+4\)</span> 分解；<span class="math inline">\(e^{2\pi*}\)</span> 的周期性</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr>
+<td style="text-align: left;">因果</td>
+<td style="text-align: left;">5 个偏序的链／反链集合；<span class="math inline">\(V\)</span> 与 <span class="math inline">\(\mathrm S_1\)</span> 的档位；Born 不变；通道伴随的 CP／单位／反变／酉逆；<span class="math inline">\(SU(2)\)</span> 与 <span class="math inline">\(U(1)\)</span> 和乐</td>
+<td style="text-align: right;">23</td>
+</tr>
+</tbody>
+</table>
+<p><strong>独立复核.</strong> <code>_staging/zb131_crosscheck.py</code> 用第二条实现重算：</p>
+<ol type="1">
+<li>图：sympy 精确矩阵，逐项核 <span class="math inline">\(L(G^c)=nI-J-L(G)\)</span> 与特征多项式；精确本征值多重集；<span class="math inline">\(1^\perp\)</span> 上的随机向量恒等式。</li>
+<li>Hodge：不用 <span class="math inline">\(\varepsilon\)</span> 公式，而从定义 <span class="math inline">\(\alpha\wedge*\beta=\langle\alpha,\beta\rangle\,\mathrm{vol}\)</span> 解线性系统构造 <span class="math inline">\(*\)</span>；逐次核 <span class="math inline">\(*^2\)</span> 与 Zb080 的 <span class="math inline">\(p=2\)</span> 显式值。</li>
+<li>因果：把链／反链分别数成可比图的团／独立集（不同算法）；<span class="math inline">\(V\)</span> 与反转的极小／极大计数；和乐的迹与行列式。</li>
+</ol>
+<p>复核全部 PASS。两套实现的自变量、判据方向与归一化分别独立；图组的代表图还用精确算术，不只依赖浮点。</p>
+<p><strong>Lean.</strong> <code>ZeroLean/Zero/Zb131_Conj.lean</code> 登记三条，已接入 <code>ZeroLean/Zero.lean</code>：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">定理</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>zb131_compl_lap</code></td>
+<td style="text-align: left;"><span class="math inline">\(L(G^c)=nI-J-L(G)\)</span>（矩阵恒等式）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>zb131_lap_mulVec_one</code></td>
+<td style="text-align: left;"><span class="math inline">\(A\mathbf 1=k\mathbf 1\Rightarrow L(G^c)\mathbf 1=0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>zb131_lap_mulVec_eigen</code></td>
+<td style="text-align: left;"><span class="math inline">\(L(G)v=\mu v,\ \sum v=0\Rightarrow L(G^c)v=(n-\mu)v\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><code>zero_lean</code> 的读数为 <span class="math inline">\(1006\)</span> 条定理，无 <code>sorryAx</code>、公理白名单合规。谱的存在性与本征值计数由正文的分解论证给出；Lean 只核验代数核。</p>
+<hr />
+<h2 id="输入分类与量纲">§6 输入分类与量纲</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">图 <span class="math inline">\(G\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">本篇的图结构</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(k\)</span>-正则性</td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">定理 2.1–2.5 的前提</td>
+</tr>
+<tr>
+<td style="text-align: left;">因果网络 <span class="math inline">\((E,\prec)\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb105 定义 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">格点图 <span class="math inline">\(\Gamma\)</span>、面集 <span class="math inline">\(\mathcal F\)</span>、联络 <span class="math inline">\(\{U_a\}\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb106 定义 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">规范群与物质表示</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb106 §1</td>
+</tr>
+<tr>
+<td style="text-align: left;">号差 <span class="math inline">\((s,4-s)\)</span> 与定向</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb080 §1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hodge 星的 <span class="math inline">\(\varepsilon\)</span> 约定</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;"><span class="math inline">\(\varepsilon_{0123}=+1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">物理 T/CPT、电磁对偶、2-形式规范场的对偶化</td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">外部成熟框架</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> 本篇全部为无量纲组合量：图的谱、分支数、生成树数、链／反链计数、本征值重数；Hodge 星是无量纲算子。不引入新的有量纲常数。</p>
+<p><strong>边界（统一）.</strong></p>
+<ol type="1">
+<li><strong>补图 Laplacian</strong>：简单 <span class="math inline">\(k\)</span>-正则图；加权图、多重图、有向图的补图需要另建字典。<span class="math inline">\(K_n\)</span> 的补图是空图，是间隙公式的退化端。</li>
+<li><strong>因果反转</strong>：装饰网络整体反转（序、边、联络）；只反序不反边时回路不反向。伴随通道是 CP、单位的，一般不是 CPTP；酉通道是逆通道。反转是否稳定子档由具体偏序定（<span class="math inline">\(V\)</span> 对偶、<span class="math inline">\(\mathrm S_1\)</span> 稳定子）。</li>
+<li><strong>奇次 Hodge</strong>：恒定号差的 4d 流形；离散实现只到 Zb080 §4 的 2-形式方向类子空间，奇次对的离散复形另建。定理是自由 Hodge 复形的代数对称，不是相互作用理论的对偶。</li>
+<li><strong>共扼定理的范围</strong>：补图 Laplacian 与奇次 Hodge 的共扼落在对偶档；因果反转按具体偏序分档（<span class="math inline">\(V\)</span> 对偶、<span class="math inline">\(\mathrm S_1\)</span> 稳定子）。局部档的缺陷在 Zb083 已有扇形分解，本篇的范围是三条对偶档主线。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 1.1–1.2</td>
+<td style="text-align: left;">结构共扼与三档</td>
+<td style="text-align: left;">判定（Zb075）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">判定 1.3</td>
+<td style="text-align: left;">共扼定理的模板</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1；Zb075 定理 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;"><span class="math inline">\(L(G^c)=nI-J-L(G)\)</span></td>
+<td style="text-align: left;">导出＋Lean</td>
+<td style="text-align: left;">§2；JSON；<code>zb131_compl_lap</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;">谱传输通式 (2.3)</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§2；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.3</td>
+<td style="text-align: left;">核／顶交换 (2.6)</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§2；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.4</td>
+<td style="text-align: left;">间隙反转 (2.7)</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§2；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.5</td>
+<td style="text-align: left;">共扼 Kirchhoff (2.8)</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§2；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.6</td>
+<td style="text-align: left;">两套字典的相容性 (2.10)</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.2</td>
+<td style="text-align: left;">链／反链集合不变</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§3；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.3</td>
+<td style="text-align: left;">Born 偶 (3.3)</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3；Zb105 定理 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.4</td>
+<td style="text-align: left;">通道伴随、复合反变</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§3；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.5</td>
+<td style="text-align: left;">和乐取逆 (3.5)</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§3；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.6</td>
+<td style="text-align: left;">三档见证</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§3；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.1</td>
+<td style="text-align: left;">奇次符号表</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§4；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.2</td>
+<td style="text-align: left;">奇次对的结构</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§4；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.3</td>
+<td style="text-align: left;">对偶旋转的紧性交换</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">128 项脚本检查、独立复核、Lean 三条</td>
+<td style="text-align: left;">机器检查</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">输入分类</td>
+<td style="text-align: left;">§6</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb131,
+  title  = {结构共扼：补图 Laplacian、因果反转与奇次 Hodge 的共扼定理},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb131},
+  url    = {https://sdoygb.github.io/Zero/Zb131/}
+}</pre></div><div class="nav"><a href="../Zb130/">← Zb130</a><a href="../Zb132/">Zb132 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

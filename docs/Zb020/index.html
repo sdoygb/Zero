@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb020 · 自旋、交换与不确定性：$\mathfrak{su}(2)$ 表示、两点张量积的分解、同时可读的判据</title>
+<meta name="description" content="自旋、交换与不确定性：$\mathfrak{su}(2)$ 表示、两点张量积的分解、同时可读的判据">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb020 · 自旋、交换与不确定性：$\mathfrak{su}(2)$ 表示、两点张量积的分解、同时可读的判据</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb018（态、可观测量、读出计数）、Zb019（演化与时间）、Zb010（连续极限）</td></tr><tr><th>登记日期</th><td>2026-10-30</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇给出三件互相关联的事：自旋的表示、交换的符号、以及”哪些量能同时读准”。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{自旋}:\ [J_i,J_j]=i\varepsilon_{ijk}J_k\ \Longrightarrow\ \text{谱}\ j(j+1),\ \dim=2j+1;\\
+&amp;\textbf{两点分解}:\ \mathbb C^2\otimes\mathbb C^2=\operatorname{Sym}^2\oplus\Lambda^2=3\oplus1;\\
+&amp;\textbf{不确定性}:\ \Delta A\,\Delta B\ge\tfrac12\bigl|\langle[A,B]\rangle\bigr|;\\
+&amp;\textbf{双覆盖}:\ e^{2\pi iJ_3}=(-1)^{2j}\mathbf 1;\qquad
+\textbf{正则对易}:\ [X,P]=i\mathbf 1\ \text{在有限维无解}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>九条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>表示定理（定理 1.2）</strong>：<span class="math inline">\(\mathfrak{su}(2)\)</span> 的不可约表示由 <span class="math inline">\(j\in\frac12\mathbb Z_{\ge0}\)</span> 标号，维数 <span class="math inline">\(2j+1\)</span>。</li>
+<li><strong>两点分解（定理 3.3）</strong>：两自旋-<span class="math inline">\(\frac12\)</span> 的空间分解为三重态（对称，<span class="math inline">\(j=1\)</span>）与单态（反对称，<span class="math inline">\(j=0\)</span>）——<strong>自旋越大越对称</strong>，这是自旋-统计关联的有限维版本。</li>
+<li><strong>交换与转动（命题 3.5／3.6）</strong>：交换 <span class="math inline">\(=\)</span> 相对坐标上逐点的 <span class="math inline">\(\pi\)</span> 转动，两次 <span class="math inline">\(=\)</span> <span class="math inline">\(2\pi\)</span>，在自旋上给 <span class="math inline">\((-1)^{2s}\)</span>；Pauli（定理 3.9）与自旋-统计的有限维形式（定理 3.10）由此得出。</li>
+<li><strong>双覆盖（定理 1.4）</strong>：转 <span class="math inline">\(2\pi\)</span> 给出 <span class="math inline">\((-1)^{2j}\)</span>，故整数／半整数二分是 <span class="math inline">\(J_3\)</span> 谱的推论。</li>
+<li><strong>矩阵因子由逆序逼出（命题 1.5）</strong>：循环移位 ＋ 取反给出<strong>交换</strong>群 <span class="math inline">\(\mathbb Z_L\times\mathbb Z_2\)</span>，其群代数全是 <span class="math inline">\(\mathbb C\)</span>，<strong>不含</strong> <span class="math inline">\(M_2(\mathbb C)\)</span>；加入取向反转（<span class="math inline">\(D_L\)</span>）才有 <span class="math inline">\(M_2\)</span>。故”载体”与”旋量”是两个对象。</li>
+<li><strong>Schrödinger–Robertson（定理 2.3）</strong>：不确定性除对易子外还有协方差项。</li>
+<li><strong>正则对易无解（定理 2.4）</strong>：有限维上 <span class="math inline">\([X,P]=i\mathbf 1\)</span> 无解，一行迹论证。</li>
+<li><strong>同时可读判据（定理 4.2）</strong>：两个可观测量可同时精确读出，当且仅当它们交换。</li>
+<li><strong>离散正则对（定理 2.7、命题 2.8、2.9）</strong>：格点上 <span class="math inline">\([x,\hat p_a]=i\hbar\cos(a\hat p_{\rm ex}/\hbar)\)</span> 精确成立；Weyl 关系 <span class="math inline">\(T_aV_\beta=e^{i\beta a}V_\beta T_a\)</span> 精确成立；不确定性下界带修正系数 <span class="math inline">\(\beta_{\rm ZS}=-\frac12\)</span>（<span class="math inline">\(p_{\rm lat}=\hbar/a\)</span> 归一）。</li>
+</ol>
+<p><strong>一处记账</strong>：「粒子全同」意味着可观测量的交换在物理态上平凡，这是<strong>结构选择（I）</strong>；由它推出的对称/反对称二择一是定理。</p>
+<hr />
+<h2 id="mathfraksu2-与自旋">§1 <span class="math inline">\(\mathfrak{su}(2)\)</span> 与自旋</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（角动量）.</strong> 三个自伴算子 <span class="math inline">\(J_1,J_2,J_3\)</span> 满足</p>
+</blockquote>
+<p><span class="math display">\[
+[J_i,J_j]=i\varepsilon_{ijk}J_k .
+\tag{1.1}
+\]</span></p>
+<p>记 <span class="math inline">\(J^2=J_1^2+J_2^2+J_3^2\)</span>、<span class="math inline">\(J_\pm=J_1\pm iJ_2\)</span>。</p>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（表示的分类）.</strong> <span class="math inline">\(J^2\)</span> 与 <span class="math inline">\(J_3\)</span> 有共同本征基 <span class="math inline">\(\lvert j,m\rangle\)</span>，其中</p>
+</blockquote>
+<p><span class="math display">\[
+J^2\lvert j,m\rangle=j(j+1)\lvert j,m\rangle,\qquad
+J_3\lvert j,m\rangle=m\lvert j,m\rangle,\qquad
+m=-j,-j+1,\dots,j,
+\tag{1.2}
+\]</span></p>
+<p>故维数 <span class="math inline">\(=2j+1\)</span>。</p>
+<p><em>证明.</em> <strong>（i）对易性</strong>：<span class="math inline">\([J^2,J_3]=\sum_i[J_i^2,J_3]=\sum_i\bigl([J_i,J_3]J_i+J_i[J_i,J_3]\bigr)\)</span>。由 (1.1)，<span class="math inline">\([J_1,J_3]=-iJ_2\)</span>、<span class="math inline">\([J_2,J_3]=iJ_1\)</span>、<span class="math inline">\([J_3,J_3]=0\)</span>，代回得 <span class="math inline">\(-i(J_2J_1+J_1J_2)+i(J_1J_2+J_2J_1)=0\)</span>。故可取共同本征基。 <strong>（ii）升降</strong>：由 (1.1)，<span class="math inline">\([J_3,J_\pm]=\pm J_\pm\)</span>、<span class="math inline">\([J^2,J_\pm]=0\)</span>。于是 <span class="math inline">\(J_3(J_\pm\lvert j,m\rangle)=(m\pm1)J_\pm\lvert j,m\rangle\)</span>：<span class="math inline">\(J_\pm\)</span> 把 <span class="math inline">\(m\)</span> 升降 <span class="math inline">\(1\)</span>。 <strong>（iii）截断</strong>：<span class="math inline">\(\|J_+\lvert j,m\rangle\|^2=\langle j,m\rvert J_-J_+\lvert j,m\rangle=j(j+1)-m(m+1)\)</span>（用 <span class="math inline">\(J_-J_+=J^2-J_3^2-J_3\)</span>）。该量非负，故 <span class="math inline">\(m\le j\)</span>；同理 <span class="math inline">\(m\ge-j\)</span>。从最高权 <span class="math inline">\(m=j\)</span> 反复下降，每次减 <span class="math inline">\(1\)</span>，直到 <span class="math inline">\(m=-j\)</span>，共 <span class="math inline">\(2j+1\)</span> 个。 <span class="math inline">\(\blacksquare\)</span></p>
+<p id="cor-1-3"><strong>推论 1.3.</strong> <span class="math inline">\(j\)</span> 取整数或半整数；<span class="math inline">\(2j+1\)</span> 是维数，故 <span class="math inline">\(j\in\frac12\mathbb Z_{\ge0}\)</span>。</p>
+<p><em>证明.</em> 从 <span class="math inline">\(m=j\)</span> 降到 <span class="math inline">\(m=-j\)</span> 需 <span class="math inline">\(2j\)</span> 步整数步，故 <span class="math inline">\(2j\in\mathbb Z\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<blockquote>
+<p id="thm-1-4"><strong>定理 1.4（<span class="math inline">\(2\pi\)</span> 转动给出 <span class="math inline">\((-1)^{2j}\)</span>）.</strong> 对自旋 <span class="math inline">\(j\)</span> 的表示，</p>
+</blockquote>
+<p><span class="math display">\[
+e^{2\pi iJ_3}=(-1)^{2j}\,\mathbf 1 .
+\tag{1.3}
+\]</span></p>
+<p><em>证明.</em> <span class="math inline">\(J_3\)</span> 的本征值为 <span class="math inline">\(m\in\{-j,-j+1,\dots,j\}\)</span>（定理 1.2）。若 <span class="math inline">\(j\)</span> 为整数则一切 <span class="math inline">\(m\)</span> 为整数，<span class="math inline">\(e^{2\pi im}=1\)</span>；若 <span class="math inline">\(j\)</span> 为半整数则一切 <span class="math inline">\(m\)</span> 为半整数，<span class="math inline">\(e^{2\pi im}=-1\)</span>。故旋转 <span class="math inline">\(2\pi\)</span> 给出 <span class="math inline">\((-1)^{2j}\mathbf 1\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 由 (1.3)：<strong>转 <span class="math inline">\(2\pi\)</span> 在整数自旋上回到自身，在半整数自旋上给出 <span class="math inline">\(-1\)</span></strong>。这不是加的规则，而是 <span class="math inline">\(J_3\)</span> 谱的推论。<span class="math inline">\(j\)</span> 整／半整的二分法因此是<strong>唯一</strong>的：<span class="math inline">\(2j\)</span> 只能整或非整，再无第三支。</p>
+<hr />
+<blockquote>
+<p id="prop-1-5"><strong>命题 1.5（矩阵因子由逆序逼出）.</strong> 设循环移位生成 <span class="math inline">\(\mathbb Z_L\)</span>、取反（荷共轭）生成 <span class="math inline">\(\mathbb Z_2\)</span>。二者<strong>交换</strong>，故它们生成的群是</p>
+</blockquote>
+<p><span class="math display">\[
+\mathbb Z_L\times\mathbb Z_2\quad(\text{交换}),
+\tag{1.4}
+\]</span></p>
+<p>其群代数全是一维表示之和：</p>
+<p><span class="math display">\[
+\mathbb C[\mathbb Z_L\times\mathbb Z_2]\cong\underbrace{\mathbb C\oplus\cdots\oplus\mathbb C}_{2L\ \text{个}},
+\tag{1.5}
+\]</span></p>
+<p><strong>不含矩阵因子</strong> <span class="math inline">\(M_2(\mathbb C)\)</span>。加入<strong>取向反转</strong>（逆序）后得二面体群 <span class="math inline">\(D_L\)</span>（<span class="math inline">\(L\ge3\)</span> 时非交换），其群代数<strong>含</strong> <span class="math inline">\(M_2(\mathbb C)\)</span> 因子。</p>
+<p><em>证明.</em> 交换有限群的不可约表示全是一维的（Schur 引理：交换的不可约表示必是标量），故其群代数是 <span class="math inline">\(L\cdot 2\)</span> 个 <span class="math inline">\(\mathbb C\)</span> 的直和，无 <span class="math inline">\(M_2\)</span>。<span class="math inline">\(D_L\)</span> 的共轭类数少于元素数，存在二维不可约表示：<span class="math inline">\(D_4\)</span>（阶 <span class="math inline">\(8\)</span>）的不可约维数为 <span class="math inline">\((1,1,1,1,2)\)</span>，平方和 <span class="math inline">\(1+1+1+1+4=8\)</span> ✓。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（共轭类计数）.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">群</th>
+<th style="text-align: right;">阶</th>
+<th style="text-align: right;">共轭类数</th>
+<th style="text-align: left;">不可约维数</th>
+<th style="text-align: left;">含二维？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathbb Z_4\times\mathbb Z_2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: left;">全一维</td>
+<td style="text-align: left;">否</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(D_4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((1,1,1,1,2)\)</span></td>
+<td style="text-align: left;"><strong>是</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（这条与定理 1.4 的分工）.</strong> 两件事必须分开：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">结构</th>
+<th style="text-align: left;">给什么</th>
+<th style="text-align: left;">给不了什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">循环移位 <span class="math inline">\(\mathbb Z_L\)</span>（<span class="math inline">\(r^L=+I\)</span>）</td>
+<td style="text-align: left;">词上的循环结构</td>
+<td style="text-align: left;"><strong>自旋 <span class="math inline">\(\frac12\)</span></strong>（这里 <span class="math inline">\(2\pi\)</span> 给 <span class="math inline">\(+I\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">循环 ＋ 取反（交换）</td>
+<td style="text-align: left;">一维表示、荷的符号</td>
+<td style="text-align: left;"><strong>矩阵因子</strong> <span class="math inline">\(M_2(\mathbb C)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">再加取向反转（<span class="math inline">\(D_L\)</span>）</td>
+<td style="text-align: left;">矩阵因子</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">双覆盖 <span class="math inline">\(SU(2)\to SO(3)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2\pi\)</span> 给 <span class="math inline">\(-I\)</span>（定理 1.4）</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<p>故”载体”与”旋量”是<strong>两个不同的对象</strong>：词的循环结构给的是 <span class="math inline">\(\mathbb Z_L\)</span>（<span class="math inline">\(r^L=+I\)</span>），而自旋 <span class="math inline">\(\frac12\)</span> 需要 <span class="math inline">\(2\pi\)</span> 给 <span class="math inline">\(-1\)</span> 的那个覆盖（定理 1.4 的 <span class="math inline">\(j\)</span> 半整支）。</p>
+<hr />
+<h2 id="不确定性">§2 不确定性</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（Robertson 不等式）.</strong> 对任意态与自伴 <span class="math inline">\(A,B\)</span>：</p>
+</blockquote>
+<p><span class="math display">\[
+\Delta A\,\Delta B\ \ge\ \frac12\bigl|\langle[A,B]\rangle\bigr|,\qquad
+(\Delta A)^2:=\langle A^2\rangle-\langle A\rangle^2 .
+\tag{2.1}
+\]</span></p>
+<p><em>证明.</em> 令 <span class="math inline">\(\tilde A=A-\langle A\rangle\)</span>、<span class="math inline">\(\tilde B=B-\langle B\rangle\)</span>。由 Cauchy–Schwarz：</p>
+<p><span class="math display">\[
+(\Delta A)^2(\Delta B)^2=\|\tilde A\psi\|^2\|\tilde B\psi\|^2\ \ge\ \bigl|\langle\tilde A\psi,\tilde B\psi\rangle\bigr|^2 .
+\]</span></p>
+<p>而 <span class="math inline">\(\langle\tilde A\psi,\tilde B\psi\rangle=\langle A B\rangle-\langle A\rangle\langle B\rangle\)</span>，取其虚部：</p>
+<p><span class="math display">\[
+\operatorname{Im}\langle\tilde A\psi,\tilde B\psi\rangle=\frac{1}{2i}\bigl\langle[A,B]\bigr\rangle .
+\]</span></p>
+<p>故 <span class="math inline">\(\|\tilde A\psi\|\|\tilde B\psi\|\ge\frac12|\langle[A,B]\rangle|\)</span>，两边即 (2.1)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-2"><strong>推论 2.2（位置-动量）.</strong> 若 <span class="math inline">\([x,p]=i\hbar\)</span>，则 <span class="math inline">\(\Delta x\,\Delta p\ge\frac\hbar2\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 代入 (2.1)，<span class="math inline">\(|\langle i\hbar\rangle|/2=\hbar/2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 不确定性不是”测不准”（仪器问题），是<strong>两个不对易的可观测量没有共同本征基</strong>的代数后果。§4 把它写成判据。</p>
+<hr />
+<blockquote>
+<p id="thm-2-3"><strong>定理 2.3（Schrödinger–Robertson）.</strong> 在定理 2.1 的记号下，还有协方差项：</p>
+</blockquote>
+<p><span class="math display">\[
+(\Delta A)^2(\Delta B)^2\ \ge\ \tfrac14\bigl|\langle[A,B]\rangle\bigr|^2+\operatorname{cov}(A,B)^2,
+\qquad
+\operatorname{cov}(A,B):=\tfrac12\bigl\langle\{A,B\}\bigr\rangle-\langle A\rangle\langle B\rangle .
+\tag{2.2}
+\]</span></p>
+<p><em>证明.</em> 由 Cauchy–Schwarz 的等号条件展开：<span class="math inline">\(\langle\tilde A\psi,\tilde B\psi\rangle\)</span> 的实部是 <span class="math inline">\(\operatorname{cov}(A,B)\)</span>、虚部是 <span class="math inline">\(\tfrac12\langle[A,B]\rangle\)</span>，两者平方和不超过 <span class="math inline">\(\|\tilde A\psi\|^2\|\tilde B\psi\|^2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (2.2) 比 (2.1) 强：<strong>两个量不能同时读准时，除了对易子还有第二项来源</strong>——协方差项。在中心态（<span class="math inline">\(\langle AB\rangle=\langle A\rangle\langle B\rangle\)</span>）上协方差为零，(2.2) 退化为 (2.1)。</p>
+<blockquote>
+<p id="thm-2-4"><strong>定理 2.4（有限维上 <span class="math inline">\([X,P]=i\mathbf 1\)</span> 无解）.</strong> 设 <span class="math inline">\(\mathcal H\)</span> 有限维、<span class="math inline">\(X,P\)</span> 为算符。则</p>
+</blockquote>
+<p><span class="math display">\[
+[X,P]=i\mathbf 1\quad\text{无解}.
+\tag{2.3}
+\]</span></p>
+<p><em>证明.</em> 取迹：<span class="math inline">\(\operatorname{tr}[X,P]=\operatorname{tr}(XP)-\operatorname{tr}(PX)=0\)</span>，而 <span class="math inline">\(\operatorname{tr}(i\mathbf 1)=i\dim\mathcal H\ne0\)</span>。矛盾。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (2.3) 的证明只有一行，内容却不小：<strong>非对易是代数的性质，正则对易是”存在一对算符”的性质</strong>。有限维给前者，不给后者。两个概念常被混为一谈，本条把它们分开。</p>
+<hr />
+<h2 id="离散正则对weyl-关系与有限步长的修正">§2.5 离散正则对：Weyl 关系与有限步长的修正</h2>
+<p>定理 2.4 说有限维上 <span class="math inline">\([X,P]=i\mathbf 1\)</span> 不成立（迹论证）。本节给出正面形式：无限格点上有一对<strong>精确</strong>的算符，其对易子不是 <span class="math inline">\(i\hbar\)</span>，而是 <span class="math inline">\(i\hbar\cos(a\hat p/\hbar)\)</span>；连续 CCR 是它 <span class="math inline">\(a\to0\)</span> 的极限，修正系数可以算出来。</p>
+<blockquote>
+<p id="def-2-5"><strong>定义 2.5（格点正则对）.</strong> 取格距 <span class="math inline">\(a&gt;0\)</span>，<span class="math inline">\(\mathcal H=\ell^2(\mathbb Z)\)</span>（平方可和序列 <span class="math inline">\(\psi=(\psi_n)\)</span>）。定义 <span class="math display">\[
+(x\psi)_n:=an\,\psi_n,\qquad (T_a\psi)_n:=\psi_{n+1},\qquad
+\hat p_a:=\frac{\hbar}{i}\,\frac{T_a-T_a^{-1}}{2a}.
+\tag{2.5}
+\]</span> <span class="math inline">\(x\)</span> 无界自伴；<span class="math inline">\(T_a\)</span> 酉；<span class="math inline">\(\hat p_a\)</span> 有界自伴。</p>
+</blockquote>
+<blockquote>
+<p id="lem-2-6"><strong>引理 2.6（两个对易子）.</strong> 在 <span class="math inline">\(x\)</span> 的定义域上， <span class="math display">\[
+[x,T_a]=-aT_a,\qquad [x,T_a^{-1}]=aT_a^{-1}.
+\tag{2.6}
+\]</span> <em>证明.</em> 逐点算：<span class="math inline">\((xT_a\psi)_n=an\,\psi_{n+1}\)</span>，<span class="math inline">\((T_ax\psi)_n=a(n+1)\psi_{n+1}\)</span>，相减得 <span class="math inline">\(-a\psi_{n+1}=-(aT_a\psi)_n\)</span>。第二式同法（用 <span class="math inline">\((T_a^{-1}\psi)_n=\psi_{n-1}\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<blockquote>
+<p id="thm-2-7"><strong>定理 2.7（离散对易子精确形式）.</strong> 记 <span class="math inline">\(\hat p_{\rm ex}\)</span> 为 <span class="math inline">\(T_a\)</span> 的对数（主分支，<span class="math inline">\(T_a=e^{ia\hat p_{\rm ex}/\hbar}\)</span>，谱 <span class="math inline">\(\hat p_{\rm ex}\in[-\pi\hbar/a,\pi\hbar/a]\)</span>）。则 <span class="math display">\[
+\boxed{\;[\hat x,\hat p_a]=i\hbar\,\frac{T_a+T_a^{-1}}{2}=i\hbar\cos\frac{a\hat p_{\rm ex}}{\hbar}\;}
+\tag{2.7}
+\]</span> 且 <span class="math display">\[
+\hat p_a=\frac{\hbar}{a}\sin\frac{a\hat p_{\rm ex}}{\hbar},\qquad \|\hat p_a\|\le\frac{\hbar}{a}.
+\tag{2.8}
+\]</span> <em>证明.</em> 把 (2.6) 代入 <span class="math inline">\(\hat p_a\)</span>： <span class="math inline">\([x,\hat p_a]=\frac{\hbar}{i}\cdot\frac{-aT_a-aT_a^{-1}}{2a}=i\hbar\frac{T_a+T_a^{-1}}{2}\)</span>。在 <span class="math inline">\(T_a\)</span> 的本征基上 <span class="math inline">\(T_a=e^{ia p_{\rm ex}/\hbar}\)</span>，故 <span class="math inline">\((T_a+T_a^{-1})/2=\cos(a p_{\rm ex}/\hbar)\)</span>，第一式成立。同理 <span class="math inline">\((T_a-T_a^{-1})/(2i)=\sin(a p_{\rm ex}/\hbar)\)</span> 给 (2.8) 的等式；<span class="math inline">\(\sin\)</span> 的模不超过 <span class="math inline">\(1\)</span> 给界。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<p><strong>读法（这条与定理 2.4 的分工）.</strong> 定理 2.4 的迹论证说的是”有限维上没有精确 CCR”；本节的离散对说的是”无限维格上有一对精确的算符，生成元的对易子带 <span class="math inline">\(\cos\)</span> 因子”。两者不冲突：<span class="math inline">\(x\)</span> 与 <span class="math inline">\(\hat p_a\)</span> 都不是有限维矩阵。</p>
+<blockquote>
+<p id="prop-2-8"><strong>命题 2.8（Weyl 形式：离散版精确）.</strong> 对 <span class="math inline">\(\beta\in\mathbb R\)</span> 定义相位算子 <span class="math inline">\((V_\beta\psi)_n=e^{i\beta an}\psi_n\)</span>。则 <span class="math display">\[
+T_aV_\beta=e^{i\beta a}V_\beta T_a .
+\tag{2.9}
+\]</span> <em>证明.</em> 逐点：<span class="math inline">\((T_aV_\beta\psi)_n=e^{i\beta a(n+1)}\psi_{n+1}=e^{i\beta a}(V_\beta T_a\psi)_n\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<p><strong>读法.</strong> (2.9) 就是连续 Weyl 关系 <span class="math inline">\(e^{i\alpha p}e^{i\beta x}=e^{i\hbar\alpha\beta}e^{i\beta x}e^{i\alpha p}\)</span> 在 <span class="math inline">\(\alpha=a/\hbar\)</span> 处的<strong>精确</strong>版本。<span class="math inline">\(\hbar\)</span> 没有被替换，被离散化的是平移群：<span class="math inline">\(T_a\)</span> 只给出 <span class="math inline">\(\alpha\in\frac{a}{\hbar}\mathbb Z\)</span> 这一列。连续版本要求所有实数 <span class="math inline">\(\alpha\)</span> 的单参数群，其强极限在 Zb010 §1.5 给出。</p>
+<blockquote>
+<p id="prop-2-9"><strong>命题 2.9（有限步长对不确定性的修正）.</strong> 对任意态， <span class="math display">\[
+\Delta x\,\Delta p_a\ \ge\ \frac{\hbar}{2}\Bigl|\Bigl\langle\cos\frac{a\hat p_{\rm ex}}{\hbar}\Bigr\rangle\Bigr| .
+\tag{2.10}
+\]</span> 若 <span class="math inline">\(\langle\hat p_{\rm ex}\rangle=0\)</span>，则 <span class="math display">\[
+\Bigl\langle\cos\frac{a\hat p_{\rm ex}}{\hbar}\Bigr\rangle
+=1-\frac{a^2}{2\hbar^2}\langle\hat p_{\rm ex}^2\rangle+O(a^4),
+\tag{2.11}
+\]</span> 故以格点动量上限 <span class="math inline">\(p_{\rm lat}:=\hbar/a\)</span> 归一， <span class="math display">\[
+\boxed{\;\Delta x\,\Delta p_a\ \ge\ \frac{\hbar}{2}\Bigl(1+\beta_{\rm ZS}\frac{\Delta p_a^2}{p_{\rm lat}^2}\Bigr)+O(a^4),\qquad \beta_{\rm ZS}=-\frac12 .\;}
+\tag{2.12}
+\]</span> <em>证明.</em> (2.10) 是定理 2.1（Robertson）与 (2.7) 的直接组合。(2.11) 是 <span class="math inline">\(\cos\)</span> 的 Taylor 展开取期望。(2.12)：由 (2.8) 的展开 <span class="math inline">\(\hat p_a=\hat p_{\rm ex}-\frac{a^2}{6\hbar^2}\hat p_{\rm ex}^3+\cdots\)</span> 得 <span class="math inline">\(\langle\hat p_{\rm ex}^2\rangle=\Delta p_a^2+O(a^2)\)</span>，代入即得。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<p><strong>读法（系数为什么是负的）.</strong> <span class="math inline">\(p_{\rm lat}=\hbar/a\)</span> 是格点上动量的上界（(2.8)）；动量有界使 <span class="math inline">\(\Delta p\)</span> 大时 <span class="math inline">\(\cos\)</span> 因子的期望变小，下界因此<strong>低于</strong> <span class="math inline">\(\hbar/2\)</span>。这与”最小长度”型的 GUP 相反：后者给 <span class="math inline">\(\beta&gt;0\)</span>，格点型给 <span class="math inline">\(\beta&lt;0\)</span>。本库的修正标度是 <span class="math inline">\(p_{\rm lat}\)</span>，不是 Planck 动量：由 Zb005 的锚关系 <span class="math inline">\(av/(\hbar c)=c_a=3.4106\times10^5\)</span> 得 <span class="math display">\[
+p_{\rm lat}c=\frac{\hbar c}{a}=\frac{v}{c_a}=0.7219\ \text{MeV}.
+\tag{2.13}
+\]</span> 若把同一个修正写成 Planck 动量归一，系数是 <span class="math inline">\(\beta_{\rm ZS}(M_Pc/p_{\rm lat})^2=-1.4\times10^{44}\)</span>——这个数说明的是标度选择，不是新的物理量。</p>
+<p><strong>核验（数值，<span class="math inline">\(\hbar=a=1\)</span>）.</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">检查</th>
+<th style="text-align: left;">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\([x,\hat p_a]\)</span> 与 <span class="math inline">\(i\cos(a\hat p_{\rm ex})\)</span> 的相对差（<span class="math inline">\(N=64\)</span>，内部支撑）</td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span>（机器精度）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\hat p_a\)</span> 的谱 vs <span class="math inline">\(\sin(2\pi k/N)/a\)</span></td>
+<td style="text-align: left;">差 <span class="math inline">\(9.4\times10^{-16}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\cos\)</span> 算符的谱 vs <span class="math inline">\(\cos(2\pi k/N)\)</span></td>
+<td style="text-align: left;">差 <span class="math inline">\(8.9\times10^{-16}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\max|\hat p_a|\cdot a/\hbar\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.000000\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">高斯族 <span class="math inline">\(\Delta x\Delta p_a\)</span> 的渐近拟合 <span class="math inline">\(\beta\)</span>（<span class="math inline">\(\sigma&gt;6\)</span>，43 个态）</td>
+<td style="text-align: left;"><span class="math inline">\(-0.5015\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">高斯族上 <span class="math inline">\(\Delta x\Delta p_a/(\frac\hbar2|\langle\cos\rangle|)\)</span> 的范围</td>
+<td style="text-align: left;"><span class="math inline">\([1.0000,\ 1.0356]\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">高斯族上 <span class="math inline">\(\min\Delta x\Delta p_a\)</span>（<span class="math inline">\(\sigma=0.5\)</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(0.6098\,\frac\hbar2\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（数值给的两件事）.</strong> ①Robertson 界 (2.10) 在所有高斯态上都成立（比值 <span class="math inline">\(\ge1\)</span>），且在 <span class="math inline">\(\sigma\)</span> 小时接近饱和（<span class="math inline">\(1.0000\)</span>）；②乘积本身可以低于 <span class="math inline">\(\hbar/2\)</span>（表中 <span class="math inline">\(0.61\,\hbar/2\)</span>），因为位置谱是离散的：把态压到一个格点上，<span class="math inline">\(\Delta x\to0\)</span> 而 <span class="math inline">\(\Delta p\)</span> 有上界。故”最小长度”在这个框架里由格距给出（Zb058 定理 1.2），不由不确定性给出。</p>
+<p><strong>记账.</strong> <span class="math inline">\(\beta_{\rm ZS}=-\frac12\)</span> 是 (2.7) 的推论；<span class="math inline">\(a\)</span> 是锚（Zb005 定义 4.1），<span class="math inline">\(p_{\rm lat}=\hbar/a\)</span> 由它定；<span class="math inline">\(\hbar\)</span> 是单位（Zb005 命题 4.2′）。</p>
+<p>（核验脚本：<code>_staging/对易子与Weyl核验.py</code>；数据：<code>_staging/对易子与Weyl核验.json</code>。）</p>
+<hr />
+<h2 id="两点的张量积与交换">§3 两点的张量积与交换</h2>
+<blockquote>
+<p id="def-3-1"><strong>定义 3.1（交换算子）.</strong> 在 <span class="math inline">\(\mathbb C^2\otimes\mathbb C^2\)</span> 上，交换算子 <span class="math inline">\(F\)</span> 定义为 <span class="math inline">\(F(u\otimes v)=v\otimes u\)</span>。</p>
+</blockquote>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（<span class="math inline">\(F\)</span> 的本征值）.</strong> <span class="math inline">\(F^2=I\)</span>，故 <span class="math inline">\(F\)</span> 的本征值为 <span class="math inline">\(\pm1\)</span>；对应本征空间是 <span class="math inline">\(\operatorname{Sym}^2\)</span>（<span class="math inline">\(+1\)</span>）与 <span class="math inline">\(\Lambda^2\)</span>（<span class="math inline">\(-1\)</span>）。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(F^2(u\otimes v)=F(v\otimes u)=u\otimes v\)</span>，故 <span class="math inline">\(F^2=I\)</span>，<span class="math inline">\(F\)</span> 的极小多项式整除 <span class="math inline">\(\lambda^2-1\)</span>。<span class="math inline">\(F(x)=x\)</span> 当且仅当 <span class="math inline">\(x\)</span> 对称；<span class="math inline">\(F(x)=-x\)</span> 当且仅当反对称。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-3-3"><strong>定理 3.3（两点分解）.</strong></p>
+</blockquote>
+<p><span class="math display">\[
+\mathbb C^2\otimes\mathbb C^2=\operatorname{Sym}^2\oplus\Lambda^2,\qquad \dim\operatorname{Sym}^2=3,\quad \dim\Lambda^2=1 .
+\tag{3.1}
+\]</span></p>
+<p><em>证明.</em> 取基 <span class="math inline">\(e_\uparrow,e_\downarrow\)</span>。对称张成元：<span class="math inline">\(e_\uparrow e_\uparrow\)</span>、<span class="math inline">\(e_\downarrow e_\downarrow\)</span>、<span class="math inline">\(\frac{1}{\sqrt2}(e_\uparrow e_\downarrow+e_\downarrow e_\uparrow)\)</span>——三者正交归一，故 <span class="math inline">\(\dim\operatorname{Sym}^2=3\)</span>。反对称：<span class="math inline">\(\frac{1}{\sqrt2}(e_\uparrow e_\downarrow-e_\downarrow e_\uparrow)\)</span>，单个，故 <span class="math inline">\(\dim\Lambda^2=1\)</span>。维数和 <span class="math inline">\(3+1=4=\dim(\mathbb C^2\otimes\mathbb C^2)\)</span>，故为直和。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-4"><strong>命题 3.4（自旋-统计的有限维版本）.</strong> 三重态（对称）对应总自旋 <span class="math inline">\(j=1\)</span>，单态（反对称）对应 <span class="math inline">\(j=0\)</span>。即：<strong>对称 ⟷ 大自旋，反对称 ⟷ 小自旋</strong>。</p>
+</blockquote>
+<p><em>证明.</em> 总自旋算子 <span class="math inline">\(J_i^{\rm tot}=J_i\otimes I+I\otimes J_i\)</span> 与 <span class="math inline">\(F\)</span> 交换（<span class="math inline">\(F\)</span> 只换两因子，而 <span class="math inline">\(J^{\rm tot}\)</span> 对称）。故 <span class="math inline">\(J^2_{\rm tot}\)</span> 保持 <span class="math inline">\(\operatorname{Sym}^2\)</span> 与 <span class="math inline">\(\Lambda^2\)</span>。在 <span class="math inline">\(\operatorname{Sym}^2\)</span>（维数 3）上，<span class="math inline">\(J^2_{\rm tot}\)</span> 的本征值为 <span class="math inline">\(j(j+1)\)</span> 且 <span class="math inline">\(2j+1=3\)</span>，得 <span class="math inline">\(j=1\)</span>。在 <span class="math inline">\(\Lambda^2\)</span>（维数 1）上，<span class="math inline">\(2j+1=1\)</span>，得 <span class="math inline">\(j=0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> “反对称 ⟹ 单态 ⟹ 自旋 0”是纯代数的。下面把<strong>交换与转动</strong>接上，自旋-统计就从这条代数核长出来。</p>
+<blockquote>
+<p id="prop-3-5"><strong>命题 3.5（交换 <span class="math inline">\(=\)</span> 相对坐标的 <span class="math inline">\(\pi\)</span> 转动，逐点）.</strong> 取质心—相对变量 <span class="math inline">\((R,r)\)</span>、<span class="math inline">\(r=x_1-x_2\)</span>。交换等价于 <span class="math inline">\(r\mapsto-r\)</span>。<strong>必须说清</strong>：<span class="math inline">\(r\mapsto-r\)</span> 作为整体映射是 <span class="math inline">\(-I_3\)</span>，<span class="math inline">\(\det(-I_3)=-1\)</span>，它是<strong>反演</strong>不是转动。正确的陈述是逐点的：给定 <span class="math inline">\(r\ne0\)</span>、取单位向量 <span class="math inline">\(n\perp r\)</span>，则绕 <span class="math inline">\(n\)</span> 的 <span class="math inline">\(\pi\)</span> 转动把 <span class="math inline">\(r\)</span> 送到 <span class="math inline">\(-r\)</span>：</p>
+</blockquote>
+<p><span class="math display">\[
+R_n(\pi)=2nn^{\mathsf T}-I,\qquad R_n(\pi)r=-r\quad(n\cdot r=0).
+\tag{3.2}
+\]</span></p>
+<p>故<strong>交换在相对方向上等价于一个 <span class="math inline">\(\pi\)</span> 转动</strong>，但该转动的轴随 <span class="math inline">\(r\)</span> 变。</p>
+<p><em>证明.</em> 直接代入 (3.2)：<span class="math inline">\(2n(n\cdot r)-r=-r\)</span>。<span class="math inline">\(R_n(\pi)\in SO(3)\)</span>（<span class="math inline">\(\det=1\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-6"><strong>命题 3.6（交换两次 <span class="math inline">\(=\)</span> <span class="math inline">\(2\pi\)</span>）.</strong> 对同一轴连续两次 <span class="math inline">\(\pi\)</span> 转动等于 <span class="math inline">\(2\pi\)</span>；在自旋 <span class="math inline">\(s\)</span> 的表示上，由定理 1.4，其作用是 <span class="math inline">\((-1)^{2s}\mathbf 1\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(R_n(\pi)^2=R_n(2\pi)=I\)</span>；自旋部分用定理 1.4。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-3-7"><strong>推论 3.7（空间侧按宇称分类）.</strong> 相对坐标的球谐函数在 <span class="math inline">\(r\mapsto-r\)</span> 下按 <span class="math inline">\(\ell\)</span> 的宇称 <span class="math inline">\((-1)^{\ell}\)</span> 变换。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(Y_{\ell m}(-r)=(-1)^{\ell}Y_{\ell m}(r)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-3-8"><strong>推论 3.8（自旋侧）.</strong> 对两自旋-<span class="math inline">\(\frac12\)</span>，</p>
+</blockquote>
+<p><span class="math display">\[
+\mathbb C^2\otimes\mathbb C^2=\underbrace{\Lambda^2}_{S=0,\ \dim1}\oplus\underbrace{\operatorname{Sym}^2}_{S=1,\ \dim3}.
+\tag{3.3}
+\]</span></p>
+<p><em>证明.</em> 即定理 3.3 与命题 3.4。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-3-9"><strong>定理 3.9（Pauli 不相容）.</strong> 若要求两粒子态属于 <span class="math inline">\(\Lambda^2\)</span>（反对称），则 <span class="math inline">\(\varphi\otimes\varphi\)</span> 不是允许的态。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\varphi\otimes\varphi\)</span> 在交换算子下取 <span class="math inline">\(+1\)</span>（命题 3.2）；而 <span class="math inline">\(\Lambda^2\)</span> 是 <span class="math inline">\(F=-1\)</span> 的本征空间。两者无交（除零）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-3-10"><strong>定理 3.10（自旋-统计的有限维形式）.</strong> 设两自旋-<span class="math inline">\(\frac12\)</span> 全同粒子的总置换算子分解为 <span class="math inline">\(F_{\rm tot}=F_{\rm space}\otimes F_{\rm spin}\)</span>，且 <span class="math inline">\(F_{\rm space}=(-1)^{\ell}\)</span>（推论 3.7）。则：</p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 40%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">空间轨道</th>
+<th style="text-align: center;"><span class="math inline">\(F_{\rm space}\)</span></th>
+<th style="text-align: left;">总态反对称（<span class="math inline">\(F_{\rm tot}=-1\)</span>）要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">对称（<span class="math inline">\(\ell\)</span> 偶，如 s 波）</td>
+<td style="text-align: center;"><span class="math inline">\(+1\)</span></td>
+<td style="text-align: left;">自旋<strong>单态</strong>（<span class="math inline">\(S=0\)</span>，<span class="math inline">\(F_{\rm spin}=-1\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">反对称（<span class="math inline">\(\ell\)</span> 奇，如 p 波）</td>
+<td style="text-align: center;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: left;">自旋<strong>三重态</strong>（<span class="math inline">\(S=1\)</span>，<span class="math inline">\(F_{\rm spin}=+1\)</span>）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>只在自旋空间 <span class="math inline">\(\mathbb C^2\otimes\mathbb C^2\)</span> 上讨论时</strong>（无空间自由度），“总态反对称”即”自旋单态”。</p>
+<p><em>证明.</em> <span class="math inline">\(F_{\rm tot}=-1\)</span> 要求 <span class="math inline">\(F_{\rm spin}=-F_{\rm space}^{-1}=-F_{\rm space}\)</span>。由推论 3.8，<span class="math inline">\(F_{\rm spin}=-1\)</span> 在 <span class="math inline">\(\Lambda^2\)</span>（单态）、<span class="math inline">\(+1\)</span> 在 <span class="math inline">\(\operatorname{Sym}^2\)</span>（三重态）。故 <span class="math inline">\(F_{\rm space}=+1\)</span> 时取单态、<span class="math inline">\(F_{\rm space}=-1\)</span> 时取三重态。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（这条链的边界）.</strong> 上面四步把”交换 → <span class="math inline">\(\pi\)</span> 转动 → <span class="math inline">\(2\pi\)</span> → <span class="math inline">\((-1)^{2s}\)</span>“接成了链，但它只解决<strong>自旋侧的符号</strong>。把空间侧的 <span class="math inline">\((-1)^\ell\)</span> 与自旋侧的符号合成”总交换符号 = 玻色/费米”这一步，需要把构型空间换成它的双覆盖（自旋结构）——那一步记为<strong>开放（背靠 Zb020 定理 3.9）</strong>：定理 3.9 给出自旋侧的反对称子空间恰是 <span class="math inline">\(\Lambda^2\)</span>，推论 3.7 给出空间侧按 <span class="math inline">\((-1)^\ell\)</span> 分类；两侧的分拆是同一个，合成规则未建立。</p>
+<hr />
+<h2 id="同时可读的判据">§4 同时可读的判据</h2>
+<blockquote>
+<p id="def-4-1"><strong>定义 4.1（同时可读）.</strong> <span class="math inline">\(A,B\)</span> 可<strong>同时精确读出</strong>，若存在一组投影 <span class="math inline">\(\{P_k\}\)</span> 使 <span class="math inline">\(A=\sum_ka_kP_k\)</span>、<span class="math inline">\(B=\sum_kb_kP_k\)</span>（同一组投影同时对角化两者）。</p>
+</blockquote>
+<blockquote>
+<p id="thm-4-2"><strong>定理 4.2（判据）.</strong> <span class="math inline">\(A,B\)</span> 可同时精确读出，当且仅当 <span class="math inline">\([A,B]=0\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <strong>（⟸）</strong> 若 <span class="math inline">\([A,B]=0\)</span>，由谱定理（Zb018 定理 1.2）把 <span class="math inline">\(A\)</span> 对角化：<span class="math inline">\(A=\sum_ka_kP_k\)</span>。由 <span class="math inline">\(AB=BA\)</span> 得 <span class="math inline">\(B\)</span> 保持每个本征空间 <span class="math inline">\(P_k\mathcal H\)</span>；在每个 <span class="math inline">\(P_k\mathcal H\)</span> 内再对角化 <span class="math inline">\(B\)</span>，得到更细的投影族，两者在同一族上对角。<strong>（⟹）</strong> 若共享投影族，则 <span class="math inline">\(A,B\)</span> 都是该族的函数，故交换。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-4-3"><strong>推论 4.3.</strong> <span class="math inline">\([A,B]\ne0\)</span> 时，两者的读出<strong>不能</strong>同时精确；此时由定理 2.1，其分散度之积有正下界。</p>
+</blockquote>
+<p><em>证明.</em> 定理 4.2 的逆否与定理 2.1 直接结合。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="记账">§5 记账</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">「全同粒子」</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">交换可观测量的读数对全同粒子不可分辨；由此定义 <span class="math inline">\(F\)</span> 作用在态上</td>
+</tr>
+<tr>
+<td style="text-align: left;">交换本征值 <span class="math inline">\(\pm1\)</span></td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">命题 3.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">对称⟷大自旋</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">命题 3.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">完整的自旋-统计定理</td>
+<td style="text-align: left;">外部结果</td>
+<td style="text-align: left;">需要相对论性场论，本库不在此篇给</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="量纲">§6 量纲</h2>
+<ul>
+<li><span class="math inline">\(J_i\)</span>：作用量（与 <span class="math inline">\(\hbar\)</span> 同）；<span class="math inline">\(j,m\)</span> 无量纲。</li>
+<li><span class="math inline">\(\Delta A\)</span> 与 <span class="math inline">\(A\)</span> 同量纲。</li>
+<li>§2.5：<span class="math inline">\(a\)</span> 长度；<span class="math inline">\(x\)</span> 长度；<span class="math inline">\(\hat p_a,\hat p_{\rm ex},p_{\rm lat}\)</span> 动量（<span class="math inline">\(p_{\rm lat}=\hbar/a\)</span>）；<span class="math inline">\(\beta_{\rm ZS}\)</span> 无量纲。</li>
+<li><span class="math inline">\(\hbar\)</span>：<strong>单位</strong>（Zb005 命题 4.2′）；(2.13) 的 <span class="math inline">\(p_{\rm lat}c=v/c_a\)</span> 是锚 <span class="math inline">\(v\)</span> 乘纯数。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.2</td>
+<td style="text-align: left;">表示分类，维数 <span class="math inline">\(2j+1\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">Robertson 不等式</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.2／定理 3.3</td>
+<td style="text-align: left;"><span class="math inline">\(F^2=I\)</span>；<span class="math inline">\(3\oplus1\)</span> 分解</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.4</td>
+<td style="text-align: left;">对称⟷<span class="math inline">\(j=1\)</span>，反对称⟷<span class="math inline">\(j=0\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.2</td>
+<td style="text-align: left;">同时可读 ⟺ 交换</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 1.4／2.3／2.4</td>
+<td style="text-align: left;">双覆盖；Schrödinger–Robertson；<span class="math inline">\([X,P]=i\)</span> 无解</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1／§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.7／命题 2.8</td>
+<td style="text-align: left;">离散对易子 <span class="math inline">\(i\hbar\cos(a\hat p_{\rm ex}/\hbar)\)</span>；离散 Weyl 关系</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.9</td>
+<td style="text-align: left;">不确定性下界带 <span class="math inline">\(\beta_{\rm ZS}=-\frac12\)</span>（<span class="math inline">\(p_{\rm lat}=\hbar/a\)</span>）</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§2.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.5／3.6／推论 3.7／3.8／定理 3.9／3.10</td>
+<td style="text-align: left;">交换＝<span class="math inline">\(\pi\)</span> 转动；<span class="math inline">\(2\pi\)</span>；宇称分类；Pauli；自旋-统计的有限维形式</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb020,
+  title  = {自旋、交换与不确定性：$\mathfrak{su}(2)$ 表示、两点张量积的分解、同时可读的判据},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb020},
+  url    = {https://sdoygb.github.io/Zero/Zb020/}
+}</pre></div><div class="nav"><a href="../Zb019/">← Zb019</a><a href="../Zb021/">Zb021 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

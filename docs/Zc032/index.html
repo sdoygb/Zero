@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc032 · 元素周期表的理论骨架：容量、多重态交换、跨壳层与相对论</title>
+<meta name="description" content="元素周期表的理论骨架：容量、多重态交换、跨壳层与相对论">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc032 · 元素周期表的理论骨架：容量、多重态交换、跨壳层与相对论</h1><hr />
+<h2 id="结论六条">§0 结论（六条）</h2>
+<ol type="1">
+<li><strong>骨架五层</strong>：容量 <span class="math inline">\(2n^2\)</span>（Zc030 命题 1.1）、同壳层序 <span class="math inline">\(s&lt;p&lt;d&lt;f\)</span>（Zc030 定理 1.5）、多重态交换（本篇 §3）、跨壳层序（本篇 §5）、相对论修正（本篇 §6）。</li>
+<li><strong>多重态交换是定理</strong>：<span class="math inline">\(n\)</span> 个电子占同一简并壳层、总自旋 <span class="math inline">\(S\)</span>，交换能</li>
+</ol>
+<p><span class="math display">\[
+E_{\rm ex}(S)=-K\Bigl[\tfrac12\binom n2+S(S+1)-\tfrac34n\Bigr],\qquad K&gt;0,
+\tag{0.1}
+\]</span></p>
+<p>随 <span class="math inline">\(S\)</span> 单调降——Hund 第一规则；<span class="math inline">\(n=2\)</span> 精确回到三重态/单态（<span class="math inline">\(-K/+K\)</span>）。 3. <strong><span class="math inline">\(s\)</span>–<span class="math inline">\(d\)</span> 竞争的两类错判</strong>：A 类（Cr/Mo）由交换解释；B 类（Mn–Ni、Tc–Rh）的主变量是提升能。提升能沿”<span class="math inline">\(4s\to3d\)</span> 转移”路径<strong>换号</strong>，组态差是它的 Janak 积分（§4.3），球平均 SCF 下精确到 <span class="math inline">\(10^{-4}\)</span> Ha。 4. <strong>跨壳层序有判据</strong>：<span class="math inline">\(ns\)</span> 与 <span class="math inline">\((n-1)d\)</span> 的交叉条件是 <span class="math inline">\(Z_{\rm eff,s}/Z_{\rm eff,d}=n/(n-1)\)</span>；含 <span class="math inline">\(d\)</span> 再屏蔽的闭式</p>
+<p><span class="math display">\[
+Z^\ast=n\sigma_d-(n-1)\bigl(\sigma_s+\sigma_{n-1}\bigr)
+=\sigma_{\rm inner}+0.373n+7.63 ,
+\tag{0.2}
+\]</span></p>
+<p>给 <span class="math inline">\(19.1/37.5/55.9/88.2\)</span>，对观测交叉 <span class="math inline">\(19/37/55/87\)</span>（约 <span class="math inline">\(1\%\)</span>）。 5. <strong>相对论修正</strong>：单电子的 Dirac–Coulomb 谱可导，<span class="math inline">\(s\)</span> 态收缩是 <span class="math inline">\((Z\alpha)^2\)</span> 效应（<span class="math inline">\(Z=79\)</span> 为 <span class="math inline">\(0.332\)</span>）；多体的 Breit 项结构可写、横向光子可作 Hodge 分解的离散构造（<span class="math inline">\(I\)</span>）；显式矩阵元与 Dirac–Fock 自洽是表外输入。 6. <strong>B 类反向项</strong>：观测的 <span class="math inline">\(s^2d^n\)</span>（或 Ru/Rh 的 <span class="math inline">\(s^1\)</span>）相对球平均的稳定化，量级 <span class="math inline">\(0.5\)</span>–<span class="math inline">\(3\)</span> eV；候选是 <span class="math inline">\(4s^2\)</span> 对关联＋<span class="math inline">\(s\)</span>–<span class="math inline">\(d\)</span> 关联（<span class="math inline">\(0.2\)</span>–<span class="math inline">\(2\)</span> eV），LDA（PZ81）关联的组态差只有 <span class="math inline">\(\sim0.2\)</span> eV 且方向相反；因果动力学的结构条件（<span class="math inline">\(\beta_1&gt;0\)</span>）与环数（<span class="math inline">\(\beta_1(K_4)=3\)</span>）可写，幅度仍开放。</p>
+<hr />
+<h2 id="读法周期表要推导什么">§1 读法：周期表要推导什么</h2>
+<p>把元素排成表，需要四件事：</p>
+<ol type="1">
+<li><strong>每层能装多少个电子</strong>——容量；</li>
+<li><strong>同一层里各支壳的先后</strong>——同壳层序；</li>
+<li><strong>壳与壳之间的先后</strong>——跨壳层序（例如 <span class="math inline">\(4s\)</span> 先于 <span class="math inline">\(3d\)</span>）；</li>
+<li><strong>开壳层里自旋怎么排</strong>——多重态交换（Hund 规则）。</li>
+</ol>
+<p>前两件在 Zc030 已给出（容量 <span class="math inline">\(2n^2\)</span>、同壳层 <span class="math inline">\(s&lt;p&lt;d&lt;f\)</span>，后者在屏蔽亏损完全单调的条件下是定理）。本篇补后两件，并加第五层：<strong>相对论修正</strong>——它在 <span class="math inline">\(Z&gt;54\)</span> 后改变能级间距与组态平衡，必须单独记账。</p>
+<p>推导的公共工具只有两件：<strong>氢基轨道能</strong>（<span class="math inline">\(E_{nl}=-Z_{\rm eff}^2/2n^2\)</span>）与<strong>反对称化</strong>（Zb020 的自旋-统计）。所有判据都从这两件长出来。</p>
+<hr />
+<h2 id="壳层容量与同壳层序zc030-的结论摘要">§2 壳层容量与同壳层序（Zc030 的结论，摘要）</h2>
+<p><strong>容量</strong>：<span class="math inline">\(1/r\)</span> 势的中心问题有 <span class="math inline">\(SO(4)\)</span> 对称性，<span class="math inline">\(n\)</span> 壳的简并度是 <span class="math inline">\(n^2\)</span>；乘自旋 <span class="math inline">\(2\)</span> 得 <span class="math inline">\(2n^2\)</span>（Zc030 命题 1.1）。这是”每层装 <span class="math inline">\(2,8,18,32\)</span>“的来源。</p>
+<p><strong>同壳层序</strong>：同一 <span class="math inline">\(n\)</span> 内 <span class="math inline">\(s&lt;p&lt;d&lt;f\)</span>。证明的判据是屏蔽亏损的完全单调性（Zc030 定理 1.5）：穿透深的 <span class="math inline">\(s\)</span> 看到更大的有效核电荷，故能量更低。<span class="math inline">\(n=4\)</span>–<span class="math inline">\(8\)</span> 有精确闭式（Zc030 §1.4）；<span class="math inline">\(a\to0\)</span> 与 <span class="math inline">\(a\to\infty\)</span> 两端对任意 <span class="math inline">\(n\)</span> 已证，中间区间是猜想。</p>
+<p>本篇不再重复这两层的推导；下面直接用”<span class="math inline">\(E_{nl}\approx-Z_{\rm eff}^2/2n^2\)</span>＋反对称化”。</p>
+<hr />
+<h2 id="多重态交换从反对称化到-hund-第一规则">§3 多重态交换：从反对称化到 Hund 第一规则</h2>
+<h3 id="两电子三重态与单态">§3.1 两电子：三重态与单态</h3>
+<p>两个电子在同一简并壳层（两个自旋-轨道 <span class="math inline">\(\phi_a,\phi_b\)</span>）。反对称化后只有两种自旋对称性：</p>
+<ul>
+<li><strong>三重态</strong>（<span class="math inline">\(S=1\)</span>）：自旋对称 → 空间反对称；</li>
+<li><strong>单态</strong>（<span class="math inline">\(S=0\)</span>）：自旋反对称 → 空间对称。</li>
+</ul>
+<p>两者的能量差来自<strong>交换积分</strong></p>
+<p><span class="math display">\[
+K=\iint\phi_a^*(1)\phi_b^*(2)\frac{1}{r_{12}}\phi_b(1)\phi_a(2)\,d1\,d2&gt;0 .
+\tag{3.1}
+\]</span></p>
+<p>空间反对称（三重态）的电子在 <span class="math inline">\(r_1=r_2\)</span> 处振幅为零——它们互相避开，库仑排斥小，能量低 <span class="math inline">\(K\)</span>；空间对称（单态）的电子可以靠近，能量高 <span class="math inline">\(K\)</span>。所以</p>
+<p><span class="math display">\[
+E_{\rm triplet}=-K,\qquad E_{\rm singlet}=+K,\qquad \text{分裂}=2K .
+\tag{3.2}
+\]</span></p>
+<p><strong>物理图像</strong>：自旋相同的电子”让路”给彼此，这是反对称化的直接后果，不是磁相互作用。</p>
+<h3 id="n-个电子对和恒等式">§3.2 <span class="math inline">\(n\)</span> 个电子：对和恒等式</h3>
+<p><span class="math inline">\(n\)</span> 个电子、总自旋 <span class="math inline">\(S\)</span>。<strong>关键是把两电子的结果写成对算符</strong>：每一对的交换贡献是</p>
+<p><span class="math display">\[
+-K\Bigl(\frac12+2\,\mathbf s_i\!\cdot\!\mathbf s_j\Bigr),
+\tag{3.3}
+\]</span></p>
+<p>它恰好给三重态 <span class="math inline">\(-K\)</span>（<span class="math inline">\(\mathbf s\!\cdot\!\mathbf s=+\frac14\)</span>）、单态 <span class="math inline">\(+K\)</span>（<span class="math inline">\(-\frac34\)</span>）——与 (3.2) 一致。对 <span class="math inline">\(n\)</span> 个电子求和，并用</p>
+<p><span class="math display">\[
+\sum_{i&lt;j}\mathbf s_i\!\cdot\!\mathbf s_j=\frac12\Bigl(S(S+1)-\frac34n\Bigr)
+\tag{3.4}
+\]</span></p>
+<p>得</p>
+<p><span class="math display">\[
+E_{\rm ex}=-K\Bigl[\frac12\binom n2+S(S+1)-\frac34n\Bigr]=-K\,N_{\rm par},
+\tag{3.5}
+\]</span></p>
+<p>其中 <span class="math inline">\(N_{\rm par}\)</span> 是”带符号的同向对数”（<span class="math inline">\(n=2\)</span> 时 <span class="math inline">\(S=1\)</span> 给 <span class="math inline">\(1\)</span>、<span class="math inline">\(S=0\)</span> 给 <span class="math inline">\(-1\)</span>）。<strong><span class="math inline">\(n=2\)</span> 核验</strong>：与 (3.2) 逐项一致。</p>
+<p><strong>单调性</strong>：<span class="math inline">\(\partial N_{\rm par}/\partial S=2S+1&gt;0\)</span>，故 <span class="math inline">\(S\)</span> 越大能量越低；最大 <span class="math inline">\(S\)</span> 由 Pauli 限住（<span class="math inline">\(n\le2(2l+1)\)</span>）——Hund 第一规则。</p>
+<h3 id="交换积分">§3.3 交换积分</h3>
+<p>同一壳层两个轨道的交换积分是 Slater 对角积分：</p>
+<p><span class="math display">\[
+K=\sum_k(2k+1)\begin{pmatrix}l&amp;k&amp;l\\0&amp;0&amp;0\end{pmatrix}^2\bigl[R^k(nl,nl)\bigr]^2 ,
+\tag{3.6}
+\]</span></p>
+<p><span class="math inline">\(k=0\)</span> 单极项主导。氢基 <span class="math inline">\(3d\)</span> 的 <span class="math inline">\(F^0=0.086\)</span> Ha <span class="math inline">\(=2.34\)</span> eV（最小计算：<span class="math inline">\(2\int\frac{\rho}{r}[\int_0^r\rho]dr\)</span>）。</p>
+<p><strong>读法</strong>：<span class="math inline">\(K\)</span> 是 eV 量级，<span class="math inline">\(N_{\rm par}\)</span> 是纯数——交换能的总量级由”每对的 <span class="math inline">\(K\)</span> × 对数”给，与后续的 <span class="math inline">\(10K\sim23\)</span> eV 估计一致。</p>
+<hr />
+<h2 id="sd-竞争两壳层交换与提升能">§4 <span class="math inline">\(s\)</span>–<span class="math inline">\(d\)</span> 竞争：两壳层交换与提升能</h2>
+<h3 id="两壳层交换">§4.1 两壳层交换</h3>
+<p>真实原子的价壳是 <span class="math inline">\(ns^{f_s}nd^{f_d}\)</span>。交换能仍用 (0.1)，但要按壳分解：</p>
+<p><span class="math display">\[
+Q=Q_{ss}+Q_{dd}+Q_{sd},\qquad
+E_{\rm ex}=-K_{ss}Q_{ss}-K_{dd}Q_{dd}-K_{sd}Q_{sd},
+\tag{4.1}
+\]</span></p>
+<p><span class="math inline">\(Q_{sd}\)</span> 是 <span class="math inline">\(s\)</span>–<span class="math inline">\(d\)</span> 对中”同向减反向”的带符号计数。按最大 <span class="math inline">\(S\)</span> 排列，逐组态计算：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">组</th>
+<th style="text-align: right;"><span class="math inline">\(s^2d^n\)</span> 的 <span class="math inline">\(Q\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(s^1d^{n+1}\)</span> 的 <span class="math inline">\(Q\)</span></th>
+<th style="text-align: right;">差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Cr（<span class="math inline">\(n=4\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(15\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+10\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Mn（<span class="math inline">\(n=5\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(13\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+4\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Fe（<span class="math inline">\(n=6\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+4\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Mo（<span class="math inline">\(n=4\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(15\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+10\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（<span class="math inline">\(4s^2\)</span> 给 <span class="math inline">\(Q_{ss}=-1\)</span>、<span class="math inline">\(4s^1\)</span> 给 <span class="math inline">\(0\)</span>；<span class="math inline">\(3d^n\)</span> 的最大自旋给 <span class="math inline">\(Q_{dd}\)</span>；<span class="math inline">\(Q_{sd}\)</span> 由 <span class="math inline">\(4s\)</span> 是否与 <span class="math inline">\(3d\)</span> 同向定。）</p>
+<p><strong>读法</strong>：交换能几乎总把 <span class="math inline">\(s^1d^{n+1}\)</span> 拉低（差 <span class="math inline">\(+4\)</span> 或 <span class="math inline">\(+10\)</span> 个 <span class="math inline">\(K\)</span>）。</p>
+<h3 id="两类错判">§4.2 两类错判</h3>
+<p>把球平均 SCF 的结果与观测对照，错判分两类：</p>
+<ul>
+<li><strong>A 类（Cr、Mo）</strong>：SCF 选 <span class="math inline">\(s^2d^n\)</span>，观测是 <span class="math inline">\(s^1d^{n+1}\)</span>；交换的 <span class="math inline">\(\Delta Q=+10\)</span> 方向对，补上交换即可翻。</li>
+<li><strong>B 类（Mn–Ni、Tc–Rh）</strong>：SCF 选 <span class="math inline">\(s^1d^{n+1}\)</span>，观测是 <span class="math inline">\(s^2d^n\)</span>；交换的 <span class="math inline">\(\Delta Q=+4\)</span> 把方向推得更远——主变量不是交换，而是<strong>提升能</strong>。</li>
+</ul>
+<h3 id="提升能与-janak-积分">§4.3 提升能与 Janak 积分</h3>
+<p>把电子从 <span class="math inline">\(4s\)</span> 移到 <span class="math inline">\(3d\)</span> 的过程参数化 <span class="math inline">\(t\in[0,1]\)</span>：<span class="math inline">\(4s\)</span> 占 <span class="math inline">\(2-t\)</span>、<span class="math inline">\(3d\)</span> 占 <span class="math inline">\(m+t\)</span>（电子数守恒）。提升能</p>
+<p><span class="math display">\[
+\Delta_{\rm prom}(t)=\varepsilon_{3d}(t)-\varepsilon_{4s}(t).
+\tag{4.2}
+\]</span></p>
+<p><strong>Janak 定理</strong>：总能量对占据数的导数等于对应的轨道能；故组态差</p>
+<p><span class="math display">\[
+\Delta E=\int_0^1\Delta_{\rm prom}(t)\,dt
+\approx\frac{\Delta(0)+4\Delta(\tfrac12)+\Delta(1)}{6}
+\tag{4.3}
+\]</span></p>
+<p>（三点 Simpson，<span class="math inline">\(t=0,\tfrac12,1\)</span>）。</p>
+<p><strong>关键观察</strong>：<span class="math inline">\(\Delta_{\rm prom}(t)\)</span> 沿路径<strong>换号</strong>——起点 <span class="math inline">\(3d\)</span> 更深（负），终点 <span class="math inline">\(3d\)</span> 更高（正），中间过零。<strong>“近抵消”不是两个大数相等，而是一个换号函数的积分</strong>：正负两段相消，残差决定组态。</p>
+<p><strong>核验</strong>（每元素三次 SCF）：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">体系</th>
+<th style="text-align: right;"><span class="math inline">\(\Delta(0)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\Delta(\tfrac12)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\Delta(1)\)</span></th>
+<th style="text-align: right;">Simpson</th>
+<th style="text-align: right;">实际 <span class="math inline">\(\Delta E\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Cr</td>
+<td style="text-align: right;"><span class="math inline">\(-1.21\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+0.07\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+1.04\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+0.019\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+0.020\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Mn</td>
+<td style="text-align: right;"><span class="math inline">\(-1.83\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.41\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+0.69\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.464\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.465\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Fe</td>
+<td style="text-align: right;"><span class="math inline">\(-2.42\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.88\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+0.35\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.93\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.93\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Co</td>
+<td style="text-align: right;"><span class="math inline">\(-2.99\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.33\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+0.02\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.38\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.38\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Ni</td>
+<td style="text-align: right;"><span class="math inline">\(-3.53\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.76\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.30\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.81\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.81\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Mo</td>
+<td style="text-align: right;"><span class="math inline">\(-1.31\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.62\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.01\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.63\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.63\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Tc</td>
+<td style="text-align: right;"><span class="math inline">\(-2.23\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.41\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.69\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.43\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.43\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Ru</td>
+<td style="text-align: right;"><span class="math inline">\(-3.16\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-2.23\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.39\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-2.25\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-2.25\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Rh</td>
+<td style="text-align: right;"><span class="math inline">\(-4.11\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3.07\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-2.11\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3.09\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3.09\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（单位 eV；每行三次 SCF 的约束路径，<span class="math inline">\(t=0,\tfrac12,1\)</span>；数据见 <code>janak_check.py</code>。）</p>
+<p><strong>读法</strong>：Janak 积分对球平均 SCF 精确（<span class="math inline">\(10^{-4}\)</span> Ha）；Cr 的积分近零（<span class="math inline">\(0.02\)</span> eV，近简并），其余是 eV 量级。B 类的观测 <span class="math inline">\(s^2d^n\)</span> 需要比”交换＋球平均”更强的<strong>反向项</strong>（关联），见 §4.4。</p>
+<h3 id="反向项对关联与因果动力学">§4.4 反向项：对关联与因果动力学</h3>
+<p><strong>对关联</strong>：球平均 SCF 不含关联能。<span class="math inline">\(4s^2\)</span> 闭壳的对关联强（负、稳定 <span class="math inline">\(s^2\)</span>），高自旋 <span class="math inline">\(d^n\)</span> 的对关联弱——方向与 B 类一致。量级 <span class="math inline">\(\sim-(0.1\)</span>–<span class="math inline">\(0.2)F^0\)</span>：<span class="math inline">\(F^0(4s,4s)=1.01\)</span> eV（氢基），<span class="math inline">\(Z_{\rm eff}\)</span> 放大后 <span class="math inline">\(0.2\)</span>–<span class="math inline">\(2\)</span> eV；<span class="math inline">\(s\)</span>–<span class="math inline">\(d\)</span> 关联再补 <span class="math inline">\(\sim0.5\)</span>–<span class="math inline">\(1.4\)</span> eV（<span class="math inline">\(F^0(5s,4d)=1.21\)</span>、<span class="math inline">\(F^0(4d,4d)=1.16\)</span> eV）。</p>
+<p><strong>LDA 的直接检验</strong>：用 PZ81 关联跑同一对组态，<span class="math inline">\(\Delta E_{\rm corr}(1-2)\)</span> 是 <span class="math inline">\(+0.19/+0.21/+0.20/+0.22\)</span> eV（Cr/Fe/Ru/Rh）——正号意味着 LDA 关联把 <span class="math inline">\(d\)</span> 更多的组态稳定得更多，与 B 类需要的方向<strong>相反</strong>，量级只有 <span class="math inline">\(0.2\)</span> eV。故反向项是 LDA 之外的动力学关联。</p>
+<p><strong>因果动力学的结构</strong>（Zb084、Zb071、Zb049）：</p>
+<ul>
+<li>关联是非零记录，按 Zb084 命题 4.3 有 <span class="math inline">\(\beta_1&gt;0\)</span>；平均场是树级（<span class="math inline">\(\beta_1=0\)</span>），记录为零——这解释了为什么 LDA 只给 <span class="math inline">\(0.2\)</span> eV 的组态差；</li>
+<li>环数由 Zb071 命题 5.2 的 <span class="math inline">\(\beta_1=\binom D2\)</span> 给：局部 <span class="math inline">\(K_4\)</span>（<span class="math inline">\(D=3\)</span>）为 <span class="math inline">\(3\)</span>，非零闭合流 <span class="math inline">\(34\)</span>；</li>
+<li>“哪条环”由 Zb049 定理 1.2 的引擎周期轨道给：不动点支是平均场，周期轨道是关联；</li>
+<li>幅度（环权/间隙）是具名条件（C）。</li>
+</ul>
+<p><strong>量级自洽</strong>：每通道关联 <span class="math inline">\(\sim0.05\)</span>–<span class="math inline">\(0.2\)</span> eV，B 类缺口 <span class="math inline">\(0.5\)</span>–<span class="math inline">\(3\)</span> eV 需 <span class="math inline">\(\sim5\)</span>–<span class="math inline">\(30\)</span> 条通道——与”每单元 3 条 × 若干单元”或”34 条流”同阶。</p>
+<hr />
+<h2 id="跨壳层序madelung-判据">§5 跨壳层序：Madelung 判据</h2>
+<h3 id="判据来自轨道能相等">§5.1 判据来自轨道能相等</h3>
+<p><span class="math inline">\(ns\)</span> 与 <span class="math inline">\((n-1)d\)</span> 的先后由轨道能定。设 <span class="math inline">\(Z_{\rm eff}=Z-\sigma\)</span>，则</p>
+<p><span class="math display">\[
+E_{ns}=-\frac{Z_{\rm eff,s}^2}{2n^2},\qquad
+E_{(n-1)d}=-\frac{Z_{\rm eff,d}^2}{2(n-1)^2}.
+\tag{5.1}
+\]</span></p>
+<p>令两者相等：</p>
+<p><span class="math display">\[
+\frac{Z_{\rm eff,s}}{Z_{\rm eff,d}}=\frac{n}{n-1}.
+\tag{5.2}
+\]</span></p>
+<h3 id="屏蔽与闭式">§5.2 屏蔽与闭式</h3>
+<p>Slater 型屏蔽：同壳 <span class="math inline">\(0.2996\)</span>、<span class="math inline">\(n-1\)</span> 壳 <span class="math inline">\(0.8474\)</span>、内层 <span class="math inline">\(1\)</span>。<span class="math inline">\(ns\)</span> 看到 <span class="math inline">\(n-1\)</span> 壳的 <span class="math inline">\(8\)</span> 个 <span class="math inline">\(s,p\)</span> 电子；<span class="math inline">\((n-1)d\)</span> 看到同壳与内壳全屏蔽。代入 (5.2)：</p>
+<p><span class="math display">\[
+Z^\ast=n\sigma_d-(n-1)\sigma_s .
+\tag{5.3}
+\]</span></p>
+<h3 id="d-的再屏蔽与精化">§5.3 <span class="math inline">\(d\)</span> 的再屏蔽与精化</h3>
+<p>交叉点上 <span class="math inline">\((n-1)d\)</span> 恰好开始占据（一个电子），它对 <span class="math inline">\(ns\)</span> 的屏蔽率 <span class="math inline">\(\sigma_{n-1}=0.8474\)</span>——判据要加这一项：</p>
+<p><span class="math display">\[
+Z^\ast=n\sigma_d-(n-1)\bigl(\sigma_s+\sigma_{n-1}\bigr)
+=\sigma_{\rm inner}+0.373n+7.63 .
+\tag{5.4}
+\]</span></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(n\)</span></th>
+<th style="text-align: right;">(5.3) 旧式</th>
+<th style="text-align: right;">(5.4) 精化</th>
+<th style="text-align: left;">观测交叉</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;"><span class="math inline">\(21.7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(19.1\)</span></td>
+<td style="text-align: left;">K–Sc（<span class="math inline">\(19\)</span>–<span class="math inline">\(21\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;"><span class="math inline">\(40.9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(37.5\)</span></td>
+<td style="text-align: left;">Rb–Y（<span class="math inline">\(37\)</span>–<span class="math inline">\(39\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;"><span class="math inline">\(60.1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(55.9\)</span></td>
+<td style="text-align: left;">Cs–La（<span class="math inline">\(55\)</span>–<span class="math inline">\(57\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;"><span class="math inline">\(93.3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(88.2\)</span></td>
+<td style="text-align: left;">Fr–Ac（<span class="math inline">\(87\)</span>）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：<span class="math inline">\(d\)</span> 再屏蔽把系统高估从 <span class="math inline">\(10\%\)</span> 降到约 <span class="math inline">\(1\%\)</span>。判据用的是<strong>随 <span class="math inline">\(Z\)</span> 变的屏蔽</strong>，不是固定势——这是它能给出交叉、而固定势模型给不出的原因。</p>
+<hr />
+<h2 id="相对论修正">§6 相对论修正</h2>
+<h3 id="diraccoulomb-谱">§6.1 Dirac–Coulomb 谱</h3>
+<p>电子在核库仑场中满足 Dirac 方程（Zb024 定理 3.2）。分离变量 <span class="math inline">\(\psi=\frac1r(f\Omega_{\kappa m}+ig\Omega_{-\kappa m})\)</span>，得两个一阶径向方程；在 <span class="math inline">\(r\to0\)</span> 与 <span class="math inline">\(r\to\infty\)</span> 取幂次行为，中间用合流超几何；束缚要求级数截断，给出</p>
+<p><span class="math display">\[
+E_{n\kappa}=m\Bigl[1+\frac{(Z\alpha)^2}{\bigl(n-|\kappa|+\sqrt{\kappa^2-(Z\alpha)^2}\bigr)^2}\Bigr]^{-1/2},\qquad
+\kappa=\pm(j+\tfrac12).
+\tag{6.1}
+\]</span></p>
+<p><span class="math inline">\(ns_{1/2}\)</span> 与 <span class="math inline">\(np_{1/2}\)</span> 同 <span class="math inline">\(j\)</span> 简并、<span class="math inline">\(np_{3/2}\)</span> 不同——精细结构的来源。</p>
+<h3 id="alpha-展开与-s-态收缩">§6.2 <span class="math inline">\(\alpha\)</span> 展开与 <span class="math inline">\(s\)</span> 态收缩</h3>
+<p>对 <span class="math inline">\(\alpha\)</span> 展开：</p>
+<p><span class="math display">\[
+E_{n\kappa}-m=-\frac{(Z\alpha)^2m}{2n^2}
+-\frac{(Z\alpha)^4m}{2n^3}\Bigl[\frac{1}{j+\tfrac12}-\frac{3}{4n}\Bigr]+O(\alpha^6).
+\tag{6.2}
+\]</span></p>
+<p>三项物理对应：质量-速度、Darwin（<span class="math inline">\(s\)</span> 态）、自旋-轨道。大分量在原点附近被增强 <span class="math inline">\(O((Z\alpha)^2)\)</span>，等价于 <span class="math inline">\(s\)</span> 轨道向核<strong>收缩</strong>：</p>
+<p><span class="math display">\[
+|\psi_{ns}(0)|^2=\frac{(Z\alpha m)^3}{\pi n^3}\bigl[1+O((Z\alpha)^2)\bigr].
+\tag{6.3}
+\]</span></p>
+<p><span class="math inline">\((Z\alpha)^2\)</span>：<span class="math inline">\(Z=79\)</span> 为 <span class="math inline">\(0.332\)</span>、<span class="math inline">\(Z=92\)</span> 为 <span class="math inline">\(0.451\)</span>——<span class="math inline">\(6s/7s\)</span> 收缩是 <span class="math inline">\(30\)</span>–<span class="math inline">\(45\%\)</span> 的效应，与 <span class="math inline">\(Z&gt;54\)</span> 的组态/电离能失配同阶。</p>
+<h3 id="breit-项与横向光子">§6.3 Breit 项与横向光子</h3>
+<p>两电子间的多体相对论修正是 Breit 项（<span class="math inline">\(O(\alpha^2)\)</span>）：</p>
+<p><span class="math display">\[
+B_{12}=-\frac{\alpha^2}{2r}\Bigl[\boldsymbol\alpha_1\!\cdot\!\boldsymbol\alpha_2
++\frac{(\boldsymbol\alpha_1\!\cdot\!\mathbf r)(\boldsymbol\alpha_2\!\cdot\!\mathbf r)}{r^2}\Bigr]
++\text{Darwin}.
+\tag{6.4}
+\]</span></p>
+<p>非相对论约化给三族：接触 <span class="math inline">\(- \frac{8\pi}{3}\alpha^2\delta(\mathbf r_{12})\,\mathbf s_1\!\cdot\!\mathbf s_2\)</span>、张量 <span class="math inline">\(-\frac{\alpha^2}{r^3}[3(\mathbf s_1\!\cdot\!\hat r)(\mathbf s_2\!\cdot\!\hat r)-\mathbf s_1\!\cdot\!\mathbf s_2]\)</span>、轨道-轨道 <span class="math inline">\(-\frac{\alpha^2}{2r}[\mathbf p_1\!\cdot\!\mathbf p_2+(\mathbf p_1\!\cdot\!\hat r)(\mathbf p_2\!\cdot\!\hat r)]\)</span>。</p>
+<p><strong>横向光子</strong>：2-复形（边＋面，面来自 Zb033 的 Wilson 环）上边 1-形式按 Hodge 分解</p>
+<p><span class="math display">\[
+A=d\phi+\underbrace{\delta_2\chi}_{\text{横向（光子）}}+h,
+\qquad \omega^2=c^2\lambda,
+\tag{6.5}
+\]</span></p>
+<p>传播子 <span class="math inline">\(P_\perp/(\omega^2-c^2L)\)</span>，<span class="math inline">\(P_\perp=\delta_2L_2^{-1}\delta_2^\dagger\)</span>。</p>
+<h3 id="径向积分的闭式">§6.4 径向积分的闭式</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">族</th>
+<th style="text-align: left;">氢基闭式</th>
+<th style="text-align: left;">数值（<span class="math inline">\(Z=1\)</span>）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">接触</td>
+<td style="text-align: left;"><span class="math inline">\(\langle\delta(\mathbf r_{12})\rangle=\int n^2\)</span>；<span class="math inline">\(1s\)</span>：<span class="math inline">\((Z/a_0)^3/(8\pi)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1/(8\pi)=0.0398\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">张量</td>
+<td style="text-align: left;"><span class="math inline">\(Z^3/[a_0^3n^3l(l+\tfrac12)(l+1)]\)</span>（<span class="math inline">\(l\ge1\)</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(2p\)</span>：<span class="math inline">\(1/24\)</span>；<span class="math inline">\(3d\)</span>：<span class="math inline">\(1/405\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">轨道-轨道</td>
+<td style="text-align: left;"><span class="math inline">\(Z/(a_0n^2)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2p\)</span>：<span class="math inline">\(1/4\)</span>；<span class="math inline">\(3d\)</span>：<span class="math inline">\(1/9\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>真实原子波函数（SCF）下：Cr 的 <span class="math inline">\(3d\)</span> 给 <span class="math inline">\(\langle r^{-3}\rangle=3.27\)</span>、Fe 给 <span class="math inline">\(4.95\)</span>（氢基 <span class="math inline">\(0.00247\)</span> 的 <span class="math inline">\(10^3\)</span> 倍，来自 <span class="math inline">\(Z_{\rm eff}^3\)</span> 与紧致度）；<span class="math inline">\(3d\)</span> 接触对 <span class="math inline">\(\sim0.06\)</span> Ha（<span class="math inline">\(1.6\)</span> eV）。内壳的接触能标度 <span class="math inline">\(\frac13\alpha^2(Z/a_0)^3\)</span> Ha（<span class="math inline">\(Z=79\)</span> 约 <span class="math inline">\(240\)</span> eV）。</p>
+<p><strong>边界</strong>：Dirac–Coulomb 可导；Breit 结构可写、横向光子有离散构造（<span class="math inline">\(I\)</span>）；显式矩阵元与 Dirac–Fock 自洽是表外输入。</p>
+<hr />
+<h2 id="记账">§7 记账</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">容量 <span class="math inline">\(2n^2\)</span>、同壳层序</td>
+<td style="text-align: left;">导出（条件）</td>
+<td style="text-align: left;">Zc030 命题 1.1、定理 1.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">交换能 (0.1)</td>
+<td style="text-align: left;">导出（给定 <span class="math inline">\(K\)</span>）</td>
+<td style="text-align: left;">Zb020 反对称化＋对和恒等式</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K(3d)\)</span> 的数值</td>
+<td style="text-align: left;">导出（氢基）</td>
+<td style="text-align: left;">(3.6)</td>
+</tr>
+<tr>
+<td style="text-align: left;">两壳层 <span class="math inline">\(\Delta Q\)</span> 表</td>
+<td style="text-align: left;">导出（计数）</td>
+<td style="text-align: left;">§4.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Janak 积分 (4.3)</td>
+<td style="text-align: left;">导出（球平均 SCF 精确）</td>
+<td style="text-align: left;">§4.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">屏蔽常数 <span class="math inline">\(\sigma\)</span></td>
+<td style="text-align: left;"><strong>C（具名条件）</strong></td>
+<td style="text-align: left;">(5.3)/(5.4) 的输入</td>
+</tr>
+<tr>
+<td style="text-align: left;">Madelung 判据</td>
+<td style="text-align: left;">导出（给定 <span class="math inline">\(\sigma\)</span>）</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dirac–Coulomb</td>
+<td style="text-align: left;">导出（给定 <span class="math inline">\(1/r\)</span>）</td>
+<td style="text-align: left;">§6.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Breit 结构、横向光子、径向积分</td>
+<td style="text-align: left;">结构可写（<span class="math inline">\(I\)</span>）</td>
+<td style="text-align: left;">§6.3–§6.4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(B\)</span> 类反向项（对关联＋<span class="math inline">\(s\)</span>–<span class="math inline">\(d\)</span> 关联）</td>
+<td style="text-align: left;">结构候选；<span class="math inline">\(\lambda\)</span>＝C</td>
+<td style="text-align: left;">§4.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">连续过零点（Cr <span class="math inline">\(t\approx0.47\)</span>）</td>
+<td style="text-align: left;">导出（约束 SCF）</td>
+<td style="text-align: left;">§4.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">因果结构（<span class="math inline">\(\beta_1\)</span>、环数、周期轨道）</td>
+<td style="text-align: left;">导出（库内定理）；幅度 C</td>
+<td style="text-align: left;">§4.4</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="与逐元素扫描的对照">§8 与逐元素扫描的对照</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">段</th>
+<th style="text-align: left;">组态（对/总数）</th>
+<th style="text-align: left;">主要边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(Z\le18\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(18/18\)</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(Z=19\)</span>–<span class="math inline">\(54\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(27/36\)</span></td>
+<td style="text-align: left;">A/B 类（§4）＋<span class="math inline">\(4f/5d\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(Z=55\)</span>–<span class="math inline">\(86\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(25/32\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(4f\)</span> 过绑、<span class="math inline">\(6s^1\)</span> 越界（§6）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(Z=87\)</span>–<span class="math inline">\(100\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(8/14\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(5f\)</span> 过绑（相对论）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>两条边界</strong>：多重态交换（§3–§4）与相对论（§6）；B 类的关联幅度与重元素的 Dirac–Fock 是开放。</p>
+<hr />
+<h2 id="复跑">§9 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero261114</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/periodic_scan_d.py          <span class="co"># 组态竞争（Z=19–36）</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/janak_check.py              <span class="co"># Janak 积分（Fe/Co/Ni/Mo/Tc/Ru/Rh）</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/frac_occ_scan.py            <span class="co"># 分数占据的连续过零（Cr/Fe）</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/fiber_gamma16.py            <span class="co"># 核力篇的纤维谱（σ 的量子数）</span></span></code></pre></div>
+<p><strong>核对数</strong>：<span class="math inline">\(K(3d)=0.086\)</span> Ha；<span class="math inline">\(\Delta Q\)</span>：Cr <span class="math inline">\(5/15\)</span>、Mn <span class="math inline">\(9/13\)</span>；Janak：Cr <span class="math inline">\(+0.019/+0.020\)</span>、Mn <span class="math inline">\(-0.464/-0.465\)</span> eV；<span class="math inline">\(Z^\ast=19.12/37.49/55.87/88.24\)</span>；<span class="math inline">\((Z\alpha)^2\)</span>：<span class="math inline">\(Z=79\)</span> 为 <span class="math inline">\(0.332\)</span>；接触 <span class="math inline">\(Z=79\)</span> 为 <span class="math inline">\(238\)</span> eV。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc032,
+  title  = {元素周期表的理论骨架：容量、多重态交换、跨壳层与相对论},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc032},
+  url    = {https://sdoygb.github.io/Zero/Zc032/}
+}</pre></div><div class="nav"><a href="../Zc031/">← Zc031</a><a href="../Zc033/">Zc033 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

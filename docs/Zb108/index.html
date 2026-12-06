@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb108 · 谐振子的格点版：离散对易子、能级修正与 Franck–Condon 的载体</title>
+<meta name="description" content="谐振子的格点版：离散对易子、能级修正与 Franck–Condon 的载体">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb108 · 谐振子的格点版：离散对易子、能级修正与 Franck–Condon 的载体</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb020（定理 2.7 的格点对易子）、Zb005（格点色散与最小波长）、Zb018（有限维谱定理）、Zb010（$O(a^2)$ 收敛率）</td></tr><tr><th>登记日期</th><td>2026-11-24</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把”谐振子”落到本库的格点舞台上，并给出三条可算事实与两条载体判据：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{对易子}:\ [x,\hat p]=i\hbar\cos(a\hat p_{\rm ex}/\hbar)\quad(\text{Zb020 定理 2.7});\\
+&amp;\textbf{能级}:\ E_n=\hbar\omega\bigl(n+\tfrac12\bigr)+O(a^2);\qquad \text{误差}\propto a^2;\\
+&amp;\textbf{升降}:\ [a,a^\dagger]=1+O(a^2);\qquad \text{FC 的修正}\ O(a^2);\\
+&amp;\textbf{TRK}:\ \sum_f(E_f-E_0)|x_{f0}|^2/(\hbar^2/2m)=1+O(a^2).
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>五条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>对易子是余弦</strong>（命题 1.1，引 Zb020 定理 2.7）：格点上 <span class="math inline">\([x,\hat p]=i\hbar\cos(a\hat p_{\rm ex}/\hbar)\)</span>，恒有 <span class="math inline">\(|[x,\hat p]|\le\hbar\)</span>；<span class="math inline">\(a\to0\)</span> 回到连续 <span class="math inline">\([x,p]=i\hbar\)</span>。</li>
+<li><strong>能级修正</strong>（命题 2.1）：中心差分的 <span class="math inline">\(p^2\)</span> 误差是 <span class="math inline">\(-\frac{a^2}{12}\frac{p^4}{\hbar^2}\)</span>（Zb010 引理），故 <span class="math inline">\(E_n=\hbar\omega(n+\frac12)+O(a^2)\)</span>，修正符号为负、量级 <span class="math inline">\(\propto a^2\)</span>。</li>
+<li><strong>收敛率核验</strong>（表 1）：格点谐振子 <span class="math inline">\(a=0.2/0.1/0.05\)</span> 给前 <span class="math inline">\(10\)</span> 个本征值的最大偏差 <span class="math inline">\(0.232/0.0569/0.0142\)</span>（<span class="math inline">\(\hbar\omega=1\)</span>），比值 <span class="math inline">\(4.08/4.02\)</span>——<span class="math inline">\(O(a^2)\)</span>。</li>
+<li><strong>升降算符的格点版</strong>（命题 3.1）：<span class="math inline">\([a,a^\dagger]=1+O(a^2)\)</span>；位移算符 <span class="math inline">\(T_d=e^{-i\hat pd/\hbar}\)</span> 在格点上存在，故 Franck–Condon 的 Poisson 分布是 <span class="math inline">\(a\to0\)</span> 极限（命题 4.1）。</li>
+<li><strong>TRK 的格点修正</strong>（命题 4.2）：<span class="math inline">\(\sum_f(E_f-E_0)|x_{f0}|^2/(\hbar^2/2m)=1+O(a^2)\)</span>，<span class="math inline">\(a=0.1\)</span> 的数值 <span class="math inline">\(0.999372\)</span>（<span class="math inline">\(N=400\)</span>，<span class="math inline">\(L=20\)</span>）。</li>
+</ol>
+<p><strong>一处记账</strong>：格距 <span class="math inline">\(a\)</span> 与边界条件是<strong>结构选择／初值</strong>；<span class="math inline">\(m,\omega\)</span> 是<strong>具名条件（C）</strong>；<span class="math inline">\(\hbar\)</span> 是单位。</p>
+<hr />
+<h2 id="格点对易子与谐振子">§1 格点对易子与谐振子</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（格点位置与动量）.</strong> 一维格点 <span class="math inline">\(\Lambda=a\mathbb Z\)</span>，位置 <span class="math inline">\(x=a\hat n\)</span>（<span class="math inline">\(\hat n\)</span> 为整数对角算符）；动量取中心差分 <span class="math display">\[\hat p=-i\hbar D,\qquad (D\psi)_n=\frac{\psi_{n+1}-\psi_{n-1}}{2a}.\]</span></p>
+</blockquote>
+<blockquote>
+<p id="prop-1-1"><strong>命题 1.1（格点对易子）.</strong> 在周期边界上 <span class="math display">\[[x,\hat p]=i\hbar\cos(a\hat p_{\rm ex}/\hbar),\]</span> 其中 <span class="math inline">\(\hat p_{\rm ex}\)</span> 是扩展动量（Zb020 定理 2.7）。</p>
+</blockquote>
+<p><em>证明.</em> 引 Zb020 定理 2.7（该篇已证）：对 <span class="math inline">\(x=a\hat n\)</span> 与中心差分 <span class="math inline">\(\hat p\)</span>，逐分量计算 <span class="math inline">\([x,\hat p]\psi_n\)</span> 得 <span class="math inline">\(i\hbar(\psi_{n+1}+\psi_{n-1})/2\)</span>，而 <span class="math inline">\(\cos(a\hat p_{\rm ex}/\hbar)\)</span> 在格点上的作用正是这个平均。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：格点上的对易子不是常数，而是余弦——它在 <span class="math inline">\(q\to\pi/a\)</span>（最短波长，Zb005 命题 1.2）处变号。故”<span class="math inline">\([x,p]=i\hbar\)</span>“是 <span class="math inline">\(a\to0\)</span> 的极限，不是格点上的恒等式；<span class="math inline">\(|[x,\hat p]|\le\hbar\)</span> 给出不确定性的格点上界。</p>
+<blockquote>
+<p id="def-1-2"><strong>定义 1.2（格点谐振子）.</strong> <span class="math inline">\(H=\frac{\hat p^2}{2m}+\frac12m\omega^2x^2\)</span>，在一维格点 <span class="math inline">\(\Lambda\)</span> 上、固定或周期边界。</p>
+</blockquote>
+<blockquote>
+<p id="prop-1-2"><strong>命题 1.2（谱的存在性）.</strong> 固定边界时 <span class="math inline">\(H\)</span> 是有限维自伴算子，有实谱与正交本征基（Zb018 定理 1.2）。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\hat p^2\)</span> 在固定边界下是三对角对称矩阵（<span class="math inline">\(-\hbar^2D^2\)</span>），<span class="math inline">\(x^2\)</span> 是对角；<span class="math inline">\(H\)</span> 对称实矩阵，用 Zb018 定理 1.2。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="能级与修正">§2 能级与修正</h2>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（能级修正的头阶）.</strong> 格点谐振子的本征值 <span class="math display">\[E_n=\hbar\omega\Bigl(n+\frac12\Bigr)-\frac{a^2}{12\hbar^2}\Bigl\langle n\Bigl|\frac{\hat p^4}{2m}\Bigr|n\Bigr\rangle+O(a^4).\]</span></p>
+</blockquote>
+<p><em>证明.</em> 中心差分的二阶导误差为 <span class="math inline">\(\frac{a^2}{12}\partial^4\)</span>（Zb010 引理：<span class="math inline">\(\Delta_{\rm disc}f=\Delta f+\frac{a^2}{12}\Delta^2f+O(a^4)\)</span>）；<span class="math inline">\(\hat p^2=-\hbar^2\Delta\)</span> 给 <span class="math inline">\(\hat p^2_{\rm disc}=\hat p^2-\frac{a^2}{12\hbar^2}\hat p^4+O(a^4)\)</span>；一阶微扰即得。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：修正为负（<span class="math inline">\(p^4&gt;0\)</span>），且 <span class="math inline">\(\langle p^4\rangle\)</span> 随 <span class="math inline">\(n\)</span> 增大——高激发态的格点误差更大。这解释了表 1 的”最大偏差在前 10 个态”取到高 <span class="math inline">\(n\)</span>。</p>
+<p><strong>表 1 · 格点谐振子的能级收敛（脚本见 §7；<span class="math inline">\(\hbar=m=\omega=1\)</span>，<span class="math inline">\(L=20\)</span>）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(a\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(E_0\)</span></th>
+<th style="text-align: right;">前 10 态最大偏差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.498747\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.2320\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.499687\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.05691\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.05\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.499922\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.01416\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：偏差比 <span class="math inline">\(0.2320/0.05691=4.08\)</span>、<span class="math inline">\(0.05691/0.01416=4.02\)</span>——逐级趋近 <span class="math inline">\(4\)</span>，即 <span class="math inline">\(O(a^2)\)</span>（与命题 2.1 一致）。</p>
+<hr />
+<h2 id="升降算符的格点版">§3 升降算符的格点版</h2>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（格点升降算符）.</strong> 令 <span class="math display">\[a=\sqrt{\frac{m\omega}{2\hbar}}\Bigl(x+\frac{i}{m\omega}\hat p\Bigr),\qquad
+a^\dagger=\sqrt{\frac{m\omega}{2\hbar}}\Bigl(x-\frac{i}{m\omega}\hat p\Bigr);\]</span> 则 <span class="math display">\[[a,a^\dagger]=1+O(a^2),\]</span> 且 <span class="math inline">\(H=\hbar\omega(a^\dagger a+\frac12)+O(a^2)\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 展开 <span class="math inline">\([a,a^\dagger]=\frac{m\omega}{2\hbar}\bigl(-\frac{i}{m\omega}[x,\hat p]+\frac{i}{m\omega}[\hat p,x]\bigr)=\frac{1}{\hbar}[x,\hat p]\)</span>；代入命题 1.1 的余弦，在 <span class="math inline">\(a\to0\)</span> 给 <span class="math inline">\(1\)</span>，在有限 <span class="math inline">\(a\)</span> 给 <span class="math inline">\(1+O(a^2)\)</span>（余弦展开）。<span class="math inline">\(H\)</span> 的表达式同法。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：格点版的 <span class="math inline">\(a\)</span> 不是精确的”降一”算符——<span class="math inline">\([a,a^\dagger]\ne1\)</span> 使 <span class="math inline">\(a|n\rangle\)</span> 混入别的态；这正是 FC 与 TRK 的 <span class="math inline">\(O(a^2)\)</span> 修正的来源。</p>
+<hr />
+<h2 id="franckcondon-与-trk-的格点修正">§4 Franck–Condon 与 TRK 的格点修正</h2>
+<blockquote>
+<p id="prop-4-1"><strong>命题 4.1（FC 的格点版）.</strong> 位移算符 <span class="math inline">\(T_d=e^{-i\hat pd/\hbar}\)</span> 在格点上存在（<span class="math inline">\(\hat p\)</span> 是有限维矩阵）；两个同频格点谐振子的重叠 <span class="math display">\[|\langle n|T_d|0\rangle|^2=e^{-S}\frac{S^n}{n!}\bigl(1+O(a^2)\bigr),\qquad S=\frac{m\omega d^2}{2\hbar}.\]</span></p>
+</blockquote>
+<p><em>证明.</em> 连续极限（<span class="math inline">\(a\to0\)</span>）下 <span class="math inline">\(T_d=\exp[-\lambda(a^\dagger-a)]\)</span>、<span class="math inline">\(\lambda=d\sqrt{m\omega/(2\hbar)}\)</span>；由 <span class="math inline">\([a,a^\dagger]=1\)</span> 与 BCH 得 <span class="math inline">\(T_d=e^{-\lambda a^\dagger}e^{\lambda a}e^{-\lambda^2/2}\)</span>，取模方即 Poisson（<span class="math inline">\(S=\lambda^2\)</span>）。格点修正由命题 3.1 的 <span class="math inline">\([a,a^\dagger]=1+O(a^2)\)</span> 进入 BCH，<span class="math inline">\(O(a^2)\)</span> 项给括号的修正。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-4-2"><strong>命题 4.2（TRK 的格点修正）.</strong> 固定边界、单电子： <span class="math display">\[\sum_f\frac{(E_f-E_0)|x_{f0}|^2}{\hbar^2/2m}=1+O(a^2).\]</span></p>
+</blockquote>
+<p><em>证明.</em> 连续版的求和是 <span class="math inline">\(\frac12\langle0|[x,[H,x]]|0\rangle/(\hbar^2/2m)=1\)</span>（用 <span class="math inline">\([x,p]=i\hbar\)</span> 与完备性，即命题 1.1 的 <span class="math inline">\(a\to0\)</span> 极限）；格点上用余弦对易子代替 <span class="math inline">\([x,\hat p]=i\hbar\)</span>，逐阶展开给 <span class="math inline">\(1+O(a^2)\)</span>。数值：<span class="math inline">\(a=0.1\)</span>、<span class="math inline">\(N=400\)</span>、<span class="math inline">\(L=20\)</span> 给 <span class="math inline">\(0.999372\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：这两条是”连续极限的恒等式 + <span class="math inline">\(O(a^2)\)</span> 修正”。<strong>格点不是把恒等式变假，而是给它一个误差项</strong>；判据是误差随 <span class="math inline">\(a^2\)</span> 收敛（表 1）。</p>
+<hr />
+<h2 id="记账ci">§5 记账（C／I）</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">格距 <span class="math inline">\(a\)</span></td>
+<td style="text-align: left;"><strong>结构选择（I）</strong></td>
+<td style="text-align: left;">舞台的格距；Zb005 的最短波长 <span class="math inline">\(2a\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">边界条件（固定／周期）</td>
+<td style="text-align: left;"><strong>初值·边界</strong></td>
+<td style="text-align: left;">决定谱的离散／连续</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(m,\omega\)</span></td>
+<td style="text-align: left;"><strong>具名条件（C）</strong></td>
+<td style="text-align: left;">振子的质量与频率</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\hbar\)</span></td>
+<td style="text-align: left;"><strong>单位（锚）</strong></td>
+<td style="text-align: left;">Zb005 的单位表</td>
+</tr>
+<tr>
+<td style="text-align: left;">对易子余弦</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">Zb020 定理 2.7</td>
+</tr>
+<tr>
+<td style="text-align: left;">能级修正 <span class="math inline">\(O(a^2)\)</span></td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">命题 2.1（Zb010 引理）</td>
+</tr>
+<tr>
+<td style="text-align: left;">升降算符的 <span class="math inline">\(O(a^2)\)</span></td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">命题 3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">FC／TRK 的格点修正</td>
+<td style="text-align: left;"><strong>定理（结构）＋数值</strong></td>
+<td style="text-align: left;">命题 4.1–4.2</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<ol type="1">
+<li><strong>一维、固定或周期边界</strong>：三维格点同构（直积），但本征值表要重算。</li>
+<li><strong><span class="math inline">\(a\)</span> 的选取是 I</strong>：<span class="math inline">\(a\to0\)</span> 是连续极限；有限 <span class="math inline">\(a\)</span> 的物理读数是”舞台分辨率”，不是”数值误差”。</li>
+<li><strong><span class="math inline">\(O(a^2)\)</span> 的系数依赖态</strong>：高 <span class="math inline">\(n\)</span> 的 <span class="math inline">\(\langle p^4\rangle\)</span> 更大；表 1 的”最大偏差”取前 10 态的高端。</li>
+<li><strong>余弦对易子的有限尺寸效应</strong>：周期边界下 <span class="math inline">\(\hat p_{\rm ex}\)</span> 的谱是离散的；固定边界下余弦的形式只在体内成立（边界行是单侧差分）。</li>
+<li><strong>不含非线性振子</strong>：Morse 等非谐势的格点版要另算（<span class="math inline">\(V\)</span> 的高阶项与 <span class="math inline">\(p^4\)</span> 修正同阶）。</li>
+</ol>
+<hr />
+<h2 id="复跑">§7 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-</span> <span class="op">&lt;&lt;&#39;PY&#39;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="st">import numpy as np</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="st">def ho(a, L=20.0, nmax=10):</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="st">    N = int(round(L/a)) + 1</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="st">    x = np.linspace(-L/2, L/2, N)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="st">    D2 = (np.diag(-2*np.ones(N)) + np.diag(np.ones(N-1),1) + np.diag(np.ones(N-1),-1)) / a**2</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="st">    H = -0.5 * D2 + 0.5 * x**2 * np.eye(N)</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="st">    w = np.linalg.eigvalsh(H)</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="st">    return w[:nmax], np.max(np.abs(w[:nmax] - (np.arange(nmax) + 0.5)))</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="st">for a in [0.2, 0.1, 0.05]:</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="st">    w, err = ho(a)</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="st">    print(a, round(float(w[0]),6), round(float(err),6))</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="op">PY</span></span></code></pre></div>
+<p><strong>核对数</strong>：<span class="math inline">\(a=0.2\)</span> 给 <span class="math inline">\(E_0=0.498747\)</span>、偏差 <span class="math inline">\(0.2320\)</span>；<span class="math inline">\(a=0.1\)</span> 给 <span class="math inline">\(0.499687/0.05691\)</span>；<span class="math inline">\(a=0.05\)</span> 给 <span class="math inline">\(0.499922/0.01416\)</span>。</p>
+<p><strong>一句话</strong>：<strong>格点谐振子不是”连续谐振子加误差”，而是”余弦对易子下的有限维谱”；它的能级、升降算符、FC 与 TRK 都以 <span class="math inline">\(1+O(a^2)\)</span> 回到连续结果，而 <span class="math inline">\(a\)</span> 是舞台分辨率（I），不是可消除的数值噪声。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb108,
+  title  = {谐振子的格点版：离散对易子、能级修正与 Franck–Condon 的载体},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb108},
+  url    = {https://sdoygb.github.io/Zero/Zb108/}
+}</pre></div><div class="nav"><a href="../Zb107/">← Zb107</a><a href="../Zb109/">Zb109 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

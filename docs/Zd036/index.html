@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zd036 · B–Mo 多层的层厚计算与实验设计</title>
+<meta name="description" content="B–Mo 多层的层厚计算与实验设计">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zd036 · B–Mo 多层的层厚计算与实验设计</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（设计篇）</td></tr><tr><th>前置</th><td>Zd035（B–Mo 是 $T_c$ 最高的配对）、Zd028（超晶格几何与三角约束）、Zd031（$\lambda$ 的收敛定义）、Zd034（锚口径的 $T_c$）、Zd029（判据的写法）、Zb037（能隙）</td></tr><tr><th>关联脚本</th><td><details><summary>2 项</summary><div>`src/layer_design.py`、`src/pair_scan.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>2 项</summary><div>`data/layer_design.json`、`data/pair_scan.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-23</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zd035 给 B–Mo 的 <span class="math inline">\(T_c=195\)</span>–<span class="math inline">\(205\ \mathrm K\)</span>。本篇把它落成一张可做的样品：</p>
+<p><span class="math display">\[
+\xi=\frac{\hbar v_F}{\pi\Delta},\quad \Delta=1.76k_BT_c;\qquad
+f(d)=\min\Bigl(1,\frac{2\xi}{d}\Bigr).
+\tag{0.1}
+\]</span></p>
+<p><strong>四条结果</strong>：</p>
+<ol type="1">
+<li><strong><span class="math inline">\(\xi=3.1\)</span>–<span class="math inline">\(9.4\ \mathrm{nm}\)</span></strong>（<span class="math inline">\(T_c=195\)</span>–<span class="math inline">\(205\ \mathrm K\)</span>、<span class="math inline">\(v_F=4.6\times10^5\)</span>–<span class="math inline">\(1.33\times10^6\ \mathrm{m/s}\)</span>），故 <span class="math inline">\(2\xi=6.2\)</span>–<span class="math inline">\(18.8\ \mathrm{nm}\)</span>。</li>
+<li><strong>层厚</strong>：<span class="math inline">\(d_{\rm B}=3\ \mathrm{nm}\)</span>、<span class="math inline">\(d_{\rm Mo}=4\ \mathrm{nm}\)</span>（周期 <span class="math inline">\(7\ \mathrm{nm}\)</span>）；<span class="math inline">\(28\)</span> 个周期给 <span class="math inline">\(196\ \mathrm{nm}\)</span>，界面密度 <span class="math inline">\(286\ \mu\mathrm{m^{-1}}\)</span>。这个厚度在 <span class="math inline">\(2\xi\)</span> 的两个端点内都满足 <span class="math inline">\(f=1\)</span>。</li>
+<li><strong>厚度依赖是判据</strong>：<span class="math inline">\(d\)</span> 从 <span class="math inline">\(6\)</span> 到 <span class="math inline">\(12\ \mathrm{nm}\)</span>，混合 <span class="math inline">\(T_c\)</span> 从 <span class="math inline">\(200\)</span> 降到 <span class="math inline">\(104\ \mathrm K\)</span>（<span class="math inline">\(2\xi=6.2\ \mathrm{nm}\)</span>）；从 <span class="math inline">\(12\)</span> 到 <span class="math inline">\(40\ \mathrm{nm}\)</span>，<span class="math inline">\(200\to91\ \mathrm K\)</span>（<span class="math inline">\(2\xi=18\ \mathrm{nm}\)</span>）。</li>
+<li><strong>判据五条</strong>：<span class="math inline">\(R\)</span> 比、<span class="math inline">\(T_c\)</span> 随 <span class="math inline">\(d\)</span> 移、<span class="math inline">\(^{10}\)</span>B／<span class="math inline">\(^{11}\)</span>B 同位素移、三个对照、交流磁化率的迈斯纳分数。</li>
+</ol>
+<p><strong>一条判定</strong>：样品是 <span class="math inline">\(\mathrm{Al_2O_3}\)</span>／Mo 缓冲／<span class="math inline">\([{\rm B}\ 3\ \mathrm{nm}/{\rm Mo}\ 4\ \mathrm{nm}]_{\times28}\)</span>／Mo 帽层；判据的核心不是”有没有超导”，是”<span class="math inline">\(T_c\)</span> 随 <span class="math inline">\(d\)</span> 移 + 硼同位素移”这两条指纹。</p>
+<hr />
+<h2 id="相干长度与层厚">§1 相干长度与层厚</h2>
+<blockquote>
+<p id="prop-1-1"><strong>命题 1.1（相干长度）.</strong> 由 <span class="math inline">\(\xi=\hbar v_F/(\pi\Delta)\)</span> 与 <span class="math inline">\(\Delta=1.76k_BT_c\)</span>（BCS 比值）：</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(T_c\)</span> (K)</th>
+<th style="text-align: right;"><span class="math inline">\(v_F\)</span> (m/s)</th>
+<th style="text-align: right;"><span class="math inline">\(\xi\)</span> (nm)</th>
+<th style="text-align: right;"><span class="math inline">\(2\xi\)</span> (nm)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(195\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.6\times10^5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.26\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6.52\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(195\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.33\times10^6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.42\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(18.84\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(205\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.6\times10^5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6.20\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(205\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.33\times10^6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.96\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(17.93\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：<span class="math inline">\(v_F\)</span> 取 Zd028 的两端（<span class="math inline">\(d\)</span> 带重的 <span class="math inline">\(4.6\times10^5\)</span>、<span class="math inline">\(s\)</span> 带轻的 <span class="math inline">\(1.33\times10^6\)</span>）。Mo 的 <span class="math inline">\(d\)</span> 带有效质量比自由电子重 <span class="math inline">\(3\)</span>–<span class="math inline">\(5\)</span> 倍，真实 <span class="math inline">\(v_F\)</span> 落在下端附近——故 <span class="math inline">\(2\xi\approx6\ \mathrm{nm}\)</span> 是保守设计；取上端则 <span class="math inline">\(18\ \mathrm{nm}\)</span>，设计有余量。</p>
+<blockquote>
+<p id="prop-1-2"><strong>命题 1.2（<span class="math inline">\(2\xi\)</span> 鞘的体积分数）.</strong> 一层的厚度 <span class="math inline">\(d\le2\xi\)</span> 时，整层都在界面的 <span class="math inline">\(2\xi\)</span> 鞘内：<span class="math inline">\(f=1\)</span>。</p>
+</blockquote>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(d\)</span> (nm)</th>
+<th style="text-align: right;"><span class="math inline">\(3\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(4\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(6\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(8\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(10\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(12\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(20\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(40\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(f\)</span>（<span class="math inline">\(2\xi=6.2\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.78\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.62\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.52\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.31\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.16\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(T_c\)</span> 混合（K）</td>
+<td style="text-align: right;"><span class="math inline">\(200\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(200\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(200\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(155\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(124\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(104\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(63\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(32\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(f\)</span>（<span class="math inline">\(2\xi=18\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.90\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.45\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(T_c\)</span> 混合（K）</td>
+<td style="text-align: right;"><span class="math inline">\(200\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(200\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(200\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(200\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(200\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(200\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(180\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(91\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（<span class="math inline">\(T_c\)</span> 混合 <span class="math inline">\(=f\cdot200+(1-f)\cdot0.915\)</span> 是设计目标，不是预言；Mo 的体 <span class="math inline">\(T_c=0.915\ \mathrm K\)</span>。）</p>
+<hr />
+<h2 id="样品结构">§2 样品结构</h2>
+<p><span class="math display">\[
+\underbrace{\mathrm{Al_2O_3}(0001)}_{\text{基底}}\ \big|\
+\underbrace{\rm Mo\ 20\ nm}_{\text{缓冲}}\ \big|\
+\underbrace{[{\rm B}\ 3\ {\rm nm}/{\rm Mo}\ 4\ {\rm nm}]_{\times 28}}_{196\ \rm nm}\ \big|\
+\underbrace{\rm Mo\ 5\ nm}_{\text{帽层}}
+\]</span></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">值</th>
+<th style="text-align: left;">理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">周期</td>
+<td style="text-align: left;"><span class="math inline">\(7\ \mathrm{nm}\)</span>（B <span class="math inline">\(3\)</span>／Mo <span class="math inline">\(4\)</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(d\le2\xi\)</span>（保守端点 <span class="math inline">\(6.2\ \mathrm{nm}\)</span> 也满足）</td>
+</tr>
+<tr>
+<td style="text-align: left;">周期数</td>
+<td style="text-align: left;"><span class="math inline">\(28\)</span></td>
+<td style="text-align: left;">总厚 <span class="math inline">\(\approx196\ \mathrm{nm}\)</span>，界面密度 <span class="math inline">\(286\ \mu\mathrm m^{-1}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">缓冲</td>
+<td style="text-align: left;">Mo <span class="math inline">\(20\ \mathrm{nm}\)</span></td>
+<td style="text-align: left;">与多层同构，避免基底应力</td>
+</tr>
+<tr>
+<td style="text-align: left;">帽层</td>
+<td style="text-align: left;">Mo <span class="math inline">\(5\ \mathrm{nm}\)</span></td>
+<td style="text-align: left;">防 B 氧化</td>
+</tr>
+<tr>
+<td style="text-align: left;">面积</td>
+<td style="text-align: left;"><span class="math inline">\(5\times5\ \mathrm{mm^2}\)</span></td>
+<td style="text-align: left;">四端＋磁化率</td>
+</tr>
+</tbody>
+</table>
+<p><strong>为什么不是更薄</strong>：<span class="math inline">\(d&lt;2\ \mathrm{nm}\)</span> 时界面粗糙度（<span class="math inline">\(\pm0.5\ \mathrm{nm}\)</span>）把两层混成合金，界面不再是”B–Mo 键”而是”Mo–B 化合物”；且薄膜的连续性与电导都要保。</p>
+<p><strong>为什么不是更厚</strong>：<span class="math inline">\(d&gt;2\xi\)</span> 后层的中心不参与增强（<span class="math inline">\(f&lt;1\)</span>），<span class="math inline">\(T_c\)</span> 的混合值掉下来——这也正是判据 2 要测的。</p>
+<hr />
+<h2 id="制备">§3 制备</h2>
+<ol type="1">
+<li><strong>基底</strong>：<span class="math inline">\(\mathrm{Al_2O_3}(0001)\)</span>，超声清洗（丙酮／异丙醇／去离子水），<span class="math inline">\(150\ ^\circ\mathrm C\)</span> 烘烤 <span class="math inline">\(30\ \mathrm{min}\)</span>。</li>
+<li><strong>溅射</strong>：UHV 磁控，本底 <span class="math inline">\(&lt;5\times10^{-8}\ \mathrm{Torr}\)</span>，Ar <span class="math inline">\(3\ \mathrm{mTorr}\)</span>。
+<ul>
+<li>Mo：DC，<span class="math inline">\(0.5\)</span>–<span class="math inline">\(1.0\ \mathrm{\AA/s}\)</span>；</li>
+<li>B：RF（热压 B 靶，<span class="math inline">\(99.5\%\)</span>），<span class="math inline">\(0.2\)</span>–<span class="math inline">\(0.5\ \mathrm{\AA/s}\)</span>（硼慢，慢速也利于界面陡峭）。</li>
+</ul></li>
+<li><strong>温度</strong>：基底室温或 <span class="math inline">\(&lt;100\ ^\circ\mathrm C\)</span>——抑制 Mo–B 互扩散（见 §7 风险 1）。</li>
+<li><strong>厚度控制</strong>：石英晶振＋<strong>原位 XRR</strong>（每 <span class="math inline">\(5\)</span> 个周期扫一次，锁周期）。</li>
+<li><strong>帽层</strong>：Mo <span class="math inline">\(5\ \mathrm{nm}\)</span>，原位完成。</li>
+<li><strong>对照组</strong>（同批）：
+<ul>
+<li>纯 Mo <span class="math inline">\(200\ \mathrm{nm}\)</span>（体 <span class="math inline">\(T_c=0.915\ \mathrm K\)</span>）；</li>
+<li>纯 B <span class="math inline">\(100\ \mathrm{nm}\)</span>（绝缘／半导，作背景）；</li>
+<li><span class="math inline">\([{\rm C}\ 3/{\rm Mo}\ 4]_{\times28}\)</span>（碳对照，Zd035 给 <span class="math inline">\(143\ \mathrm K\)</span>）；</li>
+<li>变厚度系列：<span class="math inline">\(d_{\rm Mo}=4\)</span>、<span class="math inline">\(8\)</span>、<span class="math inline">\(12\)</span>、<span class="math inline">\(20\ \mathrm{nm}\)</span>（判据 2）。</li>
+</ul></li>
+</ol>
+<hr />
+<h2 id="表征">§4 表征</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">手段</th>
+<th style="text-align: left;">目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">周期与厚度</td>
+<td style="text-align: left;">XRR（<span class="math inline">\(2\theta\)</span> 拟合）</td>
+<td style="text-align: left;">周期 <span class="math inline">\(\pm0.2\ \mathrm{nm}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">界面</td>
+<td style="text-align: left;">截面 TEM／HAADF</td>
+<td style="text-align: left;">界面宽度 <span class="math inline">\(&lt;1\ \mathrm{nm}\)</span>？有无硼化物</td>
+</tr>
+<tr>
+<td style="text-align: left;">相</td>
+<td style="text-align: left;">XRD（<span class="math inline">\(\theta\)</span>–<span class="math inline">\(2\theta\)</span>）</td>
+<td style="text-align: left;">Mo(110)、<span class="math inline">\(\beta\)</span>-B 或非晶 B</td>
+</tr>
+<tr>
+<td style="text-align: left;">成分</td>
+<td style="text-align: left;">XPS 深度剖析／SIMS</td>
+<td style="text-align: left;">B 的扩散长度</td>
+</tr>
+<tr>
+<td style="text-align: left;">电导</td>
+<td style="text-align: left;">四端方阻</td>
+<td style="text-align: left;">正常态电阻率</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="测量">§5 测量</h2>
+<ol type="1">
+<li><strong>四端 <span class="math inline">\(R(T)\)</span></strong>：<span class="math inline">\(4\)</span>–<span class="math inline">\(300\ \mathrm K\)</span>，<span class="math inline">\(10\ \mu\mathrm A\)</span> 恒流，换向平均；降温与升温各一次（滞回）。</li>
+<li><strong>交流磁化率</strong>：互感线圈，<span class="math inline">\(f=1\ \mathrm{kHz}\)</span>、<span class="math inline">\(1\ \mathrm{mOe}\)</span>；测迈斯纳分数（体超导 vs 丝状）。</li>
+<li><strong><span class="math inline">\(I\)</span>–<span class="math inline">\(V\)</span></strong>：<span class="math inline">\(T&lt;T_c\)</span> 的临界电流密度 <span class="math inline">\(J_c\)</span>。</li>
+<li><strong>同位素</strong>：<span class="math inline">\(^{10}\)</span>B 与 <span class="math inline">\(^{11}\)</span>B 靶各做一套（判据 3）。</li>
+<li><strong>霍尔</strong>：正常态载流子（确认 Mo 层连续）。</li>
+</ol>
+<hr />
+<h2 id="判据">§6 判据</h2>
+<blockquote>
+<p id="crit-6-1"><strong>判据 6.1（B–Mo 界面增强的五条）.</strong> 五条同时成立： 1. <strong><span class="math inline">\(R(77\ \mathrm K)/R(300\ \mathrm K)&lt;5\times10^{-3}\)</span></strong>（四端、换向平均）——零电阻； 2. <strong><span class="math inline">\(T_c\)</span> 随 Mo 层减薄而升高</strong>（<span class="math inline">\(d=20\to4\ \mathrm{nm}\)</span>，<span class="math inline">\(T_c\)</span> 升 <span class="math inline">\(\ge30\%\)</span>）——<span class="math inline">\(2\xi\)</span> 鞘的指纹； 3. <strong><span class="math inline">\(^{10}\)</span>B 与 <span class="math inline">\(^{11}\)</span>B 的 <span class="math inline">\(T_c\)</span> 差 <span class="math inline">\(\ge4\%\)</span></strong>（<span class="math inline">\(T_c\propto M^{-1/2}\)</span>：<span class="math inline">\(^{11}\)</span>B 的 <span class="math inline">\(T_c\)</span> 应低 <span class="math inline">\(\approx4.6\%\)</span>）——硼在振动； 4. <strong>三个对照都不过</strong>（纯 Mo：<span class="math inline">\(T_c&lt;1\ \mathrm K\)</span>；纯 B：绝缘；C–Mo：<span class="math inline">\(T_c\approx143\ \mathrm K\)</span>，低于 B–Mo）； 5. <strong>迈斯纳分数 <span class="math inline">\(&gt;10\%\)</span></strong>（体超导，非丝状）。</p>
+</blockquote>
+<p><strong>读法（三条）</strong>：</p>
+<ol type="1">
+<li><strong>判据 1 是”过不过”，2–3 是”是不是这个机制”</strong>：厚度依赖与硼同位素是本设计的判决量；缺它们的 1 不作数。</li>
+<li><strong>判据 3 的量级</strong>：<span class="math inline">\(T_c\propto\omega_{\log}\propto M^{-1/2}\)</span>；<span class="math inline">\(^{11}\)</span>B/<span class="math inline">\(^{10}\)</span>B 的质量比 <span class="math inline">\(1.1\)</span> → <span class="math inline">\(\sqrt{1.1}=1.049\)</span>，故 <span class="math inline">\(^{11}\)</span>B 样品的 <span class="math inline">\(T_c\)</span> 低 <span class="math inline">\(4.6\%\)</span>。若 <span class="math inline">\(T_c\)</span> 完全不动，说明振子不是硼。</li>
+<li><strong>判据 4 的 C–Mo 对照同时是 Zd035 的验证</strong>：硼层应比碳层高 <span class="math inline">\(40\%\)</span>。</li>
+</ol>
+<hr />
+<h2 id="风险">§7 风险</h2>
+<ol type="1">
+<li><strong>硼化物</strong>：Mo–B 生成 <span class="math inline">\(\mathrm{Mo_2B}\)</span>、<span class="math inline">\(\mathrm{MoB_2}\)</span>（后者本身是超导体，<span class="math inline">\(T_c\approx5\ \mathrm K\)</span>）。界面若全变成硼化物，<span class="math inline">\(D_I\)</span> 与 <span class="math inline">\(\omega_{\log}\)</span> 都变，<span class="math inline">\(T_c\)</span> 掉到个位数。<strong>对策</strong>：室温沉积、慢速、原位 XRR 监控；TEM 看界面。</li>
+<li><strong>硼的氧化</strong>：B 极易吸氧；帽层与真空转移必须。</li>
+<li><strong>邻近效应</strong>：Mo 的体 <span class="math inline">\(T_c=0.915\ \mathrm K\)</span>，是弱配对金属；增强层（界面 <span class="math inline">\(1\)</span>–<span class="math inline">\(2\ \mathrm{nm}\)</span>）的配对会被 Mo 泄漏压制。本设计没算这一项——它是 <span class="math inline">\(T_c\)</span> 的主要可能折损。</li>
+<li><strong>应力与剥离</strong>：B/Mo 的晶格失配大（B 的 <span class="math inline">\(\beta\)</span>-菱形 vs bcc Mo），厚多层可能起皱；<span class="math inline">\(28\)</span> 周期先做，不起皱再加。</li>
+<li><strong>安全</strong>：硼粉可燃（粉尘爆炸极限），溅射靶与破碎要在惰性气氛；Mo 粉尘低毒但避免吸入；真空系统按 UHV 规程。</li>
+</ol>
+<hr />
+<h2 id="材料与工时">§8 材料与工时</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">规格</th>
+<th style="text-align: left;">量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">基底</td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{Al_2O_3}(0001)\)</span>，<span class="math inline">\(5\times5\times0.5\ \mathrm{mm}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(10\)</span> 片</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mo 靶</td>
+<td style="text-align: left;"><span class="math inline">\(99.95\%\)</span>，<span class="math inline">\(2\)</span> 英寸</td>
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">B 靶</td>
+<td style="text-align: left;">热压 <span class="math inline">\(\beta\)</span>-B，<span class="math inline">\(99.5\%\)</span>，<span class="math inline">\(2\)</span> 英寸</td>
+<td style="text-align: left;"><span class="math inline">\(1\)</span>（<span class="math inline">\(^{10}\)</span>B、<span class="math inline">\(^{11}\)</span>B 各 <span class="math inline">\(1\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ar</td>
+<td style="text-align: left;"><span class="math inline">\(99.999\%\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1\)</span> 瓶</td>
+</tr>
+<tr>
+<td style="text-align: left;">工时</td>
+<td style="text-align: left;">溅射 <span class="math inline">\(4\)</span> 炉（B–Mo、C–Mo、纯 Mo、同位素）＋表征</td>
+<td style="text-align: left;"><span class="math inline">\(2\)</span> 周</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="复跑">复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero261117</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/layer_design.py     <span class="co"># 秒级</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/pair_scan.py        <span class="co"># B–Mo 的 D_I/λ/N_B（约 6 分钟）</span></span></code></pre></div>
+<p><strong>核对数</strong>：<span class="math inline">\(\xi=3.10\)</span>–<span class="math inline">\(9.42\ \mathrm{nm}\)</span>（<span class="math inline">\(T_c=205\)</span>／<span class="math inline">\(195\ \mathrm K\)</span>）；<span class="math inline">\(2\xi=6.2\)</span>–<span class="math inline">\(18.8\ \mathrm{nm}\)</span>；周期 <span class="math inline">\(7\ \mathrm{nm}\)</span>、<span class="math inline">\(28\)</span> 周期、<span class="math inline">\(196\ \mathrm{nm}\)</span>；<span class="math inline">\(d=12\ \mathrm{nm}\)</span> 时 <span class="math inline">\(f=0.52\)</span>、<span class="math inline">\(T_c\)</span> 混合 <span class="math inline">\(104\ \mathrm K\)</span>。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">命题 1.1</td>
+<td style="text-align: left;"><span class="math inline">\(\xi=\hbar v_F/\pi\Delta\)</span></td>
+<td style="text-align: left;">定理（BCS 比值）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 1.2</td>
+<td style="text-align: left;"><span class="math inline">\(2\xi\)</span> 鞘的体积分数</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">§2</td>
+<td style="text-align: left;">样品结构</td>
+<td style="text-align: left;">设计</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3</td>
+<td style="text-align: left;">制备流程</td>
+<td style="text-align: left;">设计</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6 判据</td>
+<td style="text-align: left;">五条</td>
+<td style="text-align: left;">判据（I）</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7 风险</td>
+<td style="text-align: left;">五条</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zd036,
+  title  = {B–Mo 多层的层厚计算与实验设计},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zd036},
+  url    = {https://sdoygb.github.io/Zero/Zd036/}
+}</pre></div><div class="nav"><a href="../Zd035/">← Zd035</a><a href="../Zd037/">Zd037 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

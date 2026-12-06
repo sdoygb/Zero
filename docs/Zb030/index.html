@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb030 · 谱、破缺与尺度：真空流形、Goldstone 计数与自由度守恒</title>
+<meta name="description" content="谱、破缺与尺度：真空流形、Goldstone 计数与自由度守恒">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb030 · 谱、破缺与尺度：真空流形、Goldstone 计数与自由度守恒</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb020（自旋）、Zb028（载体）、Zb029（规范原理与荷）</td></tr><tr><th>登记日期</th><td>2026-10-30</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇给出破缺的三件事：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{真空流形}:\ V(\phi)=-\mu^2|\phi|^2+\lambda|\phi|^4\ \Longrightarrow\ |\phi_0|=\frac{v}{\sqrt2},\ v=\frac{\mu}{\sqrt\lambda};\\
+&amp;\textbf{Goldstone 计数}:\ \dim(G/H)=\dim G-\dim H;\\
+&amp;\textbf{自由度守恒}:\ \underbrace{2}_{\text{无质量规范}}+\underbrace{2}_{\text{复标量}}=\underbrace{3}_{\text{有质量规范}}+\underbrace{1}_{\text{Higgs}} .
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>七条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>真空（定理 1.2）</strong>：<span class="math inline">\(V\)</span> 的极小点构成一圈（<span class="math inline">\(U(1)\)</span> 情形），半径 <span class="math inline">\(v/\sqrt2\)</span>。</li>
+<li><strong>Goldstone 计数（定理 2.2）</strong>：破缺的生成元个数等于真空流形的维数。</li>
+<li><strong>自由度守恒（定理 3.2）</strong>：规范场”吃掉”Goldstone 后，总自由度在破缺前后<strong>相等</strong>——这是 Higgs 机制的代数内容。</li>
+<li><strong>Higgs 表示的穷举（定理 2.6）</strong>：在四条申报条件下（色单态、非平凡电弱、恰破缺到 <span class="math inline">\(U(1)_{\rm em}\)</span>、实自由度最少），最小表示<strong>唯一</strong>到 <span class="math inline">\((1,2,\pm\tfrac12)\)</span>。</li>
+<li><strong><span class="math inline">\(\rho\)</span> 参数是纯代数（定理 4.2／4.3）</strong>：<span class="math inline">\(\rho=1+\frac{\sum D_iv_i^2}{2\sum T_{3i}^2v_i^2}\)</span>，其中 <span class="math inline">\(D_i=T_i(T_i+1)-3T_{3i}^2\)</span>；<span class="math inline">\(\rho=1\iff\sum D_iv_i^2=0\)</span>。<strong>“某多重态 <span class="math inline">\(D_i=0\)</span>”是充分条件，不是必要条件</strong>——两个四重态（<span class="math inline">\(D=\mp3\)</span>）等 VEV 也给 <span class="math inline">\(\rho=1\)</span>。</li>
+<li><strong>Higgs 质量与稳定（定理 4.4、4.5、命题 4.6）</strong>：<span class="math inline">\(m_H^2=2\lambda v^2\)</span>；树级稳定 <span class="math inline">\(\iff\lambda&gt;0\)</span>；一圈 <span class="math inline">\(\lambda_{\rm eff}\)</span> 过零给失稳判据。</li>
+<li><strong>电弱质量与耦合（定理 3.4、4.7，推论 3.5、4.8）</strong>：<span class="math inline">\(m_W=gv/2\)</span>、<span class="math inline">\(m_Z=\sqrt{g^2+g&#39;^2}v/2\)</span>、<span class="math inline">\(m_\gamma=0\)</span>；<span class="math inline">\(m_W=m_Z\cos\theta_W\)</span>；<span class="math inline">\(12=8+3+1\)</span> 个规范玻色子、秩 <span class="math inline">\(4\)</span>；Higgs 耦合全部由质量定（<span class="math inline">\(m_f/v\)</span>、<span class="math inline">\(2m_W^2/v\)</span>、<span class="math inline">\(2m_Z^2/v\)</span>）。</li>
+</ol>
+<p><strong>一处记账</strong>：把 <span class="math inline">\(\mu^2&gt;0\)</span> 作为输入（“负质量平方”）是<strong>结构选择（I）</strong>；由它推出的真空位置与计数是定理。</p>
+<hr />
+<h2 id="真空流形">§1 真空流形</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（Abelian Higgs 势）.</strong> 复标量 <span class="math inline">\(\phi\)</span> 的势</p>
+</blockquote>
+<p><span class="math display">\[
+V(\phi)=-\mu^2|\phi|^2+\lambda|\phi|^4,\qquad \mu^2&gt;0,\ \lambda&gt;0 .
+\tag{1.1}
+\]</span></p>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（极小点）.</strong> <span class="math inline">\(V\)</span> 的极小值为 <span class="math inline">\(-\dfrac{\mu^4}{4\lambda}\)</span>，取到于</p>
+</blockquote>
+<p><span class="math display">\[
+|\phi_0|^2=\frac{\mu^2}{2\lambda}\equiv\frac{v^2}{2},\qquad v:=\frac{\mu}{\sqrt\lambda}.
+\tag{1.2}
+\]</span></p>
+<p>即真空流形是半径 <span class="math inline">\(v/\sqrt2\)</span> 的圆周（把 <span class="math inline">\(\phi\)</span> 看作 <span class="math inline">\(\mathbb R^2\)</span>）。</p>
+<p><em>证明.</em> 令 <span class="math inline">\(r=|\phi|^2\ge0\)</span>，则 <span class="math inline">\(V=-\mu^2r+\lambda r^2\)</span>，这是 <span class="math inline">\(r\)</span> 的二次函数，顶点在 <span class="math inline">\(r=\dfrac{\mu^2}{2\lambda}\)</span>，值 <span class="math inline">\(V=-\dfrac{\mu^4}{4\lambda}\)</span>。二阶导 <span class="math inline">\(2\lambda&gt;0\)</span> 故为极小。<span class="math inline">\(|\phi|^2=v^2/2\)</span> 的解集是圆周。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="def-1-3"><strong>定义 1.3（破缺）.</strong> 势在 <span class="math inline">\(\phi\mapsto e^{i\alpha}\phi\)</span> 下不变，但极小点<strong>不是</strong>单个点——它在变换下被移到别的极小点。称对称性被<strong>自发破缺</strong>。</p>
+</blockquote>
+<p><strong>读法.</strong> “破缺”的含义是：<strong>方程</strong>有 <span class="math inline">\(U(1)\)</span> 对称，<strong>解</strong>没有。这不是把对称性去掉，而是解集比单点大。</p>
+<hr />
+<h2 id="goldstone-计数">§2 Goldstone 计数</h2>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（真空流形）.</strong> 设对称群 <span class="math inline">\(G\)</span>、未破缺子群 <span class="math inline">\(H\)</span>（保持某个选定 <span class="math inline">\(\phi_0\)</span> 的变换）。真空流形是</p>
+</blockquote>
+<p><span class="math display">\[
+\mathcal M:=\{g\phi_0:g\in G\}\cong G/H .
+\tag{2.1}
+\]</span></p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（Goldstone 计数）.</strong> 若 <span class="math inline">\(G\)</span> 是连通李群、<span class="math inline">\(H\)</span> 是其闭子群，则</p>
+</blockquote>
+<p><span class="math display">\[
+\dim\mathcal M=\dim G-\dim H,
+\tag{2.2}
+\]</span></p>
+<p>即有 <span class="math inline">\(\dim G-\dim H\)</span> 个无能隙模（Goldstone 玻色子）。</p>
+<p><em>证明.</em> 商流形的维数公式 <span class="math inline">\(\dim(G/H)=\dim G-\dim H\)</span>（<span class="math inline">\(H\)</span> 是闭子群，<span class="math inline">\(\mathfrak g=\mathfrak h\oplus\mathfrak m\)</span> 作为向量空间分解）。每个 <span class="math inline">\(\mathfrak m\)</span> 方向对应一个沿真空流形的平坦方向，故能量在该方向上不涨——即无质量模。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-3"><strong>推论 2.3（<span class="math inline">\(U(1)\)</span> 情形）.</strong> <span class="math inline">\(G=U(1)\)</span>、<span class="math inline">\(H=\{1\}\)</span>：<span class="math inline">\(\dim=1-0=1\)</span>，恰一个 Goldstone 模。</p>
+</blockquote>
+<p><em>证明.</em> 代入 (2.2)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 计数只用到群的维数，与势的具体形状无关——这是它可用的原因。</p>
+<hr />
+<h2 id="higgs-表示的穷举唯一的等价类">§2.5 Higgs 表示的穷举：唯一的等价类</h2>
+<p>§1–§2 给定表示后算真空与 Goldstone。本节问上一个环节：<strong>表示本身能定到多紧</strong>？</p>
+<blockquote>
+<p><strong>设定 2.5（四条申报条件，显式前提）.</strong> 最小标量表示的结论<strong>条件于</strong>四条：</p>
+</blockquote>
+<p><strong>(i)</strong> 色单态；<strong>(ii)</strong> 非平凡电弱表示；<strong>(iii)</strong> 恰好破缺到 <span class="math inline">\(U(1)_{\rm em}\)</span>；<strong>(iv)</strong> 实自由度最少。</p>
+<blockquote>
+<p id="thm-2-6"><strong>定理 2.6（穷举）.</strong> 在设定 2.5 的四条下，穷举 <span class="math inline">\(d_2\le4\)</span>、<span class="math inline">\(|Y|\le3\)</span> 的表示，得<strong>恰一个等价类</strong>：</p>
+</blockquote>
+<p><span class="math display">\[
+H=(1,\,2,\,\pm\tfrac12).
+\tag{2.3}
+\]</span></p>
+<p><em>证明（穷举）.</em> 逐项枚举满足 (i)–(iv) 的 <span class="math inline">\((d_2,Y)\)</span> 组合；条件 (iv) 把实自由度压到最小，唯一存活者即 (2.3)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（这条的强与弱）.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">层</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>强</strong></td>
+<td style="text-align: left;">给定四条，最小表示<strong>唯一</strong>（不是”若干个里挑一个”）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>弱</strong></td>
+<td style="text-align: left;">四条本身是<strong>申报条件</strong>，不是条款的推论</td>
+</tr>
+</tbody>
+</table>
+<p>故正确的说法是 <strong>“给定这四条，表示唯一”</strong>，而不是”本库导出了 Higgs 是双重态”。</p>
+<p><strong>四条为什么可辩护.</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">条件</th>
+<th style="text-align: left;">理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">(i) 色单态</td>
+<td style="text-align: left;">否则与胶子同样的颜色结构冲突；破缺后也留不下电荷</td>
+</tr>
+<tr>
+<td style="text-align: left;">(ii) 非平凡电弱表示</td>
+<td style="text-align: left;">平凡表示破缺不了 <span class="math inline">\(SU(2)_L\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">(iii) 恰破缺到 <span class="math inline">\(U(1)_{\rm em}\)</span></td>
+<td style="text-align: left;">观测到的未破缺群就是它（光子无质量）</td>
+</tr>
+<tr>
+<td style="text-align: left;">(iv) 实自由度最少</td>
+<td style="text-align: left;">简约性：没有观测支持更大的标量扇区</td>
+</tr>
+</tbody>
+</table>
+<p><strong>边界.</strong> 这条不给 <span class="math inline">\(\mu^2\)</span>、<span class="math inline">\(\lambda\)</span> 的数值，也不给 <span class="math inline">\(v\)</span>——那些是 §4 记账里的输入。</p>
+<hr />
+<h2 id="自由度守恒">§3 自由度守恒</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（无质量矢量的偏振数）.</strong> 四维中无质量矢量有 <span class="math inline">\(2\)</span> 个横偏振；有质量矢量有 <span class="math inline">\(3\)</span> 个。</p>
+</blockquote>
+<p><em>证明.</em> 无质量：<span class="math inline">\(k^2=0\)</span>，规范等价类把 <span class="math inline">\(4\)</span> 个分量减到 <span class="math inline">\(2\)</span>（Zb011 命题 2.4 的 <span class="math inline">\(D=4\)</span> 情形）。有质量：<span class="math inline">\(k^2=m^2\)</span>，横向 <span class="math inline">\(2\)</span> 个加上纵向 <span class="math inline">\(1\)</span> 个。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（自由度守恒）.</strong> 破缺前后总自由度相等：</p>
+</blockquote>
+<p><span class="math display">\[
+\underbrace{2}_{\text{无质量规范场}}+\underbrace{2}_{\text{复标量}}=\underbrace{3}_{\text{有质量规范场}}+\underbrace{1}_{\text{实标量}} .
+\tag{3.3}
+\]</span></p>
+<p>两边都是 <span class="math inline">\(4\)</span>。</p>
+<p><em>证明.</em> 左边：<span class="math inline">\(2+2=4\)</span>。右边：<span class="math inline">\(3+1=4\)</span>。复标量有 <span class="math inline">\(2\)</span> 个实分量（<span class="math inline">\(\operatorname{Re}\phi,\operatorname{Im}\phi\)</span>）；破缺后一个变成 Higgs（沿径向），另一个被规范场吃掉变成纵向偏振。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> Higgs 机制<strong>不产生</strong>自由度也不<strong>消灭</strong>自由度：它把 Goldstone 模<strong>重排</strong>成纵向偏振。这解释了为什么 <span class="math inline">\(W\)</span>、<span class="math inline">\(Z\)</span> 有质量——它们获得了第三个偏振态。</p>
+<blockquote>
+<p id="prop-3-3"><strong>命题 3.3（质量公式）.</strong> 规范场获得的质量为</p>
+</blockquote>
+<p><span class="math display">\[
+m_A=q\,v .
+\tag{3.4}
+\]</span></p>
+<p><em>证明.</em> 把 <span class="math inline">\(\phi=\frac{1}{\sqrt2}(v+h)e^{i\theta/v}\)</span> 代入 <span class="math inline">\(|D_\mu\phi|^2\)</span>（<span class="math inline">\(D_\mu=\partial_\mu+iqA_\mu\)</span>，Zb029 定理 1.2），取 <span class="math inline">\(h=0\)</span>：</p>
+<p><span class="math display">\[
+|D_\mu\phi|^2\supset\frac{v^2}{2}q^2A_\mu A^\mu ,
+\]</span></p>
+<p>这是质量为 <span class="math inline">\(m_A=qv\)</span> 的 Proca 项。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="wz-的质量与规范玻色子计数">§3.5 <span class="math inline">\(W\)</span>、<span class="math inline">\(Z\)</span> 的质量与规范玻色子计数</h2>
+<p>§3 的 <span class="math inline">\(m_A=qv\)</span> 是阿贝尔情形。本标准模型的双态给非阿贝尔版本。</p>
+<blockquote>
+<p id="thm-3-4"><strong>定理 3.4（<span class="math inline">\(W\)</span>、<span class="math inline">\(Z\)</span> 的质量）.</strong> 取协变导数 <span class="math display">\[
+D_\mu=\partial_\mu+igT^aA_\mu^a+ig&#39;YB_\mu,
+\qquad
+H=\begin{pmatrix}0\\ (v+h)/\sqrt2\end{pmatrix}.
+\tag{3.5}
+\]</span> 则 <span class="math display">\[
+m_W=\frac{gv}{2},\qquad
+m_Z=\frac{\sqrt{g^2+g&#39;^2}\,v}{2},\qquad
+m_\gamma=0 .
+\tag{3.6}
+\]</span> <em>证明.</em> <span class="math inline">\(|D_\mu H|^2\)</span> 的标量部分为 <span class="math display">\[
+\frac{(v+h)^2}{8}\Bigl[g^2\bigl(|W^1|^2+|W^2|^2\bigr)+(gA^3-g&#39;B)^2\Bigr].
+\]</span> <span class="math inline">\(W^\pm=(A^1\mp iA^2)/\sqrt2\)</span> 给 <span class="math inline">\(g^2(|W^1|^2+|W^2|^2)=2g^2W^+W^-\)</span>，故 <span class="math inline">\(W\)</span> 的质量项为 <span class="math inline">\(\frac{g^2v^2}{4}W^+W^-\)</span>，即 <span class="math inline">\(m_W=gv/2\)</span>。中性组合 <span class="math inline">\(Z=(gA^3-g&#39;B)/\sqrt{g^2+g&#39;^2}\)</span> 给 <span class="math inline">\(\frac{(g^2+g&#39;^2)v^2}{8}Z^2=\frac12m_Z^2Z^2\)</span>，即 <span class="math inline">\(m_Z=\sqrt{g^2+g&#39;^2}\,v/2\)</span>；正交组合 <span class="math inline">\(A=(g&#39;B+gA^3)/\sqrt{g^2+g&#39;^2}\)</span> 不出现质量项。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<blockquote>
+<p id="cor-3-5"><strong>推论 3.5（<span class="math inline">\(\cos\theta_W\)</span> 与 <span class="math inline">\(\rho=1\)</span>）.</strong> 定义 <span class="math inline">\(\cos\theta_W:=g/\sqrt{g^2+g&#39;^2}\)</span>。则 <span class="math display">\[
+m_W=m_Z\cos\theta_W,\qquad \rho:=\frac{m_W^2}{m_Z^2\cos^2\theta_W}=1 .
+\tag{3.7}
+\]</span> <em>证明.</em> 代入 (3.6)。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<blockquote>
+<p id="prop-3-6"><strong>命题 3.6（规范玻色子计数）.</strong> 标准模型规范群有 <span class="math inline">\(12\)</span> 个生成元：<span class="math inline">\(8\)</span>（色）<span class="math inline">\(+3\)</span>（弱）<span class="math inline">\(+1\)</span>（超荷），秩 <span class="math inline">\(4\)</span>。破缺后 <span class="math inline">\(3\)</span> 个有质量（<span class="math inline">\(W^\pm,Z\)</span>）、<span class="math inline">\(1\)</span> 个无质量（光子）；光子是 <span class="math inline">\(Q=T_3+Y\)</span> 对应的未破缺组合。</p>
+</blockquote>
+<p><em>证明.</em> 维数与秩逐项相加；破缺维数 <span class="math inline">\(\dim(SU(2)\times U(1))-\dim U(1)_{\rm em}=4-1=3\)</span>，即 <span class="math inline">\(3\)</span> 个 Goldstone 被吃掉（§3 定理 3.2），对应 <span class="math inline">\(3\)</span> 个有质量玻色子；剩下的 <span class="math inline">\(Q\)</span> 生成元保持真空。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（数值，用 Zb038 的输入 <span class="math inline">\(\alpha(M_Z)=1/127.9\)</span>、<span class="math inline">\(\sin^2\theta_W(M_Z)=0.231164\)</span>、<span class="math inline">\(v=246.22\)</span> GeV）.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(g\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.65194\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(m_W\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(80.261\)</span> GeV</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(m_Z\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(91.535\)</span> GeV</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(m_W/m_Z\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.876833\)</span>（<span class="math inline">\(=\cos\theta_W\)</span>）</td>
+</tr>
+</tbody>
+</table>
+<p>与实验值同量级（实验值属区域内实测）。</p>
+<p><strong>记账.</strong> <span class="math inline">\(g\)</span>、<span class="math inline">\(g&#39;\)</span>、<span class="math inline">\(v\)</span> 是输入（<span class="math inline">\(v\)</span> 属锚侧；<span class="math inline">\(g,g&#39;\)</span> 由 <span class="math inline">\(\alpha\)</span> 与 <span class="math inline">\(\sin^2\theta_W\)</span> 定，见 Zb038）；(3.6)–(3.7) 是定理。</p>
+<p>（核验脚本：<code>_staging/电弱与振荡核验.py</code>；数据：<code>_staging/电弱与振荡核验.json</code>。）</p>
+<hr />
+<h2 id="rho-参数一条纯代数恒等式">§4 <span class="math inline">\(\rho\)</span> 参数：一条纯代数恒等式</h2>
+<p>§3 给了规范场质量 <span class="math inline">\(m_A=qv\)</span>。本节用它算一个可观测量。</p>
+<blockquote>
+<p id="def-4-1"><strong>定义 4.1（<span class="math inline">\(\rho\)</span> 参数）.</strong></p>
+</blockquote>
+<p><span class="math display">\[
+\rho:=\frac{M_W^2}{M_Z^2\cos^2\theta_W}.
+\tag{4.1}
+\]</span></p>
+<blockquote>
+<p id="thm-4-2"><strong>定理 4.2（<span class="math inline">\(\rho\)</span> 的充要条件）.</strong> 设若干标量多重态带真空期望值 <span class="math inline">\(v_i\)</span>、同位旋 <span class="math inline">\(T_i\)</span>、第三分量 <span class="math inline">\(T_{3i}\)</span>。则</p>
+</blockquote>
+<p><span class="math display">\[
+\rho=1+\frac{\sum_iD_i\,v_i^2}{2\sum_iT_{3i}^{\,2}v_i^2},
+\qquad
+D_i:=T_i(T_i+1)-3T_{3i}^{\,2}.
+\tag{4.2}
+\]</span></p>
+<p>故</p>
+<p><span class="math display">\[
+\rho=1\iff\sum_iD_i\,v_i^2=0 .
+\tag{4.3}
+\]</span></p>
+<p><em>证明.</em> <span class="math inline">\(W^\pm\)</span> 由<strong>升降算符</strong> <span class="math inline">\(T^\pm\)</span> 耦合，其真空矩阵元给</p>
+<p><span class="math display">\[
+M_W^2\ \propto\ \sum_i\bigl[T_i(T_i+1)-T_{3i}^{\,2}\bigr]v_i^2 .
+\]</span></p>
+<p>中性玻色子 <span class="math inline">\(Z^0\)</span> 只由<strong>对角</strong>生成元 <span class="math inline">\(T_3\)</span> 耦合（真空里 <span class="math inline">\(Q=T_3+Y=0\)</span>），给</p>
+<p><span class="math display">\[
+M_Z^2\cos^2\theta_W\ \propto\ 2\sum_iT_{3i}^{\,2}v_i^2 .
+\]</span></p>
+<p>两者相除并整理，即得 (4.2)。整条推导只用到群的量子数与 <span class="math inline">\(v_i\)</span>，<strong>不含任何动力学</strong>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（精确有理数）.</strong> 单个多重态、<span class="math inline">\(v^2=1\)</span>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">多重态 <span class="math inline">\((T,T_3)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(D\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\rho\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((\tfrac12,\tfrac12)\)</span>（标准模型双重态）</td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((1,1)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\frac12\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((\tfrac32,\tfrac32)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\frac13\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((\tfrac32,\tfrac12)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((3,2)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">两个五重态等 VEV</td>
+<td style="text-align: right;"><span class="math inline">\(-3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\frac{7}{10}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">任何 <span class="math inline">\(T_3=0\)</span> 的单项</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">分母为零</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p id="thm-4-3"><strong>定理 4.3（充分不是必要）.</strong> 存在 <span class="math inline">\(\rho=1\)</span> 而<strong>每个</strong> <span class="math inline">\(D_i\ne0\)</span> 的配置。</p>
+</blockquote>
+<p><em>证明.</em> 取两个四重态（<span class="math inline">\(T=\tfrac32\)</span>），一个 <span class="math inline">\(T_3=\tfrac32\)</span>（<span class="math inline">\(D=-3\)</span>）、一个 <span class="math inline">\(T_3=\tfrac12\)</span>（<span class="math inline">\(D=+3\)</span>），等 VEV：</p>
+<p><span class="math display">\[
+\sum_iD_iv_i^2=(-3+3)v^2=0\ \Longrightarrow\ \rho=1,
+\]</span></p>
+<p>但 <span class="math inline">\(D_1=-3\ne0\)</span>、<span class="math inline">\(D_2=+3\ne0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><span class="math display">\[
+\boxed{\;\text{&quot;某一多重态满足}\ D_i=0\ \text{&quot;是}\ \textbf{充分} \text{条件，不是必要条件：多项态可以}\textbf{相消}.\;}
+\]</span></p>
+<p><strong>读法（这条判据的地位）.</strong> (4.3) 是<strong>纯代数恒等式</strong>：它只比较量子数，与势怎么选、破缺怎么发生无关。故”<span class="math inline">\(\rho=1\)</span>“不是一条需要动力学解释的现象，而是一句关于<strong>多重态配置</strong>的陈述：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">问法</th>
+<th style="text-align: left;">答法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">为什么 <span class="math inline">\(\rho\approx1\)</span>？</td>
+<td style="text-align: left;">因为有效标量配置里 <span class="math inline">\(\sum D_iv_i^2\approx0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">为什么 <span class="math inline">\((4.3)\)</span> 成立？</td>
+<td style="text-align: left;">群的量子数上的一条算术恒等式</td>
+</tr>
+</tbody>
+</table>
+<p><strong>边界.</strong> 本节不涉及势的形状、破缺链怎么走、以及 <span class="math inline">\(v\)</span> 从哪来——那些在 §1–§3 与 §4 的记账里（<span class="math inline">\(v\)</span> 是<strong>输入</strong>）。</p>
+<hr />
+<h2 id="higgs-质量与树级稳定性">§4.5 Higgs 质量与树级稳定性</h2>
+<blockquote>
+<p id="thm-4-4"><strong>定理 4.4（Higgs 质量）.</strong> 对单双态势 (1.1)，取 <span class="math inline">\(H=(0,(v+h)/\sqrt2)\)</span>。则物理标量（Higgs）的质量为 <span class="math display">\[
+m_H^2=2\lambda v^2 .
+\tag{4.4}
+\]</span> <em>证明.</em> 代入 <span class="math inline">\(|H|^2=(v+h)^2/2\)</span>： <span class="math display">\[
+V(h)=-\frac{\mu^2}{2}(v+h)^2+\frac{\lambda}{4}(v+h)^4 .
+\]</span> 用 <span class="math inline">\(v^2=\mu^2/\lambda\)</span>，一次项为零（真空条件），二次项为 <span class="math inline">\(\frac12m_H^2h^2\)</span>，其中 <span class="math inline">\(m_H^2=-\mu^2+3\lambda v^2=2\lambda v^2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<blockquote>
+<p id="thm-4-5"><strong>定理 4.5（树级稳定的充要条件）.</strong> 对单双态，<span class="math inline">\(V_4=\lambda|H|^4\)</span>。则 <span class="math display">\[
+V_4(H)&gt;0\ \ \forall H\ne0\iff\lambda&gt;0 .
+\tag{4.5}
+\]</span> <em>证明.</em> <span class="math inline">\(|H|^4&gt;0\)</span>，故符号由 <span class="math inline">\(\lambda\)</span> 定。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<blockquote>
+<p id="prop-4-6"><strong>命题 4.6（一圈稳定判据）.</strong> 耦合 <span class="math inline">\(\lambda\)</span> 随标度跑动。大场方向上 <span class="math display">\[
+V_{\rm eff}(\phi)=\frac14\lambda_{\rm eff}(\phi)\,\phi^4+O(\phi^2),
+\qquad
+\lambda_{\rm eff}(\phi)=\lambda(\mu)+\beta_\lambda\ln\frac{\phi}{\mu}+\cdots ,
+\tag{4.6}
+\]</span> 故”势在大场方向是否稳定”由 <span class="math inline">\(\lambda_{\rm eff}\)</span> 的符号控制：<span class="math inline">\(\lambda_{\rm eff}\)</span> 在某标度过零即给出失稳判据。</p>
+</blockquote>
+<p><em>证明.</em> 一圈 Coleman–Weinberg 修正按 <span class="math inline">\(M_i^4\ln(M_i^2/\mu^2)\)</span> 求和；沿固定大场方向 <span class="math inline">\(M_i\propto\phi\)</span>，重排为 <span class="math inline">\(\frac14\lambda_{\rm eff}\phi^4\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（这条买到什么）.</strong> (4.4) 把”Higgs 多重”压成一个数：<span class="math inline">\(m_H=\sqrt{2\lambda}\,v\)</span>。故在本库里，<strong>Higgs 质量不是独立参数</strong>——给定 <span class="math inline">\(\lambda\)</span> 与 <span class="math inline">\(v\)</span>，它随之定。<span class="math inline">\(\lambda\)</span> 的一圈跑动（标准模型的 <span class="math inline">\(\beta_\lambda\)</span>，文献结果，引用）决定 (4.6) 的稳定性边界；这给出”真空稳定到多高标度”的计算框架。</p>
+<p><strong>记账.</strong> <span class="math inline">\(\lambda\)</span>（等价地 <span class="math inline">\(m_H\)</span>）是<strong>结构选择（I）</strong>：本库不给它的值；<span class="math inline">\(v\)</span> 是输入（§1）。故本篇给出 <span class="math inline">\(m_H\)</span> 与 <span class="math inline">\(\lambda,v\)</span> 的<strong>关系</strong>，不给 <span class="math inline">\(m_H\)</span> 的数值预言。<span class="math inline">\(\beta_\lambda\)</span> 是文献一圈结果（引用，C）。</p>
+<hr />
+<h2 id="higgs-耦合全部由质量定">§4.6 Higgs 耦合：全部由质量定</h2>
+<blockquote>
+<p id="thm-4-7"><strong>定理 4.7（<span class="math inline">\(H\)</span> 的耦合）.</strong> 取 <span class="math inline">\(H=(0,(v+h)/\sqrt2)\)</span>。则（拉氏量系数） <span class="math display">\[
+\mathcal L\supset
+\frac{m_f}{v}\,h\bar ff
++\frac{2m_W^2}{v}\,hW^+W^-
++\frac{m_Z^2}{v}\,hZ_\mu Z^\mu .
+\tag{4.7}
+\]</span> 写成顶点因子时，<span class="math inline">\(HZZ\)</span> 顶点为 <span class="math inline">\(2m_Z^2/v\)</span>（两个全同 <span class="math inline">\(Z\)</span> 的因子 <span class="math inline">\(2\)</span>）。</p>
+</blockquote>
+<p><em>证明.</em> 汤川项 <span class="math inline">\(y_f\bar ffH/\sqrt2\)</span> 在 <span class="math inline">\(H=(0,(v+h)/\sqrt2)\)</span> 下给 <span class="math inline">\(\frac{y_f}{\sqrt2}h\bar ff\)</span>；用 <span class="math inline">\(y_f=\sqrt2m_f/v\)</span> 得 <span class="math inline">\(m_f/v\)</span>。规范项见定理 3.4 的展开：<span class="math inline">\(\frac{(v+h)^2}{8}[\cdots]\)</span> 中 <span class="math inline">\(h\)</span> 的一次项给 <span class="math inline">\(\frac{2m_W^2}{v}hW^+W^-\)</span> 与 <span class="math inline">\(\frac{m_Z^2}{v}hZ^2\)</span>（用 <span class="math inline">\(m_V=g_Vv/2\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-4-8"><strong>推论 4.8（耦合固定）.</strong> 所有 <span class="math inline">\(H\)</span> 耦合都由质量定死，没有新的自由参数： <span class="math display">\[
+\frac{g_{HWW}}{g_{HZZ}}=\frac{m_W^2}{m_Z^2}=\cos^2\theta_W,
+\qquad
+g_{Hff}\propto m_f .
+\tag{4.8}
+\]</span> <em>证明.</em> 由 (4.7) 逐项比。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<p><strong>核验（数值，同 §3.5 的输入）.</strong> <span class="math inline">\(g_{HWW}=52.33\)</span> GeV、<span class="math inline">\(g_{HZZ}=68.06\)</span> GeV，比值 <span class="math inline">\(0.76884=\cos^2\theta_W\)</span>。</p>
+<p><strong>读法.</strong> Higgs 扇区的<strong>耦合</strong>没有独立参数：给定质量（即 <span class="math inline">\(\lambda,v\)</span> 与各汤川），耦合全部确定。Higgs 的”新物理”只能在<strong>质量</strong>或<strong>偏离标准模型耦合</strong>上出现——(4.7) 就是那条基线的精确形式。</p>
+<p><strong>记账.</strong> <span class="math inline">\(m_f\)</span>、<span class="math inline">\(m_W\)</span>、<span class="math inline">\(m_Z\)</span>、<span class="math inline">\(v\)</span> 是输入；耦合关系是定理。</p>
+<hr />
+<h2 id="尺度的地位">§5 尺度的地位</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mu^2\)</span></td>
+<td style="text-align: left;"><strong>派生</strong>（给定 <span class="math inline">\(v\)</span> 与 <span class="math inline">\(\lambda\)</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(\mu^2=\lambda v^2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\lambda\)</span></td>
+<td style="text-align: left;"><strong>拟合（F）</strong></td>
+<td style="text-align: left;">无量纲耦合，由实测 <span class="math inline">\(M_H\)</span> 反解：<span class="math inline">\(\lambda=M_H^2/(2v^2)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(v=\mu/\sqrt\lambda\)</span></td>
+<td style="text-align: left;"><strong>输入</strong>（唯一测量，Zb005 §4）</td>
+<td style="text-align: left;">本库的 <span class="math inline">\(v\)</span> 由实测定（区域内）；上式是它与 <span class="math inline">\(\mu,\lambda\)</span> 的关系</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(m_A=qv\)</span></td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">命题 3.3</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p id="prop-5-1"><strong>命题 5.1（<span class="math inline">\(\lambda\)</span> 与 <span class="math inline">\(\mu^2\)</span> 不是初值，是拉氏量参数）.</strong> 上一版把 <span class="math inline">\(\mu^2,\lambda\)</span> 记作”初值”——那是<strong>记错档</strong>：它们是拉格朗日量的参数，与”初值”（过程的起始数据）不是一类。正确的记账是</p>
+</blockquote>
+<p><span class="math display">\[
+\lambda=\frac{M_H^{2}}{2v^{2}}=0.1291,\qquad \mu^2=\lambda v^2=7825\ \text{GeV}^2,
+\tag{5.1}
+\]</span></p>
+<p>其中 <span class="math inline">\(M_H=125.10\)</span> GeV 是<strong>测量</strong>、<span class="math inline">\(v=246.22\)</span> GeV 是<strong>唯一锚</strong>（Zb005 §4）。</p>
+<p><em>证明.</em> 树级关系 <span class="math inline">\(M_H^2=2\lambda v^2\)</span> 直接给 (5.1)；<span class="math inline">\(\mu^2=\lambda v^2\)</span> 由 <span class="math inline">\(v=\mu/\sqrt\lambda\)</span> 平方即得。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（自算）.</strong> <span class="math inline">\(\lambda=125.10^2/(2\times246.22^2)=0.129074\)</span>；<span class="math inline">\(\mu^2=0.129074\times246.22^2=7825.0\)</span> GeV<span class="math inline">\(^2\)</span>；反代 <span class="math inline">\(v=\mu/\sqrt\lambda=246.2200\)</span> ✓。</p>
+<p><strong>读法（为什么这条重要）.</strong> 把 <span class="math inline">\(\lambda\)</span> 记成”初值”，会让人以为它是自由的、可由公理之外的某次选择定；实际上它<strong>被实测的 <span class="math inline">\(M_H\)</span> 钉死</strong>（F），而 <span class="math inline">\(\mu^2\)</span> 又由 <span class="math inline">\(\lambda\)</span> 与 <span class="math inline">\(v\)</span> 定死。故这一段<strong>没有自由参数</strong>——除了那个唯一的锚 <span class="math inline">\(v\)</span> 与被测的 <span class="math inline">\(M_H\)</span>。</p>
+<p><strong>读法.</strong> 破缺把”一个负的质量平方”变成一个<strong>正的质量</strong>——这是 SM 里质量的来源之一。<span class="math inline">\(v\)</span> 是本篇唯一的新尺度，与 Zb005 的锚分开记账（它是耦合乘幂，不是单位）。</p>
+<hr />
+<h2 id="量纲">§6 量纲</h2>
+<ul>
+<li><span class="math inline">\([\phi]=\)</span> 质量；<span class="math inline">\(\mu\)</span>：质量；<span class="math inline">\(\lambda\)</span> 无量纲；<span class="math inline">\(v\)</span>：质量。</li>
+<li><span class="math inline">\(m_A=qv\)</span>：<span class="math inline">\(q\)</span> 无量纲，故 <span class="math inline">\(m_A\)</span> 与 <span class="math inline">\(v\)</span> 同量纲。</li>
+<li>§3.5：<span class="math inline">\(g,g&#39;\)</span> 无量纲；<span class="math inline">\(m_W,m_Z\)</span> 与 <span class="math inline">\(v\)</span> 同量纲（质量）。</li>
+<li>§4.6：<span class="math inline">\(h\)</span> 与 <span class="math inline">\(\phi\)</span> 同量纲；<span class="math inline">\(g_{Hff}\)</span> 无量纲，<span class="math inline">\(g_{HVV}\)</span> 是质量。</li>
+<li>本篇不引入有量纲常数。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.2</td>
+<td style="text-align: left;">极小点 <span class="math inline">\(|\phi_0|=v/\sqrt2\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2／推论 2.3</td>
+<td style="text-align: left;">Goldstone 计数 <span class="math inline">\(\dim G-\dim H\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.1／3.2</td>
+<td style="text-align: left;">偏振数；自由度守恒 <span class="math inline">\(4=4\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.3</td>
+<td style="text-align: left;"><span class="math inline">\(m_A=qv\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.6</td>
+<td style="text-align: left;">Higgs 表示穷举：四条申报条件下唯一到 <span class="math inline">\((1,2,\pm\tfrac12)\)</span></td>
+<td style="text-align: left;">导出（穷举）</td>
+<td style="text-align: left;">§2.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.2／4.3</td>
+<td style="text-align: left;"><span class="math inline">\(\rho\)</span> 的充要条件（纯代数恒等式）；“某多重态 <span class="math inline">\(D_i=0\)</span>”是充分不必要</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;"><span class="math inline">\(\mu^2\)</span>、<span class="math inline">\(\lambda\)</span>、<span class="math inline">\(v\)</span> 是输入（<span class="math inline">\(v\)</span> 属锚侧）</td>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.4／4.5／命题 4.6</td>
+<td style="text-align: left;">Higgs 质量 <span class="math inline">\(m_H^2=2\lambda v^2\)</span>；树级稳定；一圈判据</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.4／推论 3.5／命题 3.6</td>
+<td style="text-align: left;"><span class="math inline">\(W/Z\)</span> 质量；<span class="math inline">\(m_W=m_Z\cos\theta_W\)</span>；规范玻色子计数</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§3.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.7／推论 4.8</td>
+<td style="text-align: left;">Higgs 耦合由质量定</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§4.6</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb030,
+  title  = {谱、破缺与尺度：真空流形、Goldstone 计数与自由度守恒},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb030},
+  url    = {https://sdoygb.github.io/Zero/Zb030/}
+}</pre></div><div class="nav"><a href="../Zb029/">← Zb029</a><a href="../Zb031/">Zb031 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

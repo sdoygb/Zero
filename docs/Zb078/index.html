@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb078 · K4 的线图 = 八面体：线图谱、完美匹配与对径轴</title>
+<meta name="description" content="K4 的线图 = 八面体：线图谱、完美匹配与对径轴">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb078 · K4 的线图 = 八面体：线图谱、完美匹配与对径轴</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb001（K4）、Zb048（K4 的边与完美匹配）、Zb069（八面体与 Z2 共扼）、Zb075（结构共扼三档）、Zb076（线图谱定理 1.3）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb078_k4_line_graph.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb078_k4_line_graph.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-05</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把 Zb001 的 <span class="math inline">\(K_4\)</span>、Zb048 的完美匹配、Zb069 §8 的八面体用一条结构变换串起来：<span class="math inline">\(K_4\)</span> 的<strong>线图</strong>就是八面体。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{同构}:\ L(K_4)\cong K_{2,2,2};\\
+&amp;\textbf{谱}:\ \operatorname{spec}A_{L}=\{4,0,0,0,-2,-2\};\\
+&amp;\textbf{匹配}:\ \#\{\text{完美匹配}\}=3=\#\{\text{对径轴}\};\\
+&amp;\textbf{补图}:\ \overline{K_{2,2,2}}=3K_2.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>判定 2.1</strong>：<span class="math inline">\(L(K_4)\)</span> 与八面体 <span class="math inline">\(K_{2,2,2}\)</span> 同构；三个完美匹配就是八面体的三个部。</li>
+<li><strong>定理 3.1</strong>：<span class="math inline">\(A_L=B^\top B-2I\)</span>，<span class="math inline">\(\operatorname{spec}A_L=\{4,0,0,0,-2,-2\}\)</span>。</li>
+<li><strong>定理 4.1</strong>：<span class="math inline">\(K_4\)</span> 的完美匹配与八面体的对径对一一对应，均为 <span class="math inline">\(3\)</span> 个。</li>
+<li><strong>定理 5.1</strong>：八面体的补图是 <span class="math inline">\(3K_2\)</span>，其三条边正是三个对径对。</li>
+</ol>
+<p><strong>边界</strong>：这是结构层的同构与谱等式；物理候选（边态/二聚体/纠缠谱）按 Zb075 的档位标注，不冒充观测结论。</p>
+<hr />
+<h2 id="定义">§1 定义</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（线图）.</strong> 对简单图 <span class="math inline">\(G=(V,E)\)</span>，线图 <span class="math inline">\(L(G)\)</span> 以 <span class="math inline">\(E\)</span> 为顶点；两条边在 <span class="math inline">\(L(G)\)</span> 中相邻当且仅当它们在 <span class="math inline">\(G\)</span> 中共用一个顶点。</p>
+</blockquote>
+<blockquote>
+<p id="def-1-2"><strong>定义 1.2（<span class="math inline">\(K_4\)</span> 与八面体）.</strong> <span class="math inline">\(K_4\)</span> 是 <span class="math inline">\(4\)</span> 个顶点的完全图，<span class="math inline">\(6\)</span> 条边、<span class="math inline">\(3\)</span>-正则。八面体是 <span class="math inline">\(K_{2,2,2}\)</span>：<span class="math inline">\(6\)</span> 个顶点分成三对，不同对的顶点相邻、同对不同邻；它 <span class="math inline">\(4\)</span>-正则、<span class="math inline">\(12\)</span> 条边。</p>
+</blockquote>
+<p><span class="math inline">\(K_4\)</span> 的边记为 <span class="math display">\[
+E(K_4)=\{01,02,03,12,13,23\}.
+\tag{1.1}
+\]</span></p>
+<hr />
+<h2 id="同构">§2 同构</h2>
+<blockquote>
+<p><strong>判定 2.1（<span class="math inline">\(L(K_4)\cong\)</span> 八面体）.</strong> <span class="math inline">\(K_4\)</span> 的线图是八面体 <span class="math inline">\(K_{2,2,2}\)</span>。</p>
+</blockquote>
+<p><em>论证.</em> <span class="math inline">\(L(K_4)\)</span> 有 <span class="math inline">\(6\)</span> 个顶点（<span class="math inline">\(K_4\)</span> 的边）和 <span class="math inline">\(12\)</span> 条边（<span class="math inline">\(K_4\)</span> 的相邻边对）。每个 <span class="math inline">\(L(K_4)\)</span> 顶点对应 <span class="math inline">\(K_4\)</span> 的一条边；该边两端各还有 <span class="math inline">\(2\)</span> 条其他边，共 <span class="math inline">\(4\)</span> 条相邻边，故 <span class="math inline">\(L(K_4)\)</span> 是 <span class="math inline">\(4\)</span>-正则。下面给出显式同构：</p>
+<p>把 <span class="math inline">\(K_4\)</span> 的 <span class="math inline">\(6\)</span> 条边按三个完美匹配分成三对： <span class="math display">\[
+M_1=\{01,23\},\qquad M_2=\{02,13\},\qquad M_3=\{03,12\}.
+\tag{2.1}
+\]</span> 同一 <span class="math inline">\(M_i\)</span> 的两条边在 <span class="math inline">\(K_4\)</span> 中不共用顶点，故在 <span class="math inline">\(L(K_4)\)</span> 中不相邻；不同 <span class="math inline">\(M_i,M_j\)</span> 的任意两条边在 <span class="math inline">\(K_4\)</span> 中恰共用一个顶点，故在 <span class="math inline">\(L(K_4)\)</span> 中相邻。于是 <span class="math inline">\(L(K_4)\)</span> 正是以 <span class="math inline">\(M_1,M_2,M_3\)</span> 为三部的 <span class="math inline">\(K_{2,2,2}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 三个完美匹配就是八面体的三个“部”；每一部是一对对径顶点。这把 Zb048 的三个完美匹配与 Zb069 §8 的三条对径轴直接对齐。</p>
+<hr />
+<h2 id="线图谱">§3 线图谱</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（<span class="math inline">\(L(K_4)\)</span> 的谱）.</strong> 取 <span class="math inline">\(K_4\)</span> 的无向关联矩阵 <span class="math inline">\(B\)</span>（<span class="math inline">\(4\times6\)</span>，每边两端取 <span class="math inline">\(1\)</span>）。则 <span class="math display">\[
+A_L=B^\top B-2I,\qquad
+\operatorname{spec}A_L=\{4,0,0,0,-2,-2\}.
+\tag{3.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(B^\top B\)</span> 的对角元为 <span class="math inline">\(2\)</span>、非对角元为 <span class="math inline">\(1\)</span>（相邻边）或 <span class="math inline">\(0\)</span>（不相邻边），故 <span class="math inline">\(A_L=B^\top B-2I\)</span>（Zb076 定理 1.3）。<span class="math inline">\(K_4\)</span> 的邻接谱是 <span class="math inline">\(\{3,-1,-1,-1\}\)</span>，符号 Laplacian <span class="math inline">\(Q=BB^\top=3I+A\)</span> 的谱是 <span class="math inline">\(\{6,2,2,2\}\)</span>。<span class="math inline">\(B^\top B\)</span> 与 <span class="math inline">\(BB^\top\)</span> 的非零谱相同，<span class="math inline">\(B^\top B\)</span> 是 <span class="math inline">\(6\times6\)</span>、秩 <span class="math inline">\(4\)</span>，故其谱为 <span class="math inline">\(\{6,2,2,2,0,0\}\)</span>；减去 <span class="math inline">\(2I\)</span> 得 <span class="math display">\[
+\{4,0,0,0,-2,-2\}.
+\]</span> <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 八面体的谱是 <span class="math inline">\(\{4,0,0,0,-2,-2\}\)</span>；<span class="math inline">\(K_4\)</span> 的线图谱与它逐项相同，这是判定 2.1 的谱证据。除以 <span class="math inline">\(4\)</span> 后就是 Zb069 §8 的 <span class="math inline">\(\{1,0,0,0,-\tfrac12,-\tfrac12\}\)</span>。</p>
+<hr />
+<h2 id="完美匹配与对径对">§4 完美匹配与对径对</h2>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（匹配 ↔︎ 对径对）.</strong> <span class="math inline">\(K_4\)</span> 的完美匹配与八面体的对径对一一对应，二者都恰有 <span class="math inline">\(3\)</span> 个。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(K_4\)</span> 的完美匹配是把 <span class="math inline">\(4\)</span> 个顶点分成两个不相交边对的分法；这样的分法有 <span class="math inline">\(3\)</span> 个，正是 (2.1) 的 <span class="math inline">\(M_1,M_2,M_3\)</span>。每个 <span class="math inline">\(M_i\)</span> 的两条边在 <span class="math inline">\(L(K_4)\)</span> 中不相邻；在八面体 <span class="math inline">\(K_{2,2,2}\)</span> 中，同部的两个顶点恰是一对对径顶点。由判定 2.1 的三部结构，<span class="math inline">\(M_i\)</span> 就是一条对径对。共有 <span class="math inline">\(3\)</span> 个。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> “完美匹配”是 <span class="math inline">\(K_4\)</span> 的边集上的对象；“对径对”是八面体的顶点集上的对象。线图把前者变成后者。</p>
+<hr />
+<h2 id="补图3k_2">§5 补图：<span class="math inline">\(3K_2\)</span></h2>
+<blockquote>
+<p id="thm-5-1"><strong>定理 5.1（八面体的补图）.</strong> <span class="math inline">\(\overline{K_{2,2,2}}=3K_2\)</span>；它的三条边正是三个对径对。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(K_{2,2,2}\)</span> 的边连接不同部；补图的边连接同一部。每一部有 <span class="math inline">\(2\)</span> 个顶点，故补图在每部内是一条边，三部共 <span class="math inline">\(3\)</span> 条互不相邻的边，即 <span class="math inline">\(3K_2\)</span>。这三条边就是三个对径对。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（与 Zb075 C01 的接线）.</strong> Zb075 的补图共扼给出 <span class="math inline">\(\operatorname{spec}C(A)=\{n-1-k\}\cup\{-1-\lambda\}\)</span>。这里 <span class="math inline">\(n=6,k=4\)</span>，八面体谱 <span class="math inline">\(\{4,0,0,0,-2,-2\}\)</span> 在补图下变成 <span class="math inline">\(\{1,1,1,-1,-1,-1\}\)</span>，正是 <span class="math inline">\(3K_2\)</span> 的谱。链 <span class="math display">\[
+K_4\ \xrightarrow{\text{线图}}\ K_{2,2,2}\ \xrightarrow{\text{补图}}\ 3K_2
+\tag{5.1}
+\]</span> 把“<span class="math inline">\(K_4\)</span> 的边结构”换成“三对解耦的顶点对”；谱按线图谱公式与补图仿射公式两步传输。</p>
+<hr />
+<h2 id="物理读法">§6 物理读法</h2>
+<ul>
+<li><strong>边态/二聚体</strong>：线图的顶点是 <span class="math inline">\(K_4\)</span> 的边，线图的边是“相邻边”。<span class="math inline">\(K_4\)</span> 上的二聚体覆盖（完美匹配）有 <span class="math inline">\(3\)</span> 个；线图把它们变成八面体的三个对径对。这是“边 ↔︎ 顶点”的对偶。</li>
+<li><strong>纠缠谱</strong>：若把 <span class="math inline">\(K_4\)</span> 的边当作子系统，线图谱控制边自由度的涨落；<span class="math inline">\(\{4,0,0,0,-2,-2\}\)</span> 的零模与负模给出边态的软方向。</li>
+<li><strong>与 Zb069 §8 的接线</strong>：八面体的 <span class="math inline">\(3\)</span> 条对径轴对应三个扇区；Zb048 的三个完美匹配与它们一一对应。故“<span class="math inline">\(K_4\)</span> 的三个完美匹配”与“三个扇区”是同一结构的两种读法。</li>
+</ul>
+<p><strong>档位.</strong> 同构、谱、匹配计数是导出；“边态/二聚体/纠缠谱”是结构候选（物理读数尚需具体模型）。</p>
+<hr />
+<h2 id="机器检查">§7 机器检查</h2>
+<p><strong>脚本与数据.</strong> <code>ZeroGPU/src/zb078_k4_line_graph.py</code>；结果 <code>ZeroGPU/results/zb078_k4_line_graph.json</code>。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">读数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_4\)</span> 谱</td>
+<td style="text-align: left;"><span class="math inline">\(\{3,-1,-1,-1\}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(Q(K_4)\)</span> 谱</td>
+<td style="text-align: left;"><span class="math inline">\(\{6,2,2,2\}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">线图谱</td>
+<td style="text-align: left;"><span class="math inline">\(\{4,0,0,0,-2,-2\}\)</span>；脚本由共享顶点重新构造线图邻接，并与 <span class="math inline">\(B^\top B-2I\)</span> 比较</td>
+</tr>
+<tr>
+<td style="text-align: left;">线图 ≅ 八面体</td>
+<td style="text-align: left;">true（显式置换 <span class="math inline">\([0,5,1,4,2,3]\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">八面体谱</td>
+<td style="text-align: left;"><span class="math inline">\(\{4,0,0,0,-2,-2\}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">完美匹配</td>
+<td style="text-align: left;"><span class="math inline">\(3\)</span> 个：<span class="math inline">\(\{01,23\},\{02,13\},\{03,12\}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">对径对</td>
+<td style="text-align: left;"><span class="math inline">\(3\)</span> 对：<span class="math inline">\((0,5),(1,4),(2,3)\)</span>（线图编号）</td>
+</tr>
+<tr>
+<td style="text-align: left;">补图</td>
+<td style="text-align: left;"><span class="math inline">\(3K_2\)</span>，谱 <span class="math inline">\(\{1,1,1,-1,-1,-1\}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Lean.</strong> <code>ZeroLean/Zero/Zb078_LineGraph.lean</code> 核验线图邻接恒等式：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">定理</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>zb078_line_adj</code></td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{LineAdj}(K_4)=\mathrm{Inc}(K_4)^\top\mathrm{Inc}(K_4)-2I\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><code>zb078_line_adj</code> 的 <code>#print axioms</code> 只含 <code>propext, Classical.choice, Quot.sound</code>（无 <code>sorryAx</code>）。</p>
+<p><strong>边界.</strong> 线图邻接恒等式已 Lean（<code>zb078_line_adj</code>）；置换同构 <span class="math inline">\(L(K_4)\cong K_{2,2,2}\)</span> 与谱由脚本核验，置换同构的 Lean 化列入下一批。</p>
+<hr />
+<h2 id="边界与记账">§8 边界与记账</h2>
+<p><strong>输入分类.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_4\)</span> 与八面体的图结构</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb001、Zb069 §8</td>
+</tr>
+<tr>
+<td style="text-align: left;">线图构造</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">图论</td>
+</tr>
+<tr>
+<td style="text-align: left;">完美匹配</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb048</td>
+</tr>
+<tr>
+<td style="text-align: left;">“边态/二聚体/纠缠谱”的物理读数</td>
+<td style="text-align: left;">结构候选</td>
+<td style="text-align: left;">尚未接具体模型</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> 本篇全部为无量纲组合量（谱、计数、同构）；不引入新的有量纲常数。</p>
+<p><strong>边界.</strong> 判定 2.1 是图同构；定理 3.1 是谱等式；定理 4.1 是计数对应；定理 5.1 是补图。四者都不依赖物理观测。物理读法只到“结构候选”，不外推。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">判定 2.1</td>
+<td style="text-align: left;"><span class="math inline">\(L(K_4)\cong K_{2,2,2}\)</span>，三部 = 三个完美匹配</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.1</td>
+<td style="text-align: left;"><span class="math inline">\(A_L=B^\top B-2I\)</span>；谱 <span class="math inline">\(\{4,0,0,0,-2,-2\}\)</span></td>
+<td style="text-align: left;">导出＋数值＋Lean</td>
+<td style="text-align: left;">§3、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.1</td>
+<td style="text-align: left;">完美匹配 ↔︎ 对径对，均为 <span class="math inline">\(3\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§4、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 5.1</td>
+<td style="text-align: left;"><span class="math inline">\(\overline{K_{2,2,2}}=3K_2\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§5、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">与 Zb075 C01 的补图谱公式接线</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">物理读法（边态/二聚体/纠缠谱）</td>
+<td style="text-align: left;">结构候选</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">§8</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;">§8</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb078,
+  title  = {K4 的线图 = 八面体：线图谱、完美匹配与对径轴},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb078},
+  url    = {https://sdoygb.github.io/Zero/Zb078/}
+}</pre></div><div class="nav"><a href="../Zb077/">← Zb077</a><a href="../Zb079/">Zb079 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

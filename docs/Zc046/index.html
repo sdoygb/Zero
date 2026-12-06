@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc046 · 极化率、溶剂化与三维能带：从振子强度到介电响应与 Bloch 谱</title>
+<meta name="description" content="极化率、溶剂化与三维能带：从振子强度到介电响应与 Bloch 谱">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc046 · 极化率、溶剂化与三维能带：从振子强度到介电响应与 Bloch 谱</h1><hr />
+<h2 id="结论五条">§0 结论（五条）</h2>
+<ol type="1">
+<li><strong>极化率的振子强度形式</strong>：<span class="math inline">\(\alpha=\sum_f \frac{f_{if}}{(\Delta E_{fi})^2}\)</span>（原子单位；<span class="math inline">\(f\)</span> 是 Zc039 定义 4.1 的三方向求和）。氢 <span class="math inline">\(1s\to np\)</span> 的离散求和（<span class="math inline">\(n\le400\)</span>）给 <span class="math inline">\(3.663\)</span>，连续谱补 <span class="math inline">\(0.837\)</span>，总 <span class="math inline">\(4.5\)</span>（对照 <span class="math inline">\(\frac92a_0^3\)</span>）——<strong>同 TRK 的边界：离散不够</strong>。</li>
+<li><strong>Born 溶剂化</strong>：<span class="math inline">\(\Delta G=-\frac{q^2}{2a}\bigl(1-\frac1\varepsilon\bigr)\)</span>（命题 2.1）；水（<span class="math inline">\(\varepsilon=78.4\)</span>）、<span class="math inline">\(q=1\)</span>、<span class="math inline">\(a=2\)</span> Å 给 <span class="math inline">\(-3.554\)</span> eV；<span class="math inline">\(a=3\)</span> Å 给 <span class="math inline">\(-2.369\)</span> eV。</li>
+<li><strong>Onsager 溶剂化</strong>：<span class="math inline">\(\Delta G=-\frac{\mu^2}{a^3}\frac{\varepsilon-1}{2\varepsilon+1}\)</span>（命题 2.2）；水、<span class="math inline">\(\mu=1.85\)</span> D、<span class="math inline">\(a=1.5\)</span> Å 给 <span class="math inline">\(-0.310\)</span> eV；<span class="math inline">\(a=2\)</span> Å 给 <span class="math inline">\(-0.131\)</span> eV。</li>
+<li><strong>三维能带</strong>：周期立方格的 Bloch 谱 <span class="math inline">\(\lambda(\mathbf k)=4\sum_{i=1}^3\sin^2(k_i/2)\)</span>（命题 3.1，Zb006 的行模直积）；<span class="math inline">\(\lambda\in[0,12]\)</span>、带宽 <span class="math inline">\(12t\)</span>（命题 3.2）；DOS 在 <span class="math inline">\(\lambda=4\)</span> 附近有峰（表 3）。</li>
+<li><strong>大分子极化率</strong>：两能级模型 <span class="math inline">\(\alpha=2d^2/\Delta E\)</span>，<span class="math inline">\(d^2\propto N\)</span>、<span class="math inline">\(\Delta E\propto1/N\)</span> 给 <span class="math inline">\(\alpha\propto N^2\)</span>（命题 4.1；数值 <span class="math inline">\(K=4\to32\)</span> 给 <span class="math inline">\(6.37\to336\)</span>）；<strong>真实共轭链的 <span class="math inline">\(\alpha\propto N\)</span> 是饱和后的标度</strong>，属边界。</li>
+</ol>
+<hr />
+<h2 id="极化率振子强度的求和">§1 极化率：振子强度的求和</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（静态极化率）.</strong> 原子/分子在弱电场 <span class="math inline">\(\mathbf E\)</span> 中的二阶能量 <span class="math display">\[\Delta E=-\frac{\alpha}{2}E^2,\qquad
+\alpha=2\sum_{f\ne i}\frac{|\langle f|z|i\rangle|^2}{E_f-E_i}\]</span> （各向同性时任一方向同值；原子单位 <span class="math inline">\(e=1\)</span>）。</p>
+</blockquote>
+<blockquote>
+<p id="prop-1-1"><strong>命题 1.1（振子强度形式）.</strong> 以 Zc039 定义 4.1 的 <span class="math inline">\(f_{if}=\frac23\Delta E_{fi}|\langle f|\mathbf r|i\rangle|^2\)</span>（三方向求和）， <span class="math display">\[\alpha=\sum_{f\ne i}\frac{f_{if}}{(\Delta E_{fi})^2}.\]</span></p>
+</blockquote>
+<p><em>证明.</em> 三方向求和给 <span class="math inline">\(|\langle f|\mathbf r|i\rangle|^2=3|\langle f|z|i\rangle|^2\)</span>；代入定义 4.1：<span class="math inline">\(f=\frac23\Delta E\cdot3|\langle f|z|i\rangle|^2=2\Delta E|\langle f|z|i\rangle|^2\)</span>，故 <span class="math inline">\(|\langle f|z|i\rangle|^2=f/(2\Delta E)\)</span>。代入定义 1.1：<span class="math inline">\(\alpha=2\sum f/(2\Delta E\cdot\Delta E)=\sum f/\Delta E^2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-1-2"><strong>命题 1.2（氢的离散和与连续补）.</strong> 氢 <span class="math inline">\(1s\to np\)</span> 的离散部分 <span class="math display">\[\sum_{n=2}^{400}\frac{f_{1s\to np}}{(\Delta E_n)^2}=3.663,\]</span> 连续谱补 <span class="math inline">\(0.837\)</span>，总 <span class="math inline">\(\alpha=4.5\,a_0^3\)</span>（对照值）。</p>
+</blockquote>
+<p><em>证明.</em> 逐项代入 Zc039 命题 4.2 的 <span class="math inline">\(f\)</span> 与 <span class="math inline">\(\Delta E_n=\frac12(1-n^{-2})\)</span>；连续部分由对照值减离散和给（不是独立积分）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：这条与 Zc039 的 TRK 是同一件事的两面——<strong>离散求和只给一部分</strong>（TRK 给 <span class="math inline">\(0.565\)</span>、<span class="math inline">\(\alpha\)</span> 给 <span class="math inline">\(3.663/4.5\)</span>）；把”求和 = 总量”当恒等式会漏掉连续谱。<span class="math inline">\(1/\Delta E^2\)</span> 的权重使低 <span class="math inline">\(n\)</span> 主导（<span class="math inline">\(n=2\)</span> 一项 <span class="math inline">\(2.96\)</span>，占 <span class="math inline">\(66\%\)</span>）。</p>
+<hr />
+<h2 id="溶剂化1r-的介电屏蔽">§2 溶剂化：<span class="math inline">\(1/r\)</span> 的介电屏蔽</h2>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（连续介电模型）.</strong> 溶质在半径 <span class="math inline">\(a\)</span> 的空腔内，外部是介电常数 <span class="math inline">\(\varepsilon\)</span> 的连续介质；库仑势在介质中变为 <span class="math inline">\(q/(\varepsilon r)\)</span>（外场屏蔽）。</p>
+</blockquote>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（Born 溶剂化）.</strong> 电荷 <span class="math inline">\(q\)</span>、空腔半径 <span class="math inline">\(a\)</span>： <span class="math display">\[\Delta G_{\rm Born}=-\frac{q^2}{2a}\Bigl(1-\frac1\varepsilon\Bigr).\]</span></p>
+</blockquote>
+<p><em>证明.</em> 把电荷从真空移到介质：自能差 <span class="math inline">\(\frac{q^2}{2a}-\frac{q^2}{2a\varepsilon}\)</span>（球壳外场的积分，<span class="math inline">\(1/r\)</span> 的库仑能）；取负号即溶剂化自由能。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-2"><strong>命题 2.2（Onsager 溶剂化）.</strong> 偶极 <span class="math inline">\(\mu\)</span>、空腔半径 <span class="math inline">\(a\)</span>： <span class="math display">\[\Delta G_{\rm Onsager}=-\frac{\mu^2}{a^3}\frac{\varepsilon-1}{2\varepsilon+1}.\]</span></p>
+</blockquote>
+<p><em>证明.</em> 偶极在空腔中产生反应场 <span class="math inline">\(E_R=\frac{2(\varepsilon-1)}{2\varepsilon+1}\frac{\mu}{a^3}\)</span>；能量 <span class="math inline">\(-\frac12\mu E_R\)</span>，代入即得。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>表 1 · 溶剂化数值（脚本 <code>solvation</code>，水 <span class="math inline">\(\varepsilon=78.4\)</span>）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">模型</th>
+<th style="text-align: left;">参数</th>
+<th style="text-align: right;"><span class="math inline">\(\Delta G\)</span>（eV）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Born</td>
+<td style="text-align: left;"><span class="math inline">\(q=1\)</span>、<span class="math inline">\(a=2\)</span> Å</td>
+<td style="text-align: right;"><span class="math inline">\(-3.554\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Born</td>
+<td style="text-align: left;"><span class="math inline">\(q=1\)</span>、<span class="math inline">\(a=3\)</span> Å</td>
+<td style="text-align: right;"><span class="math inline">\(-2.369\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Onsager</td>
+<td style="text-align: left;"><span class="math inline">\(\mu=1.85\)</span> D、<span class="math inline">\(a=1.5\)</span> Å</td>
+<td style="text-align: right;"><span class="math inline">\(-0.310\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Onsager</td>
+<td style="text-align: left;"><span class="math inline">\(\mu=1.85\)</span> D、<span class="math inline">\(a=2\)</span> Å</td>
+<td style="text-align: right;"><span class="math inline">\(-0.131\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：Born 的 <span class="math inline">\(1/a\)</span> 标度与 Onsager 的 <span class="math inline">\(1/a^3\)</span> 标度是两条不同的”尺寸杠杆”；<span class="math inline">\(\varepsilon\)</span> 与 <span class="math inline">\(a\)</span> 都是 C（连续介电模型本身是 I）。真实溶剂化要 <span class="math inline">\(\varepsilon(\omega)\)</span> 与氢键（Zc042 的边界），本篇只给连续介电端。</p>
+<hr />
+<h2 id="三维能带行模的直积">§3 三维能带：行模的直积</h2>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（立方格的 Bloch 谱）.</strong> 周期立方格（每方向 <span class="math inline">\(n\)</span> 格、格距 <span class="math inline">\(a\)</span>）上的 Laplacian 本征值 <span class="math display">\[\lambda(\mathbf k)=4\sum_{i=1}^{3}\sin^2\frac{k_i}{2},\qquad k_i=\frac{2\pi m_i}{n};\]</span> 紧束能带 <span class="math inline">\(E(\mathbf k)=\varepsilon_v-2t\,\lambda(\mathbf k)\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> Zb005 定理 1.2 给一维 Bloch 模 <span class="math inline">\(\varphi_j=e^{ikj}\)</span>、<span class="math inline">\(\lambda(k)=4\sin^2(k/2)\)</span>；Zb006 的行模给二维方格 <span class="math inline">\(\lambda(q_x,q_y)=4\sin^2(q_x/2)+4\sin^2(q_y/2)\)</span>；三维是三个方向的直积（同一构造），故求和到 <span class="math inline">\(i=1,2,3\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（带边与带宽）.</strong> <span class="math inline">\(\lambda_{\min}=0\)</span>（<span class="math inline">\(\mathbf k=0\)</span>）、<span class="math inline">\(\lambda_{\max}=12\)</span>（<span class="math inline">\(\mathbf k=(\pi,\pi,\pi)\)</span>）；带宽 <span class="math inline">\(=12t\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 每个 <span class="math inline">\(\sin^2\le1\)</span>，三个方向求和 <span class="math inline">\(\le12\)</span>；<span class="math inline">\(\mathbf k=0\)</span> 给 <span class="math inline">\(0\)</span>、<span class="math inline">\(\mathbf k=(\pi,\pi,\pi)\)</span> 给 <span class="math inline">\(12\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>表 2 · 立方格 DOS（脚本 <code>cubic</code>，<span class="math inline">\(48^3\)</span> 网格，12 箱）</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(\lambda\)</span> 区间</th>
+<th style="text-align: right;"><span class="math inline">\([0,1)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\([1,2)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\([2,3)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\([3,4)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\([4,5)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\([5,6)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\([6,7)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\([7,8)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\([8,9)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\([9,10)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\([10,11)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\([11,12]\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">计数</td>
+<td style="text-align: right;"><span class="math inline">\(1962\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4276\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6735\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10362\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16216\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(15865\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(15746\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16110\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10359\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6727\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4272\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1962\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：DOS 在 <span class="math inline">\(\lambda\approx4\)</span>–<span class="math inline">\(7\)</span> 最密（三维立方格的 van Hove 平台/峰），两端是对称的（谱关于 <span class="math inline">\(\lambda=6\)</span> 对称）。这张谱是 Zc035 的 <span class="math inline">\(T_c\)</span> 计算用的”舞台谱”的三维形式——<strong>同一谱既给声子也给电子，区别只在 <span class="math inline">\(t\)</span> 与填充</strong>。</p>
+<hr />
+<h2 id="大分子极化率链的标度">§4 大分子极化率：链的标度</h2>
+<blockquote>
+<p id="prop-4-1"><strong>命题 4.1（两能级链的 <span class="math inline">\(\alpha\)</span> 标度）.</strong> 共轭链长 <span class="math inline">\(N\)</span>：跃迁偶极平方 <span class="math inline">\(d^2\propto N\)</span>、HOMO–LUMO 隙 <span class="math inline">\(\Delta E\propto1/N\)</span>（Zc043 命题 2.1 的 <span class="math inline">\(1/n\)</span> 隙），则 <span class="math display">\[\alpha=\frac{2d^2}{\Delta E}\propto N^2 .\]</span></p>
+</blockquote>
+<p><em>证明.</em> 两能级模型的定义 1.1 取一项；代入两条标度即得。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>表 3 · 链的 <span class="math inline">\(\alpha\)</span>（脚本 <code>chain_alpha_scaling</code>，相对单位）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(4\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(8\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(16\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(32\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\alpha\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6.37\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(22.9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(86.6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(336\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：<span class="math inline">\(\alpha\)</span> 按 <span class="math inline">\(N^2\)</span> 增长（<span class="math inline">\(4\to32\)</span> 给 <span class="math inline">\(52.8\)</span> 倍，<span class="math inline">\(32^2/4^2=64\)</span> 的同一量级）。<strong>真实共轭聚合物的线性极化率按 <span class="math inline">\(N\)</span> 增长</strong>——差别在”<span class="math inline">\(d^2\propto N\)</span> 只在短链成立，长链的跃迁偶极饱和”；这条写成边界，不当定量预言。</p>
+<hr />
+<h2 id="记账ci">§5 记账（C／I）</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(1/r\)</span>、Bloch 行模</td>
+<td style="text-align: left;"><strong>I</strong></td>
+<td style="text-align: left;">Zb042、Zb005／Zb006</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\varepsilon\)</span>、<span class="math inline">\(a\)</span></td>
+<td style="text-align: left;"><strong>C</strong></td>
+<td style="text-align: left;">连续介电模型</td>
+</tr>
+<tr>
+<td style="text-align: left;">极化率的振子强度形式</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">命题 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">氢的离散和／连续补</td>
+<td style="text-align: left;"><strong>导出＋对照</strong></td>
+<td style="text-align: left;">命题 1.2；连续部分是差值</td>
+</tr>
+<tr>
+<td style="text-align: left;">Born／Onsager</td>
+<td style="text-align: left;"><strong>定理（给定 <span class="math inline">\(\varepsilon,a\)</span>）</strong></td>
+<td style="text-align: left;">命题 2.1–2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">三维 Bloch 谱</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">命题 3.1（行模直积）</td>
+</tr>
+<tr>
+<td style="text-align: left;">带边／带宽</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">命题 3.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">链的 <span class="math inline">\(\alpha\propto N^2\)</span></td>
+<td style="text-align: left;"><strong>定理（两能级）／边界</strong></td>
+<td style="text-align: left;">命题 4.1；饱和后是 <span class="math inline">\(N\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(t,\varepsilon_v\)</span></td>
+<td style="text-align: left;"><strong>C／I</strong></td>
+<td style="text-align: left;">紧束参数</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<ol type="1">
+<li><strong>极化率的离散和不是总量</strong>：氢离散 <span class="math inline">\(3.663\)</span> vs <span class="math inline">\(4.5\)</span>；连续谱补 <span class="math inline">\(0.837\)</span> 是差值，不是独立积分（同 Zc039 的 TRK 边界）。</li>
+<li><strong>溶剂化是连续介电</strong>：<span class="math inline">\(\varepsilon\)</span> 与 <span class="math inline">\(a\)</span> 是 C；氢键/溶剂结构/<span class="math inline">\(\varepsilon(\omega)\)</span> 不在（Zc042 的边界）。</li>
+<li><strong>三维能带是”舞台谱”</strong>：<span class="math inline">\(t\)</span> 与 <span class="math inline">\(\varepsilon_v\)</span> 是 C；真实晶体的结构相（Zb072 §11）仍是输入。</li>
+<li><strong>链的 <span class="math inline">\(\alpha\)</span> 标度只到 <span class="math inline">\(N^2\)</span></strong>：长链的饱和与激子效应不在；真实 <span class="math inline">\(\alpha\propto N\)</span> 是边界。</li>
+<li><strong>没有多体/激子</strong>：DOS 是单粒子谱；相互作用（Zc041 的多参考）不在。</li>
+</ol>
+<hr />
+<h2 id="复跑">§7 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero261114</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/polarization_band.py</span></code></pre></div>
+<p><strong>核对数</strong>（<code>data/polarization_band.json</code>）：</p>
+<ul>
+<li>极化率：离散和 <span class="math inline">\(3.663\)</span>（<span class="math inline">\(n\le400\)</span>）、连续补 <span class="math inline">\(0.837\)</span>、总 <span class="math inline">\(4.5\)</span>。</li>
+<li>Born：<span class="math inline">\(q=1,a=2\)</span> Å 给 <span class="math inline">\(-3.554\)</span> eV；<span class="math inline">\(a=3\)</span> Å 给 <span class="math inline">\(-2.369\)</span>。</li>
+<li>Onsager：<span class="math inline">\(\mu=1.85\)</span> D、<span class="math inline">\(a=1.5\)</span> Å 给 <span class="math inline">\(-0.310\)</span> eV；<span class="math inline">\(a=2\)</span> Å 给 <span class="math inline">\(-0.131\)</span>。</li>
+<li>立方格：<span class="math inline">\(\lambda_{\min}=0\)</span>、<span class="math inline">\(\lambda_{\max}=12\)</span>、DOS 峰在 <span class="math inline">\(\lambda\approx4\)</span>–<span class="math inline">\(7\)</span>。</li>
+<li>链：<span class="math inline">\(N=4\to32\)</span> 的 <span class="math inline">\(\alpha\)</span> <span class="math inline">\(6.37\to336\)</span>（<span class="math inline">\(\propto N^2\)</span>）。</li>
+</ul>
+<p><strong>一句话</strong>：<strong>极化率是振子强度的 <span class="math inline">\(1/\Delta E^2\)</span> 求和（离散不够，连续补剩余）；溶剂化是 <span class="math inline">\(1/r\)</span> 的介电屏蔽（Born 的 <span class="math inline">\(1/a\)</span>、Onsager 的 <span class="math inline">\(1/a^3\)</span>）；三维能带是行模的直积（<span class="math inline">\(\lambda=4\sum\sin^2(k_i/2)\)</span>，带宽 <span class="math inline">\(12t\)</span>）；链的 <span class="math inline">\(\alpha\)</span> 按 <span class="math inline">\(N^2\)</span> 标度（饱和后降为 <span class="math inline">\(N\)</span>）。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc046,
+  title  = {极化率、溶剂化与三维能带：从振子强度到介电响应与 Bloch 谱},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc046},
+  url    = {https://sdoygb.github.io/Zero/Zc046/}
+}</pre></div><div class="nav"><a href="../Zc045/">← Zc045</a><a href="../Zc047/">Zc047 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

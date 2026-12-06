@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zd029 · 界面增强超导的完整链：从界面键到 Ag/GO 的可测方案</title>
+<meta name="description" content="界面增强超导的完整链：从界面键到 Ag/GO 的可测方案">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zd029 · 界面增强超导的完整链：从界面键到 Ag/GO 的可测方案</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（设计篇）</td></tr><tr><th>前置</th><td>Zd031（$\lambda$ 的收敛定义：相对位移与每原胞归一）、Zd030（化学键的 Zero 骨架：键级→键深→力常数→界面模）、Zd013（界面局域模）、Zd018（slab）、Zd020（形变势）、Zd021（通道分解）、Zd023（全谱 $T_c$）、Zd024（$D_I$ 从结构来）、Zd025（候选排序）、Zd026（$N_B$）、Zd027（界面配对的宇称）、Zd028（超晶格几何）、Zb005（舞台谱）、Zb037（库珀对能隙）、Zb072 §11（$T_c$ 与 Allen–Dynes）、Zb073（配对通道）</td></tr><tr><th>关联脚本</th><td><details><summary>7 项</summary><div>`src/interface_di.py`、`src/interface_scan.py`、`src/dband_dos.py`、`src/electroplate_tc.py`、`src/tc_error_budget.py`、`src/verify_chain_ag.py`、`src/interface_lambda.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>6 项</summary><div>`data/interface_di.json`、`data/interface_scan.json`、`data/dband_dos.json`、`data/electroplate_tc.json`、`data/tc_error_budget.json`、`data/interface_lambda.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-23</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>界面增强超导的链条到本篇收成一条可算、可测的线：</p>
+<p><span class="math display">\[
+\text{界面键}\ (R_0,\kappa,t_0)\ \Rightarrow\ D_I=n_It_I\ \Rightarrow\ N_B\ \Rightarrow\
+\lambda=KN_BD_I^2\ \Rightarrow\ \omega_I\ \Rightarrow\ T_c^{\rm AD},\ T_c^{\rm full}.
+\tag{0.1}
+\]</span></p>
+<p><strong>五条结论</strong>：</p>
+<ol type="1">
+<li><strong><span class="math inline">\(D_I\)</span> 从结构来</strong>（Zd024 的链）：C–Ag 的 <span class="math inline">\(n_I=5.03\)</span>、<span class="math inline">\(t_I=1.72\ \mathrm{eV}\)</span> ⟹ <span class="math inline">\(D_I=8.67\ \mathrm{eV}\)</span>；五个 C–M 键给 <span class="math inline">\(8.9\)</span>–<span class="math inline">\(12.1\ \mathrm{eV}\)</span>。</li>
+<li><strong><span class="math inline">\(N_B\)</span> 由填充定</strong>（Zd026）：<span class="math inline">\(d\)</span> 带未满的（Ni/Co/Pt/W/Mo）<span class="math inline">\(N_B=1.3\)</span>–<span class="math inline">\(5.1\ \mathrm{eV^{-1}}\)</span>；<span class="math inline">\(d^{10}\)</span> 满带的（Cu/Ag/Au/Pd）只有 <span class="math inline">\(s\)</span> 带的下限 <span class="math inline">\(N_B=1.5/(2E_F)\)</span>。</li>
+<li><strong><span class="math inline">\(\lambda\)</span> 的每原胞定义</strong>（Zd031）：耦合算符取两侧原子的相对位移、归一取每原胞，slab 给 <span class="math inline">\(\lambda/{\rm 胞}=0.6420\)</span>（C–W）、<span class="math inline">\(K=8.18\times10^{-3}\ \mathrm{eV^{-1}}\)</span>；Ag/GO 的单模 <span class="math inline">\(\lambda_1=0.0600\)</span>，故 <span class="math inline">\(\lambda=0.0600M_{\rm eff}\)</span>（§5）。</li>
+<li><strong>界面模是”键的伸缩”，不是石墨烯 <span class="math inline">\(G\)</span> 模</strong>：由 Zd030 的链（键级→键深→力常数）C–Ag 给 <span class="math inline">\(\omega_I=2151\)</span>–<span class="math inline">\(2351\ \mathrm K\)</span>；石墨烯 <span class="math inline">\(G\)</span> 模（<span class="math inline">\(2273\ \mathrm K\)</span>）是面内 C–C 振动，不调制 Ag–C 键长。</li>
+<li><strong>能给的数</strong>：<span class="math inline">\(D_I=8.67\ \mathrm{eV}\)</span>、<span class="math inline">\(E_F=5.49\ \mathrm{eV}\)</span>、<span class="math inline">\(N_B=0.1366\)</span>、<span class="math inline">\(\omega_I=2151\)</span>–<span class="math inline">\(2351\ \mathrm{K}\)</span>（<span class="math inline">\(p=0.69\)</span>–<span class="math inline">\(0.82\)</span>、<span class="math inline">\(\kappa=1.30\)</span>、<span class="math inline">\(a=2.27\ \mathrm{\AA^{-1}}\)</span>）、<span class="math inline">\(\mu^*=0.096\)</span>（命题 11.13）、<span class="math inline">\(\lambda_1=0.0600\)</span>；<span class="math inline">\(T_c=0\)</span>（<span class="math inline">\(M_{\rm eff}\le3\)</span>）、<span class="math inline">\(8.9\ \mathrm K\)</span>（<span class="math inline">\(6\)</span>）、<span class="math inline">\(65\ \mathrm K\)</span>（<span class="math inline">\(10\)</span>）、<span class="math inline">\(101\ \mathrm K\)</span>（<span class="math inline">\(12\)</span>）、<span class="math inline">\(204\ \mathrm K\)</span>（<span class="math inline">\(18\)</span>）（§5）。</li>
+</ol>
+<p><strong>一条判定</strong>：链上每一环都已分档并核验；<span class="math inline">\(K\)</span> 的收敛定义由 Zd031 式 (0.1) 给出（相对位移＋每原胞归一）。Ag/GO 的 <span class="math inline">\(T_c\)</span> 由 <span class="math inline">\(M_{\rm eff}\)</span> 定：单层 GO 的 <span class="math inline">\(1\)</span>–<span class="math inline">\(2\)</span> 给 <span class="math inline">\(T_c=0\)</span>，<span class="math inline">\(M_{\rm eff}\ge11\)</span> 才到液氮（§5、Zd031 §5）。</p>
+<hr />
+<h2 id="链的骨架">§1 链的骨架</h2>
+<p><span class="math display">\[
+\boxed{\begin{aligned}
+&amp;R_0=r_{\rm C}+r_{\rm M},\quad \kappa=\tfrac12(\kappa_{\rm C}+\kappa_{\rm M}),\quad n_I=\kappa R_0-1,\\
+&amp;t_I=\sqrt{t_{\rm C}(R_0)\,t_{\rm M}(R_0)},\quad D_I=n_It_I,\\
+&amp;N_B:\ \text{金属的 }d\text{ 带在 }E_F\text{ 的每自旋态密度（}d^{10}\text{ 取 }s\text{ 带底线）},\\
+&amp;\lambda=K\,N_B\,D_I^2,\quad K=8.18\times10^{-3}\ (\text{每原胞标定, Zd031}),\\
+&amp;\omega_I=\sqrt{\Phi/\mu},\quad \Phi=2D a^2,\quad D=\kappa\cdot2p\lvert\beta\rvert\ (\text{Zd030}),\\
+&amp;T_c:\ \text{Zb072 命题 11.5 式 (11.4) 的 Allen–Dynes 形式，}\mu^*\text{ 由命题 11.13 导出}.
+\end{aligned}}
+\tag{1.1}
+\]</span></p>
+<p><strong>输入分档</strong>：<span class="math inline">\(R_0\)</span>、<span class="math inline">\(\kappa\)</span>、<span class="math inline">\(t_0\)</span>（C）；<span class="math inline">\(\mu^*\)</span>（F，Ag 的 <span class="math inline">\(a\)</span>、<span class="math inline">\(M\)</span>）；<span class="math inline">\(K\)</span> 由 Zd031 的 slab 标定（导出）；<span class="math inline">\(E_F\)</span> 由晶格常数与价电子数导出（源 F）；<span class="math inline">\(N_B\)</span>、<span class="math inline">\(p\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(\omega_I\)</span>、<span class="math inline">\(T_c\)</span> 是导出。</p>
+<p><strong>为什么是这条链</strong>：Zb037 给能隙、Zb072 §11 给 <span class="math inline">\(T_c\)</span> 的形状，但<strong>声子机制的两个量</strong>（<span class="math inline">\(\lambda\)</span>、<span class="math inline">\(\omega_{\log}\)</span>）在材料里没有来路——Zd020–Zd026 补的就是这两个量的结构来源：<span class="math inline">\(\lambda\)</span> 从 <span class="math inline">\(D_I\)</span> 与 <span class="math inline">\(N_B\)</span> 来，<span class="math inline">\(\omega_{\log}\)</span> 从界面键的曲率来。</p>
+<hr />
+<h2 id="界面键的形变势">§2 界面键的形变势</h2>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（<span class="math inline">\(D_I=n_It_I\)</span>）.</strong> 界面的跳跃 <span class="math inline">\(t\)</span> 随键长按 <span class="math inline">\(t=A R^{-1}e^{-\kappa R}\)</span> 变，则形变势 <span class="math display">\[D_I=-\frac{\partial t}{\partial\ln R}=(\kappa R-1)\,t=n_I\,t .
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 对 <span class="math inline">\(\ln R\)</span> 求导：<span class="math inline">\(\partial\ln t/\partial\ln R=-1-\kappa R\)</span>，故 <span class="math inline">\(t=A R^{-1}e^{-\kappa R}\)</span> 的指数为 <span class="math inline">\(n_I=\kappa R-1\)</span>（取 <span class="math inline">\(1/r\)</span> 势的尾部与 <span class="math inline">\(R^{-1}\)</span> 归一，Zb042）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（同核键）</strong>：同一形式复现经验指数——C–C 给 <span class="math inline">\(n=3.73\)</span>（经验 <span class="math inline">\(4\)</span>）、W–W 给 <span class="math inline">\(5.37\)</span>（经验 <span class="math inline">\(5\)</span>）。</p>
+<p><strong>五个 C–M 键</strong>（Zd025 的表）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">键</th>
+<th style="text-align: right;"><span class="math inline">\(R_0\)</span> (Å)</th>
+<th style="text-align: right;"><span class="math inline">\(n_I\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(t_I\)</span> (eV)</th>
+<th style="text-align: right;"><span class="math inline">\(D_I\)</span> (eV)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">C–W</td>
+<td style="text-align: right;"><span class="math inline">\(2.07\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.58\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.93\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.86\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">C–Ta</td>
+<td style="text-align: right;"><span class="math inline">\(2.11\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.63\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.83\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">C–Hf</td>
+<td style="text-align: right;"><span class="math inline">\(2.21\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.86\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.50\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12.14\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">C–Nb</td>
+<td style="text-align: right;"><span class="math inline">\(2.11\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.48\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.17\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.73\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">C–Mo</td>
+<td style="text-align: right;"><span class="math inline">\(2.06\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.40\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.24\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>C–Ag</strong></td>
+<td style="text-align: right;"><span class="math inline">\(2.22\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.03\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.72\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.67\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：<span class="math inline">\(D_I\)</span> 随 <span class="math inline">\(R_0\)</span> 涨（<span class="math inline">\(n_I\)</span> 与 <span class="math inline">\(t_I\)</span> 都随键长涨）。C–Ag 的 <span class="math inline">\(8.67\ \mathrm{eV}\)</span> 与 C–W 的 <span class="math inline">\(8.86\ \mathrm{eV}\)</span> 几乎相同——<span class="math inline">\(D_I\)</span> 不是选金属的主要杠杆。</p>
+<hr />
+<h2 id="n_b-与-lambda">§3 <span class="math inline">\(N_B\)</span> 与 <span class="math inline">\(\lambda\)</span></h2>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（<span class="math inline">\(d^{10}\)</span> 金属的 <span class="math inline">\(N_B\)</span> 底线）.</strong> <span class="math inline">\(d\)</span> 带满的金属，<span class="math inline">\(E_F\)</span> 在 <span class="math inline">\(s\)</span> 带；每原子一个 <span class="math inline">\(s\)</span> 电子的自由电子每自旋态密度 <span class="math display">\[N_B=\frac{3n}{4E_F}=\frac{3}{4E_F}\qquad(n=1).\]</span></p>
+</blockquote>
+<p><em>证明.</em> 自由电子总态密度 <span class="math inline">\(D(E)=\frac{3n}{2E_F}\sqrt{E/E_F}\)</span>；在 <span class="math inline">\(E_F\)</span> 处 <span class="math inline">\(D=3n/(2E_F)\)</span>，每自旋为其半。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验</strong>：<span class="math inline">\(E_F\)</span> 由 Ag 的晶格常数（<span class="math inline">\(4.09\ \mathrm{\AA}\)</span>）与价电子数（<span class="math inline">\(Z_v=1\)</span>）导出——<span class="math inline">\(n=4/a^3=5.846\times10^{28}\ \mathrm{m^{-3}}\)</span>、<span class="math inline">\(E_F=5.49\ \mathrm{eV}\)</span> ⟹ <span class="math inline">\(N_B=0.1366\ \mathrm{eV^{-1}}\)</span>。紧束 fcc <span class="math inline">\(s\)</span> 带半满给 <span class="math inline">\(N(E_F)=0.1383/t\)</span>，形态一致。</p>
+<p><strong><span class="math inline">\(\lambda\)</span> 的标定</strong>（Zd031 命题 3.1）：<span class="math inline">\(\lambda/{\rm 胞}=KN_BD_I^2\)</span>，<span class="math inline">\(K=8.18\times10^{-3}\ \mathrm{eV^{-1}}\)</span>——由 slab 的 C–W 点（<span class="math inline">\(D_I=8.86\)</span>、<span class="math inline">\(N_B=1\)</span>、<span class="math inline">\(\lambda/{\rm 胞}=0.6420\)</span>）定；C–Ag 给 <span class="math inline">\(7.85\times10^{-3}\)</span>（差 <span class="math inline">\(4\%\)</span>）。</p>
+<p><strong>核验（Ag/GO）</strong>：<span class="math inline">\(K\)</span> 直乘给 <span class="math inline">\(0.084\)</span> 是同类频率（<span class="math inline">\(\omega\approx960\ \mathrm K\)</span>）的对照；Ag/GO 的 <span class="math inline">\(\omega_I=2250\ \mathrm K\)</span>、<span class="math inline">\(\mu=3.86\)</span> amu 与 slab 不同，按单模公式（§4.1、Zd031 命题 4.1）给 <span class="math inline">\(\lambda_1=0.0600\)</span>，<span class="math inline">\(M_{\rm eff}\)</span> 个模给 <span class="math inline">\(\lambda=0.0600M_{\rm eff}\)</span>（§4）。</p>
+<hr />
+<h2 id="界面模与-t_c">§4 界面模与 <span class="math inline">\(T_c\)</span></h2>
+<blockquote>
+<p id="prop-4-1"><strong>命题 4.1（界面模频率）.</strong> 界面键的伸缩频率由力常数与约化质量定（Zd030 §4）： <span class="math display">\[\Phi=E_b&#39;&#39;(R_0)=2Da^2,\qquad \omega_I=\frac{1}{2\pi c}\sqrt{\Phi/\mu},\]</span> <span class="math inline">\(D\)</span> 是键深、<span class="math inline">\(a\)</span> 是键程、<span class="math inline">\(\mu\)</span> 是两原子的约化质量（Zc038 命题 6.4 给碳的质量份额 <span class="math inline">\(m_C/\nu\)</span>）。</p>
+</blockquote>
+<p><strong>核验（C–Ag）</strong>：<span class="math inline">\(D=3.1\)</span>–<span class="math inline">\(3.7\ \mathrm{eV}\)</span>、<span class="math inline">\(a=2.27\ \mathrm{\AA^{-1}}\)</span>、<span class="math inline">\(\mu=3.86\)</span> amu 给 <span class="math inline">\(\Phi=508\)</span>–<span class="math inline">\(607\ \mathrm{N/m}\)</span>、<span class="math inline">\(\omega_I=2151\)</span>–<span class="math inline">\(2351\ \mathrm K\)</span>（§4.3）。</p>
+<p><strong>读法</strong>：界面模是<strong>键的伸缩</strong>（<span class="math inline">\(\sim2000\ \mathrm K\)</span>），不是石墨烯的 <span class="math inline">\(G\)</span> 模（<span class="math inline">\(2273\ \mathrm K\)</span>）——后者是面内 C–C 振动，不改变 Ag–C 键长。</p>
+<p><strong><span class="math inline">\(T_c\)</span></strong>（Zb072 命题 11.5 式 (11.4) 的 Allen–Dynes 与 Zd022 的全谱求解器）：</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(M_{\rm eff}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\lambda\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(T_c^{\rm AD}\)</span> (K)</th>
+<th style="text-align: right;"><span class="math inline">\(T_c^{\rm full}\)</span> (K)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.060\)</span></td>
+<td style="text-align: right;">无解</td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.120\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.180\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.361\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.9\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.601\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(53.8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(65.0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.721\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(86.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(101.3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(18\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.081\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(178.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(204.2\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（三条）</strong>：</p>
+<ol type="1">
+<li><strong><span class="math inline">\(\mu^*=0.096\)</span> 是导出的</strong>：Zb072 命题 11.13 的闭式，Ag 的 <span class="math inline">\(a=4.09\ \mathrm{\AA}\)</span>、<span class="math inline">\(M=107.87\)</span> amu 给 <span class="math inline">\(\mu=0.284\)</span>、<span class="math inline">\(\ln(\varepsilon_F/\omega_D)=6.88\)</span>。</li>
+<li><strong>全谱与 AD 差 <span class="math inline">\(10\%\)</span>–<span class="math inline">\(60\%\)</span></strong>：<span class="math inline">\(\lambda=0.36\)</span> 时 <span class="math inline">\(8.9/5.5=1.6\)</span>，<span class="math inline">\(\lambda=0.96\)</span> 时 <span class="math inline">\(1.15\)</span>；Zd022 的谱形效应 <span class="math inline">\(\pm3\%\)</span> 是相对 Debye 基线的，不是相对 AD 的（Zd031 §4.3）。</li>
+<li><strong><span class="math inline">\(T_c\)</span> 由 <span class="math inline">\(M_{\rm eff}\)</span> 定</strong>：单层 GO 的 <span class="math inline">\(M_{\rm eff}=1\)</span>–<span class="math inline">\(2\)</span> 给 <span class="math inline">\(T_c=0\)</span>；<span class="math inline">\(M_{\rm eff}\ge11\)</span> 才到液氮（Zd031 §5）。</li>
+</ol>
+<hr />
+<h2 id="界面模的约化质量">§4.2 界面模的约化质量</h2>
+<p>若取<strong>整原子</strong>约化质量，<span class="math inline">\(\mu_I=m_{\rm CAg}=10.80\)</span> amu。Zc038 命题 6.4 的价闭合（<span class="math inline">\(\sum_jA_{ij}+n_i=4\)</span>）给”一个碳参与 <span class="math inline">\(\nu\)</span> 个键”，把碳的质量份额读成 <span class="math inline">\(m_C/\nu\)</span> 是<strong>结构选择（I）</strong>——命题 6.4 本身只给价数，不给质量份额。</p>
+<p><strong>三条取法</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">质量模型</th>
+<th style="text-align: right;">碳份额 (amu)</th>
+<th style="text-align: right;"><span class="math inline">\(\mu_I\)</span> (amu)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">整原子</td>
+<td style="text-align: right;"><span class="math inline">\(12.00\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10.80\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">界面键份额 <span class="math inline">\(3/4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.00\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.31\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">价加权 <span class="math inline">\(m_C/\nu\)</span>（<span class="math inline">\(\nu=3\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(4.00\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.86\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>为什么不能拿 Raman 反解来定它</strong>：C–C 的 <span class="math inline">\(a\)</span> 是用 <span class="math inline">\(\mu=m_C/2\)</span> 与 <span class="math inline">\(\omega=1332\ \mathrm{cm^{-1}}\)</span> 反解出来的（Zd030 推论 4.2）；再用同一个 <span class="math inline">\(a\)</span> 反解 <span class="math inline">\(\mu\)</span>，必然回到 <span class="math inline">\(6.0\)</span>。<strong>这是恒等式，不是核验。</strong></p>
+<p><strong>取值与不确定度</strong>：取价加权 <span class="math inline">\(\mu=3.86\)</span> amu（与 <span class="math inline">\(m_C/\nu\)</span> 的价闭合一致）。它的不确定度<strong>不由 Raman 给</strong>，而由”<span class="math inline">\(4d^{10}\)</span> 是否记芯”这类价结构判断给：</p>
+<p><span class="math display">\[
+\mu\in[3.86,\ 10.80]\ \mathrm{amu}\quad(\text{三取法全覆盖})
+\ \Longrightarrow\ \omega_I:\ 2250\to1345\ \mathrm K\ (-40\%).
+\]</span></p>
+<p><strong>分档</strong>：<span class="math inline">\(m_C\)</span>、<span class="math inline">\(m_M\)</span> 是源（F）；“份额取 <span class="math inline">\(m_C/\nu\)</span>”是结构选择（I）。</p>
+<h2 id="键深力常数界面模zc036-定理-1.1">§4.3 键深→力常数→界面模（Zc036 定理 1.1）</h2>
+<p>§4.2 用”键的曲率 <span class="math inline">\(K_I\)</span>“作输入，且三条质量取法给宽带。Zc036 ≥ 定理 1.1 给了一条<strong>把键深归约到跳跃</strong>的闭式：</p>
+<p><span class="math display">\[D_{ij}=2p_{ij}\lvert\beta_{ij}\rvert_0,\qquad \Phi=2Da^2\ (\text{Morse}),\qquad \omega=\sqrt{\Phi/\mu}.\]</span></p>
+<p>（Zc036 定理 1.1 与定理 1.2：拉伸一条键只通过它自己的 <span class="math inline">\(\Delta\beta\)</span> 改变能量，且一阶导精确为 <span class="math inline">\(2p_{ij}\)</span>。）</p>
+<p><strong>关键区分</strong>：<span class="math inline">\(D_I=n_It_I=8.65\ \mathrm{eV}\)</span>（Zd024）是<strong>形变势</strong>，不是键深；Morse 里 <span class="math inline">\(\Phi=2Da^2\)</span>、而 <span class="math inline">\(D_I\approx n\cdot D\)</span>。</p>
+<p><strong><span class="math inline">\(p\)</span> 的计算</strong>（Zc036 定义 1.1；碳骨架取化学合法的图，Ag 接在二配位碳上）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: right;">C 数</th>
+<th style="text-align: right;">边数</th>
+<th style="text-align: right;"><span class="math inline">\(p_{\rm C{-}Ag}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">萘型 C<span class="math inline">\(_{10}\)</span>（两环共享一条边）</td>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.688\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">扶手椅蜂窝 <span class="math inline">\(2\times2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.712\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">扶手椅蜂窝 <span class="math inline">\(3\times3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(18\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(22\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.802\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">扶手椅蜂窝 <span class="math inline">\(4\times4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(32\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(41\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.822\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：<span class="math inline">\(p\)</span> 随片长单调升（<span class="math inline">\(0.712\to0.822\)</span>），<strong>未收敛</strong>——小片与大片给不同的值，缺一个极限。故 <span class="math inline">\(p\)</span> 的带取全样本 <span class="math inline">\([0.69,0.82]\)</span>（<span class="math inline">\(\pm10\%\)</span>），对应 <span class="math inline">\(\omega_I\in[2151,2351]\ \mathrm K\)</span>。</p>
+<p><strong>边界</strong>：图的形状（萘型／蜂窝、Ag 的落位）是结构选择（I）；悬键未钝化，边缘态会影响 <span class="math inline">\(p\)</span>。<span class="math inline">\(a=n/R_0\)</span> 是结构选择（I，C–C 核验差 <span class="math inline">\(3.9\%\)</span>）；<span class="math inline">\(t_I\)</span> 是 Zd024 的导出。</p>
+<p><strong>四项输入的修窄</strong>（Zd030 §5 给全部依据；<code>src/narrow_four.py</code>）：</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">输入</th>
+<th style="text-align: left;">修窄后</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(E_F\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(5.49\ \mathrm{eV}\)</span></td>
+<td style="text-align: left;">Ag 的晶格常数 <span class="math inline">\(4.09\ \mathrm{\AA}\)</span> 与 <span class="math inline">\(Z_v=1\)</span> ⟹ 自由电子 <span class="math inline">\(E_F\)</span></td>
+<td style="text-align: left;">导出（源 F）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(p_{\rm C{-}Ag}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.69\)</span>–<span class="math inline">\(0.82\)</span></td>
+<td style="text-align: left;">Zc036 定义 1.1 的谱计算；随片长升，未收敛</td>
+<td style="text-align: left;">导出（图 I）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\kappa\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.30\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(l=(Z_v-d_v)/2=0\)</span>（Ag 的 <span class="math inline">\(4d^{10}\)</span> 记芯）</td>
+<td style="text-align: left;">I</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(a\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2.27\ \mathrm{\AA^{-1}}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(a=n/R_0\)</span>；C–C 核验 <span class="math inline">\(2.42\)</span> vs <span class="math inline">\(2.33\)</span></td>
+<td style="text-align: left;">I（支持）</td>
+</tr>
+</tbody>
+</table>
+<p>合起来：</p>
+<p><span class="math display">\[
+D=\kappa\cdot2p\lvert\beta\rvert=3.1\text{–}3.7\ \mathrm{eV},\quad \Phi=508\text{–}607\ \mathrm{N/m},\quad \omega_I=2151\text{–}2351\ \mathrm K .
+\]</span></p>
+<p><span class="math display">\[N_B=\frac{3}{4E_F}=0.1366\ \mathrm{eV^{-1}},\qquad \lambda=KN_BD_I^2 .\]</span></p>
+<p><strong>读法（两条）</strong>：①<span class="math inline">\(\omega_I\in[2151,2351]\ \mathrm K\)</span>、<span class="math inline">\(N_B=0.1366\)</span>、<span class="math inline">\(D_I=8.67\ \mathrm{eV}\)</span> 三个数已定；②<span class="math inline">\(\lambda\)</span> 挂在 <span class="math inline">\(K\)</span> 上，而 <span class="math inline">\(K\)</span> 的口径未定（§5），故 <span class="math inline">\(\lambda\)</span> 与 <span class="math inline">\(T_c\)</span> 的绝对数不给。</p>
+<p><strong>边界</strong>：图的形状（带＋桥接）是结构选择（I）；C–C 与 C–Ag 用同一 Hückel 标度（<span class="math inline">\(\beta=1\)</span>）；Ag 的 <span class="math inline">\(s\)</span> 电子不计入骨架。</p>
+<hr />
+<h2 id="对照案例fesesrtio_3">§4.5 对照案例：FeSe/SrTiO<span class="math inline">\(_3\)</span></h2>
+<p><strong>事实（F，文献值）</strong>：体相 FeSe 的 <span class="math inline">\(T_c=8\ \mathrm K\)</span>；单层长在 SrTiO<span class="math inline">\(_3\)</span> 上 <span class="math inline">\(T_c=65\ \mathrm K\)</span>（有 <span class="math inline">\(109\ \mathrm K\)</span> 的报道）；界面耦合的声子是 STO 的 LO 模，约 <span class="math inline">\(90\ \mathrm{meV}=1045\ \mathrm K\)</span>。</p>
+<p><strong>反解 <span class="math inline">\(\lambda\)</span></strong>（Zb072 命题 11.5 式 (11.4) 的 Allen–Dynes 形式，给定 <span class="math inline">\(T_c\)</span> 与 <span class="math inline">\(\omega\)</span> 求 <span class="math inline">\(\lambda\)</span>）：</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">案例</th>
+<th style="text-align: right;"><span class="math inline">\(T_c\)</span> (K)</th>
+<th style="text-align: right;"><span class="math inline">\(\omega\)</span> (K)</th>
+<th style="text-align: right;"><span class="math inline">\(\lambda_{\rm req}\)</span>（<span class="math inline">\(\mu^*=0.096\)</span>）</th>
+<th style="text-align: right;"><span class="math inline">\(\lambda_{\rm req}\)</span>（<span class="math inline">\(\mu^*=0.20\)</span>）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">体相 FeSe</td>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(250\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.67\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.93\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">单层 FeSe/STO</td>
+<td style="text-align: right;"><span class="math inline">\(65\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1045\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.92\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.26\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">单层（<span class="math inline">\(109\ \mathrm K\)</span> 报道）</td>
+<td style="text-align: right;"><span class="math inline">\(109\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1045\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.36\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.87\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>与 Ag/GO 的对照</strong>：Ag/GO 的 <span class="math inline">\(\omega_I\approx2250\ \mathrm K\)</span> 是 FeSe/STO（<span class="math inline">\(1045\ \mathrm K\)</span>）的 <span class="math inline">\(2.2\)</span> 倍。<strong>同样的 <span class="math inline">\(\lambda\)</span> 下 <span class="math inline">\(T_c\propto\omega_{\log}\)</span></strong>，故若 Ag/GO 的 <span class="math inline">\(\lambda\)</span> 也到 FeSe/STO 量级（<span class="math inline">\(\lambda=1.0\)</span>），<span class="math inline">\(\omega\approx2250\ \mathrm K\)</span> 给 <span class="math inline">\(T_c^{\rm AD}=160\ \mathrm K\)</span>、<span class="math inline">\(T_c^{\rm full}=171\ \mathrm K\)</span>；但 <span class="math inline">\(\lambda=1.0\)</span> 要 <span class="math inline">\(M_{\rm eff}=16.7\)</span>（Zd031 §4）。</p>
+<p><strong>通道检查</strong>（收敛口径，Zd038 §2）：把 Fe–O 界面当<strong>短程键通道</strong>给 <span class="math inline">\(D_I=4.03\ \mathrm{eV}\)</span>、<span class="math inline">\(N_B({\rm Fe})=1.29\)</span> ⟹ <span class="math inline">\(\lambda=0.17\)</span>——比反解值（<span class="math inline">\(0.92\)</span>）低 <span class="math inline">\(5\)</span> 倍。故 FeSe/STO 的增强<strong>不是</strong>键伸长机制，而是极性氧化物 LO 声子的长程（Fröhlich 型）耦合；本链的 <span class="math inline">\(D_I\)</span> 通道不是它的描述。</p>
+<p><strong>读法</strong>：FeSe/STO 给这条路线一个<strong>经验锚</strong>——<span class="math inline">\(\omega\approx1000\ \mathrm K\)</span> 的界面声子，<span class="math inline">\(\lambda\approx1\)</span> 给 <span class="math inline">\(65\ \mathrm K\)</span>、<span class="math inline">\(\lambda\approx1.5\)</span>–<span class="math inline">\(1.9\)</span> 给 <span class="math inline">\(109\ \mathrm K\)</span>。Ag/GO 的 <span class="math inline">\(\omega\)</span> 是这条锚的近两倍（<span class="math inline">\(2250\)</span> 对 <span class="math inline">\(1045\ \mathrm K\)</span>），故同样的 <span class="math inline">\(\lambda\)</span> 给近两倍的 <span class="math inline">\(T_c\)</span>。<strong>这个倍数只依赖 <span class="math inline">\(\omega\)</span>，不依赖 <span class="math inline">\(K\)</span>。</strong></p>
+<hr />
+<h2 id="lambda-的收敛定义">§5 <span class="math inline">\(\lambda\)</span> 的收敛定义</h2>
+<p>旧标定的 <span class="math inline">\(K=0.166\)</span> 是从 slab 的 <span class="math inline">\(\lambda=13.03\)</span>（<span class="math inline">\(N_x=4\)</span> 超胞总和）反推的。Zd031 给两条修正：耦合算符取<strong>相对位移</strong> <span class="math inline">\(g_b=(D_I/R_0)(u_M-u_C)\cdot\hat n\)</span>，归一取<strong>每原胞</strong> <span class="math inline">\(g_\nu=(1/\sqrt{N_c})\sum_b g_{b,\nu}\)</span>。</p>
+<p><strong>收敛</strong>（C–W，<span class="math inline">\(D_I=8.86\ \mathrm{eV}\)</span>、<span class="math inline">\(N_B=1\)</span>）：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(N_x\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(3\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(4\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(5\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(6\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\lambda/{\rm 胞}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.64201\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.64201\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.64201\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.64201\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.64201\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.64201\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(N_z=8\)</span>–<span class="math inline">\(24\)</span> 同样给 <span class="math inline">\(0.64201\)</span>。旧的 <span class="math inline">\(\ln N_x\)</span> 发散与反向发散都消失（Zd031 §2.3）。</p>
+<p><strong><span class="math inline">\(K\)</span></strong>：<span class="math inline">\(\lambda/{\rm 胞}=KN_BD_I^2\)</span> 给 <span class="math inline">\(K=8.18\times10^{-3}\ \mathrm{eV^{-1}}\)</span>（C–W）、<span class="math inline">\(7.85\times10^{-3}\)</span>（C–Ag）。旧 <span class="math inline">\(K=0.166\)</span> 的比值是 <span class="math inline">\(20.3=N_c\times1.27\)</span>（<span class="math inline">\(N_c=16\)</span> 是未除的原胞数，<span class="math inline">\(1.27\)</span> 是算符差）。</p>
+<p><strong>Ag/GO 的 <span class="math inline">\(\lambda\)</span></strong>：单模 <span class="math inline">\(\lambda_1=0.0600\)</span>；<span class="math inline">\(M_{\rm eff}\)</span> 个模给 <span class="math inline">\(0.0600M_{\rm eff}\)</span>。<span class="math inline">\(M_{\rm eff}=1\)</span>–<span class="math inline">\(2\)</span>（单层/双层 GO）给 <span class="math inline">\(\lambda=0.06\)</span>–<span class="math inline">\(0.12\)</span>、<span class="math inline">\(T_c=0\)</span>；<span class="math inline">\(M_{\rm eff}=6\)</span> 给 <span class="math inline">\(\lambda=0.36\)</span>、<span class="math inline">\(T_c=8.9\ \mathrm K\)</span>；<span class="math inline">\(M_{\rm eff}=11\)</span> 给 <span class="math inline">\(T_c=77\ \mathrm K\)</span>（§4 表、Zd031 §5）。</p>
+<p><strong>误差带</strong>：<span class="math inline">\(D_I\in[2.4,20.4]\ \mathrm{eV}\)</span>、<span class="math inline">\(\mu\in[3.86,10.80]\)</span> amu、<span class="math inline">\(\omega_I\in[1345,2250]\ \mathrm K\)</span>、<span class="math inline">\(N_B\in[0.083,0.15]\)</span> 的 <span class="math inline">\(60\)</span> 个组合给 <span class="math inline">\(\lambda\in[0.0010,1.0211]\)</span>、中位 <span class="math inline">\(0.0559\)</span>；中位组合给 <span class="math inline">\(T_c=0\)</span>，最大角点（<span class="math inline">\(D_I=20.4\)</span>、<span class="math inline">\(\omega=1345\ \mathrm K\)</span>）给 <span class="math inline">\(T_c^{\rm full}=113\ \mathrm K\)</span>。</p>
+<h2 id="可测方案aggo-干冰">§6 可测方案：Ag/GO ＋ 干冰</h2>
+<p><span class="math inline">\(T_c\)</span> 的两个来源都要在实验里分辨，故判据按”冷源覆盖”写，不按某一个 <span class="math inline">\(T_c\)</span> 值写。</p>
+<h3 id="几何">§6.1 几何</h3>
+<p><span class="math display">\[\xi=\frac{\hbar v_F}{\pi\Delta},\quad \Delta=1.76k_BT_c .\]</span></p>
+<p><span class="math inline">\(T_c\in[8.9,65]\ \mathrm K\)</span>（<span class="math inline">\(M_{\rm eff}=6\)</span>–<span class="math inline">\(10\)</span>）⟹ <span class="math inline">\(\xi=28\)</span>–<span class="math inline">\(206\ \mathrm{nm}\)</span>（<span class="math inline">\(2\xi=56\)</span>–<span class="math inline">\(412\ \mathrm{nm}\)</span>）。银膜取 <span class="math inline">\(20\)</span>–<span class="math inline">\(100\ \mathrm{nm}\)</span>（<span class="math inline">\(\lesssim2\xi\)</span>），方阻目标 <span class="math inline">\(0.4\)</span>–<span class="math inline">\(2.0\ \Omega/\square\)</span>（含薄膜有效电阻率 <span class="math inline">\(2.5\rho_{\rm bulk}\)</span>，C）。</p>
+<h3 id="制样">§6.2 制样</h3>
+<ol type="1">
+<li><strong>电解银</strong>：AgNO₃ <span class="math inline">\(10\ \mathrm{g/L}\)</span> ＋酒石酸钾钠 <span class="math inline">\(30\ \mathrm{g/L}\)</span>，pH 8.5–9.5，<span class="math inline">\(0.5\)</span>–<span class="math inline">\(1.0\ \mathrm V\)</span>、<span class="math inline">\(0.5\)</span>–<span class="math inline">\(2\ \mathrm{mA/cm^2}\)</span>；厚度由电量定 <span class="math inline">\(t[\mathrm{nm}]\approx1.07\,Q[\mathrm{mC/cm^2}]\)</span>；</li>
+<li><strong>碳侧</strong>：氧化石墨烯滴涂，维生素 C <span class="math inline">\(80\ ^\circ\mathrm C\)</span> 还原；</li>
+<li><strong>四端</strong>：银浆触点，恒流＋换向。</li>
+</ol>
+<h3 id="判据">§6.3 判据</h3>
+<blockquote>
+<p id="crit-6-1"><strong>判据 6.1（界面增强的可测判据）.</strong> 四条同时成立： 1. <strong><span class="math inline">\(R(77\ \mathrm K)/R(300\ \mathrm K)&lt;10^{-2}\)</span></strong>（液氮，四端、换向平均）——覆盖 <span class="math inline">\(T_c\ge77\ \mathrm K\)</span> 的一支（<span class="math inline">\(M_{\rm eff}\ge11\)</span>）； 2. 升温曲线在 <span class="math inline">\(77\)</span>–<span class="math inline">\(300\ \mathrm K\)</span> 出现上升台阶，<strong>台阶位置随银膜减薄而向高温移</strong>（<span class="math inline">\(T_c\)</span> 随 <span class="math inline">\(2\xi/d\)</span> 变）； 3. 干冰段（<span class="math inline">\(195\ \mathrm K\)</span>）的 <span class="math inline">\(R\)</span> 比值给出 <span class="math inline">\(T_c&lt;77\ \mathrm K\)</span> 那一支的上界（<span class="math inline">\(M_{\rm eff}\le10\)</span>）； 4. 两个对照（纯银膜、GO/玻璃）都不出现台阶。</p>
+</blockquote>
+<p><strong>读法（三条）</strong>：</p>
+<ol type="1">
+<li><strong>两个冷源各判一支</strong>：液氮判”<span class="math inline">\(T_c&gt;77\ \mathrm K\)</span>“（<span class="math inline">\(M_{\rm eff}\ge11\)</span>），干冰判”<span class="math inline">\(T_c&lt;77\ \mathrm K\)</span>“的上界（<span class="math inline">\(M_{\rm eff}\le10\)</span>）；两支都在 §5 的表里出现过，所以都不能省。</li>
+<li><strong>台阶位置是判据的一部分</strong>：<span class="math inline">\(M_{\rm eff}\)</span> 未定，<span class="math inline">\(T_c\)</span> 的数从 <span class="math inline">\(0\)</span> 到 <span class="math inline">\(101\ \mathrm K\)</span> 都可能；但”<span class="math inline">\(T_c\)</span> 随膜厚移”这一条<strong>不依赖 <span class="math inline">\(M_{\rm eff}\)</span></strong>——它是界面增强的定性指纹。</li>
+<li><strong>判据 1 是”过不过”，2–4 是”是不是界面”</strong>；缺 2–4 的 1 不作数（可能是接触/热电势的假象，见 §7）。</li>
+</ol>
+<h2 id="边界">§7 边界</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(M_{\rm eff}\)</span> 是结构选择（I）</strong>：<span class="math inline">\(\lambda=0.0600M_{\rm eff}\)</span> 的 <span class="math inline">\(M_{\rm eff}\)</span> 由界面结构（层数、层间耦合）定；单层/双层 GO 给 <span class="math inline">\(1\)</span>–<span class="math inline">\(2\)</span>，<span class="math inline">\(T_c=0\)</span>。<span class="math inline">\(M_{\rm eff}\ge11\)</span> 要强耦合多层或超晶格（Zd031 §5.2）。</li>
+<li><strong><span class="math inline">\(t_0\)</span> 的标定 <span class="math inline">\(\pm20\%\)</span> 是判断</strong>：C–C 的 <span class="math inline">\(2.5\ \mathrm{eV}\)</span> 与 Ag–Ag 的 <span class="math inline">\(1.0\ \mathrm{eV}\)</span> 是标定值；<span class="math inline">\(t_I\)</span> 的几何平均是选择。</li>
+<li><strong><span class="math inline">\(E_F\)</span> 用自由电子</strong>：真实 Ag 的 <span class="math inline">\(s\)</span> 带不是抛物线；紧束路线要 <span class="math inline">\(t\)</span> 的值（未定）。两者给 <span class="math inline">\(N_B\)</span> 的形态一致，绝对值有差。</li>
+<li><strong>铁磁金属（Ni/Co/Fe）不在此列</strong>：<span class="math inline">\(s\)</span> 波配对被自旋涨落压制（Zd020 §3 的磁通道）。</li>
+<li><strong>宇称</strong>：本链的配对是带内偶宇称（Zd027 命题 1.1）；跨界面奇分量的权重（<span class="math inline">\(w_{A_1}=1/4\)</span>）不进本链的 <span class="math inline">\(\lambda\)</span>。</li>
+<li><strong>“模型内”</strong>：<span class="math inline">\(\omega_I\)</span>、<span class="math inline">\(\mu^*\)</span>、<span class="math inline">\(D_I\)</span> 是模型数；判据 6.1 是给实验的判决条件，其中「台阶随膜厚移」不依赖 <span class="math inline">\(M_{\rm eff}\)</span>。</li>
+</ol>
+<hr />
+<h2 id="复跑">复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero261117</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/interface_di.py       <span class="co"># D_I 的链</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/dband_dos.py          <span class="co"># 金属的 N_B</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/electroplate_tc.py    <span class="co"># 候选表</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/tc_error_budget.py    <span class="co"># 预算与灵敏度</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/verify_chain_ag.py    <span class="co"># Ag/GO 全链条独立复算</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/narrow_four.py        <span class="co"># 四项输入修窄（E_F／p／a／κ）</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/bond_chain_zd030.py   <span class="co"># 键级→键深→力常数（Zd030）</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/interface_lambda.py   <span class="co"># λ 的收敛定义与 Tc 精算（Zd031）</span></span></code></pre></div>
+<p><strong>核对数</strong>：<span class="math inline">\(D_I({\rm C–Ag})=8.67\ \mathrm{eV}\)</span>；<span class="math inline">\(E_F=5.49\ \mathrm{eV}\)</span>、<span class="math inline">\(N_B=0.1366\ \mathrm{eV^{-1}}\)</span>；<span class="math inline">\(\mu^*=0.096\)</span>；<span class="math inline">\(p=0.688\)</span>–<span class="math inline">\(0.822\)</span>、<span class="math inline">\(\kappa=1.30\)</span>、<span class="math inline">\(a=2.27\ \mathrm{\AA^{-1}}\)</span> ⟹ <span class="math inline">\(\omega_I=2151\)</span>–<span class="math inline">\(2351\ \mathrm K\)</span>；<span class="math inline">\(\lambda/{\rm 胞}=0.64201\)</span>、<span class="math inline">\(K=8.18\times10^{-3}\ \mathrm{eV^{-1}}\)</span>；Ag/GO 的 <span class="math inline">\(\lambda_1=0.0600\)</span>、<span class="math inline">\(T_c=0\)</span>（<span class="math inline">\(M_{\rm eff}\le3\)</span>）、<span class="math inline">\(8.9\ \mathrm K\)</span>（<span class="math inline">\(6\)</span>）、<span class="math inline">\(65\ \mathrm K\)</span>（<span class="math inline">\(10\)</span>）、<span class="math inline">\(101\ \mathrm K\)</span>（<span class="math inline">\(12\)</span>）、<span class="math inline">\(204\ \mathrm K\)</span>（<span class="math inline">\(18\)</span>）。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">§1 链</td>
+<td style="text-align: left;">五步的形式</td>
+<td style="text-align: left;">定义＋标定</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.1</td>
+<td style="text-align: left;"><span class="math inline">\(D_I=n_It_I\)</span></td>
+<td style="text-align: left;">定理（模型内）</td>
+<td style="text-align: left;">Zd024</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.1</td>
+<td style="text-align: left;"><span class="math inline">\(d^{10}\)</span> 的 <span class="math inline">\(N_B\)</span> 底线</td>
+<td style="text-align: left;">定理（自由电子）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.1</td>
+<td style="text-align: left;"><span class="math inline">\(\omega_I=\sqrt{\Phi/\mu}\)</span></td>
+<td style="text-align: left;">定理（模型内）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4 表</td>
+<td style="text-align: left;">Ag/GO 的 <span class="math inline">\(T_c(M_{\rm eff})\)</span></td>
+<td style="text-align: left;">数值（全谱）</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4.5 表</td>
+<td style="text-align: left;">FeSe/STO 的 <span class="math inline">\(\lambda\)</span> 反解与通道检查</td>
+<td style="text-align: left;">数值（F 输入）</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4.2 表</td>
+<td style="text-align: left;">界面模质量三条取法</td>
+<td style="text-align: left;">数值＋I</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4.3 表</td>
+<td style="text-align: left;"><span class="math inline">\(p\)</span> 的团簇收敛</td>
+<td style="text-align: left;">数值（图 I）</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5 表</td>
+<td style="text-align: left;"><span class="math inline">\(\lambda\)</span> 的收敛（<span class="math inline">\(N_x\)</span>／<span class="math inline">\(N_z\)</span> 与每原胞归一）</td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5 误差带</td>
+<td style="text-align: left;"><span class="math inline">\(D_I/\mu/\omega/N_B\)</span> 的 <span class="math inline">\(60\)</span> 组合</td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">判据 6.1</td>
+<td style="text-align: left;">界面增强的判定</td>
+<td style="text-align: left;">判据（I）</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7 边界</td>
+<td style="text-align: left;">六条</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zd029,
+  title  = {界面增强超导的完整链：从界面键到 Ag/GO 的可测方案},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zd029},
+  url    = {https://sdoygb.github.io/Zero/Zd029/}
+}</pre></div><div class="nav"><a href="../Zd028/">← Zd028</a><a href="../Zd030/">Zd030 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

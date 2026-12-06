@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb012 · 弱场与泊松：离散泊松方程的可解性、显式解与长程势</title>
+<meta name="description" content="弱场与泊松：离散泊松方程的可解性、显式解与长程势">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb012 · 弱场与泊松：离散泊松方程的可解性、显式解与长程势</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb004（守恒与流）、Zb008（代数骨架：差分能量与正定）、Zb009（度量构造）、Zb011（维数账）、Zb015（时空动态）</td></tr><tr><th>登记日期</th><td>2026-10-30</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把”弱场”落到一个<strong>可解</strong>的方程上：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{离散泊松}:\ L\varphi=-x,\qquad L=BB^{\mathsf T};\\
+&amp;\textbf{可解性}:\ \text{有解}\iff Q(x)=\textstyle\sum_vx_v=0;\quad \text{解在}\ H_Q\ \text{上唯一};\\
+&amp;\textbf{一维显式解}:\ \varphi_i=\sum_{j&lt;i}(i-j)\,x_j\quad(\varphi_0=0);\\
+&amp;\textbf{局域源}:\ x=e_0-e_{n-1}\ \Longrightarrow\ \varphi_i=i\ (\text{全程非零}).
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>五条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>可解性判据（定理 1.2）</strong>：泊松方程有解当且仅当总荷为零；零和子空间上解唯一。</li>
+<li><strong>一维闭式解（定理 2.1）</strong>：势由源的累积矩给出，无需迭代。</li>
+<li><strong>局域源的全域响应（命题 2.3）</strong>：单偶极源在一维链上给出全程非零、线性增长的势。</li>
+<li><strong>三维长程势（定理 3.1）</strong>：连续极限下格林函数趋于 <span class="math inline">\(1/(4\pi\sigma R)\)</span>；形状由维数、幅度由键几何。有限格上是慢收敛（§3 核验）。</li>
+<li><strong>光线偏折的记账（定理 3.6／3.8）</strong>：偏折角可由射线方程与程函两条独立路径算（一致到 <span class="math inline">\(0.55\%\)</span>）；但 <span class="math inline">\(c_{\rm eff}(\Phi)\)</span> 是<strong>具名输入</strong>，故给出的是<strong>标量型</strong>偏折——恰为 GR 的一半（<span class="math inline">\(0.876&#39;&#39;\)</span> vs <span class="math inline">\(1.751&#39;&#39;\)</span>）。叠加原理<strong>精确</strong>成立（偏差 <span class="math inline">\(1.4\times10^{-15}\)</span>），故后牛顿 <span class="math inline">\(\beta_{\rm PPN}\)</span> 项在标量线性扇区也是一笔输入（静态张量扇区见 <code>Zb015</code> 推论 5.5）。</li>
+</ol>
+<p><strong>一处记账</strong>：方程 <span class="math inline">\(L\varphi=-x\)</span> 是<strong>结构选择（I）</strong>（“势由源线性决定”这一读法）；由它推出的可解性与闭式解是定理。</p>
+<hr />
+<h2 id="离散泊松方程">§1 离散泊松方程</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（泊松方程）.</strong> 给定舞台 <span class="math inline">\(\Gamma\)</span> 上的荷分布 <span class="math inline">\(x\in\mathbb R^{V}\)</span>，称 <span class="math inline">\(\varphi\)</span> 为其<strong>势</strong>，若</p>
+</blockquote>
+<p><span class="math display">\[
+L\varphi=-x,\qquad L:=BB^{\mathsf T},
+\tag{1.1}
+\]</span></p>
+<p>其中 <span class="math inline">\(B\)</span> 是定向关联矩阵（Zb008 §3）。<span class="math inline">\(L\)</span> 对称半正定、<span class="math inline">\(L\mathbf 1=0\)</span>（Zb008 定理 4.1）。</p>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（可解性）.</strong> (1.1) 有解当且仅当 <span class="math inline">\(Q(x):=\sum_vx_v=0\)</span>。此时解集为 <span class="math inline">\(\varphi^\star+\ker L\)</span>，其中 <span class="math inline">\(\varphi^\star\in H_Q\)</span> 唯一。</p>
+</blockquote>
+<p><em>证明.</em> <strong>必要性</strong>：若 <span class="math inline">\(L\varphi=-x\)</span>，则 <span class="math inline">\(\mathbf 1^{\mathsf T}x=-\mathbf 1^{\mathsf T}L\varphi=-(L\mathbf 1)^{\mathsf T}\varphi=0\)</span>。 <strong>充分性</strong>：<span class="math inline">\(L=BB^{\mathsf T}\)</span> 给 <span class="math inline">\(\operatorname{im}L\subseteq\operatorname{im}B=H_Q\)</span>（Zb008 定理 3.1）；又 <span class="math inline">\(L|_{H_Q}\succ0\)</span>（Zb008 命题 4.2），故 <span class="math inline">\(L\)</span> 把 <span class="math inline">\(H_Q\)</span> 同构到自身，<span class="math inline">\(\operatorname{im}L=H_Q\)</span>。于是 <span class="math inline">\(x\in H_Q\)</span> 时存在唯一 <span class="math inline">\(\varphi^\star\in H_Q\)</span> 使 <span class="math inline">\(L\varphi^\star=-x\)</span>。 <strong>解集</strong>：<span class="math inline">\(\ker L=\operatorname{span}\{\mathbf 1\}\)</span>，故通解为 <span class="math inline">\(\varphi^\star+c\mathbf 1\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> “总荷为零”既是守恒律的要求（Zb004 定理 2.2），也正是方程可解的条件——两件事同源：<span class="math inline">\(L\)</span> 的像恰为零和子空间。</p>
+<hr />
+<h2 id="一维的闭式解">§2 一维的闭式解</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（路径图上的显式解）.</strong> 取 <span class="math inline">\(n\)</span> 顶点路径图 <span class="math inline">\(0-1-\cdots-(n-1)\)</span>（单位导纳），<span class="math inline">\(Q(x)=0\)</span>。则钉定 <span class="math inline">\(\varphi_0=0\)</span> 的解为</p>
+</blockquote>
+<p><span class="math display">\[
+\varphi_i=\sum_{j=0}^{i-1}(i-j)\,x_j,\qquad i=1,\dots,n-1 .
+\tag{2.1}
+\]</span></p>
+<p><em>证明.</em> 记边 <span class="math inline">\((i-1,i)\)</span> 上的流量 <span class="math inline">\(f_i:=\varphi_i-\varphi_{i-1}\)</span>（<span class="math inline">\(i=1,\dots,n-1\)</span>）。逐顶点写出 (1.1)：</p>
+<p><span class="math display">\[
+(L\varphi)_0=-f_1,\qquad (L\varphi)_i=f_i-f_{i+1}\ (1\le i\le n-2),\qquad (L\varphi)_{n-1}=f_{n-1}.
+\]</span></p>
+<p>由 <span class="math inline">\(L\varphi=-x\)</span> 得三条递推：<span class="math inline">\(f_1=x_0\)</span>；<span class="math inline">\(f_{i+1}=f_i+x_i\)</span>；以及末端相容条件 <span class="math inline">\(f_{n-1}=-x_{n-1}\)</span>。前两条给出</p>
+<p><span class="math display">\[
+f_i=\sum_{j=0}^{i-1}x_j .
+\]</span></p>
+<p>末端条件化为 <span class="math inline">\(\sum_{j=0}^{n-2}x_j=-x_{n-1}\)</span>，即 <span class="math inline">\(Q(x)=0\)</span>，与定理 1.2 一致。再由 <span class="math inline">\(\varphi_i=\sum_{k=1}^{i}f_k\)</span> 与 <span class="math inline">\(\varphi_0=0\)</span>：</p>
+<p><span class="math display">\[
+\varphi_i=\sum_{k=1}^{i}\sum_{j=0}^{k-1}x_j=\sum_{j=0}^{i-1}(i-j)\,x_j .
+\]</span></p>
+<p><span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-2"><strong>命题 2.2（斜率＝累积荷）.</strong> <span class="math inline">\(\varphi_i-\varphi_{i-1}=f_i=\displaystyle\sum_{j=0}^{i-1}x_j\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 即定理 2.1 证明中的 <span class="math inline">\(f_i\)</span> 表达式。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-3"><strong>命题 2.3（单偶极源：全程非零）.</strong> 取 <span class="math inline">\(x=e_0-e_{n-1}\)</span>（左端 <span class="math inline">\(+1\)</span>、右端 <span class="math inline">\(-1\)</span>）。则</p>
+</blockquote>
+<p><span class="math display">\[
+\varphi_i=i\qquad(i=0,1,\dots,n-1).
+\tag{2.3}
+\]</span></p>
+<p><em>证明.</em> 代入 (2.1)：<span class="math inline">\(x_j=0\)</span> 除 <span class="math inline">\(j=0\)</span> 处为 <span class="math inline">\(+1\)</span>，故 <span class="math inline">\(\varphi_i=(i-0)\cdot1=i\)</span>。或由 (2.2)：<span class="math inline">\(f_i=\sum_{j&lt;i}x_j=1\)</span>（<span class="math inline">\(i\le n-1\)</span>），积分得 <span class="math inline">\(\varphi_i=i\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 两端异号源产生的势<strong>处处非零</strong>、且随距离<strong>线性增长</strong>——一维没有衰减，因为通量管在一维里不张开。这与三维的 <span class="math inline">\(1/r\)</span> 形成对照（§3）。</p>
+<hr />
+<h2 id="长程势的形状与幅度">§3 长程势的形状与幅度</h2>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（一维：线性、非衰减）.</strong> 由命题 2.3，一维链上等量异号源的势随距离线性增长，斜率为源强。</p>
+</blockquote>
+<p><em>证明.</em> 见 (2.3) 与 (2.2)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（三维 <span class="math inline">\(1/r\)</span>：连续极限）.</strong> 设舞台是三维、各向同性的格点，色散在 <span class="math inline">\(k=0\)</span> 附近为 <span class="math inline">\(\lambda(k)=k^{\mathsf T}Mk+O(|k|^4)\)</span>，<span class="math inline">\(M=\sigma I\)</span>、<span class="math inline">\(\sigma=\frac13\operatorname{tr}M&gt;0\)</span>。格距 <span class="math inline">\(a\to0\)</span>、物理距离 <span class="math inline">\(R=a|r|\)</span> 固定时，格点格林函数满足</p>
+</blockquote>
+<p><span class="math display">\[
+a^{-1}G(R/a)=\frac{1}{4\pi\sigma R}\,(1+o(1)).
+\tag{3.1}
+\]</span></p>
+<p><em>证明.</em> 周期格点上的傅里叶表示为 <span class="math inline">\(G(r)=(2\pi)^{-3}\int_{\rm BZ}e^{ik\cdot r}/\lambda(k)\,d^3k\)</span>。令 <span class="math inline">\(k=qa\)</span>（<span class="math inline">\(k\in{\rm BZ}\Leftrightarrow |q|\le\pi/a\)</span>），<span class="math inline">\(dk=a^3dq\)</span>，<span class="math inline">\(k\cdot r=q\cdot R\)</span>：</p>
+<p><span class="math display">\[
+G(R/a)=\frac{a^3}{(2\pi)^3}\int_{|q|\le\pi/a}\frac{e^{iq\cdot R}}{\lambda(qa)}\,d^3q .
+\]</span></p>
+<p>小 <span class="math inline">\(k\)</span> 展开给 <span class="math inline">\(\lambda(qa)=\sigma a^2|q|^2(1+O(a^2|q|^2))\)</span>，故</p>
+<p><span class="math display">\[
+a^{-1}G(R/a)=\frac{1}{\sigma}\int_{|q|\le\pi/a}\frac{e^{iq\cdot R}}{(2\pi)^3|q|^2}\bigl(1+O(a^2|q|^2)\bigr)\,d^3q
+\;\longrightarrow\;\frac{1}{\sigma}\cdot\frac{1}{4\pi R}.
+\]</span></p>
+<p>极限用了 <span class="math inline">\(\int_{\mathbb R^3}e^{iq\cdot R}/(2\pi)^3|q|^2\,d^3q=1/(4\pi R)\)</span>，以及 <span class="math inline">\(O(a^2|q|^2)\)</span> 项在 <span class="math inline">\(a\to0\)</span> 时一致趋于零。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（幅度由键几何给）.</strong> 把 (3.1) 的归一化因子写成舞台的显式函数：在 <span class="math inline">\(d=3\)</span>、各向同性的舞台上</p>
+</blockquote>
+<p><span class="math display">\[
+G(R)\ \sim\ \frac{1}{4\pi\sigma\,R},
+\qquad
+\sigma:=\frac13\operatorname{tr}\Bigl(\sum_eK_e\,b_e b_e^{\mathsf T}\Bigr),
+\tag{3.2}
+\]</span></p>
+<p>其中 <span class="math inline">\(b_e\)</span> 是边 <span class="math inline">\(e\)</span> 的位移向量、<span class="math inline">\(K_e\)</span> 是其导纳。</p>
+<p><em>证明.</em> 由 Zb005 定理 1.2 的色散 <span class="math inline">\(\lambda(k)=\sum_eK_e(2-2\cos k\!\cdot\! b_e)\)</span>，小 <span class="math inline">\(k\)</span> 展开给</p>
+<p><span class="math display">\[
+\lambda(k)=k^{\mathsf T}Mk+O(k^4),\qquad M=\sum_eK_e\,b_eb_e^{\mathsf T}.
+\]</span></p>
+<p>各向同性时 <span class="math inline">\(M=\sigma I\)</span>（<span class="math inline">\(\sigma=\frac13\operatorname{tr}M\)</span>），故 <span class="math inline">\(\lambda\simeq\sigma|k|^2\)</span>。把 <span class="math inline">\(\varphi\)</span> 的方程按 <span class="math inline">\(\sigma|k|^2\)</span> 归一化，即回到 <span class="math inline">\(-\Delta\varphi=\delta\)</span> 的连续极限；后者的格林函数是 <span class="math inline">\(1/(4\pi|r|)\)</span>，故 (3.1) 的分母多一个 <span class="math inline">\(\sigma\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（立方舞台）.</strong> 取三条正方向单位键、<span class="math inline">\(K=1\)</span>：<span class="math inline">\(M=I_3\)</span>、<span class="math inline">\(\operatorname{tr}M=3\)</span>、<span class="math inline">\(\sigma=1\)</span>；由色散直接求 <span class="math inline">\(\lim_{k\to0}\lambda(k)/|k|^2\)</span> 亦得 <span class="math inline">\(1.0000000\)</span>（数值 <span class="math inline">\(1.0000889\)</span>，误差来自有限 <span class="math inline">\(k\)</span>）。故立方舞台上 (3.2) 退化为 <span class="math inline">\(1/(4\pi R)\)</span>。</p>
+<p><strong>核验（有限格的收敛）.</strong> 在 <span class="math inline">\(n^3\)</span> 周期立方格上解 <span class="math inline">\(L\varphi=-(\delta-1/N)\)</span>（零和源），取轴向势的半径比 <span class="math inline">\(\varphi(4)/\varphi(2)\)</span>（库仑值 <span class="math inline">\(0.5\)</span>）：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(n\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(15\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(25\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(35\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(45\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(63\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(81\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\varphi(4)/\varphi(2)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.2183\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.3373\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.3814\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.4039\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.4253\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.4365\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>比值单调爬向 <span class="math inline">\(0.5\)</span>，收敛慢。有限格上势被零和背景与周期像强烈屏蔽——<span class="math inline">\(1/r\)</span> 是连续极限（定理 3.1），不是任何有限格上的精确事实。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">舞台</th>
+<th style="text-align: right;"><span class="math inline">\(\sigma\)</span></th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">立方（<span class="math inline">\(3\)</span> 条单位键）</td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;">与 (3.1) 一致</td>
+</tr>
+<tr>
+<td style="text-align: left;">各向异性 <span class="math inline">\(K=(1,1,2)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\frac43\)</span></td>
+<td style="text-align: left;">三个方向的 <span class="math inline">\(\lambda/|k|^2\)</span> 分别是 <span class="math inline">\(1,1,2\)</span>，<span class="math inline">\(\sigma\)</span> 是它们的均值</td>
+</tr>
+<tr>
+<td style="text-align: left;">四面体（<span class="math inline">\(4\)</span> 条单位键，夹角 <span class="math inline">\(109.47^\circ\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(\frac43\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{tr}(\frac43I)/3=\frac43\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 衰减形状由<strong>维数</strong>决定，幅度由<strong>舞台的键几何</strong>决定——两者分开记账：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">成分</th>
+<th style="text-align: left;">由什么定</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">衰减形状 <span class="math inline">\(1/r\)</span></td>
+<td style="text-align: left;">空间维数（Zb003 的计数）</td>
+<td style="text-align: left;">导出（维数为 (I)）</td>
+</tr>
+<tr>
+<td style="text-align: left;">幅度 <span class="math inline">\(\frac{1}{4\pi\sigma}\)</span></td>
+<td style="text-align: left;">键向量与导纳的二次矩</td>
+<td style="text-align: left;"><strong>导出</strong>（(3.2)，由色散的小 <span class="math inline">\(k\)</span> 极限）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="一个可观测量的完整记账光线偏折">§3.5 一个可观测量的完整记账：光线偏折</h2>
+<p>§3 给了长程势的形状与幅度。本节把它用到一个经典观测量上，并把<strong>哪些是算出来的、哪些是输入的</strong>分清。</p>
+<blockquote>
+<p><strong>设定 3.5（有效光速）.</strong> 设光在势 <span class="math inline">\(\Phi\)</span> 中的有效速度为</p>
+</blockquote>
+<p><span class="math display">\[
+c_{\rm eff}(\Phi)=c\Bigl(1+\frac{\Phi}{c^2}\Bigr).
+\tag{3.3}
+\]</span></p>
+<blockquote>
+<p id="thm-3-6"><strong>定理 3.6（偏折角可由两条独立路径算）.</strong> 给定 (3.3)，光线经过质量为 <span class="math inline">\(M\)</span> 的物体、碰撞参数 <span class="math inline">\(b\)</span> 时的偏折角可由</p>
+</blockquote>
+<p><strong>(a)</strong> 射线方程的数值积分；<strong>(b)</strong> 程函（eikonal）近似</p>
+<p>两条路径算出，两者结果一致。</p>
+<p><em>证明（数值）.</em> 这是数值论证：在五个碰撞参数上分别用两条路径算，比值 <span class="math inline">\([1.0047,1.0057,1.0065,1.0064,1.0043]\)</span>、平均 <span class="math inline">\(1.0055\)</span>——即两条路径一致到 <span class="math inline">\(0.55\%\)</span>。另：射线积分与步长无关（<span class="math inline">\(b=60\)</span> 时步长 <span class="math inline">\(0.2/0.1/0.05/0.025\)</span> 全给同一个值）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>这一项的来历.</strong> 标量弱场度规只扰时间分量：<span class="math inline">\(ds^2=-(1+2\Phi/c^2)c^2dt^2+dl^2\)</span>。光线走零测地线，<span class="math inline">\(ds^2=0\)</span> 给</p>
+<p><span class="math display">\[
+\frac{dl}{dt}=c\sqrt{1+\frac{2\Phi}{c^2}}\approx c\Bigl(1+\frac{\Phi}{c^2}\Bigr),
+\]</span></p>
+<p>故 (3.3) 里的系数是 <span class="math inline">\(1\)</span> 而非 <span class="math inline">\(2\)</span>——那个 <span class="math inline">\(2\)</span> 在<strong>度规</strong>上、开方后减半到<strong>速度</strong>上。等价地写成 <span class="math inline">\(c_{\rm eff}^2=c^2(1+2\Phi/c^2)\)</span>。</p>
+<p><strong>为什么这个因子要紧</strong>：偏折角由折射率 <span class="math inline">\(n=c/c_{\rm eff}\approx1-\Phi/c^2=1+GM/(rc^2)\)</span> 积分给出，<span class="math inline">\(\alpha=2GM/(bc^2)\)</span>——恰为 GR 的 <span class="math inline">\(4GM/(bc^2)\)</span> 的<strong>一半</strong>。若把系数误写成 <span class="math inline">\(2\)</span>，算出的就是<strong>全</strong>偏折角，与 (3.4) 冲突。</p>
+<blockquote>
+<p id="prop-3-7"><strong>命题 3.7（<span class="math inline">\(c_{\rm eff}\)</span> 是具名输入）.</strong> (3.3) 这一项<strong>不是</strong>从场方程推出的：本库的 <span class="math inline">\(c\)</span> 是常数、Laplacian 不依赖 <span class="math inline">\(\Phi\)</span>。故 (3.3) 是一笔<strong>具名条件（C）</strong>。</p>
+</blockquote>
+<p><em>证明.</em> 场方程 <span class="math inline">\(L\varphi=-x\)</span> 里 <span class="math inline">\(L\)</span> 与 <span class="math inline">\(\varphi\)</span> 无关，<span class="math inline">\(c\)</span> 是每步位移（Zb005）；(3.3) 引入的 <span class="math inline">\(\Phi\)</span> 依赖是额外的。</p>
+<p><strong>数值（对比 GR）.</strong> 太阳边缘：</p>
+<p><span class="math display">\[
+\alpha_{\rm scalar}=0.876&#39;&#39;\quad\text{vs}\quad\alpha_{\rm GR}=1.751&#39;&#39;;\qquad
+\frac{\alpha_{\rm scalar}}{\alpha_{\rm GR}}=\frac12 .
+\tag{3.4}
+\]</span></p>
+<p>我独立核验：<span class="math inline">\(\alpha_{\rm GR}=4GM/(Rc^2)=1.7516&#39;&#39;\)</span>、<span class="math inline">\(\alpha_{\rm scalar}=2GM/(Rc^2)=0.8758&#39;&#39;\)</span>，比值恰 <span class="math inline">\(1/2\)</span>——这是<strong>标量型</strong>偏折与<strong>张量型</strong>（GR）偏折的已知比值。</p>
+<p><span class="math display">\[
+\boxed{\;\text{偏折角的\underline{计算}已证（两条独立路径）};\quad c_{\rm eff}\ \text{这一项是\underline{具名输入}};\quad \text{与 GR 之比}=\frac12.\;}
+\]</span></p>
+<p><strong>读法（这条的用处）.</strong> 它把”能不能解释光偏折”拆成两问：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">问</th>
+<th style="text-align: left;">答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">偏折角<strong>怎么算</strong>？</td>
+<td style="text-align: left;">射线方程／程函，两条路径互验（定理 3.6）</td>
+</tr>
+<tr>
+<td style="text-align: left;">为什么是<strong>这个</strong> <span class="math inline">\(c_{\rm eff}\)</span>？</td>
+<td style="text-align: left;">一笔输入（命题 3.7）</td>
+</tr>
+<tr>
+<td style="text-align: left;">与 GR 差多少？</td>
+<td style="text-align: left;">标量侧恰差一倍（<span class="math inline">\(1/2\)</span>）；张量侧见 <code>Zb015</code> 推论 5.5</td>
+</tr>
+</tbody>
+</table>
+<p>故本库的标量势给出的是<strong>标量型</strong>偏折（<span class="math inline">\(2M/b=0.8758&#39;&#39;\)</span>）；张量侧由 <code>Zb015</code> 推论 5.5 给出：在推论 5.4 的 Schwarzschild 解上取零测地线，偏折为 <span class="math inline">\(4M/b=1.7516&#39;&#39;\)</span>，两者之比恰为 <span class="math inline">\(2\)</span>。</p>
+<blockquote>
+<p id="thm-3-8"><strong>定理 3.8（叠加原理精确成立）.</strong> 场方程 <span class="math inline">\(L\varphi=-x\)</span> 在源上是<strong>线性</strong>的，故叠加原理<strong>精确</strong>成立（不是近似）。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(L\)</span> 是线性算子：<span class="math inline">\(L(\varphi_1+\varphi_2)=L\varphi_1+L\varphi_2=-(x_1+x_2)\)</span>。数值核对：叠加的相对偏差 <span class="math inline">\(1.4\times10^{-15}\)</span>（浮点精度）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>推论（后牛顿参数 <span class="math inline">\(\beta_{\rm PPN}\)</span> 的对象前提）.</strong> 后牛顿参数 <span class="math inline">\(\beta_{\rm PPN}\)</span> 的来源是”<strong>引力自能也产生引力</strong>”，即源里要含 <span class="math inline">\(\varphi\)</span> 本身。由定理 3.8，本库的源只由物质给出、<strong>不含</strong> <span class="math inline">\(\varphi\)</span>，故那一项是一笔<strong>具名输入</strong>。</p>
+<p><span class="math display">\[
+\boxed{\;\text{源的\underline{线性性}已证};\quad \text{源含}\ \varphi\ \text{的自能项是\underline{具名输入}}.\;}
+\]</span></p>
+<p><strong>边界（张量扇区）.</strong> 本推论说的是标量线性扇区；静态球对称真空的张量解（<code>Zb015</code> 推论 5.4）的 isotropic 展开给 <span class="math inline">\(\beta_{\rm PPN}=1\)</span>（<code>Zb015</code> 推论 5.5）。</p>
+<hr />
+<h2 id="记账">§4 记账</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(L\varphi=-x\)</span></td>
+<td style="text-align: left;"><strong>结构选择（I）</strong></td>
+<td style="text-align: left;">“势是源的线性函数”是一条读法</td>
+</tr>
+<tr>
+<td style="text-align: left;">可解性 ⟺ <span class="math inline">\(Q=0\)</span></td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">定理 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">一维闭式解</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">定理 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">三维 <span class="math inline">\(1/r\)</span></td>
+<td style="text-align: left;"><strong>定理（连续极限）</strong></td>
+<td style="text-align: left;">定理 3.1、3.2；有限格是慢收敛（§3 核验）</td>
+</tr>
+<tr>
+<td style="text-align: left;">偏折角两条路径一致</td>
+<td style="text-align: left;"><strong>定理（数值）</strong></td>
+<td style="text-align: left;">定理 3.6；<span class="math inline">\(c_{\rm eff}\)</span> 是具名输入（命题 3.7）</td>
+</tr>
+<tr>
+<td style="text-align: left;">张量侧偏折 <span class="math inline">\(4M/b\)</span></td>
+<td style="text-align: left;"><strong>定理（<code>Zb015</code> 推论 5.5）</strong></td>
+<td style="text-align: left;">(5.4) 的零测地线；太阳 <span class="math inline">\(1.7516&#39;&#39;\)</span>（与标量侧之比 <span class="math inline">\(2\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">叠加精确</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">定理 3.8（线性算子）；<span class="math inline">\(\beta_{\rm PPN}\)</span> 项是具名输入（标量线性扇区）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="量纲">§5 量纲</h2>
+<ul>
+<li><span class="math inline">\(x\)</span>：荷（计数）；<span class="math inline">\(\varphi\)</span>：势。</li>
+<li>由 <span class="math inline">\(L\varphi=-x\)</span>：<span class="math inline">\([\varphi]=[x]\,[L]^{-1}\)</span>；<span class="math inline">\(L\)</span> 无量纲时两者同量纲。</li>
+<li>本篇不引入有量纲常数。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.2</td>
+<td style="text-align: left;">可解性 ⟺ 总荷为零；解集 <span class="math inline">\(+c\mathbf 1\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">一维闭式解</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.2</td>
+<td style="text-align: left;">斜率＝累积荷</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.3</td>
+<td style="text-align: left;">偶极源 ⟹ 全程非零、线性</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.1／定理 3.1／定理 3.2</td>
+<td style="text-align: left;">三维 <span class="math inline">\(1/r\)</span> 的连续极限；幅度 <span class="math inline">\(=1/(4\pi\sigma)\)</span> 由键几何</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.6</td>
+<td style="text-align: left;">偏折角可由射线方程与程函两条独立路径算（互验到 <span class="math inline">\(0.5\%\)</span>）</td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">§3.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.7</td>
+<td style="text-align: left;"><span class="math inline">\(c_{\rm eff}\)</span> 的<strong>那一项</strong>是具名输入（场方程不产生它）</td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">§3.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.8</td>
+<td style="text-align: left;">叠加原理精确成立（线性算子）</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论（<span class="math inline">\(\beta_{\rm PPN}\)</span>）</td>
+<td style="text-align: left;">标量线性扇区：源含 <span class="math inline">\(\varphi\)</span> 的自能项是具名输入；张量侧 <span class="math inline">\(\beta_{\rm PPN}=1\)</span> 见 <code>Zb015</code> 推论 5.5</td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">§3.5</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb012,
+  title  = {弱场与泊松：离散泊松方程的可解性、显式解与长程势},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb012},
+  url    = {https://sdoygb.github.io/Zero/Zb012/}
+}</pre></div><div class="nav"><a href="../Zb011/">← Zb011</a><a href="../Zb013/">Zb013 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

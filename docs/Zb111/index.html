@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb111 · H2 的价键 CI：ionic 项的矩阵元、变分下界与结合能的剩余差距</title>
+<meta name="description" content="H2 的价键 CI：ionic 项的矩阵元、变分下界与结合能的剩余差距">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb111 · H2 的价键 CI：ionic 项的矩阵元、变分下界与结合能的剩余差距</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb110（Heitler–London 的 $J,K$）、Zb036（氢 1s）、Zb020（反对称化与自旋统计）、Zb042（$1/r$）</td></tr><tr><th>登记日期</th><td>2026-11-24</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把 Heitler–London 缺的 <strong>ionic 项</strong>补进三构型价键 CI，并算清它补了多少：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{三构型}:\ |C\rangle=\frac{|ab\rangle+|ba\rangle}{\sqrt{2(1+S^2)}},\quad |A\rangle=|aa\rangle,\quad |B\rangle=|bb\rangle;\\
+&amp;\textbf{重叠}:\ O_{AC}=O_{BC}=\frac{2S}{\sqrt{2(1+S^2)}},\quad O_{AB}=S^2;\\
+&amp;\textbf{矩阵元}:\ H_{AA}=2(E_{1s}-V_{ab})+U_{aa}+\frac1R,\quad H_{AC}=\frac{2(h_{aa}S+h_{ab}+X)}{\sqrt{2(1+S^2)}}+\frac{O_{AC}}{R};\\
+&amp;\textbf{结果}:\ E_{\rm CI}(R{=}1.6)=-1.1173\ \text{Ha},\ \text{结合能}\ 3.19\ \text{eV}\ (\text{HL }3.12,\ \text{实验 }4.75).
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>五条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>三构型与重叠</strong>（定理 1.1）：共价 <span class="math inline">\(|C\rangle\)</span> 与 ionic <span class="math inline">\(|A\rangle,|B\rangle\)</span> 的重叠矩阵 <span class="math inline">\(O\)</span> 显式给出（<span class="math inline">\(O_{AC}=0.851\)</span> 于 <span class="math inline">\(R=1.4\)</span>）。</li>
+<li><strong>矩阵元</strong>（定理 1.2）：<span class="math inline">\(H_{CC}\)</span> 即 Zb110 的 <span class="math inline">\(E_{\rm HL}\)</span>；<span class="math inline">\(H_{AA}\)</span> 含 <span class="math inline">\(U_{aa}=5/8\)</span> 的电子排斥与 <span class="math inline">\(V_{ab}\)</span> 的核吸引；<span class="math inline">\(H_{AC}\)</span> 含核排斥乘重叠——漏掉这一项会违反变分原理。</li>
+<li><strong>变分下界</strong>（定理 1.3）：广义本征值 <span class="math inline">\(\ge\)</span> 真实基态；数值 <span class="math inline">\(R=1.6\)</span> 给 <span class="math inline">\(-1.1173\)</span> Ha（HL <span class="math inline">\(-1.1146\)</span>）。</li>
+<li><strong>ionic 只补 <span class="math inline">\(0.07\)</span> eV</strong>（表 1）：<span class="math inline">\(R=1.6\)</span> 的改进 <span class="math inline">\(-0.0027\)</span> Ha；<span class="math inline">\(R=1.8\)</span> 给 <span class="math inline">\(-0.0039\)</span> Ha——<strong>ionic 项不是 33% 差距的主因</strong>。</li>
+<li><strong>剩余差距是基组</strong>（命题 1.4）：<span class="math inline">\(1s\)</span> only 的 CI 给 <span class="math inline">\(3.19\)</span> eV，实验 <span class="math inline">\(4.75\)</span> eV 差 <span class="math inline">\(1.56\)</span> eV；缺的是 <span class="math inline">\(2p\)</span> 极化（基组），不是构型数。</li>
+</ol>
+<p><strong>一处记账</strong>：<span class="math inline">\(R\)</span> 是初值·边界；<span class="math inline">\(U_{aa}=5/8\)</span>、<span class="math inline">\(V_{ab}\)</span>、<span class="math inline">\(Z_{ab}\)</span>、<span class="math inline">\(S\)</span> 是导出（氢基闭式）；<span class="math inline">\(W,X\)</span> 是数值（MC）；<span class="math inline">\(2p\)</span> 基组不在本篇（C）。</p>
+<hr />
+<h2 id="三构型与重叠">§1 三构型与重叠</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（三构型）.</strong> 用 Zb036 的两个 <span class="math inline">\(1s\)</span>（<span class="math inline">\(\psi_a,\psi_b\)</span>）与 Zb020 的反对称化： <span class="math display">\[|C\rangle=\frac{|ab\rangle+|ba\rangle}{\sqrt{2(1+S^2)}},\qquad |A\rangle=|aa\rangle,\qquad |B\rangle=|bb\rangle,\]</span> 其中 <span class="math inline">\(|ab\rangle=\psi_a(1)\psi_b(2)\)</span>（单态的空间对称部分）。</p>
+</blockquote>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（重叠矩阵）.</strong> <span class="math display">\[O=\begin{pmatrix}1&amp;O_{AC}&amp;O_{AC}\\O_{AC}&amp;1&amp;S^2\\O_{AC}&amp;S^2&amp;1\end{pmatrix},\qquad O_{AC}=\frac{2S}{\sqrt{2(1+S^2)}} .\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(O_{CC}=1\)</span>（归一化）；<span class="math inline">\(O_{AA}=O_{BB}=1\)</span>；<span class="math inline">\(O_{AB}=\langle aa|bb\rangle=S^2\)</span>；<span class="math inline">\(O_{AC}=\langle aa|(ab+ba)\rangle/\sqrt{2(1+S^2)}=(S+S)/\sqrt{2(1+S^2)}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：<span class="math inline">\(R=1.4\)</span> 时 <span class="math inline">\(O_{AC}=0.851\)</span>、<span class="math inline">\(O_{AB}=0.567\)</span>——三构型近线性相关（<span class="math inline">\(O\)</span> 的最小本征值 <span class="math inline">\(0.048\)</span>），故必须用广义本征值（不是普通对角化）。</p>
+<hr />
+<h2 id="矩阵元">§2 矩阵元</h2>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（单电子量）.</strong> <span class="math inline">\(h_{aa}=\langle a|h|a\rangle=E_{1s}-V_{ab}\)</span>、<span class="math inline">\(h_{ab}=\langle a|h|b\rangle=S E_{1s}-Z_{ab}\)</span>，其中 <span class="math display">\[V_{ab}=\langle a|\tfrac1{r_b}|a\rangle=\frac1R-e^{-2R}\Bigl(\frac1R+1\Bigr),\qquad Z_{ab}=\langle a|\tfrac1{r_b}|b\rangle=(1+R)e^{-R}.\]</span></p>
+</blockquote>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（矩阵元）.</strong> 以 <span class="math inline">\(h=h_1+h_2+1/r_{12}\)</span>、<span class="math inline">\(H&#39;=h+1/R\)</span>： <span class="math display">\[H_{CC}=-1+\frac{J+K}{1+S^2}\ (\text{Zb110}),\qquad H_{AA}=2h_{aa}+U_{aa}+\frac1R,\]</span> <span class="math display">\[H_{AB}=2S h_{ab}+W+\frac{S^2}{R},\qquad
+H_{AC}=\frac{2(h_{aa}S+h_{ab}+X)}{\sqrt{2(1+S^2)}}+\frac{O_{AC}}{R},\]</span> <span class="math display">\[U_{aa}=\langle aa|\tfrac1{r_{12}}|aa\rangle=\frac58,\qquad W=\langle aa|\tfrac1{r_{12}}|bb\rangle,\qquad X=\langle aa|\tfrac1{r_{12}}|ab\rangle .\]</span></p>
+</blockquote>
+<p><em>证明.</em> 逐项展开 <span class="math inline">\(\langle A|H&#39;|B\rangle\)</span>：<span class="math inline">\(h_1\)</span> 给 <span class="math inline">\(\langle a|h|b\rangle\langle a|b\rangle\)</span>、<span class="math inline">\(h_2\)</span> 给 <span class="math inline">\(\langle a|b\rangle\langle a|h|b\rangle\)</span>、<span class="math inline">\(1/r_{12}\)</span> 给 <span class="math inline">\(W\)</span>、核排斥给 <span class="math inline">\(1/R\cdot O_{AB}=S^2/R\)</span>，即 <span class="math inline">\(H_{AB}\)</span>。<span class="math inline">\(H_{AC}\)</span> 同法：<span class="math inline">\(\langle aa|H&#39;|ab\rangle=h_{aa}S+h_{ab}+X\)</span>，<span class="math inline">\(\langle aa|H&#39;|ba\rangle\)</span> 同值，除以 <span class="math inline">\(\sqrt{2(1+S^2)}\)</span>，再加核排斥乘 <span class="math inline">\(O_{AC}\)</span>。<span class="math inline">\(H_{AA}\)</span> 与 <span class="math inline">\(H_{CC}\)</span> 由定义直接给。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：核排斥项必须乘重叠（<span class="math inline">\(S^2\)</span>、<span class="math inline">\(O_{AC}\)</span>）——漏掉它会使广义本征值低于真实基态，违反变分原理（这是本篇的最小核验：含它时 <span class="math inline">\(E_{\rm CI}\ge-1.174\)</span>）。</p>
+<hr />
+<h2 id="变分下界与数值">§3 变分下界与数值</h2>
+<blockquote>
+<p id="thm-1-3"><strong>定理 1.3（变分）.</strong> 三构型基的广义本征值 <span class="math display">\[E_{\rm CI}=\min\operatorname{eig}\bigl(O^{-1/2}HO^{-1/2}\bigr)\ \ge\ E_{\rm exact}.\]</span></p>
+</blockquote>
+<p><em>证明.</em> 对任意试探 <span class="math inline">\(\Psi=\sum_ic_i|i\rangle\)</span>，<span class="math inline">\(E=\langle\Psi|H|\Psi\rangle/\langle\Psi|\Psi\rangle\ge E_{\rm exact}\)</span>（Rayleigh–Ritz）；<span class="math inline">\(\min\)</span> 是它的下确界。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>表 1 · 三构型 CI（MC 积分，<span class="math inline">\(3\times10^6\)</span>；误差量级 <span class="math inline">\(10^{-2}\)</span> Ha）</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(R\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(S\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(H_{CC}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(H_{AA}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(E_{\rm CI}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(E_{\rm CI}-H_{CC}\)</span></th>
+<th style="text-align: right;">结合能（eV）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(1.2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.8072\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.0723\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.8757\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.0725\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.0002\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.97\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(1.4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.7529\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.1061\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.8808\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.1069\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.0008\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.91\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(1.6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.6972\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.1146\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.8675\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.1173\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.0027\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.19\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(1.8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.6414\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.1124\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.8455\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.1163\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.0039\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.17\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：ionic 混合的改进 <span class="math inline">\(0.0002\to0.0039\)</span> Ha（<span class="math inline">\(0.005\to0.11\)</span> eV），随 <span class="math inline">\(R\)</span> 增大——因为 ionic 构型的能量 <span class="math inline">\(H_{AA}\)</span> 与共价的差随 <span class="math inline">\(R\)</span> 缩小（<span class="math inline">\(0.197\to0.267\)</span> Ha 的差与 <span class="math inline">\(H_{AC}\)</span> 之比）。<strong>最高改进 <span class="math inline">\(0.11\)</span> eV，离 <span class="math inline">\(1.56\)</span> eV 的差距差一个量级。</strong></p>
+<hr />
+<h2 id="剩余差距基组不是构型">§4 剩余差距：基组，不是构型</h2>
+<blockquote>
+<p id="prop-1-4"><strong>命题 1.4（<span class="math inline">\(1s\)</span> only 的上限）.</strong> 三构型 CI 的结合能 <span class="math inline">\(3.19\)</span> eV；实验 <span class="math inline">\(4.75\)</span> eV，差 <span class="math inline">\(1.56\)</span> eV（<span class="math inline">\(33\%\)</span>）。这个差距<strong>不是</strong>”再加构型”能补的：三构型已含全部 <span class="math inline">\(1s\)</span> 空间的单态构型（共价＋两 ionic），故 <span class="math inline">\(1s\)</span> 空间内的 FCI 上限就是 <span class="math inline">\(3.19\)</span> eV。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(1s\)</span> 空间只有两个空间轨道（<span class="math inline">\(a,b\)</span>），两电子单态空间维数 <span class="math inline">\(3\)</span>（共价＋两 ionic）——三构型已完备；故 <span class="math inline">\(3.19\)</span> eV 是该基组的 FCI 上限，剩余差距必来自基组外（<span class="math inline">\(2p\)</span> 极化、双激发到 <span class="math inline">\(2p\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：这是”补 ionic 项之后仍差 33%“的定量答案：<strong><span class="math inline">\(1s\)</span>-only 的完整 FCI 只有 <span class="math inline">\(3.19\)</span> eV；实验的 <span class="math inline">\(4.75\)</span> eV 需要 <span class="math inline">\(2p\)</span> 极化（把 <span class="math inline">\(1s\)</span> 向另一核极化）</strong>。下一步见 <strong>Zb112</strong>：σ 对称的 <span class="math inline">\(2p_z\)</span> 基、4 函数变分框架与极化改进 <span class="math inline">\(0.038\)</span> Ha（<span class="math inline">\(1.0\)</span> eV）的对照；<span class="math inline">\(4.2\)</span> eV 的台阶与剩余 <span class="math inline">\(0.55\)</span> eV 在那一篇。</p>
+<hr />
+<h2 id="记账ci">§5 记账（C／I）</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(R\)</span></td>
+<td style="text-align: left;"><strong>初值·边界</strong></td>
+<td style="text-align: left;">两核距离</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(S,V_{ab},Z_{ab},U_{aa}\)</span></td>
+<td style="text-align: left;"><strong>导出（氢基闭式）</strong></td>
+<td style="text-align: left;">定理 1.1／定义 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(W,X\)</span></td>
+<td style="text-align: left;"><strong>数值（MC）</strong></td>
+<td style="text-align: left;">命题 1.3 的积分；误差 <span class="math inline">\(10^{-2}\)</span> Ha</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(H_{CC}\)</span></td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">Zb110 的 <span class="math inline">\(J,K\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">三构型基的完备性</td>
+<td style="text-align: left;"><strong>定理（<span class="math inline">\(1s\)</span> 空间内）</strong></td>
+<td style="text-align: left;">定理 1.3／命题 1.4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(2p\)</span> 极化</td>
+<td style="text-align: left;"><strong>C／不在本篇</strong></td>
+<td style="text-align: left;">下一步的基组</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(1s\)</span> only</strong>：三构型是 <span class="math inline">\(1s\)</span> 空间的全部单态；<span class="math inline">\(2p\)</span> 极化不在，故结合能上限 <span class="math inline">\(3.19\)</span> eV 是基组上限，不是 H2 的理论极限。</li>
+<li><strong><span class="math inline">\(W,X\)</span> 的 MC 误差</strong>：<span class="math inline">\(10^{-2}\)</span> Ha 量级；改进量 <span class="math inline">\(0.003\)</span> Ha 在误差边缘，表 1 的”改进”只作量级。</li>
+<li><strong>核排斥乘重叠</strong>：这是本篇的最小核验；漏掉会违反变分（<span class="math inline">\(E_{\rm CI}&lt;-1.174\)</span>）。</li>
+<li><strong>三重态不在</strong>：三构型是单态；三重态由 Zb110 的 <span class="math inline">\(E_+\)</span> 给。</li>
+<li><strong>只到两中心</strong>：三中心/多中心 CI 不在。</li>
+</ol>
+<hr />
+<h2 id="复跑">§7 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-</span> <span class="op">&lt;&lt;&#39;PY&#39;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="st">import numpy as np, math</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="st">rng=np.random.default_rng(23)</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="st">def sample_1s(n):</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="st">    r=rng.gamma(3.0,0.5,n); ct=rng.uniform(-1,1,n); ph=rng.uniform(0,2*np.pi,n)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="st">    st=np.sqrt(1-ct**2)</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="st">    return np.stack([r*st*np.cos(ph), r*st*np.sin(ph), r*ct],axis=1)</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="st">def S(R): return math.exp(-R)*(1+R+R*R/3)</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="st">def Vab(R): return 1/R-math.exp(-2*R)*(1/R+1)</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="st">def Zab(R): return (1+R)*math.exp(-R)</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="st">def WX(R,n=3000000):</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="st">    Rv=np.array([0,0,R]); a=sample_1s(n); b=sample_1s(n)+Rv</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="st">    d12=np.linalg.norm(a-b,axis=1); ra1=np.linalg.norm(a,axis=1); rb1=np.linalg.norm(a-Rv,axis=1)</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="st">    ra2=np.linalg.norm(b,axis=1); rb2=np.linalg.norm(b-Rv,axis=1)</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="st">    w1=np.exp(-(rb1-ra1)); w2=np.exp(-(ra2-rb2))</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="st">    return (w1*w2/d12).mean(), (w2/d12).mean()</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="st">for R in [1.4,1.6]:</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="st">    s=S(R); v=Vab(R); z=Zab(R); oac=2*s/math.sqrt(2*(1+s*s))</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="st">    W,X=WX(R); hAA=-0.5-v; hAB=-0.5*s-z</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="st">    HAA=2*hAA+0.625+1/R</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="st">    HAB=2*s*hAB+W+s*s/R</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="st">    HAC=(2*(hAA*s+hAB+X))/math.sqrt(2*(1+s*s))+oac/R</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="st">    print(R, round(s,4), round(hAA,4), round(hAB,4), round(HAA,4), round(HAB,4), round(HAC,4))</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="op">PY</span></span></code></pre></div>
+<p><strong>核对数</strong>：<span class="math inline">\(R=1.4\)</span> 给 <span class="math inline">\(S=0.7529\)</span>、<span class="math inline">\(O_{AC}=0.851\)</span>、<span class="math inline">\(H_{AA}=-0.881\)</span>、<span class="math inline">\(H_{AC}=-0.949\)</span>；<span class="math inline">\(R=1.6\)</span> 给 <span class="math inline">\(E_{\rm CI}=-1.1173\)</span>（HL <span class="math inline">\(-1.1146\)</span>）。</p>
+<p><strong>一句话</strong>：<strong>三构型 CI 补上了 ionic 项，但它只补 <span class="math inline">\(0.1\)</span> eV 量级；<span class="math inline">\(1s\)</span> 空间的 FCI 上限是 <span class="math inline">\(3.19\)</span> eV，实验 <span class="math inline">\(4.75\)</span> eV 的剩余差距在基组（<span class="math inline">\(2p\)</span> 极化），不在构型数。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb111,
+  title  = {H2 的价键 CI：ionic 项的矩阵元、变分下界与结合能的剩余差距},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb111},
+  url    = {https://sdoygb.github.io/Zero/Zb111/}
+}</pre></div><div class="nav"><a href="../Zb110/">← Zb110</a><a href="../Zb112/">Zb112 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

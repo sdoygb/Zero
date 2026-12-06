@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zs009 · 繁殖资源的四本账：输入参数、可行集与夺利路径</title>
+<meta name="description" content="繁殖资源的四本账：输入参数、可行集与夺利路径">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zs009 · 繁殖资源的四本账：输入参数、可行集与夺利路径</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zs001（零和判据）、Zs002（记录层）、Zs003（政治场）、Zs004（贸易）、Zs005（指标）、Zs006（战争与和平）、Zs008（三层账）；Zb004（守恒与流）、Zb006（舞台）、Zb017（源·舞台·传播·锚）、Zb043（重播种与容量）、Zb044（选择）、Zb049（引擎）、Zb071（因果偏序）、Zb074（记录层）、Zb084（因果集合与记录）、Zb085（跨代不增）、Zb086（边界通量）、Zb098（记录驱动与随机重播种）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`src/zs009_resources.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>2 项</summary><div>`data/zs009_reproduction_resources.csv`、`data/zs009_resources_table.md`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-15</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把「人类繁殖需要哪些资源」写成一组<strong>输入参数</strong>，并把它们放进 Zero 的四本账。核心不是给每个资源一个数，而是先判<strong>它在哪本账上、按什么方式动、能不能零和</strong>。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{资源向量}:\quad r=(r_1,\dots,r_{70}),\qquad r_i\mapsto(\mathrm M,\mathrm S,\mathrm R,\mathrm O,\mathrm T,\mathrm B);\\
+&amp;\textbf{可行集}:\quad V=\{r:\ Ar\ge b\},\qquad b\ \text{是 C/F（输入，不是定理）};\\
+&amp;\textbf{流转}:\quad \text{物质是流，土地是重划，记录是写入，读出是重加权};\\
+&amp;\textbf{偏好}:\quad m\succ F\succ R\succ n\quad(n\le N_{\max});\\
+&amp;\textbf{战争}:\quad \Delta L=(\Delta Q,\Delta R,\Delta\Gamma,\Delta y),\quad \text{不是标量，也不是概率}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>六条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>资源分类（命题 1.2）</strong>：70 项资源分入六类账——物质 <span class="math inline">\(\mathrm M\)</span>、舞台 <span class="math inline">\(\mathrm S\)</span>、记录 <span class="math inline">\(\mathrm R\)</span>、读出/期权 <span class="math inline">\(\mathrm O\)</span>、时间/引擎 <span class="math inline">\(\mathrm T\)</span>、边界/制度 <span class="math inline">\(\mathrm B\)</span>；只有 <span class="math inline">\(\mathrm M\)</span> 是可流、可守恒的。</li>
+<li><strong>可行集（命题 2.1）</strong>：繁殖可行要求 <span class="math inline">\(r\in V\)</span>；<span class="math inline">\(r\notin V\)</span> 时不存在繁殖路径；<span class="math inline">\(r\in V\)</span> 只是必要，不是充分（引擎/选择另计）。</li>
+<li><strong>流转（定理 3.1–3.4）</strong>：物质满足连续性方程；土地/空间是舞台重划；记录只增；安全/期权是边界/读出，不是存量。</li>
+<li><strong>偏好序（定理 4.1）</strong>：给定适应度 <span class="math inline">\(F\)</span>（C），偏好序为「可行集余量 <span class="math inline">\(m\)</span> ＞ 适应度 <span class="math inline">\(F\)</span> ＞ 记录细化 ＞ 种子数 <span class="math inline">\(n\)</span>（封顶）」。</li>
+<li><strong>夺利路径（定理 5.1–5.4）</strong>：写记录的路径不能严格周期；舞台重划不是旧图上的流；路径依赖＝选择不交换；新期权只能从循环外来。</li>
+<li><strong>文化遗传（命题 8.1–8.7）</strong>：生物基因与文化知识是同一种 <span class="math inline">\(g_R\)</span> 重播种的两种载体；文化殖民＝记录写入＋重播种；计数不零和，份额/读出可零和；<strong>文化传播方向由记录容量/合法性决定，军事胜利 ≠ 记录胜利</strong>；征服者可被记录层吸收，人口载体反馈放大这一方向。</li>
+</ol>
+<p><strong>一处记账</strong>：70 项资源的<strong>账户归属</strong>是结构选择（I）；具体数值/门槛是 F/C。给定归属，六条都是定理或构造。</p>
+<hr />
+<h2 id="资源向量与六类账">§1 资源向量与六类账</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（繁殖资源向量）.</strong> 记 <span class="math display">\[
+r=(r_1,\dots,r_{70})\in\prod_{i=1}^{70}\mathcal R_i,
+\tag{1.1}
+\]</span> 其中每个 <span class="math inline">\(r_i\)</span> 是「一项繁殖所需资源」的读数。<span class="math inline">\(\mathrm M/\mathrm S/\mathrm R/\mathrm O\)</span> 是<strong>四本主账</strong>；<span class="math inline">\(\mathrm T/\mathrm B\)</span> 是两本<strong>辅助账</strong>（时间/引擎、边界/制度）。每项按主账归入 <span class="math display">\[
+\mathrm M\ \text{物质},\quad \mathrm S\ \text{舞台/空间},\quad \mathrm R\ \text{记录},\quad \mathrm O\ \text{读出/期权},\quad \mathrm T\ \text{时间/引擎},\quad \mathrm B\ \text{边界/制度}.
+\tag{1.2}
+\]</span></p>
+</blockquote>
+<p><strong>分类汇总</strong>（完整 70 项见 §6）：</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">主要资源</th>
+<th style="text-align: left;">主账</th>
+<th style="text-align: right;">项数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">生理/营养</td>
+<td style="text-align: left;">食物、蛋白质、微量营养素、饮水、空气、睡眠</td>
+<td style="text-align: left;">M/T</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td style="text-align: left;">居住/空间</td>
+<td style="text-align: left;">住房、宅基地、耕地、公共空间、交通通道</td>
+<td style="text-align: left;">S/R</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td style="text-align: left;">能源/物资</td>
+<td style="text-align: left;">能源、衣物、工具、机械、建材、通信、种子牲畜</td>
+<td style="text-align: left;">M/T/B</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td style="text-align: left;">健康/生殖</td>
+<td style="text-align: left;">医疗、产科、疫苗、卫生、药品、伴侣、婚配、避孕</td>
+<td style="text-align: left;">B/O/R</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td style="text-align: left;">时间/照护</td>
+<td style="text-align: left;">父母时间、家务、托育、教育、社区互助</td>
+<td style="text-align: left;">T/B/O</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td style="text-align: left;">社会/记录</td>
+<td style="text-align: left;">身份、婚姻、财产、土地权、社保、教育/医疗资格、家族、宗教、联盟</td>
+<td style="text-align: left;">R</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td style="text-align: left;">安全/边界</td>
+<td style="text-align: left;">治安、和平、国防、迁移通道、灾害缓冲、防疫</td>
+<td style="text-align: left;">B/S</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td style="text-align: left;">经济/制度</td>
+<td style="text-align: left;">收入、信贷、市场、货币、公共品</td>
+<td style="text-align: left;">M/B</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td style="text-align: left;">信息/文化</td>
+<td style="text-align: left;">育儿知识、语言教育、意义信仰、社会信任</td>
+<td style="text-align: left;">O/R</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;">生态/环境</td>
+<td style="text-align: left;">空气水、生物多样性、气候、土地肥力</td>
+<td style="text-align: left;">M/S</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;">文化遗传/传播</td>
+<td style="text-align: left;">语言、学校、媒体、出版、宗教、法律、文化产品、平台、档案、翻译</td>
+<td style="text-align: left;">R/B/O</td>
+<td style="text-align: right;">10</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p id="prop-1-2"><strong>命题 1.2（账户归属决定动法）.</strong> 在定义 1.1 的归属下： (a) <span class="math inline">\(\mathrm M\)</span> 类资源满足守恒/连续性方程，可沿边流、可经边界通量、可有源/汇； (b) <span class="math inline">\(\mathrm S\)</span> 类资源是舞台/边界，改变它＝换舞台，不是旧图上的流； (c) <span class="math inline">\(\mathrm R\)</span> 类资源是记录，逐点只增，由闭合事件写入； (d) <span class="math inline">\(\mathrm O\)</span> 类资源是读出/期权，不守恒，由边界/记录/权重决定。</p>
+</blockquote>
+<p><em>证明.</em> (a) Zb004 定理 2.2（连续性）与 Zb086 定理 2.2（边界通量）；(b) Zb006（舞台是输入）与 Zb004 定理 2.2（<span class="math inline">\(B\)</span> 由舞台给定）；(c) Zb074 命题 1.2、Zb084 命题 4.3；(d) Zb086 定理 1.3、Zb098 定理 4.1。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：土地不是「一大块物质」；土地的<strong>物质内容</strong>（土壤、水、矿产）在 <span class="math inline">\(\mathrm M\)</span>，土地的<strong>控制/主权</strong>在 <span class="math inline">\(\mathrm R\)</span>，土地的<strong>可进入性/空间</strong>在 <span class="math inline">\(\mathrm S\)</span>。把它当单一资源，是层错位。</p>
+<hr />
+<h2 id="可行集与繁殖条件">§2 可行集与繁殖条件</h2>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（可行集）.</strong> 给定约束矩阵 <span class="math inline">\(A\)</span> 与门槛 <span class="math inline">\(b\)</span>（C/F）， <span class="math display">\[
+V:=\{r:\ Ar\ge b,\ \text{记录/舞台/因果约束}\}.
+\tag{2.1}
+\]</span> 若 <span class="math inline">\(r\in V\)</span>，称该资源向量<strong>可行</strong>。</p>
+</blockquote>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（可行集判据）.</strong> (a) 若 <span class="math inline">\(r\notin V\)</span>，则不存在繁殖路径。 (b) 若 <span class="math inline">\(r\in V\)</span>，繁殖<strong>可能</strong>，但不保证发生；是否发生还取决于引擎、选择与记录（Zb049、Zb044）。</p>
+</blockquote>
+<p><em>证明.</em> (a) 由 <span class="math inline">\(V\)</span> 的定义，<span class="math inline">\(Ar\ge b\)</span> 是繁殖路径的必要条件；缺一项即路径中断。(b) 可行性只是必要条件；引擎是否进入繁殖支、选择是否落在繁殖方向，分别由 Zb049（引擎）与 Zb044（选择）决定，故不保证。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-2"><strong>推论 2.2（资源表不是效用）.</strong> 资源向量只给「能不能」，不给「值不值」；同样的 <span class="math inline">\(r\in V\)</span> 可以支持不同的繁殖策略，排序需要偏好 <span class="math inline">\(U\)</span>（C/I）。</p>
+</blockquote>
+<p><em>证明.</em> 由命题 2.1：<span class="math inline">\(V\)</span> 只含可行性；偏好是 <span class="math inline">\(V\)</span> 上的额外序，不由 <span class="math inline">\(V\)</span> 唯一确定。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：70 项资源是<strong>输入参数</strong>，不是「幸福指数」。同一组资源，在不同制度/记录/偏好下可以产生不同结果。</p>
+<hr />
+<h2 id="资源流转的四种方式">§3 资源流转的四种方式</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（物质流）.</strong> 对 <span class="math inline">\(\mathrm M\)</span> 类资源，任意历史满足 <span class="math display">\[
+x(\tau)=x(0)+Bf,\qquad
+Q_S(\tau)-Q_S(0)=-\Phi_{\partial S}+\Sigma_S,
+\tag{3.1}
+\]</span> 其中 <span class="math inline">\(f\in\mathbb Z^E\)</span> 是边流，<span class="math inline">\(\Phi_{\partial S}\)</span> 是净边界通量，<span class="math inline">\(\Sigma_S\)</span> 是源/汇。</p>
+</blockquote>
+<p><em>证明.</em> Zb004 定理 2.2；Zb086 定理 2.2；源/汇由 Zb017 的源位给出。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（土地/空间是重划，不是流）.</strong> 若资源 <span class="math inline">\(r_i\in\mathrm S\)</span> 的控制或边界改变，则它改变舞台 <span class="math inline">\(\Gamma\)</span> 或子系统边界 <span class="math inline">\(\partial S\)</span>；旧图的连续性方程不再适用。</p>
+</blockquote>
+<p><em>证明.</em> Zb006 把舞台列为结构选择；Zb004 定理 2.2 的 <span class="math inline">\(B\)</span> 由 <span class="math inline">\(\Gamma\)</span> 给定。换 <span class="math inline">\(\Gamma\)</span> 即换 <span class="math inline">\(B\)</span>，不是在旧 <span class="math inline">\(B\)</span> 上选 <span class="math inline">\(f\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-3-3"><strong>定理 3.3（记录只增）.</strong> 对 <span class="math inline">\(r_i\in\mathrm R\)</span>， <span class="math display">\[
+R_{t+1}=R_t+g(m_t),\quad g\ge0;\qquad
+\text{非零写入}\iff\beta_1&gt;0;\qquad
+\text{周期段写入总量为零}.
+\tag{3.2}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> Zb074 命题 1.2（只增）；Zb084 命题 4.3（入档门）；Zb084 命题 5.1（周期段写入为零）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-3-4"><strong>定理 3.4（安全/期权是边界，不是存量）.</strong> 对 <span class="math inline">\(r_i\in\mathrm O\)</span>，其改变不服从物质守恒；它只能经边界/端口、记录或读出权重改变；新的可分辨性/期权只能来自初值、新层、结构改变、生长。</p>
+</blockquote>
+<p><em>证明.</em> Zb086 定理 1.3（均值只经边界）；Zb074 命题 1.2（记录只增）；Zb098 定理 4.1（新可分辨性出口）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-3-5"><strong>推论 3.5（零和只在物质账的闭合边界上）.</strong> 只有 <span class="math inline">\(\mathrm M\)</span> 类资源在闭合边界下零和；<span class="math inline">\(\mathrm S/\mathrm R/\mathrm O\)</span> 不是零和。把土地、权利、安全当物质固定饼，是<strong>假零和</strong>。</p>
+</blockquote>
+<p><em>证明.</em> Zs001 定理 2.3（物质零和判据）与定理 5.2（假零和误差）；定理 3.2–3.4。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：70 项资源里，只有第一类（<span class="math inline">\(\mathrm M\)</span>）能写成「转移」；其余三类要么是重划、要么是写入、要么是重加权。<strong>「夺利」不是一种转移，是四种动作的组合。</strong></p>
+<hr />
+<h2 id="偏好序">§4 偏好序</h2>
+<blockquote>
+<p id="def-4-1"><strong>定义 4.1（适应度与余量）.</strong> 适应度 <span class="math inline">\(F:X\to\mathbb R\)</span> 是具名条件（C）；可行集余量 <span class="math display">\[
+m(r):=\min_k \mathrm{slack}_k(r)
+\tag{4.1}
+\]</span> 是资源向量到可行集边界的距离。</p>
+</blockquote>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（偏好序）.</strong> 给定 <span class="math inline">\(F\)</span>（C），跨代子系统的偏好序是字典序： <span class="math display">\[
+r\succ r&#39;\iff
+\begin{cases}
+m(r)&gt;m(r&#39;),\\
+\text{或 }m=m&#39;\text{ 且 }F(r)&gt;F(r&#39;),\\
+\text{或 }F=F&#39;\text{ 且 }R(r)\text{ 比 }R(r&#39;)\text{ 更细},\\
+\text{或 }R=R&#39;\text{ 且 }n(r)&gt;n(r&#39;)\ (n\le N_{\max}).
+\end{cases}
+\tag{4.2}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 第一层：若 <span class="math inline">\(m\le0\)</span>，跨代路径终止（命题 2.1），故可行集优先。第二层：给定可行，<span class="math inline">\(F\)</span> 是选择的方向（Zb098 命题 3.1）。第三层：记录是唯一进入 seed 的跨代载体（Zb074 定义 2.1、命题 1.2）。第四层：种子数受容量封顶（Zb043 定理 2.2、Zb085 定理 5.1）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-4-2"><strong>推论 4.2（「尽量多生」是赌注，不是基本法）.</strong> 种子数 <span class="math inline">\(n\)</span> 超过容量 <span class="math inline">\(N_{\max}\)</span> 后不增加可分辨内容；在记录质量低/环境不确定时多生是对冲，在记录质量高/环境可预测时少生精养更优。</p>
+</blockquote>
+<p><em>证明.</em> 由 Zb043 定理 2.2、Zb085 定理 5.1（容量不增）与定理 4.1 的第四层。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：偏好序的<strong>排序</strong>是结构推导；<strong>权重</strong>（多看重安全 vs 记录 vs 后代）是 C/I。资源表只给 <span class="math inline">\(V\)</span>，偏好序给 <span class="math inline">\(V\)</span> 上的方向；两者合起来才是「夺利」的决策结构。</p>
+<hr />
+<h2 id="夺利路径与战争向量">§5 夺利路径与战争向量</h2>
+<blockquote>
+<p id="def-5-1"><strong>定义 5.1（事件与路径）.</strong> 一次事件 <span class="math inline">\(e_t\)</span> 是四类的组合： <span class="math display">\[
+e_t=(\Delta\Gamma_t,\ f_t,\ g_t,\ w_t),
+\tag{5.1}
+\]</span> 分别对应重划、流、写入、重加权。因果路径 <span class="math inline">\(\pi=(e_{t_1},\dots,e_{t_k})\)</span> 满足 <span class="math inline">\(e_{t_i}\prec e_{t_{i+1}}\)</span>（Zb071 定义 1.2、命题 2.2）。</p>
+</blockquote>
+<blockquote>
+<p id="thm-5-1"><strong>定理 5.1（写记录的路径不能严格周期）.</strong> 若路径在周期段上写入了非零记录，则它不能回到原状态；严格周期的过程只能写零记录。</p>
+</blockquote>
+<p><em>证明.</em> Zb074 命题 1.2（只增）与 Zb084 命题 5.1（周期段写入为零）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-5-2"><strong>定理 5.2（舞台重划不是旧图上的流）.</strong> 若路径改变 <span class="math inline">\(\Gamma\)</span> 或 <span class="math inline">\(\partial S\)</span>，则它不能写成旧图上的 <span class="math inline">\(f\)</span>；旧连续性方程失效。</p>
+</blockquote>
+<p><em>证明.</em> 定理 3.2；Zb004 定理 2.2；Zb006。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-5-3"><strong>定理 5.3（路径依赖）.</strong> 若选择算子不交换，<span class="math inline">\([E_A,E_B]\ne0\)</span>，则「先 A 后 B」与「先 B 后 A」给出不同状态。</p>
+</blockquote>
+<p><em>证明.</em> Zb044 定理 3.1：两个正交投影的乘积仍是投影 <span class="math inline">\(\iff\)</span> 交换。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-5-4"><strong>定理 5.4（新期权只能从循环外来）.</strong> 只靠循环重复的路径不能产生新的可分辨性/期权；新期权只能来自初值、新层、结构改变、生长。</p>
+</blockquote>
+<p><em>证明.</em> Zb098 定理 4.1。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-5-5"><strong>推论 5.5（战争是向量，不是标量）.</strong> 一条夺利路径的「利」是 <span class="math display">\[
+\Delta L(\pi)=\sum_i\bigl(\Delta Q_{t_i},\ \Delta R_{t_i},\ \Delta\Gamma_{t_i},\ \Delta y_{t_i}\bigr),
+\tag{5.2}
+\]</span> 四项量纲/守恒性不同，不能相加；要压成标量必须给偏好 <span class="math inline">\(U\)</span>（C/I）。战争不是 Zero 的概率对象；它是暂态、写记录、跨层的路径。</p>
+</blockquote>
+<p><em>证明.</em> 由定理 3.1–3.4（四项不同）、定理 5.1（暂态写记录）、Zb001（不设概率）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：战争不是「抢一块固定饼」，而是<strong>同时改物质流、舞台边界、记录、读出</strong>的路径。不同战争类型的四元组签名不同；先判类型，再谈得失。</p>
+<hr />
+<h2 id="输入参数表70-项">§6 输入参数表（70 项）</h2>
+<p><strong>账户代码</strong>：<span class="math inline">\(\mathrm M\)</span> 物质；<span class="math inline">\(\mathrm S\)</span> 舞台/空间；<span class="math inline">\(\mathrm R\)</span> 记录；<span class="math inline">\(\mathrm O\)</span> 读出/期权；<span class="math inline">\(\mathrm T\)</span> 时间/引擎；<span class="math inline">\(\mathrm B\)</span> 边界/制度。 <strong>档位代码</strong>：F＝观测/数据；C＝具名条件；I＝结构选择；D＝定义。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">编号</th>
+<th style="text-align: left;">资源</th>
+<th style="text-align: center;">主账</th>
+<th style="text-align: left;">单位/读法</th>
+<th style="text-align: left;">角色</th>
+<th style="text-align: center;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">R01</td>
+<td style="text-align: left;">热量与食物</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: left;">kcal/人/日</td>
+<td style="text-align: left;">流量/门槛</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R02</td>
+<td style="text-align: left;">蛋白质</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: left;">g/人/日</td>
+<td style="text-align: left;">流量/门槛</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R03</td>
+<td style="text-align: left;">微量营养素</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: left;">mg/μg/人/日</td>
+<td style="text-align: left;">流量/门槛</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R04</td>
+<td style="text-align: left;">清洁饮水</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: left;">L/人/日</td>
+<td style="text-align: left;">流量/门槛</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R05</td>
+<td style="text-align: left;">清洁空气</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: left;">μg/m³（污染物）</td>
+<td style="text-align: left;">流量/门槛</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R06</td>
+<td style="text-align: left;">睡眠与休息</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: left;">h/人/日</td>
+<td style="text-align: left;">容量/门槛</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R07</td>
+<td style="text-align: left;">住房面积</td>
+<td style="text-align: center;">S</td>
+<td style="text-align: left;">m²/人</td>
+<td style="text-align: left;">存量/门槛</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td style="text-align: center;">R08</td>
+<td style="text-align: left;">宅基地/土地使用权</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: left;">权属记录</td>
+<td style="text-align: left;">记录</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td style="text-align: center;">R09</td>
+<td style="text-align: left;">耕地/可居住土地</td>
+<td style="text-align: center;">S</td>
+<td style="text-align: left;">ha/户</td>
+<td style="text-align: left;">舞台</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td style="text-align: center;">R10</td>
+<td style="text-align: left;">公共空间/基础设施</td>
+<td style="text-align: center;">S</td>
+<td style="text-align: left;">m²/人、覆盖率</td>
+<td style="text-align: left;">舞台/存量</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td style="text-align: center;">R11</td>
+<td style="text-align: left;">交通与迁移通道</td>
+<td style="text-align: center;">S</td>
+<td style="text-align: left;">km、通行能力</td>
+<td style="text-align: left;">舞台/通道</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td style="text-align: center;">R12</td>
+<td style="text-align: left;">能源（燃料/电力）</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: left;">kWh/人/日</td>
+<td style="text-align: left;">流量</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R13</td>
+<td style="text-align: left;">衣物与被褥</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: left;">件/人</td>
+<td style="text-align: left;">存量</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R14</td>
+<td style="text-align: left;">厨具与生活工具</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: left;">件/户</td>
+<td style="text-align: left;">存量</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R15</td>
+<td style="text-align: left;">生产工具/机械</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: left;">台/户、马力</td>
+<td style="text-align: left;">引擎/容量</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R16</td>
+<td style="text-align: left;">建材与矿产</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: left;">吨/户</td>
+<td style="text-align: left;">存量/流量</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R17</td>
+<td style="text-align: left;">通信设备与信息通道</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: left;">带宽/覆盖率</td>
+<td style="text-align: left;">通道</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R18</td>
+<td style="text-align: left;">种子/牲畜/生产资料</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: left;">kg/户、头/户</td>
+<td style="text-align: left;">存量/流量</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R19</td>
+<td style="text-align: left;">基础医疗</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: left;">医生/千人、床位</td>
+<td style="text-align: left;">公共品/门槛</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R20</td>
+<td style="text-align: left;">产科与生殖健康</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: left;">服务覆盖率</td>
+<td style="text-align: left;">门槛</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R21</td>
+<td style="text-align: left;">疫苗与儿童保健</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: left;">覆盖率</td>
+<td style="text-align: left;">门槛</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R22</td>
+<td style="text-align: left;">卫生与排污</td>
+<td style="text-align: center;">S</td>
+<td style="text-align: left;">管网覆盖率</td>
+<td style="text-align: left;">舞台/公共品</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R23</td>
+<td style="text-align: left;">药品与急救</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: left;">供应天数</td>
+<td style="text-align: left;">存量/流量</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R24</td>
+<td style="text-align: left;">伴侣/婚配机会</td>
+<td style="text-align: center;">O</td>
+<td style="text-align: left;">匹配率、性比</td>
+<td style="text-align: left;">期权/门槛</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td style="text-align: center;">R25</td>
+<td style="text-align: left;">性比与婚姻制度</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: left;">性别比、制度类型</td>
+<td style="text-align: left;">记录/结构</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td style="text-align: center;">R26</td>
+<td style="text-align: left;">避孕与生育选择</td>
+<td style="text-align: center;">O</td>
+<td style="text-align: left;">使用率、可及性</td>
+<td style="text-align: left;">期权</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R27</td>
+<td style="text-align: left;">父母照护时间</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: left;">h/孩/日</td>
+<td style="text-align: left;">容量/门槛</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R28</td>
+<td style="text-align: left;">家务劳动</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: left;">h/户/日</td>
+<td style="text-align: left;">容量</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R29</td>
+<td style="text-align: left;">托育与学前教育</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: left;">学位/千人</td>
+<td style="text-align: left;">公共品/门槛</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R30</td>
+<td style="text-align: left;">教育与技能时间</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: left;">年/人</td>
+<td style="text-align: left;">容量/期权</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R31</td>
+<td style="text-align: left;">社区互助</td>
+<td style="text-align: center;">O</td>
+<td style="text-align: left;">网络规模/频次</td>
+<td style="text-align: left;">期权/读出</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R32</td>
+<td style="text-align: left;">身份/户籍/公民权</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: left;">权属记录</td>
+<td style="text-align: left;">记录</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td style="text-align: center;">R33</td>
+<td style="text-align: left;">婚姻/生育许可</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: left;">法律状态</td>
+<td style="text-align: left;">记录</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td style="text-align: center;">R34</td>
+<td style="text-align: left;">财产权/继承权</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: left;">权属记录</td>
+<td style="text-align: left;">记录</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td style="text-align: center;">R35</td>
+<td style="text-align: left;">土地使用权</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: left;">权属记录</td>
+<td style="text-align: left;">记录</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td style="text-align: center;">R36</td>
+<td style="text-align: left;">社会保障/福利资格</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: left;">资格记录</td>
+<td style="text-align: left;">记录/期权</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td style="text-align: center;">R37</td>
+<td style="text-align: left;">教育资格</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: left;">资格记录</td>
+<td style="text-align: left;">记录/期权</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td style="text-align: center;">R38</td>
+<td style="text-align: left;">医疗资格</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: left;">资格记录</td>
+<td style="text-align: left;">记录/期权</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td style="text-align: center;">R39</td>
+<td style="text-align: left;">家族/宗族记录</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: left;">谱系/关系</td>
+<td style="text-align: left;">记录</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R40</td>
+<td style="text-align: left;">宗教/文化合法性</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: left;">承认/规范</td>
+<td style="text-align: left;">记录</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td style="text-align: center;">R41</td>
+<td style="text-align: left;">联盟/庇护关系</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: left;">关系记录</td>
+<td style="text-align: left;">记录/期权</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td style="text-align: center;">R42</td>
+<td style="text-align: left;">治安/法治</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: left;">案件率/法治指数</td>
+<td style="text-align: left;">公共品/边界</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R43</td>
+<td style="text-align: left;">和平/无战争</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: left;">冲突状态</td>
+<td style="text-align: left;">边界/状态</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R44</td>
+<td style="text-align: left;">国防/威慑</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: left;">军费/能力比</td>
+<td style="text-align: left;">边界/期权</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R45</td>
+<td style="text-align: left;">边界/迁移通道</td>
+<td style="text-align: center;">S</td>
+<td style="text-align: left;">开放度/通行</td>
+<td style="text-align: left;">舞台/通道</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td style="text-align: center;">R46</td>
+<td style="text-align: left;">灾害/气候缓冲</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: left;">保险/储备/适应能力</td>
+<td style="text-align: left;">期权/边界</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R47</td>
+<td style="text-align: left;">公共卫生/防疫</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: left;">覆盖率/响应时间</td>
+<td style="text-align: left;">公共品/边界</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R48</td>
+<td style="text-align: left;">收入/就业</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: left;">收入/人/月</td>
+<td style="text-align: left;">流量</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R49</td>
+<td style="text-align: left;">信贷/保险</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: left;">可及性/覆盖率</td>
+<td style="text-align: left;">期权/边界</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R50</td>
+<td style="text-align: left;">市场/贸易通道</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: left;">贸易额/连通度</td>
+<td style="text-align: left;">通道</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R51</td>
+<td style="text-align: left;">货币/价格稳定</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: left;">通胀率/汇率</td>
+<td style="text-align: left;">读数/边界</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R52</td>
+<td style="text-align: left;">公共品/基础设施</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: left;">覆盖率/质量</td>
+<td style="text-align: left;">公共品</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R53</td>
+<td style="text-align: left;">育儿/健康知识</td>
+<td style="text-align: center;">O</td>
+<td style="text-align: left;">识字率/信息可及</td>
+<td style="text-align: left;">期权/读出</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R54</td>
+<td style="text-align: left;">语言/教育</td>
+<td style="text-align: center;">O</td>
+<td style="text-align: left;">教育年限/语言能力</td>
+<td style="text-align: left;">期权</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R55</td>
+<td style="text-align: left;">意义/信仰/归属</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: left;">认同/信任</td>
+<td style="text-align: left;">记录/读出</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td style="text-align: center;">R56</td>
+<td style="text-align: left;">社会信任/网络</td>
+<td style="text-align: center;">O</td>
+<td style="text-align: left;">信任度/网络规模</td>
+<td style="text-align: left;">期权/读出</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R57</td>
+<td style="text-align: left;">清洁空气/水</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: left;">污染物/水质</td>
+<td style="text-align: left;">流量/门槛</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R58</td>
+<td style="text-align: left;">生物多样性/生态服务</td>
+<td style="text-align: center;">S</td>
+<td style="text-align: left;">物种数/服务价值</td>
+<td style="text-align: left;">舞台/容量</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R59</td>
+<td style="text-align: left;">气候适宜性</td>
+<td style="text-align: center;">S</td>
+<td style="text-align: left;">温湿/极端事件</td>
+<td style="text-align: left;">舞台/边界</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">R60</td>
+<td style="text-align: left;">土地肥力/水源</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: left;">有机质/水量</td>
+<td style="text-align: left;">存量/流量</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">C01</td>
+<td style="text-align: left;">语言/教学语言</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: left;">使用率/课堂语言</td>
+<td style="text-align: left;">记录/读出</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td style="text-align: center;">C02</td>
+<td style="text-align: left;">学校教育体系</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: left;">入学率/课程</td>
+<td style="text-align: left;">制度/舞台</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">C03</td>
+<td style="text-align: left;">媒体/新闻/广播</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: left;">覆盖率/份额</td>
+<td style="text-align: left;">通道/读出</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">C04</td>
+<td style="text-align: left;">出版/书籍/图书馆</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: left;">出版量/藏书</td>
+<td style="text-align: left;">记录</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">C05</td>
+<td style="text-align: left;">宗教机构/仪式</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: left;">参与率/场所</td>
+<td style="text-align: left;">记录</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">C06</td>
+<td style="text-align: left;">法律/制度模板</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: left;">采纳度</td>
+<td style="text-align: left;">记录/制度</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td style="text-align: center;">C07</td>
+<td style="text-align: left;">文化产品（影视/音乐/游戏）</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: left;">市场份额</td>
+<td style="text-align: left;">记录/读出</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">C08</td>
+<td style="text-align: left;">数字平台/社交网络</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: left;">用户/带宽</td>
+<td style="text-align: left;">通道/读出</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">C09</td>
+<td style="text-align: left;">档案馆/博物馆/遗产</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: left;">藏品/访问</td>
+<td style="text-align: left;">记录</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">C10</td>
+<td style="text-align: left;">翻译/学术交流</td>
+<td style="text-align: center;">O</td>
+<td style="text-align: left;">翻译量/合作</td>
+<td style="text-align: left;">期权/通道</td>
+<td style="text-align: center;">F</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：这张表是<strong>输入清单</strong>，不是结论。每一项的数值/门槛是 F/C；账户归属是 I；给定归属，§3–§5 的定理成立。表可以扩展——新增资源时，先问「它在哪本账上」，再问「它怎么动」。</p>
+<hr />
+<h2 id="边界与记账">§7 边界与记账</h2>
+<ol type="1">
+<li><strong>F（观测/数据）</strong>：70 项资源的具体数值、门槛、替代弹性；本篇不给数值。</li>
+<li><strong>C（具名条件）</strong>：适应度 <span class="math inline">\(F\)</span>、法律/制度门槛、偏好权重；给定它们，定理 4.1 成立。</li>
+<li><strong>I（结构选择）</strong>：账户归属、舞台/子系统划分、资源表的粒度、偏好的具体函数形式。</li>
+<li><strong>D（定义）</strong>：资源向量、可行集、事件四元组、路径。</li>
+<li><strong>不声称</strong>：不声称「所有战争都为资源」；不声称「资源表完备」；不声称「偏好序唯一」；不声称「战争可预测」。</li>
+<li><strong>开放（背靠 Zb049 定理 2.1）</strong>：引擎是否进入繁殖支、选择是否落在繁殖方向；这是 C/I，不是本篇定理。</li>
+<li><strong>开放（背靠 Zb098 定理 4.1）</strong>：新资源/新期权的出现；只能来自初值、新层、结构改变、生长。</li>
+</ol>
+<hr />
+<h2 id="文化遗传第二种跨代载体">§8 文化遗传：第二种跨代载体</h2>
+<h3 id="载体">8.1 载体</h3>
+<blockquote>
+<p id="def-8-1"><strong>定义 8.1（载体）.</strong> 一个<strong>载体</strong>是把记录类映射为下一代 seed 的结构： <span class="math display">\[
+\mathrm{seed}_{t+1}=K\,R_t.
+\tag{8.1}
+\]</span> 生物载体（DNA）把基因记录写入 seed；符号载体（语言、学校、媒体、法律、宗教、档案）把知识/规范记录写入 seed。两者都是记录驱动的重播种 <span class="math inline">\(g_R\)</span>。</p>
+</blockquote>
+<blockquote>
+<p id="prop-8-1"><strong>命题 8.1（两种载体，同一结构）.</strong> 生物遗传与文化遗传满足同一跨代递归（Zb074 定义 2.1）、同一只增律（Zb074 命题 1.2）与同一容量上界（Zb043 定理 2.2、Zb085 定理 5.1）；区别只在<strong>载体与目标</strong>（后代 vs 任何带端口的子系统），这是结构选择（I）。</p>
+</blockquote>
+<p><em>证明.</em> 两者都把记录 <span class="math inline">\(R\)</span> 映射为 seed（Zb074 定义 2.1）；记录只增（Zb074 命题 1.2）；跨代容量不增（Zb043 定理 2.2、Zb085 定理 5.1）。载体与目标是 I。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：<strong>「生小孩」与「文化殖民」不是两种无关的事，是同一种 <span class="math inline">\(g_R\)</span> 的两种载体。</strong> 前者垂直传给后代，后者水平/斜向传给任何有端口的子系统。</p>
+<h3 id="文化殖民">8.2 文化殖民</h3>
+<blockquote>
+<p id="thm-8-2"><strong>定理 8.2（文化殖民＝记录写入＋重播种）.</strong> 文化殖民是一条在目标子系统上写记录 <span class="math inline">\(g\)</span>、重加权 <span class="math inline">\(w\)</span> 的路径，使目标未来的 seed <span class="math inline">\(K R\)</span> 携带殖民者的记录类；它不是物质转移，旧记录也不被删除（只增），但旧记录在读出中的<strong>份额</strong>可以下降。</p>
+</blockquote>
+<p><em>证明.</em> 记录写入由 Zb074 命题 1.2、Zb084 命题 4.3（非零入档 <span class="math inline">\(\iff\beta_1&gt;0\)</span>）；seed 由 Zb074 定义 2.1；记录不删除由只增律。物质账不参与，故不是物质转移。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-8-3"><strong>推论 8.3（计数不零和，份额可零和）.</strong> 在计数账上，文化殖民不零和（记录总数增加）；在读出/份额账上，若目标容量固定，新记录类可以挤占旧记录类的份额，表现为「文化流失」。<strong>「流失」是份额损失，不是记录计数损失。</strong></p>
+</blockquote>
+<p><em>证明.</em> 计数只增（Zb074 命题 1.2）；份额是读出量，受容量 <span class="math inline">\(I_{\rm rec}\le\ln(1+\lambda/\kappa)\)</span>（Zb074 命题 7.2）与粗粒化（Zb047 定理 3.2）约束；固定容量下的份额竞争是零和的。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：文化殖民之所以「像」零和，是因为它争的是<strong>注意力/读出份额</strong>，不是物质。旧文化没有被删除，只是被挤到读出的边缘；这正是 Zs002 的「遗忘是份额稀释/粗粒化，不是记录衰减」。</p>
+<h3 id="与军事路径的替代">8.3 与军事路径的替代</h3>
+<blockquote>
+<p id="thm-8-4"><strong>定理 8.4（军事/文化路径的替代）.</strong> 给定同一记录传播目标 <span class="math inline">\(F\)</span>（C），军事路径与文化路径都是 <span class="math inline">\(g_R\)</span> 路径，但四元组签名不同：军事路径改变 <span class="math inline">\(\Delta Q,\Delta\Gamma,\Delta R\)</span>；文化路径主要改变 <span class="math inline">\(\Delta R,\Delta y\)</span>，<span class="math inline">\(\Delta Q,\Delta\Gamma\)</span> 较小。偏好序（定理 4.1）会在可行集内选择成本更低的路径；具体权重是 C/I。</p>
+</blockquote>
+<p><em>证明.</em> 由定理 3.1–3.4（四类事件签名）与定理 4.1（偏好序）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-8-5"><strong>推论 8.5（文化防御也是记录写入）.</strong> 对文化殖民的防御（语言政策、课程、媒体、文化复兴）也是记录写入＋重加权；若它引入新层/新容量/新端口，可以正和（混合、双语、新文化层）；若只在固定容量内置换，则是份额零和。</p>
+</blockquote>
+<p><em>证明.</em> 由定理 8.2 与 Zb098 定理 4.1（新可分辨性只从循环外来）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-8-6"><strong>命题 8.6（记录吸收：军事胜利 ≠ 记录胜利）.</strong> 设两个记录类 <span class="math inline">\(R_A,R_B\)</span>，容量 <span class="math inline">\(C_A&gt;C_B\)</span>、读出权重 <span class="math inline">\(w_A&gt;w_B\)</span>（C/I）。若征服者控制了舞台/精英（<span class="math inline">\(\Delta\Gamma\)</span>），但必须治理被征服人口，则 <span class="math inline">\(g_R\)</span> 的下一代 seed 选择 <span class="math inline">\(R_A\)</span> 的比例上升；征服者的记录类份额下降，被征服者的记录类份额上升。<strong>军事胜利改变舞台/精英，不自动改变记录层。</strong></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(g_R\)</span> 在纤维内选适应度最高者（Zb098 命题 3.1）；给定 <span class="math inline">\(C_A&gt;C_B,w_A&gt;w_B\)</span>，<span class="math inline">\(R_A\)</span> 的治理适应度更高，故 <span class="math inline">\(\mathrm{seed}=K R\)</span> 越来越用 <span class="math inline">\(R_A\)</span>（Zb074 定义 2.1）。舞台控制不改变 <span class="math inline">\(R\)</span>；记录只增（Zb074 命题 1.2），旧记录不被删除，新记录类被写入。方向由 <span class="math inline">\(C,w\)</span> 决定，<span class="math inline">\(C,w\)</span> 是 C/I。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-8-7"><strong>推论 8.7（人口载体反馈）.</strong> 若记录类 <span class="math inline">\(R_A\)</span> 的容量 <span class="math inline">\(C_A\)</span> 随其载体人口 <span class="math inline">\(N_A\)</span> 单调增（C），则 <span class="math inline">\(N_A\)</span> 越大 → <span class="math inline">\(C_A\)</span> 越高 → <span class="math inline">\(g_R\)</span> 越选 <span class="math inline">\(R_A\)</span> → <span class="math inline">\(N_A\)</span> 进一步增长；该正反馈受物质/可行集约束，新层/新作物提高上限。</p>
+</blockquote>
+<p><em>证明.</em> 由命题 8.6（选择高容量类）与 Zb043 定理 2.2、Zb085 定理 5.1（容量/跨代约束）；上限由 Zs001 定理 2.3（物质零和边界）与 Zb098 定理 4.1（新层/新结构提高可分辨性）给出。正反馈的强度与 <span class="math inline">\(C(N)\)</span> 的形状是 C/I；给定它们，方向是推论。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>测量（F）</strong>：语言份额、课程份额、媒体份额、制度采纳度、下一代 seed 中记录类的占比；容量 <span class="math inline">\(C\)</span> 可用识字率/文本量/行政文书量/载体人口近似；<span class="math inline">\(w\)</span> 可用合法性/承认/考试配额近似。：语言份额、课程份额、媒体份额、制度采纳度、下一代 seed 中记录类的占比；这些是读出/份额指标，不是物质指标。</p>
+<p><strong>约束</strong>：记录容量（Zb074 命题 7.2）、端口带宽（Zb085 命题 3.2）、舞台（学校/媒体/法律）、物质资源、因果锥（Zb071）、选择（Zb044）。</p>
+<p><strong>边界</strong>： 1. 文化殖民不总是有意的；可以是市场、移民、教育、媒体等 emergent 过程。 2. 不做好坏判断；只给账：计数、份额、记录类、载体。 3. 文化不是物质；旧记录不被删除；份额下降是读出效应。 4. 文化遗传与基因遗传可以叠加、替代、互补；权重是 C/I。 5. 「文化」在库内不是独立对象；它是记录类（L1’）与读出（R）的合取。</p>
+<hr />
+<h2 id="参考文献">参考文献</h2>
+<ul>
+<li>Zs001：零和判据（定理 2.3）、假零和（定理 5.2）</li>
+<li>Zs002：记录层（定理 2.1）、正和两本账（定理 4.2–4.4）</li>
+<li>Zs003：选择算子（定理 2.1/3.1）</li>
+<li>Zs004：贸易是通道（定理 1/3）</li>
+<li>Zs005：比值与证据门槛</li>
+<li>Zs006：战争与和平是读出层</li>
+<li>Zs008：三层账（定理 1/4）</li>
+<li>Zb004：连续性（定理 2.2）、守恒泛函唯一（定理 4.2）</li>
+<li>Zb006：舞台是输入</li>
+<li>Zb017：源·舞台·传播·锚</li>
+<li>Zb043：重播种与容量（定理 2.2、命题 2.3）</li>
+<li>Zb044：选择（定理 2.1/3.1）</li>
+<li>Zb049：引擎（定理 2.1）</li>
+<li>Zb071：因果偏序（定义 1.2、命题 2.2）</li>
+<li>Zb074：记录（定义 1.1/2.1、命题 1.2/7.2）</li>
+<li>Zb084：因果集合与记录（命题 4.3/5.1）</li>
+<li>Zb085：跨代不增（定理 5.1）</li>
+<li>Zb086：边界通量（定理 1.3/2.2）</li>
+<li>Zb098：记录驱动与随机重播种（命题 3.1、定理 4.1）</li>
+</ul>
+<h2 id="结构核验">结构核验</h2>
+<p><code>src/zs009_resources.py</code> → <code>data/zs009_reproduction_resources.csv</code>：70 行、11 个类别、6 类账户；表列数一致。资源表的账户归属是 I；数值/门槛是 F/C。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zs009,
+  title  = {繁殖资源的四本账：输入参数、可行集与夺利路径},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zs009},
+  url    = {https://sdoygb.github.io/Zero/Zs009/}
+}</pre></div><div class="nav"><a href="../Zs008/">← Zs008</a><a href="../Zs010/">Zs010 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb088 · 旋转读出：科氏项是连接项，不是源</title>
+<meta name="description" content="旋转读出：科氏项是连接项，不是源">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb088 · 旋转读出：科氏项是连接项，不是源</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb006（平移不变性与行模）、Zb029（局部相位、协变导数、离散联络）、Zb017（源·舞台·传播·锚）、Zb064（离散守恒的连续介质有效理论）、Zb087（天气的舞台三件与三层账）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb088_coriolis_connection.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb088_coriolis_connection.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-07</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>把”随舞台旋转的读出”写成一个坐标变换，场方程在那里的样子<strong>完全由链式法则定死</strong>：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{读出}:\ v(y,t)=u(R(\omega t)y,t),\qquad \partial_\varphi:=(\mathbf Jy)\!\cdot\!\nabla;\\
+&amp;\textbf{一阶}:\ (\partial_t-\omega\,\partial_\varphi)v=\partial_t u;\\
+&amp;\textbf{二阶}:\ (\partial_t-\omega\,\partial_\varphi)^2v=\partial_t^2v-2\omega\,\partial_t\partial_\varphi v+\omega^2\partial_\varphi^2 v;\\
+&amp;\textbf{离散}:\ D_\tau:=\Delta_\tau+I-P^{-1},\quad D_\tau v=P^{-(\tau+1)}\Delta_\tau u,\quad D_\tau^2v=-c^2LP^{-1}v(\tau+1);\\
+&amp;\textbf{数}:\ 4.4\times10^{-16},\ 2.4\times10^{-15},\ 0,\ 5.6\times10^{-16};\quad \text{去掉连接项}\ 0.81/3.92/3.29/6.20.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>五条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>一阶恒等式（定理 2.1）</strong>：共转读出下，惯性系的 <span class="math inline">\(\partial_t\)</span> 换成 <span class="math inline">\(\partial_t-\omega\partial_\varphi\)</span>；这是链式法则，不是新物理。S1 残差 <span class="math inline">\(4.4\times10^{-16}\)</span>，S1b 的有限差分误差比 <span class="math inline">\(4.00\)</span>（二阶收敛）。</li>
+<li><strong>二阶展开（定理 3.1）</strong>：平方后恰好出现 <span class="math inline">\(2\omega\partial_t\partial_\varphi\)</span> 与 <span class="math inline">\(\omega^2\partial_\varphi^2\)</span> 两项，系数<strong>由读出固定</strong>，不是自由参数。S3 残差 <span class="math inline">\(2.4\times10^{-15}\)</span>。</li>
+<li><strong>判据方向（S2、S3 control）</strong>：把 <span class="math inline">\(\omega\)</span> 项去掉，残差跳到 <span class="math inline">\(0.81\)</span>（一阶）与 <span class="math inline">\(3.92\)</span>（二阶）——两项都不能省。</li>
+<li><strong>记账</strong>：<span class="math inline">\(\omega\)</span> 是<strong>舞台参数（I）</strong>，<span class="math inline">\(c\)</span> 是<strong>锚</strong>；两个系数不引入任何新常数（Zb017 的源位也未被动用）。</li>
+<li><strong>离散版本（定理 6.1／6.2）</strong>：旋转换成图自同构 <span class="math inline">\(P\)</span>，连接项就是 <span class="math inline">\(I-P^{-1}\)</span>；二阶恒等式 <span class="math inline">\(D_\tau^2v=-c^2LP^{-1}v(\tau+1)\)</span> 把”惯性＋2×科氏＋离心”写成纯矩阵恒等式，S4／S5 残差 <span class="math inline">\(0\)</span>／<span class="math inline">\(5.6\times10^{-16}\)</span>，去掉连接项跳到 <span class="math inline">\(3.29\)</span>／<span class="math inline">\(6.20\)</span>。</li>
+</ol>
+<hr />
+<h2 id="读出的变换">§1 读出的变换</h2>
+<p>取惯性读出的平面 <span class="math inline">\(\{x\}\)</span> 与共转读出的平面 <span class="math inline">\(\{y\}\)</span>，二者由</p>
+<p><span class="math display">\[
+x=R(\omega t)\,y,\qquad R(\theta)=\begin{pmatrix}\cos\theta&amp;-\sin\theta\\ \sin\theta&amp;\cos\theta\end{pmatrix}
+\tag{1.1}
+\]</span></p>
+<p>相连。同一个物理态在两种读出下写成 <span class="math inline">\(u\)</span>（惯性）与 <span class="math inline">\(v\)</span>（共转）：</p>
+<p><span class="math display">\[
+v(y,t)=u\bigl(R(\omega t)y,\ t\bigr).
+\tag{1.2}
+\]</span></p>
+<p>(1.2) 是<strong>读出的定义</strong>，不是假设：它只说明”同一点被两个坐标系怎么标”。</p>
+<hr />
+<h2 id="一阶partial_t-换掉">§2 一阶：<span class="math inline">\(\partial_t\)</span> 换掉</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（共转读出的时间导数）.</strong> 记 <span class="math inline">\(\partial_\varphi:=(\mathbf Jy)\cdot\nabla_y=-y_2\partial_1+y_1\partial_2\)</span>。则 <span class="math display">\[
+(\partial_t-\omega\,\partial_\varphi)v=\partial_t u\big|_{x=R(\omega t)y}.
+\tag{2.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 对 (1.2) 用链式法则：<span class="math inline">\(\partial_t v=\partial_t u+\nabla_x u\cdot\partial_t(R y)\)</span>，而 <span class="math inline">\(\partial_t(Ry)=\omega\mathbf J R y\)</span>。 又 <span class="math inline">\(\nabla_y v=R^{\mathsf T}\nabla_x u\)</span>，且 <span class="math inline">\(R^{\mathsf T}\mathbf J R=\mathbf J\)</span>，故 <span class="math inline">\(\nabla_x u\cdot(\omega\mathbf J R y)=\omega(\mathbf Jy)\cdot\nabla_y v=\omega\partial_\varphi v\)</span>。移项即得 (2.1)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值对照</strong>（S1）：平面波 <span class="math inline">\(u=\cos(k\cdot x-\sigma t)\)</span>，<span class="math inline">\(\sigma=c\lvert k\rvert\)</span>，<span class="math inline">\(\omega=1\)</span>、<span class="math inline">\(k=(1,0.5)\)</span>、<span class="math inline">\(t=0.3\)</span>、31 892 个网格点。 解析导数下 <span class="math inline">\(\max\lvert(\partial_t-\omega\partial_\varphi)v-\partial_t u\rvert=4.4\times10^{-16}\)</span>。 独立路径（S1b）：同一恒等式用中心差分重算，步长减半时误差 <span class="math inline">\(1.80\times10^{-6}\to4.51\times10^{-7}\)</span>，比 <span class="math inline">\(4.00\)</span>——二阶收敛。</p>
+<hr />
+<h2 id="二阶两个项都出现">§3 二阶：两个项都出现</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（共转读出下的波动方程）.</strong> 若 <span class="math inline">\(\partial_t^2u=c^2\Delta u\)</span>，则 <span class="math display">\[
+\bigl(\partial_t-\omega\partial_\varphi\bigr)^2v=c^2\Delta v .
+\tag{3.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 由定理 2.1，算子 <span class="math inline">\(\partial_t-\omega\partial_\varphi\)</span> 作用一次等于”取惯性时间导数”（在对应点上）。作用两次即得 <span class="math inline">\(\partial_t^2u\)</span>。又 <span class="math inline">\(\Delta\)</span> 与旋转交换，故 <span class="math inline">\(\Delta u\big|_{R y}=\Delta_y v\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p>展开 (3.1)：</p>
+<p><span class="math display">\[
+\underbrace{\partial_t^2v}_{\text{惯性项}}\ \underbrace{-\,2\omega\,\partial_t\partial_\varphi v}_{\text{科氏项}}\ \underbrace{+\,\omega^2\partial_\varphi^2 v}_{\text{离心项}}=c^2\Delta v .
+\tag{3.2}
+\]</span></p>
+<p><strong>数值对照</strong>（S3）：同一平面波，<span class="math inline">\(\max\lvert\text{LHS (3.2)}-c^2\Delta v\rvert=2.4\times10^{-15}\)</span>。</p>
+<p><strong>判据方向</strong>（S2）。定理 2.1 里若把 <span class="math inline">\(\omega\partial_\varphi\)</span> 删去（“把旋转当没发生”），残差是 <span class="math inline">\(0.81\)</span>；定理 3.1 里删去两个 <span class="math inline">\(\omega\)</span> 项，残差 <span class="math inline">\(3.92\)</span>。 两者都比机器精度大 15–16 个数量级——<strong>连接项不是可忽略的修正，是恒等式的另一半</strong>。</p>
+<hr />
+<h2 id="与行模联络的关系">§4 与行模、联络的关系</h2>
+<ol type="1">
+<li><strong>行模（Zb006）</strong>：<span class="math inline">\(\partial_\varphi\)</span> 是旋转生成元，在行模基下它是对角的（<span class="math inline">\(q\mapsto q\)</span>）。定理 2.1 逐模成立，故 (3.2) 可以按模读：每个 <span class="math inline">\(q\)</span> 上多出的两项系数相同，与 <span class="math inline">\(q\)</span> 无关。</li>
+<li><strong>联络（Zb029）</strong>：定理 2.1 的形式与协变导数同构——<span class="math inline">\(\partial_t\mapsto\partial_t+\omega\partial_\varphi\)</span> 就是”换读出时补偿出来的那一项”，<span class="math inline">\(\omega\)</span> 扮演联络分量的角色（Zb029 定理 1.2 的离散对应是 §1.5 的边相位）。</li>
+<li><strong>为什么它不是源</strong>：源位在 Zb017 里是<strong>加在场方程右边</strong>的东西；而 (3.2) 的两项是从左边 <span class="math inline">\(\partial_t\)</span> 的定义里长出来的，改的是算子而不是右端。把它们搬到右边当作”力”，在记账上会多出一笔没有出处的源。</li>
+</ol>
+<hr />
+<h2 id="边界">§5 边界</h2>
+<ol type="1">
+<li>定理 2.1／3.1 是对<strong>线性</strong>波写的；对流项（<span class="math inline">\(u\cdot\nabla u\)</span>）的版本要把 <span class="math inline">\(\partial_t\)</span> 换成物质导数，形式上是同一条链式法则，但流体读法本身要先用 Zb064 的粗粒化（结构选择 I）——<strong>开放（背靠 Zb064 定理 1.2）</strong>。</li>
+<li>本节的 <span class="math inline">\(\omega\)</span> 是<strong>常数</strong>（匀速旋转）；随位置变的 <span class="math inline">\(\omega\)</span> 会多出 <span class="math inline">\((\nabla\omega)\times\)</span> 的项，本篇不覆盖。</li>
+<li>球面舞台上的 <span class="math inline">\(\partial_\varphi\)</span> 是逐点的（Zb006 的舞台是球面时，行模换成球谐）；本篇在平面上证，球面版本是同一恒等式的换坐标，未单列数值。</li>
+<li>科氏项的<strong>动力学后果</strong>（环流、地转平衡）不在本篇：本篇只判它”是连接项”，不推它的解。</li>
+<li>定理 6.2 的离散波动方程 <span class="math inline">\(\Delta_\tau^2u=-c^2Lu(\tau+1)\)</span> 是一种离散化（结构选择 I）；别的离散化把 <span class="math inline">\(L\)</span> 放在不同的时间层，对应 (6.4) 右端的指标随之移动。本篇只取这一种。</li>
+</ol>
+<hr />
+<h2 id="离散版本自同构置换下的协变差分">§6 离散版本：自同构置换下的协变差分</h2>
+<p>连续链式法则可以整段去掉。设舞台是图 <span class="math inline">\(G=(V,E)\)</span>，旋转是它的自同构置换 <span class="math inline">\(P\)</span>（<span class="math inline">\(P^{\mathsf T}P=I\)</span>、<span class="math inline">\(PLP^{\mathsf T}=L\)</span>）。 共转读出定义为</p>
+<p><span class="math display">\[
+v(\tau):=P^{-\tau}u(\tau).
+\tag{6.1}
+\]</span></p>
+<blockquote>
+<p id="thm-6-1"><strong>定理 6.1（离散协变差分）.</strong> 记前向差分 <span class="math inline">\(\Delta_\tau v:=v(\tau+1)-v(\tau)\)</span>，则 <span class="math display">\[
+\bigl(\Delta_\tau+I-P^{-1}\bigr)v(\tau)=P^{-(\tau+1)}\Delta_\tau u .
+\tag{6.2}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 由 (6.1)，<span class="math inline">\(v(\tau+1)=P^{-1}P^{-\tau}u(\tau+1)=P^{-1}v(\tau)+P^{-(\tau+1)}\Delta_\tau u\)</span>；移项即得。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>与连续的接口.</strong> 把 <span class="math inline">\(P^{-1}\)</span> 按生成元展开：<span class="math inline">\(P^{-1}=I-\Omega\mathbf J+O(\Omega^2)\)</span>，则 <span class="math inline">\(I-P^{-1}=\Omega\mathbf J+O(\Omega^2)\)</span>， (6.2) 化为</p>
+<p><span class="math display">\[
+\bigl(\Delta_\tau+\Omega\mathbf J\bigr)v(\tau)=P^{-(\tau+1)}\Delta_\tau u+O(\Omega^2),
+\tag{6.3}
+\]</span></p>
+<p>即定理 2.1 的离散对应；<span class="math inline">\(\Omega\mathbf J\)</span> 是<strong>图上的联络分量</strong>，源于时间位移与空间自同构的非对易。</p>
+<blockquote>
+<p id="thm-6-2"><strong>定理 6.2（离散二阶旋转波动方程）.</strong> 记 <span class="math inline">\(D_\tau:=\Delta_\tau+I-P^{-1}\)</span>。若惯性场满足离散波动方程 <span class="math inline">\(\Delta_\tau^2u(\tau)=-c^2Lu(\tau+1)\)</span>，则共转读出满足精确恒等式 <span class="math display">\[
+D_\tau^2v(\tau)=-c^2P^{-(\tau+2)}Lu(\tau+1)=-c^2LP^{-1}v(\tau+1).
+\tag{6.4}
+\]</span> 展开左端： <span class="math display">\[
+D_\tau^2v=\underbrace{\Delta_\tau^2v}_{\text{离散惯性项}}
++\underbrace{2(I-P^{-1})\Delta_\tau v}_{\text{离散科氏项}}
++\underbrace{(I-P^{-1})^2v}_{\text{离散离心项}}.
+\tag{6.5}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 对 (6.2) 再用一次 <span class="math inline">\(D_\tau\)</span>：<span class="math inline">\(D_\tau^2v(\tau)=P^{-(\tau+2)}[\Delta_\tau u(\tau+1)-\Delta_\tau u(\tau)]=P^{-(\tau+2)}\Delta_\tau^2u(\tau)\)</span>。代入离散波动方程，并用 <span class="math inline">\(PL=LP\)</span>（由 <span class="math inline">\(PLP^{\mathsf T}=L\)</span> 右乘 <span class="math inline">\(P\)</span>）与 <span class="math inline">\(P^{-1}v(\tau+1)=P^{-(\tau+2)}u(\tau+1)\)</span> 即得 (6.4)。(6.5) 由 <span class="math inline">\(\Delta_\tau\)</span> 与常矩阵 <span class="math inline">\(I-P^{-1}\)</span> 可交换、<span class="math inline">\((A+B)^2=A^2+2AB+B^2\)</span> 得。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值核验</strong>（S4、S5）。S4：<span class="math inline">\(C_8\)</span>、<span class="math inline">\(P\)</span> 为循环移位、随机 <span class="math inline">\(u(\tau)\)</span>（<span class="math inline">\(\tau=0,\dots,9\)</span>）：(6.2) 的残差 <span class="math inline">\(0\)</span>（精确），去掉 <span class="math inline">\(I-P^{-1}\)</span> 的对照残差 <span class="math inline">\(3.29\)</span>。S5：同一图，<span class="math inline">\(u\)</span> 由 <span class="math inline">\(\Delta_\tau^2u=-c^2Lu(\tau+1)\)</span>（<span class="math inline">\(c=0.5\)</span>）生成：(6.4) 的残差 <span class="math inline">\(5.6\times10^{-16}\)</span>，(6.5) 的展开残差 <span class="math inline">\(1.8\times10^{-15}\)</span>，去掉连接项的对照残差 <span class="math inline">\(6.20\)</span>。</p>
+<p><strong>读法.</strong> (6.2) 不需要任何连续坐标与链式法则：<strong>旋转是置换，读出是置换的幂，连接项是 <span class="math inline">\(I-P^{-1}\)</span></strong>。 (6.3) 只是把它按生成元展开的连续极限；(6.4)–(6.5) 说明二阶方程里的”惯性＋2×科氏＋离心”同样是纯矩阵恒等式，不依赖微积分。</p>
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">(1.2)</td>
+<td style="text-align: left;">共转读出</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">一阶：<span class="math inline">\(\partial_t-\omega\partial_\varphi\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">链式法则；S1、S1b</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.1</td>
+<td style="text-align: left;">二阶波动方程</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3；S3</td>
+</tr>
+<tr>
+<td style="text-align: left;">(3.2)</td>
+<td style="text-align: left;">两项展开</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">S2</td>
+<td style="text-align: left;">去掉 <span class="math inline">\(\omega\)</span> 项立刻失效</td>
+<td style="text-align: left;">导出（反例）</td>
+<td style="text-align: left;">S2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 6.1</td>
+<td style="text-align: left;">离散协变差分</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§6；S4</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 6.2</td>
+<td style="text-align: left;">离散二阶旋转波动方程</td>
+<td style="text-align: left;">导出（给定离散波动方程 I）</td>
+<td style="text-align: left;">§6；S5</td>
+</tr>
+<tr>
+<td style="text-align: left;">(6.5)</td>
+<td style="text-align: left;">惯性＋2×科氏＋离心</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§6；S5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4.2</td>
+<td style="text-align: left;"><span class="math inline">\(\omega\)</span> 扮演联络分量</td>
+<td style="text-align: left;">同构（非定理）</td>
+<td style="text-align: left;">Zb029 定理 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">流体版本</td>
+<td style="text-align: left;">物质导数的推广</td>
+<td style="text-align: left;">开放</td>
+<td style="text-align: left;">Zb064 定理 1.2</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb088,
+  title  = {旋转读出：科氏项是连接项，不是源},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb088},
+  url    = {https://sdoygb.github.io/Zero/Zb088/}
+}</pre></div><div class="nav"><a href="../Zb087/">← Zb087</a><a href="../Zb089/">Zb089 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

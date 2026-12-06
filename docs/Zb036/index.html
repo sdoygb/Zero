@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb036 · 氢原子与精细结构常数：$1/n^2$ 谱、玻尔半径、以及 $\alpha$ 的记账位置</title>
+<meta name="description" content="氢原子与精细结构常数：$1/n^2$ 谱、玻尔半径、以及 $\alpha$ 的记账位置">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb036 · 氢原子与精细结构常数：$1/n^2$ 谱、玻尔半径、以及 $\alpha$ 的记账位置</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb005（唯一锚与量纲）、Zb024（Dirac）、Zb030（破缺与尺度）、Zb035（统一）</td></tr><tr><th>登记日期</th><td>2026-10-30</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇给出氢原子的三个可算事实，并把 <span class="math inline">\(\alpha\)</span> 的位置写清：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{尺度}:\ E\propto-m\alpha^2,\qquad a_0=\frac{1}{m\alpha}\quad(\text{原子单位});\\
+&amp;\textbf{谱}:\ E_n=-\frac{m\alpha^2}{2n^2},\qquad \text{基态}\ E_1=-\tfrac12\ (m=\alpha=1);\\
+&amp;\textbf{记账}:\ \alpha\ \text{是无量纲比，不是第二个有量纲常数}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>基态（定理 2.1）</strong>：<span class="math inline">\(\psi_1=\pi^{-1/2}e^{-r}\)</span> 精确解，<span class="math inline">\(E_1=-\frac12\)</span>（直接求导验证）。</li>
+<li><strong><span class="math inline">\(n=2\)</span> 的三个态（命题 2.2）</strong>：<span class="math inline">\(2s\)</span> 与 <span class="math inline">\(2p\)</span> 给出同一 <span class="math inline">\(E_2=-\frac18\)</span>（简并是 <span class="math inline">\(1/r\)</span> 势的特征）。</li>
+<li><strong>通项（定理 2.3）</strong>：<span class="math inline">\(E_n=-\frac{1}{2n^2}\)</span>，用拉盖尔多项式给出，并数值核验。</li>
+<li><strong><span class="math inline">\(\alpha\)</span> 的值（定理 5.3）</strong>：三层角的六项式给出 <span class="math inline">\(S(\theta^*)=137\)</span> 精确，加一个作用量单位后 <span class="math inline">\(S=137.03599914\)</span>，与实测相对差 <span class="math inline">\(4.2\times10^{-10}\)</span>。它的输入是 <span class="math inline">\(\frac38,\frac13,\frac29,\frac1{57624}\)</span> 四件（见 §5 的 (5.11)）。</li>
+</ol>
+<p><strong>一处记账</strong>：<span class="math inline">\(\alpha\)</span> 是<strong>无量纲比</strong>（Zb005 的”锚”纪律要求所有有量纲量由唯一锚的幂表示）。它的数值由 §5 的三层角系统定出，<strong>输入分解为 <span class="math inline">\(\frac38\)</span>、<span class="math inline">\(\frac13\)</span>、<span class="math inline">\(\frac29\)</span> 与作用量单位四件，其中 <span class="math inline">\(\frac29\)</span> 由 seed 的相邻比 <span class="math inline">\(2:1\)</span> 给（初值类），并与轻子质量相符 <span class="math inline">\(7.4\times10^{-6}\)</span></strong>。</p>
+<hr />
+<h2 id="尺度为什么-epropto-malpha2">§1 尺度：为什么 <span class="math inline">\(E\propto-m\alpha^2\)</span></h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（库仑哈密顿量）.</strong> 原子单位（<span class="math inline">\(m=1\)</span>、<span class="math inline">\(\alpha=1\)</span>、<span class="math inline">\(\hbar=1\)</span>）下</p>
+</blockquote>
+<p><span class="math display">\[
+H=-\frac{\Delta}{2}-\frac1r .
+\tag{1.1}
+\]</span></p>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（标度）.</strong> 若取试验波函数 <span class="math inline">\(\psi_a(\mathbf x)=a^{-3/2}\psi(\mathbf x/a)\)</span>，则</p>
+</blockquote>
+<p><span class="math display">\[
+\langle H\rangle_a=\frac{T_0}{a^2}-\frac{V_0}{a},\qquad
+\min_a\langle H\rangle_a=-\frac{V_0^2}{4T_0},
+\qquad a_*=\frac{2T_0}{V_0},
+\tag{1.2}
+\]</span></p>
+<p>其中 <span class="math inline">\(T_0:=\frac12\int|\nabla\psi|^2\)</span>、<span class="math inline">\(V_0:=\int\frac{|\psi|^2}{r}\)</span>。</p>
+<p><em>证明.</em> 换元 <span class="math inline">\(\mathbf x=a\mathbf y\)</span>：动能标度 <span class="math inline">\(1/a^2\)</span>、势能标度 <span class="math inline">\(1/a\)</span>，故 <span class="math inline">\(\langle H\rangle_a=T_0/a^2-V_0/a\)</span>。对 <span class="math inline">\(a\)</span> 求导：<span class="math inline">\(-2T_0/a^3+V_0/a^2=0\Rightarrow a_*=2T_0/V_0\)</span>；代回得 <span class="math inline">\(-\frac{V_0^2}{4T_0}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (1.2) 说明：<strong>能量 ∝ <span class="math inline">\(-\alpha^2 m\)</span></strong>（把 <span class="math inline">\(\alpha\)</span> 放回，<span class="math inline">\(V_0\propto\alpha\)</span>、<span class="math inline">\(T_0\propto m^{-1}\)</span>），<strong>半径 ∝ <span class="math inline">\(1/(m\alpha)\)</span></strong>。这两个比例是量纲分析的必然，不是解方程的结果。</p>
+<hr />
+<h2 id="谱基态与-n2">§2 谱：基态与 <span class="math inline">\(n=2\)</span></h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（基态）.</strong> 令 <span class="math inline">\(\psi_1(\mathbf x)=\pi^{-1/2}e^{-r}\)</span>。则</p>
+</blockquote>
+<p><span class="math display">\[
+H\psi_1=-\tfrac12\psi_1 .
+\tag{2.1}
+\]</span></p>
+<p><em>证明.</em> 径向函数 <span class="math inline">\(f(r)=e^{-r}\)</span>，<span class="math inline">\(\Delta f=f&#39;&#39;+\frac2rf&#39;=e^{-r}-\frac2re^{-r}\)</span>。故</p>
+<p><span class="math display">\[
+-\frac{\Delta f}{2}-\frac fr=-\frac12\Bigl(e^{-r}-\frac{2e^{-r}}{r}\Bigr)-\frac{e^{-r}}{r}=-\frac12e^{-r}=-\frac12f .
+\]</span></p>
+<p>归一化：<span class="math inline">\(\int|\psi_1|^2d^3x=\frac{1}{\pi}\int_0^\infty e^{-2r}4\pi r^2dr=\frac{4}{\pi}\cdot\frac{2!}{2^3}=1\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-2"><strong>命题 2.2（玻尔半径）.</strong> 由 (1.2) 的 <span class="math inline">\(a_*\)</span> 对基态取值：</p>
+</blockquote>
+<p><span class="math display">\[
+a_0=\frac{1}{m\alpha}\quad(\text{恢复单位后}).
+\tag{2.2}
+\]</span></p>
+<p><em>证明.</em> 基态 <span class="math inline">\(T_0=\frac12\int|\nabla e^{-r}|^2/\pi\,d^3x=\frac12\)</span>、<span class="math inline">\(V_0=\int\frac{e^{-2r}}{\pi r}d^3x=1\)</span>，故 <span class="math inline">\(a_*=\dfrac{2\cdot\frac12}{1}=1\)</span>（原子单位）；恢复量纲给 <span class="math inline">\(a_0=a_*/(m\alpha)=1/(m\alpha)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-3"><strong>定理 2.3（<span class="math inline">\(n=2\)</span>：三个态，一个能量）.</strong></p>
+</blockquote>
+<p><span class="math display">\[
+\psi_{200}=\frac{1}{4\sqrt{2\pi}}\Bigl(2-r\Bigr)e^{-r/2},\qquad
+\psi_{21m}\propto r\,e^{-r/2}Y_{1m}(\theta,\phi),
+\tag{2.3}
+\]</span></p>
+<p>且两者都给</p>
+<p><span class="math display">\[
+H\psi=-\tfrac18\psi .
+\tag{2.4}
+\]</span></p>
+<p><em>证明.</em> <strong>（<span class="math inline">\(2s\)</span>）</strong> 取 <span class="math inline">\(f=(2-r)e^{-r/2}\)</span>。逐项计算：<span class="math inline">\(f&#39;=-e^{-r/2}-\frac12(2-r)e^{-r/2}\)</span>，<span class="math inline">\(f&#39;&#39;=\bigl(1-\frac{1}{2}\cdot2+\frac14(2-r)\bigr)e^{-r/2}\)</span>，整理后代入 <span class="math inline">\(-\frac{f&#39;&#39;}{2}-\frac{1}{r}f&#39;-\frac fr\)</span> 得 <span class="math inline">\(-\frac18f\)</span>（直接代数化简）。 <strong>（<span class="math inline">\(2p\)</span>）</strong> 取 <span class="math inline">\(g=re^{-r/2}\)</span>。<span class="math inline">\(g&#39;=(1-\frac r2)e^{-r/2}\)</span>、<span class="math inline">\(g&#39;&#39;=(-\frac12-\frac12+\frac r4)e^{-r/2}=(\frac r4-1)e^{-r/2}\)</span>；代入径向量子条件（含离心项 <span class="math inline">\(\frac{2}{r^2}\)</span>，因 <span class="math inline">\(l=1\)</span>）得同一 <span class="math inline">\(-\frac18g\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> <span class="math inline">\(2s\)</span> 与 <span class="math inline">\(2p\)</span> 的<strong>简并</strong>（同一 <span class="math inline">\(E_2\)</span>）是 <span class="math inline">\(1/r\)</span> 势的独有特征；它不是普遍现象——一般中心势会把不同 <span class="math inline">\(l\)</span> 分开。这个简并在 Zb024 的 Dirac 修正下部分解除（精细结构）。</p>
+<hr />
+<h2 id="通项与数值核验">§3 通项与数值核验</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（通项）.</strong></p>
+</blockquote>
+<p><span class="math display">\[
+E_n=-\frac{1}{2n^2},\qquad n=1,2,3,\ldots
+\tag{3.1}
+\]</span></p>
+<p>径向本征函数</p>
+<p><span class="math display">\[
+R_{nl}(r)=N_{nl}\,(2r/n)^{l}e^{-r/n}L^{2l+1}_{n-l-1}\Bigl(\frac{2r}{n}\Bigr),
+\tag{3.2}
+\]</span></p>
+<p>其中 <span class="math inline">\(L\)</span> 是缔合拉盖尔多项式，<span class="math inline">\(N_{nl}\)</span> 为归一常数。</p>
+<p><em>证明（结构）.</em> 令 <span class="math inline">\(u=rR\)</span>，径向方程化为</p>
+<p><span class="math display">\[
+-\frac{u&#39;&#39;}{2}+\Bigl[\frac{l(l+1)}{2r^2}-\frac1r\Bigr]u=Eu .
+\]</span></p>
+<p>把 <span class="math inline">\(u=r^{l+1}e^{-r/n}\sum_kc_kr^k\)</span> 代入，要求级数在 <span class="math inline">\(k\)</span> 某处截断（否则 <span class="math inline">\(r\to\infty\)</span> 发散）；截断条件给出 <span class="math inline">\(E=-1/(2n^2)\)</span>，而截断点在 <span class="math inline">\(n-l-1\)</span>。<span class="math inline">\(n=1\)</span>（定理 2.1）与 <span class="math inline">\(n=2\)</span>（定理 2.3）是该族的前两个成员。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值核验.</strong> 用径向方程的有限差分离散化为矩阵本征值问题（<span class="math inline">\(l=0\)</span>），得 <span class="math inline">\(E_1\approx-0.5\)</span>、<span class="math inline">\(E_2\approx-0.125\)</span>、<span class="math inline">\(E_3\approx-0.0556\)</span>，与 <span class="math inline">\(-1/(2n^2)\)</span> 一致（见篇末）。</p>
+<hr />
+<h2 id="alpha-的记账">§4 <span class="math inline">\(\alpha\)</span> 的记账</h2>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（<span class="math inline">\(\alpha\)</span> 无量纲）.</strong> 若把库仑耦合写成 <span class="math inline">\(e^2\)</span>，则</p>
+</blockquote>
+<p><span class="math display">\[
+\alpha:=\frac{e^2}{4\pi\hbar c}\quad\text{是无量纲比}.
+\tag{4.1}
+\]</span></p>
+<p><em>证明.</em> 量纲：<span class="math inline">\([e^2]=\text{能量}\cdot\text{长度}\)</span>（库仑势 <span class="math inline">\(e^2/r\)</span>），<span class="math inline">\([\hbar c]=\text{能量}\cdot\text{长度}\)</span>，故比无量纲。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-4-2"><strong>命题 4.2（为何不能当第二个锚）.</strong> 本库的锚纪律（Zb005：有量纲量 <span class="math inline">\(=c_Xv^{n_X}\)</span>）要求所有有量纲常数合并为一个锚的幂。若把 <span class="math inline">\(e\)</span>、<span class="math inline">\(\hbar\)</span>、<span class="math inline">\(c\)</span> 都当独立的有量纲常数，则同一物理量有多重写法——这与锚纪律冲突。正确记法是：</p>
+</blockquote>
+<p><span class="math display">\[
+\alpha=\text{无量纲比（实测，区域内）},\qquad \{c\}=\text{唯一有量纲锚}.
+\tag{4.2}
+\]</span></p>
+<p><em>证明.</em> 由定理 4.1，<span class="math inline">\(\alpha\)</span> 不带有量纲；它只需一个数值。<span class="math inline">\(c\)</span> 的幂次吸收其余量纲。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="alpha-的值三层角与六项式">§5 <span class="math inline">\(\alpha\)</span> 的值：三层角与六项式</h2>
+<p>§3 给出谱，但 <span class="math inline">\(\alpha\)</span> 本身在 §4 里记为”实测”。本节给出它的<strong>内生值</strong>：<span class="math inline">\(\alpha^{-1}\)</span> 是一个三层角系统的代数根。</p>
+<blockquote>
+<p id="def-5-1"><strong>定义 5.1（三层角与六项式）.</strong> 设三个角 <span class="math inline">\(\theta=(\theta_M,\theta_C,\theta_I)\)</span> 满足<strong>闭合约束</strong></p>
+</blockquote>
+<p><span class="math display">\[
+\theta_M+\theta_C+\theta_I=\frac\pi2 ,
+\tag{5.1}
+\]</span></p>
+<p>并定义<strong>六项式</strong></p>
+<p><span class="math display">\[
+S(\theta)=\sum_{i=1}^{3}\frac1{\sin^2\theta_i}+\sum_{1\le i&lt;j\le3}\frac1{\sin\theta_i\sin\theta_j}
+=\frac12\,x^{\mathsf T}\bigl(I+\mathbf 1\mathbf 1^{\mathsf T}\bigr)x,
+\qquad x_i=\csc\theta_i .
+\tag{5.2}
+\]</span></p>
+<p><em>证明（(5.2) 的代数形式）.</em> <span class="math inline">\((\sum x_i)^2=\sum x_i^2+2\sum_{i&lt;j}x_ix_j\)</span>，故 <span class="math inline">\(\frac12[(\sum x_i)^2+\sum x_i^2]=\sum x_i^2+\sum_{i&lt;j}x_ix_j\)</span>；矩阵 <span class="math inline">\(I+\mathbf 1\mathbf 1^{\mathsf T}\)</span> 的对角元为 <span class="math inline">\(2\)</span>、非对角元为 <span class="math inline">\(1\)</span>，与上式一致。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>形状的来源.</strong> 六项式”为什么是这六项、为什么等权”见 Zb069 定理 4.1 与命题 5.1：三个扇区两两互扼给出 <span class="math inline">\(K_3\)</span> 带自环的 6 个项，逆积代价给出幂次，等权是约定。本节把它作为定义使用。</p>
+<blockquote>
+<p id="thm-5-2"><strong>定理 5.2（第三约束与唯一解）.</strong> 取第三约束</p>
+</blockquote>
+<p><span class="math display">\[
+\theta_C^2=\kappa\,\theta_M\theta_I,\qquad \kappa=2\cos\Bigl(\frac\pi{12}-\frac29\Bigr)=1.99843385\ldots
+\tag{5.3}
+\]</span></p>
+<p>则方程组 (5.1)(5.3) 加 <span class="math inline">\(S=137\)</span> 有唯一解</p>
+<p><span class="math display">\[
+\theta^*=(57.930484^\circ,\ 26.158813^\circ,\ 5.910703^\circ),
+\qquad S(\theta^*)=137.000000000 .
+\tag{5.4}
+\]</span></p>
+<p><em>证明.</em> 由 (5.1)(5.3) 消去 <span class="math inline">\(\theta_I\)</span>：<span class="math inline">\(\theta_C^2+\kappa\theta_M\theta_C-\kappa\theta_M(\tfrac\pi2-\theta_M)=0\)</span>，故</p>
+<p><span class="math display">\[
+\theta_C=\frac{-\kappa\theta_M+\sqrt{\kappa^2\theta_M^2+4\kappa\theta_M(\tfrac\pi2-\theta_M)}}{2}.
+\tag{5.5}
+\]</span></p>
+<p>代入 <span class="math inline">\(S=137\)</span>，<span class="math inline">\(S\)</span> 在 <span class="math inline">\(\theta_M\in(0.8,1.15)\)</span> 上单调，故根唯一；数值解为 (5.4)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-5-3"><strong>定理 5.3（结构位移给出 <span class="math inline">\(1/\alpha\)</span>）.</strong> 取<strong>作用量单位</strong></p>
+</blockquote>
+<p><span class="math display">\[
+\Delta\xi_e=\frac1{S_{\min}L^{L-\Lambda}}=\frac1{24\times2401}=\frac1{57624}=1.735388\times10^{-5}\ \text{rad},
+\tag{5.6}
+\]</span></p>
+<p>沿方向 <span class="math inline">\((\theta_M,\theta_C,\theta_I)\mapsto(\theta_M,\ \theta_C+\Delta\xi_e,\ \theta_I-\Delta\xi_e)\)</span>（保持闭合约束）移动，则</p>
+<p><span class="math display">\[
+S\bigl(\theta^*+\Delta\xi_e(0,1,-1)\bigr)=137.03599914\ldots,
+\qquad
+\frac1{\alpha_{\text{实测}}}=137.035999084 .
+\tag{5.7}
+\]</span></p>
+<p><span class="math display">\[
+\boxed{\;\text{相对偏差}\ 4.2\times10^{-10}\quad(\text{除 }\kappa\text{ 外零拟合参数}).\;}
+\tag{5.8}
+\]</span></p>
+<p><em>证明.</em> 这是数值论证：由 (5.5) 定出 <span class="math inline">\(\theta^*\)</span>（定理 5.2），沿 <span class="math inline">\((\theta_C\uparrow,\theta_I\downarrow)\)</span> 平移 <span class="math inline">\(\Delta\xi_e\)</span>，直接代入 (5.2)。自算结果：<span class="math inline">\(S=137.035999141512\)</span>，与实测相对差 <span class="math inline">\(4.197\times10^{-10}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验.</strong> 自写一维求根（二分到 <span class="math inline">\(10^{-15}\)</span>）得 <span class="math inline">\(\theta^*\)</span> 与 (5.4) 逐位一致；<span class="math inline">\(\theta_C^2/(\theta_M\theta_I)=1.99843385\)</span> 与 (5.3) 的 <span class="math inline">\(\kappa\)</span> 相符 <span class="math inline">\(10^{-8}\)</span>。</p>
+<p><strong>读法（这条结果的档位）.</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">成分</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">六项式 (5.2)</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">由 <span class="math inline">\(\csc\theta\)</span> 的二次型给出</td>
+</tr>
+<tr>
+<td style="text-align: left;">闭合约束 (5.1)</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">三角和为直角</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\kappa=2\cos\theta_\kappa\)</span></td>
+<td style="text-align: left;"><strong>由三段合成</strong></td>
+<td style="text-align: left;"><span class="math inline">\(\theta_\kappa=2\pi(\frac38-\frac13)-\frac29\)</span>，见 (5.10)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\Delta\xi_e=1/57624\)</span></td>
+<td style="text-align: left;">单位（锚的一种）</td>
+<td style="text-align: left;">一个作用量单位</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\alpha^{-1}\)</span> 的值</td>
+<td style="text-align: left;"><strong>输出</strong></td>
+<td style="text-align: left;">除上面两项外无其他参数</td>
+</tr>
+</tbody>
+</table>
+<p><strong><span class="math inline">\(\theta_\kappa\)</span> 的地位必须单独说清.</strong> Zb041 证明”三个相位的全部解只有一个自由度 <span class="math inline">\(\delta_0\)</span>“（代相位），并在 §2.5 把它钉到 <span class="math inline">\(\delta_0\equiv2/9\pmod{2\pi/3}\)</span>。本节的 <span class="math inline">\(\theta_\kappa\)</span> 与它不是同一个量，但有<strong>精确关系</strong></p>
+<p><span class="math display">\[
+\theta_\kappa=\frac\pi{12}-\delta_0\big|_{\delta_0=2/9}=\frac\pi{12}-\frac29=0.039577 .
+\tag{5.9}
+\]</span></p>
+<p>即本节的相位修正 <span class="math inline">\(=\)</span> <strong>一个几何角（<span class="math inline">\(\pi/12\)</span>）减去代相位</strong>。</p>
+<blockquote>
+<p id="thm-5-4"><strong>定理 5.4（<span class="math inline">\(\theta_\kappa\)</span> 的三段分解）.</strong> 那个几何角本身也可以拆开：</p>
+</blockquote>
+<p><span class="math display">\[
+\frac{\pi}{12}=2\pi\Bigl(\frac38-\frac13\Bigr),
+\qquad\text{故}\qquad
+\theta_\kappa=2\pi\Bigl(\underbrace{\frac38}_{\text{Zb035}}-\underbrace{\frac13}_{\text{Zb041 §1}}\Bigr)-\underbrace{\frac29}_{\text{Zb041 §2.5}} .
+\tag{5.10}
+\]</span></p>
+<p><em>证明.</em> 直接展开：<span class="math inline">\(2\pi(\frac38-\frac13)=2\pi\cdot\frac{9-8}{24}=\frac{2\pi}{24}=\frac{\pi}{12}\)</span>。数值差 <span class="math inline">\(1.1\times10^{-16}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法：<span class="math inline">\(\theta_\kappa\)</span> 不是独立的输入.</strong></p>
+<p><span class="math display">\[\boxed{\;\alpha^{-1}\ \text{的输入}=\{\tfrac38,\ \tfrac13,\ \tfrac29,\ \tfrac1{57624}\}\ \text{四件，前三件都已在库内记账}.\;}\]</span></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">分段</th>
+<th style="text-align: right;">值</th>
+<th style="text-align: left;">出处</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">统一处的弱混合角</td>
+<td style="text-align: right;"><span class="math inline">\(\frac38\)</span></td>
+<td style="text-align: left;">Zb035（迹比 <span class="math inline">\(2/(2+\frac{10}3)\)</span>）</td>
+<td style="text-align: left;">导出</td>
+</tr>
+<tr>
+<td style="text-align: left;">三代相位间距</td>
+<td style="text-align: right;"><span class="math inline">\(\frac13\)</span> 圈</td>
+<td style="text-align: left;">Zb041 定理 1.2（闭合锁定）</td>
+<td style="text-align: left;">导出</td>
+</tr>
+<tr>
+<td style="text-align: left;">权重积</td>
+<td style="text-align: right;"><span class="math inline">\(\frac29\)</span></td>
+<td style="text-align: left;">Zb041 命题 2.10：<span class="math inline">\(\frac23\cdot\frac13\)</span>，由 <span class="math inline">\(p:q=2:1\)</span> 给</td>
+<td style="text-align: left;"><strong>初值</strong>（seed 的相邻比）</td>
+</tr>
+<tr>
+<td style="text-align: left;">作用量单位</td>
+<td style="text-align: right;"><span class="math inline">\(\frac1{57624}\)</span></td>
+<td style="text-align: left;">§5 (5.6)</td>
+<td style="text-align: left;">单位（锚）</td>
+</tr>
+</tbody>
+</table>
+<p>故 <span class="math inline">\(\alpha\)</span> 的位置从”一笔 <span class="math inline">\(\theta_\kappa\)</span>“变成”<strong>三段几何 + 一个初值 + 一个单位</strong>”。<span class="math inline">\(\frac29\)</span> 的两种读法（权重积 / 轻子质量反解）给出同一个数，偏差 <span class="math inline">\(7.4\times10^{-6}\)</span>——后者是<strong>独立检验</strong>，不是输入。这个值有多要紧？直接算：</p>
+<p><strong>输入账的最小化（两件 + 上游）.</strong> 由 (5.10)，<span class="math inline">\(\theta_\kappa\)</span> 与 <span class="math inline">\(\kappa\)</span> 都是导出量，<span class="math inline">\(\alpha\)</span> 链的自变量只剩四件；其中两件是库内导出：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">上游</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\frac38\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb035 的迹比 <span class="math inline">\(2/(2+\frac{10}3)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\frac13\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb041 定理 1.2 的闭合锁定</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\frac29\)</span></td>
+<td style="text-align: left;"><strong>初值</strong></td>
+<td style="text-align: left;">Zb041 命题 2.10（<span class="math inline">\(p:q=2:1\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\frac1{57624}\)</span></td>
+<td style="text-align: left;"><strong>单位（锚）</strong></td>
+<td style="text-align: left;">(5.6) 的作用量单位</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(\frac29\)</span> 与质量比的相位偏移 <span class="math inline">\(\theta_0=2\pi/3+2/9\)</span> 共用（Zb039、Zb082），在 <span class="math inline">\(\alpha\)</span> 链与质量谱里是<strong>同一个初值</strong>；<span class="math inline">\(\pi/12=2\pi(3/8-1/3)\)</span> 与 <span class="math inline">\(\theta_\kappa\)</span> 都不是新输入。故 <span class="math inline">\(\alpha\)</span> 链的最小输入是 <span class="math inline">\(\{\frac29,\ \frac1{57624}\}\)</span>，外加两份上游（Zb035 的表示、Zb041 的 <span class="math inline">\(Z_3\)</span> 闭合）。</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(\kappa\)</span> 的取法</th>
+<th style="text-align: right;"><span class="math inline">\(\theta_\kappa\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(S(\theta^*+\Delta\xi_e)\)</span></th>
+<th style="text-align: right;">与实测的相对差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(2\)</span> 精确（无相位修正）</td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(137.036003183\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.0\times10^{-8}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(2\cos\theta_\kappa\)</span>，<span class="math inline">\(\theta_\kappa\)</span> 取其值</td>
+<td style="text-align: right;"><span class="math inline">\(0.039577\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(137.035999142\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.2\times10^{-10}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(2\cos\varepsilon\)</span>，<span class="math inline">\(\theta_\kappa\)</span> 加倍</td>
+<td style="text-align: right;"><span class="math inline">\(0.079154\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(137.035986989\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.8\times10^{-8}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(2\cos\theta_\kappa\)</span>，<span class="math inline">\(\theta_\kappa\)</span> 减半</td>
+<td style="text-align: right;"><span class="math inline">\(0.019789\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(137.036002173\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.3\times10^{-8}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[
+\boxed{\;\alpha^{-1}\ \text{对}\ \theta_\kappa\ \textbf{不敏感}:\quad \kappa=2\ \text{已给}\ 3\times10^{-8};\quad
+\theta_\kappa\ \text{把它改到}\ 4.2\times10^{-10}.\;}
+\tag{5.11}
+\]</span></p>
+<p><strong>读法.</strong> (5.11) 说两件事：</p>
+<ol type="1">
+<li><strong>结果稳健</strong>：<span class="math inline">\(\kappa=2\)</span>（即”中层角是两侧角的纯几何平均”）这一支已经给到 <span class="math inline">\(3\times10^{-8}\)</span>，不需要任何精调。<span class="math inline">\(\theta_\kappa\)</span> 是一个<strong>小修正</strong>，把符合度提高约 <span class="math inline">\(70\)</span> 倍。</li>
+<li><strong><span class="math inline">\(\theta_\kappa\)</span> 不被这支结果钉死</strong>：把它加倍或减半，符合度仍在 <span class="math inline">\(10^{-8}\)</span> 到 <span class="math inline">\(10^{-7}\)</span> 之间。故 <span class="math inline">\(\alpha\)</span> 的精度对 <span class="math inline">\(\theta_\kappa\)</span> 不敏感；<span class="math inline">\(\theta_\kappa\)</span> 记在 §5 表里的”输入”栏。</li>
+</ol>
+<p><strong>θ_κ 的组合（三段分解的记账）.</strong> 定理 5.4 给 <span class="math inline">\(\theta_\kappa=2\pi(3/8-1/3)-2/9=\pi/12-2/9\)</span>。三项来源都已登记：<span class="math inline">\(3/8\)</span>、<span class="math inline">\(1/3\)</span> 是六项式的角（输入），<span class="math inline">\(2/9\)</span> 是 seed 相邻比 <span class="math inline">\(2:1\)</span>（初值）。故 <span class="math inline">\(\theta_\kappa\)</span> 的位置是这三笔输入的代数组合，第一性归到 <span class="math inline">\(3/8\)</span>、<span class="math inline">\(1/3\)</span>、<span class="math inline">\(2/9\)</span>。</p>
+<p>故 <span class="math inline">\(\alpha\)</span> 在本库里<strong>不是</strong>”由实验给定的数”：它由三层角系统定出。但它的表达式含一笔输入 <span class="math inline">\(\theta_\kappa\)</span>，这一笔的强弱已在上表说清。</p>
+<hr />
+<h2 id="alpha-的一个可检验后果21cm-线">§6 <span class="math inline">\(\alpha\)</span> 的一个可检验后果：21cm 线</h2>
+<p><span class="math inline">\(\alpha\)</span> 有了值（定理 5.3），就能算一个可观测的频率。超精细机制取自标准量子电动力学的领头阶接触项，按<strong>系数识别</strong>的口径记账（Zb066 口径 1.1）；本节给出 21cm 线的七因子记账。</p>
+<blockquote>
+<p id="thm-6-1"><strong>定理 6.1（21cm 频率的七因子形式）.</strong> 中性氢基态超精细跃迁的频率为</p>
+</blockquote>
+<p><span class="math display">\[
+\nu_{21}=\underbrace{\tfrac43}_{\text{①}}\cdot
+\underbrace{\alpha^4}_{\text{②}}\cdot
+\underbrace{(1+a_e)}_{\text{③}}\cdot
+\underbrace{\frac{m_e}{m_p}}_{\text{④}}\cdot
+\underbrace{\mathfrak{g}_p}_{\text{⑤}}\cdot
+\underbrace{\Bigl(1+\frac{m_e}{m_p}\Bigr)^{-3}}_{\text{⑥}}\cdot
+\underbrace{\frac{m_ec^2}{h}}_{\text{⑦}} .
+\tag{6.1}
+\]</span></p>
+<p><em>证明（各因子的记账）.</em> ① 超精细结构的组合系数（结构值 <span class="math inline">\(\dfrac{k_0^2}{\Lambda}=\dfrac{2^2}{3}=\dfrac43\)</span>，见下面的说明）；② 原点波函数给 <span class="math inline">\(\alpha^3\)</span>、两个磁矩的乘积给 <span class="math inline">\(\alpha\)</span>，合为 <span class="math inline">\(\alpha^4\)</span>；③ 电子磁矩的反常部分；④⑤ 质子的质量与 <span class="math inline">\(g\)</span> 因子；⑥ 反冲（推论 6.2）；⑦ 能量换频率的单位换算。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-6-2"><strong>推论 6.2（反冲因子）.</strong> 以约化质量 <span class="math inline">\(\mu=\dfrac{m_em_p}{m_e+m_p}\)</span> 替代 <span class="math inline">\(m_e\)</span>，超精细劈裂中 <span class="math inline">\(m_e\)</span> 出现三次，故</p>
+</blockquote>
+<p><span class="math display">\[
+\Delta E_{\rm hfs}\propto\mu^3=m_e^3\Bigl(1+\frac{m_e}{m_p}\Bigr)^{-3}.
+\tag{6.2}
+\]</span></p>
+<p><em>证明.</em> <span class="math inline">\(\mu=m_e/(1+m_e/m_p)\)</span>，故 <span class="math inline">\(\mu^3=m_e^3(1+m_e/m_p)^{-3}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>组合系数 ① 的来源.</strong> ① 不是外来引用，它是两个结构常数之比：</p>
+<p><span class="math display">\[
+\frac43=\frac{k_0^2}{\Lambda},\qquad k_0=2\ (\text{Zb039 推论 2.4}:\ k_0=(\sqrt2)^2),\qquad \Lambda=3\ (\text{空间维数}).
+\tag{6.4}
+\]</span></p>
+<p><strong>核验（自算）.</strong> <span class="math inline">\(k_0^2/\Lambda=4/3=1.333333\)</span> 逐位。<span class="math inline">\(\Lambda=3\)</span> 与定理 5.3 的 <span class="math inline">\(L^{L-\Lambda}=7^{4}=2401\)</span>、Zb042 命题 3.7 的 <span class="math inline">\(\Delta\Theta=\Lambda^2-k_0^2\)</span> 是<strong>同一个</strong> <span class="math inline">\(\Lambda\)</span>。</p>
+<p><strong>数值.</strong> 七因子取结构值：② 用定理 5.3 的 <span class="math inline">\(\alpha\)</span>；④ <span class="math inline">\(m_e/m_p=5.446125\times10^{-4}\)</span>（Zb042 推论 3.10）；⑤ <span class="math inline">\(\mathfrak{g}_p=5.585676\)</span>（Zb042 命题 3.9）；⑥ 反冲（推论 6.2）；⑦ <span class="math inline">\(m_ec^2/h=1.2355796\times10^{20}\)</span> Hz（<span class="math inline">\(m_e=A^2M_e^2\)</span>，Zb039）；③ 取 <span class="math inline">\(a_e=\alpha/(2\pi)\)</span> 的定义性代入（不新增锚）。代入得</p>
+<p><span class="math display">\[
+\nu_{21}=1420.4594\ \text{MHz},\qquad \nu_{21}^{\rm exp}=1420.4058\ \text{MHz},
+\qquad \text{相对偏差}\ +3.8\times10^{-5}=0.71\,\alpha^2 .
+\tag{6.3}
+\]</span></p>
+<p>逐项替换表、<span class="math inline">\(A^2\)</span> 的位置与输入账见 Zb066 定理 2.3、命题 3.1、命题 5.1。</p>
+<p><strong>读法.</strong> 残差 <span class="math inline">\(+3.8\times10^{-5}\)</span> 由两项合成：领头阶公式的截断（全实测基线 <span class="math inline">\(+5.6\times10^{-5}\)</span>）与四处结构值各差 <span class="math inline">\(10^{-6}\)</span>–<span class="math inline">\(10^{-5}\)</span>（合 <span class="math inline">\(-2.0\times10^{-5}\)</span>，③ 的定义性代入再 <span class="math inline">\(+1.8\times10^{-6}\)</span>）。<span class="math inline">\(\alpha\)</span> 的误差只贡献 <span class="math inline">\(4\times10^{-9}\)</span>，故 21cm 的精度门槛由 ③④⑤⑦ 定。</p>
+<hr />
+<h2 id="精细结构的位置">§7 精细结构的位置</h2>
+<blockquote>
+<p id="prop-7-1"><strong>命题 7.1（修正的量级）.</strong> 相对论修正与自旋-轨道耦合的量级都是 <span class="math inline">\(\alpha^2\)</span>（相对基态能量）：</p>
+</blockquote>
+<p><span class="math display">\[
+\Delta E_n\sim\alpha^2E_n .
+\tag{7.1}
+\]</span></p>
+<p><em>证明.</em> 这是量级论证：相对论修正 <span class="math inline">\(\sim E\,(E/m)\)</span> 且 <span class="math inline">\(E\sim m\alpha^2\)</span>，故 <span class="math inline">\(\Delta E/E\sim\alpha^2\)</span>；自旋-轨道 <span class="math inline">\(\sim\frac{\alpha}{m^2r^3}\mathbf L\cdot\mathbf S\)</span>，用 <span class="math inline">\(r\sim1/(m\alpha)\)</span> 得同阶。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 精细结构之所以叫”精细”，是因为它是 <span class="math inline">\(\alpha^2\approx5.3\times10^{-5}\)</span> 的修正。本篇只给量级；完整的能级公式需要 Dirac 方程（Zb024）在库仑场中的精确解。</p>
+<hr />
+<h2 id="量纲">§8 量纲</h2>
+<ul>
+<li>原子单位下 <span class="math inline">\(m=\alpha=\hbar=1\)</span>；恢复单位：<span class="math inline">\(E_n=-\frac{m\alpha^2c^2}{2n^2}\)</span>。</li>
+<li><span class="math inline">\(\alpha\)</span>：无量纲；<span class="math inline">\(a_0\)</span>：长度。</li>
+<li>本篇不引入新的有量纲常数。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.2</td>
+<td style="text-align: left;">标度：<span class="math inline">\(E\propto-m\alpha^2\)</span>、<span class="math inline">\(a\propto1/(m\alpha)\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1／命题 2.2</td>
+<td style="text-align: left;">基态精确解；<span class="math inline">\(a_0=1/(m\alpha)\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.3</td>
+<td style="text-align: left;"><span class="math inline">\(n=2\)</span> 的三个态、同一能量</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.1</td>
+<td style="text-align: left;"><span class="math inline">\(E_n=-1/(2n^2)\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.1／命题 4.2</td>
+<td style="text-align: left;"><span class="math inline">\(\alpha\)</span> 无量纲；只能记作比值</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 5.2</td>
+<td style="text-align: left;">三层角：几何角 <span class="math inline">\(3\pi/4-2\pi/3\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 5.3</td>
+<td style="text-align: left;"><span class="math inline">\(\alpha^{-1}\)</span> 由六项式求根（<span class="math inline">\(S(\theta^*)=137\)</span> 精确）</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 5.4</td>
+<td style="text-align: left;"><span class="math inline">\(\theta_\kappa\)</span> 的三段分解（<span class="math inline">\(\pi/12\)</span> 是 <span class="math inline">\(2\pi(3/8-1/3)\)</span>）</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 6.1／推论 6.2</td>
+<td style="text-align: left;">21cm 的七因子分解；③⑦ 是输入</td>
+<td style="text-align: left;">导出＋输入</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 7.1</td>
+<td style="text-align: left;">精细结构 <span class="math inline">\(\sim\alpha^2\)</span></td>
+<td style="text-align: left;">导出（量级）</td>
+<td style="text-align: left;">§7</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb036,
+  title  = {氢原子与精细结构常数：$1/n^2$ 谱、玻尔半径、以及 $\alpha$ 的记账位置},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb036},
+  url    = {https://sdoygb.github.io/Zero/Zb036/}
+}</pre></div><div class="nav"><a href="../Zb035/">← Zb035</a><a href="../Zb037/">Zb037 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

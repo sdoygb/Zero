@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zd020 · 电声耦合的两个输入从哪里来：结构 → $\alpha^2F$ 的三段桥</title>
+<meta name="description" content="电声耦合的两个输入从哪里来：结构 → $\alpha^2F$ 的三段桥">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zd020 · 电声耦合的两个输入从哪里来：结构 → $\alpha^2F$ 的三段桥</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zd002（四个材料数）、Zd009（$\lambda=C(D/t)^2$）、Zd014（$n$ 与 $g_L$）、Zd018（界面 $g$ 的标定）、Zb005（格点谱）、Zb012（图 Laplacian）、Zb020（Pauli 与交换）、Zb042（$1/r$）、Zb072 §11（$N(0)$ 与 $T_c$）</td></tr><tr><th>关联脚本</th><td><details><summary>3 项</summary><div>`src/alpha2f_bridge.py`、`src/dos_constant.py`、`src/material_table.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>3 项</summary><div>`data/alpha2f_bridge.json`、`data/dos_constant.json`、`data/material_table.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-22</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zd002／Zd003 把 <span class="math inline">\(T_c\)</span> 写成 <span class="math inline">\((\lambda,\omega_{\log})\)</span> 的函数；Zd007 §2 把每个材料的 <span class="math inline">\(\alpha^2F\)</span> 记为”算不出（F）“。本篇把 <span class="math inline">\(\alpha^2F\)</span> 的<strong>两个矩</strong>各接一段结构来路：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\omega_{\log}\ \leftarrow\ \text{力常数 }\Phi\ \leftarrow\ \text{键能 }E_b(R)\ \leftarrow\ \text{键};\\
+&amp;N(0)\ \leftarrow\ \text{能带}\ \leftarrow\ \text{舞台谱（图／轨道）};\\
+&amp;\lambda\ \leftarrow\ g=\frac{D}{a}\sqrt{\frac{\hbar}{2M\omega}}\ \leftarrow\ \text{形变势 }D=\beta R_0t\ \leftarrow\ \text{键}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条结论</strong>：</p>
+<ol type="1">
+<li><strong>力常数是键能的二阶导</strong>：Morse 键给 <span class="math inline">\(\Phi=2D_ba^2\)</span>、<span class="math inline">\(\omega=a\sqrt{2D_b/\mu}\)</span>。C–C 的核验：<span class="math inline">\(D_b=3.6\ \mathrm{eV}\)</span>、<span class="math inline">\(\omega=1332\ \mathrm{cm^{-1}}\)</span> 给 <span class="math inline">\(a=2.33\ \mathrm{\AA^{-1}}\)</span>、<span class="math inline">\(\Phi=627\ \mathrm{N/m}\)</span>。</li>
+<li><strong>声子谱是动力学矩阵的本征值</strong>：<span class="math inline">\(D_{ij}(\mathbf q)=\frac1{\sqrt{m_im_j}}\sum\Phi_{ij}e^{i\mathbf q\cdot\mathbf R}\)</span>；两支进 <span class="math inline">\(\omega_{\log}\)</span>，<strong>声学支拉低它</strong>。1D 双原子链核验：声学 <span class="math inline">\(0\)</span>–<span class="math inline">\(1.0\)</span>、光学 <span class="math inline">\(1.414\)</span>–<span class="math inline">\(1.732\)</span>、<span class="math inline">\(\omega_{\log}=0.841\)</span>。</li>
+<li><strong><span class="math inline">\(N(0)\)</span> 由能带定，不是自由参数</strong>：多带 <span class="math inline">\(H_{\alpha\beta}(\mathbf k)\)</span> 对角化给 partial DOS；单带舞台把它压成 <span class="math inline">\(N(0)=c_N/t\)</span>，三维半满 <span class="math inline">\(c_N=0.1427\)</span>（单自旋；两法复算）。</li>
+<li><strong><span class="math inline">\(g\)</span> 必须带长度</strong>：<span class="math inline">\(g=(D/a)\sqrt{\hbar/(2M\omega)}=Iu_0\)</span>（<span class="math inline">\(I=Dq\)</span>）。<span class="math inline">\(q=k_F\)</span> 给 Zd009 的 <span class="math inline">\(C(D/t)^2\)</span>；<span class="math inline">\(q\sim1/a\)</span> 给界面局域模的保守值。两种口径的 <span class="math inline">\(g\)</span> 差 <span class="math inline">\(\kappa=(3\pi^2)^{1/3}=3.09\)</span>，进 <span class="math inline">\(\lambda\)</span> 差 <span class="math inline">\(\kappa^2=9.57\)</span>。</li>
+</ol>
+<p><strong>一条判定</strong>：<span class="math inline">\(\alpha^2F\)</span> 从”算不出”变成”形式有了、值要数据”：<span class="math inline">\(\Phi\)</span>、<span class="math inline">\(g\)</span>、<span class="math inline">\(D\)</span> 的具体值要键能数据／第一性，本库给的是它们与结构量的<strong>标度与形式</strong>。</p>
+<hr />
+<h2 id="键-力常数-声子频率">§1 键 → 力常数 → 声子频率</h2>
+<blockquote>
+<p id="prop-1-1"><strong>命题 1.1（Morse 键的力常数）.</strong> 取两中心键 <span class="math inline">\(E_b(R)=D_b\bigl(1-e^{-a(R-R_0)}\bigr)^2\)</span>，则 <span class="math display">\[\Phi:=E_b&#39;&#39;(R_0)=2D_ba^2,\qquad \omega=\sqrt{\frac{\Phi}{\mu}}=a\sqrt{\frac{2D_b}{\mu}} .\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(E_b&#39;=2D_ba(1-e^{-a(R-R_0)})e^{-a(R-R_0)}\)</span>，<span class="math inline">\(E_b&#39;&#39;=2D_ba^2\bigl(2e^{-2a(R-R_0)}-e^{-a(R-R_0)}\bigr)\)</span>，在 <span class="math inline">\(R_0\)</span> 处 <span class="math inline">\(E_b&#39;&#39;=2D_ba^2\)</span>。<span class="math inline">\(\omega=\sqrt{\Phi/\mu}\)</span> 是单键谐振子。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（C–C）.</strong> <span class="math inline">\(D_b=3.6\ \mathrm{eV}\)</span>、<span class="math inline">\(\mu=m_C/2=6\,m_p\)</span>、<span class="math inline">\(\nu=1332\ \mathrm{cm^{-1}}\)</span> 给 <span class="math inline">\(a=2.33\ \mathrm{\AA^{-1}}\)</span>、<span class="math inline">\(\Phi=627\ \mathrm{N/m}\)</span>（经典共价键 <span class="math inline">\(400\)</span>–<span class="math inline">\(600\ \mathrm{N/m}\)</span> 的量级）。</p>
+<p><strong>读法.</strong> 键深 <span class="math inline">\(D_b\)</span> 与键程尺度 <span class="math inline">\(1/a\)</span> 两个数定声子频率；力常数不是独立的第三个材料数。</p>
+<hr />
+<h2 id="力常数-声子谱-omega_log">§2 力常数 → 声子谱 → <span class="math inline">\(\omega_{\log}\)</span></h2>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（动力学矩阵）.</strong> 晶格的声子谱是对角化 <span class="math display">\[D_{ij}(\mathbf q)=\frac{1}{\sqrt{m_im_j}}\sum_{\boldsymbol\delta}\Phi_{ij}(\boldsymbol\delta)\,e^{i\mathbf q\cdot\boldsymbol\delta}\]</span> 的本征值；声学支 <span class="math inline">\(\omega(\mathbf q\to0)\to0\)</span>，光学支 <span class="math inline">\(\omega(\mathbf q\to0)\to\omega_0=\sqrt{\Phi/\mu}\)</span>。</p>
+</blockquote>
+<p><strong>核验（1D 双原子链，<span class="math inline">\(m_1=1\)</span>、<span class="math inline">\(m_2=2\)</span>、<span class="math inline">\(K=1\)</span>）.</strong> 声学支 <span class="math inline">\(0\)</span>–<span class="math inline">\(1.0\)</span>、光学支 <span class="math inline">\(1.414\)</span>–<span class="math inline">\(1.732\)</span>、两支之间隙 <span class="math inline">\(0.414\)</span>；按 <span class="math inline">\(\omega_{\log}=\exp\langle\ln\omega\rangle\)</span> 对两支取几何平均给 <span class="math inline">\(0.841\)</span>。</p>
+<p><strong>读法.</strong> <span class="math inline">\(\omega_{\log}\)</span> 不是光学支的 <span class="math inline">\(\omega_0\)</span>：<strong>声学支（<span class="math inline">\(\omega\to0\)</span>）把它拉低</strong>。这就是 Zd016 的候选类要付的第二笔代价（第一笔是 <span class="math inline">\(\lambda=C(D/t)^2\)</span> 里 <span class="math inline">\(t\)</span> 的压制）：轻元素只把光学支抬高，<span class="math inline">\(\omega_{\log}\)</span> 仍由低端定。</p>
+<hr />
+<h2 id="能带-n0">§3 能带 → <span class="math inline">\(N(0)\)</span></h2>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（多带态密度）.</strong> 每个顶点带一组轨道 <span class="math inline">\(\alpha\)</span>， <span class="math display">\[H_{\alpha\beta}(\mathbf k)=\varepsilon_\alpha\delta_{\alpha\beta}+\sum_{\boldsymbol\delta}t_{\alpha\beta}\,e^{i\mathbf k\cdot\boldsymbol\delta},\]</span> 对角化给各带 <span class="math inline">\(E_n(\mathbf k)\)</span>；<span class="math inline">\(N(0)=\sum_n\int_{\rm FS}\frac{ds}{\lvert\nabla E_n\rvert}\)</span>，按轨道权重分解（partial DOS）。</p>
+</blockquote>
+<p><strong>核验（单带、三维半满）.</strong> 舞台谱 <span class="math inline">\(\varepsilon_k=t\lambda_k-2dt\)</span>（Zb005 定理 1.2）给 <span class="math inline">\(N(0)=c_N/t\)</span>，<span class="math inline">\(c_N=0.1427\)</span>（单自旋，归一到 1；Monte Carlo <span class="math inline">\(5\times10^9\)</span> 样给 <span class="math inline">\(0.14266\)</span>，<span class="math inline">\(512^3\)</span> 网格给 <span class="math inline">\(0.1439\)</span>——网格有 <span class="math inline">\(+0.9\%\)</span> 离散偏置）。</p>
+<p><strong>读法.</strong> <span class="math inline">\(N(0)\)</span> 不是第四个材料数：它由舞台谱定（Zb005），材料只选谱。单带值是 <span class="math inline">\(c_N/t\)</span>；多带只按轨道权重重新分配，总量仍由谱的带宽定（Zb072 命题 11.2）。</p>
+<hr />
+<h2 id="形变势-g-lambda">§4 形变势 → <span class="math inline">\(g\)</span> → <span class="math inline">\(\lambda\)</span></h2>
+<blockquote>
+<p id="prop-4-1"><strong>命题 4.1（<span class="math inline">\(g\)</span> 的结构形式）.</strong> 取形变势 <span class="math inline">\(D=\beta R_0t\)</span>（<span class="math inline">\(\beta=-\partial\ln t/\partial R\)</span>）、矩阵元 <span class="math inline">\(I=Dq\)</span> 与声子零点位移 <span class="math inline">\(u_0=\sqrt{\hbar/(2M\omega)}\)</span>。在 <span class="math inline">\(\hbar=1\)</span> 的约定下 <span class="math display">\[g=I\,u_0=D\,q\,u_0=\frac{D}{a}\sqrt{\frac{\hbar}{2M\omega}}\quad(q\sim1/a),\]</span> 两种写法给同一个耦合： <span class="math display">\[\lambda=N(0)\frac{\langle I^2\rangle}{M\langle\omega^2\rangle}=2N(0)\frac{\langle g^2\rangle}{\omega}=C\Bigl(\frac{D}{t}\Bigr)^2,\qquad C=c_N\kappa^2g_L .\]</span></p>
+</blockquote>
+<p><em>证明.</em> 把 <span class="math inline">\(I=Dq\)</span>、<span class="math inline">\(N(0)=c_N/t\)</span>、<span class="math inline">\(q=\kappa/a\)</span>、<span class="math inline">\(M\omega^2=t/a^2\)</span> 代入第一式即得 <span class="math inline">\(C(D/t)^2\)</span>（Zd009 命题 1.1／Zd014 命题 2.1）。第二式用 <span class="math inline">\(u_0^2=\hbar/(2M\omega)\)</span> 与 <span class="math inline">\(\hbar=1\)</span>：<span class="math inline">\(2I^2u_0^2/\omega=I^2/(M\omega^2)\)</span>。<span class="math inline">\(g\)</span> 的表达式里 <span class="math inline">\(D/a\)</span> 是”单位位移的能量”：<span class="math inline">\(D\)</span> 是<strong>应变</strong>导数（能量），除以键长才是每单位长度的力。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（C–C）.</strong> <span class="math inline">\(\beta=1.5\ \mathrm{\AA^{-1}}\)</span>、<span class="math inline">\(R_0=1.54\ \mathrm{\AA}\)</span>、<span class="math inline">\(t=2.5\ \mathrm{eV}\)</span> 给 <span class="math inline">\(D=5.78\ \mathrm{eV}\)</span>；<span class="math inline">\(M=12\,m_p\)</span>、<span class="math inline">\(\omega=1332\ \mathrm{cm^{-1}}\)</span> 给 <span class="math inline">\(u_0=0.0325\ \mathrm{\AA}\)</span>。于是</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(q\)</span> 的口径</th>
+<th style="text-align: right;"><span class="math inline">\(g\)</span> (eV)</th>
+<th style="text-align: left;">用在哪</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(q=1/a\)</span>，<span class="math inline">\(a=3\ \mathrm{\AA}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.063\)</span></td>
+<td style="text-align: left;">界面局域模（Zd018 的保守口径）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(q=1/R_0\)</span>，<span class="math inline">\(a=1.54\ \mathrm{\AA}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.122\)</span></td>
+<td style="text-align: left;">键长的上端</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(q=k_F=\kappa/a\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.193\)</span></td>
+<td style="text-align: left;">体相声子（进 <span class="math inline">\(\lambda\)</span> 的口径）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（口径决定量级）.</strong> 同一个 <span class="math inline">\(D\)</span> 下，三种 <span class="math inline">\(q\)</span> 给 <span class="math inline">\(0.06\)</span>–<span class="math inline">\(0.19\ \mathrm{eV}\)</span>；<span class="math inline">\(q=k_F\)</span> 与 <span class="math inline">\(q=1/a\)</span> 差 <span class="math inline">\(\kappa=3.09\)</span>，进 <span class="math inline">\(\lambda\)</span> 差 <span class="math inline">\(\kappa^2=9.57\)</span>。<strong>“<span class="math inline">\(g\)</span> 是多少”必须先说 <span class="math inline">\(q\)</span> 是哪一支</strong>；Zd018 的 <span class="math inline">\(0.023\)</span>–<span class="math inline">\(0.114\ \mathrm{eV}\)</span> 正是 <span class="math inline">\(q\sim1/a\)</span> 一支，与本篇的 <span class="math inline">\(0.063\)</span>–<span class="math inline">\(0.122\)</span> 同一量级。</p>
+<p><strong>闭合核验.</strong> <span class="math inline">\(D/t=2.31\)</span> 时：<span class="math inline">\(q=1/a\)</span> 给 <span class="math inline">\(\lambda=c_N(D/t)^2=0.76\)</span>；<span class="math inline">\(q=k_F\)</span> 给 <span class="math inline">\(\lambda=C(D/t)^2=7.29\)</span>。两者之比恰是 <span class="math inline">\(\kappa^2=9.57\)</span>。</p>
+<hr />
+<h2 id="三段合起来zd007-第-1-件缺口的档位">§5 三段合起来：Zd007 第 1 件缺口的档位</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">段</th>
+<th style="text-align: left;">输入</th>
+<th style="text-align: left;">输出</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">键 → 力常数</td>
+<td style="text-align: left;"><span class="math inline">\(D_b\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(\mu\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\Phi\)</span>、<span class="math inline">\(\omega_0\)</span></td>
+<td style="text-align: left;"><strong>C（键能数据）</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">力常数 → 声子谱</td>
+<td style="text-align: left;"><span class="math inline">\(\Phi_{ij}\)</span>、<span class="math inline">\(m_i\)</span></td>
+<td style="text-align: left;">两支、<span class="math inline">\(\omega_{\log}\)</span></td>
+<td style="text-align: left;">形式（导出）；<span class="math inline">\(\Phi\)</span>＝C</td>
+</tr>
+<tr>
+<td style="text-align: left;">能带 → <span class="math inline">\(N(0)\)</span></td>
+<td style="text-align: left;">轨道、跳跃 <span class="math inline">\(t_{\alpha\beta}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(N(0)\)</span>、partial DOS</td>
+<td style="text-align: left;">形式；<span class="math inline">\(t_{\alpha\beta}\)</span>＝C</td>
+</tr>
+<tr>
+<td style="text-align: left;">形变势 → <span class="math inline">\(g\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\beta\)</span>、<span class="math inline">\(R_0\)</span>、<span class="math inline">\(t\)</span>、<span class="math inline">\(q\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(g\)</span>、<span class="math inline">\(\lambda\)</span></td>
+<td style="text-align: left;">标度（导出）；值＝C</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 四段的<strong>形式</strong>都在本库（Zb005 的谱、Zb012 的图 Laplacian、Zb020 的 Pauli、Zb042 的 <span class="math inline">\(1/r\)</span>）；每段的<strong>值</strong>都停在 C。故 Zd007 §2 的第 1 件（<span class="math inline">\(\alpha^2F\)</span>）从”本库没有电声顶点”变成”形式已给、值要数据”：短板从”写不下”移到”拿不到数”。档位仍是 F（观测量），但不再是无路可走。</p>
+<h3 id="填表七个材料与一个界面">§5.5 填表：七个材料与一个界面</h3>
+<p>把 §5 表里的 C 格用真实材料填上（脚本 <code>src/material_table.py</code>、数据 <code>data/material_table.json</code>）。输入分档：<span class="math inline">\(a\)</span>、<span class="math inline">\(M\)</span>、<span class="math inline">\(R_0\)</span>、Harrison 指数是 C；<span class="math inline">\(\omega_{\log}\)</span>、<span class="math inline">\(\lambda\)</span> 取库表（F，MP 分档）。</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">材料</th>
+<th style="text-align: right;"><span class="math inline">\(a\)</span> (Å)</th>
+<th style="text-align: right;"><span class="math inline">\(M\)</span> (<span class="math inline">\(m_p\)</span>)</th>
+<th style="text-align: right;"><span class="math inline">\(\omega_{\log}\)</span> (K)</th>
+<th style="text-align: right;"><span class="math inline">\(\lambda\)</span>（表）</th>
+<th style="text-align: right;"><span class="math inline">\(t_{\rm bare}\)</span> (eV)</th>
+<th style="text-align: right;"><span class="math inline">\(n_H\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(n_{\rm eff}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(D_H\)</span> (eV)</th>
+<th style="text-align: right;"><span class="math inline">\(D_{\rm eff}\)</span> (eV)</th>
+<th style="text-align: right;"><span class="math inline">\(u_0\)</span> (Å)</th>
+<th style="text-align: right;"><span class="math inline">\(\Phi\)</span> (N/m)</th>
+<th style="text-align: right;"><span class="math inline">\(g_H\)</span> (eV)</th>
+<th style="text-align: right;"><span class="math inline">\(g_{\rm eff}\)</span> (eV)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">金刚石 C</td>
+<td style="text-align: right;"><span class="math inline">\(3.567\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1336.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.259\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.87\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.43\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.73\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.25\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0389\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(305\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.063\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.014\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Si</td>
+<td style="text-align: right;"><span class="math inline">\(5.431\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(28.1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(403.1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.209\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.24\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.39\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.47\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.48\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0463\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(65\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.021\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.004\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">W</td>
+<td style="text-align: right;"><span class="math inline">\(3.165\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(183.8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(171.1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.337\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.64\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.50\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(18.20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.81\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0278\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(77\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.160\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.016\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Ta</td>
+<td style="text-align: right;"><span class="math inline">\(3.306\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(180.9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(129.6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.778\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.34\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.76\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16.68\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.52\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0322\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(43\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.162\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.025\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Nb</td>
+<td style="text-align: right;"><span class="math inline">\(3.301\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(92.9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(175.4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.860\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.35\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.79\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16.73\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.66\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0386\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(41\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.196\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.031\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Mo</td>
+<td style="text-align: right;"><span class="math inline">\(3.147\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(96.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(230.9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.695\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.68\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.71\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(18.41\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.63\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0331\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(73\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.194\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.028\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Cu</td>
+<td style="text-align: right;"><span class="math inline">\(3.615\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(63.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(223.3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.158\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.79\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.34\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.58\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.95\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0413\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(45\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.064\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.011\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（<span class="math inline">\(t_{\rm bare}=\hbar^2k_F^2/2m_e\)</span>，<span class="math inline">\(k_F=\kappa/a\)</span>，Zd002 命题 2.2 的裸带；<span class="math inline">\(n_H\)</span>＝Harrison 键长指数（sp 2、d 5，C）；<span class="math inline">\(n_{\rm eff}=\sqrt{\lambda/C}\)</span> 是数据反解的 <span class="math inline">\(D/t\)</span>；<span class="math inline">\(D_H=n_Ht\)</span>、<span class="math inline">\(D_{\rm eff}=n_{\rm eff}t\)</span>；<span class="math inline">\(\Phi=\mu\omega_{\log}^2\)</span>，<span class="math inline">\(\mu=M/2\)</span>。）</p>
+<p><strong>界面（C–W）</strong>：<span class="math inline">\(R_0=2.07\ \mathrm{\AA}\)</span>、<span class="math inline">\(M=12\)</span>、<span class="math inline">\(\omega_I=1500\ \mathrm K\)</span>、<span class="math inline">\(a=3\ \mathrm{\AA}\)</span>；由 Zd018 的 <span class="math inline">\(D_I=5\ \mathrm{eV}\)</span> 与 <span class="math inline">\(\beta=1.5\ \mathrm{\AA^{-1}}\)</span> 反解 <span class="math inline">\(t_I=D_I/(\beta R_0)=1.61\ \mathrm{eV}\)</span>、<span class="math inline">\(n_I=3.1\)</span>。于是 <span class="math inline">\(u_0=0.0367\ \mathrm{\AA}\)</span>、<span class="math inline">\(g_I=0.061\ \mathrm{eV}\)</span>；到 <span class="math inline">\(g_{\rm req}=0.43\)</span>／<span class="math inline">\(0.63\)</span> 要 <span class="math inline">\(M_{\rm eff}=49\)</span>／<span class="math inline">\(106\)</span>。</p>
+<p><strong>读法（三条）.</strong></p>
+<ol type="1">
+<li><strong>结构估计与数据反解差 <span class="math inline">\(4.6\)</span>–<span class="math inline">\(10\)</span> 倍</strong>：<span class="math inline">\(n_H=2\)</span>／<span class="math inline">\(5\)</span> 是键长指数，数据反解的 <span class="math inline">\(n_{\rm eff}=0.34\)</span>–<span class="math inline">\(0.79\)</span>。故进 <span class="math inline">\(\lambda\)</span> 的形变势<strong>不是带边位移 <span class="math inline">\(\beta R_0t\)</span>，而是费米面处的有效值</strong>——差的这个因子就是 §5 表里”值＝C”的具体内容（填充与几何）。同一件事在 <span class="math inline">\(\lambda\)</span> 上放大成 <span class="math inline">\(21\)</span>–<span class="math inline">\(101\)</span> 倍：<span class="math inline">\(\lambda_H=5.5\)</span>–<span class="math inline">\(34\)</span> 而表值是 <span class="math inline">\(0.16\)</span>–<span class="math inline">\(0.86\)</span>。</li>
+<li><strong><span class="math inline">\(\Phi\)</span> 的两个口径</strong>：由 <span class="math inline">\(\omega_{\log}\)</span> 读出 <span class="math inline">\(41\)</span>–<span class="math inline">\(305\ \mathrm{N/m}\)</span>；由金刚石光学模（<span class="math inline">\(1332\ \mathrm{cm^{-1}}\)</span>）读出 <span class="math inline">\(627\ \mathrm{N/m}\)</span>。<span class="math inline">\(\omega_{\log}\)</span> 是两支的几何平均，不是键的伸缩频率——这是 §2 的声学支代价在数上的样子。</li>
+<li><strong><span class="math inline">\(g\)</span> 的自然值是 <span class="math inline">\(0.004\)</span>–<span class="math inline">\(0.031\ \mathrm{eV}\)</span></strong>，比 <span class="math inline">\(g_{\rm req}\)</span> 小 <span class="math inline">\(14\)</span>–<span class="math inline">\(150\)</span> 倍；界面键把 <span class="math inline">\(D\)</span> 抬到 <span class="math inline">\(5\ \mathrm{eV}\)</span> 才给 <span class="math inline">\(g_I=0.061\ \mathrm{eV}\)</span>，多模需求 <span class="math inline">\(M_{\rm eff}=49\)</span>–<span class="math inline">\(106\)</span>——与 Zd018 的”<span class="math inline">\(30\)</span>–<span class="math inline">\(150\)</span>“一致。填表后这条判定更紧：体相的 <span class="math inline">\(g_{\rm eff}\)</span> 比界面的 <span class="math inline">\(0.061\ \mathrm{eV}\)</span> 还小 <span class="math inline">\(2\)</span>–<span class="math inline">\(15\)</span> 倍。</li>
+</ol>
+<p><strong>边界.</strong> <span class="math inline">\(t\)</span> 用裸带是<strong>上限</strong>：真实 d 带 <span class="math inline">\(t\)</span> 更小（W 的 d 带 <span class="math inline">\(\sim1\ \mathrm{eV}\)</span>），<span class="math inline">\(g\)</span> 会更小。<span class="math inline">\(\lambda\)</span> 取 MP 分档模型值（F／模型）；Nb、Ta 与 JARVIS 的 <span class="math inline">\(\alpha^2F\)</span> 派生值差 <span class="math inline">\(3\%\)</span>–<span class="math inline">\(11\%\)</span>。<span class="math inline">\(n_H\)</span> 是 Harrison 指数（C），<span class="math inline">\(n_{\rm eff}\)</span> 是反解（把 <span class="math inline">\(\lambda\)</span> 全归到 <span class="math inline">\(n\)</span>）。界面行的 <span class="math inline">\(D_I\)</span> 取 Zd018 的 <span class="math inline">\(5\ \mathrm{eV}\)</span>（C），不是从结构算的。</p>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(\Phi\)</span>、<span class="math inline">\(g\)</span>、<span class="math inline">\(D\)</span> 的具体值是 C</strong>：本篇给的是与结构量的标度与形式；Morse 参数、<span class="math inline">\(\beta\)</span>、轨道跳跃都要键能／第一性数据。</li>
+<li><strong><span class="math inline">\(q\)</span> 的口径必须写明</strong>：<span class="math inline">\(q=k_F\)</span> 进 <span class="math inline">\(\lambda\)</span>（体相），<span class="math inline">\(q\sim1/a\)</span> 进界面局域模的 <span class="math inline">\(g\)</span>（Zd018）；进 <span class="math inline">\(\lambda\)</span> 差 <span class="math inline">\(\kappa^2\)</span>，不能互换。</li>
+<li><strong>Migdal 条件</strong>：<span class="math inline">\(\Gamma=\omega_D/\varepsilon_F\ll1\)</span> 才单圈；适用区与失效区见 Zd016 §3.5（轻网络 <span class="math inline">\(\Gamma\ll1\)</span>，窄带／平带才失效）。</li>
+<li><strong>电子关联不在本篇</strong>：多带 <span class="math inline">\(H_{\alpha\beta}\)</span> 是单粒子图像；关联泛函是开放（背靠 Zb012 的 Laplacian 与 Zb020 的交换）。</li>
+<li><strong>两支的 <span class="math inline">\(\omega_{\log}\)</span></strong>：声学支的 <span class="math inline">\(\omega\to0\)</span> 使 <span class="math inline">\(\ln\omega\)</span> 发散，实际的 <span class="math inline">\(\omega_{\log}\)</span> 依赖低频截断（温度、边界、无序），截断是材料量（F）。</li>
+</ol>
+<hr />
+<h2 id="复跑">复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero261117</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/alpha2f_bridge.py     <span class="co"># 力常数/双原子链/形变势与 g</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/dos_constant.py       <span class="co"># c_N 的两法复算（约 40 s）</span></span></code></pre></div>
+<p><strong>核对数</strong>：<span class="math inline">\(a=2.33\ \mathrm{\AA^{-1}}\)</span>、<span class="math inline">\(\Phi=627\ \mathrm{N/m}\)</span>；声学 <span class="math inline">\(0\)</span>–<span class="math inline">\(1.0\)</span>、光学 <span class="math inline">\(1.414\)</span>–<span class="math inline">\(1.732\)</span>、<span class="math inline">\(\omega_{\log}=0.841\)</span>；<span class="math inline">\(D=5.78\ \mathrm{eV}\)</span>、<span class="math inline">\(u_0=0.0325\ \mathrm{\AA}\)</span>；<span class="math inline">\(g=0.063/0.122/0.193\ \mathrm{eV}\)</span>；<span class="math inline">\(\lambda=0.76\)</span> 与 <span class="math inline">\(7.29\)</span>（比 <span class="math inline">\(9.57\)</span>）。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">命题 1.1</td>
+<td style="text-align: left;"><span class="math inline">\(\Phi=2D_ba^2\)</span>、<span class="math inline">\(\omega=a\sqrt{2D_b/\mu}\)</span></td>
+<td style="text-align: left;">定理（模型内）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.1</td>
+<td style="text-align: left;">动力学矩阵与两支</td>
+<td style="text-align: left;">定理（模型内）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.1</td>
+<td style="text-align: left;">多带 <span class="math inline">\(N(0)\)</span></td>
+<td style="text-align: left;">定理（模型内）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.1</td>
+<td style="text-align: left;"><span class="math inline">\(g=(D/a)\sqrt{\hbar/2M\omega}\)</span>、<span class="math inline">\(\lambda=C(D/t)^2\)</span></td>
+<td style="text-align: left;">定理（模型内）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4 表</td>
+<td style="text-align: left;">三种 <span class="math inline">\(q\)</span> 的 <span class="math inline">\(g\)</span></td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5 表</td>
+<td style="text-align: left;">四段的档位</td>
+<td style="text-align: left;">汇总</td>
+<td style="text-align: left;">§1–§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5.5 表</td>
+<td style="text-align: left;">七个材料＋界面的 <span class="math inline">\(\Phi, D, g\)</span></td>
+<td style="text-align: left;">数值（值＝C）</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6 边界</td>
+<td style="text-align: left;">五条</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zd020,
+  title  = {电声耦合的两个输入从哪里来：结构 → $\alpha^2F$ 的三段桥},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zd020},
+  url    = {https://sdoygb.github.io/Zero/Zd020/}
+}</pre></div><div class="nav"><a href="../Zd019/">← Zd019</a><a href="../Zd021/">Zd021 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

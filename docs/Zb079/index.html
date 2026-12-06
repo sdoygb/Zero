@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb079 · 平面 Ising：Kramers–Wannier 对偶与自对偶点</title>
+<meta name="description" content="平面 Ising：Kramers–Wannier 对偶与自对偶点">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb079 · 平面 Ising：Kramers–Wannier 对偶与自对偶点</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb006（舞台与格点）、Zb061（有限系统配分函数）、Zb075（结构共扼三档）、Zb076（对偶档与线图）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb079_ising_duality.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb079_ising_duality.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-05</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把 Zb075 的<strong>对偶档</strong>落在一个有观测对应物的模型上：连通平面 Ising 的高温展开 = 对偶图上的低温展开（Kramers–Wannier）。给出三条可核验的等式与一个自对偶不动点：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{高温}:\ Z_G(K)=2^{|V|}(\cosh K)^{|E|}\sum_{A\ \text{even}}(\tanh K)^{|A|};\\
+&amp;\textbf{低温}:\ Z_G(K)=2\,e^{K|E|}\sum_{B\ \text{cut}}e^{-2K|B|},\quad G\text{ 连通};\\
+&amp;\textbf{对偶}:\ Z_G(K)=2^{1-|V^*|+|E|/2}(\sinh 2K)^{|E|/2}Z_{G^*}(K^*),\quad \sinh 2K\sinh 2K^*=1;\\
+&amp;\textbf{自对偶候选}:\ \sinh 2K_*=1\ \Longrightarrow\ K_*=\tfrac12\ln(1+\sqrt2).
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>定理 1.1</strong>：高温展开把配分函数写成偶子图的和。</li>
+<li><strong>定理 1.2</strong>：低温展开把配分函数写成割的和。</li>
+<li><strong>定理 3.1</strong>：割 ↔︎ 对偶圈的双射给出 Kramers–Wannier 对偶 (3.1)。</li>
+<li><strong>命题 3.2</strong>：自对偶方格点的不动点为 <span class="math inline">\(K_*=\tfrac12\ln(1+\sqrt2)\)</span>。把它识别为真实临界点还需二维 Ising 的相变存在性/唯一性或 Onsager 解。</li>
+</ol>
+<p><strong>边界</strong>：精确的有限尺寸对偶 (3.1) 对“圆盘中的连通平面图”成立；环面上的拓扑扇区不在本篇范围。自对偶不动点是热力学极限的陈述，有限格点的临界耦合有边界修正。</p>
+<hr />
+<h2 id="设定与两个展开">§1 设定与两个展开</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（平面 Ising 配分函数）.</strong> 设 <span class="math inline">\(G=(V,E)\)</span> 是平面图，自旋 <span class="math inline">\(\sigma:V\to\{\pm1\}\)</span>，耦合 <span class="math inline">\(K=J/(k_BT)\)</span>。定义 <span class="math display">\[
+Z_G(K)=\sum_{\sigma}\exp\Bigl(K\sum_{\langle ij\rangle\in E}\sigma_i\sigma_j\Bigr).
+\tag{1.1}
+\]</span></p>
+</blockquote>
+<blockquote>
+<p id="def-1-2"><strong>定义 1.2（偶子图与割）.</strong> <span class="math inline">\(A\subseteq E\)</span> 是<strong>偶子图</strong>，若每个顶点在 <span class="math inline">\(A\)</span> 中的度数都是偶数。<span class="math inline">\(B\subseteq E\)</span> 是<strong>割</strong>，若存在 <span class="math inline">\(S\subseteq V\)</span> 使 <span class="math inline">\(B=\delta(S)\)</span>（<span class="math inline">\(S\)</span> 与补集之间的边）。</p>
+</blockquote>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（高温展开）.</strong> <span class="math display">\[
+Z_G(K)=2^{|V|}(\cosh K)^{|E|}\sum_{A\ \text{even}}(\tanh K)^{|A|}.
+\tag{1.2}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 逐边展开 <span class="math display">\[
+e^{K\sigma_i\sigma_j}=\cosh K\,(1+\tanh K\,\sigma_i\sigma_j).
+\]</span> 乘积展开后，对每个 <span class="math inline">\(A\subseteq E\)</span> 得 <span class="math inline">\((\tanh K)^{|A|}\prod_{e\in A}\sigma_{\partial e}\)</span>。对自旋求和：只有当 <span class="math inline">\(A\)</span> 在每个顶点的度数为偶数时，每个 <span class="math inline">\(\sigma_i\)</span> 才出现偶数次，和给出 <span class="math inline">\(2^{|V|}\)</span>；否则为 <span class="math inline">\(0\)</span>。故只剩偶子图。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（低温展开）.</strong> 设 <span class="math inline">\(G\)</span> 连通。 <span class="math display">\[
+Z_G(K)=2\,e^{K|E|}\sum_{B\ \text{cut}}e^{-2K|B|}.
+\tag{1.3}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 对每条边，<span class="math inline">\(\sigma_i\sigma_j=+1\)</span> 时贡献 <span class="math inline">\(e^{K}\)</span>，<span class="math inline">\(-1\)</span> 时贡献 <span class="math inline">\(e^{-K}=e^{K}e^{-2K}\)</span>。故 <span class="math display">\[
+Z_G(K)=e^{K|E|}\sum_{\sigma}e^{-2K|B(\sigma)|},
+\]</span> 其中 <span class="math inline">\(B(\sigma)=\{\langle ij\rangle:\sigma_i\ne\sigma_j\}\)</span> 是割。每个割 <span class="math inline">\(B\)</span> 对应两个自旋配置（<span class="math inline">\(\sigma\)</span> 与 <span class="math inline">\(-\sigma\)</span>），故求和可写成 <span class="math inline">\(2\sum_{B\ \text{cut}}e^{-2K|B|}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 高温展开数“偶子图”，低温展开数“割”。二者在平面图上由对偶联系起来。</p>
+<hr />
+<h2 id="割-对偶圈">§2 割 ↔︎ 对偶圈</h2>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（对偶图）.</strong> 平面图 <span class="math inline">\(G\)</span> 的对偶图 <span class="math inline">\(G^*\)</span> 以 <span class="math inline">\(G\)</span> 的面为顶点；<span class="math inline">\(G\)</span> 的每条边 <span class="math inline">\(e\)</span> 对应 <span class="math inline">\(G^*\)</span> 的一条边 <span class="math inline">\(e^*\)</span>，连接 <span class="math inline">\(e\)</span> 两侧的面。</p>
+</blockquote>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（割 ↔︎ 圈）.</strong> 设 <span class="math inline">\(G\)</span> 连通。<span class="math inline">\(B\subseteq E\)</span> 是 <span class="math inline">\(G\)</span> 的割，当且仅当 <span class="math inline">\(B^*=\{e^*:e\in B\}\)</span> 是 <span class="math inline">\(G^*\)</span> 的偶子图（圈空间元素）。</p>
+</blockquote>
+<p><em>证明.</em> 若 <span class="math inline">\(B=\delta(S)\)</span>，则 <span class="math inline">\(B^*\)</span> 是 <span class="math inline">\(S\)</span> 与补集之间的对偶边集。在球面上，<span class="math inline">\(S\)</span> 的边界是一条闭合曲线；<span class="math inline">\(B^*\)</span> 正是这条曲线穿过的对偶边，故每个对偶顶点的度数为偶数。反之，若 <span class="math inline">\(B^*\)</span> 是偶子图，它把对偶顶点分成内部/外部，取 <span class="math inline">\(S\)</span> 为内部的原像，得 <span class="math inline">\(B=\delta(S)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这就是 Kramers–Wannier 的机制：低温展开数割，对偶把割变成圈，而圈正是对偶图高温展开的对象。</p>
+<hr />
+<h2 id="kramerswannier-对偶">§3 Kramers–Wannier 对偶</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（有限平面 KW 对偶）.</strong> 设 <span class="math inline">\(G\)</span> 是圆盘中的<strong>连通</strong>平面图，<span class="math inline">\(G^*\)</span> 其对偶，<span class="math inline">\(|E|\)</span> 为边数，<span class="math inline">\(|V^*|\)</span> 为对偶顶点数。则 <span class="math display">\[
+Z_G(K)=2^{1-|V^*|+|E|/2}(\sinh 2K)^{|E|/2}\,Z_{G^*}(K^*),
+\qquad
+\sinh 2K\,\sinh 2K^*=1.
+\tag{3.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 由定理 1.2 与 2.1， <span class="math display">\[
+Z_G(K)=2\,e^{K|E|}\sum_{A^*\ \text{even}}(\tanh K^*)^{|A^*|},
+\]</span> 其中用了 <span class="math inline">\(e^{-2K}=\tanh K^*\)</span>（等价于 <span class="math inline">\(\sinh 2K\sinh 2K^*=1\)</span>）。另一方面，对 <span class="math inline">\(G^*\)</span> 用定理 1.1： <span class="math display">\[
+Z_{G^*}(K^*)=2^{|V^*|}(\cosh K^*)^{|E|}\sum_{A^*\ \text{even}}(\tanh K^*)^{|A^*|}.
+\]</span> 相除得 <span class="math display">\[
+Z_G(K)=2^{1-|V^*|}\Bigl(\frac{e^{K}}{\cosh K^*}\Bigr)^{|E|}Z_{G^*}(K^*).
+\]</span> 由 <span class="math inline">\(e^{-2K}=\tanh K^*\)</span> 得 <span class="math inline">\(e^{K}/\cosh K^*=\sqrt{2\sinh 2K}\)</span>，故 prefactor <span class="math inline">\(=2^{1-|V^*|+|E|/2}(\sinh 2K)^{|E|/2}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（自对偶不动点）.</strong> 对无限自对偶方格点（<span class="math inline">\(G^*\cong G\)</span>），取 <span class="math inline">\(K=K^*\)</span>。则 <span class="math inline">\(\sinh^2 2K=1\)</span>，故 <span class="math display">\[
+K_*=\tfrac12\ln(1+\sqrt2).
+\tag{3.2}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 自对偶给 <span class="math inline">\(K=K^*\)</span>；代入 <span class="math inline">\(\sinh 2K\sinh 2K^*=1\)</span> 得 <span class="math inline">\(\sinh 2K=1\)</span>。解 <span class="math inline">\(2K=\operatorname{arsinh}1=\ln(1+\sqrt2)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>临界性.</strong> 上式只给自对偶不动点。二维方格 Ising 的相变由 Onsager 解（或等价的相变存在性论证）确认，之后才能把 <span class="math inline">\(K_*\)</span> 记作 <span class="math inline">\(K_c\)</span>。对应 <span class="math inline">\(K_c=0.4406867935\ldots\)</span>，<span class="math inline">\(T_c=2.2691853142\ldots\,J/k_B\)</span>。</p>
+<hr />
+<h2 id="结构共扼读法">§4 结构共扼读法</h2>
+<p>按 Zb075 定义 2.3，Kramers–Wannier 是<strong>对偶档</strong>的结构共扼：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">对象</th>
+<th style="text-align: left;">共扼</th>
+<th style="text-align: left;">字典</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">图</td>
+<td style="text-align: left;"><span class="math inline">\(G\leftrightarrow G^*\)</span></td>
+<td style="text-align: left;">边 ↔︎ 对偶边，割 ↔︎ 圈</td>
+</tr>
+<tr>
+<td style="text-align: left;">温度</td>
+<td style="text-align: left;"><span class="math inline">\(K\leftrightarrow K^*\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sinh 2K\sinh 2K^*=1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">展开</td>
+<td style="text-align: left;">高温 <span class="math inline">\(\leftrightarrow\)</span> 低温</td>
+<td style="text-align: left;">偶子图 ↔︎ 割</td>
+</tr>
+<tr>
+<td style="text-align: left;">配分函数</td>
+<td style="text-align: left;"><span class="math inline">\(Z_G(K)\)</span></td>
+<td style="text-align: left;">定理 3.1 的 prefactor</td>
+</tr>
+</tbody>
+</table>
+<p><strong>不动点与相变点.</strong> 共扼 <span class="math inline">\(K\mapsto K^*\)</span> 是反序的（高温 ↔︎ 低温），它的不动点 <span class="math inline">\(K=K^*\)</span> 是自对偶点。单凭 <span class="math inline">\(Z_G(K)\leftrightarrow Z_{G^*}(K^*)\)</span> 不能证明该点奇异；对二维方格 Ising，Onsager 解另行确认这个不动点就是相变点。</p>
+<p><strong>读法.</strong> 这正是 Zb075 的“对偶档给字典、局部档给缺陷”的一个干净实例：整体对偶（<span class="math inline">\(G\leftrightarrow G^*\)</span>）给出精确的配分函数字典；临界点是不动点，不是缺陷。</p>
+<hr />
+<h2 id="物理对号">§5 物理对号</h2>
+<ul>
+<li><strong>二维 Ising 临界点</strong>：Onsager 1944 年精确解给出 <span class="math inline">\(T_c=2J/(k_B\ln(1+\sqrt2))\)</span>；Kramers–Wannier 对偶先给不动点候选，Onsager 或相变存在性论证再确认它是临界点。</li>
+<li><strong>普适性</strong>：同一不动点数值不证明任意自对偶模型都在该处临界；临界性属于二维方格 Ising 的具体定理，不能只从自对偶性外推。</li>
+<li><strong>结构候选</strong>：把 <span class="math inline">\(G\leftrightarrow G^*\)</span> 接到 Zero 的方格舞台（Zb006）与有限配分函数（Zb061）；临界点附近的有限尺寸标度不在本篇范围。</li>
+</ul>
+<p><strong>档位.</strong> 定理 1.1、1.2、2.1、3.1 是导出；自对偶不动点也是导出；把二维方格 Ising 的不动点识别为真实临界点依赖 Onsager 解或等价的相变存在性论证（C），不外推到其它模型。</p>
+<hr />
+<h2 id="机器检查">§6 机器检查</h2>
+<p><strong>脚本与数据.</strong> <code>ZeroGPU/src/zb079_ising_duality.py</code>；结果 <code>ZeroGPU/results/zb079_ising_duality.json</code>。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">读数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(L=2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(V=4,E=4,V^*=2\)</span>；<span class="math inline">\(Z(0.3)=19.24262227\)</span>；高温/低温展开均 match</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(L=2\)</span> KW</td>
+<td style="text-align: left;">ratio <span class="math inline">\(=1.0000000000\)</span>；<span class="math inline">\(\sinh 2K\sinh 2K^*=1.0000000000\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(L=2\)</span> 割/对偶圈</td>
+<td style="text-align: left;">直方图均为 <span class="math inline">\(\{0:1,2:6,4:1\}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(L=3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(V=9,E=12,V^*=5\)</span>；<span class="math inline">\(Z=899.23018838\)</span>；高温/低温展开均 match</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(L=3\)</span> KW</td>
+<td style="text-align: left;">ratio <span class="math inline">\(=1.0000000000\)</span>；<span class="math inline">\(\sinh\)</span> 乘积 <span class="math inline">\(=1.0000000000\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(L=3\)</span> 割/对偶圈</td>
+<td style="text-align: left;">两个直方图逐项相同（<span class="math inline">\(0\)</span>–<span class="math inline">\(12\)</span> 的分布）</td>
+</tr>
+<tr>
+<td style="text-align: left;">自对偶不动点</td>
+<td style="text-align: left;"><span class="math inline">\(K_*=0.4406867935\)</span>；Onsager 确认 <span class="math inline">\(K_c=K_*\)</span>，<span class="math inline">\(T_c=2.2691853142\,J/k_B\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>边界.</strong> 有限尺寸的 KW 关系 (3.1) 是精确的（圆盘平面图）；环面的拓扑扇区需要额外处理，不在本篇。<span class="math inline">\(T_c\)</span> 的数值是热力学极限的陈述。</p>
+<hr />
+<h2 id="边界与记账">§7 边界与记账</h2>
+<p><strong>输入分类.</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">方格点/平面图</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb006</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ising 能量 <span class="math inline">\(H=-J\sum\sigma_i\sigma_j\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">有限配分函数的能量读出</td>
+</tr>
+<tr>
+<td style="text-align: left;">耦合 <span class="math inline">\(K=J/(k_BT)\)</span></td>
+<td style="text-align: left;">条件参数</td>
+<td style="text-align: left;">温度</td>
+</tr>
+<tr>
+<td style="text-align: left;">对偶图 <span class="math inline">\(G^*\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">平面嵌入</td>
+</tr>
+<tr>
+<td style="text-align: left;">Onsager <span class="math inline">\(T_c\)</span></td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">外部已观测框架</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> <span class="math inline">\(K\)</span> 无量纲；<span class="math inline">\(T_c\)</span> 以 <span class="math inline">\(J/k_B\)</span> 为单位；本篇不引入新的有量纲常数。</p>
+<p><strong>边界.</strong> 定理 1.1–3.1 是连通有限图的精确等式；命题 3.2 的自对偶不动点是热力学极限的陈述，临界性由 Onsager 或相变存在性论证补足。表 5 的“已观测（C）”只说明外部框架，不是本篇的预言。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.1</td>
+<td style="text-align: left;">高温展开 (1.2)</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 1.2</td>
+<td style="text-align: left;">低温展开 (1.3)</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">割 ↔︎ 对偶圈</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.1</td>
+<td style="text-align: left;">有限平面 KW 对偶 (3.1)</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§3、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.2</td>
+<td style="text-align: left;">自对偶不动点 <span class="math inline">\(K_*\)</span>；临界性需外部定理</td>
+<td style="text-align: left;">导出＋具名条件（C）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4</td>
+<td style="text-align: left;">对偶档读法（不动点候选）</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">Onsager 确认临界性</td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">有限尺寸核验</td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">§6、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;">§7</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb079,
+  title  = {平面 Ising：Kramers–Wannier 对偶与自对偶点},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb079},
+  url    = {https://sdoygb.github.io/Zero/Zb079/}
+}</pre></div><div class="nav"><a href="../Zb078/">← Zb078</a><a href="../Zb080/">Zb080 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

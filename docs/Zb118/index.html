@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb118 · 舞台上的缺陷与粒子：零模指标、谱尺度与质量的归属</title>
+<meta name="description" content="舞台上的缺陷与粒子：零模指标、谱尺度与质量的归属">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb118 · 舞台上的缺陷与粒子：零模指标、谱尺度与质量的归属</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb005（色散与唯一锚）、Zb024（Clifford 表示与 Dirac 方程）、Zb039（振幅律与质量比）、Zb075（结构共扼三档）、Zb095（光＝舞台上的模）、Zb106（纤维表示）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb118_defect_zero_mode.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb118_defect_zero_mode.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-27</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>问题：把粒子读成舞台上的局域结构（参数场变号的位置），能不能同时得到它的质量与身份。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{零模}:\ H=-iv\tau_z\partial_x+m(x)\tau_x,\ m=m_0\operatorname{sgn}x\\
+&amp;\qquad\Longrightarrow\ \psi_0=\sqrt{\tfrac{m_0}{2v}}\binom{1}{-i}e^{-m_0|x|/v},\quad E=0\ \text{（每通道唯一）};\\
+&amp;\textbf{指标}:\ \text{零模存在}\iff m_+m_-&lt;0,\quad \text{指标}=\tfrac12(\operatorname{sgn}m_+-\operatorname{sgn}m_-);\\
+&amp;\textbf{整谱}:\ m=m_0\tanh(x/\xi),\ \lambda=\tfrac{m_0\xi}{v}\ \Longrightarrow\ E_n=m_0\sqrt{1-\Bigl(1-\tfrac{n}{\lambda}\Bigr)^2},\ n&lt;\lambda;\\
+&amp;\textbf{通量}:\ \text{单键}\ \pi\ \text{相位}\ \Longrightarrow\ \min|E|=\sqrt{m_0^2+v^2\sin^2\tfrac{\pi}{N}}&gt;m_0 .
+\end{aligned}\;}
+\]</span></p>
+<p><strong>四件正面结果</strong>：</p>
+<ol type="1">
+<li><strong>零模（定理 2.1、2.2、2.3）</strong>：质量变号缺陷每通道恰有一个归一化零模，能量恒为 <span class="math inline">\(0\)</span>；<span class="math inline">\(m_0\)</span> 只进归一化因子与衰减长度 <span class="math inline">\(v/m_0\)</span>，不进能量。指标承 Zb075 定理 4.2。</li>
+<li><strong>整谱（定理 3.2）</strong>：扭结的<strong>全部</strong>束缚能级有闭式，只依赖一个无量纲数 <span class="math inline">\(\lambda=m_0\xi/v\)</span>；能级数 <span class="math inline">\(\lceil\lambda\rceil\)</span>，除零模外逐级双重简并（两旋量手征各一套）；<span class="math inline">\(\lambda\le1\)</span> 时只有零模。格点读数随 <span class="math inline">\(a\to0\)</span> 收敛到闭式（<span class="math inline">\(\lambda=1.5\)</span>：<span class="math inline">\(0.9210\to0.9394\to0.9420\)</span>，闭式 <span class="math inline">\(0.942809\)</span>）。</li>
+<li><strong>通量型扭结不等于质量型扭结（定理 4.1）</strong>：单键 <span class="math inline">\(\pi\)</span> 相位是环上的 <span class="math inline">\(\pi\)</span> 通量，谱只是半整数量子化，最低能级 <span class="math inline">\(\sqrt{m_0^2+v^2\sin^2(\pi/N)}\)</span>，与解析式差 <span class="math inline">\(2.4\times10^{-15}\)</span>。</li>
+<li><strong>质量的归属（§5）</strong>：缺陷通道给出”一个无量纲谱形 <span class="math inline">\(\times\,m_0\)</span>“——标度是 <span class="math inline">\(m_0\)</span>（连续输入），形状由 <span class="math inline">\(\lambda\)</span> 定；库内质量链给出”锚 <span class="math inline">\(v\times\)</span> 离散具名条件”（Zb039 定理 3.2、命题 6.2），连续旋钮为零。粒子身份由纤维表示给（Zb106 §4）。</li>
+</ol>
+<p><strong>一处判据（§7）</strong>：同一塔内最低两个非零层的比值落在 <span class="math inline">\([2/\sqrt3,\sqrt2]\)</span>；把轻子比 <span class="math inline">\(1:206.7683:3477.473\)</span> 读成塔内三层，需要 <span class="math inline">\(n_2\approx4.28\times10^4\)</span>、<span class="math inline">\(n_3\approx1.21\times10^7\)</span>，故 <span class="math inline">\(\lambda\gg1.2\times10^7\)</span>、能级数 <span class="math inline">\(\gg1.2\times10^7\)</span>。</p>
+<p><strong>开放</strong>：<span class="math inline">\(\lambda\)</span> 由什么定——开放（背靠 Zb039 定理 4.1：同舞台的质量比由振幅比给）。</p>
+<hr />
+<h2 id="一对象与层">一、对象与层</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">对象</th>
+<th style="text-align: left;">层／身份</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">舞台：周期链或开链，格点 <span class="math inline">\(i\)</span>，格距 <span class="math inline">\(a\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb005 定义 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">旋量结构 <span class="math inline">\(\tau_x,\tau_y,\tau_z\)</span></td>
+<td style="text-align: left;">既有（<span class="math inline">\(2\times2\)</span> Clifford 部分）</td>
+<td style="text-align: left;">Zb024 定理 3.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">速度 <span class="math inline">\(v\)</span></td>
+<td style="text-align: left;">锚</td>
+<td style="text-align: left;">Zb005 推论 4.7</td>
+</tr>
+<tr>
+<td style="text-align: left;">系数场 <span class="math inline">\(m(x)\)</span></td>
+<td style="text-align: left;">本篇对象（<span class="math inline">\(\mathrm{L2}\)</span> 引擎的系数）</td>
+<td style="text-align: left;">Zb005 定义 1.1；Zb075 §4</td>
+</tr>
+<tr>
+<td style="text-align: left;">引擎 <span class="math inline">\(H=-iv\tau_z\partial_x+m(x)\tau_x\)</span></td>
+<td style="text-align: left;">两带、单通道、稳态</td>
+<td style="text-align: left;">Zb024 §3；Zb075 §4</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（质量缺陷）.</strong> 称 <span class="math inline">\(m(x)\)</span> 是一个质量缺陷，若 <span class="math inline">\(m\)</span> 分段常数、两端 <span class="math inline">\(m_\pm\ne0\)</span>、在有限段内变号；<span class="math inline">\(\xi\)</span> 记过渡尺度。</p>
+<p id="def-1-2"><strong>定义 1.2（缺陷通道）.</strong> 舞台上的局域结构，其低能有效描述为定义 1.1 的质量缺陷。本篇只处理两带、单通道、稳态的缺陷通道。</p>
+</blockquote>
+<p><strong>一词一义</strong>：本篇的”缺陷”指参数场 <span class="math inline">\(m\)</span> 变号的位置，不指拓扑纽结（后者在本库尚无构造），也不指 Zb075 的对偶档／稳定子档（那是共扼分类，不是局域结构）。</p>
+<hr />
+<h2 id="二零模与指标">二、零模与指标</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（单壁零模）.</strong> 取 <span class="math inline">\(m(x)=m_0\operatorname{sgn}x\)</span>，<span class="math inline">\(m_0&gt;0\)</span>，<span class="math inline">\(\kappa:=m_0/v\)</span>。则 <span class="math display">\[
+\psi_0(x)=\sqrt{\frac{\kappa}{2}}\binom{1}{-i}e^{-\kappa|x|},
+\qquad H\psi_0=0 ,
+\tag{2.1}
+\]</span> 且 <span class="math inline">\(\lVert\psi_0\rVert=1\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 记 <span class="math inline">\(\psi=f(x)\binom{1}{-i}\)</span>，<span class="math inline">\(f=e^{-\kappa\lvert x\rvert}\)</span>。 对 <span class="math inline">\(x&gt;0\)</span>：<span class="math inline">\(m=m_0\)</span>，<span class="math inline">\(\partial_xf=-\kappa f\)</span>， <span class="math display">\[
+-i v\tau_z\partial_x\psi=-i v(-\kappa f)\binom{1}{i}=i v\kappa f\binom{1}{i}=\binom{i v\kappa f}{-v\kappa f},
+\qquad
+m_0\tau_x\psi=m_0\binom{-i}{1}=\binom{-im_0}{m_0}f .
+\]</span> 两式相加为 <span class="math inline">\(\bigl(i f(v\kappa-m_0),\,f(m_0-v\kappa)\bigr)=0\)</span>，当且仅当 <span class="math inline">\(\kappa=m_0/v\)</span>。 对 <span class="math inline">\(x&lt;0\)</span>：<span class="math inline">\(m=-m_0\)</span>，<span class="math inline">\(\partial_xf=+\kappa f\)</span>， <span class="math display">\[
+-i v\tau_z\partial_x\psi=-iv\kappa f\binom{1}{i}=\binom{-iv\kappa f}{v\kappa f},
+\qquad
+-m_0\tau_x\psi=\binom{i m_0}{-m_0}f ,
+\]</span> 相加为 <span class="math inline">\(\bigl(if(m_0-v\kappa),\,f(v\kappa-m_0)\bigr)=0\)</span>，同样当且仅当 <span class="math inline">\(\kappa=m_0/v\)</span>。 归一化：<span class="math inline">\(\int\lvert\psi\rvert^2dx=2\int_0^\infty\kappa e^{-2\kappa x}dx=1\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（唯一性，承 Zb075 定理 4.1）.</strong> 上述零模是每通道唯一的归一化零模。</p>
+</blockquote>
+<blockquote>
+<p id="thm-2-3"><strong>定理 2.3（指标，承 Zb075 定理 4.2）.</strong> 设 <span class="math inline">\(m\)</span> 分段常数，<span class="math inline">\(m(\pm\infty)=m_\pm\ne0\)</span>。则 <span class="math inline">\(H\)</span> 的严格零模（每通道）存在当且仅当 <span class="math inline">\(m_-m_+&lt;0\)</span>；存在时维数为 <span class="math inline">\(1\)</span>，指标为 <span class="math inline">\(\tfrac12(\operatorname{sgn}m_+-\operatorname{sgn}m_-)\)</span>。</p>
+</blockquote>
+<p><strong>读法.</strong> <span class="math inline">\(m_0\)</span> 出现在归一化因子与衰减长度 <span class="math inline">\(1/\kappa=v/m_0\)</span> 里，不出现在能量里：<strong>缺陷的深度决定模有多宽，不决定它有多重</strong>。这是定理 2.1 的构造给出的事实，不需要另设判据。</p>
+<hr />
+<h2 id="三谱的尺度">三、谱的尺度</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（均匀背景的谱）.</strong> 设 <span class="math inline">\(m\equiv m_0\)</span>，舞台为长度 <span class="math inline">\(Na\)</span> 的周期链。则 <span class="math display">\[
+\operatorname{spec}H=\Bigl\{\pm\sqrt{v^2\sin^2(aq)+m_0^2}:\ q=\frac{2\pi k}{Na},\ k=0,\dots,N-1\Bigr\}.
+\tag{3.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(H\)</span> 平移不变，取 Fourier 基 <span class="math inline">\(\varphi_j=e^{iqja}\)</span>：<span class="math inline">\(\tau_z\)</span> 部分的特征值是 <span class="math inline">\(-i v\cdot\frac{e^{iqa}-e^{-iqa}}{2a}=v\sin(aq)\)</span>，<span class="math inline">\(\tau_x\)</span> 部分是 <span class="math inline">\(m_0\)</span>，二者反对易（<span class="math inline">\(\{\tau_z,\tau_x\}=0\)</span>），故 <span class="math inline">\(H^2=\bigl(v\sin(aq)\bigr)^2+m_0^2\)</span>，本征值为 <span class="math inline">\(\pm\sqrt{\cdot}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p id="cor-3-1-1"><strong>推论 3.1.1.</strong> <span class="math inline">\(\lvert E\rvert\ge\lvert m_0\rvert\)</span>；最低正能级 <span class="math inline">\(=m_0\)</span>（<span class="math inline">\(q=0\)</span>）；跨零间隙 <span class="math inline">\(=2m_0\)</span>。读数（脚本 G1）：<span class="math inline">\(m_0=0.25,0.5,1.0\)</span> 三组的最低正能级为 <span class="math inline">\(0.2500,0.5000,1.0000\)</span>，与闭式逐点吻合到 <span class="math inline">\(6.9\times10^{-15}\)</span>。</p>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（扭结的整谱）.</strong> 取 <span class="math inline">\(m(x)=m_0\tanh(x/\xi)\)</span>，<span class="math inline">\(\lambda:=m_0\xi/v\)</span>。则 <span class="math inline">\(H\)</span> 的束缚能级为两族的并 <span class="math display">\[
+E_n^{(A)}=m_0\sqrt{1-\Bigl(1-\frac{n}{\lambda}\Bigr)^2}\quad(0\le n&lt;\lambda),
+\qquad
+E_n^{(B)}=m_0\sqrt{1-\Bigl(1-\frac{n+1}{\lambda}\Bigr)^2}\quad(0\le n+1&lt;\lambda),
+\tag{3.2}
+\]</span> 外加阈值态 <span class="math inline">\(E=0\)</span>（即 <span class="math inline">\(n=\lambda\)</span> 的族 <span class="math inline">\(A\)</span>）；正能级逐级双重简并（<span class="math inline">\(A,B\)</span> 两族重合）；能级数 <span class="math inline">\(\lceil\lambda\rceil\)</span>；<span class="math inline">\(\lambda\le1\)</span> 时只有阈值态。</p>
+</blockquote>
+<p><em>证明.</em> 展开平方： <span class="math display">\[
+H^2=-v^2\partial_x^2+m^2+v m&#39;\,\tau_y ,
+\tag{3.3}
+\]</span> 用到 <span class="math inline">\(\tau_z^2=\mathbf 1\)</span>、<span class="math inline">\(\tau_z\tau_x=i\tau_y\)</span> 与 <span class="math inline">\(\{\tau_z,\tau_x\}=0\)</span>。<span class="math inline">\(\tau_y\)</span> 的本征值 <span class="math inline">\(\pm1\)</span>，故在两支上是 <span class="math inline">\(-v^2\partial_x^2+m^2\pm v m&#39;\)</span>。 对 <span class="math inline">\(m=m_0\tanh(x/\xi)\)</span> 有 <span class="math inline">\(m^2=m_0^2-m_0^2\operatorname{sech}^2(x/\xi)\)</span>、<span class="math inline">\(m&#39;=\frac{m_0}{\xi}\operatorname{sech}^2(x/\xi)\)</span>，于是 <span class="math display">\[
+m^2\pm vm&#39;=m_0^2-m_0^2\Bigl(1\mp\frac{1}{\lambda}\Bigr)\operatorname{sech}^2\frac{x}{\xi}.
+\]</span> 令 <span class="math inline">\(u=x/\xi\)</span>： <span class="math display">\[
+H^2=\frac{v^2}{\xi^2}\Bigl[-\partial_u^2-\lambda(\lambda\pm1)\operatorname{sech}^2u\Bigr]+m_0^2 .
+\]</span> Pöschl–Teller 势 <span class="math inline">\(-\partial_u^2-g\operatorname{sech}^2u\)</span> 的束缚能为 <span class="math inline">\(-(s-n)^2\)</span>，其中 <span class="math inline">\(s(s+1)=g\)</span>、<span class="math inline">\(n=0,1,\dots\)</span>、<span class="math inline">\(s-n&gt;0\)</span>。两支的 <span class="math inline">\(g=\lambda(\lambda\pm1)\)</span> 分别给 <span class="math inline">\(s=\lambda\)</span>（族 <span class="math inline">\(A\)</span>）与 <span class="math inline">\(s=\lambda-1\)</span>（族 <span class="math inline">\(B\)</span>），代入 <span class="math inline">\(E^2=m_0^2-\frac{v^2}{\xi^2}(s-n)^2=m_0^2\bigl[1-\bigl(\frac{s-n}{\lambda}\bigr)^2\bigr]\)</span> 即 (3.2)；<span class="math inline">\(s-n=0\)</span> 给 <span class="math inline">\(E=0\)</span>，即族 <span class="math inline">\(A\)</span> 的 <span class="math inline">\(n=\lambda\)</span>（阈值态，定理 2.1 的零模）。族 <span class="math inline">\(A\)</span> 与族 <span class="math inline">\(B\)</span> 的能级按 <span class="math inline">\(n\mapsto n+1\)</span> 对应，故逐级双重简并。能级由 <span class="math inline">\(n&lt;\lambda\)</span> 计数，<span class="math inline">\(\lceil\lambda\rceil\)</span> 个。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核对（脚本 G7）.</strong> 闭式对三个无量纲参数给读数：</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(\lambda\)</span></th>
+<th style="text-align: left;">分辨率 <span class="math inline">\(a\)</span>（<span class="math inline">\(\xi\)</span> 固定为物理量）</th>
+<th style="text-align: left;">次隙读数 <span class="math inline">\(E/m_0\)</span></th>
+<th style="text-align: left;">闭式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(1.5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.920969\)</span>（二重）</td>
+<td style="text-align: left;"><span class="math inline">\(0.942809\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(1.5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.939398\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.942809\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(1.5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.25\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.942037\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.942809\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.724991\)</span>、<span class="math inline">\(0.910482\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.745356\)</span>、<span class="math inline">\(0.942809\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.741222\)</span>、<span class="math inline">\(0.937471\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.745356\)</span>、<span class="math inline">\(0.942809\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(0.75\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;">无次隙态</td>
+<td style="text-align: left;">无</td>
+</tr>
+</tbody>
+</table>
+<p>三级分辨率对 <span class="math inline">\(\lambda=1.5\)</span> 给出 <span class="math inline">\(0.9210\to0.9394\to0.9420\)</span>，随 <span class="math inline">\(a\to0\)</span> 单调收敛到闭式 <span class="math inline">\(0.9428\)</span>；<span class="math inline">\(\lambda\le1\)</span> 一行读数与闭式的”只有阈值态”一致。</p>
+<p><strong>读法.</strong> 整谱只依赖一个无量纲数 <span class="math inline">\(\lambda\)</span>：<strong>缺陷通道给的是谱形，不是谱的标度</strong>。标度由 <span class="math inline">\(m_0\)</span> 给，<span class="math inline">\(m_0\)</span> 是连续输入（§5）。</p>
+<hr />
+<h2 id="四相位型扭结通量不是质量">四、相位型扭结：通量不是质量</h2>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（单键 <span class="math inline">\(\pi\)</span> 相位的谱）.</strong> 舞台为长 <span class="math inline">\(Na\)</span> 的周期链，<span class="math inline">\(m\equiv m_0\)</span>，把一条边的相位取 <span class="math inline">\(\pi\)</span>（环通量 <span class="math inline">\(\pi\)</span>）。则 <span class="math display">\[
+\operatorname{spec}H=\Bigl\{\pm\sqrt{v^2\sin^2(aq)+m_0^2}:\ q=\frac{(2k+1)\pi}{Na}\Bigr\},
+\qquad
+\min|E|=\sqrt{m_0^2+v^2\sin^2\frac{\pi}{N}}&gt;m_0 .
+\tag{4.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 取格点规范变换 <span class="math inline">\(\psi_i\mapsto(-1)^{\theta(i)}\psi_i\)</span>（<span class="math inline">\(\theta(i)=1\)</span> 在相位边之后、<span class="math inline">\(0\)</span> 之前），把该边的 <span class="math inline">\(-1\)</span> 移出哈密顿量，代价是边界条件反周期：<span class="math inline">\(\psi_{N}=-\psi_0\)</span>。于是动量取半整数 <span class="math inline">\(q=(2k+1)\pi/(Na)\)</span>，其余与定理 3.1 同。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核对（脚本 G4）.</strong> <span class="math inline">\(m_0=0.5\)</span>、<span class="math inline">\(v=1\)</span>、<span class="math inline">\(N=800\)</span>：读数 <span class="math inline">\(0.5000154209397973\)</span>，解析式 <span class="math inline">\(0.5000154209397998\)</span>，差 <span class="math inline">\(2.4\times10^{-15}\)</span>；零模计数 <span class="math inline">\(0\)</span>。</p>
+<p><strong>读法.</strong> 质量型缺陷（§2）的谱里有 <span class="math inline">\(0\)</span>；通量型扭结（定理 4.1）的谱只是把量子化条件换成半整数，最低能级在 <span class="math inline">\(m_0\)</span> 之上。两者是不同类的结构；Zb075 §6 的 <span class="math inline">\(\pi\)</span> 结是复序参量的相位版，其低能约化仍是质量变号，归定理 2.1。</p>
+<hr />
+<h2 id="五质量的归属">五、质量的归属</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">缺陷通道（本篇）</th>
+<th style="text-align: left;">库内质量链（Zb039）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">谱的标度</td>
+<td style="text-align: left;"><span class="math inline">\(m_0\)</span>（缺陷深度）</td>
+<td style="text-align: left;"><span class="math inline">\(v\)</span>（锚）</td>
+</tr>
+<tr>
+<td style="text-align: left;">无量纲输入</td>
+<td style="text-align: left;"><span class="math inline">\(\lambda=m_0\xi/v\)</span>，连续</td>
+<td style="text-align: left;"><span class="math inline">\(A^2=v/784.5\)</span> 的分解读法，离散（具名条件 C，命题 6.2）</td>
+</tr>
+<tr>
+<td style="text-align: left;">谱形</td>
+<td style="text-align: left;">定理 3.2：<span class="math inline">\(\lceil\lambda\rceil\)</span> 个能级</td>
+<td style="text-align: left;"><span class="math inline">\(m=\kappa A^2M^2/c^2\)</span>（定理 3.2、定理 4.1）</td>
+</tr>
+<tr>
+<td style="text-align: left;">自由度</td>
+<td style="text-align: left;">每个能级一个 <span class="math inline">\(\lambda\)</span>（或同一 <span class="math inline">\(\lambda\)</span> 的不同 <span class="math inline">\(n\)</span>）</td>
+<td style="text-align: left;">无连续旋钮</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定（记账）.</strong> 两条链给出的东西不同类：库内链是”锚 <span class="math inline">\(\times\)</span> 离散具名条件”，缺陷通道是”连续 <span class="math inline">\(\lambda\)</span> 的谱形 <span class="math inline">\(\times\,m_0\)</span>“。把粒子质量写成缺陷的函数，函数的自变量是 <span class="math inline">\(m_0\)</span> 与 <span class="math inline">\(\lambda\)</span>；这两个都是连续输入。</p>
+<hr />
+<h2 id="六身份不在缺陷里">六、身份不在缺陷里</h2>
+<p>Zb106 §4 给出粒子的两个槽：</p>
+<ul>
+<li><strong>运动学槽</strong>：模式——色散、传播、质量（Zb005 定理 2.2；Zb039；Zb095 定义 2.1）；</li>
+<li><strong>身份槽</strong>：纤维表示——规范玻色子住伴随表示（Zb106 命题 4.1 的 <span class="math inline">\(12=8+3+1\)</span>），费米子住各自的 <span class="math inline">\((3,2)_{1/6}\)</span> 等；原文记账为物质内容（F）／结构选择（I），并写明”网络给位置，表示给数值”。</li>
+</ul>
+<p><strong>读法.</strong> 缺陷通道占运动学槽：它给”在哪里、沿什么传播、有几重”。身份槽仍由表示给：<span class="math inline">\(12\)</span> 个规范玻色子与三代表示的内容不来自 <span class="math inline">\(\lambda\)</span>。</p>
+<hr />
+<h2 id="七一处判据塔的密度">七、一处判据：塔的密度</h2>
+<p>定理 3.2 给的是可数的能级，因此”塔承载质量谱”这件事可以算。</p>
+<p><strong>首间隔有界.</strong> 取最低两个非零层（<span class="math inline">\(n=1,2\)</span>，<span class="math inline">\(\lambda&gt;2\)</span>）： <span class="math display">\[
+\frac{E_2}{E_1}=\sqrt{\frac{4\lambda-4}{2\lambda-1}}\in\Bigl[\tfrac{2}{\sqrt3},\ \sqrt2\Bigr]\ \ (\lambda&gt;2),
+\tag{7.1}
+\]</span> <span class="math inline">\(\lambda\to2^+\)</span> 给 <span class="math inline">\(1.1547\)</span>，<span class="math inline">\(\lambda\to\infty\)</span> 给 <span class="math inline">\(1.4142\)</span>（脚本 G7c）。</p>
+<p><strong>要 <span class="math inline">\(10^2\)</span> 量级的比值，必须跳到高 <span class="math inline">\(n\)</span>.</strong> 在 <span class="math inline">\(n\ll\lambda\)</span> 的区，<span class="math inline">\(E_n\approx m_0\sqrt{2n/\lambda}\)</span>，故 <span class="math inline">\(E_{n_2}/E_{n_1}\approx\sqrt{n_2/n_1}\)</span>。把轻子二层比读成塔内两层： <span class="math display">\[
+\frac{E_\mu}{E_e}=206.7683\ \Longrightarrow\ \frac{n_2}{n_1}=206.7683^2=4.2753\times10^4 ;
+\]</span> 取 <span class="math inline">\(n_1=1\)</span>、<span class="math inline">\(n_2=42753\)</span>，<span class="math inline">\(\sqrt{42753}=206.76799\)</span>，与 <span class="math inline">\(206.7683\)</span> 的相对差 <span class="math inline">\(1.5\times10^{-6}\)</span>。三层同时读，<span class="math inline">\(n_3=3477.473^2=1.2093\times10^7\)</span>。由定理 3.2，能级数为 <span class="math inline">\(\lceil\lambda\rceil\)</span> 且要求 <span class="math inline">\(n&lt;\lambda\)</span>，故 <span class="math display">\[
+\lambda\gg1.2\times10^7,\qquad \text{能级数}\ \gg1.2\times10^7 .
+\]</span></p>
+<p><strong>判据.</strong> 轻子层读到的态数是三层（Zb039 定义 5.0、命题 5.1 的三代偏离量）；把这三层放在同一个塔里，要求塔内有 <span class="math inline">\(10^7\)</span> 量级的能级。这两个数（<span class="math inline">\(3\)</span> 与 <span class="math inline">\(10^7\)</span>）都是可算的，不需要额外的判据。</p>
+<hr />
+<h2 id="八机器核验">八、机器核验</h2>
+<p><strong>脚本与数据</strong>：<code>ZeroGPU/src/zb118_defect_zero_mode.py</code>；<code>ZeroGPU/results/zb118_defect_zero_mode.json</code>。 <strong>口径</strong>：PASS <span class="math inline">\(=\)</span> 零模能量被指标钉在 <span class="math inline">\(0\)</span>，且谱形只依赖 <span class="math inline">\(\lambda\)</span>；判据只用能级位置，不用格点计数（计数含离散化简并）。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判据</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">读数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">G1 均匀谱</td>
+<td style="text-align: left;">三组 <span class="math inline">\(m_0\)</span> 与闭式 (3.1) 逐点比对</td>
+<td style="text-align: left;">误差 <span class="math inline">\(\le6.9\times10^{-15}\)</span>；最低正能级 <span class="math inline">\(=m_0\)</span>；跨零间隙 <span class="math inline">\(2m_0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">G2 零模</td>
+<td style="text-align: left;">12 组 <span class="math inline">\((m_0,v)\)</span>：<span class="math inline">\(m_0\in\{0.1,0.25,0.5,1\}\)</span>，<span class="math inline">\(v\in\{0.5,1,2\}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\max\lvert E_{\min}\rvert=2.34\times10^{-16}\)</span>；峰位落在两壁处</td>
+</tr>
+<tr>
+<td style="text-align: left;">G2b 换边界</td>
+<td style="text-align: left;">开链单壁三组</td>
+<td style="text-align: left;"><span class="math inline">\(\le1.78\times10^{-15}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">G3 谱尺度</td>
+<td style="text-align: left;">缺陷背景首个体态</td>
+<td style="text-align: left;"><span class="math inline">\(m_0a/v\le0.5\)</span> 的九组与 <span class="math inline">\(m_0\)</span> 相符（偏差 <span class="math inline">\(\le1.3\%\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">G4 通量</td>
+<td style="text-align: left;">单键 <span class="math inline">\(\pi\)</span> 与解析式 (4.1)</td>
+<td style="text-align: left;"><span class="math inline">\(0.5000154209397973\)</span> vs <span class="math inline">\(0.5000154209397998\)</span>，差 <span class="math inline">\(2.4\times10^{-15}\)</span>；零模 <span class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">G5 共格性</td>
+<td style="text-align: left;"><span class="math inline">\(N\bmod4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span>：<span class="math inline">\(3.15\times10^{-16}\)</span>；<span class="math inline">\(1,2,3\)</span>：<span class="math inline">\(6.5\times10^{-3},9.1\times10^{-3},6.5\times10^{-3}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">G6 连续闭式</td>
+<td style="text-align: left;">把 (2.1) 代进偏微分算子</td>
+<td style="text-align: left;">残差 <span class="math inline">\(8.09\times10^{-6}\to2.05\times10^{-6}\to5.17\times10^{-7}\)</span>，阶 <span class="math inline">\(1.98,1.99\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">G7 次隙谱</td>
+<td style="text-align: left;">定理 3.2 与三组分辨率</td>
+<td style="text-align: left;">见 §3 表；<span class="math inline">\(\lambda=1.5\)</span> 收敛到 <span class="math inline">\(0.942809\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">G7c 首间隔</td>
+<td style="text-align: left;">(7.1) 在 <span class="math inline">\(\lambda\in(2,10^7]\)</span> 上的取值</td>
+<td style="text-align: left;"><span class="math inline">\(1.1547\)</span>–<span class="math inline">\(1.4142\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>两条判据的边界</strong>（写在脚本里，不是事后解释）：① 零模的存在性与能量不用计数——格点上每壁读到 <span class="math inline">\(2\)</span> 个（两族简并），连续极限是 <span class="math inline">\(1\)</span> 个（定理 2.2）；② 变号点必须与格点共格（<span class="math inline">\(N\bmod4=0\)</span>），否则零模被推离 <span class="math inline">\(0\)</span> 到 <span class="math inline">\(10^{-3}\)</span> 量级（G5），这是离散化误差。</p>
+<hr />
+<h2 id="九记账与量纲">九、记账与量纲</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">舞台（周期链／开链）</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb005 定义 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">旋量结构 <span class="math inline">\(\tau\)</span></td>
+<td style="text-align: left;">既有</td>
+<td style="text-align: left;">Zb024 定理 3.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(v\)</span></td>
+<td style="text-align: left;">锚</td>
+<td style="text-align: left;">Zb005 推论 4.7</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(m_0\)</span></td>
+<td style="text-align: left;">输入（连续）</td>
+<td style="text-align: left;">定义 1.1；§5</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\xi\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">定义 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\lambda=m_0\xi/v\)</span></td>
+<td style="text-align: left;">唯一无量纲组合</td>
+<td style="text-align: left;">定理 3.2 的证明（缩放 <span class="math inline">\(u=x/\xi\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">零模与指标</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">定理 2.1–2.3（承 Zb075 定理 4.1、4.2）</td>
+</tr>
+<tr>
+<td style="text-align: left;">均匀谱</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">定理 3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">扭结整谱</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">定理 3.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">通量谱</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">定理 4.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">离散化（<span class="math inline">\(a\)</span>、naive 中心差分）</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">§8</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="十边界">十、边界</h2>
+<ul>
+<li>对象：两带、单通道、稳态、无相互作用。三带、多通道、含时缺陷不在本篇。</li>
+<li>本篇的”缺陷”指 <span class="math inline">\(m\)</span> 变号的位置；拓扑纽结（打结的圈）不是本篇对象，本库也无其构造。</li>
+<li>Zb075 的对偶档（谱映射）与稳定子档（共扼分类）不是本篇对象。</li>
+<li>格点读数的计数不作判据（§8 末）；判据只用能级位置。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">节</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">§2 定理 2.1</td>
+<td style="text-align: left;">零模闭式与归一化</td>
+<td style="text-align: left;">定理（本篇给证明）</td>
+</tr>
+<tr>
+<td style="text-align: left;">§2 定理 2.2</td>
+<td style="text-align: left;">唯一性</td>
+<td style="text-align: left;">承 Zb075 定理 4.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">§2 定理 2.3</td>
+<td style="text-align: left;">指标</td>
+<td style="text-align: left;">承 Zb075 定理 4.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3 定理 3.1</td>
+<td style="text-align: left;">均匀谱闭式</td>
+<td style="text-align: left;">定理（本篇给证明）</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3 定理 3.2</td>
+<td style="text-align: left;">扭结整谱与 <span class="math inline">\(\lambda\)</span> 缩放</td>
+<td style="text-align: left;">定理（本篇给证明；G7 核验）</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4 定理 4.1</td>
+<td style="text-align: left;">通量谱</td>
+<td style="text-align: left;">定理（本篇给证明；G4 核验）</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">质量归属</td>
+<td style="text-align: left;">判定（记账）</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">身份两槽</td>
+<td style="text-align: left;">引述 Zb106 §4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7</td>
+<td style="text-align: left;">塔密度判据</td>
+<td style="text-align: left;">判据（算术，可复算）</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb118,
+  title  = {舞台上的缺陷与粒子：零模指标、谱尺度与质量的归属},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb118},
+  url    = {https://sdoygb.github.io/Zero/Zb118/}
+}</pre></div><div class="nav"><a href="../Zb117/">← Zb117</a><a href="../Zb119/">Zb119 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

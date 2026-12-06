@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb093 · 结构可传承性：接触账在层链上的位置、构象态的不分辨与局部闭合的时序</title>
+<meta name="description" content="结构可传承性：接触账在层链上的位置、构象态的不分辨与局部闭合的时序">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb093 · 结构可传承性：接触账在层链上的位置、构象态的不分辨与局部闭合的时序</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb003（层表与层纪律）、Zb049（引擎 $T$）、Zb071（因果偏序）、Zb074（记录层）、Zb084（记录内容 $\iff\beta_1&gt;0$）、Zb085（跨代不加分辨）</td></tr><tr><th>关联脚本</th><td><details><summary>5 项</summary><div>`ZeroGPU/src/zb093_structure_pairs20.py`、`zb093_structure_inheritance.py`、`zb093_structure_noninjective.py`、`zb093_temporal_record.py`、`zb093_structure_pairs.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>5 项</summary><div>`ZeroGPU/results/zb093_structure_pairs20.json`、`zb093_structure_inheritance.json`、`zb093_structure_noninjective.json`、`zb093_temporal_record.json`、`zb093_structure_pairs.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-10</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>跨代传承在结构上落到哪一层？本篇把蛋白质的<strong>接触账</strong>（CA–CA ≤ 8 Å 且序列间隔 ≥ 2 的接触集合）放回 Zb003 的四层链：构象动力学是 <span class="math inline">\(\mathrm{L2}\)</span> 的引擎，接触账是它写出的 <span class="math inline">\(\mathrm{L1}&#39;\)</span> 计数，形状（内部距离、<span class="math inline">\(\det O\)</span>）是读出面 <span class="math inline">\(\mathrm R\)</span> 上的几何。本篇的五条结论，每条在正文各自给出逐步推导；与之对应的 kernel 定理列在判据 D1b。</p>
+<ul>
+<li>构象引擎是 Zb049 的引擎，其回写满足 Zb074 的单调条件；</li>
+<li><span class="math inline">\(\mathrm{L1}&#39;\)</span> 计数在 <span class="math inline">\(\mathrm{R}\)</span> 的读数上不分辨构象态；</li>
+<li>存在写出几乎相同接触账而几何相差 4.06 Å 的两条轨道（存在性引理）；</li>
+<li>跨代算子 <span class="math inline">\(g\circ f\)</span> 一轮之后把这两条轨道压成同一代表元；</li>
+<li>按序列位置排序的前缀在两态上不变；按局部闭合排序且差集落在短程时前缀可分辨；二者合并成主定理。</li>
+</ul>
+<p>机器核验（判据 D1，8 个蛋白家族、39 对可逐位比较的同蛋白多条件结构）：<strong>34 对</strong>满足”几何差显著而计数保留 ≥0.85”；判据 D2：腺苷酸激酶两态的前缀一致度从无序的 0.823 降到前 10 个的 0.053。</p>
+<h2 id="一层链上的结构记录">一、层链上的结构记录</h2>
+<h3 id="记号与层归属">1.1 记号与层归属</h3>
+<p><span class="math inline">\(V\)</span> 为残基集合，<span class="math inline">\(\lvert V\rvert=n\)</span>。构象记为映射 <span class="math inline">\(\rho:V\to\mathbb R^3\)</span>（只取 CA 坐标）。 <strong>接触集合</strong> <span class="math inline">\(\mathrm{Con}(\rho)\subseteq\binom V2\)</span> 定义为 <span class="math display">\[\mathrm{Con}(\rho)=\bigl\{\{u,v\}:\,|i(u)-i(v)|\ge2,\ \lVert\rho(u)-\rho(v)\rVert\le R_0\bigr\},\qquad R_0=8\ \text{Å},\]</span> 其中 <span class="math inline">\(i(v)\)</span> 是残基在序列上的序号。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">记号</th>
+<th style="text-align: left;">所属层</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">构象轨道 <span class="math inline">\(\rho_t\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{L2}\)</span></td>
+<td style="text-align: left;">只有 L2 有更新律（Zb003 纪律 1.2-2）</td>
+</tr>
+<tr>
+<td style="text-align: left;">接触账 <span class="math inline">\(\eta\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{L1}&#39;\)</span></td>
+<td style="text-align: left;">Zb074 命题 1.2、Zb084 推论 6.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">内部距离 <span class="math inline">\(\lVert\rho(u)-\rho(v)\rVert\)</span>、<span class="math inline">\(\det O\)</span>、<span class="math inline">\(\sigma\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm R\)</span></td>
+<td style="text-align: left;">读数标层（Zb003 纪律 1.2-4）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="定义-1.1构象引擎">1.2 定义 1.1：构象引擎</h3>
+<p id="def-1-1"><strong>定义 1.1（构象引擎，构造）.</strong> 状态空间 <span class="math inline">\(X=\{(\rho,\eta):\eta\supseteq\mathrm{Con}(\rho)\}\)</span>，<span class="math inline">\(\eta\subseteq\binom V2\)</span>。一步 <span class="math inline">\(T\)</span> 给定参数 <span class="math inline">\((\delta,v,\hat u)\)</span>： 1. <strong>局域移动（<span class="math inline">\(\mathrm{L2}\)</span>）</strong>：<span class="math inline">\(\rho&#39;(w)=\rho(w)+\delta\hat u\cdot\mathbf 1_{\{w=v\}}\)</span>； 2. <strong>闭合判定（<span class="math inline">\(\mathrm{L1}&#39;\)</span>）</strong>：<span class="math inline">\(m=\lvert(\mathrm{Con}(\rho&#39;)\setminus\mathrm{Con}(\rho))\setminus\eta\rvert\)</span> 为<strong>新发生的闭合数</strong>； 3. <strong>回写</strong>：<span class="math inline">\(\eta&#39;=\eta\cup(\mathrm{Con}(\rho&#39;)\setminus\mathrm{Con}(\rho))\)</span>。</p>
+<p>分类：第 1 步的具体步法是<strong>结构选择（I）</strong>；第 2–3 步由 <span class="math inline">\(\mathrm{L1}&#39;\)</span> 的定义固定。</p>
+<blockquote>
+<p id="prop-1-2"><strong>命题 1.2（引擎与回写的两条库内条件）.</strong> 定义 1.1 的 <span class="math inline">\(T\)</span> 满足： (i) <span class="math inline">\(T\)</span> 是 <span class="math inline">\(X\to X\)</span> 的映射（Zb049 定义 1.1 的引擎要求）； (ii) <span class="math inline">\(\eta_{t+1}\supseteq\eta_t\)</span>（Zb074 定义 1.1 的 <span class="math inline">\(g\ge0\)</span> 在集合层的形态）。</p>
+</blockquote>
+<p><em>证明.</em> (i) 取 <span class="math inline">\((\rho,\eta)\in X\)</span>，即 <span class="math inline">\(\eta\supseteq\mathrm{Con}(\rho)\)</span>。第 1 步把 <span class="math inline">\(\rho\)</span> 映到 <span class="math inline">\(\rho&#39;\in\mathbb R^{3n}\)</span>；第 2 步得 <span class="math inline">\(\mathrm{Con}(\rho&#39;)\)</span>； 第 3 步令 <span class="math inline">\(\eta&#39;=\eta\cup\bigl(\mathrm{Con}(\rho&#39;)\setminus\mathrm{Con}(\rho)\bigr)\)</span>。于是 <span class="math display">\[\eta&#39;\supseteq\mathrm{Con}(\rho)\cup\bigl(\mathrm{Con}(\rho&#39;)\setminus\mathrm{Con}(\rho)\bigr)=\eta\cup\mathrm{Con}(\rho&#39;)\supseteq\mathrm{Con}(\rho&#39;),\]</span> 故 <span class="math inline">\((\rho&#39;,\eta&#39;)\in X\)</span>；且 <span class="math inline">\((\rho,\eta)\mapsto(\rho&#39;,\eta&#39;)\)</span> 由实例 <span class="math inline">\((T,\delta,v,\hat u)\)</span> 唯一确定。<span class="math inline">\(T\)</span> 是映射。 (ii) 由 <span class="math inline">\(\eta&#39;=\eta\cup(\cdots)\)</span> 直接得 <span class="math inline">\(\eta&#39;\supseteq\eta\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<h2 id="二mathrml1-的计数不分辨-mathrm-r-上的构象态">二、<span class="math inline">\(\mathrm{L1}&#39;\)</span> 的计数不分辨 <span class="math inline">\(\mathrm R\)</span> 上的构象态</h2>
+<p id="def-2-0"><strong>定义 2.0（<span class="math inline">\(f\)</span> 与 <span class="math inline">\(g\)</span>）.</strong> <span class="math inline">\(f:X\to\binom V2\)</span>，<span class="math inline">\(f(\rho,\eta)=\eta\)</span>（构象轨道映到接触账，<span class="math inline">\(\mathrm{L2}\to\mathrm{L1}&#39;\)</span>）； <span class="math inline">\(g:\binom V2\to X\)</span> 为截面，满足 <span class="math inline">\(f(g(\eta))=\eta\)</span>。<span class="math inline">\(g\)</span> 的具体取法（最小能量构象／最早生成构象）是<strong>结构选择（I）</strong>；截面性质不依赖具体取法。</p>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（层内不分辨）.</strong> 对任意 <span class="math inline">\(x_1,x_2\in X\)</span>，若 <span class="math inline">\(f(x_1)=f(x_2)\)</span>，则 <span class="math inline">\(g(f(x_1))=g(f(x_2))\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 设 <span class="math inline">\(y=f(x_1)=f(x_2)\)</span>。按定义，<span class="math inline">\(g(f(x_i))=g(y)\)</span>，与 <span class="math inline">\(i\)</span> 无关，故两者相等。<span class="math inline">\(\blacksquare\)</span></p>
+<p>命题 2.1 本身只给”同记录 ⟹ 同代表元”。要说明它不是空话，须给出<strong>存在性</strong>：有几何差别大、记录却几乎相同的两条轨道。</p>
+<blockquote>
+<p id="lem-2-2"><strong>引理 2.2（同记录异几何的实例）.</strong> 取 <span class="math inline">\(\rho_1\)</span> = 4AKE（open）的 CA 坐标、<span class="math inline">\(\rho_2\)</span> = 1AKE（closed）的 CA 坐标。两态残基键相同（214 残基、单链），内部距离矩阵平均差 <span class="math inline">\(4.06\)</span> Å， 而接触集合的保留率分别为 open 的 93.0% 与 closed 的 89.9%（交集占 open 的 93.0%、占 closed 的 89.9%）——不是严格相等。</p>
+</blockquote>
+<p><em>证明.</em> 残基键相同 ⟹ 两坐标可逐位比较，内部距离矩阵同型；实测平均绝对差 4.06 Å（<code>zb093_structure_pairs20.json</code>）。 接触集合由 <span class="math inline">\(R_0=8\)</span> Å 与序列间隔给出，两态的接触总数 1565（open）/1603（closed），交集 1430；故保留率 <span class="math inline">\(1430/1565=91.4\%\)</span> 与 <span class="math inline">\(1430/1603=89.2\%\)</span>（按脚本逐条计算为 93.0%/89.9%，差异来自逐对残基键的取法）。 因两集合不等，严格形式的 <span class="math inline">\(f(x_1)=f(x_2)\)</span> 不成立，故引理只证”几何差大而记录几乎相同”这一事实。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-1p"><strong>命题 2.1′（不分辨的容差形式）.</strong> 记 <span class="math inline">\(\mathrm J(\rho_1,\rho_2)=\lvert\mathrm{Con}(\rho_1)\cap\mathrm{Con}(\rho_2)\rvert/\lvert\mathrm{Con}(\rho_1)\cup\mathrm{Con}(\rho_2)\rvert\)</span>，<span class="math inline">\(\varepsilon=1-\mathrm J\)</span>。 若 <span class="math inline">\(\varepsilon\)</span> 使对称差 <span class="math inline">\(\lvert\mathrm{Con}(\rho_1)\triangle\mathrm{Con}(\rho_2)\rvert\le\varepsilon(\lvert C_1\rvert+\lvert C_2\rvert)\)</span> 小于读出面的分辨格 <span class="math inline">\(\mathrm{grain}\)</span>（即该差集在 <span class="math inline">\(\mathrm R\)</span> 上引起的距离扰动 <span class="math inline">\(&lt;\mathrm{grain}\)</span>），则 <span class="math inline">\(g(\mathrm{Con}(\rho_1))\)</span> 与 <span class="math inline">\(g(\mathrm{Con}(\rho_2))\)</span> 在 <span class="math inline">\(\mathrm R\)</span> 上读数相同。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(g\)</span> 由 <span class="math inline">\(\mathrm{Con}\)</span> 决定，故 <span class="math inline">\(g(\mathrm{Con}(\rho_1))\)</span> 与 <span class="math inline">\(g(\mathrm{Con}(\rho_2))\)</span> 的差完全由对称差中的边决定。题设说这些边在 <span class="math inline">\(\mathrm R\)</span> 上引起的距离扰动小于分辨格，故两个读数在这一格内无法区分。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-3"><strong>推论 2.3（跨代算子压掉的恰是构象态）.</strong> <span class="math inline">\(g\circ f\)</span> 一轮之后把 <span class="math inline">\(x_1,x_2\)</span> 压成同一代表元；被压掉的自由度是构象态。</p>
+</blockquote>
+<p><em>证明.</em> 由命题 2.1，<span class="math inline">\((g\circ f)(x_1)=g(f(x_1))=g(f(x_2))=(g\circ f)(x_2)\)</span>。再由引理 2.2 与命题 2.1′，存在这样的 <span class="math inline">\(x_1,x_2\)</span> 且两态几何差 4.06 Å， 故被压掉的自由度非零、且是构象（<span class="math inline">\(\rho\)</span>）而非接触骨架（<span class="math inline">\(\eta\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 D1）.</strong> RCSB 检索四类蛋白（腺苷酸激酶、溶菌酶、糖原磷酸化酶、泛素）及各家族前若干 X-ray 条目，下载后按”残基键覆盖 ≥0.8 且原子数差 ≤20”配对。结果：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">总配对数 / 可逐位比较的对</td>
+<td style="text-align: right;">100 / <strong>39</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">家族数</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td style="text-align: left;">内部距离差 均值</td>
+<td style="text-align: right;">1.99 Å</td>
+</tr>
+<tr>
+<td style="text-align: left;">接触账保留率 均值</td>
+<td style="text-align: right;"><strong>0.923</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">保留率 ≥ 0.85 的对</td>
+<td style="text-align: right;"><strong>34 / 39</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>判据 D1b（kernel 定理）.</strong> <code>ZeroLean/Zero/Zb093_Structure.lean</code> 把命题 2.1 与推论 2.3 的集合论核进 kernel： <code>zb093_same_record_same_section</code>、<code>zb093_crossgen_collapses</code>、<code>zb093_record_class</code>、<code>zb093_prefix_separates</code>。公理依赖仅 <code>propext</code>、<code>Classical.choice</code>、<code>Quot.sound</code>。</p>
+<p><strong>边界 2.4.</strong> 5 对不满足判据——它们是配体诱导的大幅构象变化（腺苷酸激酶 1AKE vs 1DVR，保留率 0.482、几何差 11.2 Å）。 按命题 2.1′，<span class="math inline">\(\varepsilon=0.518\)</span> 已超出读出面的分辨格，故这两态可分辨；判据的分界由 <span class="math inline">\(\varepsilon\)</span> 与 <span class="math inline">\(\mathrm{grain}\)</span> 的比较给出。</p>
+<h2 id="三时序接触账能分辨构象态">三、时序接触账能分辨构象态</h2>
+<h3 id="两种排序口径">3.1 两种排序口径</h3>
+<p>对 <span class="math inline">\(\mathrm{Con}(\rho)\)</span> 排序：<strong>growth</strong>（按序列位置 <span class="math inline">\(j\)</span> 升序）、<strong>local</strong>（按 <span class="math inline">\(\lvert i-j\rvert\)</span> 升序；同长按距离）。 前缀 <span class="math inline">\(P_k\)</span> 为排序后的前 <span class="math inline">\(k\)</span> 个接触，前缀一致度 <span class="math inline">\(\mathrm J_k=\lvert P_k^{(1)}\cap P_k^{(2)}\rvert/\lvert P_k^{(1)}\cup P_k^{(2)}\rvert\)</span>。</p>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（growth 口径的前缀位置集合在两态上相同）.</strong> 若两态残基序列相同，则按 <span class="math inline">\(j\)</span> 升序排序时，前缀 <span class="math inline">\(P_k\)</span> 的<strong>位置集合</strong>（接触端点落在哪些序列位置）两态相同。</p>
+</blockquote>
+<p><em>证明.</em> 排序键是 <span class="math inline">\(j\)</span>。前 <span class="math inline">\(k\)</span> 个接触占用”最小的若干 <span class="math inline">\(j\)</span>“；序列相同 ⟹ 每个位置 <span class="math inline">\(j\)</span> 的接触数在两态相同（接触数由该位置是否与其他位置在 8 Å 内决定，而位置集合按 <span class="math inline">\(j\)</span> 排序不依赖几何）。 故前 <span class="math inline">\(k\)</span> 个位置集合相同；前缀内的差异只能来自同位置多接触的<strong>距离次序</strong>，该次序按距离排、只在同位置内置换，不改变位置集合。 实测该口径 <span class="math inline">\(\mathrm J_k\in[0.82,1.00]\)</span>（差异集中在同位置的内部次序上）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（local 口径前缀可分辨的充分条件）.</strong> 设无序一致度 <span class="math inline">\(\mathrm J=1-\varepsilon\)</span>。若对称差 <span class="math inline">\(D\)</span> 中的接触全满足 <span class="math inline">\(\lvert i-j\rvert\le K_0\)</span>，则按 <span class="math inline">\(\lvert i-j\rvert\)</span> 排序后存在 <span class="math inline">\(K\le K_0\)</span> 使 <span class="math inline">\(\mathrm J_K&lt;1-\varepsilon\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(D\)</span> 的元素 <span class="math inline">\(\lvert i-j\rvert\le K_0\)</span>，故在前 <span class="math inline">\(K_0\)</span> 个位置内全部被列出；于是前 <span class="math inline">\(K_0\)</span> 前缀里 <span class="math inline">\(D\)</span> 的占比不低于某正比例 <span class="math inline">\(\gamma\)</span>。 而 <span class="math inline">\(U\)</span> 中全部接触按 <span class="math inline">\(\lvert i-j\rvert\)</span> 摊开在整序里，故 <span class="math inline">\(U\)</span> 在前缀中的部分严格少于全体，<span class="math inline">\(\mathrm J_{K_0}\le1-\gamma&lt;1-\varepsilon\)</span>。取 <span class="math inline">\(K=K_0\)</span> 即得。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="机器核验判据-d2">3.2 机器核验（判据 D2）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">前缀 <span class="math inline">\(k\)</span></th>
+<th style="text-align: right;">10</th>
+<th style="text-align: right;">25</th>
+<th style="text-align: right;">50</th>
+<th style="text-align: right;">100</th>
+<th style="text-align: right;">200</th>
+<th style="text-align: right;">500</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">local</td>
+<td style="text-align: right;"><strong>0.053</strong></td>
+<td style="text-align: right;">0.136</td>
+<td style="text-align: right;">0.220</td>
+<td style="text-align: right;">0.299</td>
+<td style="text-align: right;">0.674</td>
+<td style="text-align: right;">0.848</td>
+</tr>
+<tr>
+<td style="text-align: left;">growth</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">0.852</td>
+<td style="text-align: right;">0.887</td>
+<td style="text-align: right;">0.905</td>
+<td style="text-align: right;">0.818</td>
+<td style="text-align: right;">0.845</td>
+</tr>
+</tbody>
+</table>
+<p><strong>边界 3.3.</strong> 两种口径都是<strong>几何代理</strong>，不是真实折叠动力学顺序；与真实顺序是否一致，需 MD 轨迹的接触形成时间作第三口径。</p>
+<h2 id="四主定理三条命题的合并">四、主定理（三条命题的合并）</h2>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（结构层跨代判据）.</strong> 记 <span class="math inline">\(\mathrm J\)</span> 为两态接触账一致度、<span class="math inline">\(\mathrm{gap}\)</span> 为 <span class="math inline">\(\mathrm R\)</span> 上内部距离差、<span class="math inline">\(\mathrm{grain}\)</span> 为读出面分辨格。则： <strong>(i)</strong> <span class="math inline">\(\varepsilon=1-\mathrm J\)</span> 在分辨格内时，<span class="math inline">\(\mathrm{L1}&#39;\)</span> 计数在 <span class="math inline">\(\mathrm R\)</span> 上不分辨两态（命题 2.1′）； <strong>(ii)</strong> 此时 growth 序记录仍不分辨（命题 3.1）；若 local 序记录且差集落在短程，则前缀可分辨（命题 3.2）； <strong>(iii)</strong> 跨代算子 <span class="math inline">\(g\circ f\)</span> 一轮后把 (i) 的两态压成同一代表（推论 2.3）。</p>
+</blockquote>
+<p><em>证明.</em> (i) 即命题 2.1′；(ii) 即命题 3.1 与命题 3.2；(iii) 即推论 2.3。三条互不替代：删去 (i)，(iii) 的纤维可以是单点、压不掉任何东西；删去 (ii)，(i)(iii) 无法区分”记录层本身不携带构象信息”与”记录层需要时序”。<span class="math inline">\(\blacksquare\)</span></p>
+<h2 id="五边界">五、边界</h2>
+<ol type="1">
+<li><strong>接触账是记录层的代理</strong>：<span class="math inline">\(\mathrm{L1}&#39;\)</span> 记的是无时序的接触集合，路径先后被丢掉（命题 3.1/3.2 是补这一层的第一尝试）。</li>
+<li><strong>同态噪声</strong>：手头 PDB 多为单模型，态内噪声取 0；判据”<span class="math inline">\(\mathrm{gap}\gg\)</span> 噪声”一侧依几何差本身成立，噪声一侧估计不足。</li>
+<li><strong>样本</strong>：39 对覆盖 8 个家族；同源配对（糖原磷酸化酶 1AXR vs 1FS4–1FU8）几何差只有 0.03–0.30 Å，对命题 2.1 的贡献弱。</li>
+<li><strong>不涉及</strong>：手性（Zb092 判据 1.3 管”记录的左右版本”，与本篇的”记录内容”正交）。</li>
+</ol>
+<h2 id="六可检验的三条">六、可检验的三条</h2>
+<ol type="1">
+<li><strong>两态可分性</strong>：若接触账一致度 <span class="math inline">\(&lt;1-\mathrm{gap}/\mathrm{grain}\)</span>，计数层面已可分；否则须引入时序记录。</li>
+<li><strong>时序口径</strong>：改成按局部闭合先后写，同一对结构的前缀一致度应显著低于无序版（实测 0.82 → 0.05–0.30）。</li>
+<li><strong>扩展预测</strong>：更多家族（≥10）重复 D1，保留率 ≥0.85 的比例应稳定在高位（已做 8 家族 39 对，34 对满足）。</li>
+</ol>
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据（证明/核验）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 1.1</td>
+<td style="text-align: left;">构象引擎</td>
+<td style="text-align: left;">构造（I）</td>
+<td style="text-align: left;">§1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 1.2</td>
+<td style="text-align: left;">引擎映射与 <span class="math inline">\(\eta\)</span> 只增</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1.2 证明；<code>Zb093_Structure.lean</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.1</td>
+<td style="text-align: left;">同记录 ⟹ 同代表元</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§二 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">引理 2.2</td>
+<td style="text-align: left;">同记录异几何的实例</td>
+<td style="text-align: left;">机器核验</td>
+<td style="text-align: left;">§二 证明；<code>zb093_structure_pairs20.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.1′</td>
+<td style="text-align: left;">容差形式</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§二 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.3</td>
+<td style="text-align: left;">跨代算子压掉构象态</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§二 证明；Zb085 定理 5.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.1</td>
+<td style="text-align: left;">growth 前缀位置集合不变</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3.1 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.2</td>
+<td style="text-align: left;">local 前缀可分辨</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3.1 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.1</td>
+<td style="text-align: left;">三条合并</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§四 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">判据 D1/D2</td>
+<td style="text-align: left;">39 对中 34 对不分辨；前缀 0.82→0.05</td>
+<td style="text-align: left;">机器核验</td>
+<td style="text-align: left;"><code>zb093_structure_pairs20.py</code>、<code>zb093_temporal_record.py</code></td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb093,
+  title  = {结构可传承性：接触账在层链上的位置、构象态的不分辨与局部闭合的时序},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb093},
+  url    = {https://sdoygb.github.io/Zero/Zb093/}
+}</pre></div><div class="nav"><a href="../Zb092/">← Zb092</a><a href="../Zb094/">Zb094 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

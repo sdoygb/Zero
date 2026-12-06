@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb028 · 载体与局域性：张量积结构、局域代数生成全代数、场作为每点的纤维</title>
+<meta name="description" content="载体与局域性：张量积结构、局域代数生成全代数、场作为每点的纤维">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb028 · 载体与局域性：张量积结构、局域代数生成全代数、场作为每点的纤维</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb006（舞台与格点）、Zb020（自旋与交换）、Zb023（局域代数）</td></tr><tr><th>登记日期</th><td>2026-10-30</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇给出”场”的代数定义，并证明两个定量事实：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{纤维}:\ \mathcal H=\bigotimes_{x\in\Gamma}\mathcal H_x,\qquad \dim\mathcal H=\prod_x\dim\mathcal H_x;\\
+&amp;\textbf{局域代数}:\ \bigotimes_xM_{d_x}\cong M_{\prod_xd_x}\quad(\text{维数}\ \textstyle\prod_xd_x^2);\\
+&amp;\textbf{局域性}:\ [\mathcal A_x,\mathcal A_y]=0\ (x\ne y).
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>三条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>维数公式（定理 1.2）</strong>：全空间维数是各点维数之积。</li>
+<li><strong>局域代数生成全代数（定理 2.2）</strong>：张量积的局域代数同构于全矩阵代数——“局域算子够用”这句话因此是定理而非口号。</li>
+<li><strong>局域交换（定理 3.1）</strong>：不同点的算子交换，故不同点的读数互不干扰（与 Zb023 定理 1.2 一致）。</li>
+</ol>
+<p><strong>一处记账</strong>：“每点一个纤维、全局取张量积”是<strong>结构选择（I）</strong>；给定它，三条结论都是定理。</p>
+<hr />
+<h2 id="纤维与全空间">§1 纤维与全空间</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（纤维化载体）.</strong> 设舞台 <span class="math inline">\(\Gamma\)</span>（Zb006）的每个点 <span class="math inline">\(x\)</span> 带一个内积空间 <span class="math inline">\(\mathcal H_x\)</span>（<span class="math inline">\(\dim=d_x&lt;\infty\)</span>）。定义</p>
+</blockquote>
+<p><span class="math display">\[
+\mathcal H:=\bigotimes_{x\in\Gamma}\mathcal H_x,\qquad \dim\mathcal H=\prod_{x\in\Gamma}d_x .
+\tag{1.1}
+\]</span></p>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（维数公式）.</strong> 若每个 <span class="math inline">\(d_x=2\)</span>、<span class="math inline">\(|\Gamma|=n\)</span>，则 <span class="math inline">\(\dim\mathcal H=2^n\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 张量积的维数是各因子维数之积；<span class="math inline">\(n\)</span> 个因子各为 <span class="math inline">\(2\)</span> 给 <span class="math inline">\(2^n\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> <span class="math inline">\(2^n\)</span> 是”每个点两态”的组合数。这个增长是张量积的<strong>定义</strong>，不是额外假设。</p>
+<hr />
+<h2 id="局域代数生成全代数">§2 局域代数生成全代数</h2>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（局域代数）.</strong> 对每个 <span class="math inline">\(x\)</span>，<span class="math inline">\(\mathcal A_x:=\{X\otimes I_{\bar x}\}\)</span>，其中 <span class="math inline">\(I_{\bar x}\)</span> 是除 <span class="math inline">\(x\)</span> 外所有因子的单位。局域代数指</p>
+</blockquote>
+<p><span class="math display">\[
+\mathcal A_{\rm loc}:=\operatorname{span}\Bigl\{\textstyle\bigotimes_xA_x\ :\ A_x\in M_{d_x}\Bigr\}.
+\tag{2.1}
+\]</span></p>
+<blockquote>
+<p><strong>一处术语澄清（先说清”局域”指什么）.</strong> 单点的局域代数是 <span class="math inline">\(\mathcal A_x=M_{d_x}\otimes I_{\bar x}\)</span>；本节记的 <span class="math inline">\(\mathcal A_{\rm loc}:=\bigotimes_xM_{d_x}\)</span> 是<strong>所有单点局域算子的乘积之线性张成</strong>。在有限维时它恰是全代数 <span class="math inline">\(\mathcal B(\mathcal H)\)</span>——这与 QFT 里”局域代数指单点邻域的代数”的用法不同，读时勿混。</p>
+</blockquote>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（局域代数即全代数）.</strong></p>
+</blockquote>
+<p><span class="math display">\[
+\mathcal A_{\rm loc}=\bigotimes_xM_{d_x}\cong M_{D},\qquad D:=\prod_xd_x .
+\tag{2.2}
+\]</span></p>
+<p><em>证明.</em> 左边是张量积代数的定义像，故 <span class="math inline">\(\mathcal A_{\rm loc}=\bigotimes_xM_{d_x}\)</span>（同构意义）。维数：<span class="math inline">\(\dim\bigotimes_xM_{d_x}=\prod_x\dim M_{d_x}=\prod_xd_x^2\)</span>。而 <span class="math inline">\(\dim M_D=D^2=\bigl(\prod_xd_x\bigr)^2=\prod_xd_x^2\)</span>。两侧维数相等；又”张量积”到 <span class="math inline">\(M_D\)</span> 的自然映射 <span class="math inline">\(A\otimes B\mapsto A\otimes B\)</span> 是单射代数同态，维数相等则为同构。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (2.2) 说明：<strong>局域算子（各点任意算子的乘积）已经张成全部算子</strong>。SM 里的”场”就是这套结构的连续版：每点的纤维是一个内部空间。</p>
+<hr />
+<h2 id="局域性与交换">§3 局域性与交换</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（不同点交换）.</strong> 对 <span class="math inline">\(x\ne y\)</span>、<span class="math inline">\(A_x\in M_{d_x}\)</span>、<span class="math inline">\(A_y\in M_{d_y}\)</span>：</p>
+</blockquote>
+<p><span class="math display">\[
+\Bigl[A_x\otimes I,\ I\otimes A_y\Bigr]=0 .
+\tag{3.1}
+\]</span></p>
+<p><em>证明.</em> 与 Zb023 定理 1.2 同一计算：<span class="math inline">\((A_x\otimes I)(I\otimes A_y)=A_x\otimes A_y=(I\otimes A_y)(A_x\otimes I)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-3-2"><strong>推论 3.2（局域读数互不干扰）.</strong> 不同点上的读出计数互不影响：<span class="math inline">\(\operatorname{tr}(\rho\,(A_x\otimes A_y))\)</span> 与”哪一点先读”无关。</p>
+</blockquote>
+<p><em>证明.</em> 由 (3.1) 交换次序，再取迹（与 Zb023 推论 1.3 同一论证）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这张图必须与纠缠并存：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">对象</th>
+<th style="text-align: left;">陈述</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">态</td>
+<td style="text-align: left;">可以是不可分的（Schmidt 秩 <span class="math inline">\(&gt;1\)</span>）</td>
+<td style="text-align: left;">Zb022 命题 1.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">算子</td>
+<td style="text-align: left;">不同点交换</td>
+<td style="text-align: left;">定理 3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">读数</td>
+<td style="text-align: left;">远端不改本地统计</td>
+<td style="text-align: left;">推论 3.2</td>
+</tr>
+</tbody>
+</table>
+<p>纠缠说”态连在一起”，局域性说”算子分得开”——<strong>两者不矛盾，因为说的是不同对象</strong>。</p>
+<hr />
+<h2 id="四种载体的对照">§4 四种载体的对照</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">载体</th>
+<th style="text-align: left;">每点纤维</th>
+<th style="text-align: left;">典型用途</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">标量场</td>
+<td style="text-align: left;"><span class="math inline">\(\mathbb C\)</span></td>
+<td style="text-align: left;">势、密度</td>
+<td style="text-align: left;">Zb012</td>
+</tr>
+<tr>
+<td style="text-align: left;">旋量场</td>
+<td style="text-align: left;"><span class="math inline">\(\mathbb C^4\)</span></td>
+<td style="text-align: left;">电子、夸克</td>
+<td style="text-align: left;">Zb024</td>
+</tr>
+<tr>
+<td style="text-align: left;">张量场</td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Sym}^2(\mathbb R^3)\)</span></td>
+<td style="text-align: left;">引力扰动</td>
+<td style="text-align: left;">Zb013</td>
+</tr>
+<tr>
+<td style="text-align: left;">规范场</td>
+<td style="text-align: left;">每点一个李代数</td>
+<td style="text-align: left;">相互作用</td>
+<td style="text-align: left;">见下篇（规范原理）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 四种载体的差别只在”每点纤维是什么”。全局结构（张量积、局域交换）不变。</p>
+<hr />
+<h2 id="记账">§5 记账</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">每点一个纤维、全局张量积</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">也可取别的复合方式（如费米型反对称化）</td>
+</tr>
+<tr>
+<td style="text-align: left;">费米型反对称（Zb020 命题 3.4）</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">全同粒子的交换符号</td>
+</tr>
+<tr>
+<td style="text-align: left;">维数公式、局域代数生成</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">定理 1.2、2.2</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="量纲">§6 量纲</h2>
+<ul>
+<li>全部无量纲；观测量纲由具体物理量决定。</li>
+<li>本篇不引入有量纲常数。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.2</td>
+<td style="text-align: left;"><span class="math inline">\(\dim\mathcal H=\prod_xd_x\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;">局域代数 ≅ 全代数（维数 <span class="math inline">\(\prod d_x^2\)</span>）</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.1</td>
+<td style="text-align: left;">不同点交换</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 3.2</td>
+<td style="text-align: left;">局域读数互不干扰</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb028,
+  title  = {载体与局域性：张量积结构、局域代数生成全代数、场作为每点的纤维},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb028},
+  url    = {https://sdoygb.github.io/Zero/Zb028/}
+}</pre></div><div class="nav"><a href="../Zb027/">← Zb027</a><a href="../Zb029/">Zb029 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

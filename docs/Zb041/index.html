@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb041 · 相位与代结构：$\mathbb Z_3$ 等变、三个相位的等间距、以及那个唯一的自由度 $\delta_0$</title>
+<meta name="description" content="相位与代结构：$\mathbb Z_3$ 等变、三个相位的等间距、以及那个唯一的自由度 $\delta_0$">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb041 · 相位与代结构：$\mathbb Z_3$ 等变、三个相位的等间距、以及那个唯一的自由度 $\delta_0$</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb007（频率槽）、Zb026（相位与 $2\pi$）、Zb040（质量圆与等间距）、Zb029（U(1) 连接）</td></tr><tr><th>登记日期</th><td>2026-10-30</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把”三代”写成一条<strong>群论条件</strong>，并算清它留下几个自由度：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{等变}:\ \text{三个相邻差相等};\quad \text{闭合}\ 3\alpha\equiv0\ \Longrightarrow\ \alpha\in\{0,\tfrac{2\pi}3,\tfrac{4\pi}3\};\\
+&amp;\textbf{自由度}:\ \text{只有一个}\ \delta_0\ \text{（整体偏移）}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>五条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>闭合锁定（定理 1.2）</strong>：等变的相位三元组的间距只能取 <span class="math inline">\(0,\frac{2\pi}3,\frac{4\pi}3\)</span> 三个值；取非零值时段落等间距。</li>
+<li><strong>唯一参数（命题 2.2）</strong>：全部解构成一个圆，只有一个自由度 <span class="math inline">\(\delta_0\)</span>。</li>
+<li><strong>Koide 关系（定理 2.3／2.4／2.6）</strong>：形状由 <span class="math inline">\(\mathbb Z_3\)</span> 循环矩阵给出；<span class="math inline">\(Q=(1+b^2/2)/3\)</span> 是代数；取 <span class="math inline">\(b=\sqrt2\)</span>（<strong>具名条件</strong>：块等功率）即得 <span class="math inline">\(Q=2/3\)</span> <strong>精确</strong>。并给出该式的<strong>适用条件</strong>（三个括号须非负，否则 <span class="math inline">\(\sum\sqrt{m}\ne3A\)</span>）。</li>
+<li><strong>汤川耦合形式（定理 2.12）</strong>：<span class="math inline">\(y_f=\sqrt2 m_f/v\)</span>；<span class="math inline">\(K=(\sum\sqrt y)^2/\sum y=1/Q=3/(1+A_s^2/2)\)</span>（实测 <span class="math inline">\(1.500014\)</span> vs <span class="math inline">\(1.5\)</span>，相对 <span class="math inline">\(9.2\times10^{-6}\)</span>）；十二项汤川的参数账是 <span class="math inline">\(3D+3C+6F\)</span>。</li>
+<li><strong>与质量圆的衔接（命题 3.1、3.2）</strong>：等间距 ⟺ Zb040 的”等比”；但 <span class="math inline">\(\mathbb Z_3\)</span> 等变只定间距、<strong>不定</strong> <span class="math inline">\(r\)</span> 的数值。</li>
+</ol>
+<p><strong>两处记账</strong>：要求 <span class="math inline">\(\mathbb Z_3\)</span> 等变是<strong>结构选择（I）</strong>——它是一条额外的对称要求，不是条款的推论；给定它，三条结论都是定理。<span class="math inline">\(\delta_0\)</span> 的唯一自由度<strong>由三代轻子质量定住</strong>（§2.5：<span class="math inline">\(\delta_0\equiv2/9\pmod{2\pi/3}\)</span>，偏差 <span class="math inline">\(7.4\times10^{-6}\)</span>），但它的结构来源不在本篇。</p>
+<hr />
+<h2 id="三个相位与闭合条件">§1 三个相位与闭合条件</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（相位三元组与差）.</strong> 记相位三元组 <span class="math inline">\(\delta=(\delta_1,\delta_2,\delta_3)\)</span>，分量为模 <span class="math inline">\(2\pi\)</span> 的角。定义<strong>相邻差</strong></p>
+</blockquote>
+<p><span class="math display">\[
+\alpha_i:=\delta_{i+1}-\delta_i\quad(\mathrm{mod}\ 2\pi),\qquad i=1,2,3\ \text{循环}.
+\tag{1.1}
+\]</span></p>
+<blockquote>
+<p><strong>结构选择（I）（<span class="math inline">\(\mathbb Z_3\)</span> 等变）.</strong> 要求三个相邻差<strong>相等</strong>：</p>
+</blockquote>
+<p><span class="math display">\[
+\alpha_1=\alpha_2=\alpha_3=:\alpha .
+\tag{1.2}
+\]</span></p>
+<p><strong>读法.</strong> (1.2) 是”每换一代，相位转同样的角”这条对称要求的精确形式。注意它说的是<strong>差相等</strong>，不涉及某个置换作用的不动点——后者是常见但错误的写法（下文定理 1.3 说明为什么）。</p>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（闭合把 <span class="math inline">\(\alpha\)</span> 锁到三个值）.</strong> (1.2) 与闭合条件 <span class="math inline">\(\sum_i\alpha_i\equiv0\pmod{2\pi}\)</span> 联立，给</p>
+</blockquote>
+<p><span class="math display">\[
+3\alpha\equiv0\pmod{2\pi}\iff\alpha\in\Bigl\{0,\ \frac{2\pi}3,\ \frac{4\pi}3\Bigr\}.
+\tag{1.3}
+\]</span></p>
+<p><em>证明.</em> <span class="math inline">\(\sum_i\alpha_i=3\alpha\)</span>（由 (1.2)）。闭合要求 <span class="math inline">\(3\alpha\equiv0\pmod{2\pi}\)</span>，即 <span class="math inline">\(3\alpha=2\pi k\)</span>，<span class="math inline">\(\alpha=\frac{2\pi k}3\)</span>。在 <span class="math inline">\([0,2\pi)\)</span> 中 <span class="math inline">\(k=0,1,2\)</span> 给出三个值；<span class="math inline">\(k=3\)</span> 回到 <span class="math inline">\(k=0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-1-3"><strong>定理 1.3（为什么不能写成”不动点”）.</strong> 若把 <span class="math inline">\(\mathbb Z_3\)</span> 的作用定义为”轮换三个位置并把换回第一位的那项加 <span class="math inline">\(\frac{2\pi}3\)</span>“，则该作用<strong>没有不动点</strong>。</p>
+</blockquote>
+<p><em>证明.</em> 设 <span class="math inline">\(T\delta=\delta\)</span>，逐分量：<span class="math inline">\(\delta_2=\delta_1\)</span>、<span class="math inline">\(\delta_3=\delta_2\)</span>、<span class="math inline">\(\delta_1+\frac{2\pi}3=\delta_3\)</span>。前两式给 <span class="math inline">\(\delta_1=\delta_3\)</span>，与第三式矛盾（<span class="math inline">\(\frac{2\pi}3\not\equiv0\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 定理 1.3 说明：正确的写法是<strong>差的等变性</strong>（(1.2)），它自动相容；“置换作用的不动点”这一支无解，因为轮换本身就把位置搬走了。两者不是同一件事。</p>
+<blockquote>
+<p id="prop-1-4"><strong>命题 1.4（非零支的几何意义）.</strong> 取 <span class="math inline">\(\alpha=\frac{2\pi}3\)</span> 时，三个相位在圆上<strong>等间距</strong>（每段 <span class="math inline">\(2\pi/3\)</span>）。</p>
+</blockquote>
+<p><em>证明.</em> 由 (1.1) 累加：<span class="math inline">\(\delta_2=\delta_1+\frac{2\pi}3\)</span>、<span class="math inline">\(\delta_3=\delta_1+\frac{4\pi}3\)</span>。三段弧长都是 <span class="math inline">\(\frac{2\pi}3\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>共扼闭包（复共扼 <span class="math inline">\(\omega\leftrightarrow\omega^2\)</span>）.</strong> <span class="math inline">\(\omega=e^{2\pi i/3}\)</span> 满足 <span class="math inline">\(\omega^3=1\)</span>、<span class="math inline">\(\omega\ne1\)</span>；复共扼把它送到 <span class="math inline">\(\omega^2\)</span>，且 <span class="math inline">\(\omega^2\)</span> 也是三次单位根、<span class="math inline">\(\omega^2\ne1\)</span>，正交关系变为 <span class="math inline">\(1+\omega^2+\omega^4=0\)</span>。K4 邻接矩阵为实矩阵，故 <code>star</code> 与它交换；<span class="math inline">\((-1)\)</span> 特征向量 <span class="math inline">\(\![0,1,\omega,\omega^2]\)</span> 在共扼下换成 <span class="math inline">\(\![0,1,\omega^2,\omega]\)</span>，共扼后的三元组仍线性无关；<span class="math inline">\(\omega^2\)</span>-C3 条件分支仍给 <span class="math inline">\(v_0=0,\ v_1+v_2+v_3=0\)</span>。机器检查：<code>zb041_star_omega</code>、<code>zb041_omega_sq_cube</code>、<code>zb041_omega_sum_conj</code>、<code>zb041_minus_one_eigen_conj</code>、<code>zb041_linearIndependent_conj</code>、<code>zb041_minus_one_shape_of_C3_conj</code>（<code>ZeroLean/Zero/Zb041_Z3.lean</code>）；档位：共扼闭包（B/C），判据见 Zb070 §2。</p>
+<h2 id="自由度">§2 自由度</h2>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（解集是圆）.</strong> 满足 (1.3) 的全部三元组为</p>
+</blockquote>
+<p><span class="math display">\[
+\delta_i=\delta_0+(i-1)\frac{2\pi}3\pmod{2\pi},\qquad \delta_0\in[0,2\pi).
+\tag{2.1}
+\]</span></p>
+<p><em>证明.</em> 由 (1.3) 逐差累加即得；<span class="math inline">\(\delta_0=\delta_1\)</span> 自由。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-2"><strong>命题 2.2（只有一个自由度）.</strong> 解集与 <span class="math inline">\(S^1\)</span> 同构（一维）；<span class="math inline">\(\delta_0\)</span> 就是那个<strong>唯一的</strong>自由度。</p>
+</blockquote>
+<p><em>证明.</em> (2.1) 是单参数族，参数 <span class="math inline">\(\delta_0\)</span> 取值在圆上。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> “三代”的相位结构没有三个自由参数，只有<strong>一个整体相位</strong>。这一点与 Zb040 命题 3.2 衔接：等比数列只有一个参数 <span class="math inline">\(r\)</span>。</p>
+<hr />
+<h2 id="koide-关系形状q-的公式振幅的条件">§2.5 Koide 关系：形状、<span class="math inline">\(Q\)</span> 的公式、振幅的条件</h2>
+<p>§2 说 <span class="math inline">\(\delta_0\)</span> 是唯一的自由度。那一节的前提是一个<strong>形状</strong>——<span class="math inline">\(\sqrt{m_n}=A[1+b\cos(\theta+2\pi n/3)]\)</span>。本小节把这个形状、其中的振幅 <span class="math inline">\(b\)</span>、以及由此得到的 <span class="math inline">\(Q\)</span> 分三步说清，然后再去定 <span class="math inline">\(\delta_0\)</span> 的值。</p>
+<blockquote>
+<p id="thm-2-3"><strong>定理 2.3（形状由 <span class="math inline">\(\mathbb Z_3\)</span> 等变给出）.</strong> 要求三个质量在 <span class="math inline">\(\mathbb Z_3\)</span>（<span class="math inline">\(n\mapsto n+1\)</span>）下等变，且取实表示，则一般形式是<strong>厄米循环矩阵</strong>的三个本征值：</p>
+</blockquote>
+<p><span class="math display">\[
+\sqrt{m_n}=A\Bigl[1+b\cos\Bigl(\theta+\frac{2\pi}{3}(n-1)\Bigr)\Bigr],
+\tag{2.2}
+\]</span></p>
+<p>三个参数：标度 <span class="math inline">\(A&gt;0\)</span>、振幅 <span class="math inline">\(b\)</span>、相位 <span class="math inline">\(\theta\)</span>。</p>
+<p><em>证明.</em> 循环矩阵被离散 Fourier 对角化；厄米循环矩阵（首行 <span class="math inline">\(a_0,a_1,\bar a_1\)</span>，<span class="math inline">\(a_0\in\mathbb R\)</span>、<span class="math inline">\(a_1\in\mathbb C\)</span>）的本征值是常数项加一次谐波（二次谐波是它的共轭），即 <span class="math inline">\(a_0+a_1e^{2\pi i(n-1)/3}+\bar a_1e^{-2\pi i(n-1)/3}=a_0+2|a_1|\cos(\arg a_1+2\pi(n-1)/3)\)</span>。取 <span class="math inline">\(A=a_0\)</span>、<span class="math inline">\(b=2|a_1|/a_0\)</span>、<span class="math inline">\(\theta=\arg a_1\)</span> 即得 (2.2)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-4"><strong>定理 2.4（<span class="math inline">\(Q\)</span> 的公式）.</strong> 记</p>
+</blockquote>
+<p><span class="math display">\[
+Q:=\frac{\sum_nm_n}{\bigl(\sum_n\sqrt{m_n}\bigr)^2}.
+\tag{2.3}
+\]</span></p>
+<p>若三个括号 <span class="math inline">\(1+b\cos(\theta+2\pi(n-1)/3)\)</span> <strong>都非负</strong>，则</p>
+<p><span class="math display">\[
+Q=\frac{1+b^2/2}{3}.
+\tag{2.4}
+\]</span></p>
+<p><em>证明.</em> 两个恒等式：对任意 <span class="math inline">\(\theta\)</span>，</p>
+<p><span class="math display">\[
+\sum_{n}\cos\Bigl(\theta+\tfrac{2\pi(n-1)}{3}\Bigr)=0,\qquad
+\sum_{n}\cos^2\Bigl(\theta+\tfrac{2\pi(n-1)}{3}\Bigr)=\frac32 .
+\]</span></p>
+<p>（第二式由 <span class="math inline">\(\cos^2=(1+\cos2\cdot)/2\)</span> 与第一式给出。）于是</p>
+<p><span class="math display">\[
+\sum_n\sqrt{m_n}=A\sum_n(1+b\cos_n)=3A,\qquad
+\sum_nm_n=A^2\sum_n(1+b\cos_n)^2=A^2\Bigl(3+b^2\cdot\frac32\Bigr),
+\]</span></p>
+<p>相除即得 (2.4)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（数值）.</strong> 对 <span class="math inline">\(\theta=0°,\,12.73°\)</span> 与 <span class="math inline">\(b=\sqrt2\)</span>：括号分别为 <span class="math inline">\((2.414,0.293,0.293)\)</span> 与 <span class="math inline">\((2.379,0.040,0.580)\)</span>，两者都全正；<span class="math inline">\(Q\)</span> 数值与 (2.4) 逐位一致（<span class="math inline">\(0.666667\)</span>）。</p>
+<blockquote>
+<p id="prop-2-5"><strong>命题 2.5（(2.4) 的适用条件）.</strong> (2.4) <strong>不能去掉非负假设</strong>。<span class="math inline">\(b&gt;1\)</span> 时，取 <span class="math inline">\(\theta=60°\)</span> 得括号 <span class="math inline">\((1.707,-0.414,1.707)\)</span>，其中一个为负；此时 <span class="math inline">\(\sqrt{m_n}=|A(1+b\cos_n)|\)</span>，<span class="math inline">\(\sum\sqrt{m_n}\ne3A\)</span>，(2.4) 失效。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(\theta\)</span></th>
+<th style="text-align: left;">括号</th>
+<th style="text-align: right;"><span class="math inline">\(Q\)</span>（数值）</th>
+<th style="text-align: right;">(2.4)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0°\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((2.414,0.293,0.293)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.666667\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.666667\)</span> ✓</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(12.73°\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((2.379,0.040,0.580)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.666667\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.666667\)</span> ✓</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(60°\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((1.707,-0.414,1.707)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.409365\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.666667\)</span> ✗</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(90°\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((1.000,-0.225,2.225)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.504245\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.666667\)</span> ✗</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(180°\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((-0.414,1.707,1.707)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.409365\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.666667\)</span> ✗</td>
+</tr>
+</tbody>
+</table>
+<p><strong>条件的形式</strong>：三个 <span class="math inline">\(1+b\cos\)</span> 都 <span class="math inline">\(\ge0\)</span> <span class="math inline">\(\iff\)</span> 三个角度都落在 <span class="math inline">\((-135°,135°)\)</span> 内。对 <span class="math inline">\(b=\sqrt2\)</span>，这与”<span class="math inline">\(\theta\bmod120°\)</span> 落在 <span class="math inline">\((-15°,15°)\)</span>“等价；物理相位 <span class="math inline">\(\theta_0=\frac{2\pi}3+\frac29\)</span> 模 <span class="math inline">\(120°\)</span> 后是 <span class="math inline">\(12.73°\)</span> ✓。</p>
+<blockquote>
+<p id="thm-2-6"><strong>定理 2.6（Koide 关系 <span class="math inline">\(Q=2/3\)</span>）.</strong> 在定理 2.4 的适用范围内取</p>
+</blockquote>
+<p><span class="math display">\[
+b=\sqrt2
+\tag{2.5}
+\]</span></p>
+<p>则 <span class="math inline">\(Q=\dfrac{1+2/2}{3}=\dfrac23\)</span><strong>精确</strong>。</p>
+<p><em>证明.</em> 代入 (2.4)：<span class="math inline">\(b^2=2\)</span>，故 <span class="math inline">\(Q=(1+1)/3=2/3\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong><span class="math inline">\(b=\sqrt2\)</span> 的出处（这一条是条件，不是推导）.</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">形状</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">形状 (2.2)（<span class="math inline">\(\mathbb Z_3\)</span> 循环）</td>
+<td style="text-align: left;"><strong>导出</strong>（定理 2.3）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(Q=(1+b^2/2)/3\)</span></td>
+<td style="text-align: left;"><strong>导出</strong>（代数，定理 2.4）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(b=\sqrt2\)</span></td>
+<td style="text-align: left;"><strong>具名条件（C）</strong>：三个质量锚点的<strong>块等功率</strong>——二次谐波功率是常数谐波的一半，<span class="math inline">\(\lvert\hat s_1\rvert^2/\hat s_0^2=\frac12\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(Q=2/3\)</span></td>
+<td style="text-align: left;"><strong>导出</strong>（给定条件 C）</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[
+\boxed{\;\text{Koide 的}\ \tfrac23\ \text{是}\ \underbrace{\mathbb Z_3\ \text{形状}}_{\text{导出}}+\underbrace{b=\sqrt2}_{\textbf{条件}}\ \text{的代数后果}.\;}
+\]</span></p>
+<p><strong>读法（这条推导买到什么、没买到什么）.</strong></p>
+<ul>
+<li><strong>买到</strong>：<span class="math inline">\(Q=2/3\)</span> 不再是”经验规律”——它是”<span class="math inline">\(\mathbb Z_3\)</span> 形状 ＋ 一条振幅条件”的<strong>代数后果</strong>。形状本身有来源（代数是 <span class="math inline">\(\mathbb Z_3\)</span>，定理 1.2）。</li>
+<li><strong>没买到</strong>：<span class="math inline">\(b=\sqrt2\)</span> 本身。它被记成<strong>具名条件（C）</strong>，与”迹范数相等给出 <span class="math inline">\(\frac38\)</span>“同一档位。</li>
+<li><strong>可检验的部分</strong>：给定 C，三个质量比被锁成<strong>一个参数</strong>（只剩 <span class="math inline">\(\theta\)</span>）——这就是为什么 Koide 关系是一个”一条曲线”而不是散点。</li>
+</ul>
+<hr />
+<h2 id="delta_0-的值由三代轻子质量钉住">§2.6 <span class="math inline">\(\delta_0\)</span> 的值：由三代轻子质量钉住</h2>
+<p>命题 2.2 说 <span class="math inline">\(\delta_0\)</span> 是唯一的自由度。本节给出它的<strong>数值</strong>——它被三代轻子的质量定住。</p>
+<blockquote>
+<p id="def-2-7"><strong>定义 2.7（相角参数化）.</strong> 三代质量的形状写作</p>
+</blockquote>
+<p><span class="math display">\[
+\sqrt{m_n}=A\Bigl[1+\sqrt2\cos\Bigl(\delta_0+\frac{2\pi}{3}(n-1)\Bigr)\Bigr],
+\qquad n=1,2,3 .
+\tag{2.6}
+\]</span></p>
+<blockquote>
+<p id="prop-2-8"><strong>命题 2.8（<span class="math inline">\(\delta_0\)</span> 的模 <span class="math inline">\(2\pi/3\)</span> 值）.</strong> 以三代轻子质量代入 (2.6) 反解，得</p>
+</blockquote>
+<p><span class="math display">\[
+\delta_0\equiv\frac29=0.222222\ \text{rad}=12.7324^\circ\pmod{\frac{2\pi}{3}},
+\tag{2.7}
+\]</span></p>
+<p>反解值与 <span class="math inline">\(2/9\)</span> 相差 <span class="math inline">\(7.4\times10^{-6}\)</span> rad（这是<strong>绝对</strong>差，不是相对差；除以 <span class="math inline">\(2/9\)</span> 得相对差 <span class="math inline">\(3.3\times10^{-5}\)</span>）。</p>
+<blockquote>
+<p id="prop-2-9"><strong>命题 2.9（相位的闭式：DFT 读数）.</strong> 相位不必靠拟合——它是 <span class="math inline">\(\sqrt{m_i}\)</span> 的离散 Fourier 变换的辐角。取</p>
+</blockquote>
+<p><span class="math display">\[
+\hat s_n:=\frac13\sum_{i=0}^{2}s_i\,e^{-2\pi i\,ni/3},\qquad s_i:=\sqrt{m_i},
+\tag{2.8}
+\]</span></p>
+<p>则</p>
+<p><span class="math display">\[
+\theta_{\rm Koide}=\arg\hat s_1,\qquad
+b=2\frac{\lvert\hat s_1\rvert}{\lvert\hat s_0\rvert},\qquad
+Q=\frac{1+b^2/2}{3}.
+\tag{2.9}
+\]</span></p>
+<p><em>证明.</em> Koide 形式 <span class="math inline">\(\sqrt{m_n}=A\bigl[1+\sqrt2\cos(\theta+2\pi(n-1)/3)\bigr]\)</span> 展开后只剩三个 Fourier 分量：常数项 <span class="math inline">\(\hat s_0=A\)</span>、一次谐波 <span class="math inline">\(\hat s_1=A e^{i\theta}/\sqrt2\)</span>、二次谐波为其共轭。故 <span class="math inline">\(\arg\hat s_1=\theta\)</span>、<span class="math inline">\(\lvert\hat s_1\rvert/\lvert\hat s_0\rvert=b/2\)</span>。<span class="math inline">\(Q\)</span> 用 <span class="math inline">\(\sum m_i/\bigl(\sum\sqrt{m_i}\bigr)^2\)</span> 的定义代入即得 (2.9) 的第三式。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（数值）.</strong> 取 <span class="math inline">\(m_e=0.51099895\)</span>、<span class="math inline">\(m_\mu=105.6583755\)</span>、<span class="math inline">\(m_\tau=1776.86\)</span> MeV：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\hat s_0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(17.7155617100\)</span>（<span class="math inline">\(=(\sum\sqrt{m_i})/3\)</span> 精确）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\arg\hat s_1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.316624733883\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">减去 <span class="math inline">\(2\pi/3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2/9+\mathbf{7.409\times10^{-6}}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(b\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.4142005052\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(Q=(1+b^2/2)/3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.6666605115\)</span>（Koide 的 <span class="math inline">\(2/3\)</span>）</td>
+</tr>
+</tbody>
+</table>
+<p>故<strong>用闭式读数</strong>，相位与 <span class="math inline">\(2/9\)</span> 的差是 <span class="math inline">\(7.4\times10^{-6}\)</span>——比最小二乘的 <span class="math inline">\(3.3\times10^{-5}\)</span> 小一个量级，因为闭式不含拟合的自由度。</p>
+<p><em>证明（定理 2.4 的数值部分）.</em> 由 (2.5)(2.9) 直接计算；上表的每一格都是把给定的质量代入所得。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-10"><strong>命题 2.10（<span class="math inline">\(2/9\)</span> 的结构读法）.</strong> 记稳态两级的权重为 <span class="math inline">\((w_1,w_2)=(p,q)/(p+q)\)</span>。当 <span class="math inline">\(p:q=2:1\)</span>（Zb007 推论 2.2）时</p>
+</blockquote>
+<p><span class="math display">\[
+w_1w_2=\frac{2}{3}\cdot\frac{1}{3}=\frac29 .
+\tag{2.10}
+\]</span></p>
+<p>故命题 2.8 的 <span class="math inline">\(\delta_0\equiv2/9\)</span> <strong>有两种读法</strong>：</p>
+<p><span class="math display">\[
+\underbrace{\frac29}_{\text{权重积（结构）}}\qquad\text{与}\qquad\underbrace{\delta_0^{\rm Koide}}_{\text{由轻子质量反解（数据）}},
+\tag{2.11}
+\]</span></p>
+<p>两者的绝对差为 <span class="math inline">\(7.4\times10^{-6}\)</span>，相对差为 <span class="math inline">\(3.3\times10^{-5}\)</span>（命题 2.9 的闭式读数）。</p>
+<p><em>证明.</em> <span class="math inline">\(p:q=2:1\)</span> 给 <span class="math inline">\(w=(2/3,1/3)\)</span>，乘积 <span class="math inline">\(2/9\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (2.11) 说 <span class="math inline">\(2/9\)</span> 不是凭空取的数：它是<strong>稳态权重的乘积</strong>（结构侧的读法），同时又与<strong>由三代轻子质量反解出的 Koide 相位</strong>相符（数据侧的读法）。两条读法给出同一个数，偏差 <span class="math inline">\(7.4\times10^{-6}\)</span>。</p>
+<p><strong>这条的档位</strong>：<span class="math inline">\(\frac29\)</span> 的<strong>值</strong>来自 <span class="math inline">\(p:q=2:1\)</span>，而 <span class="math inline">\(2:1\)</span> 是 seed <span class="math inline">\([8,4,\tfrac32,1]\)</span> 的相邻比（Zb007 的记账：seed 属<strong>初值</strong>类）。故</p>
+<p><span class="math display">\[
+\delta_0\equiv\frac29\ \text{的值}\ \longleftarrow\ p:q=2:1\ \longleftarrow\ \text{seed（初值）}.
+\]</span></p>
+<p>数据侧的相符（<span class="math inline">\(3.3\times10^{-5}\)</span>）是一条<strong>独立的检验</strong>，不是推导的输入。</p>
+<p><strong>为什么只能定到模 <span class="math inline">\(2\pi/3\)</span>.</strong> (2.2) 中 <span class="math inline">\(\delta_0\mapsto\delta_0+2\pi/3\)</span> 只是把三代循环移位，不改变任何质量。故<strong>可观测的只有 <span class="math inline">\(\delta_0\)</span> 模 <span class="math inline">\(2\pi/3\)</span> 的类</strong>——这正是命题 2.2 的”一维自由度”在质量上的像。</p>
+<p><strong>读法（这条结果的档位）.</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">成分</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">参数化 (2.6)</td>
+<td style="text-align: left;">具名条件（C）：取振幅加余弦这一形状</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\delta_0\equiv2/9\)</span></td>
+<td style="text-align: left;">值由 <span class="math inline">\(p:q=2:1\)</span>（seed，初值类）给；与轻子质量相符 <span class="math inline">\(3.3\times10^{-5}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">模 <span class="math inline">\(2\pi/3\)</span> 的模糊</td>
+<td style="text-align: left;">定理（代换只是循环移位）</td>
+</tr>
+</tbody>
+</table>
+<p>故 <span class="math inline">\(\delta_0\)</span> 在本库里<strong>由质量定住而不由结构导出</strong>：<span class="math inline">\(2/9\)</span> 是一个与数据符合到 <span class="math inline">\(3\times10^{-5}\)</span> 的简单有理数，它的结构来源不在本篇。</p>
+<hr />
+<h2 id="汤川耦合koide-关系的另一种写法">§2.7 汤川耦合：Koide 关系的另一种写法</h2>
+<p>§2.5 的 <span class="math inline">\(Q\)</span> 可以直接写成<strong>汤川耦合</strong>的形式。</p>
+<blockquote>
+<p id="def-2-11"><strong>定义 2.11（汤川耦合）.</strong> 对费米子 <span class="math inline">\(f\)</span> 与标度 <span class="math inline">\(v\)</span>，</p>
+</blockquote>
+<p><span class="math display">\[
+y_f:=\frac{\sqrt2\,m_f}{v}.
+\tag{2.12}
+\]</span></p>
+<blockquote>
+<p id="thm-2-12"><strong>定理 2.12（三条恒等式）.</strong> 记 <span class="math inline">\(c_\ell=A^2/v\)</span>（<span class="math inline">\(A^2\)</span> 是质量单位、<span class="math inline">\(v\)</span> 是电弱标度）、<span class="math inline">\(M_s\)</span> 是 §2.5 的振幅、<span class="math inline">\(A_s\)</span> 是其振幅参数（轻子层 <span class="math inline">\(A_s=\sqrt2\)</span>）。则</p>
+</blockquote>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\text{(i)}\quad \sum_{k=0}^{2}y_{s,k}=\sqrt2\,c_\ell\,u_s\cdot3\Bigl(1+\frac{A_s^2}{2}\Bigr);\\[2pt]
+&amp;\text{(ii)}\quad y_f=\sqrt2\,c_\ell\,u_s\,A_s^2\,d^2,\qquad d:=\frac{M_s}{A_s};\\[2pt]
+&amp;\text{(iii)}\quad K:=\frac{\bigl(\sum_k\sqrt{y_{s,k}}\bigr)^2}{\sum_ky_{s,k}}=\frac{3}{1+A_s^2/2}=\frac1Q .
+\end{aligned}
+\tag{2.13}
+\]</span></p>
+<p><em>证明.</em> (i) 由 <span class="math inline">\(y=\sqrt2c_\ell u_sM_s^2\)</span> 与 <span class="math inline">\(\sum_kM_{s,k}^2=3(1+A_s^2/2)\)</span>（即 <span class="math inline">\(\sum\cos=0\)</span>、<span class="math inline">\(\sum\cos^2=3/2\)</span>，与定理 2.4 同一对恒等式）。(ii) 把 <span class="math inline">\(M_s=A_sd\)</span> 代入 (i) 的单项。(iii) <span class="math inline">\(K=1/Q\)</span> 是定义的直接改写；再代 <span class="math inline">\(Q=(1+A_s^2/2)/3\)</span>（定理 2.4）即得。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（用三代轻子的实测质量）.</strong> 取 <span class="math inline">\(v=246.22\)</span> GeV、<span class="math inline">\(A^2=313.856\)</span> MeV（故 <span class="math inline">\(c_\ell=A^2/v=1.2747\times10^{-3}\)</span>）：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(y_e,\ y_\mu,\ y_\tau\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.9350\times10^{-6}\)</span>、<span class="math inline">\(6.0687\times10^{-4}\)</span>、<span class="math inline">\(1.0206\times10^{-2}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\sum y\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.08156\times10^{-2}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">由 (i) 反解 <span class="math inline">\(u_s\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.99994351\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K=( \sum\sqrt y)^2/\sum y\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.500014\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(3/(1+A_s^2/2)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.500000\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">相对差</td>
+<td style="text-align: right;"><span class="math inline">\(9.2\times10^{-6}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>（<span class="math inline">\(u_s=0.99994\)</span>：轻子层的标度参数等于 <span class="math inline">\(1\)</span> 到 <span class="math inline">\(5.6\times10^{-5}\)</span>。）</strong></p>
+<p><strong>读法（第三条恒等式为什么重要）.</strong> (iii) 说明 <span class="math inline">\(K\)</span> 与 <span class="math inline">\(Q\)</span> 是同一件事的两种写法：</p>
+<p><span class="math display">\[
+K=\frac{\bigl(\sum\sqrt{y}\bigr)^2}{\sum y}=\frac1Q=\frac{3}{1+A_s^2/2}.
+\]</span></p>
+<p>故”Koide 关系”可以写成<strong>三个汤川耦合的一个比值</strong>：<span class="math inline">\(K=3/2\)</span>（轻子层）。这不是巧合——它正说明 Koide 关系约束的是<strong>质量比值</strong>，而汤川耦合只是把同一个比换了个记号。</p>
+<p><strong>记账（十二项汤川的参数账）.</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">层</th>
+<th style="text-align: right;">项数</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">轻子</td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: left;"><strong>零参数</strong>（D：由 <span class="math inline">\(A_s=\sqrt2\)</span> 与 <span class="math inline">\(\theta_0\)</span> 定）</td>
+<td style="text-align: left;">定理 2.12 的 (i)–(iii)</td>
+</tr>
+<tr>
+<td style="text-align: left;">中微子</td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: left;"><strong>零参数</strong>（C：由 <span class="math inline">\((2/9)^{15}\)</span> 与 <span class="math inline">\(3-2\sqrt2\)</span> 定）</td>
+<td style="text-align: left;">Zb031 定理 2.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">夸克</td>
+<td style="text-align: right;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: left;"><strong>拟合（F）</strong></td>
+<td style="text-align: left;">各层有自己的 <span class="math inline">\(A_s\)</span> 与 <span class="math inline">\(\theta_0\)</span>，本库未定出它们</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[
+\boxed{\;\text{十二项汤川}=\underbrace{3}_{D}+\underbrace{3}_{C}+\underbrace{6}_{F};\;\text{零参数的只有轻子与中微子两族}.\;}
+\]</span></p>
+<p><strong>边界.</strong> 夸克的 <span class="math inline">\(6\)</span> 项本文不涉及：要定它们需要各层的 <span class="math inline">\((A_s,\theta_{s,0})\)</span>，那是另一笔。</p>
+<hr />
+<h2 id="与质量圆的衔接">§3 与质量圆的衔接</h2>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（相位等间距 ⟺ 质量等比）.</strong> 把相位与质量的对应取为</p>
+</blockquote>
+<p><span class="math display">\[
+\theta_{ij}=\ln\frac{m_i}{m_j}\ \ \longleftrightarrow\ \ \delta_i-\delta_j ,
+\tag{3.1}
+\]</span></p>
+<p>则 <span class="math inline">\(\mathbb Z_3\)</span> 等变（(1.3)）当且仅当质量成等比。</p>
+<p><em>证明.</em> 由 (1.3)，<span class="math inline">\(\delta_{i+1}-\delta_i\)</span> 是常数 <span class="math inline">\(\frac{2\pi}3\)</span>；由 (3.1) 的对应，<span class="math inline">\(\ln(m_{i+1}/m_i)\)</span> 也是同一常数，即 <span class="math inline">\(m_{i+1}/m_i=r\)</span> 为常数——等比。反向同理。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（对称性确定什么、不确定什么）.</strong> <span class="math inline">\(\mathbb Z_3\)</span> 等变<strong>确定</strong>了三代相位的间距（(1.3) 的三个取值），<strong>不确定</strong>质量比 <span class="math inline">\(r\)</span> 的数值。</p>
+</blockquote>
+<p><em>证明.</em> 间距由定理 1.2 锁定为 <span class="math inline">\(\{0,\frac{2\pi}3,\frac{4\pi}3\}\)</span> 之一；而 <span class="math inline">\(r\)</span> 由 (3.1) 与周期 <span class="math inline">\(T\)</span> 一起决定（Zb040 命题 3.2），<span class="math inline">\(T\)</span> 本身是自由选择，故 <span class="math inline">\(r\)</span> 不由对称性给出。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 必须说清：<span class="math inline">\(\mathbb Z_3\)</span> 等变只锁定”三代等间距”这一<strong>结构</strong>；具体的 <span class="math inline">\(r\)</span> 由 Zb039 的振幅律（初值）或区域内实测给。</p>
+<h2 id="berry-相位mathbb-z_3-闭环的和乐">§3.5 Berry 相位：<span class="math inline">\(\mathbb Z_3\)</span> 闭环的和乐</h2>
+<blockquote>
+<p id="def-3-5-1"><strong>定义 3.5.1（Berry 相位）.</strong> 设 <span class="math inline">\(|\psi(\lambda)\rangle\)</span> 是一族归一化纯态，<span class="math inline">\(\lambda\)</span> 在参数流形上取值。沿闭合路径 <span class="math inline">\(\lambda(t)\)</span> 的 <strong>Berry 相位</strong>定义为 U(1) 连接（Zb029 的协变导数的相位部分）沿路径的和乐：</p>
+</blockquote>
+<p><span class="math display">\[
+\gamma:=i\oint\langle\psi|\,d_\lambda\psi\rangle .
+\tag{3.5.1}
+\]</span></p>
+<blockquote>
+<p id="thm-3-5-2"><strong>定理 3.5.2（两能级：立体角的一半）.</strong> 取 Zb007 的二级块上的纯态</p>
+</blockquote>
+<p><span class="math display">\[
+|\psi(\theta,\varphi)\rangle=\bigl(\cos\tfrac\theta2,\ e^{i\varphi}\sin\tfrac\theta2\bigr),
+\tag{3.5.2}
+\]</span></p>
+<p>则连接只有 <span class="math inline">\(\varphi\)</span> 分量 <span class="math inline">\(A_\varphi=-\sin^2\tfrac\theta2\)</span>，沿闭合路径</p>
+<p><span class="math display">\[
+\gamma=-\frac12\Omega,
+\tag{3.5.3}
+\]</span></p>
+<p>其中 <span class="math inline">\(\Omega\)</span> 是路径在 <span class="math inline">\(S^2\)</span> 上围出的立体角。</p>
+<p><em>证明.</em> <span class="math inline">\(A_\theta=i\langle\psi|\partial_\theta\psi\rangle=0\)</span>（两端项相消）；<span class="math inline">\(A_\varphi=i\cdot i\sin^2(\theta/2)=-\sin^2(\theta/2)\)</span>。故 <span class="math inline">\(\gamma=\oint A_\varphi d\varphi=-\frac{\Delta\varphi}{2}(1-\cos\theta)\)</span>；用球冠面积 <span class="math inline">\(\Omega=\Delta\varphi\,(1-\cos\theta)\)</span> 即得 (3.5.3)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-5-3"><strong>命题 3.5.3（<span class="math inline">\(\mathbb Z_3\)</span> 步长的和乐）.</strong> 把定理 1.2 的”每代转 <span class="math inline">\(2\pi/3\)</span>“取作 <span class="math inline">\(\Delta\varphi=2\pi/3\)</span>：</p>
+</blockquote>
+<p><span class="math display">\[
+\gamma_{2\pi/3}=-\frac{\pi}{3}(1-\cos\theta),\qquad
+\gamma_{2\pi}=3\gamma_{2\pi/3}=-\pi(1-\cos\theta)=-\frac\Omega2 .
+\tag{3.5.4}
+\]</span></p>
+<p><em>证明.</em> 在 (3.5.2) 的纬圈上代入 <span class="math inline">\(\Delta\varphi=2\pi/3\)</span> 与 <span class="math inline">\(2\pi\)</span>，再乘相应的圈数，即得。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong></p>
+<ul>
+<li>这是<strong>几何相位</strong>：只依赖路径在 <span class="math inline">\(S^2\)</span> 上围出的面积。它与 Zb007 的模流频率（动力学相位）是两类对象：一个由参数路径的几何定，一个由态的谱比值定。</li>
+<li>本篇的 <span class="math inline">\(\mathbb Z_3\)</span> 闭合（<span class="math inline">\(\alpha\in\{0,\frac{2\pi}3,\frac{4\pi}3\}\)</span>，定理 1.2）是一条天然闭环：一步 <span class="math inline">\(\frac{2\pi}3\)</span> 的和乐是 <span class="math inline">\(\gamma_{2\pi/3}\)</span>，三步合起来回到 <span class="math inline">\(-\Omega/2\)</span>。</li>
+<li>与 21cm 的接线：Zb066 的 ③ 把电子反常磁矩写成”Berry 相位／EM 周期”；本篇给出这条定义的<strong>最小机械</strong>——Zb007 的二级块（纯态）、Zb029 的 U(1) 连接、本篇的 <span class="math inline">\(\frac{2\pi}3\)</span> 步长。<span class="math inline">\(Q_e\)</span> 是否恰是某个闭环的和乐，是 ③ 里保留的一条边界。</li>
+</ul>
+<hr />
+<h2 id="记账">§4 记账</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">要求 <span class="math inline">\(\mathbb Z_3\)</span> 等变</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">额外的对称要求</td>
+</tr>
+<tr>
+<td style="text-align: left;">每代转 <span class="math inline">\(2\pi/3\)</span></td>
+<td style="text-align: left;">由闭合条件定（定理）</td>
+<td style="text-align: left;"><span class="math inline">\(3\alpha\equiv0\)</span> 只给三个值</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\delta_0\)</span></td>
+<td style="text-align: left;">初值</td>
+<td style="text-align: left;">整体相位</td>
+</tr>
+<tr>
+<td style="text-align: left;">具体的 <span class="math inline">\(r\)</span></td>
+<td style="text-align: left;">初值／实测（区域内）</td>
+<td style="text-align: left;">不由对称性定</td>
+</tr>
+<tr>
+<td style="text-align: left;">Berry 相位（§3.5）</td>
+<td style="text-align: left;">定义（标准和乐）＋导出（<span class="math inline">\(-\Omega/2\)</span>）</td>
+<td style="text-align: left;">连接取 Zb029 的 U(1) 部分</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="量纲">§5 量纲</h2>
+<ul>
+<li><span class="math inline">\(\delta_i\)</span>、<span class="math inline">\(\delta_0\)</span>：弧度（无量纲）；<span class="math inline">\(r\)</span>：无量纲比。</li>
+<li>本篇不引入有量纲常数。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.2／1.3／命题 1.4</td>
+<td style="text-align: left;">闭合锁定三个值；无不动点；非零支等间距</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">共扼闭包（<span class="math inline">\(\omega\leftrightarrow\omega^2\)</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(\omega^2\)</span> 三次根/非 1；共扼特征向量；<span class="math inline">\(\omega^2\)</span>-C3 分支</td>
+<td style="text-align: left;">共扼闭包（B/C）</td>
+<td style="text-align: left;">§1；Zb070 §2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.1／2.2</td>
+<td style="text-align: left;">解集是圆；唯一自由度 <span class="math inline">\(\delta_0\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.1／3.2</td>
+<td style="text-align: left;">等间距 ⟺ 等比；参数归并</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.5.2／命题 3.5.3</td>
+<td style="text-align: left;">两能级 Berry 相位 <span class="math inline">\(=-\Omega/2\)</span>；<span class="math inline">\(\frac{2\pi}3\)</span> 步长的和乐</td>
+<td style="text-align: left;">导出（标准和乐）</td>
+<td style="text-align: left;">§3.5</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb041,
+  title  = {相位与代结构：$\mathbb Z_3$ 等变、三个相位的等间距、以及那个唯一的自由度 $\delta_0$},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb041},
+  url    = {https://sdoygb.github.io/Zero/Zb041/}
+}</pre></div><div class="nav"><a href="../Zb040/">← Zb040</a><a href="../Zb042/">Zb042 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

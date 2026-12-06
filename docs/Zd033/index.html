@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zd033 · Mo 的 $N_B$：形状内生、带宽外生、展宽定读</title>
+<meta name="description" content="Mo 的 $N_B$：形状内生、带宽外生、展宽定读">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zd033 · Mo 的 $N_B$：形状内生、带宽外生、展宽定读</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zd026（bcc 的 $d$ 带 $N_B$）、Zd031（$\lambda$ 的收敛定义）、Zd032（金属扫描）、Zb005 定理 1.2（谱）、Zb072 命题 11.2（态密度同谱）、Zb063 条件 3.1（连续极限）、Zb072 命题 11.5 式 (11.4)</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`src/mo_nb.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`data/mo_nb.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-23</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zd026 的 bcc 五轨道模型给 Mo 的 <span class="math inline">\(N_B=4.66\ \mathrm{eV^{-1}}\)</span>；Zd032 用它算 <span class="math inline">\(\lambda=3.76\)</span>、<span class="math inline">\(T_c=223\)</span>–<span class="math inline">\(307\ \mathrm K\)</span>。本篇问：这个数里哪一段是 Zero 内生的，哪一段是材料输入，读数又依赖什么。</p>
+<p><span class="math display">\[
+\boxed{\;N_B=\frac{2l+1}{W_d}\,\kappa,\qquad
+\kappa:=\frac{N(E_F)}{\langle N\rangle}\quad(\text{同一个谱}).\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>五条结果</strong>：</p>
+<ol type="1">
+<li><strong>内生的一段</strong>：谱 <span class="math inline">\(\lambda_k=4\sum_i\sin^2(k_i/2)\)</span>（Zb005 定理 1.2）→ 态密度 <span class="math inline">\(N(\varepsilon)=\frac1t\rho_\lambda\bigl(\frac{\varepsilon+2dt}{t}\bigr)\)</span>（Zb072 命题 11.2）→ 计数 <span class="math inline">\(\int N\,d\varepsilon=2l+1\)</span>。这一段没有材料参数。</li>
+<li><strong>形状因子 <span class="math inline">\(\kappa\)</span> 是展宽依赖的</strong>：带心是 van Hove 对数奇点，故 <span class="math inline">\(\kappa\)</span> 不是常数。各向同性谱给 <span class="math inline">\(\kappa=1.71\)</span>（窗口平均）／<span class="math inline">\(1.97\)</span>（高斯读数）；bcc <span class="math inline">\(d\)</span> 带模型给 <span class="math inline">\(\kappa=6.5\)</span>–<span class="math inline">\(8.0\)</span>（网格 <span class="math inline">\(48^3\)</span>–<span class="math inline">\(128^3\)</span>）——<strong>不收敛</strong>。</li>
+<li><strong>展宽定读</strong>：<span class="math inline">\(\Gamma=25\)</span>／<span class="math inline">\(50\)</span>／<span class="math inline">\(100\ \mathrm{meV}\)</span> 给 <span class="math inline">\(N_B=3.74\)</span>／<span class="math inline">\(3.13\)</span>／<span class="math inline">\(2.61\)</span>（<span class="math inline">\(W_d=7\ \mathrm{eV}\)</span>）。</li>
+<li><strong>填充的敏感度小</strong>：<span class="math inline">\(\Gamma=50\ \mathrm{meV}\)</span> 时 <span class="math inline">\(n_d=5.0\pm0.2\)</span> 给 <span class="math inline">\(-4\%\)</span>／<span class="math inline">\(-2\%\)</span>；<span class="math inline">\(\Gamma=25\ \mathrm{meV}\)</span> 时给 <span class="math inline">\(-13\%\)</span>／<span class="math inline">\(-7\%\)</span>；<span class="math inline">\(\pm0.4\)</span> 在 <span class="math inline">\(\Gamma=50\ \mathrm{meV}\)</span> 给 <span class="math inline">\(-17\%\)</span>／<span class="math inline">\(-14\%\)</span>。</li>
+<li><strong>数</strong>：<span class="math inline">\(N_B({\rm Mo})=3.1\)</span>（<span class="math inline">\(2.2\)</span>–<span class="math inline">\(4.7\)</span>）；<span class="math inline">\(\lambda=2.5\)</span>；<span class="math inline">\(T_c^{\rm full}=167\)</span>–<span class="math inline">\(178\ \mathrm K\)</span>（<span class="math inline">\(\omega_{\log}=922\ \mathrm K\)</span>、<span class="math inline">\(\mu^*=0.15\)</span>–<span class="math inline">\(0.20\)</span>），<span class="math inline">\(\omega_{\log}=1200\ \mathrm K\)</span> 时 <span class="math inline">\(217\)</span>–<span class="math inline">\(231\ \mathrm K\)</span>。</li>
+</ol>
+<p><strong>一条判定</strong>：Mo 的 <span class="math inline">\(N_B\)</span> 的中央值是 <span class="math inline">\(3.1\ \mathrm{eV^{-1}}\)</span>，不是 <span class="math inline">\(4.66\)</span>——后者是零展宽、<span class="math inline">\(64^3\)</span> 网格的读数，落在区间的上端。<span class="math inline">\(T_c({\rm Mo/C})\)</span> 因此从 Zd032 的 <span class="math inline">\(223\)</span>–<span class="math inline">\(307\ \mathrm K\)</span> 修到 <span class="math inline">\(167\)</span>–<span class="math inline">\(178\ \mathrm K\)</span>（中央），区间 <span class="math inline">\(137\)</span>–<span class="math inline">\(236\ \mathrm K\)</span>；<span class="math inline">\(300\ \mathrm K\)</span> 要 <span class="math inline">\(N_B\ge4.6\)</span> <strong>且</strong> <span class="math inline">\(\omega_{\log}=1200\ \mathrm K\)</span> 两个条件同时成立。<span class="math inline">\(W_d\)</span> 与 <span class="math inline">\(\Gamma\)</span> 的锚计算见 Zd034：<span class="math inline">\(W_d=9.1\ \mathrm{eV}\)</span>、<span class="math inline">\(\Gamma=68\)</span>–<span class="math inline">\(72\ \mathrm{meV}\)</span>，自洽给 <span class="math inline">\(N_B=2.35\)</span>、<span class="math inline">\(T_c=131\)</span>–<span class="math inline">\(140\ \mathrm K\)</span>。</p>
+<hr />
+<h2 id="内生的一段">§1 内生的一段</h2>
+<blockquote>
+<p id="prop-1-1"><strong>命题 1.1（态密度是同一个谱的密度）.</strong> 取 <span class="math inline">\(\varepsilon_k=t\lambda_k-2dt\)</span>，<span class="math inline">\(\lambda_k=4\sum_i\sin^2(k_i/2)\)</span>（Zb005 定理 1.2）。则 <span class="math display">\[N(\varepsilon)=\frac1t\,\rho_\lambda\Bigl(\frac{\varepsilon+2dt}{t}\Bigr),\]</span> 其中 <span class="math inline">\(\rho_\lambda\)</span> 是 Zb005 的谱密度；三维立方格在 <span class="math inline">\(\varepsilon=0\)</span>（能带中心）有 van Hove 对数奇点。</p>
+</blockquote>
+<p><em>证明.</em> 见 Zb072 命题 11.2：<span class="math inline">\(\varepsilon_k\)</span> 是 <span class="math inline">\(\lambda_k\)</span> 的线性像；谱密度只差平移与缩放；三维立方格的谱密度是三个一维谱密度的卷积，一维谱在两端的端点奇点卷积后在中心给出对数发散。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：<span class="math inline">\(N(\varepsilon)\)</span> 不是另给的函数。<strong>给一条谱，态密度就定了</strong>——这一段 Zero 内生，没有材料参数。</p>
+<blockquote>
+<p id="prop-1-2"><strong>命题 1.2（计数）.</strong> 每原子每自旋的 <span class="math inline">\(d\)</span> 带态数 <span class="math display">\[\int N\,d\varepsilon=2l+1=5\qquad(l=2).\]</span></p>
+</blockquote>
+<p><em>证明.</em> 角动量 <span class="math inline">\(l\)</span> 的多重态有 <span class="math inline">\(2l+1\)</span> 个轨道，每轨道每自旋一条带；每条带贡献 <span class="math inline">\(1\)</span> 个态。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-1-3"><strong>命题 1.3（<span class="math inline">\(N_B\)</span> 的分解）.</strong> 记 <span class="math inline">\(\kappa=N(E_F)/\langle N\rangle\)</span>、<span class="math inline">\(\langle N\rangle=(2l+1)/W_d\)</span>，则 <span class="math display">\[N_B=\frac{2l+1}{W_d}\,\kappa .\]</span></p>
+</blockquote>
+<p><em>证明.</em> 由命题 1.2 与 <span class="math inline">\(\langle N\rangle\)</span> 的定义直接相除。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>分档</strong>：谱与 <span class="math inline">\(N(\varepsilon)\)</span> 是<strong>导出</strong>；<span class="math inline">\(2l+1=5\)</span> 是<strong>计数</strong>（<span class="math inline">\(l=2\)</span> 的多重态）；<span class="math inline">\(W_d\)</span> 是<strong>输入（C）</strong>；<span class="math inline">\(\kappa\)</span> 是<strong>输入（I：形状模型＋展宽）</strong>。</p>
+<hr />
+<h2 id="形状因子-kappa-的三处读数">§2 形状因子 <span class="math inline">\(\kappa\)</span> 的三处读数</h2>
+<h3 id="各向同性谱">§2.1 各向同性谱</h3>
+<p>把每个 <span class="math inline">\(d\)</span> 轨道当作一条各向同性带（<span class="math inline">\(z=6\)</span>、<span class="math inline">\(W=12t\)</span>），<span class="math inline">\(\kappa\)</span> 由 Zb005 的谱定：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">读数</th>
+<th style="text-align: right;"><span class="math inline">\(\kappa\)</span></th>
+<th style="text-align: left;">来路</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">窗口平均（<span class="math inline">\(W=0.05\)</span>–<span class="math inline">\(0.4\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(1.712\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(c_N=0.1427\)</span>、<span class="math inline">\(W=12t\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">高斯读数（<span class="math inline">\(100^3\)</span>，<span class="math inline">\(\sigma=2\)</span> bins）</td>
+<td style="text-align: right;"><span class="math inline">\(1.969\)</span></td>
+<td style="text-align: left;">Zb072 §11.2 核验 <span class="math inline">\(N(0)=0.164055\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>两处差 <span class="math inline">\(15\%\)</span>。<strong>这是同一个谱的两种展宽读数，不是两个常数</strong>：带心是 van Hove 对数奇点，<span class="math inline">\(\kappa\)</span> 随展宽变。</p>
+<h3 id="bcc-d-带的模型形状">§2.2 bcc <span class="math inline">\(d\)</span> 带的模型形状</h3>
+<p>Slater–Koster 的 canonical 比值（<span class="math inline">\(dd\sigma,dd\pi,dd\delta=-16.2,8.75,-1.5\)</span>，只定形状）给 <span class="math inline">\(\kappa\)</span>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">网格</th>
+<th style="text-align: right;"><span class="math inline">\(48^3\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(64^3\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(96^3\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(128^3\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\kappa\)</span>（在 <span class="math inline">\(E_F\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(6.83\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6.52\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7.98\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7.65\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>不收敛</strong>（<span class="math inline">\(6.5\)</span>–<span class="math inline">\(8.0\)</span>，相差 <span class="math inline">\(22\%\)</span>）：同一个带心奇点被不同网格采样成不同的尖峰。</p>
+<p><strong>读法（三条）</strong>：</p>
+<ol type="1">
+<li><strong><span class="math inline">\(d\)</span> 带比各向同性带尖</strong>：<span class="math inline">\(6.5\)</span>–<span class="math inline">\(8.0\)</span> 对 <span class="math inline">\(1.71\)</span>–<span class="math inline">\(1.97\)</span>，差 <span class="math inline">\(3.3\)</span>–<span class="math inline">\(4.7\)</span> 倍。<span class="math inline">\(d\)</span> 轨道的方向性跳跃把谱密度的峰压得更窄。</li>
+<li><strong><span class="math inline">\(E_F\)</span> 正好压在峰上</strong>：Mo 的 <span class="math inline">\(n_d=5\)</span>（半满）落在对称带的正中（<span class="math inline">\(E_F\)</span> 在带内位置 <span class="math inline">\(0.499\)</span>），故 <span class="math inline">\(\kappa\)</span> 取峰值。<strong>这是对称带的性质</strong>，不是 Mo 的偶然。</li>
+<li><strong>网格读数不是材料数</strong>：<span class="math inline">\(128^3\)</span> 的 <span class="math inline">\(7.65\)</span> 仍是采样值；无限分辨率下模型 <span class="math inline">\(\kappa\)</span> 发散（对数奇点）。要一个有限数，必须给展宽。</li>
+</ol>
+<hr />
+<h2 id="展宽定读">§3 展宽定读</h2>
+<p><span class="math inline">\(\Gamma\)</span> 是准粒子寿命／无序／杂化的总展宽（<strong>输入 I</strong>）。把 §2.2 的模型形状与高斯卷积，在 <span class="math inline">\(E_F\)</span> 取值：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(\Gamma\)</span> (meV)</th>
+<th style="text-align: right;"><span class="math inline">\(10\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(25\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(50\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(100\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(200\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N_B\)</span> (eV<span class="math inline">\(^{-1}\)</span>)</td>
+<td style="text-align: right;"><span class="math inline">\(4.63\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.74\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.13\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.61\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.15\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\lambda\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.74\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.02\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.53\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.11\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.74\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（<span class="math inline">\(W_d=7\ \mathrm{eV}\)</span>、<span class="math inline">\(\lambda=0.8076\,N_B\)</span>，后者是 C–Mo slab 的 <span class="math inline">\(\lambda/{\rm 胞}\)</span> 在 <span class="math inline">\(N_B=1\)</span> 的值。）</p>
+<p><strong>读法（两条）</strong>：</p>
+<ol type="1">
+<li><strong><span class="math inline">\(\Gamma\)</span> 从 <span class="math inline">\(10\)</span> 到 <span class="math inline">\(100\ \mathrm{meV}\)</span> 把 <span class="math inline">\(N_B\)</span> 降 <span class="math inline">\(44\%\)</span></strong>：<span class="math inline">\(4.63\to2.61\)</span>。展宽是这一段的主误差。</li>
+<li><strong><span class="math inline">\(\Gamma\)</span> 的来源</strong>：金属的准粒子展宽典型 <span class="math inline">\(10\)</span>–<span class="math inline">\(100\ \mathrm{meV}\)</span>（杂质、电声、电子-电子）；薄膜更接近上端。取 <span class="math inline">\(\Gamma=25\)</span>–<span class="math inline">\(50\ \mathrm{meV}\)</span> 作中央（结构选择 I）。</li>
+</ol>
+<hr />
+<h2 id="填充的敏感度">§4 填充的敏感度</h2>
+<p><span class="math inline">\(n_d=5\)</span> 是名义值（Mo 的 <span class="math inline">\(4d^5 5s^1\)</span>）；<span class="math inline">\(s\)</span>-<span class="math inline">\(d\)</span> 电荷转移给 <span class="math inline">\(\pm0.4\)</span>。在峰附近：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(n_d\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(4.6\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(4.8\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(5.0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(5.2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(5.4\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N_B\)</span>（<span class="math inline">\(\Gamma=25\ \mathrm{meV}\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(2.42\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.24\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.74\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.48\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.55\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N_B\)</span>（<span class="math inline">\(\Gamma=50\ \mathrm{meV}\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(2.60\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.00\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.13\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.07\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.70\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：<span class="math inline">\(\Gamma=50\ \mathrm{meV}\)</span> 时 <span class="math inline">\(n_d=5.0\pm0.2\)</span> 只给 <span class="math inline">\(-4\%\)</span>／<span class="math inline">\(-2\%\)</span>（峰已被展宽抹平）；<span class="math inline">\(\Gamma=25\ \mathrm{meV}\)</span> 时给 <span class="math inline">\(-13\%\)</span>／<span class="math inline">\(-7\%\)</span>。<strong>填充不是主误差，展宽才是。</strong></p>
+<hr />
+<h2 id="结论数">§5 结论数</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">读数</th>
+<th style="text-align: right;"><span class="math inline">\(N_B\)</span> (eV<span class="math inline">\(^{-1}\)</span>)</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">求和规则下限（平带，<span class="math inline">\(\kappa=1\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(0.71\)</span></td>
+<td style="text-align: left;">定理（命题 1.3）</td>
+</tr>
+<tr>
+<td style="text-align: left;">各向同性形状（Zero 内生）</td>
+<td style="text-align: right;"><span class="math inline">\(1.22\)</span>–<span class="math inline">\(1.41\)</span></td>
+<td style="text-align: left;">导出＋I</td>
+</tr>
+<tr>
+<td style="text-align: left;">模型＋<span class="math inline">\(\Gamma=100\ \mathrm{meV}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.61\)</span></td>
+<td style="text-align: left;">模型＋I</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>模型＋<span class="math inline">\(\Gamma=50\ \mathrm{meV}\)</span>（中央）</strong></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{3.13}\)</span></td>
+<td style="text-align: left;">模型＋I</td>
+</tr>
+<tr>
+<td style="text-align: left;">模型＋<span class="math inline">\(\Gamma=25\ \mathrm{meV}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.74\)</span></td>
+<td style="text-align: left;">模型＋I</td>
+</tr>
+<tr>
+<td style="text-align: left;">模型零展宽（<span class="math inline">\(64^3\)</span>，Zd026 的值）</td>
+<td style="text-align: right;"><span class="math inline">\(4.66\)</span></td>
+<td style="text-align: left;">采样读数</td>
+</tr>
+<tr>
+<td style="text-align: left;">无限分辨率</td>
+<td style="text-align: right;">发散（对数奇点）</td>
+<td style="text-align: left;">定理（命题 1.1）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>结论</strong>：<span class="math inline">\(N_B({\rm Mo})=3.1\ \mathrm{eV^{-1}}\)</span>，区间 <span class="math inline">\(2.2\)</span>–<span class="math inline">\(4.7\)</span>（展宽 <span class="math inline">\(200\)</span>–<span class="math inline">\(25\ \mathrm{meV}\)</span>）；各向同性形状的 <span class="math inline">\(1.2\)</span>–<span class="math inline">\(1.4\)</span> 是下参考（它假设 <span class="math inline">\(d\)</span> 轨道没有方向性，与 §2.2 的 <span class="math inline">\(3.3\)</span> 倍差矛盾）。</p>
+<p><strong>与 Zd026 的关系</strong>：<span class="math inline">\(4.66\)</span> 是 <span class="math inline">\(\Gamma\to0\)</span>、<span class="math inline">\(64^3\)</span> 网格的读数，等价于 <span class="math inline">\(\kappa=6.52\)</span>。它在区间的上端，不是中央值。</p>
+<p><strong><span class="math inline">\(W_d\)</span> 的口径</strong>：本节取 <span class="math inline">\(W_d=7\ \mathrm{eV}\)</span>（Zd026 的输入）。Zd034 用唯一锚算 <span class="math inline">\(W_d=9.1\ \mathrm{eV}\)</span>（<span class="math inline">\(8.9\)</span>–<span class="math inline">\(10.4\)</span>），<span class="math inline">\(N_B\)</span> 按 <span class="math inline">\(1/W_d\)</span> 降 <span class="math inline">\(23\%\)</span>，中央变成 <span class="math inline">\(2.4\)</span>。</p>
+<hr />
+<h2 id="t_c-的修订">§6 <span class="math inline">\(T_c\)</span> 的修订</h2>
+<p><span class="math inline">\(T_c\)</span> 用 Zb072 命题 11.5 式 (11.4) 的 Allen–Dynes 与 Zd022 的全谱求解器（<span class="math inline">\(\omega_{\log}=922\ \mathrm K\)</span> 是 slab 的值；<span class="math inline">\(1200\ \mathrm K\)</span> 是键伸缩模的值）：</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(N_B\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\lambda\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(T_c^{\rm full}\)</span>（<span class="math inline">\(922\ \mathrm K\)</span>）</th>
+<th style="text-align: right;"><span class="math inline">\(T_c^{\rm full}\)</span>（<span class="math inline">\(1200\ \mathrm K\)</span>）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(1.41\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.14\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(68\)</span>–<span class="math inline">\(78\)</span></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(2.50\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.02\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(137\)</span>–<span class="math inline">\(148\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(179\)</span>–<span class="math inline">\(192\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(3.13\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.53\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{167}\)</span>–<span class="math inline">\(\mathbf{178}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{217}\)</span>–<span class="math inline">\(\mathbf{231}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(3.74\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.02\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(191\)</span>–<span class="math inline">\(203\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(249\)</span>–<span class="math inline">\(264\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(4.66\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.76\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(223\)</span>–<span class="math inline">\(236\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(290\)</span>–<span class="math inline">\(307\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（区间是 <span class="math inline">\(\mu^*=0.15\)</span>–<span class="math inline">\(0.20\)</span> 的两端。）</p>
+<p><strong>读法（三条）</strong>：</p>
+<ol type="1">
+<li><strong>中央值</strong>：<span class="math inline">\(N_B=3.13\)</span>（<span class="math inline">\(W_d=7\)</span> 的口径）给 <span class="math inline">\(T_c=167\)</span>–<span class="math inline">\(178\ \mathrm K\)</span>（<span class="math inline">\(\omega=922\ \mathrm K\)</span>）、<span class="math inline">\(217\)</span>–<span class="math inline">\(231\ \mathrm K\)</span>（<span class="math inline">\(1200\ \mathrm K\)</span>）。<span class="math inline">\(W_d=9.1\)</span> 的锚口径（Zd034）给 <span class="math inline">\(N_B=2.35\)</span>、<span class="math inline">\(T_c=131\)</span>–<span class="math inline">\(140\ \mathrm K\)</span>，见 §5 的口径说明。</li>
+<li><strong>液氮要 <span class="math inline">\(N_B\gtrsim1.5\)</span></strong>：<span class="math inline">\(N_B=1.41\)</span> 给 <span class="math inline">\(68\)</span>–<span class="math inline">\(78\ \mathrm K\)</span>（<span class="math inline">\(\mu^*\)</span> 的两端正好跨过 <span class="math inline">\(77\ \mathrm K\)</span>）；各向同性的下参考 <span class="math inline">\(N_B=1.22\)</span> 给 <span class="math inline">\(53\)</span>–<span class="math inline">\(61\ \mathrm K\)</span>——超导，但不过液氮。中央值 <span class="math inline">\(3.13\)</span> 安全过线。</li>
+<li><strong><span class="math inline">\(300\ \mathrm K\)</span> 要两个条件</strong>：<span class="math inline">\(N_B\ge4.6\)</span>（<span class="math inline">\(\Gamma\lesssim10\ \mathrm{meV}\)</span>）<strong>且</strong> <span class="math inline">\(\omega_{\log}=1200\ \mathrm K\)</span>。中央值只给 <span class="math inline">\(231\ \mathrm K\)</span>。</li>
+</ol>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(W_d=7\ \mathrm{eV}\)</span> 是输入（C）</strong>：<span class="math inline">\(N_B\propto1/W_d\)</span>；<span class="math inline">\(W_d\)</span> 取 <span class="math inline">\(6\)</span>／<span class="math inline">\(8\ \mathrm{eV}\)</span> 给 <span class="math inline">\(N_B\)</span> 的 <span class="math inline">\(+17\%\)</span>／<span class="math inline">\(-12\%\)</span>。</li>
+<li><strong><span class="math inline">\(n_d=5\)</span> 是计数（C）</strong>：名义 <span class="math inline">\(d^5\)</span>；<span class="math inline">\(s\)</span>-<span class="math inline">\(d\)</span> 转移的 <span class="math inline">\(\pm0.4\)</span> 在 <span class="math inline">\(\Gamma=50\ \mathrm{meV}\)</span> 时给 <span class="math inline">\(-17\%\)</span>／<span class="math inline">\(-14\%\)</span>。</li>
+<li><strong>形状模型是 I</strong>：SK canonical 比值只定形状；<span class="math inline">\(s\)</span>-<span class="math inline">\(d\)</span> 杂化没有进模型——它会把 <span class="math inline">\(d\)</span> 峰抹宽，等价于加上一段 <span class="math inline">\(\Gamma\)</span>。</li>
+<li><strong>展宽是 I</strong>：<span class="math inline">\(\Gamma=25\)</span>–<span class="math inline">\(50\ \mathrm{meV}\)</span> 是金属的典型值；薄膜／界面的实际展宽要实测（光电子谱的峰宽）。</li>
+<li><strong>对称带是模型的性质</strong>：<span class="math inline">\(E_F\)</span> 落在峰上是 <span class="math inline">\(n_d=5\)</span> 加对称带的后果；真实 bcc <span class="math inline">\(d\)</span> 带不对称，峰位与 <span class="math inline">\(E_F\)</span> 有偏移——这会单调降低 <span class="math inline">\(\kappa\)</span>。</li>
+<li><strong><span class="math inline">\(\lambda\)</span> 的比例系数</strong>：<span class="math inline">\(\lambda=0.8076\,N_B\)</span> 用 C–Mo slab 的 <span class="math inline">\(\lambda/{\rm 胞}\)</span>；它与 <span class="math inline">\(D_I\)</span>、<span class="math inline">\(\kappa\)</span> 的关联已含在 <span class="math inline">\(0.8076\)</span> 里。</li>
+</ol>
+<hr />
+<h2 id="复跑">复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero261117</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/mo_nb.py     <span class="co"># 约 8 分钟（四张网格 + 展宽 + 填充 + Tc）</span></span></code></pre></div>
+<p><strong>核对数</strong>：<span class="math inline">\(\kappa\)</span>（各向同性）<span class="math inline">\(=1.712\)</span>／<span class="math inline">\(1.969\)</span>；<span class="math inline">\(\kappa\)</span>（SK，<span class="math inline">\(64^3\)</span>）<span class="math inline">\(=6.52\)</span>；<span class="math inline">\(N_B(\Gamma=25/50/100)=3.74/3.13/2.61\)</span>；<span class="math inline">\(N_B({\rm Mo})\)</span> 中央 <span class="math inline">\(3.13\)</span>；<span class="math inline">\(T_c=167\)</span>–<span class="math inline">\(178\ \mathrm K\)</span>（<span class="math inline">\(922\ \mathrm K\)</span>）、<span class="math inline">\(217\)</span>–<span class="math inline">\(231\ \mathrm K\)</span>（<span class="math inline">\(1200\ \mathrm K\)</span>）。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">命题 1.1</td>
+<td style="text-align: left;">态密度是同一个谱的密度</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">Zb072 命题 11.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 1.2</td>
+<td style="text-align: left;"><span class="math inline">\(\int N\,d\varepsilon=2l+1\)</span></td>
+<td style="text-align: left;">计数</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 1.3</td>
+<td style="text-align: left;"><span class="math inline">\(N_B=(2l+1)\kappa/W_d\)</span></td>
+<td style="text-align: left;">定理（模型内）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">§2 表</td>
+<td style="text-align: left;"><span class="math inline">\(\kappa\)</span> 的网格依赖</td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;"><code>mo_nb.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">§3 表</td>
+<td style="text-align: left;">展宽定读</td>
+<td style="text-align: left;">数值＋I</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4 表</td>
+<td style="text-align: left;">填充敏感度</td>
+<td style="text-align: left;">数值＋C</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5 表</td>
+<td style="text-align: left;"><span class="math inline">\(N_B\)</span> 的读数与档位</td>
+<td style="text-align: left;">汇总</td>
+<td style="text-align: left;">§2–§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6 表</td>
+<td style="text-align: left;"><span class="math inline">\(T_c\)</span> 的修订</td>
+<td style="text-align: left;">数值（全谱）</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7 边界</td>
+<td style="text-align: left;">六条</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zd033,
+  title  = {Mo 的 $N_B$：形状内生、带宽外生、展宽定读},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zd033},
+  url    = {https://sdoygb.github.io/Zero/Zd033/}
+}</pre></div><div class="nav"><a href="../Zd032/">← Zd032</a><a href="../Zd034/">Zd034 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb089 · 层间交换：潜热是层间通量的能量当量</title>
+<meta name="description" content="层间交换：潜热是层间通量的能量当量">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb089 · 层间交换：潜热是层间通量的能量当量</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb003（层表与闭合）、Zb004（连续性、守恒泛函唯一、整数可达）、Zb045（层间双向映射、闭环同构）、Zb062（有限系统没有真正的相变）、Zb063（有限能级模型的阈值与能隙）、Zb087（三层账）、Zb047（账本熵）、Zb054（均匀即零）、Zb061（有限系统统计力学）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb089_layer_exchange.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb089_layer_exchange.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-07</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>水汽层与干空气层各带一本书，层间交换是两本书之间的一笔转账：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{通量}:\ \Delta Q_A=-\nu,\qquad \Delta Q_W=+\nu,\qquad \Delta(Q_A+Q_W)=0;\\
+&amp;\textbf{当量}:\ \text{往返闭环零增益}\iff \varepsilon_\uparrow=\varepsilon_\downarrow=:\varepsilon;\\
+&amp;\textbf{数}:\ \text{S1 残差}\ 0,\quad \varepsilon_\uparrow\ne\varepsilon_\downarrow\ \text{时闭环净增}\ (\varepsilon_\uparrow-\varepsilon_\downarrow)\nu .
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>附录</strong>：极端事件尾部的三条结果（零模不进配分函数、尾部指数界、定量率的判定）见文末附录。</p>
+<p><strong>五条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>层间通量律（定理 2.1）</strong>：每一层的计数变化是层间净通量的 <span class="math inline">\(\mp\nu\)</span>，总分不变。这是 Zb086 定理 2.2 在”层间边界”上的同一条恒等式。</li>
+<li><strong>当量单值（定理 3.1）</strong>：往返闭环的能量增益恒为零 <span class="math inline">\(\iff\)</span> 两个方向的当量相等。闭环零增益是 Zb045 定理 1.2 的实例。</li>
+<li><strong>潜热的位置（命题 3.2）</strong>：潜热是<strong>层间通量的能量当量</strong> <span class="math inline">\(\varepsilon\)</span>，不是外力、也不是场方程右端的一项；它的<strong>形式</strong>可导出，<strong>数值</strong>是观测量（F）。</li>
+<li><strong>相变不在这里（§4）</strong>：有限系统没有真正的相变（Zb062 定理 2.2），故 <span class="math inline">\(\varepsilon\)</span> 是两层构型能差，随温度光滑变化，不存在奇点。</li>
+<li><strong>统计形式（定理 3.3）</strong>：在细致平衡的稳态上，净能量流为零 <span class="math inline">\(\iff\)</span> 两个方向的当量相等；细致平衡给 <span class="math inline">\(J_+=J_-\)</span>，当量单值给 <span class="math inline">\(\varepsilon_\uparrow=\varepsilon_\downarrow\)</span>，两条各管一件事（S5）。</li>
+</ol>
+<hr />
+<h2 id="两层与层间边">§1 两层与层间边</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">对象</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">记账</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">层 <span class="math inline">\(A\)</span></td>
+<td style="text-align: left;">干空气的计数</td>
+<td style="text-align: left;">自己的舞台与 <span class="math inline">\(B_A\)</span>，内部守恒 <span class="math inline">\(Q_A\)</span>（Zb004 定理 4.2）</td>
+</tr>
+<tr>
+<td style="text-align: left;">层 <span class="math inline">\(W\)</span></td>
+<td style="text-align: left;">水汽的计数</td>
+<td style="text-align: left;">自己的舞台与 <span class="math inline">\(B_W\)</span>，内部守恒 <span class="math inline">\(Q_W\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">层间边 <span class="math inline">\(\partial(A,W)\)</span></td>
+<td style="text-align: left;">蒸发／凝结的通道</td>
+<td style="text-align: left;">每单位转移改变两层的计数各一</td>
+</tr>
+</tbody>
+</table>
+<p>层与层之间没有共同舞台，只有<strong>映射</strong>：Zb045 的双向映射 <span class="math inline">\(\varphi:A\to W\)</span>、<span class="math inline">\(\psi:W\to A\)</span> 描述”同一份东西换了层”。</p>
+<hr />
+<h2 id="层间通量律">§2 层间通量律</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（层间通量律）.</strong> 设层间边上的净流（<span class="math inline">\(A\to W\)</span> 为正）之和为 <span class="math display">\[
+\nu:=\sum_{e\in\partial(A,W)}\sigma_e f_e ,
+\tag{2.1}
+\]</span> 则对任何历史 <span class="math display">\[
+\Delta Q_A=-\nu,\qquad \Delta Q_W=+\nu,\qquad \Delta(Q_A+Q_W)=0 .
+\tag{2.2}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 把全图（两层的并 ＋ 层间边）写成 <span class="math inline">\(B\)</span>。<span class="math inline">\(\mathbf 1_A^{\mathsf T}B\)</span> 在层间边上留下 <span class="math inline">\(\mp1\)</span>、在两层内部边上留下 <span class="math inline">\(0\)</span>（Zb086 定理 2.2 的同一计算）。对 <span class="math inline">\(\mathbf 1_W^{\mathsf T}\)</span> 符号相反，故两者之和在每条列上为零。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值对照</strong>（S1）：两层图（4＋3 格、2 条层间边），300 次随机整数流， <span class="math inline">\(\max\lvert\Delta Q_A+\nu\rvert=\max\lvert\Delta Q_W-\nu\rvert=\max\lvert\Delta(Q_A+Q_W)\rvert=0\)</span>（精确）。</p>
+<hr />
+<h2 id="能量当量">§3 能量当量</h2>
+<p>设 <span class="math inline">\(A\to W\)</span> 每单位携带能量 <span class="math inline">\(\varepsilon_\uparrow\)</span>、<span class="math inline">\(W\to A\)</span> 每单位携带 <span class="math inline">\(\varepsilon_\downarrow\)</span>。</p>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（当量单值）.</strong> 若层间交换对总能量的贡献只经由 <span class="math inline">\(\nu\)</span>，则”对一切历史总能量不变”<span class="math inline">\(\iff\varepsilon_\uparrow=\varepsilon_\downarrow\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 一次净转移给 <span class="math inline">\(\Delta E=\varepsilon_\uparrow\nu\)</span>（<span class="math inline">\(\nu&gt;0\)</span>）或 <span class="math inline">\(\varepsilon_\downarrow\nu\)</span>（<span class="math inline">\(\nu&lt;0\)</span>）。由 Zb004 定理 3.1，<span class="math inline">\(\nu\)</span> 可取任意整数（零和分布之间总有整数流），故 <span class="math inline">\(\Delta E\equiv0\)</span> 对一切 <span class="math inline">\(\nu\)</span> 成立 <span class="math inline">\(\iff\)</span> 两个系数相等。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（潜热的位置）.</strong> 取 <span class="math inline">\(\varepsilon:=\varepsilon_\uparrow=\varepsilon_\downarrow\)</span>，则凝结／蒸发带走的能量是 <span class="math inline">\(\varepsilon\,\nu\)</span>。<span class="math inline">\(\varepsilon\)</span> 的<strong>形式</strong>由定理 3.1 定死（层间通量的当量），<strong>数值</strong>是观测量（F）。</p>
+</blockquote>
+<p><em>证明.</em> 由定理 3.1，<span class="math inline">\(\varepsilon_\uparrow=\varepsilon_\downarrow=\varepsilon\)</span> 时一次净转移给 <span class="math inline">\(\Delta E=\varepsilon\nu\)</span>；把 <span class="math inline">\(\nu\)</span> 按 (2.1) 展开，这笔能量正比于层间净通量本身，而不是场方程右端另加的一项。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>与 Zb045 的接口.</strong> 一次往返 <span class="math inline">\(A\to W\to A\)</span> 是层间的闭环；Zb045 定理 1.2 说严格闭环 <span class="math inline">\(\iff\)</span> 双向映射互逆。 把”能量”读成闭环上的泛函，互逆就要求往返不给能量记两次——这正是 <span class="math inline">\(\varepsilon_\uparrow=\varepsilon_\downarrow\)</span>。</p>
+<p><strong>判据方向（S3）.</strong> 若 <span class="math inline">\(\varepsilon_\uparrow\ne\varepsilon_\downarrow\)</span>，同一个闭环净增 <span class="math inline">\((\varepsilon_\uparrow-\varepsilon_\downarrow)\nu\)</span>： S3 里 <span class="math inline">\((2.0,1.5)\)</span> 在 <span class="math inline">\(\nu=1,3,7\)</span> 上分别净增 <span class="math inline">\(0.5,1.5,3.5\)</span>；S4 给 <span class="math inline">\(\nu=1..5\)</span> 的线性表 <span class="math inline">\(0.5,1.0,\dots,2.5\)</span>。</p>
+<blockquote>
+<p id="thm-3-3"><strong>定理 3.3（细致平衡稳态上的当量单值）.</strong> 设层间转移是图上的 Markov 流，稳态 <span class="math inline">\(\pi\)</span> 满足细致平衡 <span class="math inline">\(\pi_i k_{ij}=\pi_j k_{ji}\)</span>，且正反向总流量 <span class="math inline">\(J&gt;0\)</span>。若每次转移的能量代价只由方向定（<span class="math inline">\(A\to W\)</span> 收 <span class="math inline">\(\varepsilon_\uparrow\)</span>、<span class="math inline">\(W\to A\)</span> 付 <span class="math inline">\(\varepsilon_\downarrow\)</span>），则稳态净能量流为零 <span class="math inline">\(\iff\varepsilon_\uparrow=\varepsilon_\downarrow\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 细致平衡给每条边的正反流量相等，故总的正向流量等于反向流量 <span class="math inline">\(J\)</span>；稳态净能量流为 <span class="math inline">\(\varepsilon_\uparrow J-\varepsilon_\downarrow J=(\varepsilon_\uparrow-\varepsilon_\downarrow)J\)</span>。<span class="math inline">\(J&gt;0\)</span> 时它为零 <span class="math inline">\(\iff\)</span> 两当量相等。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值核验</strong>（三态环，<span class="math inline">\(E=(0,1,-0.4)\)</span>、<span class="math inline">\(\beta=1\)</span>，速率 <span class="math inline">\(k_{ij}=e^{-\beta(E_j-E_i)/2}\)</span>，S5）： - 细致平衡时净环流 <strong>0</strong>； - 把一条边速率乘 2.5、另一条乘 0.6 破坏细致平衡后，净环流 <strong><span class="math inline">\(1.4\times10^{-1}\)</span></strong>。</p>
+<p><strong>读法.</strong> 定理 3.1 的”当量单值”与细致平衡各管一件事：细致平衡给 <span class="math inline">\(J_+=J_-\)</span>（净粒子流为零），净能量流还带因子 <span class="math inline">\((\varepsilon_\uparrow-\varepsilon_\downarrow)\)</span>，故当量单值是独立的一条条件；两条同时成立才是闭系统的稳态账。</p>
+<hr />
+<h2 id="相变在哪里不在本篇">§4 相变在哪里：不在本篇</h2>
+<ol type="1">
+<li><strong>没有奇点</strong>：有限系统没有真正的相变（Zb062 定理 2.2，<span class="math inline">\(Z(\beta)\)</span> 是有限个指数之和）。故”凝结”不是奇点，<span class="math inline">\(\varepsilon\)</span> 随温度光滑变化。</li>
+<li><strong>阈值的类比</strong>：Zb063 的有限能级模型里，阈值存在（命题 2.6）但没有发散；<span class="math inline">\(\varepsilon\)</span> 可以读成两层的构型能差，与 Zb063 的能隙同型。</li>
+<li><strong>本篇不给</strong>：<span class="math inline">\(\varepsilon\)</span> 的数值、它与温度的函数形式、以及”什么时候开始凝结”的判据——这三样都需要另外的输入（C／F）。</li>
+</ol>
+<hr />
+<h2 id="边界">§5 边界</h2>
+<ol type="1">
+<li>定理 2.1 只用到”层间边上的净流”这一件事；多层（<span class="math inline">\(&gt;2\)</span>）时 <span class="math inline">\(\nu\)</span> 换成向量，定理逐分量成立。</li>
+<li>定理 3.1 的”只经由 <span class="math inline">\(\nu\)</span>“是条件：若层间交换还带别的通道（辐射、湍流），<span class="math inline">\(\Delta E\)</span> 会多出与 <span class="math inline">\(\nu\)</span> 无关的项，此时”当量单值”仍必要但不充分。</li>
+<li><span class="math inline">\(\varepsilon\)</span> 的符号与大小是观测量（F）；本篇不猜它。</li>
+<li>把 <span class="math inline">\(\varepsilon\)</span> 与宏观潜热 <span class="math inline">\(L\)</span> 对上，需要质量标度（Zb005 的锚）；本篇不做这个换算。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">层间通量 <span class="math inline">\(\mp\nu\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb086 定理 2.2；S1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.1</td>
+<td style="text-align: left;">当量单值 <span class="math inline">\(\iff\)</span> 零增益</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb004 定理 3.1；S2／S3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.2</td>
+<td style="text-align: left;">潜热＝层间通量的当量</td>
+<td style="text-align: left;">导出（形式）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.3</td>
+<td style="text-align: left;">细致平衡稳态上的当量单值</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3；S5</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb045 接口</td>
+<td style="text-align: left;">闭环互逆 <span class="math inline">\(\Rightarrow\)</span> 不重复计能</td>
+<td style="text-align: left;">同构（非定理）</td>
+<td style="text-align: left;">Zb045 定理 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4</td>
+<td style="text-align: left;">有限系统无奇点</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb062 定理 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\varepsilon\)</span> 数值</td>
+<td style="text-align: left;">观测量</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">§5</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="附录极端事件的尾部">附录：极端事件的尾部</h2>
+<h3 id="摘要-1">摘要</h3>
+<p>本附录判两件事，并把第三件事判为”本库给不出”：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{偏置}:\ \text{零模不进能量}\ \Longrightarrow\ \text{只依赖能量的统计对}\ b\ \text{不敏感};\\
+&amp;\textbf{尾部}:\ \text{有限状态空间}\ \Longrightarrow\ \text{尾部有指数界，不是幂律};\\
+&amp;\textbf{给不出}:\ \text{“事件率}=\text{率}(b)”\ \text{的定量律（本篇判为缺口）}.
+\end{aligned}\;}
+\tag{A.1}
+\]</span></p>
+<p><strong>三条正面结果 ＋ 一条判定</strong>：</p>
+<ol type="1">
+<li><strong>零模不进配分函数（定理 2.1）</strong>：均匀偏置不改变任何只依赖能量的统计量。S1：把场整体平移 <span class="math inline">\(3.7\)</span>，异常量的分布 KS 距离 <span class="math inline">\(5.0\times10^{-6}\)</span>。</li>
+<li><strong>只有非均匀部分能动尾部（推论 2.2）</strong>：同一个场加一个 <span class="math inline">\(\psi\perp\mathbf 1\)</span> 的扰动，KS 距离 <span class="math inline">\(0.151\)</span>——差四个数量级。</li>
+<li><strong>有限系统的尾部有指数界（定理 3.1）</strong>：状态空间有限 <span class="math inline">\(\Rightarrow\)</span> 矩生成函数解析 <span class="math inline">\(\Rightarrow\)</span> 尾部满足 Chernoff 界；幂律尾部要求谱累积（无限维）。S3 的拟合只作弱佐证（<span class="math inline">\(\mathcal R^2_{x^2}&gt;\mathcal R^2_x\)</span>）。</li>
+<li><strong>判定</strong>：本库给不出”极端事件率 <span class="math inline">\(=\)</span> 率<span class="math inline">\((b)\)</span>“的定量律；能给的是”哪些量能动它”的分栏（§4）。</li>
+</ol>
+<hr />
+<h2 id="统计框架">§1 统计框架</h2>
+<p>Zb061 给出有限系统的正则记账：<span class="math inline">\(Z(\beta)=\sum_k e^{-\beta E_k}\)</span>，观测量 <span class="math inline">\(X\)</span> 的分布 <span class="math inline">\(p_k=e^{-\beta E_k}/Z\)</span>。 Zb062 定理 1.2：有限个指数之和 <span class="math inline">\(\Rightarrow\)</span> <span class="math inline">\(Z\)</span> 是整函数、<span class="math inline">\(F=-T\ln Z\)</span> 实解析——<strong>没有奇点</strong>。 本篇的所有结论都在这两句话之上，不引入连续极限。</p>
+<hr />
+<h2 id="零模不进配分函数">§2 零模不进配分函数</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（偏置不进统计）.</strong> 设能量 <span class="math inline">\(E(\varphi)=\varphi^{\mathsf T}L\varphi\)</span>（Zb008 定理 4.1）。则对任意 <span class="math inline">\(c\)</span>，<span class="math inline">\(E(\varphi+c\mathbf 1)=E(\varphi)\)</span>；故任何只依赖 <span class="math inline">\(E\)</span> 的统计量对 <span class="math inline">\(c\)</span> 不变。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(L\mathbf 1=0\)</span>（Zb054 定理 1.2），故 <span class="math inline">\((\varphi+c\mathbf 1)^{\mathsf T}L(\varphi+c\mathbf 1)=\varphi^{\mathsf T}L\varphi+2c\,\mathbf 1^{\mathsf T}L\varphi+c^2\mathbf 1^{\mathsf T}L\mathbf 1=\varphi^{\mathsf T}L\varphi\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值对照</strong>（S1）：<span class="math inline">\(K=12\)</span> 高斯链，<span class="math inline">\(2\times10^5\)</span> 个样本，<span class="math inline">\(X=\max_i\varphi_i-\overline\varphi\)</span>； 把场整体平移 <span class="math inline">\(3.7\)</span> 后重算 <span class="math inline">\(X\)</span>，KS 距离 <span class="math inline">\(5.0\times10^{-6}\)</span>（纯采样误差）。</p>
+<blockquote>
+<p id="cor-2-2"><strong>推论 2.2（只有非均匀部分能动尾部）.</strong> 写场的增量为 <span class="math inline">\(b\mathbf 1+\delta\)</span>（<span class="math inline">\(\delta\perp\mathbf 1\)</span>）。则尾部只随 <span class="math inline">\(\delta\)</span> 变，<span class="math inline">\(b\)</span> 不进。</p>
+</blockquote>
+<p><strong>数值对照</strong>（S2）：加 <span class="math inline">\(\delta=0.8\cos(2\pi j/K)\)</span>（已去均值）后，同一 <span class="math inline">\(X\)</span> 的 KS 距离 <span class="math inline">\(0.151\)</span>。</p>
+<p><strong>读法.</strong> 这一条把”全球均匀变暖 ⟹ 极端事件增多”这种说法<strong>挡在门外</strong>：均匀部分在 Zero 的记账里是零模，能量看不见它。 要事件率变，必须 (i) <span class="math inline">\(\delta\)</span> 变、(ii) 层间当量 <span class="math inline">\(\varepsilon\)</span> 变（Zb089）、或 (iii) 谱本身变（舞台变，Zb006）。</p>
+<hr />
+<h2 id="尾部不是幂律">§3 尾部不是幂律</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（指数界）.</strong> 状态空间有限时，任何可观测量的矩生成函数 <span class="math inline">\(M(t)=\sum_k p_k e^{tX_k}\)</span> 在 <span class="math inline">\(t\)</span> 的一个邻域内解析且有限；故对任意 <span class="math inline">\(t&gt;0\)</span>，<span class="math inline">\(P(X\ge x)\le e^{-tx}M(t)\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 有限和，逐项解析；Chernoff 界逐项成立。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 幂律尾部需要无限维（谱累积到无穷）；Zb047 命题 5.2 的 <span class="math inline">\(H\le\ln L\)</span> 与 Zb062 命题 5.1 的”无热力学极限”都指向同一件事。 S3 只是弱佐证：在 <span class="math inline">\(K=12\)</span> 上，<span class="math inline">\(\log P(X&gt;x)\)</span> 对 <span class="math inline">\(x\)</span> 与 <span class="math inline">\(x^2\)</span> 拟合的 <span class="math inline">\(\mathcal R^2\)</span> 是 <span class="math inline">\(0.994\)</span> 与 <span class="math inline">\(0.997\)</span>——两条都直，分不出形状；能定的是”没有重尾”。 S4 给尺寸效应：<span class="math inline">\(K=6,12,24\)</span> 时 <span class="math inline">\(q_{99}\)</span> 为 <span class="math inline">\(3.21,4.91,7.30\)</span>——尾部尺度随系统大小走，这就是”没有热力学极限”的影子。</p>
+<hr />
+<h2 id="判定本库能给的与给不出的">§4 判定：本库能给的与给不出的</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">问题</th>
+<th style="text-align: left;">本库的答案</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">均匀偏置会改变事件率吗？</td>
+<td style="text-align: left;">不会（定理 2.1）</td>
+<td style="text-align: left;">导出</td>
+</tr>
+<tr>
+<td style="text-align: left;">什么能改事件率？</td>
+<td style="text-align: left;"><span class="math inline">\(\delta\)</span>、<span class="math inline">\(\varepsilon\)</span>、谱（推论 2.2）</td>
+<td style="text-align: left;">导出（分栏）</td>
+</tr>
+<tr>
+<td style="text-align: left;">尾部是幂律吗？</td>
+<td style="text-align: left;">不是（定理 3.1）</td>
+<td style="text-align: left;">导出</td>
+</tr>
+<tr>
+<td style="text-align: left;">事件率 <span class="math inline">\(=\)</span> 率<span class="math inline">\((b)\)</span> 的公式？</td>
+<td style="text-align: left;"><strong>给不出</strong></td>
+<td style="text-align: left;">判定：缺口</td>
+</tr>
+</tbody>
+</table>
+<p><strong>缺口的边界</strong>：要给出定量律，需要 (i) 谱的具体形式（舞台与层，属 I）、(ii) <span class="math inline">\(\delta\)</span> 的统计（属 F）、(iii) 事件阈值（属 C）。 三样都在本库之外，强行给公式就是套外部理论——按本纲领的纪律，不做。</p>
+<hr />
+<h2 id="边界-1">§5 边界</h2>
+<ol type="1">
+<li>定理 2.1 的”只依赖能量”是条件：若观测量含 <span class="math inline">\(\varphi\)</span> 本身（不是 <span class="math inline">\(\varphi_\perp\)</span>），平移当然改变它——本篇的 <span class="math inline">\(X\)</span> 都先减了均值。</li>
+<li>定理 3.1 给的是上界，不是率；真正的率要算 <span class="math inline">\(M(t)\)</span>，那需要谱（§4）。</li>
+<li>S3 的拟合区间只覆盖 <span class="math inline">\(q_{50}\)</span>–<span class="math inline">\(q_{99}\)</span>；更远的尾（<span class="math inline">\(&gt;q_{99.9}\)</span>）在 <span class="math inline">\(2\times10^5\)</span> 样本下不可测。</li>
+<li>ENSO 的偏斜（Zb087 表 4.1）与本篇的”零模不进统计”不矛盾：那是<strong>非均匀</strong>部分的性质，不是均匀偏置。</li>
+</ol>
+<hr />
+<h2 id="自检-1">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">零模不进能量，统计对 <span class="math inline">\(c\)</span> 不变</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb054 定理 1.2；S1</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.2</td>
+<td style="text-align: left;">只有 <span class="math inline">\(\delta\)</span> 能动尾部</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2；S2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.1</td>
+<td style="text-align: left;">有限状态空间给指数界</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3；S3、S4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4 判定</td>
+<td style="text-align: left;">定量率给不出</td>
+<td style="text-align: left;">判定（缺口）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">S3 拟合</td>
+<td style="text-align: left;">只作弱佐证</td>
+<td style="text-align: left;">观测</td>
+<td style="text-align: left;">S3</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="附地热边界项">附：地热边界项</h2>
+<h3 id="地热是边界常数项不是自变量">地热是边界常数项，不是自变量</h3>
+<p>取 IHFC 2024 热流格点（0.5°，Kriging，mW/m²），海洋补 65 mW/m²，面积加权聚合到 12×18， 零均值化后以常数偏移加到日均温度场（不进回归）。判别结果：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">版本</th>
+<th style="text-align: right;">15 项均分</th>
+<th style="text-align: right;">8 项均分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">无偏移</td>
+<td style="text-align: right;"><strong>+0.0279</strong></td>
+<td style="text-align: right;">+0.1864</td>
+</tr>
+<tr>
+<td style="text-align: left;">加地热偏移（0.1 K 幅度）</td>
+<td style="text-align: right;"><strong>+0.0148</strong></td>
+<td style="text-align: right;">+0.1671</td>
+</tr>
+</tbody>
+</table>
+<p>逐项都小幅下降。<strong>判定</strong>：地热在 86 年尺度上是常数，与回归截距不可分离（Zb086 定理 2.2 里 <span class="math inline">\(\Phi_{\mathrm{geo}}\)</span> 与截距共线）； 把它当独立偏移加进去就是重复记账。它只能作<strong>锚</strong>（边界常数项），不能作自变量。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb089,
+  title  = {层间交换：潜热是层间通量的能量当量},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb089},
+  url    = {https://sdoygb.github.io/Zero/Zb089/}
+}</pre></div><div class="nav"><a href="../Zb088/">← Zb088</a><a href="../Zb090/">Zb090 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

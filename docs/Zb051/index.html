@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb051 · 开普勒运动：从 Zero 的长程势到角动量、Binet 方程与 $T^2\propto a^3$</title>
+<meta name="description" content="开普勒运动：从 Zero 的长程势到角动量、Binet 方程与 $T^2\propto a^3$">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb051 · 开普勒运动：从 Zero 的长程势到角动量、Binet 方程与 $T^2\propto a^3$</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb005（色散与锚）、Zb010（连续极限）、Zb012（长程势）、Zb050（观测量分栏）</td></tr><tr><th>登记日期</th><td>2026-10-30</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把”行星绕太阳怎么走”接到 Zero 的长程势上，而不把 <span class="math inline">\(1/r^2\)</span> 当外加的力。推导链只有三步：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{势}:\ L\varphi=-x,\qquad \varphi(r)=-\frac{Q}{4\pi\sigma\,r}+O\!\left(\frac{a^2}{r^3}\right);\\
+&amp;\textbf{力}:\ \mathbf F=-q\nabla\varphi=-\frac{qQ}{4\pi\sigma}\,\frac{\hat{\mathbf r}}{r^2}+O\!\left(\frac{a^2}{r^4}\right);\\
+&amp;\textbf{轨道}:\ \mathbf L\ \text{守恒},\quad \frac{dA}{dt}=\frac{L}{2m},\quad r=\frac{p}{1+e\cos\theta},\quad T^2=\frac{4\pi^2}{\kappa}a^3 .
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p>其中 <span class="math inline">\(\kappa:=Q/(4\pi\sigma)\)</span> 是<strong>Kepler 常数</strong>（格点单位）。</p>
+<p><strong>三条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>长程力（定理 1.2）</strong>：<span class="math inline">\(1/r^2\)</span> 由 Zb012 的三维 Green 函数 <span class="math inline">\(G\sim1/(4\pi\sigma r)\)</span> 与 Zb010 的 <span class="math inline">\(O(a^2)\)</span> 连续极限导出；格点上直接核验（<span class="math inline">\(|F|\,4\pi r^2\to1\)</span>，Hessian 与四极形式相符）。</li>
+<li><strong>Kepler 常数（定理 2.2）</strong>：<span class="math inline">\(\kappa=Q/(4\pi\sigma)\)</span> 由源荷与舞台的键几何给出；物理的 <span class="math inline">\(GM\)</span> 是 <span class="math inline">\(\kappa\)</span> 乘锚。</li>
+<li><strong>轨道（定理 3.2–5.1）</strong>：角动量、面积律、Binet 方程、椭圆解、<span class="math inline">\(T^2\propto a^3\)</span> 都是定理。</li>
+</ol>
+<p><strong>记账</strong>：<span class="math inline">\(1/r^2\)</span> 是<strong>导出</strong>（Zb012＋Zb010）；把源荷 <span class="math inline">\(Q\)</span> 与质量 <span class="math inline">\(M\)</span> 等同（源映射）、把检验荷 <span class="math inline">\(q\)</span> 与惯性质量 <span class="math inline">\(m\)</span> 等同（弱等效原理）是两笔<strong>具名条件（C）</strong>；<span class="math inline">\(e\)</span>、相位与轨道尺度是<strong>初值</strong>（形成历史）；位置坐标是经典点粒子模型（<strong>结构选择 I</strong>）；绝对长度/时间用<strong>锚</strong>（Zb005／Zb050）；有限格距的各向异性是 <span class="math inline">\(O(a^2)\)</span> 修正（舞台的结构选择）。</p>
+<hr />
+<h2 id="从-lvarphi-x-到长程力">§1 从 <span class="math inline">\(L\varphi=-x\)</span> 到长程力</h2>
+<blockquote>
+<p><strong>引用（Zb012 定理 1.2、定理 3.2）.</strong> 在连通舞台上，<span class="math inline">\(L\varphi=-x\)</span> 有解当且仅当 <span class="math inline">\(\sum_vx_v=0\)</span>；解在零和子空间 <span class="math inline">\(H_Q\)</span> 上唯一。三维各向同性舞台上，点源的 Green 函数在 <span class="math inline">\(r\gg a\)</span> 时为 <span class="math display">\[
+G(r)\ \sim\ \frac{1}{4\pi\sigma\,r},\qquad
+\sigma:=\frac13\operatorname{tr}\Bigl(\sum_eK_e\,b_e b_e^{\mathsf T}\Bigr),
+\tag{1.1}
+\]</span> 其中 <span class="math inline">\(b_e\)</span> 是边 <span class="math inline">\(e\)</span> 的位移向量、<span class="math inline">\(K_e\)</span> 是其导纳。</p>
+</blockquote>
+<blockquote>
+<p><strong>设定 1.1（源与检验荷）.</strong> 取一个局域源（总荷 <span class="math inline">\(Q\)</span>）与一个检验荷 <span class="math inline">\(q\)</span>，<span class="math inline">\(q\ll Q\)</span>。零和条件由源外的补偿荷满足；在源附近，补偿荷的势是常数＋均匀项——均匀项是整体加速，在自由下落参考系中为零，不影响相对轨道。以下取格点单位（<span class="math inline">\(a=1\)</span>、<span class="math inline">\(c=1\)</span>），物理值由锚换算。</p>
+</blockquote>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（长程力）.</strong> 在设定 1.1 下，检验荷所受的力为 <span class="math display">\[
+\mathbf F=-q\nabla\varphi=-\frac{qQ}{4\pi\sigma}\,\frac{\hat{\mathbf r}}{r^2}+O\!\left(\frac{a^2}{r^4}\right).
+\tag{1.2}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 源荷 <span class="math inline">\(Q\)</span> 的势是 <span class="math inline">\(\varphi=-QG\)</span>（<span class="math inline">\(L\varphi=-Q\delta\)</span> 的解，零模取零）。由 (1.1)，<span class="math inline">\(G=(4\pi\sigma r)^{-1}\bigl[1+O((a/r)^2)\bigr]\)</span>；求梯度得 <span class="math inline">\(\nabla G=-\hat{\mathbf r}/(4\pi\sigma r^2)\bigl[1+O((a/r)^2)\bigr]\)</span>。故 <span class="math display">\[
+\mathbf F=-q\nabla\varphi=qQ\nabla G=-\frac{qQ}{4\pi\sigma}\frac{\hat{\mathbf r}}{r^2}+O\!\left(\frac{a^2}{r^4}\right).
+\]</span> <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>格点核验（4 条，全 PASS）.</strong> 在 <span class="math inline">\(96^3\)</span> 周期立方格上直接算 <span class="math inline">\(G=L^+\)</span>（零模投影掉），取 <span class="math inline">\(K_e=1\)</span>、<span class="math inline">\(\sigma=1\)</span>：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">检查</th>
+<th style="text-align: left;">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(G(r)=A/r+C\)</span> 拟合</td>
+<td style="text-align: left;"><span class="math inline">\(4\pi A=1.009\)</span>（与 <span class="math inline">\(1\)</span> 差 <span class="math inline">\(0.9\%\)</span>，来自 <span class="math inline">\(O(a^2)\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">力 <span class="math inline">\(|F|\,4\pi r^2\)</span>（<span class="math inline">\(r=6\to16\)</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(1.055\to0.986\)</span>（趋于 <span class="math inline">\(1\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">潮汐 Hessian 与 <span class="math inline">\((3n_in_j-\delta_{ij})/(4\pi r^3)\)</span></td>
+<td style="text-align: left;">相对差 <span class="math inline">\(2.7\%\)</span>（<span class="math inline">\(r=10\)</span>）；迹 <span class="math inline">\(\sim10^{-6}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">各向异性（轴 vs 体对角线）</td>
+<td style="text-align: left;"><span class="math inline">\(|F|4\pi r^2\)</span> 偏离 <span class="math inline">\(1\)</span> 约 <span class="math inline">\(+1.3\%\)</span> 与 <span class="math inline">\(-1.6\%\)</span>（<span class="math inline">\(O(a^2/r^2)\)</span>）</td>
+</tr>
+</tbody>
+</table>
+<p>脚本 <code>_staging/kepler_zero_check.py</code>。<span class="math inline">\(C\)</span> 是零模投影的常数；力与 Hessian 不受它影响。</p>
+<hr />
+<h2 id="kepler-常数与等效原理">§2 Kepler 常数与等效原理</h2>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（Kepler 常数）.</strong> 记 <span class="math display">\[
+\kappa:=\frac{Q}{4\pi\sigma}
+\tag{2.1}
+\]</span> （格点单位）。由定理 1.2，<span class="math inline">\(\mathbf F=-q\kappa\,\hat{\mathbf r}/r^2\)</span>。</p>
+</blockquote>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（加速度与等效原理）.</strong> 检验荷的惯性质量为 <span class="math inline">\(m\)</span>，则 <span class="math display">\[
+\mathbf a=\frac{\mathbf F}{m}=-\frac{q}{m}\,\kappa\,\frac{\hat{\mathbf r}}{r^2}.
+\tag{2.2}
+\]</span> 若 <span class="math inline">\(q/m\)</span> 是与荷无关的常数（弱等效原理），取 <span class="math inline">\(q=m\)</span> 得 <span class="math inline">\(\mathbf a=-\kappa\,\hat{\mathbf r}/r^2\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 牛顿第二定律；<span class="math inline">\(q/m\)</span> 的普适性是额外前提。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>记账（两笔输入分开）.</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\kappa=Q/(4\pi\sigma)\)</span></td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">源荷与舞台的键几何（Zb012 定理 3.2）</td>
+</tr>
+<tr>
+<td style="text-align: left;">源荷 <span class="math inline">\(Q\)</span> ↔︎ 质量 <span class="math inline">\(M\)</span></td>
+<td style="text-align: left;"><strong>具名条件（C）</strong></td>
+<td style="text-align: left;">源映射；Zb017 §2 的源账</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(q/m\)</span> 普适</td>
+<td style="text-align: left;"><strong>具名条件（C）</strong></td>
+<td style="text-align: left;">弱等效原理</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(GM\)</span> 的数值</td>
+<td style="text-align: left;"><strong>锚</strong></td>
+<td style="text-align: left;"><span class="math inline">\(\kappa\)</span> 乘锚换算；绝对量与无量纲比的分栏见 Zb050</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 这一步把”<span class="math inline">\(1/r^2\)</span> 是输入的力”换成了”<span class="math inline">\(1/r^2\)</span> 是长程势的梯度”：真正的输入只剩”荷与质量等同”和”等效原理”两笔。给定它们，物理的 <span class="math inline">\(GM=\kappa\times\)</span>（锚换算）；无量纲的 <span class="math inline">\(T^2/a^3\)</span> 是内部内容。</p>
+<hr />
+<h2 id="角动量与面积律">§3 角动量与面积律</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（角动量守恒）.</strong> 在连续极限下（忽略 <span class="math inline">\(O(a^2)\)</span> 各向异性），中心力 (1.2) 使 <span class="math display">\[
+\mathbf L:=m\,\mathbf r\times\dot{\mathbf r}
+\tag{3.1}
+\]</span> 守恒；<span class="math inline">\(\mathbf L\ne0\)</span> 时运动在过源、法向为 <span class="math inline">\(\mathbf L\)</span> 的平面内。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\dot{\mathbf L}=m\,\mathbf r\times\ddot{\mathbf r}=\mathbf r\times\mathbf F\)</span>；<span class="math inline">\(\mathbf F\parallel\mathbf r\)</span> 故 <span class="math inline">\(\dot{\mathbf L}=0\)</span>。平面性：<span class="math inline">\(\mathbf r\cdot\mathbf L=0\)</span> 恒成立。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（开普勒第二定律）.</strong> 在轨道平面内， <span class="math display">\[
+\frac{dA}{dt}=\frac{L}{2m}=\text{const}.
+\tag{3.2}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 面积元 <span class="math inline">\(dA=\frac12r^2d\theta\)</span>；<span class="math inline">\(L=mr^2\dot\theta\)</span>，故 <span class="math inline">\(dA/dt=L/(2m)\)</span>，由定理 3.1 恒定。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这两条只用到”力是中心的”，与 <span class="math inline">\(1/r^2\)</span> 的具体指数无关；指数要到 Binet 方程才进入。</p>
+<hr />
+<h2 id="binet-方程与椭圆">§4 Binet 方程与椭圆</h2>
+<blockquote>
+<p id="def-4-1"><strong>定义 4.1（Binet 变量）.</strong> 令 <span class="math inline">\(u:=1/r\)</span>，把 <span class="math inline">\(r\)</span> 看成 <span class="math inline">\(\theta\)</span> 的函数。</p>
+</blockquote>
+<blockquote>
+<p id="thm-4-2"><strong>定理 4.2（Binet 方程）.</strong> 对中心力 <span class="math inline">\(F_r\)</span>： <span class="math display">\[
+\frac{d^2u}{d\theta^2}+u=-\frac{m}{L^2u^2}F_r\!\left(\frac1u\right).
+\tag{4.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 由 <span class="math inline">\(r^2\dot\theta=L/m\)</span> 得 <span class="math inline">\(\dot\theta=(L/m)u^2\)</span>，<span class="math inline">\(\dot r=-(L/m)du/d\theta\)</span>；再求导并算 <span class="math inline">\(a_r=\ddot r-r\dot\theta^2\)</span>，得 <span class="math inline">\(a_r=-\frac{L^2u^2}{m^2}(u&#39;&#39;+u)\)</span>；令 <span class="math inline">\(F_r=ma_r\)</span> 即得。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-4-3"><strong>定理 4.3（椭圆解）.</strong> 取 <span class="math inline">\(F_r=-\kappa m/r^2=-\kappa m u^2\)</span>（由定理 2.2，<span class="math inline">\(q=m\)</span>），则 (4.1) 变为 <span class="math display">\[
+\frac{d^2u}{d\theta^2}+u=\frac{\kappa m^2}{L^2},
+\tag{4.2}
+\]</span> 其通解为 <span class="math display">\[
+u=\frac{\kappa m^2}{L^2}\bigl(1+e\cos\theta\bigr)
+\quad\Longleftrightarrow\quad
+r=\frac{p}{1+e\cos\theta},\qquad p:=\frac{L^2}{\kappa m^2},
+\tag{4.3}
+\]</span> 其中 <span class="math inline">\(e\ge0\)</span> 与相位是积分常数。</p>
+</blockquote>
+<p><em>证明.</em> (4.2) 是常系数线性方程；特解 <span class="math inline">\(u=\kappa m^2/L^2\)</span>，齐次解 <span class="math inline">\(e\cos\theta\)</span>（相位吸收 <span class="math inline">\(\sin\)</span> 支）。直接代入验证：<span class="math inline">\(u&#39;&#39;+u=\frac{\kappa m^2}{L^2}(-e\cos\theta)+\frac{\kappa m^2}{L^2}(1+e\cos\theta)=\frac{\kappa m^2}{L^2}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-4-4"><strong>命题 4.4（轨道类型）.</strong> <span class="math inline">\(e&lt;1\)</span> 椭圆、<span class="math inline">\(e=1\)</span> 抛物线、<span class="math inline">\(e&gt;1\)</span> 双曲线。</p>
+</blockquote>
+<p><em>证明.</em> 标准极坐标圆锥曲线：<span class="math inline">\(e&lt;1\)</span> 分母恒正、<span class="math inline">\(r\)</span> 有界闭合；<span class="math inline">\(e=1\)</span> 在 <span class="math inline">\(\theta=\pi\)</span> 发散；<span class="math inline">\(e&gt;1\)</span> 有一段 <span class="math inline">\(r&lt;0\)</span>，物理分支是双曲线的一支。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="周期与-kepler-常数">§5 周期与 Kepler 常数</h2>
+<blockquote>
+<p id="thm-5-1"><strong>定理 5.1（开普勒第三定律）.</strong> 对椭圆轨道（<span class="math inline">\(e&lt;1\)</span>），半长轴 <span class="math inline">\(a=p/(1-e^2)\)</span>，且 <span class="math display">\[
+T^2=\frac{4\pi^2}{\kappa}\,a^3 .
+\tag{5.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(r_{\min}=p/(1+e)\)</span>、<span class="math inline">\(r_{\max}=p/(1-e)\)</span>，故 <span class="math inline">\(2a=r_{\min}+r_{\max}=2p/(1-e^2)\)</span>，即 <span class="math inline">\(a=p/(1-e^2)\)</span>。半短轴 <span class="math inline">\(b=a\sqrt{1-e^2}\)</span>。周期 <span class="math inline">\(T=\pi ab/(L/2m)\)</span>；代入 <span class="math inline">\(L=m\sqrt{\kappa a(1-e^2)}\)</span>（由 <span class="math inline">\(L^2=\kappa m^2p=\kappa m^2a(1-e^2)\)</span>）： <span class="math display">\[
+T=\frac{2\pi m\,a^2\sqrt{1-e^2}}{L}
+=\frac{2\pi a^{3/2}}{\sqrt{\kappa}} .
+\]</span> 平方即得。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-5-2"><strong>推论 5.2（两体推广）.</strong> 对两体圆轨道，把 <span class="math inline">\(m\)</span> 换成约化质量 <span class="math inline">\(\mu\)</span>、把 <span class="math inline">\(\kappa\)</span> 换成 <span class="math inline">\(\kappa_{\rm tot}=(Q_1+Q_2)/(4\pi\sigma)\)</span>，则 <span class="math inline">\(T^2=4\pi^2a^3/\kappa_{\rm tot}\)</span>；检验荷极限 <span class="math inline">\(q\ll Q\)</span> 回到 (5.1)。</p>
+</blockquote>
+<p><em>证明.</em> 两体相对运动的标准约化；电荷相加由力的线性叠加。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (5.1) 的常数只含 <span class="math inline">\(\kappa=Q/(4\pi\sigma)\)</span>：<strong>源荷与舞台几何</strong>。物理的 <span class="math inline">\(T^2/a^3\)</span> 预言在换锚后不变（Zb050 定理 1.2）；绝对 <span class="math inline">\(T\)</span>、<span class="math inline">\(a\)</span> 的数值才依赖锚。</p>
+<hr />
+<h2 id="有限格距的修正">§6 有限格距的修正</h2>
+<p>上面的定理都在 <span class="math inline">\(a\to0\)</span> 的连续极限下。有限格距时，Green 函数 (1.1) 的修正不是各向同性的：</p>
+<blockquote>
+<p id="prop-6-1"><strong>命题 6.1（各向异性修正）.</strong> 立方舞台上， <span class="math display">\[
+G(r)=\frac{1}{4\pi\sigma r}\Bigl[1+c\,\frac{a^2}{r^2}\,K_4(\hat{\mathbf r})+O\!\left(\frac{a^4}{r^4}\right)\Bigr],
+\tag{6.1}
+\]</span> 其中 <span class="math inline">\(K_4\)</span> 是立方调和（<span class="math inline">\(O(3)\)</span> 的四阶不变量），<span class="math inline">\(c\)</span> 是舞台的常数。故力有相对 <span class="math inline">\(O(a^2/r^2)\)</span> 的方向依赖；轨道只在连续极限下严格闭合。</p>
+</blockquote>
+<p><em>证明.</em> 数值核验：在 <span class="math inline">\(96^3\)</span> 立方格上直接算 <span class="math inline">\(G=L^+\)</span>：<span class="math inline">\(|F|4\pi r^2\)</span> 在轴方向偏离 <span class="math inline">\(1\)</span> 约 <span class="math inline">\(+1.3\%\)</span>、体对角线方向约 <span class="math inline">\(-1.6\%\)</span>（<span class="math inline">\(r\approx10\)</span>）；两者都随 <span class="math inline">\(r\)</span> 减小。脚本 <code>_staging/kepler_zero_check.py</code>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这是本篇的 Zero 特有内容：<strong>开普勒定律是连续极限定理</strong>，不是离散舞台上的精确陈述。物理格距 <span class="math inline">\(a\)</span> 由 Zb005 锁定，<span class="math inline">\(a/r\)</span> 对行星极小，故修正不可观测；但它给出一条结构预言——在 <span class="math inline">\(r/a\)</span> 不够大时，轨道会感到立方各向异性。</p>
+<hr />
+<h2 id="记账">§7 记账</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(1/r^2\)</span> 力</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">Zb012 定理 3.2 ＋ Zb010 连续极限；定理 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\kappa=Q/(4\pi\sigma)\)</span></td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">源荷与键几何；定义 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">源荷 <span class="math inline">\(Q\)</span> ↔︎ 质量 <span class="math inline">\(M\)</span></td>
+<td style="text-align: left;"><strong>具名条件（C）</strong></td>
+<td style="text-align: left;">源映射（Zb017 §2）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(q/m\)</span> 普适</td>
+<td style="text-align: left;"><strong>具名条件（C）</strong></td>
+<td style="text-align: left;">弱等效原理</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(e\)</span>、相位</td>
+<td style="text-align: left;"><strong>初值</strong></td>
+<td style="text-align: left;">初始条件</td>
+</tr>
+<tr>
+<td style="text-align: left;">轨道尺度 <span class="math inline">\(a\)</span>（或 <span class="math inline">\(L\)</span>）</td>
+<td style="text-align: left;"><strong>初值</strong></td>
+<td style="text-align: left;">形成历史；本库不给</td>
+</tr>
+<tr>
+<td style="text-align: left;">位置坐标 <span class="math inline">\(\mathbf r(t)\)</span></td>
+<td style="text-align: left;"><strong>结构选择（I）</strong></td>
+<td style="text-align: left;">经典点粒子轨迹；绝对位置用锚</td>
+</tr>
+<tr>
+<td style="text-align: left;">绝对 <span class="math inline">\(a\)</span>、<span class="math inline">\(T\)</span></td>
+<td style="text-align: left;"><strong>锚</strong></td>
+<td style="text-align: left;">Zb005／Zb050</td>
+</tr>
+<tr>
+<td style="text-align: left;">有限格距各向异性</td>
+<td style="text-align: left;"><strong>结构选择（I）</strong></td>
+<td style="text-align: left;">舞台（Zb006）；<span class="math inline">\(O(a^2/r^2)\)</span></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="量纲">§8 量纲</h2>
+<ul>
+<li>本篇取格点单位 <span class="math inline">\(a=1\)</span>、<span class="math inline">\(c=1\)</span>：<span class="math inline">\(r\)</span>、<span class="math inline">\(\sigma\)</span>、<span class="math inline">\(\kappa\)</span> 无量纲；<span class="math inline">\(T\)</span> 是步数。</li>
+<li>物理换算：<span class="math inline">\(GM=\kappa\times\)</span>（锚换算）；<span class="math inline">\(T^2/a^3\)</span> 是无量纲比，换锚不变。</li>
+<li>有限格距修正 <span class="math inline">\(O(a^2/r^2)\)</span> 无量纲。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.2</td>
+<td style="text-align: left;">长程力 <span class="math inline">\(1/r^2\)</span> 与 <span class="math inline">\(\kappa=Q/(4\pi\sigma)\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;">加速度与等效原理</td>
+<td style="text-align: left;">导出（给定 C）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.1／3.2</td>
+<td style="text-align: left;">角动量守恒；面积律</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.2／4.3、命题 4.4</td>
+<td style="text-align: left;">Binet 方程；椭圆解；轨道类型</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 5.1／推论 5.2</td>
+<td style="text-align: left;"><span class="math inline">\(T^2=4\pi^2a^3/\kappa\)</span>；两体推广</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 6.1</td>
+<td style="text-align: left;">有限格距各向异性 <span class="math inline">\(O(a^2/r^2)\)</span></td>
+<td style="text-align: left;">导出（数值）</td>
+<td style="text-align: left;">§6</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb051,
+  title  = {开普勒运动：从 Zero 的长程势到角动量、Binet 方程与 $T^2\propto a^3$},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb051},
+  url    = {https://sdoygb.github.io/Zero/Zb051/}
+}</pre></div><div class="nav"><a href="../Zb050/">← Zb050</a><a href="../Zb052/">Zb052 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

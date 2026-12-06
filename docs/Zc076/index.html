@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc076 · 通道集的唯一峰覆盖：七类通道的并集解释 54.9% 的观测峰</title>
+<meta name="description" content="通道集的唯一峰覆盖：七类通道的并集解释 54.9% 的观测峰">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc076 · 通道集的唯一峰覆盖：七类通道的并集解释 54.9% 的观测峰</h1><h2 id="摘要">摘要</h2>
+<p>Zc036/Zc037/Zc038 给出一次断裂层的键深、桥判据与 Cut/Port 代数。本篇把七类通道并起来，在 1,213 张 CASMI 谱上测<strong>唯一观测峰</strong>覆盖率：1+2-cut <strong>15.6%</strong> → 加 3-cut、重排、5-丢失、互变异构 <strong>39.0%</strong> → 加开环 2-cut <strong>46.9%</strong> → 加 H 重排（±H）<strong>54.9%</strong>（3.5×）；对照，加碎片级多步是 <strong>49.0%</strong>。唯一质量 top-N 6.67 vs 随机 4.25（<strong>1.57×</strong>，六类集），oracle 11.42。剩余高强度未解释 <strong>18.4%</strong>。</p>
+<h2 id="结论">§0 结论</h2>
+<ol type="1">
+<li>唯一峰覆盖 <strong>54.9%</strong>（13.36/24.35 峰/谱；1,213 谱；含 H 重排 ±H）。</li>
+<li>逐级：1+2-cut <strong>15.6%</strong> → 1+2+3-cut + 重排 + 5-丢失 + 互变异构 <strong>39.0%</strong> → 加开环 <strong>46.9%</strong> → 加 H 重排 <strong>54.9%</strong>（3.5×）；对照，加碎片级多步 <strong>49.0%</strong>。</li>
+<li>唯一质量 top-N（六类集，<span class="math inline">\(N\)</span>=观测峰数）<strong>6.67</strong> vs 随机 <strong>4.25</strong>，lift <strong>1.57×</strong>；七类集（含 H 重排 ±H，±H 行补父碎片特征后 AUC 0.815）<strong>5.19</strong> vs <strong>4.05</strong>，lift <strong>1.28×</strong>；H 重排加的是覆盖，不是排序。</li>
+<li>剩余：高强度未解释 <strong>18.4%</strong>（H 重排后）、<strong>15.9%</strong>（加多步后）；同位素 14.4%、低强度 10.3%、中强度约 10.6%。</li>
+</ol>
+<h2 id="构造">§1 构造</h2>
+<h3 id="七类通道">1.1 七类通道</h3>
+<blockquote>
+<p><strong>定则 1.1（通道集，I）.</strong> 七类产物取并：(a) 1/2/3-cut（只桥）；(b) 开环 2-cut（非桥+桥）；(c) H 转移（BDE 最小对）、McLafferty、逆 D-A；(d) 1+2-cut 电荷块的 5 丢失；(e) keto-enol；(f) 1-cut 碎片上的再转移（碎片级多步）；(g) H 重排（MS-FINDER：碎片离子 = 断键 + H 从 α 位移到电荷位，粗粒度为每个候选质量取 m±H）。</p>
+</blockquote>
+<h3 id="覆盖与-top-n">1.2 覆盖与 top-N</h3>
+<blockquote>
+<p><strong>覆盖（C）.</strong> 观测峰（强度 <span class="math inline">\(\ge1\%\)</span>、<span class="math inline">\(m/z\le\)</span> 前体 <span class="math inline">\(+2\)</span>）是否被任一候选在 0.02 Da 内、H 位移 <span class="math inline">\(-2..+2\)</span> 命中；分母是<strong>唯一观测峰</strong>，不是预测行数。</p>
+</blockquote>
+<blockquote>
+<p><strong>top-N.</strong> 候选按<strong>唯一质量</strong>取最大学习分（GBDT 的 OOF 存在性分，GroupKFold 按分子），选 <span class="math inline">\(N\)</span> 个唯一质量，数被覆盖的唯一观测峰。</p>
+</blockquote>
+<h2 id="测量">§2 测量</h2>
+<blockquote>
+<p id="meas-2-1"><strong>测量 2.1（1,213 谱，唯一峰覆盖）</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">通道集</th>
+<th style="text-align: right;">覆盖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1+2-cut</td>
+<td style="text-align: right;">15.6%</td>
+</tr>
+<tr>
+<td style="text-align: left;">1+2+3-cut + 重排 + 5-丢失 + 互变异构</td>
+<td style="text-align: right;">39.0%</td>
+</tr>
+<tr>
+<td style="text-align: left;">+ 开环 2-cut</td>
+<td style="text-align: right;">46.9%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>+ H 重排（±H）</strong></td>
+<td style="text-align: right;"><strong>54.9%</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">（对照）+ 碎片级多步</td>
+<td style="text-align: right;">49.0%</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p id="meas-2-2"><strong>测量 2.2（唯一质量 top-N）</strong>：六类集 top-N 6.67（0.274）vs 随机 4.25（0.175），lift <strong>1.57×</strong>；七类集 top-N 5.19（0.213）vs 随机 4.05（0.166），lift <strong>1.28×</strong>。</p>
+</blockquote>
+<blockquote>
+<p><strong>判定 2.3.</strong> H 重排把通道集覆盖从 46.9% 抬到 <strong>54.9%</strong>（+7.96pp，1.95 峰/谱新增），是 1+2-cut 的 3.5×；覆盖是集合级上限，top-N 在集合内选。</p>
+</blockquote>
+<h2 id="边界">§3 边界</h2>
+<blockquote>
+<p><strong>开放（剩余高强度 18.4% 的通道，背靠 Zc038 命题 4.1 的 Cut/Port 不交换与 Zc036 §8.5 的 H 转移入口）.</strong> 剩余高强度峰是 100–200 Da 的大碎片，<span class="math inline">\(\mathrm{prec}-m\)</span> 中位 188 Da；互补块已在集合内；多步/其他重排未穷尽。</p>
+</blockquote>
+<blockquote>
+<p><strong>范围.</strong> 54.9% 是这一通道集（七类、1,213 谱、唯一峰口径、含 ±H）的覆盖；1.57× 是六类集内的 top-N 排序；H 重排的 top-N 未重跑。</p>
+</blockquote>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc076,
+  title  = {通道集的唯一峰覆盖：七类通道的并集解释 54.9% 的观测峰},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc076},
+  url    = {https://sdoygb.github.io/Zero/Zc076/}
+}</pre></div><div class="nav"><a href="../Zc075/">← Zc075</a><a href="../Zc077/">Zc077 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

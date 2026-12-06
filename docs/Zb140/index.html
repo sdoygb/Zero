@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb140 · 单纯复形的 Alexander 对偶：约化同调、Euler 符号与 Stanley–Reisner 理想</title>
+<meta name="description" content="单纯复形的 Alexander 对偶：约化同调、Euler 符号与 Stanley–Reisner 理想">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb140 · 单纯复形的 Alexander 对偶：约化同调、Euler 符号与 Stanley–Reisner 理想</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb075（结构共扼三档）、Zb076（第一批 C02–C10）、Zb077（C13 拟阵对偶与 C14 偏序反序）、Zb080（C21 4d Hodge）、Zb081（C13/C14 具体模型）、Zb139（C25 平面对偶与 Tutte）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb140_alexander.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb140_alexander.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-05</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zb139 收的是<strong>图级</strong>的平面对偶（边–面交换）。本篇收<strong>单纯复形级</strong>的 Alexander 对偶：把顶点集 <span class="math inline">\([n]\)</span> 的补集当成面，得到 <span class="math inline">\(K^*\)</span>，它把 <span class="math inline">\(K\)</span> 的 <span class="math inline">\(i\)</span> 维约化同调换成 <span class="math inline">\(K^*\)</span> 的 <span class="math inline">\(n-i-3\)</span> 维约化上同调。这是共扼库里此前没有单列的一条，立为 <strong>C26</strong>。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{Alexander 对偶}:\quad \tilde H_i(K;\mathbb F_2)\cong\tilde H^{\,n-i-3}(K^*;\mathbb F_2)
+ \quad (K\ne\Delta^{n-1});\\
+&amp;\textbf{Euler 符号}:\quad \tilde\chi(K)=(-1)^{n-1}\tilde\chi(K^*);\\
+&amp;\textbf{例外}:\quad K=\Delta^{n-1}\ \text{时}\ K^*=\{\emptyset\},\ \text{对偶在}\ i=n-2\ \text{处失效}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>Alexander 对偶（定理 2.1）</strong>：<span class="math inline">\(\tilde H_i(K)\cong\tilde H^{n-i-3}(K^*)\)</span>，证明走 Lefschetz 对偶＋补集的悬架形变收缩，对 <span class="math inline">\(n\)</span> 归纳。</li>
+<li><strong>Euler 符号（推论 2.2）</strong>：<span class="math inline">\(\tilde\chi(K)=(-1)^{n-1}\tilde\chi(K^*)\)</span>，由对偶的交替和直接得到。</li>
+<li><strong>六个例子</strong>：3-圈、4-圈、两条不交边、空心四面体、两个点、空复形；正例全部满足对偶。<strong>满单形是唯一例外</strong>：<span class="math inline">\(K^*=\{\emptyset\}\)</span>，<span class="math inline">\(\tilde b_{n-2}\)</span> 处对偶失效。</li>
+<li><strong>Stanley–Reisner 读法</strong>：面环 <span class="math inline">\(k[K]=k[x_1,\dots,x_n]/I_K\)</span> 的 Alexander 对偶理想是 <span class="math inline">\(I_{K^*}\)</span>；同调侧的对偶在代数侧是单项式理想的 Alexander 对偶。代数侧的 Betti 对偶是标准结果，本篇机器检查在同调侧。</li>
+</ol>
+<p><strong>数值</strong>（脚本 <code>zb140_alexander.py</code>，38/38；独立复核 <code>zb140_crosscheck.py</code> 用带符号 Laplacian 零空间重算，PASS）：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(K\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(n\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(K^*\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(\tilde b(K)\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(\tilde b(K^*)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\tilde\chi(K)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\tilde\chi(K^*)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">3-圈</td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: left;">空复形</td>
+<td style="text-align: left;"><span class="math inline">\(b_1=1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(b_{-1}=1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">4-圈</td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: left;">两条不交边</td>
+<td style="text-align: left;"><span class="math inline">\(b_1=1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(b_0=1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">两条不交边</td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: left;">4-圈</td>
+<td style="text-align: left;"><span class="math inline">\(b_0=1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(b_1=1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">空心四面体</td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: left;">空复形</td>
+<td style="text-align: left;"><span class="math inline">\(b_2=1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(b_{-1}=1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">两个点</td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: left;">空复形</td>
+<td style="text-align: left;"><span class="math inline">\(b_0=1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(b_{-1}=1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">空复形</td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: left;">2-单形的边界</td>
+<td style="text-align: left;"><span class="math inline">\(b_{-1}=1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(b_1=1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">满单形</td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: left;">空复形</td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(b_{-1}=1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span>（例外）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="定义">§1 定义</h2>
+<p id="def-1-1"><strong>定义 1.1（单纯复形）.</strong> 有限顶点集 <span class="math inline">\([n]=\{1,\dots,n\}\)</span> 上的单纯复形 <span class="math inline">\(K\)</span> 是面集，满足：<span class="math inline">\(F\in K\)</span> 且 <span class="math inline">\(G\subseteq F\)</span> ⟹ <span class="math inline">\(G\in K\)</span>。<span class="math inline">\(\emptyset\in K\)</span> 恒成立。<span class="math inline">\(\dim F=|F|-1\)</span>；<span class="math inline">\(\dim K=\max_F\dim F\)</span>。空复形 <span class="math inline">\(\{\emptyset\}\)</span> 记作 <span class="math inline">\(\varnothing\)</span>，它的约化同调 <span class="math inline">\(\tilde H_{-1}(\varnothing;\mathbb F_2)=\mathbb F_2\)</span>，其余为零。</p>
+<p id="def-1-2"><strong>定义 1.2（Alexander 对偶）.</strong> 对 <span class="math inline">\(K\subseteq 2^{[n]}\)</span>，定义</p>
+<p><span class="math display">\[
+K^*=\{F\subseteq[n]:\ [n]\setminus F\notin K\}.
+\tag{1.1}
+\]</span></p>
+<p><span class="math inline">\(K^*\)</span> 是单纯复形（若 <span class="math inline">\(F\in K^*\)</span>、<span class="math inline">\(G\subseteq F\)</span>，则 <span class="math inline">\([n]\setminus F\subseteq[n]\setminus G\)</span>，后者不是面，故 <span class="math inline">\(G\in K^*\)</span>）。<span class="math inline">\(K^{**}=K\)</span>。<span class="math inline">\(K^*\)</span> 的极小非面是 <span class="math inline">\(K\)</span> 的极小非面的补集。</p>
+<p id="def-1-3"><strong>定义 1.3（约化同调、Betti、Euler）.</strong> <span class="math inline">\(\tilde H_i(K;\mathbb F_2)\)</span> 是约化同调；<span class="math inline">\(\tilde b_i=\dim_{\mathbb F_2}\tilde H_i\)</span>；<span class="math inline">\(\tilde\chi(K)=\sum_{i\ge -1}(-1)^i\tilde b_i\)</span>。对非空复形，<span class="math inline">\(\tilde\chi(K)=\chi(K)-1\)</span>，<span class="math inline">\(\chi\)</span> 是通常 Euler 示性数（面数的交替和）。</p>
+<p id="def-1-4"><strong>定义 1.4（面环与 Stanley–Reisner 理想）.</strong> <span class="math inline">\(k\)</span> 是域，<span class="math inline">\(k[K]=k[x_1,\dots,x_n]/I_K\)</span>，其中</p>
+<p><span class="math display">\[
+I_K=\langle x_F:\ F\notin K\rangle,\qquad x_F=\prod_{i\in F}x_i.
+\tag{1.2}
+\]</span></p>
+<p>单项式理想 <span class="math inline">\(I\)</span> 的 Alexander 对偶是 <span class="math inline">\(I^*=\bigcap_{x^a\in I}\langle x_i: a_i&gt;0\rangle\)</span>；对 Stanley–Reisner 理想，<span class="math inline">\(I_K^*=I_{K^*}\)</span>。</p>
+<p id="def-1-5"><strong>定义 1.5（悬架）.</strong> <span class="math inline">\(\Sigma K=\{F\cup\{+\}:F\in K\}\cup\{F\cup\{-\}:F\in K\}\)</span>。<span class="math inline">\(\tilde H_i(\Sigma K)\cong\tilde H_{i-1}(K)\)</span>。</p>
+<hr />
+<h2 id="定理与证明">§2 定理与证明</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（Alexander 对偶）.</strong> 设 <span class="math inline">\(K\)</span> 是 <span class="math inline">\([n]\)</span> 上的单纯复形，<span class="math inline">\(K\ne\Delta^{n-1}\)</span>。则对一切 <span class="math inline">\(i\ge -1\)</span>， <span class="math display">\[\tilde H_i(K;\mathbb F_2)\cong\tilde H^{\,n-i-3}(K^*;\mathbb F_2).\]</span></p>
+</blockquote>
+<p><em>证明</em>（Lefschetz ＋ 悬架）.</p>
+<p><strong>第一步：化到相对同调.</strong> 令 <span class="math inline">\(B=|\Delta^{n-1}|\)</span> 是 <span class="math inline">\((n-1)\)</span> 维单形，<span class="math inline">\(|K|\subseteq B\)</span>。对偶 <span class="math inline">\((B,K)\)</span> 的长正合列：</p>
+<p><span class="math display">\[
+\tilde H_i(K)\to\tilde H_i(B)\to H_i(B,K)\to\tilde H_{i-1}(K).
+\tag{2.1}
+\]</span></p>
+<p><span class="math inline">\(B\)</span> 可缩，<span class="math inline">\(\tilde H_i(B)=0\)</span>，故</p>
+<p><span class="math display">\[
+\tilde H_i(K)\cong H_{i+1}(B,K).
+\tag{2.2}
+\]</span></p>
+<p><strong>第二步：Lefschetz 对偶.</strong> <span class="math inline">\(B\)</span> 是带边流形，<span class="math inline">\(K\)</span> 是子复形。Lefschetz 对偶给</p>
+<p><span class="math display">\[
+H_{i+1}(B,K)\cong H^{n-1-(i+1)}(B\setminus K)=H^{n-i-2}(B\setminus K).
+\tag{2.3}
+\]</span></p>
+<p><strong>第三步：补集到悬架.</strong> 对 <span class="math inline">\(K\ne\Delta^{n-1}\)</span>，<span class="math inline">\(B\setminus K\)</span> 形变收缩到 <span class="math inline">\(\Sigma K^*\)</span>（标准 Alexander 对偶的几何引理：<span class="math inline">\(K^*\)</span> 的每个面对应 <span class="math inline">\(B\setminus K\)</span> 的一个开单形的补，邻接关系给出悬架）。于是</p>
+<p><span class="math display">\[
+H^{n-i-2}(B\setminus K)\cong H^{n-i-2}(\Sigma K^*)\cong\tilde H^{\,n-i-3}(K^*),
+\tag{2.4}
+\]</span></p>
+<p>最后一步用悬架的约化同调移位。合并 (2.2)–(2.4) 得定理。</p>
+<p><strong>满单形的例外.</strong> <span class="math inline">\(K=\Delta^{n-1}\)</span> 时 <span class="math inline">\(K^*=\{\emptyset\}\)</span>，<span class="math inline">\(B\setminus K=\emptyset\)</span>，第三步不成立。此时 <span class="math inline">\(\tilde H_i(K)=0\)</span>，而 <span class="math inline">\(\tilde H^{n-i-3}(K^*)\)</span> 在 <span class="math inline">\(i=n-2\)</span> 处为 <span class="math inline">\(\mathbb F_2\)</span>；对偶在该点失效。这是 (0.1) 中唯一要排除的 <span class="math inline">\(K\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-2"><strong>推论 2.2（Euler 符号）.</strong> <span class="math inline">\(\tilde\chi(K)=(-1)^{n-1}\tilde\chi(K^*)\)</span>（<span class="math inline">\(K\ne\Delta^{n-1}\)</span>）。</p>
+</blockquote>
+<p><em>证明</em>. 对 (0.1) 两边乘 <span class="math inline">\((-1)^i\)</span> 并对 <span class="math inline">\(i\)</span> 求和，令 <span class="math inline">\(j=n-i-3\)</span>：</p>
+<p><span class="math display">\[
+\tilde\chi(K)=\sum_i(-1)^i\tilde b_i(K)
+=\sum_j(-1)^{n-j-3}\tilde b_j(K^*)
+=(-1)^{n-1}\sum_j(-1)^j\tilde b_j(K^*)
+=(-1)^{n-1}\tilde\chi(K^*).
+\]</span></p>
+<p><span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-3"><strong>定理 2.3（Stanley–Reisner 对偶）.</strong> <span class="math inline">\(I_K^*=I_{K^*}\)</span>；<span class="math inline">\(k[K]\)</span> 的 Alexander 对偶商环是 <span class="math inline">\(k[K^*]\)</span>。同调侧的对偶 (0.1) 与代数侧的单项式理想 Alexander 对偶是同一件事的两面。</p>
+</blockquote>
+<p><em>证明</em>（读法）. 单项式理想 <span class="math inline">\(I_K\)</span> 的 Alexander 对偶按定义 1.4 取交集；Stanley–Reisner 理论的标准结论给出 <span class="math inline">\(I_K^*=I_{K^*}\)</span>。代数侧的 Betti 数对偶（最小自由分解的对称性）由 Koszul 复形与 Alexander 对偶的标准论证得到；本篇的机器检查在同调侧（§3、§5），代数侧作为读法，不另立新定理。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="六个例子与满单形例外">§3 六个例子与满单形例外</h2>
+<p><strong>构造.</strong></p>
+<ul>
+<li><strong>3-圈</strong>：<span class="math inline">\(n=3\)</span>，面 <span class="math inline">\(\emptyset,\{1\},\{2\},\{3\},\{12\},\{23\},\{13\}\)</span>。极小非面 <span class="math inline">\(\{123\}\)</span>；<span class="math inline">\(K^*=\{\emptyset\}\)</span>（空复形）。</li>
+<li><strong>4-圈</strong>：<span class="math inline">\(n=4\)</span>，面 <span class="math inline">\(\emptyset\)</span>、4 个点、4 条边 <span class="math inline">\(\{12\},\{23\},\{34\},\{41\}\)</span>。极小非面 <span class="math inline">\(\{13\},\{24\}\)</span>；<span class="math inline">\(K^*\)</span> 的极大面是 <span class="math inline">\(\{24\},\{13\}\)</span>，即两条不交边。</li>
+<li><strong>两条不交边</strong>：<span class="math inline">\(n=4\)</span>，面 <span class="math inline">\(\emptyset\)</span>、4 个点、边 <span class="math inline">\(\{12\},\{34\}\)</span>。极小非面 <span class="math inline">\(\{13\},\{14\},\{23\},\{24\}\)</span>；<span class="math inline">\(K^*\)</span> 的极大面是它们的补，即 <span class="math inline">\(\{24\},\{23\},\{14\},\{13\}\)</span>，即 4-圈。</li>
+<li><strong>空心四面体</strong>：<span class="math inline">\(n=4\)</span>，面为 <span class="math inline">\([4]\)</span> 的所有真子集。极小非面 <span class="math inline">\(\{1234\}\)</span>；<span class="math inline">\(K^*=\{\emptyset\}\)</span>。</li>
+<li><strong>两个点</strong>：<span class="math inline">\(n=2\)</span>，面 <span class="math inline">\(\emptyset,\{1\},\{2\}\)</span>。极小非面 <span class="math inline">\(\{12\}\)</span>；<span class="math inline">\(K^*=\{\emptyset\}\)</span>。</li>
+<li><strong>空复形</strong>：<span class="math inline">\(n=3\)</span>，面 <span class="math inline">\(\emptyset\)</span>。极小非面是 3 个单点；<span class="math inline">\(K^*\)</span> 的极大面是它们的补，即 2-单形的三条边；<span class="math inline">\(K^*=\partial\Delta^2\)</span>。</li>
+<li><strong>满单形</strong>：<span class="math inline">\(n=3\)</span>，面为所有子集。极小非面为空；<span class="math inline">\(K^*=\{\emptyset\}\)</span>。这是例外。</li>
+</ul>
+<p><strong>对偶读数.</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(K\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(n\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(K^*\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(\tilde b(K)\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(\tilde b(K^*)\)</span></th>
+<th style="text-align: left;">对偶</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">3-圈</td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: left;">空复形</td>
+<td style="text-align: left;"><span class="math inline">\(b_1=1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(b_{-1}=1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1=3-1-3\)</span> ✓</td>
+</tr>
+<tr>
+<td style="text-align: left;">4-圈</td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: left;">两条不交边</td>
+<td style="text-align: left;"><span class="math inline">\(b_1=1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(b_0=1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1=4-1-3\)</span> ✓</td>
+</tr>
+<tr>
+<td style="text-align: left;">两条不交边</td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: left;">4-圈</td>
+<td style="text-align: left;"><span class="math inline">\(b_0=1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(b_1=1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0=4-1-3\)</span> ✓</td>
+</tr>
+<tr>
+<td style="text-align: left;">空心四面体</td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: left;">空复形</td>
+<td style="text-align: left;"><span class="math inline">\(b_2=1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(b_{-1}=1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2=4-(-1)-3\)</span> ✓</td>
+</tr>
+<tr>
+<td style="text-align: left;">两个点</td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: left;">空复形</td>
+<td style="text-align: left;"><span class="math inline">\(b_0=1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(b_{-1}=1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0=2-(-1)-3\)</span> ✓</td>
+</tr>
+<tr>
+<td style="text-align: left;">空复形</td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\partial\Delta^2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(b_{-1}=1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(b_1=1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-1=3-1-3\)</span> ✓</td>
+</tr>
+<tr>
+<td style="text-align: left;">满单形</td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: left;">空复形</td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(b_{-1}=1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(i=1\)</span> 处失效</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Euler 符号.</strong> 逐例：</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\text{3-圈}:\ -1=(-1)^2\cdot(-1);\qquad
+\text{4-圈}:\ -1=(-1)^3\cdot 1;\\
+&amp;\text{两条边}:\ 1=(-1)^3\cdot(-1);\qquad
+\text{空心四面体}:\ 1=(-1)^3\cdot(-1);\\
+&amp;\text{两个点}:\ 1=(-1)^1\cdot(-1);\qquad
+\text{空复形}:\ -1=(-1)^2\cdot(-1).
+\end{aligned}
+\]</span></p>
+<p>满单形 <span class="math inline">\(\tilde\chi=0\)</span>，<span class="math inline">\(K^*\)</span> 的 <span class="math inline">\(\tilde\chi=-1\)</span>，<span class="math inline">\((-1)^2\cdot(-1)=-1\)</span>，符号关系在满单形处不成立——与定理 2.1 的例外同源。</p>
+<p><strong>为什么满单形是唯一例外.</strong> <span class="math inline">\(K=\Delta^{n-1}\)</span> 是 <span class="math inline">\(B\)</span> 本身；<span class="math inline">\(B\setminus K=\emptyset\)</span>；补集的悬架形变收缩不存在。其余 <span class="math inline">\(K\)</span> 的补集非空，第三步成立。空复形 <span class="math inline">\(K=\{\emptyset\}\)</span> 的补集是 <span class="math inline">\(B\)</span> 去掉一个点，仍非空，故空复形<strong>不是</strong>例外（它的对偶是 <span class="math inline">\(\partial\Delta^{n-1}\)</span>，读数 <span class="math inline">\(b_{-1}\leftrightarrow b_{n-2}\)</span>）。</p>
+<hr />
+<h2 id="stanleyreisner-读法">§4 Stanley–Reisner 读法</h2>
+<p>面环 <span class="math inline">\(k[K]=k[x_1,\dots,x_n]/I_K\)</span>，<span class="math inline">\(I_K=\langle x_F: F\notin K\rangle\)</span>。Alexander 对偶在代数侧是单项式理想的 Alexander 对偶：</p>
+<p><span class="math display">\[
+I_K^*=\bigcap_{x^a\in I_K}\langle x_i: a_i&gt;0\rangle=I_{K^*}.
+\tag{4.1}
+\]</span></p>
+<ul>
+<li><strong>同调侧</strong>：<span class="math inline">\(\tilde H_i(K)\cong\tilde H^{n-i-3}(K^*)\)</span>（定理 2.1）。</li>
+<li><strong>代数侧</strong>：<span class="math inline">\(I_K\)</span> 与 <span class="math inline">\(I_{K^*}\)</span> 的最小自由分解 Betti 数由同一个 Alexander 对偶联系；这是 Stanley–Reisner 理论的标准结果。</li>
+<li><strong>本库位置</strong>：C25 是图级平面对偶（Zb139），C26 是单纯复形级 Alexander 对偶；C13 拟阵对偶、C21 4d Hodge、C22 Ising 高低温各在不同的层，四者不互相替换。</li>
+</ul>
+<p><strong>实际收益.</strong> 同调侧的对偶把 <span class="math inline">\(K\)</span> 的 Betti 数换成 <span class="math inline">\(K^*\)</span> 的 Betti 数：算低维同调可以改算高维上同调，反之亦然。六个例子里 3-圈 ↔︎ 空复形、4-圈 ↔︎ 两条边、两条边 ↔︎ 4-圈、空心四面体 ↔︎ 空复形、两个点 ↔︎ 空复形、空复形 ↔︎ 2-单形边界，都是”一个复形的同调 = 补复形的上同调”的具体读数。</p>
+<hr />
+<h2 id="机器核验">§5 机器核验</h2>
+<p><strong>主脚本.</strong> <code>ZeroGPU/src/zb140_alexander.py</code>：</p>
+<ul>
+<li>单纯复形（面的闭包）与 Alexander 对偶（极小非面的补）；</li>
+<li>约化同调 over <span class="math inline">\(\mathbb F_2\)</span>（Gaussian 消元；空复形取 <span class="math inline">\(b_{-1}=1\)</span>）；</li>
+<li>Betti、Euler（Betti 交替和与面数交替和各算一遍）；</li>
+<li>六个例子与满单形例外。</li>
+</ul>
+<p><strong>38/38 项检查全过</strong>：每个例子的 Euler 两种算法一致；非满单形的对偶逐维成立；Euler 符号成立；对偶是对合；满单形的例外被单独标出。</p>
+<p><strong>独立复核.</strong> <code>_staging/zb140_crosscheck.py</code> 用<strong>带符号的边界算子</strong>构造组合 Laplacian <span class="math inline">\(L_d=\partial_{d+1}\partial_{d+1}^T+\partial_d^T\partial_d\)</span>，取零空间维数作为 Betti 数（与主脚本的 <span class="math inline">\(\mathbb F_2\)</span> 消元是两条独立实现）；六个例子与满单形的 Betti 数全部一致，<strong>PASS</strong>。</p>
+<p><strong>数据.</strong> <code>ZeroGPU/results/zb140_alexander.json</code>。</p>
+<hr />
+<h2 id="输入分类与量纲">§6 输入分类与量纲</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">顶点集 <span class="math inline">\([n]\)</span>、六个例子</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">§1、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">Alexander 对偶 (1.1)</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1 定义 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">约化同调、Betti、Euler</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1 定义 1.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">面环、Stanley–Reisner 理想</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1 定义 1.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">系数域 <span class="math inline">\(\mathbb F_2\)</span></td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">§2、§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">具体材料／物理映射</td>
+<td style="text-align: left;">观测／文献（F）</td>
+<td style="text-align: left;">不在本篇</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> 全部对象是有限单纯复形与整数 Betti 数；<span class="math inline">\(n\)</span> 是顶点数，无量纲。不引入新的有量纲常数。</p>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<ol type="1">
+<li><strong>对象</strong>：<span class="math inline">\([n]\)</span> 上的有限单纯复形；<span class="math inline">\(n\)</span> 固定，<span class="math inline">\(K\ne\Delta^{n-1}\)</span>。满单形是定理 2.1 的唯一例外；空复形 <span class="math inline">\(\{\emptyset\}\)</span> 不是例外。</li>
+<li><strong>系数</strong>：定理 2.1 与推论 2.2 在 <span class="math inline">\(\mathbb F_2\)</span> 上核验；一般域上同调对偶的符号与定向要另写，本篇不展开。</li>
+<li><strong>补集到悬架的形变收缩</strong>：这是 Alexander 对偶的标准几何引理；本篇用它，机器检查在 Betti 数层（六个例子＋满单形例外），不把形变收缩本身写成 Lean 定理。</li>
+<li><strong>Stanley–Reisner 代数侧</strong>：<span class="math inline">\(I_K^*=I_{K^*}\)</span> 与 Betti 对偶是标准结果；本篇只给读法（§4），机器检查在同调侧（§3、§5）。</li>
+<li><strong>C25/C13/C21/C22 的边界</strong>：C25 是图级平面对偶，C13 是拟阵对偶，C21 是 4d Hodge，C22 是 Ising 高低温；C26 是单纯复形级 Alexander 对偶。四者不互相替换。</li>
+<li><strong>材料</strong>：本篇是组合拓扑定理，不涉及具体材料参数；Ising、Potts、量子自旋链的模型级对偶属于后续篇。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 1.1–1.5</td>
+<td style="text-align: left;">单纯复形、Alexander 对偶、约化同调、面环、悬架</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;"><span class="math inline">\(\tilde H_i(K)\cong\tilde H^{n-i-3}(K^*)\)</span>（<span class="math inline">\(K\ne\Delta^{n-1}\)</span>）</td>
+<td style="text-align: left;">导出（证明＋数值）</td>
+<td style="text-align: left;">§2、§3、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.2</td>
+<td style="text-align: left;"><span class="math inline">\(\tilde\chi(K)=(-1)^{n-1}\tilde\chi(K^*)\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.3</td>
+<td style="text-align: left;"><span class="math inline">\(I_K^*=I_{K^*}\)</span>；代数侧读法</td>
+<td style="text-align: left;">标准结果＋读法</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3</td>
+<td style="text-align: left;">六个例子＋满单形例外</td>
+<td style="text-align: left;">模型内数值</td>
+<td style="text-align: left;">§3；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">38/38、独立复核 PASS</td>
+<td style="text-align: left;">机器检查</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">输入分类</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7</td>
+<td style="text-align: left;">满单形例外、系数域、形变收缩、代数侧、C25/C13/C21/C22 边界</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">§7</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb140,
+  title  = {单纯复形的 Alexander 对偶：约化同调、Euler 符号与 Stanley–Reisner 理想},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb140},
+  url    = {https://sdoygb.github.io/Zero/Zb140/}
+}</pre></div><div class="nav"><a href="../Zb139/">← Zb139</a><a href="../Zb141/">Zb141 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

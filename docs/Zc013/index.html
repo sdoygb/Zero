@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc013 · 经络的层深：界面判据与实测层厚的计算</title>
+<meta name="description" content="经络的层深：界面判据与实测层厚的计算">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc013 · 经络的层深：界面判据与实测层厚的计算</h1><hr />
+<h2 id="结论">§0 结论</h2>
+<ol type="1">
+<li><strong>定理 1（层深选择）</strong>：分层介质里，通道的最优埋深必落在<strong>层界面</strong>上；层内部没有最优深度（层内代价单调）。</li>
+<li><strong>定理 2（界面判据，Zc012 §10）</strong>：界面被选中当且仅当 <span class="math inline">\(w_i&gt;\lambda\max(w_1,w_2)\)</span>，<span class="math inline">\(\lambda=L_i/L_b\)</span>。</li>
+<li><strong>推论 1（层深公式）</strong>：若脂-筋膜界面胜出，则 <span class="math inline">\(d^*=\mathrm{ST}+\mathrm{SAT}+t_f/2\)</span>。</li>
+<li><strong>计算</strong>：12 经 <span class="math inline">\(d^*=4.3\)</span>–<span class="math inline">\(8.9\)</span> mm；按部位：上臂 4.6、前臂 4.5、股 4.8、小腿 4.9、足 4.9、头面 4.7、颈 5.3、腹 7.6、胸 7.8、背 8.9（mm）。</li>
+<li><strong>判据核验</strong>：12/12 通过，<span class="math inline">\(\lambda=0.98\)</span>–<span class="math inline">\(1.11\)</span>，比值 <span class="math inline">\(w_i/(\lambda\max(w_1,w_2))=2.1\)</span>–<span class="math inline">\(2.4\)</span>。</li>
+<li><strong>定理 3（长度—深度）</strong>：更深的界面（肌间隙）只在 <span class="math inline">\(L&gt;L_c=\dfrac{2(C_2-C_1)w_1w_2}{w_2-w_1}\)</span> 时胜出。体素路由给出的 10–33 mm 属于「更深界面」；它是否成立取决于未测的 <span class="math inline">\(w_2\)</span>，本文记为<strong>开放</strong>（背靠定理 3）。</li>
+</ol>
+<hr />
+<h2 id="判据">§1 判据</h2>
+<h3 id="设置">1.1 设置</h3>
+<p>体表点 <span class="math inline">\(s\)</span> 处沿内法向的深度记为 <span class="math inline">\(u\in[0,H(s)]\)</span>；<span class="math inline">\(w(u)&gt;0\)</span> 是层权（电导/通透性读法，Zc012 §11）。通道 <span class="math inline">\(\gamma\)</span> 的代价</p>
+<p><span class="math display">\[
+R(\gamma)=\int_\gamma \frac{ds}{w}.
+\]</span></p>
+<p><span class="math inline">\(\gamma\)</span> 从端口 <span class="math inline">\(A\)</span> 入、<span class="math inline">\(B\)</span> 出，两端在体表；中间可下潜到深度 <span class="math inline">\(u\)</span> 再回来。</p>
+<h3 id="两个引理">1.2 两个引理</h3>
+<blockquote>
+<p id="lem-1"><strong>引理 1（偏移长度）.</strong> 沿内法向偏移 <span class="math inline">\(u\)</span> 的曲线长度 <span class="math display">\[
+L(u)=L_0\bigl(1-\bar\kappa\,u\bigr)+O(u^2),
+\]</span> <span class="math inline">\(\bar\kappa\)</span> 是曲线方向的法曲率沿通道的平均。圆柱（半径 <span class="math inline">\(\mathcal R\)</span>）上精确为 <span class="math inline">\(L_0(1-u/\mathcal R)\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 平行曲线的一阶变分：弧长元 <span class="math inline">\(ds(u)=(1-\kappa_n(s)u)\,ds+O(u^2)\)</span>，积分即得。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="lem-2"><strong>引理 2（入层代价）.</strong> 从体表到深度 <span class="math inline">\(u\)</span> 再回来，穿过层的代价 <span class="math display">\[
+C_{\rm in}(u)=2\int_0^u\frac{du&#39;}{w(u&#39;)}.
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 沿法向穿越，路径元 <span class="math inline">\(du&#39;\)</span>，每层贡献 <span class="math inline">\(du&#39;/w\)</span>；两端各一次。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>端口约定</strong>：端口本身是穿透边界的通道（Zb074 §5.1；Zc011 C1），所以入层代价从皮下层顶起算，不把皮肤的低 <span class="math inline">\(w\)</span> 计进 Bulk 项——否则任何通道都进不来。</p>
+<h3 id="定理-1">1.3 定理 1</h3>
+<blockquote>
+<p id="thm-1"><strong>定理 1（层深选择）.</strong> 若 <span class="math inline">\(w\)</span> 在层 <span class="math inline">\([u_{k-1},u_k]\)</span> 内为常数，则代价 <span class="math display">\[
+R(u)=\frac{L_0(1-\bar\kappa u)}{w_k}+2\int_0^u\frac{du&#39;}{w(u&#39;)}
+\]</span> 在该层内<strong>单调</strong>，斜率 <span class="math inline">\((2-L_0\bar\kappa)/w_k\)</span>；因此层内无极小值，<strong>最优深度在层界面</strong>（层顶或层底，由 <span class="math inline">\(L_0\bar\kappa\)</span> 与 2 的大小决定）。若 <span class="math inline">\(L_0\bar\kappa=2\)</span>，该层内 <span class="math inline">\(R\)</span> 为常数。</p>
+</blockquote>
+<p><em>证明.</em> 在层内 <span class="math inline">\(w\)</span> 常数，<span class="math inline">\(R&#39;(u)=-L_0\bar\kappa/w_k+2/w_k=(2-L_0\bar\kappa)/w_k\)</span>，符号与 <span class="math inline">\(u\)</span> 无关；故 <span class="math inline">\(R\)</span> 单调，最小值在区间端点。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：经络不会「悬在某一层的中部」；它要么贴着界面走，要么跨过去。这正是「行于分肉之间」的几何含义——分肉之间的界面，不是肌腹内部。</p>
+<h3 id="定理-2界面判据">1.4 定理 2（界面判据）</h3>
+<blockquote>
+<p id="thm-2"><strong>定理 2（Zc012 §10，重述）.</strong> 界面路径（长 <span class="math inline">\(L_i\)</span>、权 <span class="math inline">\(w_i\)</span>）与体相路径（长 <span class="math inline">\(L_b\)</span>、权 <span class="math inline">\(w_b=\max(w_1,w_2)\)</span>）比较， <span class="math display">\[
+R_i&lt;R_b\iff \frac{w_i}{w_b}&gt;\frac{L_i}{L_b}=\lambda.
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(R_i=L_i/w_i\)</span>，<span class="math inline">\(R_b=L_b/w_b\)</span>；<span class="math inline">\(L_i/w_i&lt;L_b/w_b\iff w_i/w_b&gt;L_i/L_b\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="推论-1层深公式">1.5 推论 1（层深公式）</h3>
+<blockquote>
+<p id="cor-1"><strong>推论 1.</strong> 若在候选界面中脂-筋膜界面使 <span class="math inline">\(w_i/(\lambda\max(w_1,w_2))\)</span> 最大，则通道深度 <span class="math display">\[
+d^*=\mathrm{ST}+\mathrm{SAT}+\frac{t_f}{2},
+\]</span> 其中 ST 为皮肤厚度、SAT 为皮下脂肪厚度、<span class="math inline">\(t_f\)</span> 为深筋膜厚度（取界面中面，容差 <span class="math inline">\(\pm t_f/2\)</span>）。</p>
+</blockquote>
+<p><em>证明.</em> 由定理 1，深度是界面；由定理 2，界面由比值选出；脂-筋膜界面的几何深度是 ST+SAT，中面加 <span class="math inline">\(t_f/2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="定理-3长度深度">1.6 定理 3（长度—深度）</h3>
+<blockquote>
+<p id="thm-3"><strong>定理 3.</strong> 两个界面：浅界面 <span class="math inline">\(w_1\)</span>、深 <span class="math inline">\(d_1\)</span>；深界面 <span class="math inline">\(w_2&gt;w_1\)</span>、深 <span class="math inline">\(d_2&gt;d_1\)</span>（<span class="math inline">\(\bar\kappa=0\)</span> 近似）。深界面胜出当且仅当 <span class="math display">\[
+L_0&gt;L_c=\frac{2(C_2-C_1)w_1w_2}{w_2-w_1},\qquad C_k=\int_0^{d_k}\frac{du}{w(u)}.
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(R_1=L/w_1+2C_1\)</span>，<span class="math inline">\(R_2=L/w_2+2C_2\)</span>；<span class="math inline">\(R_2&lt;R_1\iff L(1/w_2-1/w_1)&lt;2(C_1-C_2)\)</span>，整理即得。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：短通道停浅界面（入层代价压过权重优势）；只有足够长的通道才「值得」下潜。臂经短、腿经长——这是可检验的方向性预测。</p>
+<hr />
+<h2 id="数据m">§2 数据（M）</h2>
+<p>层厚按部位（表 1）；SAT 的全身均值 3.70 mm 为实测锚（正常体重），部位分配为结构选择（I），面积加权后回到锚值；肥胖锚 16.75 mm @ BMI 29.86 给出 BMI 斜率。</p>
+<p><strong>表 1｜层厚与 <span class="math inline">\(d^*\)</span>（mm）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">部位</th>
+<th style="text-align: right;">ST</th>
+<th style="text-align: right;">SAT</th>
+<th style="text-align: right;"><span class="math inline">\(t_f/2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(d^*\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">上臂</td>
+<td style="text-align: right;">1.24</td>
+<td style="text-align: right;">2.96</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;"><strong>4.60</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">前臂</td>
+<td style="text-align: right;">1.14</td>
+<td style="text-align: right;">2.96</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;"><strong>4.50</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">头面</td>
+<td style="text-align: right;">2.25</td>
+<td style="text-align: right;">2.09</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;"><strong>4.74</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">颈</td>
+<td style="text-align: right;">2.77</td>
+<td style="text-align: right;">2.09</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;"><strong>5.26</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">股</td>
+<td style="text-align: right;">1.31</td>
+<td style="text-align: right;">3.11</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;"><strong>4.82</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">小腿</td>
+<td style="text-align: right;">1.38</td>
+<td style="text-align: right;">3.11</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;"><strong>4.89</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">足</td>
+<td style="text-align: right;">1.38</td>
+<td style="text-align: right;">3.11</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;"><strong>4.89</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">腹</td>
+<td style="text-align: right;">1.69</td>
+<td style="text-align: right;">5.50</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;"><strong>7.59</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">胸</td>
+<td style="text-align: right;">1.94</td>
+<td style="text-align: right;">5.50</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;"><strong>7.84</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">背</td>
+<td style="text-align: right;">2.97</td>
+<td style="text-align: right;">5.50</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;"><strong>8.87</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>表 2｜层权（I，按低频电导排序；界面权重是界面自身的权重）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">皮</th>
+<th style="text-align: right;">脂</th>
+<th style="text-align: right;">肌</th>
+<th style="text-align: right;">骨</th>
+<th style="text-align: right;">皮-脂界面</th>
+<th style="text-align: right;">脂-筋膜界面</th>
+<th style="text-align: right;">筋膜-肌界面</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.0005</td>
+<td style="text-align: right;">0.030</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">0.020</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;"><strong>0.80</strong></td>
+<td style="text-align: right;">0.35</td>
+</tr>
+</tbody>
+</table>
+<p>BMI–SAT（线性，两端锚定 3.70@23.6、16.75@29.86）：<span class="math inline">\(\mathrm{SAT}(B)=3.70+2.085\,(B-23.6)\)</span> mm。</p>
+<hr />
+<h2 id="计算">§3 计算</h2>
+<h3 id="判据核验12-经">3.1 判据核验（12 经）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">经</th>
+<th style="text-align: right;"><span class="math inline">\(d^*\)</span> 均值</th>
+<th style="text-align: right;">范围</th>
+<th style="text-align: right;"><span class="math inline">\(\lambda\)</span></th>
+<th style="text-align: right;">比值</th>
+<th style="text-align: right;">通过率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">LU 肺</td>
+<td style="text-align: right;">4.5</td>
+<td style="text-align: right;">4.4–7.8</td>
+<td style="text-align: right;">0.993</td>
+<td style="text-align: right;">2.31</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td style="text-align: left;">LI 大肠</td>
+<td style="text-align: right;">4.7</td>
+<td style="text-align: right;">4.3–8.9</td>
+<td style="text-align: right;">1.043</td>
+<td style="text-align: right;">2.21</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST 胃</td>
+<td style="text-align: right;">5.8</td>
+<td style="text-align: right;">4.3–7.8</td>
+<td style="text-align: right;">0.988</td>
+<td style="text-align: right;">2.34</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td style="text-align: left;">SP 脾</td>
+<td style="text-align: right;">6.3</td>
+<td style="text-align: right;">4.7–8.9</td>
+<td style="text-align: right;">1.106</td>
+<td style="text-align: right;">2.11</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td style="text-align: left;">HT 心</td>
+<td style="text-align: right;">4.5</td>
+<td style="text-align: right;">4.4–4.5</td>
+<td style="text-align: right;">0.989</td>
+<td style="text-align: right;">2.32</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td style="text-align: left;">SI 小肠</td>
+<td style="text-align: right;">4.8</td>
+<td style="text-align: right;">4.5–5.5</td>
+<td style="text-align: right;">1.012</td>
+<td style="text-align: right;">2.27</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td style="text-align: left;">BL 膀胱</td>
+<td style="text-align: right;">6.2</td>
+<td style="text-align: right;">4.3–8.9</td>
+<td style="text-align: right;">1.078</td>
+<td style="text-align: right;">2.17</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td style="text-align: left;">KI 肾</td>
+<td style="text-align: right;">6.0</td>
+<td style="text-align: right;">4.9–8.9</td>
+<td style="text-align: right;">1.032</td>
+<td style="text-align: right;">2.23</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td style="text-align: left;">PC 心包</td>
+<td style="text-align: right;">4.8</td>
+<td style="text-align: right;">4.4–7.8</td>
+<td style="text-align: right;">0.998</td>
+<td style="text-align: right;">2.31</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td style="text-align: left;">TE 三焦</td>
+<td style="text-align: right;">4.8</td>
+<td style="text-align: right;">4.3–5.5</td>
+<td style="text-align: right;">1.025</td>
+<td style="text-align: right;">2.24</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td style="text-align: left;">GB 胆</td>
+<td style="text-align: right;">5.6</td>
+<td style="text-align: right;">4.3–7.8</td>
+<td style="text-align: right;">0.985</td>
+<td style="text-align: right;">2.39</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td style="text-align: left;">LV 肝</td>
+<td style="text-align: right;">6.1</td>
+<td style="text-align: right;">4.7–8.9</td>
+<td style="text-align: right;">1.065</td>
+<td style="text-align: right;">2.18</td>
+<td style="text-align: right;">100%</td>
+</tr>
+</tbody>
+</table>
+<p>比值 <span class="math inline">\(=w_i/(\lambda\max(w_{\rm fat},w_{\rm muscle}))\)</span>；通过判据为比值 <span class="math inline">\(&gt;1\)</span>。全部通过，余量 2.1–2.4 倍——把 <span class="math inline">\(w_i\)</span> 从 0.80 降到 0.35 才到临界（比值≈1），降到 0.20 以下判据失败。</p>
+<h3 id="bmi-依赖">3.2 BMI 依赖</h3>
+<p><span class="math display">\[
+d^*(B)=\mathrm{ST}+\bigl[3.70+2.085(B-23.6)\bigr]+\frac{t_f}{2}.
+\]</span></p>
+<p><span class="math inline">\(B=30\)</span> 时 SAT≈17.0 mm，腹/背 <span class="math inline">\(d^*\approx 19\)</span>–20 mm；比正常体重深约 2.5 倍。<strong>可检验</strong>：同一位点，肥胖者的经络应在更深（超声可测）。</p>
+<h3 id="图">3.3 图</h3>
+<p><code>data/zc013/zc013_layers.png</code>（按部位分解）、<code>data/zc013/zc013_meridians.png</code>（三算法对照）。<strong>3D 图已按本文定理修正</strong>：<code>data/atlas2/zero_atlas_v20.html</code> 以 <span class="math inline">\(d^*\)</span> 为主几何（12 经与任督带维跷均按体厚限深偏移），体表投影（原 v18）与体素路由（对照）为可选图层。</p>
+<hr />
+<h2 id="与其它算法对照">§4 与其它算法对照</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">算法</th>
+<th style="text-align: right;">12 经均值</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 <span class="math inline">\(d^*\)</span>（本文）</td>
+<td style="text-align: right;">4.5–6.3</td>
+<td style="text-align: left;">层厚 M + 界面判据</td>
+<td style="text-align: left;">判据 12/12 通过</td>
+</tr>
+<tr>
+<td style="text-align: left;">v19 法向优化</td>
+<td style="text-align: right;">4.1–5.3</td>
+<td style="text-align: left;">w(d) 结构定义，候选带 0–8 mm</td>
+<td style="text-align: left;">与定理差 0–2.2 mm（SP/BL/LV 最大）</td>
+</tr>
+<tr>
+<td style="text-align: left;">体素路由（8 mm 网格）</td>
+<td style="text-align: right;">10–33</td>
+<td style="text-align: left;">26 邻域最短路，走廊内</td>
+<td style="text-align: left;"><strong>与定理不一致</strong></td>
+</tr>
+</tbody>
+</table>
+<p>体素路由的深部值（10–33 mm）落在肌腹/肌间隙，不是脂-筋膜界面。按定理 3，深界面要在 <span class="math inline">\(L&gt;L_c\)</span> 时才胜出；以 <span class="math inline">\(d_2=20\)</span> mm、<span class="math inline">\(w_1=0.8\)</span>、<span class="math inline">\(w_2=1.0\)</span>、<span class="math inline">\(C\)</span> 由表 2 从皮下层顶积分，<span class="math inline">\(C_2-C_1\approx4.4\)</span>，<span class="math inline">\(L_c\approx35\)</span> cm。多数经脉长度在此之上，所以「长通道可以下潜」在数量级上成立；但 <span class="math inline">\(w_2\)</span> 未实测，<strong>是否真的下潜不能判定</strong>，记为开放（背靠定理 3）。</p>
+<hr />
+<h2 id="边界">§5 边界</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(w\)</span> 是结构选择（I）</strong>：比值余量 2.1–2.4 倍，<span class="math inline">\(w_i&lt;0.20\)</span> 时判据失败；界面权重没有实测。</li>
+<li><strong>SAT 部位分配是 I</strong>：全身均值 3.70 mm 是实测锚，部位间 1.45/0.78 的比例是选择；不同体型/年龄会变。</li>
+<li><strong>深部界面未定</strong>：肌间隙/血管旁界面的 <span class="math inline">\(w_2\)</span> 与几何深度都没有数据，定理 3 只给判据不给结论。</li>
+<li><strong>部位映射是 I</strong>：通道点→部位按最近骨段/脊柱分箱，交界处可能误分。</li>
+<li><strong>模型是中性成年人</strong>（约 170 cm，体表 13,380 顶点），不是个体化测量；BMI 依赖是线性外推。</li>
+<li><strong>外部数据只作输入（M）</strong>：数值与来源在 <code>data/zc013/layers.json</code>，正文不引外部文献。</li>
+</ol>
+<hr />
+<h2 id="一句话">§6 一句话</h2>
+<p><strong>层深不是估计出来的：定理 1 说深度必在界面，定理 2 说界面由 <span class="math inline">\(w_i&gt;\lambda\max(w_1,w_2)\)</span> 选出，推论给出 <span class="math inline">\(d^*=\mathrm{ST}+\mathrm{SAT}+t_f/2\)</span>；代入实测层厚得到 12 经 4.3–8.9 mm（臂 4.5、腿 4.9、胸腹 7.6–7.8、背 8.9），判据 12/12 通过、余量 2.1–2.4 倍；更深的肌间隙界面要等 <span class="math inline">\(w_2\)</span> 实测才能判定。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc013,
+  title  = {经络的层深：界面判据与实测层厚的计算},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc013},
+  url    = {https://sdoygb.github.io/Zero/Zc013/}
+}</pre></div><div class="nav"><a href="../Zc012/">← Zc012</a><a href="../Zc014/">Zc014 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

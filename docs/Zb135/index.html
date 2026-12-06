@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb135 · 分子型负 U 模型：双 site 与 plaquette 的 FCI 配对、自旋与 BCS Δ/Tc 对照</title>
+<meta name="description" content="分子型负 U 模型：双 site 与 plaquette 的 FCI 配对、自旋与 BCS Δ/Tc 对照">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb135 · 分子型负 U 模型：双 site 与 plaquette 的 FCI 配对、自旋与 BCS Δ/Tc 对照</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb134（负 U 粒子–空穴字典、FCI 分块与 BCS 填充对称）、Zb037（BCS 能隙）、Zb063（有限谱 BCS 阈值）、Zc035（舞台谱到 Tc）、Zc047（FCI 组态图）、Zc048（FCI 分块）、Zc052（稀疏 Lanczos）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb135_mol_negU.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb135_mol_negU.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-05</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zb134 的负 U 字典在<strong>分子型</strong>模型上落地：双 site dimer 与 2×2 plaquette（4-cycle），半满，有效 <span class="math inline">\(U&lt;0\)</span>。FCI 给<strong>精确</strong>配对与自旋；同一舞台的 BCS 给 <span class="math inline">\(\Delta\)</span> 与 <span class="math inline">\(T_c\)</span>；两者对照，给出<strong>分子结超导</strong>的可算入口。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{分块}:\quad [H,P]=0,\quad \dim P_\pm=\tfrac12\dim
+ \quad(\text{dimer }4\to2/2,\ \text{plaquette }36\to18/18);\\
+&amp;\textbf{负 U 字典}:\quad
+\langle\eta_i^\dagger\eta_j\rangle_{-U}=\langle S_i^+S_j^-\rangle_{+U},\quad
+\operatorname{spec}H(-U)=\operatorname{spec}H(U)+\tfrac{UL}{2};\\
+&amp;\textbf{BCS 阈值}:\quad V_c=\frac{2}{\sum_k|\varepsilon_k|^{-1}}
+ \quad(\text{dimer }1,\ \text{plaquette }0\ \text{因零能级});\\
+&amp;\textbf{配对／能隙}:\quad
+\frac{|\langle\eta^\dagger\eta\rangle|}{\Delta}
+=0.209\to0.110\ (\text{dimer}),\quad
+0.436\to0.205\to0.109\ (\text{plaquette});\\
+&amp;\textbf{引线展宽}:\quad T_c(\Gamma)\ \text{随}\ \Gamma\ \text{下降}
+ \quad(\text{dimer }1.958\to1.655,\ \text{plaquette }3.959\to3.543).
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>三条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>分子型 FCI 分块（定理 2.1）</strong>：dimer 与 plaquette 都是二分图、半满，粒子–空穴 <span class="math inline">\(P\)</span> 与 <span class="math inline">\(H\)</span> 对易；dimer 的 4 维分成 <span class="math inline">\(2/2\)</span>，plaquette 的 36 维分成 <span class="math inline">\(18/18\)</span>；基态 <span class="math inline">\(P\)</span> 宇称 <span class="math inline">\(\pm1\)</span>。负 U 与正 U 共用同一套矩阵。</li>
+<li><strong>配对↔︎自旋字典（定理 2.2）</strong>：<span class="math inline">\(U\to-U\)</span> 时谱平移 <span class="math inline">\(UL/2\)</span>，配对与自旋互换；dimer 与 plaquette 的差都 <span class="math inline">\(\le5\times10^{-15}\)</span>。</li>
+<li><strong>FCI 配对 vs BCS Δ/Tc（定理 4.1）</strong>：同一舞台的 BCS 给出 <span class="math inline">\(\Delta\)</span> 与 <span class="math inline">\(T_c\)</span>；FCI 配对随 <span class="math inline">\(|U|\)</span> 增长，但<strong>慢于</strong> BCS 的 <span class="math inline">\(\Delta\)</span>，故 <span class="math inline">\(|\text{pair}|/\Delta\)</span> 随 <span class="math inline">\(|U|\)</span> 下降。dimer 在 <span class="math inline">\(U=-1\)</span> 已过 BCS 阈值（<span class="math inline">\(V_c=1\)</span>）但 FCI 配对仍非零、BCS <span class="math inline">\(\Delta=0\)</span>——有限尺寸的配对关联不依赖平均场能隙。</li>
+</ol>
+<p><strong>实际收益</strong>：对负 U 分子，FCI 的配对是<strong>精确</strong>的入口；BCS 的 <span class="math inline">\(\Delta/T_c\)</span> 是<strong>平均场</strong>标尺；两者之比是<strong>校准因子</strong>；引线展宽 <span class="math inline">\(\Gamma\)</span> 给<strong>分子结</strong>的 <span class="math inline">\(T_c\)</span> 趋势。<strong>边界</strong>：有限尺寸、BCS 平均场、<span class="math inline">\(T_c\)</span> 不是相变、plaquette 的零能级、引线只作展宽；proximity/Andreev 是下一步。</p>
+<hr />
+<h2 id="模型">§1 模型</h2>
+<p><strong>双 site dimer.</strong> 两个格点、一条键；半满 <span class="math inline">\(N=2\)</span>： <span class="math display">\[
+H=-t\sum_\sigma(c_{1\sigma}^\dagger c_{2\sigma}+\text{h.c.})+U\sum_{i=1,2}n_{i\uparrow}n_{i\downarrow}.
+\tag{1.1}
+\]</span> <span class="math inline">\(S_z=0\)</span> 的 FCI 空间 4 维：<span class="math inline">\(|↑↓,0\rangle\)</span>、<span class="math inline">\(|0,↑↓\rangle\)</span>、<span class="math inline">\(|↑,↓\rangle\)</span>、<span class="math inline">\(|↓,↑\rangle\)</span>。</p>
+<p><strong>2×2 plaquette.</strong> 四个格点、四条键成 4-cycle；半满 <span class="math inline">\(N=4\)</span>： <span class="math display">\[
+H=-t\sum_{\langle i,j\rangle,\sigma}(c_{i\sigma}^\dagger c_{j\sigma}+\text{h.c.})+U\sum_{i=1}^{4}n_{i\uparrow}n_{i\downarrow}.
+\tag{1.2}
+\]</span> <span class="math inline">\(S_z=0\)</span> 的 FCI 空间 36 维。紧束缚谱为 <span class="math inline">\(\{-2t,0,0,2t\}\)</span>——两个<strong>零能级</strong>。</p>
+<p><strong>负 U.</strong> 本篇取 <span class="math inline">\(U&lt;0\)</span>（吸引）；<span class="math inline">\(t=1\)</span> 为能量单位。<span class="math inline">\(U=-1,-2,-4\)</span> 扫描；<span class="math inline">\(U=+4\)</span> 作字典对照。</p>
+<p><strong>分子结.</strong> 中心区是上述 dimer/plaquette；引线用<strong>洛伦兹展宽</strong> <span class="math inline">\(\Gamma\)</span> 进入中心能级： <span class="math display">\[
+A(\omega)=\frac1\pi\sum_k\frac{\Gamma/2}{(\omega-\varepsilon_k)^2+(\Gamma/2)^2}.
+\tag{1.3}
+\]</span> 这是<strong>中心区</strong>的展宽模型；真正的 proximity gap 与 Andreev 束缚态是下一步。</p>
+<p><strong>FCI.</strong> 组态基、Slater–Condon 三块与粒子–空穴 <span class="math inline">\(P\)</span> 按 Zc047／Zc048／Zb134；配对 <span class="math display">\[
+\eta_i=(-1)^i c_{i\uparrow}c_{i\downarrow},\qquad
+S_i^+=c_{i\uparrow}^\dagger c_{i\downarrow}.
+\tag{1.4}
+\]</span> FCI 配对与自旋取 <span class="math inline">\(\sum_{i&lt;j}\langle\eta_i^\dagger\eta_j\rangle\)</span>、<span class="math inline">\(\sum_{i&lt;j}\langle S_i^+S_j^-\rangle\)</span>。</p>
+<p><strong>BCS.</strong> 同一紧束缚舞台；有限谱能隙方程 <span class="math display">\[
+1=V\sum_k\frac{1}{2\sqrt{(\varepsilon_k-\mu)^2+\Delta^2}},\qquad
+1=V\sum_k\frac{\tanh(|\varepsilon_k-\mu|/2T_c)}{2|\varepsilon_k-\mu|},
+\tag{1.5}
+\]</span> 半满 <span class="math inline">\(\mu=0\)</span>；<span class="math inline">\(V=|U|\)</span>。阈值（Zb063 定理 2.2） <span class="math display">\[
+V_c=\frac{2}{\sum_k|\varepsilon_k|^{-1}}.
+\tag{1.6}
+\]</span> dimer 的 <span class="math inline">\(\varepsilon=\pm1\)</span>，<span class="math inline">\(V_c=1\)</span>；plaquette 有零能级，<span class="math inline">\(V_c=0\)</span>。</p>
+<hr />
+<h2 id="fci分块字典与配对">§2 FCI：分块、字典与配对</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（dimer/plaquette 的 P 块）.</strong> dimer 与 2×2 plaquette 都是二分图、半满 <span class="math inline">\(N=L\)</span>；粒子–空穴 <span class="math inline">\(P\)</span> 满足 <span class="math inline">\([H(U),P]=0\)</span>，对 <span class="math inline">\(U&gt;0\)</span> 与 <span class="math inline">\(U&lt;0\)</span> 同时成立。FCI 矩阵按 <span class="math inline">\(P=\pm1\)</span> 分成等维两块：dimer <span class="math inline">\(4\to2/2\)</span>，plaquette <span class="math inline">\(36\to18/18\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 由 Zb134 定理 2.1：二分格点、半满、<span class="math inline">\(U\)</span> 项的一次项成常数；dimer 与 4-cycle 都是二分图。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值（脚本 <code>zb135_mol_negU.py</code>）.</strong></p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">模型</th>
+<th style="text-align: right;"><span class="math inline">\(L\)</span></th>
+<th style="text-align: right;">维数</th>
+<th style="text-align: right;"><span class="math inline">\(U=-4\)</span> 的 <span class="math inline">\(E_0\)</span></th>
+<th style="text-align: right;">FCI 配对</th>
+<th style="text-align: right;">FCI 自旋</th>
+<th style="text-align: right;"><span class="math inline">\(P\)</span> 块</th>
+<th style="text-align: right;">基态宇称</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">dimer</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;"><span class="math inline">\(-4.828427\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.426777\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.073223\)</span></td>
+<td style="text-align: right;">2／2</td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">plaquette</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;"><span class="math inline">\(-10.102748\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.856337\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.143663\)</span></td>
+<td style="text-align: right;">18／18</td>
+<td style="text-align: right;"><span class="math inline">\(+1\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\([H,P]\)</span> 最大元 <span class="math inline">\(0\)</span>；dimer/plaquette 的 <span class="math inline">\(P\)</span> 块都等维。</p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（负 U 字典在分子型模型上）.</strong> 对 dimer 与 plaquette，<span class="math inline">\(U\to-U\)</span> 时 <span class="math display">\[
+\operatorname{spec}H(-U)=\operatorname{spec}H(U)+\frac{UL}{2},
+\tag{2.1}
+\]</span> 且 <span class="math display">\[
+\langle\eta_i^\dagger\eta_j\rangle_{-U}=\langle S_i^+S_j^-\rangle_{+U},\qquad
+\langle S_i^+S_j^-\rangle_{-U}=\langle\eta_i^\dagger\eta_j\rangle_{+U}.
+\tag{2.2}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 由 Zb134 定理 3.1 的 SO(4) 字典；dimer/plaquette 都是二分图、半满。L=2/4 的全谱与关联在 §5 逐项核验。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值（<span class="math inline">\(U=\pm4\)</span>）.</strong> dimer：<span class="math inline">\(U=+4\)</span> 的配对 <span class="math inline">\(-0.073223\)</span>、自旋 <span class="math inline">\(-0.426777\)</span>；<span class="math inline">\(U=-4\)</span> 的配对 <span class="math inline">\(-0.426777\)</span>、自旋 <span class="math inline">\(-0.073223\)</span>——互换差 <span class="math inline">\(\le5\times10^{-16}\)</span>。plaquette：<span class="math inline">\(U=+4\)</span> 的配对 <span class="math inline">\(-0.143663\)</span>、自旋 <span class="math inline">\(-0.856337\)</span>；<span class="math inline">\(U=-4\)</span> 的配对 <span class="math inline">\(-0.856337\)</span>、自旋 <span class="math inline">\(-0.143663\)</span>——互换差 <span class="math inline">\(\le2\times10^{-15}\)</span>。谱平移：dimer <span class="math inline">\(4/2=4\)</span>，plaquette <span class="math inline">\(4/2=8\)</span>；最大偏差 <span class="math inline">\(\le5.3\times10^{-15}\)</span>。</p>
+<p><strong>读法（分块的实际大小）.</strong> dimer 的 4 维降到 2 维；plaquette 的 36 维降到 18 维。负 U 分子与正 U 分子共用同一套 FCI 矩阵；吸引侧的<strong>配对</strong>就是排斥侧的<strong>自旋</strong>，谱只差常数。对分子型模型，这是<strong>精确</strong>的，不是平均场。</p>
+<p><strong>配对随 <span class="math inline">\(|U|\)</span> 的趋势.</strong> dimer：<span class="math inline">\(|U|=1,2,4\)</span> 的 <span class="math inline">\(|\text{pair}|=0.310634,0.361803,0.426777\)</span>；plaquette：<span class="math inline">\(0.711006,0.773459,0.856337\)</span>。配对随 <span class="math inline">\(|U|\)</span> 增长、但增速变缓；自旋同时下降（dimer <span class="math inline">\(0.189366\to0.073223\)</span>；plaquette <span class="math inline">\(0.288994\to0.143663\)</span>）。</p>
+<hr />
+<h2 id="bcs同一舞台的-δ-与-tc">§3 BCS：同一舞台的 Δ 与 Tc</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（有限谱 BCS 的阈值与 Δ/Tc）.</strong> 方程 (1.5) 在 <span class="math inline">\(\Delta&gt;0\)</span> 有解当且仅当 <span class="math inline">\(V&gt;V_c\)</span>；<span class="math inline">\(V_c\)</span> 由 (1.6) 给。<span class="math inline">\(T_c\)</span> 是线性化方程的正根；<span class="math inline">\(\Delta(T=0)\)</span> 是能隙方程的正根。</p>
+</blockquote>
+<p><em>证明.</em> 见 Zb063 定理 2.2：<span class="math inline">\(F(\Delta)=V\sum_k1/(2\sqrt{\varepsilon_k^2+\Delta^2})\)</span> 连续、严格递减，<span class="math inline">\(F(0)=V/V_c\)</span>，<span class="math inline">\(F(\infty)=0\)</span>；<span class="math inline">\(V&gt;V_c\)</span> 时介值定理给唯一正解；<span class="math inline">\(T_c\)</span> 同理由线性化方程给。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值（<span class="math inline">\(t=1\)</span>，半满 <span class="math inline">\(\mu=0\)</span>，<span class="math inline">\(V=|U|\)</span>）.</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">模型</th>
+<th style="text-align: right;"><span class="math inline">\(U\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(V_c\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\Delta\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(T_c\)</span></th>
+<th style="text-align: right;">FCI 配对</th>
+<th style="text-align: right;"><span class="math inline">\(|\text{pair}|/\Delta\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">dimer</td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.310634\)</span></td>
+<td style="text-align: right;">—（阈值）</td>
+</tr>
+<tr>
+<td style="text-align: left;">dimer</td>
+<td style="text-align: right;"><span class="math inline">\(-2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.732051\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.910239\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.361803\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.208887\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">dimer</td>
+<td style="text-align: right;"><span class="math inline">\(-4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.872983\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.957615\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.426777\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.110193\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">plaquette</td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.632293\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.851541\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.711006\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.435588\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">plaquette</td>
+<td style="text-align: right;"><span class="math inline">\(-2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.766407\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.918287\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.773459\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.205357\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">plaquette</td>
+<td style="text-align: right;"><span class="math inline">\(-4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7.876982\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.958514\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.856337\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.108714\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（三个数各是什么）.</strong></p>
+<ul>
+<li><strong>阈值</strong>：dimer 的 <span class="math inline">\(V_c=1\)</span>；<span class="math inline">\(U=-1\)</span> 正好在阈值，BCS <span class="math inline">\(\Delta=0\)</span>、<span class="math inline">\(T_c=0\)</span>；但 FCI 配对 <span class="math inline">\(-0.3106\)</span> 仍非零——有限尺寸的<strong>配对关联</strong>不依赖平均场能隙。</li>
+<li><strong>零能级</strong>：plaquette 的紧束缚谱有 <span class="math inline">\(\varepsilon=0\)</span> 两个态，<span class="math inline">\(V_c=0\)</span>；任何 <span class="math inline">\(V&gt;0\)</span> 都给 <span class="math inline">\(\Delta&gt;0\)</span>，<span class="math inline">\(T_c\)</span> 也高（<span class="math inline">\(U=-4\)</span> 时 <span class="math inline">\(3.959\)</span>）。这是 4-cycle 的<strong>模型特征</strong>，不是材料预言。</li>
+<li><strong><span class="math inline">\(\Delta\)</span> 与 <span class="math inline">\(T_c\)</span> 的比值</strong>：dimer/plaquette 的 <span class="math inline">\(2\Delta/T_c\)</span> 约 <span class="math inline">\(3.8\)</span>–<span class="math inline">\(4.0\)</span>，接近 BCS 的 <span class="math inline">\(3.53\)</span>；有限谱的修正把比值抬高。</li>
+</ul>
+<p><strong>引线展宽 <span class="math inline">\(\Gamma\)</span>.</strong> 用 (1.3) 的 Lorentz 展宽，BCS 的 <span class="math inline">\(T_c\)</span> 随 <span class="math inline">\(\Gamma\)</span> 下降：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">模型</th>
+<th style="text-align: right;"><span class="math inline">\(\Gamma=0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0.5\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1.0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(2.0\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">dimer</td>
+<td style="text-align: right;"><span class="math inline">\(1.958\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.881\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.804\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.655\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">plaquette</td>
+<td style="text-align: right;"><span class="math inline">\(3.959\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.854\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.749\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.543\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>展宽把中心能级的尖锐结构抹平，<span class="math inline">\(T_c\)</span> 下降；这是<strong>分子结环境</strong>的一阶趋势，不是 proximity 计算。</p>
+<hr />
+<h2 id="fci-配对-vs-bcs-δtc对照与入口">§4 FCI 配对 vs BCS Δ/Tc：对照与入口</h2>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（分子型模型的配对／能隙比）.</strong> 对 dimer 与 plaquette，FCI 配对的绝对值随 <span class="math inline">\(|U|\)</span> 增长，但慢于 BCS 的 <span class="math inline">\(\Delta\)</span>；故 <span class="math display">\[
+\frac{|\langle\eta^\dagger\eta\rangle|}{\Delta}
+\ \text{随}\ |U|\ \text{下降}.
+\tag{4.1}
+\]</span> dimer：<span class="math inline">\(0.2089\to0.1102\)</span>（<span class="math inline">\(|U|=2\to4\)</span>）；plaquette：<span class="math inline">\(0.4356\to0.2054\to0.1087\)</span>（<span class="math inline">\(|U|=1,2,4\)</span>）。</p>
+</blockquote>
+<p><em>证明.</em> 由 §2／§3 的表逐项读出；FCI 是精确对角化，BCS 是平均场；两者的归一化不同（配对是关联，<span class="math inline">\(\Delta\)</span> 是能隙），比值是<strong>校准因子</strong>，不是等式。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（校准因子）.</strong> 平均场的 <span class="math inline">\(\Delta\)</span> 随 <span class="math inline">\(|U|\)</span> 近似线性增长（dimer <span class="math inline">\(1.732\to3.873\)</span>；plaquette <span class="math inline">\(1.632\to7.877\)</span>），而 FCI 配对增长变缓（dimer <span class="math inline">\(0.362\to0.427\)</span>；plaquette <span class="math inline">\(0.711\to0.856\)</span>）。故在强耦合端，BCS 的 <span class="math inline">\(\Delta\)</span> <strong>高估</strong>了精确配对；<span class="math inline">\(|\text{pair}|/\Delta\)</span> 从 <span class="math inline">\(0.2\)</span>–<span class="math inline">\(0.4\)</span> 降到 <span class="math inline">\(0.1\)</span> 量级。对分子结设计，这个比值是<strong>把 FCI 的精确配对换算成 BCS 标尺</strong>的因子；它依赖 <span class="math inline">\(|U|\)</span> 与模型，不是普适常数。</p>
+<p><strong>有限尺寸效应（dimer 的 <span class="math inline">\(U=-1\)</span>）.</strong> BCS 在阈值给 <span class="math inline">\(\Delta=0\)</span>，但 FCI 配对非零。原因是 FCI 的配对是<strong>有限尺寸的关联</strong>，BCS 的 <span class="math inline">\(\Delta\)</span> 是<strong>平均场能隙</strong>；在阈值处两者分离。这条分离是<strong>分子型</strong>模型的真实特征：小分子的配对关联可以在没有平均场能隙时存在。</p>
+<p><strong>零能级效应（plaquette）.</strong> 4-cycle 的零能级使 <span class="math inline">\(V_c=0\)</span>、<span class="math inline">\(T_c\)</span> 偏高；这是图的谱，不是材料。plaquette 的 <span class="math inline">\(|\text{pair}|/\Delta\)</span> 起点更接近 <span class="math inline">\(0.44\)</span>，下降更快；零能级放大了平均场的 <span class="math inline">\(\Delta\)</span>。</p>
+<p><strong>分子结入口.</strong> 中心区的 FCI 给精确配对；同一舞台的 BCS 给 <span class="math inline">\(\Delta/T_c\)</span>；引线展宽 <span class="math inline">\(\Gamma\)</span> 给 <span class="math inline">\(T_c\)</span> 的环境趋势。三步合起来是<strong>可算入口</strong>：</p>
+<ol type="1">
+<li>用 FCI 算中心分子的配对（负 U）与自旋（正 U）；粒子–空穴字典保证两者一致；</li>
+<li>用同一紧束缚舞台解 BCS <span class="math inline">\(\Delta/T_c\)</span>；用 <span class="math inline">\(|\text{pair}|/\Delta\)</span> 校准平均场；</li>
+<li>用 <span class="math inline">\(\Gamma\)</span> 扫描引线展宽，读分子结的 <span class="math inline">\(T_c\)</span> 趋势；真正的 proximity/Andreev 是下一步。</li>
+</ol>
+<hr />
+<h2 id="机器核验">§5 机器核验</h2>
+<p><strong>脚本与数据.</strong> <code>ZeroGPU/src/zb135_mol_negU.py</code>；<strong>51/51</strong> 项检查通过；数据 <code>ZeroGPU/results/zb135_mol_negU.json</code>。独立复核 <code>_staging/zb135_crosscheck.py</code>：<strong>PASS</strong>。</p>
+<p><strong>FCI 复核.</strong> 用<strong>全 Fock 空间</strong>的 Jordan–Wigner 二次量子化重建 Hubbard <span class="math inline">\(H\)</span> 与粒子–空穴 <span class="math inline">\(P\)</span>，投影到半满 <span class="math inline">\(S_z=0\)</span> 扇区；dimer/plaquette 的 <span class="math inline">\(E_0\)</span>、配对、自旋与主脚本逐位相同（差 <span class="math inline">\(\le2\times10^{-15}\)</span>）；<span class="math inline">\([H,P]=0\)</span>；<span class="math inline">\(P\)</span> 块 <span class="math inline">\(2/2\)</span>、<span class="math inline">\(18/18\)</span>。</p>
+<p><strong>BCS 复核.</strong> 用<strong>高斯展宽的 DOS 直方图</strong>代替离散能级，解 <span class="math inline">\(\Delta/T_c\)</span>；dimer 的 <span class="math inline">\(\Delta=3.8727\)</span> vs <span class="math inline">\(3.8730\)</span>、<span class="math inline">\(T_c=1.9575\)</span> vs <span class="math inline">\(1.9576\)</span>；plaquette 的 <span class="math inline">\(\Delta=7.8768\)</span> vs <span class="math inline">\(7.8770\)</span>、<span class="math inline">\(T_c=3.9585\)</span> vs <span class="math inline">\(3.9585\)</span>。两种方法在 <span class="math inline">\(0.1\%\)</span> 内一致。</p>
+<p><strong>关键读数.</strong></p>
+<ul>
+<li>dimer：<span class="math inline">\([H,P]\)</span> 最大元 <span class="math inline">\(0\)</span>；<span class="math inline">\(P\)</span> 块 <span class="math inline">\(2/2\)</span>；<span class="math inline">\(U=-4\)</span> 的 <span class="math inline">\(E_0=-4.828427\)</span>、配对 <span class="math inline">\(-0.426777\)</span>、自旋 <span class="math inline">\(-0.073223\)</span>；<span class="math inline">\(U=+4\)</span> 的配对／自旋互换；谱平移 <span class="math inline">\(4\)</span>。</li>
+<li>plaquette：<span class="math inline">\([H,P]\)</span> 最大元 <span class="math inline">\(0\)</span>；<span class="math inline">\(P\)</span> 块 <span class="math inline">\(18/18\)</span>；<span class="math inline">\(U=-4\)</span> 的 <span class="math inline">\(E_0=-10.102748\)</span>、配对 <span class="math inline">\(-0.856337\)</span>、自旋 <span class="math inline">\(-0.143663\)</span>；<span class="math inline">\(U=+4\)</span> 互换；谱平移 <span class="math inline">\(8\)</span>。</li>
+<li>BCS：dimer <span class="math inline">\(V_c=1\)</span>、<span class="math inline">\(\Delta(U=-4)=3.873\)</span>、<span class="math inline">\(T_c=1.958\)</span>；plaquette <span class="math inline">\(V_c=0\)</span>、<span class="math inline">\(\Delta(U=-4)=7.877\)</span>、<span class="math inline">\(T_c=3.959\)</span>；<span class="math inline">\(|\text{pair}|/\Delta\)</span> 见表 §4。</li>
+<li>引线：dimer <span class="math inline">\(T_c\)</span> <span class="math inline">\(1.958\to1.655\)</span>（<span class="math inline">\(\Gamma=0\to2\)</span>）；plaquette <span class="math inline">\(3.959\to3.543\)</span>。</li>
+</ul>
+<p><strong>一处口径.</strong> 有限谱的 BCS <span class="math inline">\(T_c\)</span> 是<strong>平均场标尺</strong>，不是相变温度；plaquette 的零能级让 <span class="math inline">\(V_c=0\)</span>，<span class="math inline">\(T_c\)</span> 偏高是图谱的结果。FCI 是有限尺寸的精确解，不给 <span class="math inline">\(T_c\)</span>。</p>
+<hr />
+<h2 id="输入分类与量纲">§6 输入分类与量纲</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">图（dimer／4-cycle）、半满</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">§1；Zc047 组态图</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(t\)</span></td>
+<td style="text-align: left;">单位（锚）</td>
+<td style="text-align: left;">本篇取 <span class="math inline">\(1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(U&lt;0\)</span>（有效吸引）</td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">分子型模型的有效参数；材料映射为 F</td>
+</tr>
+<tr>
+<td style="text-align: left;">FCI 组态基与 <span class="math inline">\(S_z=0\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zc047 定义 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">粒子–空穴 <span class="math inline">\(P\)</span></td>
+<td style="text-align: left;">由格点／粒子数结构给出</td>
+<td style="text-align: left;">Zb134 §1</td>
+</tr>
+<tr>
+<td style="text-align: left;">BCS <span class="math inline">\(V=|U|\)</span></td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">平均场配对强度；与 FCI 的 <span class="math inline">\(U\)</span> 同源</td>
+</tr>
+<tr>
+<td style="text-align: left;">引线展宽 <span class="math inline">\(\Gamma\)</span></td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">(1.3) 的中心区展宽模型</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\Delta\)</span>、<span class="math inline">\(T_c\)</span></td>
+<td style="text-align: left;">计算值（模型内）</td>
+<td style="text-align: left;">§3；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">真实材料的 <span class="math inline">\(U\)</span>、<span class="math inline">\(\Gamma\)</span>、proximity</td>
+<td style="text-align: left;">观测／文献（F）</td>
+<td style="text-align: left;">不在本篇</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> <span class="math inline">\(t\)</span> 是能量单位；<span class="math inline">\(U\)</span>、<span class="math inline">\(\Delta\)</span>、<span class="math inline">\(T_c\)</span>、<span class="math inline">\(\Gamma\)</span> 以 <span class="math inline">\(t\)</span> 为单位；<span class="math inline">\(L\)</span>、配对／自旋无量纲。不引入新的有量纲常数。</p>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<ol type="1">
+<li><strong>对象</strong>：双 site dimer 与 2×2 plaquette 的<strong>中心区</strong>；半满；有效 <span class="math inline">\(U&lt;0\)</span>。更大的分子、非半满、非二分图不在本篇。</li>
+<li><strong>FCI</strong>：精确但小（dimer 4 维、plaquette 36 维）；只到 <span class="math inline">\(L=4\)</span>。配对是 <span class="math inline">\(\eta_i=(-1)^i c_{i\uparrow}c_{i\downarrow}\)</span> 的关联，不是分子超导的 <span class="math inline">\(T_c\)</span> 预言。</li>
+<li><strong>BCS</strong>：平均场、常数 <span class="math inline">\(V=|U|\)</span>、有限谱；<span class="math inline">\(T_c\)</span> 是<strong>标尺</strong>，不是相变温度。plaquette 的零能级使 <span class="math inline">\(V_c=0\)</span>；dimer 的 <span class="math inline">\(V_c=1\)</span>。有限尺寸的配对关联可以在 <span class="math inline">\(\Delta=0\)</span> 时非零（dimer <span class="math inline">\(U=-1\)</span>）。</li>
+<li><strong>分子结</strong>：引线只作 Lorentz 展宽 <span class="math inline">\(\Gamma\)</span>；proximity gap、Andreev 束缚态、多引线相位不在本篇。<span class="math inline">\(\Gamma\)</span> 的扫描给趋势，不给真实结的谱。</li>
+<li><strong>材料</strong>：<span class="math inline">\(U\)</span>、<span class="math inline">\(\Gamma\)</span>、proximity 是有效参数；真实材料的映射是 F／C，不是本篇的定理。中心区的 FCI 配对是<strong>可算入口</strong>；把它变成材料预言要另一套参数与实验对照。</li>
+<li><strong>实际范围</strong>：本篇解决的是<strong>分子型负 U 模型</strong>的 FCI 配对／自旋、BCS <span class="math inline">\(\Delta/T_c\)</span> 对照与 <span class="math inline">\(\Gamma\)</span> 趋势；一般分子的指数墙不因这条字典而降低，分子结的 proximity 是下一步。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">§1</td>
+<td style="text-align: left;">dimer/plaquette、FCI、BCS、引线展宽</td>
+<td style="text-align: left;">模型定义</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">分子型 FCI 的 <span class="math inline">\(P\)</span> 块</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§2；Zb134 定理 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;">负 U 字典在分子型模型上</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§2；Zb134 定理 3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.1</td>
+<td style="text-align: left;">有限谱 BCS 的阈值与 <span class="math inline">\(\Delta/T_c\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§3；Zb063 定理 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.1</td>
+<td style="text-align: left;">配对／能隙比随 <span class="math inline">\(|U|\)</span> 下降</td>
+<td style="text-align: left;">数值（dimer/plaquette）</td>
+<td style="text-align: left;">§4；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4</td>
+<td style="text-align: left;">分子结入口（FCI→BCS→<span class="math inline">\(\Gamma\)</span>）</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">51 项检查、独立复核</td>
+<td style="text-align: left;">机器检查</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">输入分类</td>
+<td style="text-align: left;">§6</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb135,
+  title  = {分子型负 U 模型：双 site 与 plaquette 的 FCI 配对、自旋与 BCS Δ/Tc 对照},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb135},
+  url    = {https://sdoygb.github.io/Zero/Zb135/}
+}</pre></div><div class="nav"><a href="../Zb134/">← Zb134</a><a href="../Zb136/">Zb136 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

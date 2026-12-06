@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc074 · 扩展基的 IAO 舞台基，与有效自旋模型的张量网络求解</title>
+<meta name="description" content="扩展基的 IAO 舞台基，与有效自旋模型的张量网络求解">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc074 · 扩展基的 IAO 舞台基，与有效自旋模型的张量网络求解</h1><hr />
+<h2 id="结论五条">§0 结论（五条）</h2>
+<ol type="1">
+<li><strong>IAO 修好扩展基的种子判据</strong>（测量 1.1）：H<span class="math inline">\(_2\)</span>O 上 Löwdin 的占据偏离 <span class="math inline">\(0.4797\)</span>（6-31G）、<span class="math inline">\(0.4802\)</span>（STO-3G），IAO 给 <span class="math inline">\(0.2425\)</span>／<span class="math inline">\(0.2233\)</span>——判据 <span class="math inline">\(0.25\)</span> 只在 IAO 下成立。</li>
+<li><strong>扩展基的记录结构</strong>（测量 2.1）：H<span class="math inline">\(_2\)</span>O/6-31G（<span class="math inline">\(13\)</span> 轨道、<span class="math inline">\(10\)</span> 电子）FCI 下顶记录权重 <span class="math inline">\(0.7346\)</span>、<span class="math inline">\(k_{\rm rec}(99.9\%)=520\)</span>、<span class="math inline">\(k_{\rm det}=2162\)</span>——弱关联、平衡几何，记录只在弱意义上占优。</li>
+<li><strong>张量网络求解有效自旋模型</strong>（测量 3.1）：<span class="math inline">\(H=\sum_iJ_i\mathbf S_i\!\cdot\!\mathbf S_{i+1}\)</span>（<span class="math inline">\(J_i=4t^2/U\)</span>，<span class="math inline">\(t=1\)</span>、<span class="math inline">\(U=4\)</span> 给 <span class="math inline">\(J=1\)</span>）用 MPS+虚时 TEBD 求解，<span class="math inline">\(L\le12\)</span> 与精确对角化差 <span class="math inline">\(\le2.1\times10^{-7}\)</span>。</li>
+<li><strong>推到 ED 够不到的链长并外推</strong>（测量 3.3）：<span class="math inline">\(L=20\)</span> 在 <span class="math inline">\(\chi=64\)</span>、<span class="math inline">\(\tau=30\)</span> 下给 <span class="math inline">\(E/L=-0.43397\)</span>；与 <span class="math inline">\(L=12\)</span> 的 <span class="math inline">\(-0.42851\)</span> 做 <span class="math inline">\(1/L\)</span> 外推得 <span class="math inline">\(-0.4422\)</span>，与热力学极限 <span class="math inline">\(-0.4431\)</span> 差 <span class="math inline">\(0.2\%\)</span>。<span class="math inline">\(\chi=32\)</span>、<span class="math inline">\(\tau=15\)</span> 时只有 <span class="math inline">\(-0.4319\)</span>——收敛靠加大 <span class="math inline">\(\chi\)</span> 与 <span class="math inline">\(\tau\)</span>。</li>
+<li><strong>两条路的接缝</strong>（判定 4.1）：CI 侧负责「记录空间 + 有效 <span class="math inline">\(t,J\)</span>」（Zc069），张量网络侧只解低能有效模型；混合求解的接口是 <span class="math inline">\((t_{ij},J_{ij})\)</span> 与记录空间，误差条仍由 Zc073 的方差界给。</li>
+</ol>
+<hr />
+<h2 id="扩展基iao-取代-löwdin">§1 扩展基：IAO 取代 Löwdin</h2>
+<blockquote>
+<p><strong>定则 1.1（扩展基的舞台基，I）.</strong> 极小基用 Löwdin 正交化 AO（Zc067 定则 1.2）；扩展基用 IAO（minao 投影 + 正交化）。判据两条同时满足：轨道中心落在顶点（空间局域）、占据数接近整数（记录种子可用）。</p>
+</blockquote>
+<blockquote>
+<p id="meas-1-2"><strong>测量 1.2（H<span class="math inline">\(_2\)</span>O，占据偏离 <span class="math inline">\(\max\lvert n_v-\mathrm{round}(n_v)\rvert\)</span>）</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">基</th>
+<th style="text-align: right;">Löwdin</th>
+<th style="text-align: right;">IAO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">STO-3G</td>
+<td style="text-align: right;"><span class="math inline">\(0.4802\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.2233\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">6-31G</td>
+<td style="text-align: right;"><span class="math inline">\(0.4797\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.2425\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（<span class="math inline">\(N_2\)</span>：STO-3G 上 Löwdin <span class="math inline">\(0.029\)</span>、IAO <span class="math inline">\(0.040\)</span>；6-31G 上 Löwdin <span class="math inline">\(0.492\)</span>、IAO <span class="math inline">\(0.039\)</span>。）</p>
+<p><strong>读法</strong>：H<span class="math inline">\(_2\)</span>O 的两条 O–H 键是极性的，Löwdin 把电子对劈到两个原子上，占据偏离 <span class="math inline">\(0.48\)</span>；IAO 先把「属于同一个原子」的成分聚合，再正交化，偏离回到 <span class="math inline">\(0.22\)</span>–<span class="math inline">\(0.24\)</span>。<span class="math inline">\(N_2\)</span> 对称、极小基下两者都好；6-31G 上 Löwdin 崩、IAO 不崩。</p>
+<p><strong>口径</strong>：占据按 <span class="math inline">\(P=C^{\mathsf T}SDSC\)</span> 的对角算，<span class="math inline">\(C\)</span> 为正交化后的轨道。</p>
+<hr />
+<h2 id="扩展基的记录结构">§2 扩展基的记录结构</h2>
+<blockquote>
+<p id="meas-2-1"><strong>测量 2.1（H<span class="math inline">\(_2\)</span>O/6-31G，FCI）</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: left;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">轨道／电子</td>
+<td style="text-align: left;"><span class="math inline">\(13\)</span> / <span class="math inline">\(10\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">顶记录权重</td>
+<td style="text-align: left;"><span class="math inline">\(0.7346\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(k_{\rm rec}(99.9\%)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(520\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(k_{\rm det}(99.9\%)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2162\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">显著记录数</td>
+<td style="text-align: left;"><span class="math inline">\(41262\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：平衡几何的弱关联分子，记录权重 <span class="math inline">\(0.73\)</span>（对比 <span class="math inline">\(N_2\)</span> 解离 <span class="math inline">\(0.998\)</span>、H<span class="math inline">\(_2\)</span>O/STO-3G <span class="math inline">\(0.75\)</span>）。记录截断在这类体系上不划算——记录数 <span class="math inline">\(520\)</span> 与地板同量级，正合 Zc067 的「弱关联＝多记录＋小纤维」。</p>
+<hr />
+<h2 id="有效自旋模型mpstebd">§3 有效自旋模型：MPS/TEBD</h2>
+<blockquote>
+<p><strong>模型 3.1.</strong> 半满 Hubbard 链大 <span class="math inline">\(U\)</span> 极限的有效理论 <span class="math inline">\(H=\sum_iJ_i\mathbf S_i\!\cdot\!\mathbf S_{i+1}\)</span>，<span class="math inline">\(J_i=4t^2/U\)</span>（Zc069 定理 3.2 的超交换，<span class="math inline">\(t=1\)</span>、<span class="math inline">\(U=4\)</span> 给 <span class="math inline">\(J=1\)</span>）。开边界。</p>
+</blockquote>
+<blockquote>
+<p><strong>方法 3.2.</strong> MPS（键维 <span class="math inline">\(\chi\)</span>）＋虚时 TEBD：两体门 <span class="math inline">\(e^{-\Delta\tau J\mathbf S_i\cdot\mathbf S_{i+1}}\)</span> 逐键作用，SVD 截断到 <span class="math inline">\(\chi=32\)</span>；<span class="math inline">\(\Delta\tau=0.05\)</span>、<span class="math inline">\(300\)</span> 步（<span class="math inline">\(\tau=15\)</span>）。</p>
+</blockquote>
+<blockquote>
+<p id="meas-3-3"><strong>测量 3.3</strong></p>
+</blockquote>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(L\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(\chi\)</span> / <span class="math inline">\(\tau\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(E_{\rm TEBD}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(E_{\rm ED}\)</span></th>
+<th style="text-align: right;">差</th>
+<th style="text-align: right;"><span class="math inline">\(E/L\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(32\)</span> / <span class="math inline">\(15\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-2.49357711\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-2.49357713\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\times10^{-8}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.4156\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(32\)</span> / <span class="math inline">\(15\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3.37493258\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3.37493260\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\times10^{-8}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.4219\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(32\)</span> / <span class="math inline">\(15\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-4.25803518\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-4.25803521\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\times10^{-8}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.4258\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(64\)</span> / <span class="math inline">\(30\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-5.14209061\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-5.14209063\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\times10^{-8}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.4285\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(32\)</span> / <span class="math inline">\(15\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-6.90751471\)</span></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><span class="math inline">\(-0.4317\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(32\)</span> / <span class="math inline">\(15\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-8.63845505\)</span></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><span class="math inline">\(-0.4319\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(64\)</span> / <span class="math inline">\(30\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-8.67948261\)</span></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><span class="math inline">\(-0.43397\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：<span class="math inline">\(L\le12\)</span> 与 ED 逐位对上（<span class="math inline">\(\le2\times10^{-8}\)</span>），MPS/TEBD 实现正确；<span class="math inline">\(L=20\)</span> 是 ED 直接够不到的链长（稠密矩阵 <span class="math inline">\(2^{20}\times2^{20}\)</span>，约 <span class="math inline">\(1.1\times10^{12}\)</span> 元素）。收敛靠加大 <span class="math inline">\(\chi\)</span> 与 <span class="math inline">\(\tau\)</span>：<span class="math inline">\(\chi=32\)</span>/<span class="math inline">\(\tau=15\)</span> 给 <span class="math inline">\(-0.4319\)</span>，<span class="math inline">\(\chi=64\)</span>/<span class="math inline">\(\tau=30\)</span> 给 <span class="math inline">\(-0.43397\)</span>。以 <span class="math inline">\(L=12,20\)</span> 两点做 <span class="math inline">\(1/L\)</span> 外推得 <span class="math inline">\(e_\infty\approx-0.4422\)</span>，与 (-0.4431) 差 <span class="math inline">\(0.2\%\)</span>。</p>
+<hr />
+<h2 id="判定">§4 判定</h2>
+<blockquote>
+<p><strong>判定 4.1（两条路的接缝）.</strong> CI 侧给「记录空间 + 有效 <span class="math inline">\(t,J\)</span>」（Zc069），张量网络侧只解低能有效模型；接口是 <span class="math inline">\((t_{ij},J_{ij})\)</span> 与记录空间，误差条由 Zc073 的方差界给。</p>
+</blockquote>
+<p><strong>读法</strong>：这不是把 CI 替换掉，而是把「数行列式」换成「解自旋模型」——记录空间提供模型，张量网络提供解，两侧的误差都可算。</p>
+<hr />
+<h2 id="记账">§5 记账</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定则 1.1（IAO）</td>
+<td style="text-align: left;"><strong>结构选择（I）</strong></td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">测量 1.2、2.1</td>
+<td style="text-align: left;">测量</td>
+<td style="text-align: left;"><code>src/h2o_631g_iao.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">模型 3.1</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">Zc069 定理 3.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">方法 3.2、测量 3.3</td>
+<td style="text-align: left;">导出＋测量</td>
+<td style="text-align: left;"><code>src/tebd_heisenberg.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">判定 4.1</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<ol type="1">
+<li><strong>6-31G 的记录权重只在一个体系上测</strong>（H<span class="math inline">\(_2\)</span>O，<span class="math inline">\(13\)</span> 轨道）；<span class="math inline">\(N_2\)</span>/6-31G（<span class="math inline">\(18\)</span> 轨道，<span class="math inline">\(\binom{18}{7}^2\approx10^9\)</span>）超出直接验证。</li>
+<li><strong>TEBD 未收敛到热力学极限</strong>：<span class="math inline">\(\tau=15\)</span>、<span class="math inline">\(\chi=32\)</span>，<span class="math inline">\(L=20\)</span> 给 <span class="math inline">\(-0.4319\)</span> 而极限是 <span class="math inline">\(-0.4431\)</span>；加大 <span class="math inline">\(\tau\)</span>、<span class="math inline">\(\chi\)</span> 与更长的链未做。</li>
+<li><strong>模型只有 1D 链</strong>：3D 或分子记录网络上的张量网络（PEPS）未做。</li>
+<li><strong>接缝未端到端跑</strong>：没有从某个分子的 <span class="math inline">\(t_{ij},J_{ij}\)</span> 一路解到能量并与 FCI 比。</li>
+</ol>
+<hr />
+<h2 id="自检">§7 自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">条目</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">测量 1.2</td>
+<td style="text-align: left;">Löwdin vs IAO 占据偏离</td>
+<td style="text-align: left;">测量</td>
+<td style="text-align: left;"><code>src/h2o_631g_iao.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">测量 3.3</td>
+<td style="text-align: left;">MPS 与 ED 对齐</td>
+<td style="text-align: left;">测量</td>
+<td style="text-align: left;"><code>src/tebd_heisenberg.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">判定 4.1</td>
+<td style="text-align: left;">接缝</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="复跑">§8 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/Downloads/Zero261114</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="va">PYTHONPATH</span><span class="op">=</span>/tmp/pyscf-lib <span class="ex">python3</span> src/h2o_631g_iao.py   <span class="co"># §1–§2</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/tebd_heisenberg.py                          <span class="co"># §3</span></span></code></pre></div>
+<ul>
+<li>数据：<code>data/h2o_631g_iao.json</code>、<code>data/tebd_heisenberg.json</code></li>
+<li>对照：Zc067 定则 1.2／3.5、Zc069 定理 3.2、Zc072 §1、Zc073 §2</li>
+</ul>
+<p><strong>一句话</strong>：扩展基上 IB（IAO）把种子判据从 <span class="math inline">\(0.48\)</span> 拉回 <span class="math inline">\(0.24\)</span>；有效自旋模型用 MPS/TEBD 解，<span class="math inline">\(L\le12\)</span> 与 ED 差 <span class="math inline">\(10^{-7}\)</span>、<span class="math inline">\(L=20\)</span> 走到 <span class="math inline">\(E/L=-0.4319\)</span>——张量网络接得住「记录空间 + 有效模型」这一侧。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc074,
+  title  = {扩展基的 IAO 舞台基，与有效自旋模型的张量网络求解},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc074},
+  url    = {https://sdoygb.github.io/Zero/Zc074/}
+}</pre></div><div class="nav"><a href="../Zc073/">← Zc073</a><a href="../Zc075/">Zc075 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

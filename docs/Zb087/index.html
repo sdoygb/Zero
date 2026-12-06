@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb087 · 天气系统的三层账：守恒数分层、边界通量定均值、零和振荡的偏斜</title>
+<meta name="description" content="天气系统的三层账：守恒数分层、边界通量定均值、零和振荡的偏斜">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb087 · 天气系统的三层账：守恒数分层、边界通量定均值、零和振荡的偏斜</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb003（层表与闭合）、Zb004（守恒泛函唯一、能量二次型、状态函数守恒的充要条件）、Zb006（舞台是输入、行模）、Zb017（源·舞台·传播·锚）、Zb050（比值可内生、绝对量需锚）、Zb086（偏置量与边界通量律）、Zb088（共转读出与离散协变差分）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb087_weather_layers.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb087_weather_layers.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-07</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把”天气系统需要几本账”写成三条可核的量：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{层}:\ \text{一层一个线性守恒}\quad(\dim\ker B^{\mathsf T}=1,\ \text{块对角给}\ 2);\\
+&amp;\textbf{均值}:\ \bar\varphi_w(\tau)-\bar\varphi_w(0)=-\frac{\Phi_{\partial S}}{\sum_{i\in S}C_i};\\
+&amp;\textbf{摆动}:\ \text{ONI 偏度}=0.368,\ \text{符号置换}\ p&lt;5\times10^{-5};\\
+&amp;\textbf{机制}:\ \text{零和在内容 }Q,\ \ Q=C_0\varphi(1-\alpha\varphi)\ \Longrightarrow\ \gamma_1&gt;0\ (\alpha&gt;0).
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>六条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>层账（命题 2.1–2.2）</strong>：单层单舞台的线性守恒泛函一维（Zb004 定理 4.2）；两块对角舞台给两维（S1／S2）。故”天气要多本账”不是建模风格，是守恒数对层数的要求。</li>
+<li><strong>能量与动量不在线性账里（命题 2.3–2.4）</strong>：能量是二次型、只能作流（Zb004 定理 5.1）；动量是平移不变舞台的行模标签（Zb006）。</li>
+<li><strong>弱连接谱隙（定理 2.3）</strong>：两块经 <span class="math inline">\(k\)</span> 条权 <span class="math inline">\(\epsilon\)</span> 的弱边相连时 <span class="math inline">\(\lambda_1=\epsilon k(1/|A|+1/|B|)+O(\epsilon^2)\)</span>，层间弛豫时间 <span class="math inline">\(\propto1/\epsilon\)</span>。</li>
+<li><strong>均值由边界定（定理 3.2）</strong>：以热容加权的平均，改变量恰是大气顶净通量除以总热容；这是 Zb086 定理 1.3 在 <span class="math inline">\(W=\operatorname{diag}(C_i)\)</span> 时的实例（S3 残差 <span class="math inline">\(3.3\times10^{-16}\)</span>）。</li>
+<li><strong>摆动不对称（§4、表 4.1）</strong>：ONI 的均值是 <span class="math inline">\(+0.017\)</span>（<span class="math inline">\(t=0.64\)</span>），偏度 <span class="math inline">\(0.368\)</span>、置换检验 <span class="math inline">\(p&lt;5\times10^{-5}\)</span>，峰比 <span class="math inline">\(1.27\)</span>——非中心性在<strong>尾部</strong>，不在均值。</li>
+<li><strong>摆动机制（定理 4.2）</strong>：零和加在守恒内容 <span class="math inline">\(Q\)</span> 上，一阶容度非对称 <span class="math inline">\(\alpha&gt;0\)</span> 的读出给出正偏，<span class="math inline">\(\gamma_1\approx6\alpha\sigma_q/C_0\)</span>；观测偏度的符号与它一致（§4；S7），量级由 <span class="math inline">\(\alpha\)</span> 定（F）。</li>
+</ol>
+<hr />
+<h2 id="舞台三件各自归类">§1 舞台三件（各自归类）</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">件</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">球面舞台</td>
+<td style="text-align: left;">经纬格、连通、<span class="math inline">\(L\)</span> 取图 Laplacian</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb006（舞台是输入）</td>
+</tr>
+<tr>
+<td style="text-align: left;">旋转</td>
+<td style="text-align: left;">舞台的匀速自同构；换到共转读出</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb006（行模）、Zb029（联络）、Zb088 §2–§3／§6（共转读出与离散协变差分）</td>
+</tr>
+<tr>
+<td style="text-align: left;">太阳</td>
+<td style="text-align: left;">加热的<strong>源位</strong>，不是场方程里的一项</td>
+<td style="text-align: left;">源位 ＋ 观测量（F）</td>
+<td style="text-align: left;">Zb017</td>
+</tr>
+</tbody>
+</table>
+<p>三件都是买入的，不是导出的；本篇只用它们，不再加第四件。</p>
+<hr />
+<h2 id="三层账">§2 三层账</h2>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（一层一维）.</strong> 连通舞台上，<span class="math inline">\(c^{\mathsf T}x\)</span> 对一切历史不变 <span class="math inline">\(\iff c\in\operatorname{span}\{\mathbf 1\}\)</span>。</p>
+</blockquote>
+<p>出处：Zb004 定理 4.2。数值对照 S1：<span class="math inline">\(n=7\)</span> 时 <span class="math inline">\(\operatorname{rank}B=6\)</span>，<span class="math inline">\(\dim\ker B^{\mathsf T}=1\)</span>。</p>
+<blockquote>
+<p id="prop-2-2"><strong>命题 2.2（分层给第二个）.</strong> 两块互不相连的舞台取直和，<span class="math inline">\(B=\operatorname{diag}(B_1,B_2)\)</span>，则 <span class="math inline">\(\dim\ker B^{\mathsf T}=2\)</span>，且两块的守恒互不混合。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\ker(B_1\oplus B_2)^{\mathsf T}=\ker B_1^{\mathsf T}\oplus\ker B_2^{\mathsf T}\)</span>，维数相加。<span class="math inline">\(\blacksquare\)</span> 数值对照 S2：单层 1、块对角 2。</p>
+<blockquote>
+<p id="prop-2-3"><strong>命题 2.3（能量不是守恒的状态函数）.</strong> 连通可达集上，“沿一切历史守恒”的状态函数只有常数。</p>
+</blockquote>
+<p>出处：Zb004 定理 5.1。故 <span class="math inline">\(E=\varphi^{\mathsf T}L\varphi\)</span>（Zb008 定理 4.1）只能以<strong>流</strong>的形式进入记账（Zb004 命题 7.2／7.3）。</p>
+<blockquote>
+<p id="prop-2-4"><strong>命题 2.4（动量是行模标签）.</strong> 在平移不变的舞台上，动量读成 Fourier 行模的指标；它不是 <span class="math inline">\(\mathbf 1^{\mathsf T}x\)</span> 型的线性泛函。</p>
+</blockquote>
+<p>出处：Zb006（行模、平移不变性）。<strong>它与”动量守恒”的关系开放（背靠 Zb006 的行模与 Zb029 的协变导数）</strong>：本篇只用”动量有标签”这一半。</p>
+<p><strong>读法（第一处不套传统理论）.</strong> 传统记账把质量、动量三分量、能量当五条守恒密度。Zero 只给一条线性守恒（命题 2.1）， 能量只能作流（命题 2.3），动量只剩标签（命题 2.4）。要写天气，多出来的账必须落到<strong>别的层</strong>上（命题 2.2）， 而不是在同一层里硬塞。</p>
+<blockquote>
+<p id="thm-2-3"><strong>定理 2.3（弱连接谱隙）.</strong> 设系统由两块各自连通的子图 <span class="math inline">\(A,B\)</span> 经 <span class="math inline">\(k\)</span> 条层间边相连，每条边权为 <span class="math inline">\(\epsilon\)</span>。则最小非零本征值满足 <span class="math display">\[
+\lambda_1(\epsilon)=\epsilon k\left(\frac1{|A|}+\frac1{|B|}\right)+O(\epsilon^2),
+\tag{2.4}
+\]</span> 故层间弛豫时间 <span class="math inline">\(\tau_{\rm inter}\sim\lambda_1^{-1}\propto\epsilon^{-1}\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 脱耦时 <span class="math inline">\(L_0\)</span> 的核由两块的常数模张成，取归一化向量 <span class="math inline">\(e_A=\mathbf 1_A/\sqrt{|A|}\)</span>、<span class="math inline">\(e_B=\mathbf 1_B/\sqrt{|B|}\)</span>。层间边是扰动 <span class="math inline">\(\epsilon L_1\)</span>（<span class="math inline">\(L_1\)</span> 取单位权），在 <span class="math inline">\(\{e_A,e_B\}\)</span> 上 <span class="math display">\[
+e_A^{\mathsf T}L_1e_A=\frac{k}{|A|},\quad
+e_B^{\mathsf T}L_1e_B=\frac{k}{|B|},\quad
+e_A^{\mathsf T}L_1e_B=-\frac{k}{\sqrt{|A||B|}},
+\]</span> 故投影矩阵为 <span class="math inline">\(\epsilon k\begin{pmatrix}1/|A|&amp;-1/\sqrt{|A||B|}\\-1/\sqrt{|A||B|}&amp;1/|B|\end{pmatrix}\)</span>，非零本征值是 <span class="math inline">\(\epsilon k(1/|A|+1/|B|)\)</span>。最小非零本征值等于这个一阶值加 <span class="math inline">\(O(\epsilon^2)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值核验</strong>（两块 5＋4 节点、2 条权 <span class="math inline">\(\epsilon\)</span> 的层间边，S6）：<span class="math inline">\(\epsilon=10^{-4}\ldots10^{-2}\)</span> 五点，<span class="math inline">\(\log\lambda_1\)</span> 对 <span class="math inline">\(\log\epsilon\)</span> 的斜率 <strong>0.995</strong>；<span class="math inline">\(\lambda_1/\epsilon=0.8998\)</span> 对理论系数 <span class="math inline">\(k(1/5+1/4)=0.9\)</span>（<span class="math inline">\(k=2\)</span>）。把窗口扩到 <span class="math inline">\(10^{-3}\ldots10^{-1}\)</span>，斜率降到 <strong>0.954</strong>——相对偏离是 <span class="math inline">\(O(\epsilon)\)</span>。</p>
+<p><strong>读法.</strong> 天气窗口 <span class="math inline">\(\tau\ll\tau_{\rm inter}\)</span> 内，两块各自守恒——“两本账”是谱隙分离的后果，不是建模假设。</p>
+<hr />
+<h2 id="均值由边界定">§3 均值由边界定</h2>
+<blockquote>
+<p id="def-3-1"><strong>定义 3.1（加权威偏置）.</strong> 设第 <span class="math inline">\(i\)</span> 个格子的守恒内容为 <span class="math inline">\(Q_i\)</span>、热容为 <span class="math inline">\(C_i&gt;0\)</span>，温度读出 <span class="math inline">\(\varphi_i=Q_i/C_i\)</span>，记 <span class="math display">\[
+\bar\varphi_w:=\frac{\sum_{i\in S}Q_i}{\sum_{i\in S}C_i}.
+\tag{3.1}
+\]</span></p>
+</blockquote>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（加权边界通量律）.</strong> 对子系统 <span class="math inline">\(S\)</span>，任何历史给 <span class="math display">\[
+\bar\varphi_w(\tau)-\bar\varphi_w(0)=-\frac{\Phi_{\partial S}}{\sum_{i\in S}C_i},
+\tag{3.2}
+\]</span> <span class="math inline">\(\Phi_{\partial S}\)</span> 的定义同 Zb086 (2.2)（流出为正）。</p>
+</blockquote>
+<p><em>证明.</em> 分子是 <span class="math inline">\(\mathbf 1_S^{\mathsf T}Q\)</span>，其变化由 Zb004 定理 2.2 给出 <span class="math inline">\(\mathbf 1_S^{\mathsf T}Bf=-\Phi_{\partial S}\)</span>（Zb086 定理 1.3 的同一计算）；分母与历史无关。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值对照</strong>（S3）：大气层 5 格 ＋ 海洋层 4 格 ＋ 太空节点，两条 TOA 边，取 <span class="math inline">\(C_i=1\)</span>（故 <span class="math inline">\(\sum_{i\in S}C_i=|S|\)</span>）；300 次随机整数流， <span class="math inline">\(\max\lvert\Delta\bar\varphi_w+\Phi/\lvert S\rvert\rvert=3.3\times10^{-16}\)</span>。</p>
+<p><strong>读法.</strong> 取 <span class="math inline">\(S=\)</span> 气候系统、<span class="math inline">\(\partial S=\)</span> 大气顶，则 (3.2) 就是”全球平均温度只由大气顶净通量改”。 <span class="math inline">\(C_i\)</span> 是热容（观测量 F），<span class="math inline">\(\bar\varphi_w\)</span> 的标度随它走；<span class="math inline">\(\bar\varphi_w\)</span> 的比值是纯数（Zb050 的分栏）。</p>
+<hr />
+<h2 id="enso零和摆动的不对称">§4 ENSO：零和摆动的不对称</h2>
+<p>ONI 是距平（相对滚动气候态），样本均值 <span class="math inline">\(+0.0167\)</span>（<span class="math inline">\(t=0.64\)</span>，<span class="math inline">\(n=918\)</span>）不显著；不对称在尾部。</p>
+<p><strong>表 4.1</strong>（ONI 1950–2026，918 个季度，S4／S5）</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: right;">数</th>
+<th style="text-align: left;">读法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">标准差</td>
+<td style="text-align: right;">0.786</td>
+<td style="text-align: left;">摆幅</td>
+</tr>
+<tr>
+<td style="text-align: left;">偏度</td>
+<td style="text-align: right;"><strong>0.368</strong></td>
+<td style="text-align: left;">正偏：厄尔尼诺一侧尾巴长</td>
+</tr>
+<tr>
+<td style="text-align: left;">符号置换检验</td>
+<td style="text-align: right;"><strong><span class="math inline">\(p&lt;5\times10^{-5}\)</span></strong></td>
+<td style="text-align: left;">翻符号 2 万次，没有一次达到观测偏度</td>
+</tr>
+<tr>
+<td style="text-align: left;">最大／最小</td>
+<td style="text-align: right;"><span class="math inline">\(+2.59\)</span>／<span class="math inline">\(-2.04\)</span></td>
+<td style="text-align: left;">峰比 <strong>1.27</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">厄尔尼诺平均峰</td>
+<td style="text-align: right;"><span class="math inline">\(+1.37\)</span></td>
+<td style="text-align: left;">对拉尼娜平均峰 <span class="math inline">\(-1.24\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（守恒在内容，读出在温度）.</strong> 把 ENSO 的两侧读成两格之间的内容交换：守恒的是内容 <span class="math inline">\(Q_i\)</span>，温度 <span class="math inline">\(\varphi_i\)</span> 是读出。 若把零和直接加在读出上（<span class="math inline">\(\varphi_1=-\theta\)</span>、<span class="math inline">\(\varphi_2=+\theta\)</span>），内容账立即破缺（(4.5)）； 正确的位置是 <span class="math inline">\(Q_1=-q\)</span>、<span class="math inline">\(Q_2=+q\)</span>，读出的不对称是它的后果（定理 4.2）。</p>
+<blockquote>
+<p id="def-4-1"><strong>定义 4.1（内容—温度读出）.</strong> 两格的内容 <span class="math inline">\(Q_i\)</span> 与温度读出 <span class="math inline">\(\varphi_i\)</span> 由同一光滑本构相连（同一 <span class="math inline">\(C_0\)</span>、同一 <span class="math inline">\(\alpha\)</span>）： <span class="math display">\[
+Q_i=C_0\varphi_i(1-\alpha\varphi_i)+O(\varphi_i^3),\qquad C_0&gt;0 .
+\tag{4.1}
+\]</span> <span class="math inline">\(\alpha\)</span> 的<strong>符号</strong>是结构选择（I）：<span class="math inline">\(\alpha&gt;0\)</span> 表示暖侧的有效容度小于冷侧；<span class="math inline">\(\alpha\)</span> 的<strong>数值</strong>是观测量（F），本篇不取。§3 的线性读出 <span class="math inline">\(\varphi_i=Q_i/C_i\)</span> 是 <span class="math inline">\(\alpha=0\)</span> 的特例；本节保留读出的一阶非对称项。</p>
+</blockquote>
+<blockquote>
+<p id="thm-4-2"><strong>定理 4.2（零和内容的正偏读出）.</strong> 设两格内容严格零和 <span class="math inline">\(Q_1=-q\)</span>、<span class="math inline">\(Q_2=+q\)</span>，读出由 (4.1) 给出并取 <span class="math inline">\(|4\alpha q/C_0|&lt;1\)</span> 的分支。则 <span class="math display">\[
+\varphi(Q)=\frac{1-\sqrt{1-4\alpha Q/C_0}}{2\alpha}
+=\frac{Q}{C_0}+\alpha\Bigl(\frac{Q}{C_0}\Bigr)^2+O(Q^3),
+\tag{4.2}
+\]</span> <span class="math display">\[
+\varphi_1+\varphi_2=\frac{2\alpha q^2}{C_0^2}+O(q^4).
+\tag{4.3}
+\]</span> 若 <span class="math inline">\(q\)</span> 的分布关于 <span class="math inline">\(0\)</span> 对称、<span class="math inline">\(0&lt;\mathbb E q^4&lt;\infty\)</span>（记 <span class="math inline">\(\sigma_q^2:=\mathbb E q^2\)</span>），则在小参数 <span class="math inline">\(\alpha\sigma_q/C_0\ll1\)</span> 下 <span class="math inline">\(\varphi\)</span> 的偏度为正，领头项为 <span class="math display">\[
+\gamma_1=\frac{3\alpha\bigl(\mathbb E q^4-(\mathbb E q^2)^2\bigr)}{C_0\,\sigma_q^3}
++O\Bigl(\frac{\alpha^2\sigma_q^2}{C_0^2}\Bigr)&gt;0\qquad(\alpha&gt;0).
+\tag{4.4}
+\]</span> 高斯 <span class="math inline">\(q\)</span> 给 <span class="math inline">\(\gamma_1=6\alpha\sigma_q/C_0+O((\alpha\sigma_q/C_0)^3)\)</span>；对 <span class="math inline">\(q&gt;0\)</span>，峰比 <span class="math inline">\(|\varphi(+q)|/|\varphi(-q)|=1+2\alpha q/C_0+O((\alpha q/C_0)^3)\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 由 (4.1) 解二次式并取 <span class="math inline">\(\varphi(0)=0\)</span> 的分支得 (4.2)。把 <span class="math inline">\(\varphi(q)\)</span> 与 <span class="math inline">\(\varphi(-q)\)</span> 相加，奇次项相消，得 (4.3)。记 <span class="math inline">\(z=q/C_0\)</span>；由对称性 <span class="math inline">\(\mathbb E z=\mathbb E z^3=0\)</span>，<span class="math inline">\(\bar\varphi=\alpha\sigma_z^2+O(\sigma_z^4)\)</span>，故 <span class="math inline">\(\varphi-\bar\varphi=z+\alpha(z^2-\sigma_z^2)+O(z^3)\)</span>，取三阶矩得 <span class="math inline">\(\mathbb E(\varphi-\bar\varphi)^3=3\alpha(\mathbb E z^4-\sigma_z^4)+O(\alpha^2\sigma_z^5)\)</span>（由 Cauchy–Schwarz，<span class="math inline">\(\mathbb E z^4&gt;\sigma_z^4\)</span>），除以 <span class="math inline">\(\sigma_\varphi^3=\sigma_z^3+O(\alpha^2\sigma_z^5)\)</span> 即 (4.4)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>判据方向（零和加在读出上）.</strong> 若把对称性加在读出上（<span class="math inline">\(\varphi_1=-\theta\)</span>、<span class="math inline">\(\varphi_2=+\theta\)</span>），内容账立即破缺： <span class="math display">\[
+Q_1+Q_2=C_0\bigl[-\theta(1+\alpha\theta)+\theta(1-\alpha\theta)\bigr]+O(\theta^3)
+=-2C_0\alpha\theta^2+O(\theta^3)\neq0\quad(\theta\neq0,\ \alpha&gt;0).
+\tag{4.5}
+\]</span> 故零和必须在内容 <span class="math inline">\(Q\)</span> 上；读出的不对称 (4.3) 是它的后果，不是对它的违反。</p>
+<p><strong>数值对照</strong>（S7）：取 <span class="math inline">\(C_0=1\)</span>、<span class="math inline">\(\alpha=0.02\)</span>、<span class="math inline">\(4\times10^6\)</span> 个标准高斯 <span class="math inline">\(q\)</span>，<span class="math inline">\(|4\alpha q/C_0|&lt;0.395\)</span>。 读出偏度 <span class="math inline">\(0.1199\)</span> 对理论 <span class="math inline">\(6\alpha\sigma_q/C_0=0.12\)</span>；均值 <span class="math inline">\(0.021\)</span> 对 <span class="math inline">\(\alpha\sigma_q^2/C_0^2=0.02\)</span>（样本涨落 <span class="math inline">\(5\times10^{-4}\)</span> 量级）； 内容回代 <span class="math inline">\(|Q(\varphi)-q|\)</span> 最大 <span class="math inline">\(5.3\times10^{-15}\)</span>；(4.5) 的残差最大 <span class="math inline">\(1.4\times10^{-16}\)</span>。</p>
+<p><strong>读法.</strong> 观测偏度 <span class="math inline">\(0.368&gt;0\)</span>、峰比 <span class="math inline">\(1.27&gt;1\)</span> 与 <span class="math inline">\(\alpha&gt;0\)</span> 的符号一致；量级由 <span class="math inline">\(\alpha\)</span> 与 <span class="math inline">\(q\)</span> 的分布定（F／I），本篇不做拟合、不给数值预言。</p>
+<hr />
+<h2 id="边界">§5 边界</h2>
+<ol type="1">
+<li>定理 3.2 要求 <span class="math inline">\(Q_i\)</span> 是守恒的内容、<span class="math inline">\(C_i\)</span> 与历史无关；<span class="math inline">\(C_i\)</span> 是观测量（F），本篇不给。</li>
+<li>球面与旋转舞台是买入的（I）；科氏项作为联络项由 Zb088 的共转读出给出（定理 2.1、3.1、6.1），它的动力学后果不在本篇。</li>
+<li>相变与潜热不在本篇：有限系统没有真正的相变（Zb062），潜热只能作 C 类输入，形式待定。</li>
+<li>定理 4.2 的机制以 (4.1) 为结构选择（I）；<span class="math inline">\(\alpha\)</span> 的数值与 <span class="math inline">\(q\)</span> 的分布是观测量／输入（F／I），本篇不给定量预言。</li>
+<li>极端事件率与 <span class="math inline">\(\bar\varphi_w\)</span> 的关系未证；Zb061／Zb062 只给有限系统的统计框架。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">命题 2.1</td>
+<td style="text-align: left;">单层线性守恒一维</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb004 定理 4.2；S1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.2</td>
+<td style="text-align: left;">分层给第二个守恒</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2；S2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.3</td>
+<td style="text-align: left;">能量不是守恒状态函数</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb004 定理 5.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.4</td>
+<td style="text-align: left;">动量＝行模标签</td>
+<td style="text-align: left;">导出（一半）</td>
+<td style="text-align: left;">Zb006；守恒关系开放</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.3</td>
+<td style="text-align: left;">弱连接谱隙 <span class="math inline">\(\lambda_1\propto\epsilon\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2；S6</td>
+</tr>
+<tr>
+<td style="text-align: left;">定义 3.1</td>
+<td style="text-align: left;">加权威偏置</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.2</td>
+<td style="text-align: left;">加权边界通量律</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb004 定理 2.2、Zb086 定理 1.3；S3</td>
+</tr>
+<tr>
+<td style="text-align: left;">表 4.1</td>
+<td style="text-align: left;">ONI 偏度与置换检验</td>
+<td style="text-align: left;">观测（F）＋检验</td>
+<td style="text-align: left;">S4、S5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4 读法</td>
+<td style="text-align: left;">非中心性在尾部</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">表 4.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定义 4.1</td>
+<td style="text-align: left;">内容—温度读出</td>
+<td style="text-align: left;">定义／结构选择（I）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.2</td>
+<td style="text-align: left;">零和内容的正偏读出</td>
+<td style="text-align: left;">导出（给定 (4.1)）</td>
+<td style="text-align: left;">§4；S7</td>
+</tr>
+<tr>
+<td style="text-align: left;">判据 (4.5)</td>
+<td style="text-align: left;">零和加在读出上则内容账破缺</td>
+<td style="text-align: left;">导出（反例）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\alpha\)</span> 数值</td>
+<td style="text-align: left;">读出的一阶非对称</td>
+<td style="text-align: left;">观测量（F）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb087,
+  title  = {天气系统的三层账：守恒数分层、边界通量定均值、零和振荡的偏斜},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb087},
+  url    = {https://sdoygb.github.io/Zero/Zb087/}
+}</pre></div><div class="nav"><a href="../Zb086/">← Zb086</a><a href="../Zb088/">Zb088 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

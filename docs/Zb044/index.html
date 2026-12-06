@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb044 · 选择律：幂等选择、投影判据、以及两次选择的复合条件</title>
+<meta name="description" content="选择律：幂等选择、投影判据、以及两次选择的复合条件">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb044 · 选择律：幂等选择、投影判据、以及两次选择的复合条件</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb018（读出与投影）、Zb021（效应与指针基）、Zb043（毁灭—重播种）</td></tr><tr><th>登记日期</th><td>2026-10-30</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇文章把”选择”写成一条<strong>幂等公理</strong>，并把它能推的都推出来：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{幂等}:\ E^2=E\quad(\text{选两次}=\text{选一次});\\
+&amp;\textbf{判据}:\ E\ \text{自伴}+\ \text{幂等}\iff E\ \text{是正交投影};\\
+&amp;\textbf{复合}:\ E_1E_2\ \text{是正交投影}\iff[E_1,E_2]=0;\\
+&amp;\textbf{包含}:\ E_2E_1=E_2\iff\operatorname{ran}E_2\subseteq\operatorname{ran}E_1\quad(E_i=E_i^\ast=E_i^2).
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>三条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>投影判据（定理 2.1）</strong>：自伴 ＋ 幂等 <span class="math inline">\(\iff\)</span> 正交投影。</li>
+<li><strong>复合判据（定理 3.1）</strong>：两个正交投影的乘积仍为正交投影，当且仅当它们交换。</li>
+<li><strong>包含判据（命题 3.3）</strong>：对正交投影，<span class="math inline">\(E_2E_1=E_2\)</span> 等价于像的包含关系。</li>
+</ol>
+<p><strong>一处记账</strong>：「选择是幂等的」是<strong>结构选择（I）</strong>（也可以构造非幂等的粗粒化）；给定它，三条都是定理。</p>
+<hr />
+<h2 id="选择算子">§1 选择算子</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（选择）.</strong> 线性算子 <span class="math inline">\(E:\mathcal H\to\mathcal H\)</span> 称为<strong>选择</strong>，若</p>
+</blockquote>
+<p><span class="math display">\[
+E^2=E .
+\tag{1.1}
+\]</span></p>
+<blockquote>
+<p id="prop-1-2"><strong>命题 1.2（幂等的三条代数后果）.</strong> 若 <span class="math inline">\(E^2=E\)</span>，则</p>
+</blockquote>
+<p><span class="math display">\[
+\operatorname{ran}E=\ker(I-E),\qquad \mathcal H=\operatorname{ran}E\oplus\ker E,\qquad E|_{\operatorname{ran}E}=\mathrm{id} .
+\tag{1.2}
+\]</span></p>
+<p><em>证明.</em> <strong>（i）</strong> <span class="math inline">\(x\in\operatorname{ran}E\Rightarrow x=Ey\Rightarrow(I-E)x=Ey-E^2y=0\)</span>，故 <span class="math inline">\(\operatorname{ran}E\subseteq\ker(I-E)\)</span>；反之 <span class="math inline">\(x\in\ker(I-E)\Rightarrow Ex=x\Rightarrow x\in\operatorname{ran}E\)</span>。 <strong>（ii）</strong> 任给 <span class="math inline">\(x\)</span>，写 <span class="math inline">\(x=Ex+(x-Ex)\)</span>：第一项在 <span class="math inline">\(\operatorname{ran}E\)</span>，第二项 <span class="math inline">\(E(x-Ex)=Ex-E^2x=0\)</span> 在 <span class="math inline">\(\ker E\)</span>。 <strong>（iii）</strong> 对 <span class="math inline">\(x\in\operatorname{ran}E\)</span>，写作 <span class="math inline">\(Ey\)</span>，则 <span class="math inline">\(Ex=E^2y=Ey=x\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (1.2) 是”选一次就进了子空间，再选不动”的代数形式。它是幂等性的直接后果。</p>
+<hr />
+<h2 id="投影判据">§2 投影判据</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（自伴 ＋ 幂等 ⟺ 正交投影）.</strong> 设 <span class="math inline">\(E^2=E\)</span>。则</p>
+</blockquote>
+<p><span class="math display">\[
+E=E^\ast\iff \operatorname{ran}E\perp\ker E .
+\tag{2.1}
+\]</span></p>
+<p>即：<span class="math inline">\(E\)</span> 是到 <span class="math inline">\(\operatorname{ran}E\)</span> 的<strong>正交</strong>投影。</p>
+<p><em>证明.</em> <strong>（⟹）</strong> 取 <span class="math inline">\(x\in\operatorname{ran}E\)</span>、<span class="math inline">\(y\in\ker E\)</span>。由 <span class="math inline">\(E^\ast=E\)</span>：<span class="math inline">\(\langle x,y\rangle=\langle Ex,y\rangle=\langle x,Ey\rangle=\langle x,0\rangle=0\)</span>。 <strong>（⟸）</strong> 设 <span class="math inline">\(\operatorname{ran}E\perp\ker E\)</span>。任取 <span class="math inline">\(u,v\)</span>，把 <span class="math inline">\(u\)</span> 分解为 <span class="math inline">\(u=Eu+(u-Eu)\)</span>（分别属于两个正交子空间）。则</p>
+<p><span class="math display">\[
+\langle Eu,v\rangle=\langle Eu,Ev+(v-Ev)\rangle=\langle Eu,Ev\rangle ,
+\]</span></p>
+<p>（因 <span class="math inline">\(Eu\perp(v-Ev)\)</span>）同理 <span class="math inline">\(\langle u,Ev\rangle=\langle Eu,Ev\rangle\)</span>（因 <span class="math inline">\((u-Eu)\perp Ev\)</span>）。故 <span class="math inline">\(\langle Eu,v\rangle=\langle u,Ev\rangle\)</span> 对一切 <span class="math inline">\(u,v\)</span> 成立，即 <span class="math inline">\(E^\ast=E\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-2"><strong>推论 2.2（投影的秩＝维数）.</strong> <span class="math inline">\(\operatorname{tr}E=\dim\operatorname{ran}E\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 在 <span class="math inline">\(\operatorname{ran}E\)</span> 上 <span class="math inline">\(E\)</span> 是恒等、在 <span class="math inline">\(\ker E\)</span> 上是零（由 (1.2) 的直和分解），故迹等于前者的维数。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这条与 Zb018 定理 1.2（谱定理）合起来说明：读出用的”投影”必须同时满足幂等与自伴；只满足幂等的是<strong>斜投影</strong>，不保内积。</p>
+<hr />
+<h2 id="两次选择">§3 两次选择</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（复合判据）.</strong> 设 <span class="math inline">\(E_1,E_2\)</span> 都是正交投影（<span class="math inline">\(E_i=E_i^\ast=E_i^2\)</span>）。则 <span class="math inline">\(E_1E_2\)</span> 是正交投影当且仅当</p>
+</blockquote>
+<p><span class="math display">\[
+[E_1,E_2]=0 .
+\tag{3.1}
+\]</span></p>
+<p><em>证明.</em> <strong>（⟸）</strong> 若交换，则 <span class="math inline">\((E_1E_2)^2=E_1E_2E_1E_2=E_1^2E_2^2=E_1E_2\)</span>（幂等），且 <span class="math inline">\((E_1E_2)^\ast=E_2^\ast E_1^\ast=E_2E_1=E_1E_2\)</span>（自伴）。 <strong>（⟹）</strong> 若 <span class="math inline">\(E_1E_2\)</span> 是正交投影，则它自伴：<span class="math inline">\(E_1E_2=(E_1E_2)^\ast=E_2E_1\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（交换时的像）.</strong> 若 <span class="math inline">\([E_1,E_2]=0\)</span>，则</p>
+</blockquote>
+<p><span class="math display">\[
+\operatorname{ran}(E_1E_2)=\operatorname{ran}E_1\cap\operatorname{ran}E_2 .
+\tag{3.2}
+\]</span></p>
+<p><em>证明.</em> <span class="math inline">\(\subseteq\)</span>：<span class="math inline">\(E_1E_2x=E_1(E_2x)\in\operatorname{ran}E_1\)</span>，又 <span class="math inline">\(=E_2(E_1x)\in\operatorname{ran}E_2\)</span>。<span class="math inline">\(\supseteq\)</span>：若 <span class="math inline">\(x\in\)</span> 两边，则 <span class="math inline">\(E_1x=x=E_2x\)</span>，故 <span class="math inline">\(E_1E_2x=x\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-3"><strong>命题 3.3（包含判据）.</strong> 对正交投影 <span class="math inline">\(E_1,E_2\)</span>（<span class="math inline">\(E_i=E_i^\ast=E_i^2\)</span>）：</p>
+</blockquote>
+<p><span class="math display">\[
+E_2E_1=E_2\iff\operatorname{ran}E_2\subseteq\operatorname{ran}E_1 .
+\tag{3.3}
+\]</span></p>
+<p><em>证明.</em> <strong>（⟹）</strong> 若 <span class="math inline">\(E_2E_1=E_2\)</span>，两边取伴随并用 <span class="math inline">\(E_i^\ast=E_i\)</span> 得 <span class="math inline">\(E_1E_2=E_2\)</span>。任取 <span class="math inline">\(x\in\operatorname{ran}E_2\)</span>，由命题 1.2 (iii) 有 <span class="math inline">\(E_2x=x\)</span>，故 <span class="math inline">\(x=E_2x=E_1E_2x\in\operatorname{ran}E_1\)</span>。 <strong>（⟸）</strong> 若 <span class="math inline">\(\operatorname{ran}E_2\subseteq\operatorname{ran}E_1\)</span>，则对任意 <span class="math inline">\(y\)</span>，<span class="math inline">\(E_2y\in\operatorname{ran}E_1\)</span>，由命题 1.2 (iii)（<span class="math inline">\(E_1\)</span> 在 <span class="math inline">\(\operatorname{ran}E_1\)</span> 上是恒等）得 <span class="math inline">\(E_1E_2y=E_2y\)</span>，即 <span class="math inline">\(E_1E_2=E_2\)</span>；两边取伴随即得 <span class="math inline">\(E_2E_1=E_2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 三条件连起来给出”选择律”的完整形式：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">情形</th>
+<th style="text-align: left;">条件</th>
+<th style="text-align: left;">后果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">两次选择都有意义</td>
+<td style="text-align: left;"><span class="math inline">\([E_1,E_2]=0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(E_1E_2\)</span> 仍是正交投影</td>
+</tr>
+<tr>
+<td style="text-align: left;">第二次选择被第一次包含</td>
+<td style="text-align: left;"><span class="math inline">\(E_2E_1=E_2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{ran}E_2\subseteq\operatorname{ran}E_1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">（一般情形）</td>
+<td style="text-align: left;">不交换</td>
+<td style="text-align: left;"><span class="math inline">\(E_1E_2\)</span> 是收缩，不是正交投影</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="与毁灭重播种的衔接">§4 与毁灭—重播种的衔接</h2>
+<blockquote>
+<p id="prop-4-1"><strong>命题 4.1（选择是毁灭的线性版）.</strong> 若把 Zb043 的毁灭取为<strong>线性</strong>映射 <span class="math inline">\(f=E\)</span>（投影），则：</p>
+</blockquote>
+<p><span class="math display">\[
+f\circ g=\mathrm{id}\iff g|_{\operatorname{ran}E}=\mathrm{id}\iff E g=E .
+\tag{4.1}
+\]</span></p>
+<p><em>证明.</em> 把 Zb043 定理 1.2 的 <span class="math inline">\(f\)</span> 取为 <span class="math inline">\(E\)</span>：<span class="math inline">\(E\circ g=\mathrm{id}\)</span> 在 <span class="math inline">\(\operatorname{ran}E\)</span> 上成立；由命题 1.2 (iii)，<span class="math inline">\(E\)</span> 在 <span class="math inline">\(\operatorname{ran}E\)</span> 上是恒等，故条件化为 <span class="math inline">\(Eg=E\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 线性情形下，“重播种”就是把子空间里的向量原样放回。这与 Zb043 的集合版本完全一致（截面 = 选代表元），只是把”集合的纤维”换成了”线性空间的核”。</p>
+<hr />
+<h2 id="记账">§5 记账</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">选择幂等 <span class="math inline">\(E^2=E\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">也可以取非幂等的粗粒化</td>
+</tr>
+<tr>
+<td style="text-align: left;">自伴 ⟺ 正交</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">定理 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">复合判据、包含判据（正交投影）</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">定理 3.1、命题 3.3</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="量纲">§6 量纲</h2>
+<ul>
+<li>全部为线性算子与维数；无量纲。</li>
+<li>本篇不引入有量纲常数。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">命题 1.2</td>
+<td style="text-align: left;">幂等的直和分解</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">自伴 ⟺ 正交投影</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.2</td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{tr}E=\dim\operatorname{ran}E\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.1</td>
+<td style="text-align: left;"><span class="math inline">\(E_1E_2\)</span> 是正交投影 ⟺ 交换</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.2／3.3</td>
+<td style="text-align: left;">交像；正交投影的包含判据</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.1</td>
+<td style="text-align: left;">与 Zb043 的衔接</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb044,
+  title  = {选择律：幂等选择、投影判据、以及两次选择的复合条件},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb044},
+  url    = {https://sdoygb.github.io/Zero/Zb044/}
+}</pre></div><div class="nav"><a href="../Zb043/">← Zb043</a><a href="../Zb045/">Zb045 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

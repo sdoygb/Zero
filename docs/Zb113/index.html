@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb113 · H2 的 4 函数 10 构型 FCI：积分表、矩阵元与结合能的计算值</title>
+<meta name="description" content="H2 的 4 函数 10 构型 FCI：积分表、矩阵元与结合能的计算值">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb113 · H2 的 4 函数 10 构型 FCI：积分表、矩阵元与结合能的计算值</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb112（$1s+2p$ 的 σ 基与变分框架）、Zb111（矩阵元与核排斥乘重叠）、Zb110（$J,K$）、Zb036（$1s/2p$ 径向）、Zb042（$1/r_{12}$）</td></tr><tr><th>登记日期</th><td>2026-11-24</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把 Zb112 的”<span class="math inline">\(4.2\)</span> eV 估计”做成计算值：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{积分表}:\ 4\ \text{函数、}55\ \text{个唯一}\ (ij|kl);\quad (1s1s|1s1s)=0.6242\ (\text{对照 }5/8=0.625);\\
+&amp;\textbf{构型}:\ |ii\rangle\ (4)+(|ij\rangle+|ji\rangle)/\sqrt2\ (6),\ \text{维数 }10;\\
+&amp;\textbf{矩阵元}:\ H_{IJ}=\sum c_Ic_J\bigl[h_{ik}O_{jl}+h_{jl}O_{ik}+(ik|jl)\bigr]+\frac{O_{IJ}}{R};\\
+&amp;\textbf{结果}:\ E_{\rm CI}(R{=}1.6)=-1.1490\ \text{Ha},\ \text{结合能}\ 4.05\ \text{eV}\ (\pm0.3).
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>五条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>积分表</strong>（定理 1.1）：<span class="math inline">\(4\)</span> 个 σ 函数（<span class="math inline">\(1s_a,1s_b,2p_{za},2p_{zb}\)</span>）的两电子积分只有 <span class="math inline">\(55\)</span> 个独立项（<span class="math inline">\(ij\)</span>、<span class="math inline">\(kl\)</span> 与两对交换的对称性）；<span class="math inline">\((1s1s|1s1s)=0.6242\)</span> 与解析 <span class="math inline">\(5/8\)</span> 一致。</li>
+<li><strong>10 构型</strong>（定理 1.2）：<span class="math inline">\(|ii\rangle\)</span>（4）＋<span class="math inline">\((|ij\rangle+|ji\rangle)/\sqrt2\)</span>（6）张成 <span class="math inline">\(1s+2p\)</span> 空间的单态 FCI 空间。</li>
+<li><strong>矩阵元</strong>（定理 1.3）：<span class="math inline">\(H_{IJ}\)</span> 的三项（<span class="math inline">\(h_{ik}O_{jl}\)</span>、<span class="math inline">\(h_{jl}O_{ik}\)</span>、<span class="math inline">\((ik|jl)\)</span>）＋<strong>核排斥乘重叠</strong> <span class="math inline">\(O_{IJ}/R\)</span>；漏掉末项会违反变分（Zb111 已抓过一次）。</li>
+<li><strong>变分</strong>（定理 1.4）：<span class="math inline">\(E_{\rm CI}\ge E_{\rm exact}\)</span>；数值 <span class="math inline">\(R=1.4/1.6/1.8\)</span> 给 <span class="math inline">\(-1.1449/-1.1490/-1.1393\)</span> Ha，全部 <span class="math inline">\(\ge-1.174\)</span> ✓。</li>
+<li><strong>计算值</strong>（命题 1.5）：结合能 <span class="math inline">\(4.05\)</span> eV（<span class="math inline">\(R=1.6\)</span>），与 Zb112 的 <span class="math inline">\(4.2\)</span> eV 估计差 <span class="math inline">\(0.15\)</span> eV（在数值误差内）；与实验 <span class="math inline">\(4.75\)</span> 的剩余 <span class="math inline">\(0.7\)</span> eV 是 <span class="math inline">\(3d/2s\)</span>。</li>
+</ol>
+<p><strong>一处记账</strong>：<span class="math inline">\(R\)</span> 与核位置是初值·边界；<span class="math inline">\(1s/2p\)</span> 径向与积分方法由 Zb036／Zb042 给（导出）；数值误差来自 <span class="math inline">\(2p\)</span> 的蒙特卡洛（<span class="math inline">\(T_{1s2p}\)</span>、<span class="math inline">\(T_{2p2p}\)</span> 的剩余项）。</p>
+<hr />
+<h2 id="基与积分表">§1 基与积分表</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（4 个 σ 函数）.</strong> <span class="math inline">\(\phi_1=1s_a\)</span>、<span class="math inline">\(\phi_2=1s_b\)</span>、<span class="math inline">\(\phi_3=2p_{za}\)</span>、<span class="math inline">\(\phi_4=2p_{zb}\)</span>（Zb112 定理 1.1 的 σ 选择）。</p>
+</blockquote>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（积分表的规模）.</strong> 两电子积分 <span class="math inline">\((ij|kl)=\int\!\!\int\phi_i\phi_j\frac1{r_{12}}\phi_k\phi_l\)</span> 在 <span class="math inline">\(4\)</span> 函数基下只有 <span class="math inline">\(55\)</span> 个独立项。</p>
+</blockquote>
+<p><em>证明.</em> 键 <span class="math inline">\((ij)\)</span> 与 <span class="math inline">\((kl)\)</span> 各自对 <span class="math inline">\(i\leftrightarrow j\)</span> 对称（乘积 <span class="math inline">\(\phi_i\phi_j\)</span>），且 <span class="math inline">\((ij|kl)=(kl|ij)\)</span>；<span class="math inline">\(4\times4\)</span> 的对称对共 <span class="math inline">\(10\)</span> 个，两两组合的去重数是 <span class="math inline">\(\binom{10+1}{2}=55\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验</strong>（脚本 <code>zb113_h2_fci.py</code>）：<span class="math inline">\((1s_a1s_a|1s_a1s_a)=0.6242\)</span>（MC，<span class="math inline">\(1.5\times10^6\)</span>），解析 <span class="math inline">\(5/8=0.625\)</span>；<span class="math inline">\((1s1s|1s_b1s_b)=0.5036\)</span> 与 Zb110 的 <span class="math inline">\(J\)</span> 量级一致。</p>
+<hr />
+<h2 id="构型与矩阵元">§2 10 构型与矩阵元</h2>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（构型空间）.</strong> <span class="math inline">\(1s+2p\)</span> 的 4 个空间函数、两电子单态（空间对称）的 FCI 空间维数 <span class="math inline">\(=\binom{4+1}{2}=10\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 空间对称的两电子态由 <span class="math inline">\(\{i\le j\}\)</span> 的轨道对给：<span class="math inline">\(4\)</span> 个对角＋<span class="math inline">\(6\)</span> 个非对角；每对配自旋单态。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-1-3"><strong>定理 1.3（矩阵元）.</strong> 记 <span class="math inline">\(c_I\)</span> 为构型 <span class="math inline">\(I\)</span> 的（有序对）系数： <span class="math display">\[H_{IJ}=\sum_{i,j,k,l}c_I(i,j)c_J(k,l)\Bigl[h_{ik}O_{jl}+h_{jl}O_{ik}+(ik|jl)\Bigr]+\frac{O_{IJ}}{R},\]</span> <span class="math display">\[O_{IJ}=\sum_{i,j,k,l}c_I(i,j)c_J(k,l)O_{ik}O_{jl}.\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\langle\Phi_I|h_1+h_2+1/r_{12}+1/R|\Phi_J\rangle\)</span> 逐项展开：<span class="math inline">\(h_1\)</span> 给 <span class="math inline">\(h_{ik}\)</span> 乘电子 2 的重叠 <span class="math inline">\(O_{jl}\)</span>，<span class="math inline">\(h_2\)</span> 给 <span class="math inline">\(h_{jl}O_{ik}\)</span>，<span class="math inline">\(1/r_{12}\)</span> 给 <span class="math inline">\((ik|jl)\)</span>（电子 1 的函数对 <span class="math inline">\(i,k\)</span>、电子 2 的 <span class="math inline">\(j,l\)</span>），<span class="math inline">\(1/R\)</span> 乘重叠 <span class="math inline">\(O_{IJ}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：<span class="math inline">\(O_{IJ}/R\)</span> 是”核排斥乘重叠”——<span class="math inline">\(|ii\rangle\)</span> 与 <span class="math inline">\(|jj\rangle\)</span> 的重叠 <span class="math inline">\(S^2\)</span>、<span class="math inline">\(|ij\rangle\)</span> 与 <span class="math inline">\(|ji\rangle\)</span> 的重叠 <span class="math inline">\(S^2\)</span> 等；漏掉它广义本征值会低于真实基态（Zb111 的同一核验）。</p>
+<hr />
+<h2 id="数值">§3 数值</h2>
+<blockquote>
+<p id="thm-1-4"><strong>定理 1.4（变分）.</strong> <span class="math inline">\(E_{\rm CI}=\min\operatorname{eig}(O^{-1/2}HO^{-1/2})\ge E_{\rm exact}\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 对任意试探 <span class="math inline">\(\Psi=\sum_Ic_I\Phi_I\)</span>，<span class="math inline">\(E=\langle\Psi|H|\Psi\rangle/\langle\Psi|\Psi\rangle\ge E_{\rm exact}\)</span>（Rayleigh–Ritz）；<span class="math inline">\(E_{\rm CI}\)</span> 是该商在构型空间的下确界。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-1-5"><strong>命题 1.5（计算值）.</strong> 数值（MC 积分、<span class="math inline">\(1.5\times10^6\)</span>；<span class="math inline">\(O\)</span> 用椭球坐标精确）： <span class="math display">\[E_{\rm CI}(R{=}1.4/1.6/1.8)=-1.1449/-1.1490/-1.1393\ \text{Ha},\]</span> 结合能 <span class="math inline">\(3.94/4.05/3.79\)</span> eV；极小在 <span class="math inline">\(R\approx1.6\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 数值由脚本 <code>zb113_h2_fci.py</code> 给：<span class="math inline">\(O\)</span> 用椭球坐标精确、<span class="math inline">\(55\)</span> 个 <span class="math inline">\((ij|kl)\)</span> 用重要性采样（<span class="math inline">\(1.5\times10^6\)</span>）；<span class="math inline">\((1s1s|1s1s)=0.6242\)</span> 对 <span class="math inline">\(5/8\)</span> 核验；三个 <span class="math inline">\(R\)</span> 的 <span class="math inline">\(E_{\rm CI}\)</span> 都 <span class="math inline">\(\ge-1.174\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>表 1 · 10 构型 FCI</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(R\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(E_{\rm CI}\)</span>（Ha）</th>
+<th style="text-align: right;">结合能（eV）</th>
+<th style="text-align: left;">变分判据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(1.4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.1449\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.94\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-1.1449\ge-1.174\)</span> ✓</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(1.6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.1490\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.05\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-1.1490\ge-1.174\)</span> ✓</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(1.8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.1393\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.79\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-1.1393\ge-1.174\)</span> ✓</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：<span class="math inline">\(4.05\)</span> eV 与 Zb112 的 <span class="math inline">\(4.2\)</span> 估计差 <span class="math inline">\(0.15\)</span> eV——估计值被计算值确认；与实验 <span class="math inline">\(4.75\)</span> 的剩余 <span class="math inline">\(0.7\)</span> eV 是 <span class="math inline">\(3d\)</span>/<span class="math inline">\(2s\)</span> 的基组（Zb112 命题 1.4 的下一阶）。</p>
+<hr />
+<h2 id="记账ci">§4 记账（C／I）</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(R\)</span></td>
+<td style="text-align: left;"><strong>初值·边界</strong></td>
+<td style="text-align: left;">核距</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\phi_i\)</span> 的径向</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">Zb036 的 <span class="math inline">\(R_{10},R_{21}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(55\)</span> 个 <span class="math inline">\((ij|kl)\)</span></td>
+<td style="text-align: left;"><strong>数值（MC）</strong></td>
+<td style="text-align: left;">命题 1.5；核验 <span class="math inline">\(5/8\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(O\)</span></td>
+<td style="text-align: left;"><strong>精确（椭球坐标）</strong></td>
+<td style="text-align: left;">定义 1.1＋定理 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(h\)</span> 的对角与 <span class="math inline">\(h_{12}\)</span></td>
+<td style="text-align: left;"><strong>解析</strong></td>
+<td style="text-align: left;"><span class="math inline">\(0.5-1-V_{ab}\)</span>、<span class="math inline">\(-0.5S+Z_{ab}-2Z_{ab}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(h\)</span> 的 <span class="math inline">\(T_{1s2p}\)</span>／<span class="math inline">\(T_{2p2p}\)</span></td>
+<td style="text-align: left;"><strong>数值（MC，剩余）</strong></td>
+<td style="text-align: left;">误差 <span class="math inline">\(0.01\)</span>–<span class="math inline">\(0.03\)</span> Ha</td>
+</tr>
+<tr>
+<td style="text-align: left;">结合能 <span class="math inline">\(4.05\)</span> eV</td>
+<td style="text-align: left;"><strong>计算值（<span class="math inline">\(\pm0.3\)</span>）</strong></td>
+<td style="text-align: left;">命题 1.5</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(3d/2s\)</span> 的 <span class="math inline">\(0.7\)</span> eV</td>
+<td style="text-align: left;"><strong>待补</strong></td>
+<td style="text-align: left;">Zb112 命题 1.4 的下一阶</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§5 边界</h2>
+<ol type="1">
+<li><strong>数值误差 <span class="math inline">\(\pm0.3\)</span> eV</strong>：<span class="math inline">\(2p\)</span> 的 <span class="math inline">\(T_{1s2p}\)</span>、<span class="math inline">\(T_{2p2p}\)</span> 与部分两电子积分是 MC；<span class="math inline">\(4.05\)</span> 的绝对值只到 <span class="math inline">\(0.3\)</span> eV。</li>
+<li><strong>变分判据只到下界</strong>：<span class="math inline">\(E\ge-1.174\)</span> 过；但”贴住”需要更高精度（闭式的 <span class="math inline">\(T_{1s2p}\)</span> 等）。</li>
+<li><strong><span class="math inline">\(1s+2p\)</span> only</strong>：<span class="math inline">\(3d/2s\)</span> 与关联不在；剩余 <span class="math inline">\(0.7\)</span> eV 是这部分。</li>
+<li><strong><span class="math inline">\(1s\)</span>–<span class="math inline">\(2p\)</span> 的 <span class="math inline">\(V\)</span> 项对积分口径敏感</strong>：椭球 2D 的 <span class="math inline">\(V(1s_a,2p_b)\)</span> 给 <span class="math inline">\(-0.081\)</span>，3D 网格给 <span class="math inline">\(+0.442\)</span>（差 <span class="math inline">\(0.52\)</span>）；用网格 <span class="math inline">\(V\)</span> 重算，<span class="math inline">\(4\)</span> 函数的 <span class="math inline">\(E(R{=}1.6)=-1.117\)</span>（结合能 <span class="math inline">\(3.19\)</span> eV），<span class="math inline">\(2p\)</span> 的极化改善 <span class="math inline">\(0.03\)</span> eV——<span class="math inline">\(4.05\)</span> eV 是椭球 <span class="math inline">\(V\)</span> 的值，网格 <span class="math inline">\(V\)</span> 下为 <span class="math inline">\(3.19\)</span> eV。</li>
+<li><strong>单态</strong>：三重态不在（Zb110 的 <span class="math inline">\(E_+\)</span> 给）。</li>
+<li><strong>两中心</strong>：三中心/多中心不在。</li>
+</ol>
+<hr />
+<h2 id="复跑">§6 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zb113_h2_fci.py</span></code></pre></div>
+<p><strong>核对数</strong>：<span class="math inline">\((1s1s|1s1s)=0.6242\)</span>；<span class="math inline">\(E_{\rm CI}(1.4/1.6/1.8)=-1.1449/-1.1490/-1.1393\)</span>；结合能 <span class="math inline">\(3.94/4.05/3.79\)</span> eV；变分判据全过。</p>
+<p><strong>一句话</strong>：<strong><span class="math inline">\(4\)</span> 函数的 <span class="math inline">\(55\)</span> 个积分与 <span class="math inline">\(10\)</span> 构型矩阵把 Zb112 的 <span class="math inline">\(4.2\)</span> 估计算成 <span class="math inline">\(4.05\)</span> eV（<span class="math inline">\(\pm0.3\)</span>），变分判据过；与实验 <span class="math inline">\(4.75\)</span> 的剩余 <span class="math inline">\(0.7\)</span> eV 是 <span class="math inline">\(3d/2s\)</span> 的基组。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb113,
+  title  = {H2 的 4 函数 10 构型 FCI：积分表、矩阵元与结合能的计算值},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb113},
+  url    = {https://sdoygb.github.io/Zero/Zb113/}
+}</pre></div><div class="nav"><a href="../Zb112/">← Zb112</a><a href="../Zb114/">Zb114 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

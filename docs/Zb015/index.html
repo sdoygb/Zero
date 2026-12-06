@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb015 · 时空动态与四维 Lorentzian：ADM 分解、号差、静态性的对称判据</title>
+<meta name="description" content="时空动态与四维 Lorentzian：ADM 分解、号差、静态性的对称判据">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb015 · 时空动态与四维 Lorentzian：ADM 分解、号差、静态性的对称判据</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb008（代数骨架：号差与场方程）、Zb011（维数账）、Zb012（弱场与泊松）、Zb013（张量扇区）</td></tr><tr><th>登记日期</th><td>2026-10-30</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把”四维时空”从口号变成三个可算的部件：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{ADM}: \ g=-N^2dt^2+h_{ij}(dx^i+\beta^idt)(dx^j+\beta^jdt);\\
+&amp;\textbf{号差}: \ h\ \text{正定}\Longrightarrow\operatorname{sign}g=(1,3)\quad(\text{恒等式});\\
+&amp;\textbf{静态判据}:\ \text{时间平移不变}+\text{解唯一}\Longrightarrow\text{解与 }t\ \text{无关}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>ADM 号差定理（定理 2.2）</strong>：只要空间度规 <span class="math inline">\(h\)</span> 正定，ADM 度规的号差恒为 <span class="math inline">\((1,3)\)</span>，与 <span class="math inline">\(N\)</span>、<span class="math inline">\(\beta\)</span> 的取值无关。</li>
+<li><strong>静态判据（命题 6.1）</strong>：若方程与源都不含时间、且解唯一，则解不随时间变化。</li>
+<li><strong>粒子驱动（命题 6.2）</strong>：源的时变是”时空动态”的唯一来源；源不变时，解静态。</li>
+<li><strong>三件套是一个对象 ＋ 动态扇区计数（§3）</strong>：<span class="math inline">\((N,h_{ij},K_{ij})\)</span> 是同一个边权场的三种投影——<span class="math inline">\(N\)</span> 是局部格距（命题 3.2）、<span class="math inline">\(K\)</span> 是边权的步导数（命题 3.3）、TT 自由度是保体积的各向异性调制（命题 3.4）。故 GR 的这些组件不必逐个重建。</li>
+</ol>
+<p><strong>两处记账</strong>：把时间当作切片参数（<span class="math inline">\(t\)</span> 的纤维化）是<strong>结构选择（I）</strong>；<span class="math inline">\(N\)</span>、<span class="math inline">\(\beta\)</span> 是<strong>解</strong>而不是约定（推论 2.3 说明号差不依赖它们，故它们承载的是动力学而非符号选择）。</p>
+<hr />
+<h2 id="时间切片">§1 时间切片</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（纤维化）.</strong> 时空记为 <span class="math inline">\(M=I\times\Sigma\)</span>，<span class="math inline">\(t\)</span> 为切片参数、<span class="math inline">\(\Sigma\)</span> 为三维空间（<span class="math inline">\(h\)</span> 为其度规）。场的演化写成 <span class="math inline">\(t\mapsto u(t,\cdot)\)</span>。</p>
+</blockquote>
+<blockquote>
+<p><strong>结构选择（I）（切片）.</strong> “把时空切成 <span class="math inline">\(t\)</span> 的等值面”是本库的<strong>结构选择</strong>：条款只给步指标，把步指标读成切片参数是额外的一步。</p>
+</blockquote>
+<p><strong>读法.</strong> 切片一旦选定，<span class="math inline">\(t\)</span> 方向的”分量”（<span class="math inline">\(N\)</span>、<span class="math inline">\(\beta\)</span>）与空间方向的”分量”（<span class="math inline">\(h\)</span>）就是两类对象；下面说明这两类如何组装成一个四维度规。</p>
+<hr />
+<h2 id="adm-分解与号差">§2 ADM 分解与号差</h2>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（ADM 度规）.</strong> 给定三维正定度规 <span class="math inline">\(h_{ij}\)</span>、lapse <span class="math inline">\(N&gt;0\)</span>、shift <span class="math inline">\(\beta^i\)</span>，定义</p>
+</blockquote>
+<p><span class="math display">\[
+g=-N^2\,dt^2+h_{ij}\bigl(dx^i+\beta^idt\bigr)\bigl(dx^j+\beta^jdt\bigr).
+\tag{2.1}
+\]</span></p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（号差定理）.</strong> 若 <span class="math inline">\(h\)</span> 在 <span class="math inline">\(\mathbb R^3\)</span> 上正定、<span class="math inline">\(N\ne0\)</span>，则 <span class="math inline">\(g\)</span> 是非退化对称双线性型且</p>
+</blockquote>
+<p><span class="math display">\[
+\operatorname{sign}(g)=(1,3).
+\tag{2.2}
+\]</span></p>
+<p><em>证明.</em> 对任意非零切向量 <span class="math inline">\(v=(dt,dx)\in\mathbb R\times\mathbb R^3\)</span>：</p>
+<p><span class="math display">\[
+g(v,v)=-N^2(dt)^2+h\bigl(dx+\beta\,dt,\ dx+\beta\,dt\bigr).
+\]</span></p>
+<p><strong>（i）<span class="math inline">\(dt=0\)</span></strong>：<span class="math inline">\(g(v,v)=h(dx,dx)\ge0\)</span>，等号当且仅当 <span class="math inline">\(dx=0\)</span>（<span class="math inline">\(h\)</span> 正定），即 <span class="math inline">\(v=0\)</span>；故限制在空间切片上是正定的（<span class="math inline">\(3\)</span> 个正方向）。 <strong>（ii）<span class="math inline">\(dt\ne0\)</span></strong>：固定 <span class="math inline">\(dt\)</span>，令 <span class="math inline">\(dx=-\beta\,dt\)</span>，得 <span class="math inline">\(g=-N^2(dt)^2&lt;0\)</span>（一个负方向）；取 <span class="math inline">\(dx=-\beta\,dt+w\)</span> 且 <span class="math inline">\(h(w,w)\)</span> 足够大，得 <span class="math inline">\(g&gt;0\)</span>。 故 <span class="math inline">\(g\)</span> 在四维上有 <span class="math inline">\(1\)</span> 个负、<span class="math inline">\(3\)</span> 个正方向，非退化，号差 <span class="math inline">\((1,3)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-3"><strong>推论 2.3（<span class="math inline">\(N\)</span>、<span class="math inline">\(\beta\)</span> 不改号差）.</strong> 号差与 <span class="math inline">\(N&gt;0\)</span>、<span class="math inline">\(\beta\in\mathbb R^3\)</span> 的取值无关；它们影响的是零锥的形状与”哪条线是时间”。</p>
+</blockquote>
+<p><em>证明.</em> 定理 2.2 的证明只用 <span class="math inline">\(N\ne0\)</span> 与 <span class="math inline">\(h\)</span> 正定。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这一条把两件事分开：<strong>号差是恒等式</strong>（由 <span class="math inline">\(h\)</span> 正定与 <span class="math inline">\(-N^2dt^2\)</span> 的符号给出），<strong><span class="math inline">\(N\)</span>、<span class="math inline">\(\beta\)</span> 是解</strong>（它们由场方程定，不是符号约定）。</p>
+<hr />
+<h2 id="三件套是一个对象的三种投影">§3 三件套是一个对象的三种投影</h2>
+<p>本节的用途：把 <span class="math inline">\((N,h_{ij},K_{ij})\)</span> 从”三个独立场”改读成<strong>同一个边权场的三种投影</strong>。这一步让 GR 的组件清单不必逐个重建。</p>
+<blockquote>
+<p id="def-3-1"><strong>定义 3.1（边权场）.</strong> 由 Zb009，舞台的边权由闭路计数给出：</p>
+</blockquote>
+<p><span class="math display">\[
+w_{ij}=w^{(k)}_{ij}=k\,A_{ij}(A^{k-1})_{ij}\ \ (\text{或大 }k\text{ 极限 }\phi_i\phi_jA_{ij}).
+\tag{3.1}
+\]</span></p>
+<p>它对称、非负，其<strong>各向同性部分</strong>给出局部标度、<strong>各向异性部分</strong>给出方向结构。</p>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（lapse <span class="math inline">\(=\)</span> 局部格距）.</strong> 由 Zb005 推论 4.7，一步的固有时间为 <span class="math inline">\(\Delta t=a/c\)</span>。若格距随位置变（<span class="math inline">\(a=a(x)\)</span>），则</p>
+</blockquote>
+<p><span class="math display">\[
+N(x)=\frac{a(x)}{a_0}\quad(\text{取 }a_0\ \text{为参考格距}).
+\tag{3.2}
+\]</span></p>
+<p>即：<strong>lapse 不是独立的场，它就是（相对于参考的）局部格距</strong>。</p>
+<p><em>证明.</em> ADM 中沿法向观察者的固有时为 <span class="math inline">\(N\,dt\)</span>；本库中一步的固有时为 <span class="math inline">\(a/c\)</span>，而坐标时间 <span class="math inline">\(t=\tau\)</span>（步指标）时 <span class="math inline">\(dt=1\)</span> 步，故 <span class="math inline">\(N=a\,c^{-1}\big/(a_0c^{-1})=a/a_0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-3"><strong>命题 3.3（外曲率 <span class="math inline">\(=\)</span> 边权的步导数）.</strong> 由 <span class="math inline">\(K_{ij}=\dfrac{1}{2N}\partial_th_{ij}\)</span> 与 <span class="math inline">\(t=\tau\,a_0/c\)</span>：</p>
+</blockquote>
+<p><span class="math display">\[
+K_{ij}=\frac{1}{2N}\cdot\frac{a_0}{c}\,\partial_\tau h_{ij}
+=\frac{1}{2}\cdot\frac{a_0^2}{a\,c}\,\partial_\tau h_{ij},
+\tag{3.3}
+\]</span></p>
+<p>其中 <span class="math inline">\(h\)</span> 是 <span class="math inline">\(w\)</span> 的各向同性部分。故 <span class="math inline">\(K\)</span> 不是新对象：<strong>它是同一个 <span class="math inline">\(w\)</span> 对步的一阶导数</strong>。</p>
+<p><em>证明.</em> 代入 <span class="math inline">\(\partial_t=\dfrac{a_0}{c}\partial_\tau\)</span> 与 (3.2) 即得；<span class="math inline">\(h\)</span> 由 <span class="math inline">\(w\)</span> 给出（Zb009）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-4"><strong>命题 3.4（TT 载体＝保体积的各向异性调制）.</strong> 在方格的边权上加各向异性调制</p>
+</blockquote>
+<p><span class="math display">\[
+w^{(x)}=1+\varepsilon,\qquad w^{(y)}=1-\varepsilon
+\tag{3.4}
+\]</span></p>
+<p>则迹 <span class="math inline">\(\operatorname{tr}L=2\sum_ew_e\)</span> 与 <span class="math inline">\(\varepsilon\)</span> 无关（保体积），而谱的方向结构随 <span class="math inline">\(\varepsilon\)</span> 变。</p>
+<p><span class="math display">\[
+\operatorname{tr}L(\varepsilon=0)=\operatorname{tr}L(\varepsilon.05)=\operatorname{tr}L(\varepsilon.2)=256\quad(8\times8\ \text{方格}).
+\tag{3.5}
+\]</span></p>
+<p><em>证明.</em> <span class="math inline">\(\operatorname{tr}L=2\sum_ew_e\)</span>；两类边各 <span class="math inline">\(2n_xn_y\)</span> 条，权重和为 <span class="math inline">\((1+\varepsilon)+(1-\varepsilon)=2\)</span>，与 <span class="math inline">\(\varepsilon\)</span> 无关。数值核对见 (3.5)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-5"><strong>命题 3.5（动态扇区的自由数据）.</strong> 三维对称二阶张量有 <span class="math inline">\(6\)</span> 个分量。ADM 的两个约束恒等式（§4 定理 4.1）给出 <span class="math inline">\(1+3=4\)</span> 个方程：Hamiltonian 定迹、动量定纵向。故</p>
+</blockquote>
+<p><span class="math display">\[
+\underbrace{6}_{\text{分量}}=\underbrace{1}_{\text{迹}}+\underbrace{3}_{\text{纵向}}+\underbrace{2}_{\text{TT}},
+\qquad
+\text{自由数据}\ =\ K^{\rm TT}\ \text{的 2 个分量}.
+\tag{3.6}
+\]</span></p>
+<p><em>证明.</em> 计数：<span class="math inline">\(K_{ij}\)</span> 对称、<span class="math inline">\(3\times3\)</span>，故 <span class="math inline">\(6\)</span> 个分量。迹是 <span class="math inline">\(1\)</span> 维（<span class="math inline">\(\delta_{ij}\)</span>）；纵向形如 <span class="math inline">\(D_iV_j+D_jV_i\)</span>，由 <span class="math inline">\(V\)</span> 的 <span class="math inline">\(3\)</span> 个分量给出；余下部分满足 <span class="math inline">\(D_iK^{ij}=0\)</span>、<span class="math inline">\(K^i{}_i=0\)</span>，维数 <span class="math inline">\(6-1-3=2\)</span>。约束方程数：Hamiltonian <span class="math inline">\(1\)</span> 个（对 <span class="math inline">\(K\)</span> 没有时间导数）、动量 <span class="math inline">\(3\)</span> 个（只含 <span class="math inline">\(D_jK\)</span>），共 <span class="math inline">\(4\)</span> 个，正好定住迹与纵向。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (3.6) 说明动态扇区的<strong>载体与计数都齐了</strong>：<span class="math inline">\(K^{\rm TT}\)</span> 的 2 个分量正是引力子的两个偏振（与 Zb013 的两个偏振同一维数）。由命题 3.4，它们在本库有现成的运动学载体——保体积、各向异性的边权调制。</p>
+<p><span class="math display">\[
+\boxed{\;\text{动态扇区的形态}:\ \text{自由数据}=K^{\rm TT}\ (2);\quad \text{载体}=\text{保体积各向异性调制};\quad \text{演化律}\ \text{见命题 3.6}.\;}
+\tag{3.7}
+\]</span></p>
+<blockquote>
+<p id="prop-3-6"><strong>命题 3.6（演化律的归属）.</strong> <span class="math inline">\(K^{\rm TT}\)</span> 的两个分量是否被源激发，取决于源与 <span class="math inline">\(K^{\rm TT}\)</span> 的耦合项；而源的独立性由 Zb008 命题 12.3 给出（源与度规来自两类输入）。故演化律的形态是「源的一个分量驱动 <span class="math inline">\(K^{\rm TT}\)</span>」，本库尚缺这条耦合的显式形式。</p>
+</blockquote>
+<p><em>证明.</em> 由 Zb008 命题 12.3：源 <span class="math inline">\(x\)</span> 与度规 <span class="math inline">\(g\)</span> 独立；由命题 3.5：<span class="math inline">\(K^{\rm TT}\)</span> 是自由数据。自由数据只能由源来定，故耦合形态如上。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>指针.</strong> 对把边权演化取为 Ollivier–Ricci 流的候选的检验（<span class="math inline">\(K_4\)</span> 上曲率恒定、流是整体缩放）见 <code>Zb017</code> 命题 6.7。</p>
+<p><strong>读法（组件重分类）.</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">GR 组件</th>
+<th style="text-align: left;">干什么</th>
+<th style="text-align: left;">本库的对应物</th>
+<th style="text-align: left;">需要逐个重建吗</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(h_{ij}\)</span></td>
+<td style="text-align: left;">距离</td>
+<td style="text-align: left;"><span class="math inline">\(w\)</span> 的各向同性部分</td>
+<td style="text-align: left;">否</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N\)</span></td>
+<td style="text-align: left;">固有时间流逝率</td>
+<td style="text-align: left;">局部格距 <span class="math inline">\(a(x)\)</span>（命题 3.2）</td>
+<td style="text-align: left;">否</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_{ij}\)</span></td>
+<td style="text-align: left;">切片的嵌入速度</td>
+<td style="text-align: left;"><span class="math inline">\(\partial_\tau w\)</span> 的各向异性部分（命题 3.3）</td>
+<td style="text-align: left;">否</td>
+</tr>
+<tr>
+<td style="text-align: left;">TT 自由度</td>
+<td style="text-align: left;">引力波两偏振</td>
+<td style="text-align: left;">保体积各向异性调制（命题 3.4）</td>
+<td style="text-align: left;">否</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\beta^i\)</span></td>
+<td style="text-align: left;">坐标冗余</td>
+<td style="text-align: left;">无对应，也不需要</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>记账.</strong> 场方程必须导出的只有<strong>形式</strong>（Zb008 §9–§12）；度规的三件套本库用<strong>一个对象</strong>承接。故剩下的唯一一条是：</p>
+<p><span class="math display">\[
+\boxed{\;\text{边权场的步导数}\ \partial_\tau w\ \text{由什么定};\;}
+\tag{3.8}
+\]</span></p>
+<p>（这条记为「开放」，背靠 Zb008 推论 12.1 的场方程：方程的右端含源，而源是否激发 <span class="math inline">\(\partial_\tau w\)</span> 尚未建立。）</p>
+<hr />
+<h2 id="adm-的两个约束恒等式">§4 ADM 的两个约束恒等式</h2>
+<p>§3 说 <span class="math inline">\(K\)</span> 是边权的步导数。本节给出 <span class="math inline">\(K\)</span> 进场的<strong>方式</strong>——它不出现在左端的约束里，只出现在演化部分。</p>
+<blockquote>
+<p id="def-4-0"><strong>定义 4.0（法帧分量）.</strong> 取单位法向 <span class="math inline">\(n^a\)</span>（<span class="math inline">\(n^an_a=-1\)</span>）、空间协变导数 <span class="math inline">\(D_i\)</span>，外曲率</p>
+</blockquote>
+<p><span class="math display">\[
+K_{ij}=\frac{1}{2N}\bigl(\partial_th_{ij}-D_i\beta_j-D_j\beta_i\bigr).
+\tag{4.1}
+\]</span></p>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（Hamiltonian 与动量约束恒等式）.</strong> 对任意叶化，</p>
+</blockquote>
+<p><span class="math display">\[
+2\,n^an^bG_{ab}={}^{(3)}R+K^2-K_{ij}K^{ij},
+\qquad
+n^aG_{ai}=-\,D_j\bigl(K^j{}_i-\delta^j{}_iK\bigr).
+\tag{4.2}
+\]</span></p>
+<p><em>证明.</em> 把四维 Riemann 张量按法向与空间方向分解（Gauss–Codazzi 关系）：空间块给 <span class="math inline">\({}^{(3)}R_{ijkl}\)</span> 与 <span class="math inline">\(K\)</span> 的二次项，法-空间块给 <span class="math inline">\(D K\)</span> 项。对 <span class="math inline">\(G_{ab}=R_{ab}-\frac12Rg_{ab}\)</span> 取 <span class="math inline">\(n^an^b\)</span> 与 <span class="math inline">\(n^a(\cdot)_{i}\)</span> 两个投影，即得 (4.1)–(4.2)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-4-2"><strong>推论 4.2（<span class="math inline">\(K=0\)</span> 时混合分量消失）.</strong> 若 <span class="math inline">\(K_{ij}=0\)</span> 且 <span class="math inline">\(\beta^i=0\)</span>，则</p>
+</blockquote>
+<p><span class="math display">\[
+2n^an^bG_{ab}={}^{(3)}R,\qquad n^aG_{ai}\equiv0 .
+\tag{4.3}
+\]</span></p>
+<p><em>证明.</em> 把 <span class="math inline">\(K=0\)</span>、<span class="math inline">\(\beta=0\)</span> 代入 (4.1)：第一式只剩 <span class="math inline">\({}^{(3)}R\)</span>；第二式的右端 <span class="math inline">\(D_j(0)=0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（<span class="math inline">\(K\)</span> 在方程里的位置）.</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">分量</th>
+<th style="text-align: left;">含 <span class="math inline">\(K\)</span> 吗</th>
+<th style="text-align: left;">在方程里扮演什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(2n^an^bG_{ab}\)</span>（Hamiltonian）</td>
+<td style="text-align: left;">含 <span class="math inline">\(K^2\)</span>、<span class="math inline">\(K_{ij}K^{ij}\)</span></td>
+<td style="text-align: left;"><strong>约束</strong>：不含时间导数</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(n^aG_{ai}\)</span>（动量）</td>
+<td style="text-align: left;">含 <span class="math inline">\(D_jK\)</span></td>
+<td style="text-align: left;"><strong>约束</strong>：只含空间导数</td>
+</tr>
+<tr>
+<td style="text-align: left;">空间-空间分量 <span class="math inline">\(G_{ij}\)</span></td>
+<td style="text-align: left;">含 <span class="math inline">\(\partial_tK\)</span></td>
+<td style="text-align: left;"><strong>演化</strong></td>
+</tr>
+</tbody>
+</table>
+<p>由 (4.1)：<span class="math inline">\(K\)</span> 的一次时间导数只出现在空间-空间分量里；前两个分量对 <span class="math inline">\(K\)</span> <strong>没有时间导数</strong>，故它们是约束而不是演化方程。这就是”约束 <span class="math inline">\(4\)</span> 个、演化 <span class="math inline">\(6\)</span> 个”的来源。</p>
+<hr />
+<h2 id="静态球对称真空schwarzschild-是唯一解">§5 静态球对称真空：Schwarzschild 是唯一解</h2>
+<p>本节把 §4 的两个约束恒等式在<strong>球对称真空</strong>下解到底。这是本库里第一条<strong>完整的非线性解</strong>。</p>
+<blockquote>
+<p><strong>设定 5.1.</strong> 取静态（<span class="math inline">\(K=0,\ \beta=0\)</span>）、球对称、真空（<span class="math inline">\(T_{ab}=0\)</span>），并用渐近平坦（<span class="math inline">\(N\to1\)</span>、<span class="math inline">\(h\to\)</span> 平直）定标。</p>
+</blockquote>
+<blockquote>
+<p id="thm-5-2"><strong>定理 5.2（空间部分）.</strong> 在设定 5.1 下，</p>
+</blockquote>
+<p><span class="math display">\[
+h_{rr}=\frac{r}{a+r},\qquad h=r^2\,d\Omega^2 ,
+\tag{5.1}
+\]</span></p>
+<p><span class="math inline">\(a\)</span> 是积分常数。</p>
+<p><em>证明.</em> 球对称空间度规写作 <span class="math inline">\(h=A(r)dr^2+r^2d\Omega^2\)</span>，其 Ricci 标量为</p>
+<p><span class="math display">\[
+{}^{(3)}R=\frac{2}{r^2}\Bigl(1-\frac1A\Bigr)+\frac{2A&#39;}{rA^2}.
+\]</span></p>
+<p>由 §4 推论 4.2，真空给 <span class="math inline">\({}^{(3)}R=0\)</span>。乘以 <span class="math inline">\(r^2A^2/2\)</span> 得 <span class="math inline">\(A^2-A+rA&#39;=0\)</span>，即</p>
+<p><span class="math display">\[
+\frac{dA}{A(1-A)}=\frac{dr}{r}
+\ \Longrightarrow\
+\ln\frac{A}{1-A}=\ln r+\text{const}
+\ \Longrightarrow\
+A=\frac{r}{a+r} .
+\]</span></p>
+<p><span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-5-3"><strong>定理 5.3（lapse）.</strong> 在设定 5.1 下，<span class="math inline">\(N\)</span> 由</p>
+</blockquote>
+<p><span class="math display">\[
+D_iD_jN=N\,{}^{(3)}R_{ij}
+\tag{5.2}
+\]</span></p>
+<p>决定。取迹并用 <span class="math inline">\({}^{(3)}R=0\)</span>，得 <span class="math inline">\(D^2N=0\)</span>，其球对称解为</p>
+<p><span class="math display">\[
+N=c\,\sqrt{1-\frac{2M}{r}},\qquad a=-2M .
+\tag{5.3}
+\]</span></p>
+<p><em>证明.</em> (5.2) 由 ADM 演化方程在 <span class="math inline">\(K=0\)</span>、<span class="math inline">\(\beta=0\)</span> 处的静态度规给出。取迹：<span class="math inline">\(D^2N=N{}^{(3)}R=0\)</span>。在 <span class="math inline">\(h\)</span> 下</p>
+<p><span class="math display">\[
+D^2N=\frac{1}{r^2\sqrt A}\,\partial_r\Bigl(\frac{r^2}{\sqrt A}N&#39;\Bigr)=0
+\ \Longrightarrow\
+N&#39;=\frac{c\,\sqrt A}{r^2}=\frac{c}{r^2}\Bigl(1-\frac{2M}{r}\Bigr)^{-1/2},
+\]</span></p>
+<p>积分并取 <span class="math inline">\(N\to1\)</span> 得 (5.3)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验.</strong> 对 <span class="math inline">\(N=\sqrt{1-2M/r}\)</span> 与 Schwarzschild 空间度规，逐分量核对 (5.2)：sympy 精确为零（含 <span class="math inline">\(D_iD_jN-N{}^{(3)}R_{ij}\)</span> 的 <span class="math inline">\(6\)</span> 个独立分量）。</p>
+<blockquote>
+<p id="cor-5-4"><strong>推论 5.4（唯一性）.</strong> 在设定 5.1 下，解的空间部分是 (5.1)、时间部分是 (5.3)，仅含一个自由参数 <span class="math inline">\(M\)</span>（质量的积分常数）。故</p>
+</blockquote>
+<p><span class="math display">\[
+\boxed{\;g=-\Bigl(1-\frac{2M}{r}\Bigr)dt^2+\Bigl(1-\frac{2M}{r}\Bigr)^{-1}dr^2+r^2d\Omega^2\;}
+\tag{5.4}
+\]</span></p>
+<p>是唯一解。</p>
+<p><em>证明.</em> 由定理 5.2 与 5.3：<span class="math inline">\(h\)</span> 由一阶 ODE 定出，含一个常数；<span class="math inline">\(N\)</span> 由一阶 ODE 定出，含两个常数（<span class="math inline">\(c\)</span> 与 <span class="math inline">\(M\)</span>），渐近平坦去掉一个。合并后只剩 <span class="math inline">\(M\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（这条结果在库里的位置）.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">层次</th>
+<th style="text-align: left;">状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">场方程的形式</td>
+<td style="text-align: left;">定理（Zb008 §9–§12）</td>
+</tr>
+<tr>
+<td style="text-align: left;">ADM 约束恒等式</td>
+<td style="text-align: left;">定理（§4）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>静态球对称真空的完整解</strong></td>
+<td style="text-align: left;"><strong>定理（§5）</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">一般情形的解</td>
+<td style="text-align: left;">需要源与 PDE，属具名条件（§5）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>记账.</strong> 推论 5.4 的输入只有三条：静态（结构选择）、球对称（结构选择）、真空（源的一种取值）。<span class="math inline">\(M\)</span> 是<strong>初值·边界</strong>类（积分常数），不是新参数。</p>
+<blockquote>
+<p id="cor-5-5"><strong>推论 5.5（光线偏折）.</strong> 在设定 5.1 的解 (5.4) 上取零测地线。则碰撞参数为 <span class="math inline">\(b\)</span> 的光线偏折角为 <span class="math display">\[
+\alpha=\frac{4M}{b}+O\!\left(\frac{M^2}{b^2}\right).
+\tag{5.5}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 取 <span class="math inline">\(c=1\)</span>。把 (5.4) 换到 isotropic 坐标 <span class="math inline">\(r_{\rm S}=r\bigl(1+\frac{M}{2r}\bigr)^2\)</span>： <span class="math display">\[
+ds^2=-N^2dt^2+B^2\bigl(dr^2+r^2d\Omega^2\bigr),\qquad
+N=\frac{1-\frac{M}{2r}}{1+\frac{M}{2r}},\quad B=\Bigl(1+\frac{M}{2r}\Bigr)^2 .
+\]</span> 零条件 <span class="math inline">\(ds^2=0\)</span> 给坐标速度 <span class="math inline">\(v=N/B\)</span>，故 <span class="math display">\[
+n(r)=\frac{1}{v}=\frac{B}{N}
+=\frac{\bigl(1+\frac{M}{2r}\bigr)^3}{1-\frac{M}{2r}}
+=1+\frac{2M}{r}+O(M^2).
+\]</span> 沿未扰直线 <span class="math inline">\(r^2=b^2+x^2\)</span> 积分： <span class="math display">\[
+\alpha=\int_{-\infty}^{\infty}\frac{\partial n}{\partial b}\,dx
+=\int_{-\infty}^{\infty}\frac{2Mb}{(b^2+x^2)^{3/2}}\,dx=\frac{4M}{b}.
+\]</span> <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验.</strong> 零测地线轨道方程 <span class="math inline">\(\frac{d^2u}{d\varphi^2}+u=3Mu^2\)</span>（<span class="math inline">\(u=1/r\)</span>）在 <span class="math inline">\(M/b=10^{-4}\)</span> 上 RK4 积分给 <span class="math inline">\(\alpha/(4M/b)=1.000295\)</span>；太阳（<span class="math inline">\(M=GM_\odot/c^2=1477.0\)</span> m、<span class="math inline">\(b=R_\odot=6.957\times10^8\)</span> m）给 <span class="math inline">\(\alpha=1.75164&#39;&#39;\)</span>。两条路径（(5.5) 的积分与 RK4）互验；脚本 <code>_staging/GR五处补全_核验.py</code> 的 4b/4c。</p>
+<p><strong>读法（与标量侧的关系）.</strong> <code>Zb012</code> §3.5 的标量弱场只扰 <span class="math inline">\(g_{00}\)</span>，给 <span class="math inline">\(2M/b=0.8758&#39;&#39;\)</span>；本推论用 (5.4) 的空间部分 <span class="math inline">\(B^2\)</span>，给 <span class="math inline">\(4M/b=1.7516&#39;&#39;\)</span>。两者之比为 <span class="math inline">\(2\)</span>。isotropic 展开同时给 <span class="math display">\[
+g_{00}=-N^2=-1+\frac{2M}{r}-\frac{2M^2}{r^2}+\cdots,
+\]</span> 即后牛顿参数 <span class="math inline">\(\beta_{\rm PPN}=1\)</span>（按 <span class="math inline">\(g_{00}=-1+2U/c^2-2\beta_{\rm PPN}U^2/c^4\)</span>、<span class="math inline">\(U=GM/r\)</span> 的约定；此处取 <span class="math inline">\(c=1\)</span>，故 <span class="math inline">\(U=M/r\)</span>）。<span class="math inline">\(\beta_{\rm PPN}\)</span> 是 PPN 参数；§2、§4 的 <span class="math inline">\(\beta^i\)</span> 是 ADM 移变矢量，两者不是同一个对象。</p>
+<p><strong>前提.</strong> 本推论的额外前提是光走 (5.4) 的零测地线——这与 <code>Zb012</code> §3.5 的读法一致；在此前提下 (5.5) 是定理。</p>
+<hr />
+<h2 id="静态性与它的来源">§6 静态性与它的来源</h2>
+<blockquote>
+<p id="prop-6-1"><strong>命题 6.1（对称 ⟹ 静态）.</strong> 设方程与源都在 <span class="math inline">\(t\mapsto t+s\)</span> 下不变，且解唯一。则解 <span class="math inline">\(u(t)\)</span> 与 <span class="math inline">\(t\)</span> 无关。</p>
+</blockquote>
+<p><em>证明.</em> 记 <span class="math inline">\(T_s\)</span> 为时间平移。若 <span class="math inline">\(u\)</span> 是解，则由不变性 <span class="math inline">\(T_su\)</span> 也是解；由唯一性 <span class="math inline">\(T_su=u\)</span> 对一切 <span class="math inline">\(s\)</span> 成立，故 <span class="math inline">\(u\)</span> 与 <span class="math inline">\(t\)</span> 无关。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-6-2"><strong>命题 6.2（时变源是动态的唯一来源）.</strong> 在 (1.1) 型的线性方程中，“解随时间变化”当且仅当源随时间变化（在解唯一的前提下）。</p>
+</blockquote>
+<p><em>证明.</em> 若源与 <span class="math inline">\(t\)</span> 无关，由命题 6.1 解静态。反之若源时变而解静态，把静态解代回时变方程得矛盾（方程的右端时变、左端为零）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> “时空会不会动”在本库归结为一个可查的问题：<strong>源动不动</strong>。这解释了为什么”无粒子的舞台”给静态度规，“有粒子的舞台”才可能动——不是舞台有条件，而是源有条件。</p>
+<hr />
+<h2 id="四维-lorentzian-的组成清单">§7 四维 Lorentzian 的组成清单</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">成分</th>
+<th style="text-align: left;">来源</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">空间度规 <span class="math inline">\(h\)</span></td>
+<td style="text-align: left;">Zb008 命题 6.1（度规反解）</td>
+<td style="text-align: left;">具名条件（体积一致性）</td>
+</tr>
+<tr>
+<td style="text-align: left;">号差 <span class="math inline">\((1,3)\)</span></td>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;"><strong>恒等式</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">时间切片</td>
+<td style="text-align: left;">定义 1.1</td>
+<td style="text-align: left;">结构选择（I）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N\)</span>、<span class="math inline">\(\beta\)</span></td>
+<td style="text-align: left;">场方程的 <span class="math inline">\(0\mu\)</span> 分量</td>
+<td style="text-align: left;">解</td>
+</tr>
+<tr>
+<td style="text-align: left;">来源（物质）</td>
+<td style="text-align: left;">Zb008 <span class="math inline">\((C&#39;)\)</span></td>
+<td style="text-align: left;">具名条件（C）</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[
+\boxed{\;\text{四维 Lorentzian}=\underbrace{\text{号差（恒等式）}}_{}+\underbrace{\text{切片（I）}}_{}+\underbrace{(N,\beta)\ \text{由方程定（解）}}_{} .\;}
+\tag{7.1}
+\]</span></p>
+<hr />
+<h2 id="量纲">§8 量纲</h2>
+<ul>
+<li><span class="math inline">\(N\)</span> 无量纲；<span class="math inline">\(\beta^i\)</span> 是速度（每切片的位移），与 <span class="math inline">\(c\)</span> 同单位。</li>
+<li><span class="math inline">\(h_{ij}\)</span>：长度平方；<span class="math inline">\(dt\)</span>：时间。</li>
+<li>本篇不引入有量纲常数。</li>
+<li>推论 5.5 的数值核验用外部数据 <span class="math inline">\(G,M_\odot,R_\odot\)</span>；它们不进推导。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;">ADM 度规号差 <span class="math inline">\((1,3)\)</span></td>
+<td style="text-align: left;">导出（恒等式）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.3</td>
+<td style="text-align: left;">号差与 <span class="math inline">\(N,\beta\)</span> 无关</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 6.1</td>
+<td style="text-align: left;">时间平移不变＋唯一 ⟹ 静态</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 6.2</td>
+<td style="text-align: left;">时变源是动态的唯一来源</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.2／3.3／3.4</td>
+<td style="text-align: left;">lapse＝局部格距；<span class="math inline">\(K\)</span>＝边权步导数；TT＝保体积各向异性</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.1／推论 4.2</td>
+<td style="text-align: left;">ADM 两个约束恒等式；<span class="math inline">\(K=0\)</span> 时混合分量消失</td>
+<td style="text-align: left;">引用（Gauss–Codazzi）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 5.2／5.3／推论 5.4</td>
+<td style="text-align: left;">静态球对称真空的唯一解（Schwarzschild）</td>
+<td style="text-align: left;">导出＋符号核验</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 5.5</td>
+<td style="text-align: left;">光线偏折 <span class="math inline">\(4M/b\)</span>（isotropic 坐标；太阳 <span class="math inline">\(1.75164&#39;&#39;\)</span>）；<span class="math inline">\(\beta_{\rm PPN}=1\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7</td>
+<td style="text-align: left;">四维 Lorentzian 的成分清单</td>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;">§7</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb015,
+  title  = {时空动态与四维 Lorentzian：ADM 分解、号差、静态性的对称判据},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb015},
+  url    = {https://sdoygb.github.io/Zero/Zb015/}
+}</pre></div><div class="nav"><a href="../Zb014/">← Zb014</a><a href="../Zb016/">Zb016 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

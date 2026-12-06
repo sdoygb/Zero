@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc065 · 闭包、选择器与权重地板：强多体通道的自洽边界</title>
+<meta name="description" content="闭包、选择器与权重地板：强多体通道的自洽边界">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc065 · 闭包、选择器与权重地板：强多体通道的自洽边界</h1><hr />
+<h2 id="结论五条">§0 结论（五条）</h2>
+<ol type="1">
+<li><strong>闭包不动点＝对称类</strong>（命题 1.1、测量 1.2）：从 HF 迭代 <span class="math inline">\(\mathcal V\leftarrow\mathcal C(\mathcal V)\)</span>，H<span class="math inline">\(_2\)</span>O/STO-3G 上停在 <span class="math inline">\(133\)</span>（全空间 <span class="math inline">\(441\)</span>），能量 <span class="math inline">\(-75.0124378\)</span> 与 FCI 差 <span class="math inline">\(4\times10^{-7}\)</span>。闭包不压缩，但类内对角化是精确的。</li>
+<li><strong>三个”纯”选择器都与 PT2 同档</strong>（表 3）：精确变分增益与 PT2 逐格相同（N<span class="math inline">\(_2\)</span> 151、C<span class="math inline">\(_2\)</span> 501、H<span class="math inline">\(_2\)</span>O/6-31G 2 001）；残差选择弱关联平手、强关联更差；通道修饰更差。</li>
+<li><strong>通道谱是强关联的定量签名</strong>（表 4）：弱关联 <span class="math inline">\(w_0\approx0.96\)</span>；N<span class="math inline">\(_2\)</span> 解离 <span class="math inline">\(w_0\approx0\)</span>、<span class="math inline">\(w_2/w_3/w_4=0.33/0.40/0.27\)</span>。判据：<span class="math inline">\(\max_d w_d&lt;0.5\)</span> 即进入多通道区。</li>
+<li><strong>权重—能量引理给地板</strong>（引理 4.1、表 5）：<span class="math inline">\(E_{\mathcal V}\le E_0+\varepsilon(E_{\max}-E_0)/(1-\varepsilon)\)</span>；实测 <span class="math inline">\(\varepsilon=2.1\times10^{-4}\)</span>、<span class="math inline">\(4.3\times10^{-4}\)</span>、<span class="math inline">\(1.7\times10^{-3}\)</span>，对应的权重地板 <span class="math inline">\(k(\varepsilon)=26\)</span>、<span class="math inline">\(474\)</span>、<span class="math inline">\(66\)</span>，所选空间是它的 <span class="math inline">\(1.88\)</span>、<span class="math inline">\(1.06\)</span>、<span class="math inline">\(2.29\)</span> 倍。</li>
+<li><strong>多参考 CAS 对照</strong>（表 6）：N<span class="math inline">\(_2\)</span>（<span class="math inline">\(R=3.0\)</span>）上 <span class="math inline">\(151\)</span> 个行列式到 <span class="math inline">\(1.2\)</span> mHa，CAS(6,6) 要 <span class="math inline">\(400\)</span> 个、CAS(10,8) 要 <span class="math inline">\(3\,136\)</span> 个；H<span class="math inline">\(_2\)</span>O（<span class="math inline">\(R=2.0\)</span>）上 <span class="math inline">\(101\)</span> 个到 <span class="math inline">\(2.1\times10^{-4}\)</span>，CAS(8,6) 用 <span class="math inline">\(225\)</span> 个到 <span class="math inline">\(1.1\times10^{-5}\)</span>。</li>
+</ol>
+<hr />
+<h2 id="闭包与对称类">§1 闭包与对称类</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（连接、闭包）.</strong> 对组态 <span class="math inline">\(D\)</span>，记 <span class="math inline">\(\mathcal N(D)=\{D&#39;\ne D:\langle D&#39;|H|D\rangle\ne0\}\)</span>（<span class="math inline">\(H\)</span> 的非零耦合）。对集合 <span class="math inline">\(\mathcal V\)</span>，<span class="math inline">\(\mathcal C(\mathcal V)=\mathcal V\cup\bigcup_{D\in\mathcal V}\mathcal N(D)\)</span>；从 <span class="math inline">\(D_0\)</span> 出发迭代 <span class="math inline">\(\mathcal V_{k+1}=\mathcal C(\mathcal V_k)\)</span> 得<strong>闭包序列</strong>。</p>
+</blockquote>
+<blockquote>
+<p id="prop-1-1"><strong>命题 1.1（闭包不越出对称类）.</strong> 设 <span class="math inline">\(\mathcal H\)</span> 是粒子数、<span class="math inline">\(S_z\)</span>、点群不可约表示都固定的子空间。若 <span class="math inline">\(D_0\in\mathcal H\)</span>，则全部 <span class="math inline">\(\mathcal V_k\subseteq\mathcal H\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(H\)</span> 的 1–2 体项保持 <span class="math inline">\(N\)</span> 与 <span class="math inline">\(S_z\)</span>（单、双激发各守恒自旋）与点群不可约表示；不同不可约表示的行列式间矩阵元为零（Zc048 的 Slater–Condon 选择定则）。故 <span class="math inline">\(\mathcal N(D)\subseteq\mathcal H\)</span> 对 <span class="math inline">\(D\in\mathcal H\)</span> 成立，归纳即得。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="meas-1-2"><strong>测量 1.2（不动点＝对称类）.</strong> H<span class="math inline">\(_2\)</span>O/STO-3G（<span class="math inline">\(441\)</span> 维）上从 HF 迭代闭包：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">轮</th>
+<th style="text-align: right;"><span class="math inline">\(\lvert\mathcal V\rvert\)</span></th>
+<th style="text-align: right;">表大小</th>
+<th style="text-align: right;"><span class="math inline">\(E\)</span>（Ha，已减核斥）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;"><span class="math inline">\(-74.9629\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">133</td>
+<td style="text-align: right;"><span class="math inline">\(-75.0117\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"><strong>133</strong></td>
+<td style="text-align: right;">133</td>
+<td style="text-align: right;"><strong><span class="math inline">\(-75.0124378\)</span></strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">3–5</td>
+<td style="text-align: right;">133</td>
+<td style="text-align: right;">133</td>
+<td style="text-align: right;">不动点</td>
+</tr>
+</tbody>
+</table>
+<p>固定点 <span class="math inline">\(133\)</span>（全空间 <span class="math inline">\(441\)</span>），能量与 FCI <span class="math inline">\(-75.0124374\)</span> 差 <span class="math inline">\(4\times10^{-7}\)</span>。<strong>读法</strong>：固定点就是 <span class="math inline">\(D_0\)</span> 的对称类；类内对角化就是该类内的精确 FCI。闭包本身不压缩——在 <span class="math inline">\(1.66\times10^6\)</span> 维的 H<span class="math inline">\(_2\)</span>O/6-31G 上同一迭代（收全部连接）随轮数增长，未达固定点。</p>
+</blockquote>
+<hr />
+<h2 id="三个纯选择器测量">§2 三个”纯”选择器（测量）</h2>
+<p>闭包不压缩，压缩必须来自选择。三个不用外部微扰结构的选择器与 PT2 对照（同积分、同容差 <span class="math inline">\(1.6\)</span> mHa，<span class="math inline">\(n_{\rm add}\)</span> 固定）：</p>
+<blockquote>
+<p><strong>表 3 · 化学精度所需 <span class="math inline">\(\lvert V\rvert\)</span></strong></p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">体系</th>
+<th style="text-align: right;">PT2（Epstein–Nesbet）</th>
+<th style="text-align: right;">残差（定理 5.2）</th>
+<th style="text-align: right;">精确变分增益</th>
+<th style="text-align: right;">通道修饰</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">N<span class="math inline">\(_2\)</span>（<span class="math inline">\(R=3.0\)</span>）</td>
+<td style="text-align: right;"><strong>151</strong></td>
+<td style="text-align: right;">251</td>
+<td style="text-align: right;">151</td>
+<td style="text-align: right;">301</td>
+</tr>
+<tr>
+<td style="text-align: left;">C<span class="math inline">\(_2\)</span></td>
+<td style="text-align: right;"><strong>501</strong></td>
+<td style="text-align: right;">501</td>
+<td style="text-align: right;">501</td>
+<td style="text-align: right;">601</td>
+</tr>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O/6-31G</td>
+<td style="text-align: right;">1 901–2 001</td>
+<td style="text-align: right;">1 901</td>
+<td style="text-align: right;">2 001</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：</p>
+<ul>
+<li><strong>精确变分增益</strong>由 <span class="math inline">\((n+1)\)</span> 维边框矩阵的久期方程给出：候选 <span class="math inline">\(i\)</span> 加入 <span class="math inline">\(\mathcal V\)</span> 后的精确能量 <span class="math inline">\(E_i\)</span> 满足 <span class="math display">\[E_i=d_i-\sum_k\frac{\lvert b_k\rvert^2}{e_k-E_i},\qquad b=U^{\sf T}H_{\mathcal V,i},\ d_i=H_{ii},\]</span> 与精确对角化逐候选比对差 <span class="math inline">\(\le10^{-13}\)</span> Ha。它与 PT2 的 <span class="math inline">\(\lvert V\rvert\)</span> 逐格相同——<strong>PT2 的权重已经足够接近精确变分增益</strong>。</li>
+<li><strong>残差</strong>（Zc047 定理 5.2 的内生判据）弱关联同档、强关联同 <span class="math inline">\(\lvert V\rvert\)</span> 时更差。</li>
+<li><strong>通道修饰</strong>把分母换成 <span class="math inline">\(E-H_{ii}-\Sigma_i\)</span>（<span class="math inline">\(\Sigma_i\)</span> 为同阶自能），选择变保守，更差。</li>
+</ul>
+<hr />
+<h2 id="通道谱">§3 通道谱</h2>
+<p>把选中空间的权重按相对 HF 的激发阶 <span class="math inline">\(d\)</span> 分组：<span class="math inline">\(w_d=\sum_{D:\,d(D)=d}c_D^2\)</span>。</p>
+<blockquote>
+<p><strong>表 4 · 权重按激发阶</strong></p>
+</blockquote>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">体系</th>
+<th style="text-align: right;"><span class="math inline">\(\lvert V\rvert\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(w_0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(w_1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(w_2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(w_3\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(w_4\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O/6-31G</td>
+<td style="text-align: right;">2 001</td>
+<td style="text-align: right;"><strong>0.956</strong></td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.042</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0.001</td>
+</tr>
+<tr>
+<td style="text-align: left;">C<span class="math inline">\(_2\)</span></td>
+<td style="text-align: right;">501</td>
+<td style="text-align: right;">0.670</td>
+<td style="text-align: right;">0.020</td>
+<td style="text-align: right;">0.271</td>
+<td style="text-align: right;">0.009</td>
+<td style="text-align: right;">0.027</td>
+</tr>
+<tr>
+<td style="text-align: left;">N<span class="math inline">\(_2\)</span>（<span class="math inline">\(R=3.0\)</span>）</td>
+<td style="text-align: right;">151</td>
+<td style="text-align: right;"><strong>0.000</strong></td>
+<td style="text-align: right;">0.004</td>
+<td style="text-align: right;"><strong>0.330</strong></td>
+<td style="text-align: right;"><strong>0.395</strong></td>
+<td style="text-align: right;"><strong>0.267</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：弱关联是单通道（<span class="math inline">\(w_0\approx0.96\)</span>）；N<span class="math inline">\(_2\)</span> 解离的参考权重为零，权重摊在 <span class="math inline">\(d=2,3,4\)</span> 三阶上。判据 <span class="math inline">\(\max_d w_d&lt;0.5\)</span> 标出多通道区——此时逐行列式选择仍是有效的（表 3），但压缩的上限由下一节的地板给出。</p>
+<hr />
+<h2 id="权重能量引理与地板">§4 权重—能量引理与地板</h2>
+<blockquote>
+<p id="lem-4-1"><strong>引理 4.1（权重—能量）.</strong> 设 <span class="math inline">\(\psi\)</span> 是 <span class="math inline">\(H\)</span> 的归一化本征态（本征值 <span class="math inline">\(E_0\)</span>），<span class="math inline">\(P\)</span> 是到 <span class="math inline">\(\mathcal V\)</span> 的正交投影，<span class="math inline">\(\varepsilon=1-\lVert P\psi\rVert^2\)</span>。则 <span class="math display">\[E_{\mathcal V}\le E_0+\frac{\varepsilon}{1-\varepsilon}\,(E_{\max}-E_0).\]</span></p>
+</blockquote>
+<p><em>证明.</em> 令 <span class="math inline">\(\chi=P_\perp\psi\)</span>（<span class="math inline">\(\lVert\chi\rVert^2=\varepsilon\)</span>）、<span class="math inline">\(\phi=P\psi/\sqrt{1-\varepsilon}\)</span>。则 <span class="math inline">\(E_{\mathcal V}\le\langle\phi|H|\phi\rangle\)</span>，且 <span class="math display">\[\langle\phi|H|\phi\rangle-E_0=\frac{\langle\chi|(H-E_0)|\chi\rangle}{1-\varepsilon},\]</span> 其中交叉项 <span class="math inline">\(\langle\psi|(H-E_0)|\chi\rangle=\langle(H-E_0)\psi|\chi\rangle=0\)</span>（<span class="math inline">\(\psi\)</span> 是本征态）。再用 <span class="math inline">\(\langle\chi|(H-E_0)|\chi\rangle\le\varepsilon(E_{\max}-E_0)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>推论</strong>：目标 <span class="math inline">\(1.6\)</span> mHa 与几 Ha 的谱宽要求 <span class="math inline">\(\varepsilon\lesssim10^{-3}\)</span>；“收住权重 <span class="math inline">\(1-\varepsilon\)</span>”给出一个地板：任何保证该权重的空间至少含 <span class="math inline">\(k(\varepsilon)\)</span> 个行列式（<span class="math inline">\(k(\varepsilon)\)</span> 为 FCI 权重从大到小累加到 <span class="math inline">\(1-\varepsilon\)</span> 的个数）。</p>
+<blockquote>
+<p><strong>表 5 · 所选空间捕获的 FCI 权重与地板</strong></p>
+</blockquote>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">体系</th>
+<th style="text-align: right;"><span class="math inline">\(\lvert V\rvert\)</span></th>
+<th style="text-align: right;">捕获权重</th>
+<th style="text-align: right;"><span class="math inline">\(\varepsilon\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(k(\varepsilon)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\lvert V\rvert/k\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O/STO-3G</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">0.999793</td>
+<td style="text-align: right;"><span class="math inline">\(2.1\times10^{-4}\)</span></td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">1.88</td>
+</tr>
+<tr>
+<td style="text-align: left;">C<span class="math inline">\(_2\)</span></td>
+<td style="text-align: right;">501</td>
+<td style="text-align: right;">0.999568</td>
+<td style="text-align: right;"><span class="math inline">\(4.3\times10^{-4}\)</span></td>
+<td style="text-align: right;">474</td>
+<td style="text-align: right;"><strong>1.06</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">N<span class="math inline">\(_2\)</span>（<span class="math inline">\(R=3.0\)</span>）</td>
+<td style="text-align: right;">151</td>
+<td style="text-align: right;">0.998292</td>
+<td style="text-align: right;"><span class="math inline">\(1.7\times10^{-3}\)</span></td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">2.29</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：所选空间在地板之上 <span class="math inline">\(1.06\)</span>–<span class="math inline">\(2.3\)</span> 倍。组态基上任何”收住权重”的空间都不能比地板小太多，而 PT2 已经把空间压到地板的两倍以内——<strong>组态基上最多还剩约一个因子 <span class="math inline">\(2\)</span></strong>。</p>
+<hr />
+<h2 id="多参考体系的-cas-对照测量">§5 多参考体系的 CAS 对照（测量）</h2>
+<blockquote>
+<p><strong>表 6 · 闭合选择 vs CASCI</strong></p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">体系</th>
+<th style="text-align: left;">方法</th>
+<th style="text-align: right;">行列式数</th>
+<th style="text-align: right;">误差（Ha）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">N<span class="math inline">\(_2\)</span>（<span class="math inline">\(R=3.0\)</span>，FCI <span class="math inline">\(-107.43849085\)</span>）</td>
+<td style="text-align: left;"><strong>闭合选择（PT2 判停）</strong></td>
+<td style="text-align: right;"><strong>151</strong></td>
+<td style="text-align: right;"><span class="math inline">\(+1.20\times10^{-3}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">CAS(4,4)</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;"><span class="math inline">\(+3.37\times10^{-1}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">CAS(6,6)</td>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;"><span class="math inline">\(+1.65\times10^{-3}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">CAS(10,8)</td>
+<td style="text-align: right;">3 136</td>
+<td style="text-align: right;"><span class="math inline">\(+1.31\times10^{-4}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O（<span class="math inline">\(R=2.0\)</span>，FCI <span class="math inline">\(-74.76198842\)</span>）</td>
+<td style="text-align: left;"><strong>闭合选择</strong></td>
+<td style="text-align: right;"><strong>101</strong></td>
+<td style="text-align: right;"><span class="math inline">\(+2.14\times10^{-4}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">CAS(4,4)</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;"><span class="math inline">\(+4.37\times10^{-3}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">CAS(8,6)</td>
+<td style="text-align: right;">225</td>
+<td style="text-align: right;"><span class="math inline">\(+1.09\times10^{-5}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">CAS(10,8)</td>
+<td style="text-align: right;">3 136</td>
+<td style="text-align: right;"><span class="math inline">\(\le10^{-13}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：</p>
+<ul>
+<li>N<span class="math inline">\(_2\)</span> 解离（占据 <span class="math inline">\([2,2,2,2,1.07,1.01,1.01,0.99,0.99,0.93]\)</span>）：闭合选择 <span class="math inline">\(151\)</span> 个到 <span class="math inline">\(1.2\)</span> mHa，比 CAS(6,6)（<span class="math inline">\(400\)</span> 个）小 <span class="math inline">\(2.6\)</span> 倍、比 CAS(10,8)（<span class="math inline">\(3\,136\)</span> 个）小 <span class="math inline">\(20\)</span> 倍。</li>
+<li>H<span class="math inline">\(_2\)</span>O 拉伸（占据 <span class="math inline">\([2,2,2,1.42,1.36,0.64,0.58]\)</span>）：<span class="math inline">\(7\)</span> 个轨道下 CAS(8,6) 几乎就是全空间（<span class="math inline">\(225\)</span> 个），到 <span class="math inline">\(10^{-5}\)</span>；闭合选择 <span class="math inline">\(101\)</span> 个到 <span class="math inline">\(2.1\times10^{-4}\)</span>。此时 CAS 更省。</li>
+<li>CAS 为 CASCI（未做轨道优化），活性轨道按 FCI 占据挑选（对 CAS 略有利），两者都变分，误差可直接比。</li>
+</ul>
+<hr />
+<h2 id="判定">§6 判定</h2>
+<blockquote>
+<p><strong>判定 1（结构）.</strong> 闭包迭代的固定点是对称类（命题 1.1、测量 1.2）；闭包不压缩，类内对角化精确。</p>
+</blockquote>
+<blockquote>
+<p><strong>判定 2（测量）.</strong> 精确变分增益选择与 PT2 的 <span class="math inline">\(\lvert V\rvert\)</span> 逐格相同（表 3）；残差与通道修饰不更优。压缩的上限不由选择器决定。</p>
+</blockquote>
+<blockquote>
+<p><strong>判定 3（测量）.</strong> 强多体通道的定量形态是权重按激发阶并列（表 4），判据 <span class="math inline">\(\max_d w_d&lt;0.5\)</span>。</p>
+</blockquote>
+<blockquote>
+<p><strong>判定 4（测量）.</strong> 在组态基上，所选空间位于权重地板之上 <span class="math inline">\(1.06\)</span>–<span class="math inline">\(2.3\)</span> 倍（表 5）；剩余压缩空间约一个因子 <span class="math inline">\(2\)</span>。</p>
+</blockquote>
+<blockquote>
+<p><strong>判定 5（测量）.</strong> 多参考体系上，闭合选择在行列式数上优于 CAS（N<span class="math inline">\(_2\)</span> 上 <span class="math inline">\(2.6\)</span>–<span class="math inline">\(20\)</span> 倍），在与全空间接近的 CAS 上不占优（表 6）。</p>
+</blockquote>
+<hr />
+<h2 id="记账">§7 记账</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">基组、几何</td>
+<td style="text-align: left;"><strong>I／初值·边界</strong></td>
+<td style="text-align: left;">STO-3G；N<span class="math inline">\(_2\)</span> 的 <span class="math inline">\(R=3.0\)</span> Å、H<span class="math inline">\(_2\)</span>O 的 <span class="math inline">\(R_{\rm OH}=2.0\)</span> Å 是初值</td>
+</tr>
+<tr>
+<td style="text-align: left;">MO 积分</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">pyscf 的 <span class="math inline">\(h_{pq}\)</span>、<span class="math inline">\((pq\|rs)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(n_{\rm add}\)</span>、容差 <span class="math inline">\(1.6\)</span> mHa</td>
+<td style="text-align: left;"><strong>结构选择（I）</strong></td>
+<td style="text-align: left;">算法参数</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 1.1</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;"><span class="math inline">\(H\)</span> 的对称性选择定则（Zc048）</td>
+</tr>
+<tr>
+<td style="text-align: left;">引理 4.1</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">谱分解＋交叉项为零</td>
+</tr>
+<tr>
+<td style="text-align: left;">表 3–5 的 <span class="math inline">\(\lvert V\rvert\)</span>、<span class="math inline">\(\varepsilon\)</span>、<span class="math inline">\(k(\varepsilon)\)</span></td>
+<td style="text-align: left;"><strong>测量</strong></td>
+<td style="text-align: left;">脚本可复跑</td>
+</tr>
+<tr>
+<td style="text-align: left;">FCI 值</td>
+<td style="text-align: left;"><strong>外部判据</strong></td>
+<td style="text-align: left;">只用于判停与误差</td>
+</tr>
+<tr>
+<td style="text-align: left;">CAS 活性轨道</td>
+<td style="text-align: left;"><strong>结构选择（I）</strong></td>
+<td style="text-align: left;">按 FCI 占据挑选</td>
+</tr>
+<tr>
+<td style="text-align: left;">严格地板</td>
+<td style="text-align: left;"><strong>测量（启发式）</strong></td>
+<td style="text-align: left;">按实测 <span class="math inline">\(\varepsilon\)</span> 算 <span class="math inline">\(k(\varepsilon)\)</span>；严格下界需谱分布，本稿未给</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§8 边界</h2>
+<ol type="1">
+<li><strong>§1 的封闭性是平凡的</strong>：闭包不越出对称类；“固定点等于整个对称类”只在 H<span class="math inline">\(_2\)</span>O/STO-3G 上直接验证（<span class="math inline">\(133\)</span>），其它体系的对称类大小未逐一核。</li>
+<li><strong>闭包在更大基组上不可行</strong>：H<span class="math inline">\(_2\)</span>O/6-31G（<span class="math inline">\(1.66\times10^6\)</span> 维）上收全部连接的迭代随轮数增长，未达固定点。</li>
+<li><strong>选择器只测了三个体系</strong>：<span class="math inline">\(n_{\rm add}\)</span> 固定（50／100／200），未做批量扫描。</li>
+<li><strong>§4 的上界是单向的</strong>：<span class="math inline">\(\varepsilon\)</span> 由所选空间实测捕获权重给出；<span class="math inline">\(k(\varepsilon)\)</span> 是启发式地板，不是对任意高精度空间的严格下界。</li>
+<li><strong>CAS 是 CASCI</strong>：未做轨道优化（CASSCF 会更好）；活性轨道按 FCI 占据挑选，对 CAS 略有利。</li>
+<li><strong>都是 STO-3G 与小基组</strong>：更大基组与更大多参考体系未测。</li>
+</ol>
+<hr />
+<h2 id="自检">§9 自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">条目</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">命题 1.1</td>
+<td style="text-align: left;">闭包落在对称类内</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zc048 选择定则</td>
+</tr>
+<tr>
+<td style="text-align: left;">测量 1.2</td>
+<td style="text-align: left;">固定点 <span class="math inline">\(133\)</span>、能量差 <span class="math inline">\(4\times10^{-7}\)</span></td>
+<td style="text-align: left;">测量</td>
+<td style="text-align: left;"><code>fci_engine.py</code> 的 <code>weight="closure"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">表 3</td>
+<td style="text-align: left;">三种选择器与 PT2 的 <span class="math inline">\(\lvert V\rvert\)</span></td>
+<td style="text-align: left;">测量</td>
+<td style="text-align: left;"><code>src/bench_selectors.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">表 4</td>
+<td style="text-align: left;">通道谱</td>
+<td style="text-align: left;">测量</td>
+<td style="text-align: left;">同上</td>
+</tr>
+<tr>
+<td style="text-align: left;">引理 4.1</td>
+<td style="text-align: left;">权重—能量上界</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">谱分解</td>
+</tr>
+<tr>
+<td style="text-align: left;">表 5</td>
+<td style="text-align: left;">捕获权重与地板</td>
+<td style="text-align: left;">测量</td>
+<td style="text-align: left;"><code>src/bench_selectors.py</code>（pyscf FCI 向量）</td>
+</tr>
+<tr>
+<td style="text-align: left;">表 6</td>
+<td style="text-align: left;">CAS 对照</td>
+<td style="text-align: left;">测量</td>
+<td style="text-align: left;"><code>src/bench_cas_multiref.py</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="复跑">§10 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/Downloads/Zero261114</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 选择器、通道谱、捕获权重与地板（需 pyscf 在 PYTHONPATH）</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="va">PYTHONPATH</span><span class="op">=</span>/tmp/pyscf-lib <span class="ex">python3</span> src/bench_selectors.py</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 多参考 CAS 对照</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="va">PYTHONPATH</span><span class="op">=</span>/tmp/pyscf-lib <span class="ex">python3</span> src/bench_cas_multiref.py</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 闭包不动点（H2O/STO-3G）</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-</span> <span class="op">&lt;&lt;&#39;PY&#39;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="st">import numpy as np, sys; sys.path.insert(0,&#39;src&#39;)</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="st">from fci_engine import SelectedCI_E</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="st">d=np.load(&#39;data/p_sym_mo_h2o.npz&#39;); enuc=9.193913160623385</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="st">s=SelectedCI_E(d[&#39;hmo&#39;],d[&#39;erimo&#39;],10,enuc); s.weight=&#39;closure&#39;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="st">r=s.run_e(e_exact=None, n_add=1, max_iter=6)</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="st">print(r[&#39;hist&#39;])</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="op">PY</span></span></code></pre></div>
+<ul>
+<li>引擎：<code>src/fci_engine.py</code>（<code>weight</code> ∈ <code>pt2</code>／<code>res</code>／<code>gain</code>／<code>dress</code>／<code>closure</code>）</li>
+<li>数据：<code>data/bench_cas_multiref.json</code>、<code>data/h2o_r20_mo.npz</code></li>
+<li>对照：Zc047（残差判据）、Zc048（选择定则）、Zc049（两墙）、Zc055（C<span class="math inline">\(_2\)</span> 强关联）、Zc064（闭合选择与 C 引擎）</li>
+</ul>
+<p><strong>一句话</strong>：闭包把”自洽”给到位（固定点＝对称类、类内精确），但不压缩；压缩靠选择器，而选择器已被权重地板封在约一个因子 <span class="math inline">\(2\)</span> 之内——多参考体系上它仍能在行列式数上赢 CAS，但在活性空间接近全空间时 CAS 更省。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc065,
+  title  = {闭包、选择器与权重地板：强多体通道的自洽边界},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc065},
+  url    = {https://sdoygb.github.io/Zero/Zc065/}
+}</pre></div><div class="nav"><a href="../Zc064/">← Zc064</a><a href="../Zc066/">Zc066 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

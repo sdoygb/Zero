@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zd021 · 形变势的通道分解：为什么 $D/t$ 不是键长指数</title>
+<meta name="description" content="形变势的通道分解：为什么 $D/t$ 不是键长指数">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zd021 · 形变势的通道分解：为什么 $D/t$ 不是键长指数</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zd009（$\lambda=C(D/t)^2$）、Zd014（$D/t=n$）、Zd020（材料表：$n_{\rm eff}$ 与 $n_H$）、Zb005（格点谱）、Zb072 §11（$N(0)$ 与 $\lambda$）</td></tr><tr><th>关联脚本</th><td><details><summary>2 项</summary><div>`src/deform_channels.py`、`src/material_table.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>2 项</summary><div>`data/deform_channels.json`、`data/material_table.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-22</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zd020 §5.5 把材料表填上后暴露一个差：结构给的 <span class="math inline">\(D/t=n_H=2\)</span>／<span class="math inline">\(5\)</span>，数据反解的 <span class="math inline">\(n_{\rm eff}=0.34\)</span>–<span class="math inline">\(0.79\)</span>——差 <span class="math inline">\(4.6\)</span>–<span class="math inline">\(10\)</span> 倍。本篇说明这个差不该用”系数没算准”解释：<strong>形变势有两个通道，进 <span class="math inline">\(\lambda\)</span> 的那个在费米面上取的是”对角＋非对角×填充”，不是键长指数本身。</strong></p>
+<p><strong>三条命题</strong>：</p>
+<ol type="1">
+<li><strong>矩阵元恒等式（命题 1.1）</strong>：舞台的 hopping 随应变变时，带内矩阵元 <span class="math inline">\(\langle k|\partial H/\partial\delta|k\rangle=-n\,\varepsilon_k\)</span>；加上对角项 <span class="math inline">\(\Xi_d\)</span>，总形变势 <span class="math display">\[\Xi(k)=\Xi_d-n\,\varepsilon_k .\]</span></li>
+<li><strong>半满为零（命题 1.2）</strong>：半满时 <span class="math inline">\(\varepsilon_{k_F}=0\)</span>，hopping 通道在费米面上恒为零——<strong>取 <span class="math inline">\(c_N\)</span> 的那个舞台，恰好是 hopping 通道消失的地方</strong>。</li>
+<li><strong>分解式（命题 2.1）</strong>：<span class="math inline">\(\lambda=C n_{\rm eff}^2\)</span> 里的 <span class="math display">\[n_{\rm eff}=\frac{\Xi_d}{t}+n\,\frac{\varepsilon_F}{t},\]</span> 即”对角项＋键长指数×填充”。数据反解的 <span class="math inline">\(n_{\rm eff}\)</span> 测的是这个和，不是 <span class="math inline">\(n\)</span>。</li>
+</ol>
+<p><strong>一条判定</strong>：<span class="math inline">\(D/t=n\)</span> 只在 <span class="math inline">\(\lvert\varepsilon_F\rvert/t\simeq1\)</span> 且 <span class="math inline">\(\Xi_d\)</span> 可忽略时成立；七个材料的 <span class="math inline">\(\lambda\)</span> 若全归 hopping 通道，要求 <span class="math inline">\(\varepsilon_F/t=0.10\)</span>–<span class="math inline">\(0.22\)</span>（填充 <span class="math inline">\(1.03\)</span>–<span class="math inline">\(1.06\)</span>，即全部贴着半满）——这个巧合不可信。故<strong>对角通道必须存在</strong>；它的量级由 <span class="math inline">\(n_{\rm eff}\)</span> 给（<span class="math inline">\(\lvert\Xi_d\rvert/t\)</span> 与 <span class="math inline">\(n_{\rm eff}\)</span> 同量级，当材料明显偏离半满时），但符号可与 hopping 项相反，从表里不能单独定出。</p>
+<hr />
+<h2 id="两个通道">§1 两个通道</h2>
+<p>舞台（Zb005 定理 1.2）： <span class="math display">\[\varepsilon_k=t\bigl(\lambda_k-2d\bigr),\qquad \lambda_k=4\sum_i\sin^2\frac{k_i}{2};\qquad \text{3D: } \varepsilon_k=-2t\sum_i\cos k_i .\]</span> 应变 <span class="math inline">\(\delta\equiv\delta a/a\)</span> 进两个地方：格点能（对角）与 hopping（非对角，Zd014 的 <span class="math inline">\(n=-\partial\ln t/\partial\ln a\)</span>）。</p>
+<blockquote>
+<p id="prop-1-1"><strong>命题 1.1（矩阵元恒等式）.</strong> 设 <span class="math inline">\(t(\delta)=t(1-n\delta)\)</span>、格点能 <span class="math inline">\(\varepsilon_i(\delta)=\varepsilon_0-\Xi_d\delta\)</span>。则带内矩阵元 <span class="math display">\[\langle k|\frac{\partial H}{\partial\delta}|k\rangle=\Xi_d-n\,\varepsilon_k .\]</span></p>
+</blockquote>
+<p><em>证明.</em> hopping 部分：<span class="math inline">\(t(\delta)(\lambda_k-2d)=(1-n\delta)\varepsilon_k\)</span>，对 <span class="math inline">\(\delta\)</span> 求导得 <span class="math inline">\(-n\varepsilon_k\)</span>；对角部分对每个 <span class="math inline">\(k\)</span> 都是 <span class="math inline">\(-\Xi_d\)</span>（常数）。两项相加。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 非对角项的矩阵元<strong>正比于该 <span class="math inline">\(k\)</span> 处的带能</strong>，不是常数；对角项才是 <span class="math inline">\(k\)</span> 无关的常数。</p>
+<blockquote>
+<p id="prop-1-2"><strong>命题 1.2（半满为零）.</strong> 半满（<span class="math inline">\(\varepsilon_F=0\)</span>）时，hopping 通道在费米面上恒为零：<span class="math inline">\(\langle k_F|\partial H_{\rm od}/\partial\delta|k_F\rangle=0\)</span>；此时 <span class="math inline">\(\Xi(k_F)=\Xi_d\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 半满时 <span class="math inline">\(\varepsilon_{k_F}=\varepsilon_F=0\)</span>，代入命题 1.1。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（这条最要紧）.</strong> Zb072 命题 11.2 取 <span class="math inline">\(N(0)\)</span> 的口径就是半满（<span class="math inline">\(c_N=0.1427\)</span>）。在同一个舞台上，<strong>hopping 通道的费米面矩阵元为零</strong>——故 Zd009／Zd014 里那个”<span class="math inline">\(D=-\beta R_0t\)</span>“不能是 <span class="math inline">\(\lambda\)</span> 的 <span class="math inline">\(D\)</span>（至少不能是半满处的 <span class="math inline">\(D\)</span>）。</p>
+<hr />
+<h2 id="分解式与数据">§2 分解式与数据</h2>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（<span class="math inline">\(n_{\rm eff}\)</span> 的分解）.</strong> 取 <span class="math inline">\(\lambda=N(0)\langle\Xi^2\rangle/(M\langle\omega^2\rangle)\)</span>、<span class="math inline">\(N(0)=c_N/t\)</span>、<span class="math inline">\(q\sim k_F=\kappa/a\)</span>，则 <span class="math display">\[\lambda=C\,n_{\rm eff}^2,\qquad n_{\rm eff}:=\frac{\Xi(k_F)}{t}=\frac{\Xi_d}{t}+n\,\frac{\varepsilon_F}{t},\qquad C=c_N\kappa^2g_L .\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\lambda=(c_N/t)(\Xi q)^2/(t/a^2)=c_N\kappa^2(\Xi/t)^2\)</span>（Zd009 命题 1.1 的同一步），再用命题 1.1 在 <span class="math inline">\(k_F\)</span> 处取值。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（填充因子）.</strong> 三维简立方舞台上，<span class="math inline">\(\varepsilon_F/t\)</span> 与 <span class="math inline">\(\lambda\)</span> 的 hopping 份额 <span class="math inline">\((\varepsilon_F/6t)^2\)</span>：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">填充 <span class="math inline">\(n_e\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0.2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0.4\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0.6\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0.8\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1.0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1.2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1.4\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1.6\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1.8\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\varepsilon_F/t\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3.24\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-2.11\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.40\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.70\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.00\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.70\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.40\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.11\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.24\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((\varepsilon_F/6t)^2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.292\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.123\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.054\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.014\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.000\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.014\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.054\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.123\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.292\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>核验（七个材料）.</strong> 若 <span class="math inline">\(\lambda\)</span> 全来自 hopping 通道，则 <span class="math inline">\(\varepsilon_F/t=n_{\rm eff}/n_H\)</span>；反推的填充 <span class="math inline">\(n_e=1+2c_N(\varepsilon_F/t)\)</span>：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">材料</th>
+<th style="text-align: right;"><span class="math inline">\(\lambda\)</span>（表）</th>
+<th style="text-align: right;"><span class="math inline">\(n_H\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(n_{\rm eff}\)</span></th>
+<th style="text-align: right;">若纯 hopping 的 <span class="math inline">\(\varepsilon_F/t\)</span></th>
+<th style="text-align: right;">反推 <span class="math inline">\(n_e\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">金刚石 C</td>
+<td style="text-align: right;"><span class="math inline">\(0.259\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.43\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.218\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.062\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Si</td>
+<td style="text-align: right;"><span class="math inline">\(0.209\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.39\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.196\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.056\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">W</td>
+<td style="text-align: right;"><span class="math inline">\(0.337\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.50\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.099\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.028\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Ta</td>
+<td style="text-align: right;"><span class="math inline">\(0.778\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.76\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.151\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.043\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Nb</td>
+<td style="text-align: right;"><span class="math inline">\(0.860\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.79\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.159\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.045\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Mo</td>
+<td style="text-align: right;"><span class="math inline">\(0.695\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.71\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.143\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.041\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Cu</td>
+<td style="text-align: right;"><span class="math inline">\(0.158\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.34\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.170\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.049\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（两条）.</strong></p>
+<ol type="1">
+<li><strong>纯 hopping 图景要求所有材料贴在半满</strong>（<span class="math inline">\(n_e=1.03\)</span>–<span class="math inline">\(1.06\)</span>）。七个材料横跨 sp 与 d、电子数从 <span class="math inline">\(1\)</span> 到 <span class="math inline">\(6\)</span>，没有理由全部落在半满的 <span class="math inline">\(5\%\)</span> 以内。故<strong>对角通道必须存在</strong>；若材料偏离半满一个量级（<span class="math inline">\(\lvert n_e-1\rvert\gtrsim0.1\)</span>），则 <span class="math inline">\(\Xi_d/t\)</span> 与 <span class="math inline">\(n_{\rm eff}\)</span> 同量级（<span class="math inline">\(0.3\)</span>–<span class="math inline">\(0.8\)</span>）。</li>
+<li><strong>Cu 是最干净的反例</strong>：s 带半满，<span class="math inline">\(\varepsilon_F=0\)</span>，hopping 通道为零；而表里 <span class="math inline">\(\lambda=0.158&gt;0\)</span>（MP 表的模型值）。反解的对角形变势 <span class="math inline">\(\Xi_d=n_{\rm eff}t=0.95\ \mathrm{eV}\)</span>（比 hopping 通道的 <span class="math inline">\(D_{\rm hop}=5.58\ \mathrm{eV}\)</span> 小 <span class="math inline">\(5.9\)</span> 倍，但<strong>不为零</strong>）。</li>
+</ol>
+<hr />
+<h2 id="对-dtn-的读法修正">§3 对 <span class="math inline">\(D/t=n\)</span> 的读法修正</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">情形</th>
+<th style="text-align: left;">用的 <span class="math inline">\(D/t\)</span></th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">半满、且 <span class="math inline">\(\Xi_d\)</span> 可忽略</td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span>（hopping 通道为零）</td>
+<td style="text-align: left;">命题 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">偏离半满、<span class="math inline">\(\Xi_d\)</span> 可忽略</td>
+<td style="text-align: left;"><span class="math inline">\(n\,\varepsilon_F/t\)</span></td>
+<td style="text-align: left;">命题 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">一般</td>
+<td style="text-align: left;"><span class="math inline">\(\Xi_d/t+n\,\varepsilon_F/t\)</span></td>
+<td style="text-align: left;">命题 2.1</td>
+</tr>
+</tbody>
+</table>
+<p>故 Zd014 的 <span class="math inline">\(D/t=n\)</span> 是<strong>键长指数</strong>，不是 <span class="math inline">\(\lambda\)</span> 直接用的那个比；两者只在”<span class="math inline">\(\lvert\varepsilon_F\rvert/t\sim1\)</span> 且 <span class="math inline">\(\Xi_d\)</span> 可忽略”时重合。七个材料的读数说明它们不重合：纯 hopping 要求 <span class="math inline">\(n_e=1.03\)</span>–<span class="math inline">\(1.06\)</span>，与材料实际填充不符。<strong><span class="math inline">\(\Xi_d\)</span> 与 <span class="math inline">\(\varepsilon_F\)</span> 不能从表里分离</strong>——分解式给的是”两者怎么进 <span class="math inline">\(\lambda\)</span>“，不是”各占多少”。</p>
+<p><strong>对 Zd009 的意思</strong>：<span class="math inline">\(\lambda=C(D/t)^2\)</span> 仍成立，但 <span class="math inline">\(D\)</span> 是<strong>费米面处的形变势</strong>（<span class="math inline">\(\Xi(k_F)\)</span>），不是带边的 <span class="math inline">\(\beta R_0t\)</span>。Zd020 §5.5 的 <span class="math inline">\(D_{\rm eff}=n_{\rm eff}t\)</span> 就是 <span class="math inline">\(\Xi(k_F)\)</span> 的读数。</p>
+<hr />
+<h3 id="xi_d-的量级格点能的-coulomb-标度">§3.5 <span class="math inline">\(\Xi_d\)</span> 的量级：格点能的 Coulomb 标度</h3>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（对角项的标度）.</strong> 设格点能 <span class="math inline">\(\varepsilon_0\)</span> 的标度是 Coulomb 能 <span class="math inline">\(e^2/a\)</span>（Zb042 的每格能量），则 <span class="math display">\[\Xi_d=-\frac{\partial\varepsilon_0}{\partial\delta}\sim c\,\frac{e^2}{a},\qquad c=O(0.1\text{–}0.6),\]</span> 于是 <span class="math inline">\(\Xi_d/t=c\,(e^2/a)/t\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\varepsilon_0\)</span> 是价电子在格点上的束缚能，其能量标度是 <span class="math inline">\(e^2/a\)</span>（Zb042：每格能量正比于 <span class="math inline">\(e^2/a\)</span>）；对 <span class="math inline">\(\delta=\ln a\)</span> 求导只差一个无量纲因子 <span class="math inline">\(c\)</span>（有效价与局域场）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验.</strong> <span class="math inline">\(e^2/a=14.4/a[\mathrm{\AA}]\ \mathrm{eV}\)</span>：七个材料 <span class="math inline">\(3.98\)</span>–<span class="math inline">\(4.58\ \mathrm{eV}\)</span>，<span class="math inline">\(e^2/(at)=1.24\)</span>–<span class="math inline">\(2.14\)</span>；取数据反解的 <span class="math inline">\(n_{\rm eff}=0.34\)</span>–<span class="math inline">\(0.79\)</span>，得 <span class="math inline">\(c=0.18\)</span>–<span class="math inline">\(0.61\)</span>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">材料</th>
+<th style="text-align: right;"><span class="math inline">\(e^2/a\)</span> (eV)</th>
+<th style="text-align: right;"><span class="math inline">\(e^2/(at)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(c=n_{\rm eff}/(e^2/at)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">金刚石 C</td>
+<td style="text-align: right;"><span class="math inline">\(4.04\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.41\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.31\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Si</td>
+<td style="text-align: right;"><span class="math inline">\(2.65\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.14\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.18\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">W</td>
+<td style="text-align: right;"><span class="math inline">\(4.55\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.25\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.40\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Ta</td>
+<td style="text-align: right;"><span class="math inline">\(4.36\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.31\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.58\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Nb</td>
+<td style="text-align: right;"><span class="math inline">\(4.36\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.30\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.61\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Mo</td>
+<td style="text-align: right;"><span class="math inline">\(4.58\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.24\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.57\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Cu</td>
+<td style="text-align: right;"><span class="math inline">\(3.98\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.43\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.24\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 对角项的标度是 <strong>Coulomb 能</strong>，不是带宽：<span class="math inline">\(e^2/(at)\approx1.2\)</span>–<span class="math inline">\(2.1\)</span>，乘 <span class="math inline">\(c\sim0.2\)</span>–<span class="math inline">\(0.6\)</span> 给 <span class="math inline">\(n_{\rm eff}\)</span> 的 <span class="math inline">\(0.34\)</span>–<span class="math inline">\(0.79\)</span>。这正是”为什么 <span class="math inline">\(n_{\rm eff}\)</span> 是 <span class="math inline">\(O(0.5)\)</span> 而不是 <span class="math inline">\(O(2\)</span>–<span class="math inline">\(5)\)</span>“的答案——后者是 <span class="math inline">\(t\)</span> 的标度（<span class="math inline">\(n_H\)</span>）。</p>
+<p><strong>边界.</strong> <span class="math inline">\(c\)</span> 是 C（有效价、局域场、屏蔽的残余）；<span class="math inline">\(e^2/a\)</span> 用裸 Coulomb：长程部分被电子气屏蔽，短程（on-site）部分留下。</p>
+<hr />
+<h2 id="边界">§4 边界</h2>
+<ol type="1">
+<li><strong>单带、只含 hopping 与 on-site</strong>：多带时 <span class="math inline">\(\Xi\)</span> 是矩阵（Zd019 的 <span class="math inline">\(\lambda_{ab}\)</span>），本命题逐带成立、带间要另写。</li>
+<li><strong><span class="math inline">\(\Xi_d\)</span> 是 C</strong>：对角形变势是材料量（格点能对应变的导数），本篇给它的<strong>位置</strong>（<span class="math inline">\(n_{\rm eff}\)</span> 的常数项）与量级（<span class="math inline">\(0.3\)</span>–<span class="math inline">\(0.8\,t\)</span>），不给第一性值。</li>
+<li><strong><span class="math inline">\(\varepsilon_F/t\)</span> 是 C／F</strong>：七个材料的 <span class="math inline">\(\varepsilon_F\)</span> 未从材料算出；表里的反推值只在”纯 hopping”假设下成立。</li>
+<li><strong>符号</strong>：<span class="math inline">\(\Xi_d\)</span> 与 <span class="math inline">\(\Xi_{\rm od}\)</span> 可以异号（成键/反键两支，见 Zd020 §4 的界面电荷转移）；本篇只用绝对值定 <span class="math inline">\(\lambda\)</span>。</li>
+<li><strong>半满为零是模型内定理</strong>：真实材料的 <span class="math inline">\(\lambda\neq0\)</span> 不否证它——真实材料有对角项，正是本篇的结论。</li>
+</ol>
+<hr />
+<h2 id="复跑">复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero261117</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/deform_channels.py</span></code></pre></div>
+<p><strong>核对数</strong>：恒等式误差 <span class="math inline">\(2.3\times10^{-10}\)</span>；半满 <span class="math inline">\(\varepsilon_F/t=0.00\)</span>；纯 hopping 要求 <span class="math inline">\(n_e=1.03\)</span>–<span class="math inline">\(1.06\)</span>；Cu 的 <span class="math inline">\(\Xi_d=0.95\ \mathrm{eV}\)</span>（<span class="math inline">\(D_{\rm hop}=5.58\ \mathrm{eV}\)</span>）。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">命题 1.1</td>
+<td style="text-align: left;"><span class="math inline">\(\Xi(k)=\Xi_d-n\varepsilon_k\)</span></td>
+<td style="text-align: left;">定理（模型内）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 1.2</td>
+<td style="text-align: left;">半满时 hopping 通道为零</td>
+<td style="text-align: left;">定理（模型内）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.1</td>
+<td style="text-align: left;"><span class="math inline">\(n_{\rm eff}=\Xi_d/t+n\varepsilon_F/t\)</span></td>
+<td style="text-align: left;">定理（模型内）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">§2 表</td>
+<td style="text-align: left;">填充因子与七材料反推</td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3 表</td>
+<td style="text-align: left;"><span class="math inline">\(D/t\)</span> 的三种情形</td>
+<td style="text-align: left;">推论</td>
+<td style="text-align: left;">§1–§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.1</td>
+<td style="text-align: left;"><span class="math inline">\(\Xi_d\)</span> 的 Coulomb 标度</td>
+<td style="text-align: left;">定理（标度）＋数值</td>
+<td style="text-align: left;">§3.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4 边界</td>
+<td style="text-align: left;">五条</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zd021,
+  title  = {形变势的通道分解：为什么 $D/t$ 不是键长指数},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zd021},
+  url    = {https://sdoygb.github.io/Zero/Zd021/}
+}</pre></div><div class="nav"><a href="../Zd020/">← Zd020</a><a href="../Zd022/">Zd022 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

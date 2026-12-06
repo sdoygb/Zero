@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc029 · DNA 序列中的因果积累：记录、长程结构与 $f$-敏感性</title>
+<meta name="description" content="DNA 序列中的因果积累：记录、长程结构与 $f$-敏感性">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc029 · DNA 序列中的因果积累：记录、长程结构与 $f$-敏感性</h1><hr />
+<h2 id="结论七条">§0 结论（七条）</h2>
+<ol type="1">
+<li><strong>“服从因果关系”在字面上不可证伪</strong>：任何序列都可由某个 <span class="math inline">\(x_{t+1}=f(x_t)\)</span> 生成。必须换成可失败的形式（§1）。</li>
+<li><strong>记录的门</strong>：非零入档 <span class="math inline">\(\iff\beta_1&gt;0\)</span>（Zb084 命题 4.3）；落在 <span class="math inline">\(k\)</span>-mer 图上即”存在回到旧 <span class="math inline">\(k\)</span>-mer 的闭合走法”（命题 2.1）。</li>
+<li><strong>记录不含量</strong>（Zb084 命题 4.4）：<span class="math inline">\(\beta_1\)</span> 只说”有过闭合”，不说闭合里是什么。<strong>序列在词层，不在记录层</strong>（命题 2.2）。</li>
+<li><strong>长程结构可测</strong>：真实序列的互信息与可压缩性都超出阶-<span class="math inline">\((m)\)</span> 零模型，跨物种同向（§3，实测）。</li>
+<li><strong>序可判</strong>：一次性复制给星形（<span class="math inline">\(d_{ij}\)</span> 两两相等），链条给树形（分歧随树深展开）；判据是 <span class="math inline">\(\rho=\max d_{ij}/\min d_{ij}\)</span> 与四点和式（命题 4.1）。<strong>实测：序在 Alu 亚家族之间成立，在亚家族内部不成立</strong>（§4）。</li>
+<li><strong>因果的定义</strong>：<span class="math inline">\(A\)</span> 导致 <span class="math inline">\(B\)</span> <span class="math inline">\(\iff\)</span> 存在 <span class="math inline">\(f_A\)</span>（抹掉 <span class="math inline">\(A\)</span> 的区别）使 <span class="math inline">\(B\)</span> 的读出改变（定义 5.1）；<strong>有向性来自 <span class="math inline">\(f\)</span> 的非单射</strong>（命题 5.2）。</li>
+<li><strong>边界</strong>：<span class="math inline">\(f_A\)</span> 是模型内算子，单条序列不承载反事实（§6）。<strong>“模型内 <span class="math inline">\(f\)</span>-敏感”与”真实因果”不能划等号。</strong></li>
+</ol>
+<hr />
+<h2 id="舞台与可失败">§1 舞台与”可失败”</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（<span class="math inline">\(k\)</span>-mer 舞台）.</strong> 字母表 <span class="math inline">\(\mathcal A=\{\mathrm A,\mathrm C,\mathrm G,\mathrm T\}\)</span>，<span class="math inline">\(\Gamma_k\)</span> 的顶点为 <span class="math inline">\(\mathcal A^k\)</span>，边为 <span class="math inline">\((k{+}1)\)</span>-mer（前 <span class="math inline">\(k\)</span> 为起点、后 <span class="math inline">\(k\)</span> 为终点）。序列 <span class="math inline">\(s\)</span> 读成 <span class="math inline">\(\Gamma_k\)</span> 上的走法。</p>
+</blockquote>
+<blockquote>
+<p id="prop-1-2"><strong>命题 1.2（原形式不可证伪）.</strong> 对任意有限序列 <span class="math inline">\(s\)</span>，存在 <span class="math inline">\(f\)</span> 使 <span class="math inline">\(s\)</span> 是 <span class="math inline">\(x_{t+1}=f(x_t)\)</span> 的轨道。</p>
+<p><em>证明.</em> 取 <span class="math inline">\(f\)</span> 为 <span class="math inline">\(s\)</span> 上的后继关系（末端任意延拓），逐点成立。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<p><strong>读法</strong>：故”服从因果”不排除任何序列。要成为可失败的命题，必须指明<strong>排除什么</strong>。本文的排除项是”<strong>无闭合</strong>”（§2）与”<strong>无嵌套</strong>”（§4）。</p>
+<hr />
+<h2 id="记录的门与一处必须分开的东西">§2 记录的门，与一处必须分开的东西</h2>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（记录门在 <span class="math inline">\(\Gamma_k\)</span> 上的形式，承 Zb084 命题 4.3）.</strong> 序列 <span class="math inline">\(s\)</span> 在该舞台上有非零入档 <span class="math inline">\(\iff\)</span> 走法存在回到旧 <span class="math inline">\(k\)</span>-mer 的闭合段。</p>
+<p><em>证明.</em> Zb084 命题 4.3：非零入档 <span class="math inline">\(\iff\beta_1(\Gamma)&gt;0\)</span>（条件于”记录只收非零流”这一读法）；走法回到旧顶点即闭合（Zb003 命题 2.3）；闭合流非零 <span class="math inline">\(\iff\beta_1&gt;0\)</span>（Zb071 命题 5.1）。三句串联。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<blockquote>
+<p id="prop-2-2"><strong>命题 2.2（记录不含量，承 Zb084 命题 4.4）.</strong> <span class="math inline">\(\beta_1\)</span> 只记录闭合的次数，不记录闭合所经的顶点与次序。</p>
+<p><em>证明.</em> 记录 <span class="math inline">\(R\)</span> 的自变量为 <span class="math inline">\((t,v)\)</span> 与份数（Zb074 定义 1.1、Zb084 命题 4.4），走过的其它顶点与次序不进入 <span class="math inline">\(R\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<p><strong>读法</strong>：<strong>序列信息住在词层</strong>（Zb071 的两本账：形状留 L1<span class="math inline">\(&#39;\)</span>、先后留 L1）。故”DNA 是记录”最多说”有过闭合”；要谈内容，必须落在词层。<strong>本文的实测全部在词层。</strong></p>
+<hr />
+<h2 id="长程结构实测">§3 长程结构：实测</h2>
+<p><strong>零模型</strong>：阶-<span class="math inline">\((m)\)</span> 马尔可夫，用真实序列拟合后同长生成；加性平滑与退阶回退以避免稀疏上下文锁死。</p>
+<p><strong>判据</strong>：真实与零模型的比值（互信息）、以及压缩后长度之差。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: left;">结果</th>
+<th style="text-align: left;">口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">互信息 <span class="math inline">\(I(10)\)</span>／<span class="math inline">\(I(100)\)</span></td>
+<td style="text-align: left;">真实高于零模型，<span class="math inline">\(4.5\)</span>–<span class="math inline">\(18.7\times\)</span>（<span class="math inline">\(I(10)\)</span>）、<span class="math inline">\(2.3\)</span>–<span class="math inline">\(7.5\times\)</span>（<span class="math inline">\(I(100)\)</span>）</td>
+<td style="text-align: left;">6 物种 × 80 kb，<span class="math inline">\(m=5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">压缩后长度（zlib）</td>
+<td style="text-align: left;">真实小 <span class="math inline">\(164\)</span>–<span class="math inline">\(1{,}801\)</span> 字节</td>
+<td style="text-align: left;">6 物种 × 40 kb，<span class="math inline">\(m=5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">非重复区的 <span class="math inline">\(I(d)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.57\times\)</span>（<span class="math inline">\(d{=}10\)</span>）、<span class="math inline">\(3.16\times\)</span>（<span class="math inline">\(d{=}30\)</span>）、<span class="math inline">\(3.58\times\)</span>（<span class="math inline">\(d{=}100\)</span>）</td>
+<td style="text-align: left;">hg38 chr22 30 Mb，30 段 ≥5 kb</td>
+</tr>
+</tbody>
+</table>
+<p><strong>口径约束（必须一并读）</strong>：</p>
+<ol type="1">
+<li><strong><span class="math inline">\(I(d)\)</span> 只在段长 <span class="math inline">\(\ge 10d\)</span> 时有意义</strong>；短段会系统低估。</li>
+<li><strong>绝对互信息不可跨口径比较</strong>，只可比比值。</li>
+<li><strong>平滑参数 <span class="math inline">\(\alpha\)</span> 未扫</strong>。</li>
+</ol>
+<p>脚本与数据：<code>src/dna_multistat.py</code>、<code>src/dna_beta1_crossspecies.py</code>、<code>notes/DNA因果积累5／10／16</code>。</p>
+<hr />
+<h2 id="星形与树形序的可恢复性">§4 星形与树形：序的可恢复性</h2>
+<p>设一个”事件分解”把 <span class="math inline">\(s\)</span> 解析成一列带先后的事件，<span class="math inline">\(d_{ij}\)</span> 为事件 <span class="math inline">\(i,j\)</span> 的分歧度。</p>
+<blockquote>
+<p id="prop-4-1"><strong>命题 4.1（可恢复性判据）.</strong> 记 <span class="math inline">\(\rho=\max_{i&lt;j}d_{ij}/\min_{i&lt;j}d_{ij}\)</span>。 - <strong>一次性</strong>（同时发生）：<span class="math inline">\(d_{ij}\approx 2t\mu\)</span> 对一切对相同，<span class="math inline">\(\rho\approx1\)</span>——<strong>序为空</strong>； - <strong>链条</strong>（逐级发生）：<span class="math inline">\(d_{ij}\)</span> 随树上路径长展开，<span class="math inline">\(\rho\gg1\)</span>——<strong>序非平凡</strong>。</p>
+<p><em>证明.</em> 一次性下所有拷贝自同一时刻起独立积累变异，期望分歧相同，离散度只由测量噪声给；逐级下不同对的共同祖先深度不同，故分歧按深度分层。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<blockquote>
+<p id="prop-4-2"><strong>命题 4.2（四点和式是必要条件）.</strong> 若距离可由一棵树实现，则对任意四点 <span class="math display">\[d_{ij}+d_{kl}\ \le\ \max\{d_{ik}+d_{jl},\ d_{il}+d_{jk}\}.\]</span></p>
+<p><em>证明.</em> 树上两叶路径唯一，六条路径长之间必满足该不等式（可加树的四点和条件）。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<p><strong>读法</strong>：四点和式对<strong>星形也成立</strong>（星形是深度 1 的退化树），故它只判”能否用树表示”，<strong>不判有无嵌套</strong>。<strong>两步都要</strong>：四点和式 ＋ <span class="math inline">\(\rho\gg1\)</span>。</p>
+<p><strong>实测</strong>：两条证据方向相反，必须分开报。</p>
+<ul>
+<li><strong>亚家族之间</strong>（AluJb → AluSx → AluSp → AluY）：共识分歧单调递减 <span class="math inline">\(0.164   o0.115  o0.096  o0.071\)</span>——<strong>链条</strong>。</li>
+<li><strong>亚家族内部</strong>（AluY 的 18 条拷贝）：Jaccard 距离全落在 <span class="math inline">\(0.71\)</span>–<span class="math inline">\(0.79\)</span> 窄带；三个 ultrametric 检验的违反率 <span class="math inline">\(12\%\)</span>；逐个抹除拷贝后结构多数不变（<span class="math inline">\(10/18\)</span>）——<strong>星形</strong>。</li>
+</ul>
+<p><strong>读法</strong>：同家族分歧的 CV 中位 <span class="math inline">\(0.18\)</span>／<span class="math inline">\(0.22\)</span> 不足以排除星形（星形下变异率与长度差异也会给出该量级）。<strong>序在亚家族之间成立，在亚家族内部不成立</strong>。</p>
+<hr />
+<h2 id="f-敏感性因果的定义">§5 <span class="math inline">\(f\)</span>-敏感性：因果的定义</h2>
+<blockquote>
+<p id="def-5-1"><strong>定义 5.1（<span class="math inline">\(f\)</span>-敏感，因果）.</strong> 称 <span class="math inline">\(A\)</span> 导致 <span class="math inline">\(B\)</span>，若存在只抹掉 <span class="math inline">\(A\)</span> 之区别的 <span class="math inline">\(f_A\)</span>，使 <span class="math inline">\(B\)</span> 的读出改变： <span class="math display">\[\operatorname{read}(B)\big|_{f=f_A}\ \ne\ \operatorname{read}(B)\big|_{f}.\]</span> 其中 <span class="math inline">\(f\)</span> 是 Zb043 定义 1.1 的毁灭／粗粒化算子（<span class="math inline">\(X\to Y\)</span> 满射，<span class="math inline">\(Y=X/\!\sim\)</span>）。</p>
+</blockquote>
+<p><strong>为什么 <span class="math inline">\(f\)</span> 能当干预</strong>：<span class="math inline">\(f\)</span> 的作用是把若干微观态压成一个读出（Zb043 定义 1.1 原文：<strong>读出集按定义就是 <span class="math inline">\(X\)</span> 的商</strong>）。“若 <span class="math inline">\(A\)</span> 不在”＝取一个把 <span class="math inline">\(A\)</span> 压掉的 <span class="math inline">\(f_A\)</span>。</p>
+<blockquote>
+<p id="prop-5-2"><strong>命题 5.2（有向性来自非单射）.</strong> 若 <span class="math inline">\(f\)</span> 非单射（真在粗粒化），则 <span class="math inline">\(g\circ f\ne\mathrm{id}_X\)</span>；故”抹掉”不可逆。</p>
+<p><em>证明.</em> Zb043 命题 1.3：<span class="math inline">\(g\circ f=\mathrm{id}_X\iff f\)</span> 单射。取逆否即得。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<p><strong>读法</strong>：因果的方向不需要额外假设，它就是 <span class="math inline">\(f\)</span> 的非单射性（与 Zb019 的时间方向同源）。</p>
+<blockquote>
+<p id="prop-5-3"><strong>命题 5.3（链条与星形被 <span class="math inline">\(f\)</span>-敏感性分开）.</strong> 链条上存在中间节点，抹掉它改变其后继的读出；星形上抹掉任一叶不改变其余。</p>
+<p><em>证明.</em> 链条中 <span class="math inline">\(c_{k}\)</span> 的可推断祖先依赖 <span class="math inline">\(c_{k-1}\)</span>；抹掉 <span class="math inline">\(c_{k-1}\)</span> 后祖先变为 <span class="math inline">\(c_{k-2}\)</span>，读出改变。星形中各叶只与根相连，抹掉一叶不改变另一叶与根的关系。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<p><strong>读法</strong>：§4 的 <span class="math inline">\(\rho\)</span> 判据不是形状巧合，<strong>它是 <span class="math inline">\(f\)</span>-敏感性在树上的图形化</strong>。</p>
+<hr />
+<h2 id="边界模型内-ne-真实">§6 边界：模型内 <span class="math inline">\(\ne\)</span> 真实</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(f_A\)</span> 是模型内算子</strong>：它作用于推断出的结构，不作用于真实历史。<strong>模型内 <span class="math inline">\(f\)</span>-敏感不等于真实因果。</strong></li>
+<li><strong>单条序列不承载反事实</strong>：反事实需要”<span class="math inline">\(A\)</span> 不在时如何”，而一条观测只给一次实现。</li>
+<li><strong><span class="math inline">\(f\)</span> 读作干预是一次重新解释</strong>：<span class="math inline">\(f\)</span> 原为层间粗粒化，非”删除事件”。</li>
+<li><strong>本文只覆盖 <span class="math inline">\(k\)</span>-mer 舞台</strong>；换舞台（如密码子、蛋白结构）结论须重推。</li>
+</ol>
+<hr />
+<h2 id="开放">§7 开放</h2>
+<ol type="1">
+<li><strong>开放（背靠 Zb071 定义 1.2）</strong>：把 <span class="math inline">\(f\)</span>-敏感性写成与因果偏序 <span class="math inline">\(\prec\)</span> 的相容性定理——目前两者只是并置，未证相容。</li>
+<li><strong>开放（背靠 Zb098 定理 7.1）</strong>：条件链”行为→<span class="math inline">\(R\)</span>→seed→<span class="math inline">\(T\)</span>→标签”的末端是否给出可测的环境签名，未推。</li>
+<li><strong>开放</strong>：分子钟检验（链条下分支时间应与树深对应）未做，故”链条 vs 共同因”目前只有分歧离散度的间接证据。</li>
+<li><strong>开放</strong>：非重复区的序是否存在、深度多少，未测。</li>
+<li><strong>开放（背靠 Zb043 定理 2.2／Zb098 定理 4.1）</strong>：容量不增与”序可增”的关系未形式化。</li>
+</ol>
+<hr />
+<h2 id="一句话">§8 一句话</h2>
+<p><strong>“DNA 服从因果”这个全称句在字面上不可证伪；把它换成”含可恢复的非平凡序”之后才有内容——序的判据（四点和式＋<span class="math inline">\(\rho\gg1\)</span>）已给出，长程结构已实测；而”因果”本身落成 <span class="math inline">\(f\)</span>-敏感性（<span class="math inline">\(A\)</span> 导致 <span class="math inline">\(B\)</span> <span class="math inline">\(\iff\)</span> 抹掉 <span class="math inline">\(A\)</span> 改变 <span class="math inline">\(B\)</span> 的读出），方向来自 <span class="math inline">\(f\)</span> 的非单射。边界是清楚的：<span class="math inline">\(f_A\)</span> 是模型内算子，单条序列不承载反事实，所以能证的是”有序”，不是”真因果”。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc029,
+  title  = {DNA 序列中的因果积累：记录、长程结构与 $f$-敏感性},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc029},
+  url    = {https://sdoygb.github.io/Zero/Zc029/}
+}</pre></div><div class="nav"><a href="../Zc028/">← Zc028</a><a href="../Zc030/">Zc030 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

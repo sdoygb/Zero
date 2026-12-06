@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc018 · 经络的时辰涨落：气位、边界通量与相位波</title>
+<meta name="description" content="经络的时辰涨落：气位、边界通量与相位波">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc018 · 经络的时辰涨落：气位、边界通量与相位波</h1><hr />
+<h2 id="结论">§0 结论</h2>
+<ol type="1">
+<li><strong>“气”不是独立对象</strong>（读法 I）。传统单字“气”至少三义；本文拆成 <strong>经气</strong> <span class="math inline">\(J_{\partial S}\)</span>（割边净流入）、<strong>气位</strong> <span class="math inline">\(b_S\)</span>（Zb086 偏置量）、<strong>气序</strong> <span class="math inline">\(\theta_i\)</span>（12 环上的相位）。单字“气”不再作技术词。</li>
+<li><strong>潮汐律（定理 2.1）</strong>： <span class="math display">\[
+b_S(t)-b_S(0)=\frac{1}{|S|_W}\int_0^t J_{\partial S}(\tau)\,d\tau .
+\]</span> 气位是净流入的时间积分；这是 Zb086 边界通量律的连续时间版本。</li>
+<li><strong>周期响应（定理 2.2）</strong>：若 <span class="math inline">\(J_{\partial S}=J_0\cos\omega t\)</span>，则 <span class="math inline">\(b_S\)</span> 是同周期正弦，振幅 <span class="math inline">\(J_0/(|S|_W\omega)\)</span>，峰值晚 <span class="math inline">\(T/4\)</span>；第 <span class="math inline">\(k\)</span> 次谐波被压到 <span class="math inline">\(1/k\)</span>。24 h 比快波动积分得久，故潮汐明显。</li>
+<li><strong>十二时辰（定理 3.1）</strong>：相位 <span class="math inline">\(\theta_i=2\pi i/12\)</span> 给峰值 <span class="math inline">\(t_i=iT/12+T/4\)</span>，顺序即环序，间隔 <span class="math inline">\(T/12=2\)</span> h。</li>
+<li><strong>2 h 是相位步长（命题 3.2–3.4）</strong>：12 环的 <span class="math inline">\(k=1\)</span> 慢模给 <span class="math inline">\(2\pi/12\)</span>；若相位随弧长，不等长段给不等间隔；若驱动与环都无相位梯度，响应是驻波（<span class="math inline">\(0/\pi\)</span>），给不出 12 序列。故传统等 2 h 是<strong>相位钟</strong>的判据，不是常速输运波的结果。</li>
+<li><strong>数值</strong>：<span class="math inline">\(T=24/12/6/3\)</span> h 的振幅 <span class="math inline">\(3.8197/1.9099/0.9549/0.4775\)</span>（取 <span class="math inline">\(J_0/|S|_W=1\)</span>）；RC 环 <span class="math inline">\(k=1\)</span> 振幅 <span class="math inline">\(2.6694\)</span> vs <span class="math inline">\(k=2\)</span> <span class="math inline">\(0.9674\)</span>；峰间隔 <span class="math inline">\(2.000\)</span> h；频域/时域一致到 <span class="math inline">\(1.5\times10^{-13}\)</span>。</li>
+<li><strong>边界</strong>：24 h、12 计数、环序、定向都是输入（C/M/I）；<span class="math inline">\(\phi/J\)</span> 未实测；气位绝对标度需锚（Zb086 推论 2.3）；本文不给临床疗效。</li>
+</ol>
+<p><strong>一句话</strong>：本文的读法：气不是独立物质；经气是边界净流入，气位是它的时间积分，气序是 12 环上的相位；潮汐是慢周期通量的积分，十二时辰是 <span class="math inline">\(k=1\)</span> 慢模的 <span class="math inline">\(2\pi/12\)</span> 相位步长；顺序、相位–弧长判别与谐波比是可检验的，24 h/12/环序是输入。</p>
+<hr />
+<h2 id="记号与三个量">§1 记号与三个量</h2>
+<h3 id="对象">1.1 对象</h3>
+<p>图 <span class="math inline">\(\Gamma=(V,E)\)</span> 连通，权 <span class="math inline">\(W=\operatorname{diag}(w_v)&gt;0\)</span>（常数），子系统 <span class="math inline">\(S\subseteq V\)</span>，<span class="math inline">\(|S|_W=\mathbf 1_S^{\mathsf T}W\mathbf 1_S\)</span>。场 <span class="math inline">\(\phi(t)\in\mathbb R^V\)</span>。偏置</p>
+<p><span class="math display">\[
+b_S(t)=\frac{\mathbf 1_S^{\mathsf T}W\phi(t)}{|S|_W}.
+\]</span></p>
+<p>边流 <span class="math inline">\(j(t)\in\mathbb R^E\)</span>，关联矩阵 <span class="math inline">\(B\)</span>（Zb004 §1）：</p>
+<p><span class="math display">\[
+\frac{d}{dt}\bigl(W\phi\bigr)=B\,j.
+\]</span></p>
+<p>净流入</p>
+<p><span class="math display">\[
+J_{\partial S}:=\mathbf 1_S^{\mathsf T}B\,j.
+\]</span></p>
+<p>Zb086 的净流出 <span class="math inline">\(\Phi_{\partial S}=-\mathbf 1_S^{\mathsf T}B\,j\)</span>，故 <span class="math inline">\(J_{\partial S}=-\Phi_{\partial S}\)</span>。</p>
+<p><strong>记号说明</strong>：Zb086 的 <span class="math inline">\(\varphi\)</span>、Zc016 的 <span class="math inline">\(u\)</span>、Zc014 的 <span class="math inline">\(\varphi\)</span> 是本文的 <span class="math inline">\(\phi\)</span>；Zc016 的 <span class="math inline">\(\varphi_{xz}\)</span> 是逐边通量，不是本文的割边净流入 <span class="math inline">\(J_{\partial S}\)</span>。两者不是同一个量：逐边通量是边上对象，净流入是割边求和。</p>
+<h3 id="气的三分">1.2 “气”的三分</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">传统用法</th>
+<th style="text-align: left;">本文量</th>
+<th style="text-align: left;">定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">经气、脉气</td>
+<td style="text-align: left;"><span class="math inline">\(J_{\partial S}\)</span></td>
+<td style="text-align: left;">割边净流入（流入 <span class="math inline">\(S\)</span> 为正）</td>
+</tr>
+<tr>
+<td style="text-align: left;">气盛、气虚</td>
+<td style="text-align: left;"><span class="math inline">\(b_S\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(W\)</span>-加权平均场（Zb086 偏置量）</td>
+</tr>
+<tr>
+<td style="text-align: left;">气机、升降出入</td>
+<td style="text-align: left;"><span class="math inline">\(J\)</span> 的符号/方向</td>
+<td style="text-align: left;">通量方向</td>
+</tr>
+<tr>
+<td style="text-align: left;">开阖</td>
+<td style="text-align: left;"><span class="math inline">\(J_p\)</span></td>
+<td style="text-align: left;">端口通量的高/低（开=高；<span class="math inline">\(\sigma_p\)</span> 是机制）</td>
+</tr>
+<tr>
+<td style="text-align: left;">子午流注、气序</td>
+<td style="text-align: left;"><span class="math inline">\(\theta_i\)</span></td>
+<td style="text-align: left;">12 环上的相位序</td>
+</tr>
+</tbody>
+</table>
+<p><strong>对应</strong>：“气会消长”读作 <span class="math inline">\(b_S\)</span> 的升降；“气行/气至”读作 <span class="math inline">\(J\)</span> 的大小与峰；“气序”读作 <span class="math inline">\(\theta_i\)</span>。卫气/营气若按 Zc011 的端口/通道读法，分别是边界层与血管通道的 <span class="math inline">\(J\)</span>（读法 I）；本文只展开十二经的时辰相位。</p>
+<p><strong>读法</strong>：本文的模型只用 <span class="math inline">\(\phi,J,b,R\)</span> 四个对象（<span class="math inline">\(R\)</span> 见 Zb074 定义 1.1），不引入独立的“气”场。传统“气”的这些用法分别落到 <span class="math inline">\(J,b,\theta\)</span> 三个量；这不是对传统“气”的否定，而是说：在现有框架里，最简的对应是这三个量（I）。</p>
+<p><strong>为什么不是能量</strong>：场的差分能量是二次型 <span class="math inline">\(E(\phi)=\phi^{\mathsf T}L\phi\)</span>（Zb008 定理 4.1）。若 <span class="math inline">\(\phi\)</span> 以 24 h 周期振荡，<span class="math inline">\(E\)</span> 的主频是 12 h。传统十二时辰是 24 h 周期，故气位取线性量 <span class="math inline">\(b_S\)</span>，不取 <span class="math inline">\(E\)</span>。这是读法（I），给一个可检验区分：24 h 分量支持线性气位，12 h 分量支持二次能量读数。</p>
+<hr />
+<h2 id="潮汐律">§2 潮汐律</h2>
+<h3 id="连续时间边界通量律">2.1 连续时间边界通量律</h3>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（潮汐律）.</strong> 设 <span class="math inline">\(W\phi(t)\)</span> 绝对连续，且 <span class="math inline">\(\frac{d}{dt}(W\phi)=B\,j\)</span>。则对任意 <span class="math inline">\(t\)</span>， <span class="math display">\[
+b_S(t)-b_S(0)=\frac{1}{|S|_W}\int_0^t J_{\partial S}(\tau)\,d\tau,
+\qquad
+J_{\partial S}=\mathbf 1_S^{\mathsf T}B\,j .
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 对 <span class="math inline">\(b_S=\mathbf 1_S^{\mathsf T}W\phi/|S|_W\)</span> 求导：</p>
+<p><span class="math display">\[
+\frac{d b_S}{dt}=\frac{1}{|S|_W}\mathbf 1_S^{\mathsf T}W\dot\phi
+=\frac{1}{|S|_W}\mathbf 1_S^{\mathsf T}B\,j
+=\frac{J_{\partial S}}{|S|_W}.
+\]</span></p>
+<p>两边从 <span class="math inline">\(0\)</span> 到 <span class="math inline">\(t\)</span> 积分即得。也可对 Zb086 定理 1.3 的有限增量取分割极限。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：气位是净流入的时间积分。这不是动力学，是守恒律的积分；对任何历史都成立。若 <span class="math inline">\(S=V\)</span>，则 <span class="math inline">\(\partial S=\varnothing\)</span>、<span class="math inline">\(J_{\partial S}=0\)</span>，<span class="math inline">\(b_V\)</span> 不随历史变（Zb086 定理 2.1）；十二时辰的消长是<strong>真子系统</strong>（经络）之间的交换，不是全身总量的涨落。</p>
+<h3 id="周期响应">2.2 周期响应</h3>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（周期响应）.</strong> 设 <span class="math inline">\(J_{\partial S}(t)=J_0\cos(\omega t)\)</span>。则 <span class="math display">\[
+b_S(t)=b_S(0)+\frac{J_0}{|S|_W\omega}\sin(\omega t).
+\]</span> 若 <span class="math inline">\(J_{\partial S}(t)=\sum_{k\ge1}J_k\cos(k\omega t-\theta_k)\)</span>（绝对收敛），则 <span class="math display">\[
+b_S(t)=b_S(0)+\sum_{k\ge1}\frac{J_k}{|S|_W k\omega}\sin(k\omega t-\theta_k).
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 对 <span class="math inline">\(\cos\)</span> 与 <span class="math inline">\(\cos(k\omega t-\theta_k)\)</span> 逐项积分；<span class="math inline">\(\int_0^t\cos(\omega\tau)d\tau=\sin(\omega t)/\omega\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p id="cor-2-3"><strong>推论 2.3（尺度）.</strong> 振幅 <span class="math inline">\(A_b=J_0/(|S|_W\omega)=J_0T/(2\pi|S|_W)\)</span>：周期加倍，振幅加倍；第 <span class="math inline">\(k\)</span> 次谐波的振幅是 <span class="math inline">\(J_k/(|S|_Wk\omega)\)</span>，相对基频被压到 <span class="math inline">\((J_k/J_1)/k\)</span>。故气位比通量光滑，基频主导。</p>
+<p><strong>读法（潮汐）</strong>：潮高是流量对时间的积分，气位是净流入对时间的积分；两者都是守恒律的一阶积分。24 h 是慢周期，积分得大；快波动被平均掉。气位滞后 <span class="math inline">\(T/4\)</span> 是积分关系的运动学后果，不是共振。共振会在某个周期出现振幅峰与相位翻转；这里是振幅随 <span class="math inline">\(T\)</span> 单调增长、相位固定 <span class="math inline">\(T/4\)</span>。</p>
+<h3 id="条件">2.3 条件</h3>
+<p>式 (2.2) 的 <span class="math inline">\(T/4\)</span> 要求 <span class="math inline">\(J_{\partial S}\)</span> 是给定的边界通量（C）。若 <span class="math inline">\(J_{\partial S}\)</span> 由内部本构决定，定理 2.1 仍成立，但滞后由本构决定，<span class="math inline">\(T/4\)</span> 不自动成立。本文的十二时辰模型把时钟对每经的作用读成给定的端口通量相位（C/I），故用定理 2.2。</p>
+<hr />
+<h2 id="十二时辰的相位">§3 十二时辰的相位</h2>
+<h3 id="传统经序m">3.1 传统经序（M）</h3>
+<p>取子时中心为 <span class="math inline">\(t=0\)</span>。传统十二时辰经序与本文的峰时如下（<span class="math inline">\(t\)</span> 取 mod 24）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(i\)</span></th>
+<th style="text-align: left;">时辰</th>
+<th style="text-align: left;">经</th>
+<th style="text-align: right;">通量峰 (h, mod 24)</th>
+<th style="text-align: right;">气位峰 (h, mod 24)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">子</td>
+<td style="text-align: left;">GB 胆</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">丑</td>
+<td style="text-align: left;">LV 肝</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">寅</td>
+<td style="text-align: left;">LU 肺</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">卯</td>
+<td style="text-align: left;">LI 大肠</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">辰</td>
+<td style="text-align: left;">ST 胃</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">巳</td>
+<td style="text-align: left;">SP 脾</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">午</td>
+<td style="text-align: left;">HT 心</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: left;">未</td>
+<td style="text-align: left;">SI 小肠</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: left;">申</td>
+<td style="text-align: left;">BL 膀胱</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: left;">酉</td>
+<td style="text-align: left;">KI 肾</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: left;">戌</td>
+<td style="text-align: left;">PC 心包</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td style="text-align: left;">亥</td>
+<td style="text-align: left;">TE 三焦</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：本文把传统“开穴”读作<strong>通量峰</strong>（气至），不读作气位峰；气位晚 <span class="math inline">\(T/4=6\)</span> h。这一条是读法（I），给 §6 的可检验区分。开阖可以读成同一个端口电导的慢调制：Zc017 的手法是快调制，时辰是慢调制。</p>
+<h3 id="相位序列">3.2 相位序列</h3>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（相位序列）.</strong> 设第 <span class="math inline">\(i\)</span> 站的净流入 <span class="math inline">\(J_i(t)=J_0\cos(\omega t-\theta_i)\)</span>。则 <span class="math display">\[
+b_i(t)=b_i(0)+\frac{J_0}{|S_i|_W\omega}\sin(\omega t-\theta_i),
+\]</span> 其峰值时刻为 <span class="math display">\[
+t_i=\frac{\theta_i}{\omega}+\frac{T}{4}\pmod T .
+\]</span> 若 <span class="math inline">\(\theta_i=2\pi i/n\)</span>，则 <span class="math inline">\(t_{i+1}-t_i=T/n\)</span>；<span class="math inline">\(T=24\)</span> h、<span class="math inline">\(n=12\)</span> 给 <span class="math inline">\(2\)</span> h。顺序是 <span class="math inline">\(\theta_i\)</span> 的顺序；反向相位给反向顺序；同相给同时峰（间隔 <span class="math inline">\(0\)</span>）。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\sin(\omega t-\theta_i)\)</span> 在 <span class="math inline">\(\omega t-\theta_i=\pi/2\)</span> 取极大，解出 <span class="math inline">\(t_i\)</span>；相邻差为 <span class="math inline">\((\theta_{i+1}-\theta_i)/\omega\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="h-从哪里来">3.3 2 h 从哪里来</h3>
+<p>把 12 经流注环粗粒化成 12 个节点的<strong>均匀环</strong>（I）：节点 <span class="math inline">\(i\)</span> 是一经，边是流注过渡。</p>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（均匀 12 环的慢模）.</strong> 12 环 <span class="math inline">\(C_{12}\)</span> 的 Laplacian 特征值为 <span class="math display">\[
+\lambda_k=4\sigma\sin^2\frac{\pi k}{12},\qquad k=0,\dots,11,
+\]</span> <span class="math inline">\(\lambda_0=0\)</span>，<span class="math inline">\(\lambda_1=0.2679\)</span>，<span class="math inline">\(\lambda_2=1.0\)</span>（取 <span class="math inline">\(\sigma=1\)</span>）。<span class="math inline">\(k=1\)</span> 是最慢的非零模；它的复行波组合给 <span class="math inline">\(2\pi/12\)</span> 的相位步长，实驻波组合给 <span class="math inline">\(0/\pi\)</span>。RC 环（电容 <span class="math inline">\(C\)</span>）<span class="math inline">\(C\dot\phi+\sigma L\phi=s(t)\)</span> 对 <span class="math inline">\(k\)</span> 模行波驱动（幅度 <span class="math inline">\(S_0\)</span>）的稳态振幅 <span class="math display">\[
+|U_k|=\frac{S_0}{\sqrt{(\omega C)^2+(\sigma\lambda_k)^2}}
+\]</span> 随 <span class="math inline">\(\lambda_k\)</span> 增大而减小；在驱动各模幅度可比时，慢驱动下 <span class="math inline">\(k=1\)</span> 主导。</p>
+</blockquote>
+<p><em>证明.</em> 取 <span class="math inline">\(v^{(k)}_j=e^{\mathrm{i}2\pi kj/n}\)</span>，则 <span class="math inline">\((Lv)_j=2v_j-v_{j-1}-v_{j+1}=[2-2\cos(2\pi k/n)]v_j=4\sin^2(\pi k/n)v_j\)</span>，故 <span class="math inline">\(\lambda_k=4\sigma\sin^2(\pi k/n)\)</span>；<span class="math inline">\(v^{(k)}\)</span> 的相位步长是 <span class="math inline">\(2\pi k/n\)</span>，<span class="math inline">\(k=1\)</span> 给 <span class="math inline">\(2\pi/n\)</span>。解 <span class="math inline">\((\mathrm{i}\omega C+\sigma L)U=S_0\)</span> 得振幅式；<span class="math inline">\(\lambda_1&lt;\lambda_2&lt;\cdots\)</span> 给出单调性。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>边界</strong>：<span class="math inline">\(k=1\)</span> 的复行波组合是一个<strong>定向</strong>选择；实对称环 + 实同相驱动只给驻波。要得到 12 个顺序峰，必须有绕环一周的相位梯度：它可以来自驱动（各站收到时钟的相位不同，C/I），也可以来自环的定向模（I）。因此传统序列是<strong>相位梯度</strong>的判据，不是被动扩散的结果。</p>
+<p><strong>读法</strong>：12 个峰不是 12 个独立钟，而是<strong>一个</strong>绕环行波依次经过 12 个站；<span class="math inline">\(k=1\)</span> 给一个波长，<span class="math inline">\(2\pi/12\)</span> 是相邻站的相位差。</p>
+<p><strong>2 h 的地位</strong>：<span class="math inline">\(2\ \mathrm{h}=T/12\)</span> 是相位步长，依赖 12 这个计数；它本身不是本文的预言。本文的预言是顺序、相位–弧长判别、谐波比与行波/驻波判别。</p>
+<h3 id="相位-vs-弧长">3.4 相位 vs 弧长</h3>
+<blockquote>
+<p id="prop-3-3"><strong>命题 3.3（相位–弧长判别）.</strong> 若相位随弧长，<span class="math inline">\(\theta_i=2\pi\ell_i/L\)</span>，则 <span class="math display">\[
+t_{i+1}-t_i=\frac{T(\ell_{i+1}-\ell_i)}{L}.
+\]</span> 不等长段给不等间隔；等 2 h 要求 <span class="math inline">\(\ell_i\)</span> 等长，或相位不随弧长而随钟走。</p>
+</blockquote>
+<p><em>证明.</em> 代入定理 3.1 的峰值差。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值对照</strong>（12 段长度 <span class="math inline">\(0.7\)</span>–<span class="math inline">\(2.0\)</span>）：间隔 <span class="math inline">\(1.105\)</span>–<span class="math inline">\(3.158\)</span> h，不是 <span class="math inline">\(2\)</span> h。故传统等 2 h 是<strong>相位钟</strong>的判据；若实测间隔随解剖长度走，则是常速输运波。</p>
+<h3 id="驻波-vs-行波">3.5 驻波 vs 行波</h3>
+<blockquote>
+<p id="prop-3-4"><strong>命题 3.4（驻波判别）.</strong> 实对称环 + 实同相驱动给实响应，各站相对相位只有 <span class="math inline">\(0\)</span> 或 <span class="math inline">\(\pi\)</span>（驻波；共同滞后另计），峰只有两组（同相/反相）；要得到 <span class="math inline">\(n\)</span> 个依次相差 <span class="math inline">\(T/n\)</span> 的峰，驱动或环必须提供绕环一周的相位梯度（行波）。</p>
+</blockquote>
+<p><em>证明.</em> 实对称矩阵的特征向量可取实；实驱动给实线性组合；实向量的相对相位只有 <span class="math inline">\(0/\pi\)</span>。复组合（相位步长 <span class="math inline">\(2\pi/n\)</span>）才给单调相位；它需要复驱动或非互易（定向）算符。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：传统十二时辰的 12 个顺序峰是行波/相位梯度的判据。方向（胆→肝→…）是输入（I）；反向是另一个符号。</p>
+<hr />
+<h2 id="波形与低通">§4 波形与低通</h2>
+<blockquote>
+<p id="prop-4-1"><strong>命题 4.1（谐波压低）.</strong> 对绕环的行波驱动，在定理 2.2 的条件下，气位的第 <span class="math inline">\(k\)</span> 次谐波相对基频是 <span class="math inline">\((J_k/J_1)/k\)</span>；若再经 RC 网络，第 <span class="math inline">\(k\)</span> 次时间谐波（频率 <span class="math inline">\(k\omega\)</span>）经 <span class="math inline">\(k\)</span> 模的传递函数再乘 <span class="math inline">\(1/|\mathrm{i}k\omega C+\sigma\lambda_k|\)</span>，随 <span class="math inline">\(k\)</span> 减小。故基频主导，日潮接近正弦。</p>
+</blockquote>
+<p><em>证明.</em> 定理 2.2 的系数 <span class="math inline">\(1/k\)</span>；网络部分由命题 3.2 的振幅式。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：潮汐的圆滑来自两层压低：积分本身压低高次谐波，网络低通再压一次。若测得的气位信号二次谐波未按 <span class="math inline">\(1/2\)</span> 压低，说明读数不是线性积分（可能读到能量/非线性端口）。</p>
+<hr />
+<h2 id="数值核验">§5 数值核验</h2>
+<p><code>src/zc018/tide.py</code>；数据 <code>data/zc018/tide.json</code>；图 <code>data/zc018/tide.png</code>。</p>
+<p><strong>表 1｜潮汐律（<span class="math inline">\(J_0/|S|_W=1\)</span>）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(T\)</span> (h)</th>
+<th style="text-align: right;">振幅 (h)</th>
+<th style="text-align: right;">比值</th>
+<th style="text-align: right;">滞后 (h)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">3.8197</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">6.000</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">1.9099</td>
+<td style="text-align: right;">0.500</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.9549</td>
+<td style="text-align: right;">0.250</td>
+<td style="text-align: right;">1.500</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.4775</td>
+<td style="text-align: right;">0.125</td>
+<td style="text-align: right;">0.750</td>
+</tr>
+</tbody>
+</table>
+<p>梯形积分 vs 解析式的最大误差 <span class="math inline">\(8.7\times10^{-8}\)</span>；谐波 <span class="math inline">\(J_2/J_1=0.5\)</span> 给 <span class="math inline">\(b_2/b_1=0.2500\)</span>（理论 <span class="math inline">\(0.25\)</span>），误差 <span class="math inline">\(1.5\times10^{-7}\)</span>。</p>
+<p><strong>表 2｜相位与环</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">检验</th>
+<th style="text-align: left;">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">12 相位钟间隔</td>
+<td style="text-align: left;"><span class="math inline">\(2.000\)</span> h × 11</td>
+</tr>
+<tr>
+<td style="text-align: left;">反向相位</td>
+<td style="text-align: left;">顺序反转，间隔 <span class="math inline">\(2.000\)</span> h</td>
+</tr>
+<tr>
+<td style="text-align: left;">同相</td>
+<td style="text-align: left;">间隔 <span class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">弧长相位（长度 <span class="math inline">\(0.7\)</span>–<span class="math inline">\(2.0\)</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(1.105\)</span>–<span class="math inline">\(3.158\)</span> h</td>
+</tr>
+<tr>
+<td style="text-align: left;">RC 环 <span class="math inline">\(k=1\)</span></td>
+<td style="text-align: left;">振幅 <span class="math inline">\(2.6694\)</span>，公共滞后 <span class="math inline">\(44.335^\circ=2.9557\)</span> h，峰间隔 <span class="math inline">\(2.000\)</span> h</td>
+</tr>
+<tr>
+<td style="text-align: left;">RC 环 <span class="math inline">\(k=2\)</span></td>
+<td style="text-align: left;">振幅 <span class="math inline">\(0.9674\)</span>，比值 <span class="math inline">\(0.3624\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">特征值 vs 解析</td>
+<td style="text-align: left;">最大误差 <span class="math inline">\(1.3\times10^{-15}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">频域 vs 时域 RK4</td>
+<td style="text-align: left;">振幅相对误差 <span class="math inline">\(1.5\times10^{-13}\)</span>，相位差 <span class="math inline">\(3.4\times10^{-11}\)</span> 度</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：三组检查互相独立（积分 vs 解析、相位公式 vs 数值峰、频域 vs 时域）。<span class="math inline">\(k=1\)</span> 的振幅是 <span class="math inline">\(k=2\)</span> 的 <span class="math inline">\(2.76\)</span> 倍；慢模主导。表 2 的“公共滞后”是驱动→响应的网络滞后（<span class="math inline">\(2.9557\)</span> h），不是表 1 的通量→气位滞后（<span class="math inline">\(6\)</span> h）。</p>
+<hr />
+<h2 id="可检验">§6 可检验</h2>
+<ol type="1">
+<li><strong>相位序</strong>：12 经的日峰顺序应是环序（GB→LV→LU→…→TE）。若实测是随机顺序或只有同相/反相两组，则相位梯度/行波读法不成立。</li>
+<li><strong>相位–弧长</strong>：若峰间隔随解剖段长走（不等），则是常速输运波；若等 2 h，则是相位钟。这是两条互斥的读法，可用同一组相位测量区分。</li>
+<li><strong>开阖</strong>：端口通量的峰应在时辰中心；气位峰晚 <span class="math inline">\(T/4=6\)</span> h。若“开”的测量（皮肤电导/温度/感觉阈值）峰在 6 h 后，则开阖读的是气位，不是通量；若在时辰中心，则读的是通量。</li>
+<li><strong>谐波</strong>：气位的“二次/基频”比应约为通量的同一比值的 <span class="math inline">\(1/2\)</span>；若未压低，线性积分读法需要修正。</li>
+<li><strong>振幅</strong>：对称环给均匀振幅；若某经显著更强，说明对称破缺或驱动不均匀。当前体表网络的 Fiedler 模是均匀的（<code>notes/dms_test_20261117.md</code> §10），故模型不预言振幅层级。</li>
+<li><strong>断环</strong>：阻断一个端口应改变局部相位序，或把行波变成驻波。这是强检验，难在人身上做，但在网络模型/动物上可做。</li>
+</ol>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<ol type="1">
+<li><strong>24 h 周期是 C/M</strong>：本文不推导它；只推导给定 24 h 后的响应。</li>
+<li><strong>12 是 M</strong>：计数是粗粒化/经验（Zc011 C6）；<span class="math inline">\(2\ \mathrm{h}=T/12\)</span> 依赖 12。</li>
+<li><strong>环序/方向是 M/I</strong>：本文不推导为什么是胆→肝→…；只推导给定环序后的相位形式。</li>
+<li><strong>均匀环与线性网络/电容是 I</strong>：非线性、主动收缩、神经/免疫/体液调节不进入；真实环的边权不必均匀，相位步长会随边权变。</li>
+<li><strong><span class="math inline">\(\phi/J\)</span> 未实测</strong>（Zc014 §6、Zc016 §7）：<span class="math inline">\(J_0\)</span> 未知；本文只给结构/相位，绝对振幅记为开放。</li>
+<li><strong>气位绝对标度需锚</strong>（Zb086 推论 2.3）：只有振荡/比值有意义；“气盛/气虚”的绝对参考是另一个输入。</li>
+<li><strong>“气”的三分是读法（I）</strong>：本文的模型不引入独立的“气”场；本文不把“气”读成记录 <span class="math inline">\(R\)</span>（<span class="math inline">\(R\)</span> 是计数，不振荡）。</li>
+<li><strong>当前对称网络的 Fiedler 模均匀</strong>（<code>notes/dms_test_20261117.md</code> §10）：模型不预言振幅层级。</li>
+<li><strong>更快的循环（约 28.8 min）与 24 h 慢模的关系开放</strong>：本文只处理 24 h 模；快速模是另一个频率。</li>
+<li><strong>不给临床疗效</strong>：本文只给“开阖/气位/相位”的物理结构；某穴某时辰治某病的疗效不在本文范围。</li>
+<li><strong>穴位的时辰细分是另一个结构</strong>：本文只给经络级的 24 h 相位；五输穴/纳甲法在一个时辰内的 60 点细分不在本文范围。</li>
+</ol>
+<hr />
+<h2 id="一句话">§8 一句话</h2>
+<p><strong>本文的读法：气不是独立物质；经气是边界净流入 <span class="math inline">\(J\)</span>，气位是它的时间积分 <span class="math inline">\(b_S\)</span>，气序是 12 环上的相位 <span class="math inline">\(\theta_i\)</span>；潮汐律说气位是流入的积分（慢周期积分得大、第 <span class="math inline">\(k\)</span> 次谐波被压到 <span class="math inline">\(1/k\)</span>），十二时辰是 <span class="math inline">\(k=1\)</span> 慢模给出的 <span class="math inline">\(2\pi/12\)</span> 相位步长；顺序、相位–弧长判别与谐波比是可检验的，24 h/12/环序是输入。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc018,
+  title  = {经络的时辰涨落：气位、边界通量与相位波},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc018},
+  url    = {https://sdoygb.github.io/Zero/Zc018/}
+}</pre></div><div class="nav"><a href="../Zc017/">← Zc017</a><a href="../Zc019/">Zc019 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

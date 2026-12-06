@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc041 · 电子关联的多参考与顶点：CI 维数、基组截断与吸收强度</title>
+<meta name="description" content="电子关联的多参考与顶点：CI 维数、基组截断与吸收强度">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc041 · 电子关联的多参考与顶点：CI 维数、基组截断与吸收强度</h1><hr />
+<h2 id="结论五条">§0 结论（五条）</h2>
+<ol type="1">
+<li><strong>CI 维数是定理</strong>：<span class="math inline">\(K\)</span> 个空间轨道、<span class="math inline">\(N\)</span> 个电子的行列式空间维数 <span class="math inline">\(\binom{2K}{N}\)</span>；固定 <span class="math inline">\(S_z\)</span> 的块为 <span class="math inline">\(\binom{K}{N_\uparrow}\binom{K}{N_\downarrow}\)</span>（定理 1.1）。FCI 就是在该块里对角化，成本 <span class="math inline">\(\sim\)</span> 维数的平方。</li>
+<li><strong>最小多参考有闭式</strong>：<span class="math inline">\(2\times2\)</span> 模型 <span class="math inline">\(H=\begin{pmatrix}0&amp;V\\V&amp;\Delta\end{pmatrix}\)</span> 的基态相对能 <span class="math inline">\(E_{\rm FCI}=\frac12(\Delta-\sqrt{\Delta^2+4V^2})\)</span>；MP2 给 <span class="math inline">\(-V^2/\Delta\)</span>（命题 2.1–2.2）。</li>
+<li><strong>失效判据</strong>：<span class="math inline">\(E_{\rm FCI}/E_{\rm MP2}=\frac{\sqrt{1+4x^2}-1}{2x^2}\)</span>（<span class="math inline">\(x=V/\Delta\)</span>）；<span class="math inline">\(x&gt;1.414\)</span> 时多参考修正超过一半。Fe 的 <span class="math inline">\(4s^2\to4p^2\)</span> 通道（<span class="math inline">\(V=1.3437\)</span>、<span class="math inline">\(\Delta=0.2674\)</span> Ha，<span class="math inline">\(x=5.03\)</span>）给 FCI <span class="math inline">\(-1.2166\)</span> vs MP2 <span class="math inline">\(-6.7522\)</span>，差 <span class="math inline">\(5.54\)</span> Ha；<span class="math inline">\(5s\)</span> 通道（<span class="math inline">\(x=0.057\)</span>）给比 <span class="math inline">\(0.9968\)</span>。</li>
+<li><strong>基组＝舞台截断</strong>：离散化误差 <span class="math inline">\(O(a^2)\)</span>（Zb010 的收敛率）；氢 <span class="math inline">\(1s\)</span> 的径向格点 <span class="math inline">\(N=100/200/400/800\)</span> 给误差 <span class="math inline">\(0.0615/0.0185/0.00490/0.00124\)</span> Ha（<span class="math inline">\(a\)</span> 减半误差比 <span class="math inline">\(3.78\)</span>，即 <span class="math inline">\(O(a^2)\)</span>）。完备极限是 <span class="math inline">\(a\to0\)</span>，不是”加基函数”。</li>
+<li><strong>电子–光子顶点</strong>：Zb096 定理 7.3 的积分吸收 <span class="math inline">\(\propto g^2|\varphi_0|^2\)</span>；把 <span class="math inline">\(g=E_0d\)</span>、<span class="math inline">\(\vert\varphi_0\vert=1\)</span> 与 Zc039 的 <span class="math inline">\(f\)</span> 对齐，得同一 <span class="math inline">\(\Delta E\)</span> 下 <span class="math inline">\(\int P\,df\propto f\)</span>；截面求和 <span class="math inline">\(\int\sigma\,d\omega=2\pi^2\alpha f\)</span>（<span class="math inline">\(f=0.98\)</span> 给 <span class="math inline">\(0.1412\)</span>）。</li>
+</ol>
+<hr />
+<h2 id="ci-维数与-fci">§1 CI 维数与 FCI</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（行列式空间）.</strong> 给定 <span class="math inline">\(K\)</span> 个空间轨道 <span class="math inline">\(\phi_p(\mathbf r)\)</span>（各含 <span class="math inline">\(\uparrow\downarrow\)</span> 两个自旋轨道），<span class="math inline">\(N\)</span> 电子的行列式 <span class="math display">\[|p_1\cdots p_N\rangle=\mathcal A\bigl[\phi_{p_1}(1)\cdots\phi_{p_N}(N)\bigr],\]</span> 取遍 <span class="math inline">\(N\)</span> 个自旋轨道的组合；<span class="math inline">\(\mathcal A\)</span> 是 Zb020 的反对称化。</p>
+</blockquote>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（维数）.</strong> 行列式空间维数 <span class="math inline">\(=\binom{2K}{N}\)</span>；固定 <span class="math inline">\(N_\uparrow\)</span>、<span class="math inline">\(N_\downarrow\)</span>（<span class="math inline">\(N=N_\uparrow+N_\downarrow\)</span>）的块维数 <span class="math inline">\(=\binom{K}{N_\uparrow}\binom{K}{N_\downarrow}\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 每个行列式由 <span class="math inline">\(N\)</span> 个不同自旋轨道的集合唯一决定（反对称化后顺序无意义）；从 <span class="math inline">\(2K\)</span> 个里取 <span class="math inline">\(N\)</span> 个的组合数即 <span class="math inline">\(\binom{2K}{N}\)</span>。固定 <span class="math inline">\(S_z=(N_\uparrow-N_\downarrow)/2\)</span> 时，<span class="math inline">\(\uparrow\)</span> 与 <span class="math inline">\(\downarrow\)</span> 的选择独立，故块维数是两个组合数之积。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>表 1 · 维数（脚本 <code>ci_dim</code>）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(K\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;">总维数 <span class="math inline">\(\binom{2K}{N}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(S_z=0\)</span> 块</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"><span class="math inline">\(15\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;"><span class="math inline">\(924\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(400\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;"><span class="math inline">\(184756\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(63504\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：FCI 的成本是块维数的平方（稠密对角化）；<span class="math inline">\(K=10,N=10\)</span> 已经 <span class="math inline">\(6.35\times10^4\)</span> 维，稠密矩阵 <span class="math inline">\(\sim4\times10^9\)</span> 项——这是”行列式墙”的定量形式。Zc034 的图谱路线绕开它的方式是”不做行列式、只做图 Laplacian”，代价是不含关联。</p>
+<hr />
+<h2 id="最小多参考2x2-与失效判据">§2 最小多参考：2x2 与失效判据</h2>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（2x2 的 FCI 闭式）.</strong> 在 <span class="math inline">\(\{|0\rangle,|D\rangle\}\)</span> 两支（基态与双激发）上， <span class="math display">\[H=\begin{pmatrix}0&amp;V\\V&amp;\Delta\end{pmatrix},\qquad
+E_{\rm FCI}=\frac12\bigl(\Delta-\sqrt{\Delta^2+4V^2}\bigr).\]</span></p>
+</blockquote>
+<p><em>证明.</em> 解特征方程 <span class="math inline">\(E(E-\Delta)-V^2=0\)</span>：<span class="math inline">\(E=\frac12(\Delta\pm\sqrt{\Delta^2+4V^2})\)</span>；取负支。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-2"><strong>命题 2.2（MP2 与比值）.</strong> 二阶微扰给 <span class="math inline">\(E_{\rm MP2}=-V^2/\Delta\)</span>；且 <span class="math display">\[\frac{E_{\rm FCI}}{E_{\rm MP2}}=\frac{\sqrt{1+4x^2}-1}{2x^2},\qquad x=\frac{V}{\Delta}.\]</span></p>
+</blockquote>
+<p><em>证明.</em> 二阶微扰的投影代数见 Zb109 定理 1.2；代入 <span class="math inline">\(H\)</span> 的非对角 <span class="math inline">\(V\)</span> 与间隙 <span class="math inline">\(\Delta\)</span> 即得 <span class="math inline">\(E_{\rm MP2}\)</span>。比值：<span class="math inline">\(E_{\rm FCI}=\frac{\Delta}{2}(\sqrt{1+4x^2}-1)\)</span>、<span class="math inline">\(E_{\rm MP2}=-x^2\Delta\)</span>，相除即得。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>表 2 · <span class="math inline">\(V/\Delta\)</span> 扫描（脚本 <code>fci_2x2_scan</code>，<span class="math inline">\(\Delta=1\)</span>）</strong></p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(V/\Delta\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0.1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0.3\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0.5\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1.0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(2.0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(5.0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(10.0\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">FCI</td>
+<td style="text-align: right;"><span class="math inline">\(-0.0099\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.0831\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.2071\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.618\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.5616\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-4.5249\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-9.5125\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">MP2</td>
+<td style="text-align: right;"><span class="math inline">\(-0.01\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.09\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.25\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-4.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-25.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-100.0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">比值</td>
+<td style="text-align: right;"><span class="math inline">\(0.990\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.923\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.828\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.618\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.390\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.181\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.095\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：<span class="math inline">\(x\ll1\)</span> 时比值 <span class="math inline">\(\to1\)</span>（MP2 可用）；<span class="math inline">\(x=1\)</span> 时已差 <span class="math inline">\(38\%\)</span>；<span class="math inline">\(x&gt;1.414\)</span> 时 FCI 的幅度不到 MP2 的一半（多参考修正超过一半）。<strong>判据 <span class="math inline">\(x\gtrsim1\)</span> 是”必须多参考”的门槛。</strong></p>
+<p><strong>Fe 的通道</strong>（Zc033 §4 的 <span class="math inline">\(V\)</span> 与间隙）：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">通道</th>
+<th style="text-align: right;"><span class="math inline">\(V\)</span>（Ha）</th>
+<th style="text-align: right;"><span class="math inline">\(\Delta\)</span>（Ha）</th>
+<th style="text-align: right;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: right;">FCI（Ha）</th>
+<th style="text-align: right;">MP2（Ha）</th>
+<th style="text-align: right;">比值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(4s^2\to4p^2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.3437\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.2674\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.03\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.2166\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-6.7522\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.181\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(4s^2\to5s^2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0184\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.3244\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.057\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.00104\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.001044\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.9968\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：同一原子里两个通道一个必须多参考、一个 MP2 够用——这给 Zc033 的”<span class="math inline">\(|V|/{\rm gap}\)</span> 判据”一个闭式刻度（<span class="math inline">\(x&gt;1.414\)</span> 时修正过半），并把”差多少”写成 <span class="math inline">\(5.54\)</span> Ha（<span class="math inline">\(4p\)</span> 通道）。</p>
+<hr />
+<h2 id="基组舞台截断">§3 基组＝舞台截断</h2>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（截断误差的头阶）.</strong> 设舞台格距 <span class="math inline">\(a\)</span>、离散 Laplacian 逼近连续 Laplacian；对 <span class="math inline">\(C^6\)</span> 函数，误差 <span class="math display">\[\Delta_{\rm disc}f=\Delta f+\frac{a^2}{12}\Delta^2f+O(a^4)\]</span> （Zb010 的收敛率），故本征值的误差 <span class="math inline">\(O(a^2)\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> Zb010 引理的逐项展开；本征值的一阶微扰 <span class="math inline">\(\langle u|\Delta_{\rm disc}-\Delta|u\rangle=\frac{a^2}{12}\langle u|\Delta^2u\rangle+O(a^4)\)</span>，故误差 <span class="math inline">\(O(a^2)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>表 3 · 氢 <span class="math inline">\(1s\)</span> 的径向格点收敛（脚本 <code>hydrogen_1s_lattice</code>，<span class="math inline">\(R=80a_0\)</span>）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(a\)</span>（<span class="math inline">\(a_0\)</span>）</th>
+<th style="text-align: right;"><span class="math inline">\(E\)</span>（Ha）</th>
+<th style="text-align: right;">误差 vs <span class="math inline">\(-0.5\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;"><span class="math inline">\(0.8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.438476\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.061524\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;"><span class="math inline">\(0.4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.481456\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.018544\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;"><span class="math inline">\(0.2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.495098\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.004902\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">800</td>
+<td style="text-align: right;"><span class="math inline">\(0.1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.498756\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.001244\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：<span class="math inline">\(a\)</span> 减半误差比 <span class="math inline">\(0.0615/0.0185=3.31\)</span>、<span class="math inline">\(0.0185/0.00490=3.78\)</span>、<span class="math inline">\(0.00490/0.00124=3.94\)</span>——逐级趋近 <span class="math inline">\(4\)</span>，即 <span class="math inline">\(O(a^2)\)</span>。<strong>基组的”完备极限”是 <span class="math inline">\(a\to0\)</span>（Zb010 的连续极限），不是”加到某个基函数集”</strong>；本库的 SCF（Zc030）用 <span class="math inline">\(\ln r\)</span> 网格，误差口径同型。</p>
+<p><strong>边界</strong>：分子层的跳跃 <span class="math inline">\(t\)</span> 与顶点能 <span class="math inline">\(\varepsilon_v\)</span>（Zc034 §2.1）是 C，不在”基组”口径里；它们是”有效模型参数”，不是截断误差。</p>
+<hr />
+<h2 id="电子光子顶点">§4 电子–光子顶点</h2>
+<blockquote>
+<p id="prop-4-1"><strong>命题 4.1（积分吸收与振子强度）.</strong> Zb096 定理 7.3 给（<span class="math inline">\(\gamma\to0\)</span>） <span class="math display">\[\int P_{\rm abs}(f)\,df=\frac{\pi g^2|\varphi_0(v)|^2}{4}.\]</span> 在电偶极近似下取 <span class="math inline">\(g=E_0\,d_{fi}\)</span>、<span class="math inline">\(|\varphi_0(v)|=1\)</span>（模在驱动点归一，<strong>I</strong>），则同一 <span class="math inline">\(\Delta E\)</span> 下 <span class="math display">\[\int P_{\rm abs}\,df\ \propto\ |d_{fi}|^2\ \propto\ \frac{f_{if}}{\Delta E}.\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(g\)</span> 是驱动力在模上的投影（Zb096 定理 7.2 的 <span class="math inline">\(U=g\varphi_0/(\cdots)\)</span>），把驱动场 <span class="math inline">\(E_0\cos(ft)\)</span> 与偶极 <span class="math inline">\(d\)</span> 的耦合写成 <span class="math inline">\(g=E_0d\)</span>；<span class="math inline">\(|\varphi_0|^2\)</span> 是模在驱动点的权重，归一取 <span class="math inline">\(1\)</span>。代入定理 7.3 得 <span class="math inline">\(\int P\propto d^2\)</span>；由 Zc039 定义 4.1，<span class="math inline">\(f=\frac23\Delta E\,d^2\)</span>，故 <span class="math inline">\(d^2\propto f/\Delta E\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>换算 4.2（截面求和，表外）.</strong> 吸收截面 <span class="math inline">\(\sigma(\omega)\)</span> 满足 <span class="math display">\[\int\sigma\,d\omega=2\pi^2\alpha\,f .\]</span></p>
+</blockquote>
+<p><em>换算（表外）.</em> 电偶极吸收的标准求和（由 <span class="math inline">\(\sigma=(4\pi^2\alpha/3)\omega|d|^2\delta(\omega-\omega_{fi})\)</span> 与定义 4.1 合并）给上式；本库的对应件是 Zb096 的线型（洛伦兹）与 Zc039 的 <span class="math inline">\(f\)</span>，系数 <span class="math inline">\(2\pi^2\alpha\)</span> 是两式的换算——<strong>不是本库导出的定理</strong>。本篇只用它做”<span class="math inline">\(\propto f\)</span>“的桥。</p>
+<p><strong>表 4 · 积分吸收的相对值与求和（脚本 <code>absorption_bridge</code>／<code>sum_rule_sigma</code>）</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">线</th>
+<th style="text-align: right;"><span class="math inline">\(f\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\Delta E\)</span>（eV）</th>
+<th style="text-align: right;"><span class="math inline">\(\int P\propto f/\Delta E\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\int\sigma\,d\omega\)</span>（a.u.）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Na D</td>
+<td style="text-align: right;"><span class="math inline">\(0.98\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.4667\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.1412\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">H Lyman-<span class="math inline">\(\alpha\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.416\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10.20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0408\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0599\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：Na D 与 Lyman-<span class="math inline">\(\alpha\)</span> 的 <span class="math inline">\(f\)</span> 之比 <span class="math inline">\(2.36\)</span>，但积分吸收之比 <span class="math inline">\(11.4\)</span>——<strong>“线强度”与”振子强度”差一个 <span class="math inline">\(\Delta E\)</span></strong>；这与 Zb096 的”强度是耦合、宽度是阻尼”一致（定理 7.2 的读法）。</p>
+<hr />
+<h2 id="记账ci">§5 记账（C／I）</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">舞台截断 <span class="math inline">\(a\)</span>、边界条件</td>
+<td style="text-align: left;"><strong>I</strong></td>
+<td style="text-align: left;">Zb010 的收敛率；<span class="math inline">\(a\to0\)</span> 是完备极限</td>
+</tr>
+<tr>
+<td style="text-align: left;">轨道集 <span class="math inline">\(\{\phi_p\}\)</span></td>
+<td style="text-align: left;"><strong>C</strong></td>
+<td style="text-align: left;">本库不建分子轨道；Zc030 的径向 SCF 是原子侧</td>
+</tr>
+<tr>
+<td style="text-align: left;">间隙 <span class="math inline">\(\Delta\)</span>、矩阵元 <span class="math inline">\(V\)</span></td>
+<td style="text-align: left;"><strong>导出（SCF）</strong></td>
+<td style="text-align: left;">Zc033 §3–§4 的数</td>
+</tr>
+<tr>
+<td style="text-align: left;">2x2 的 FCI 闭式、比值</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">命题 2.1–2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">多参考门槛 <span class="math inline">\(x&gt;1.414\)</span></td>
+<td style="text-align: left;"><strong>定理（模型内）</strong></td>
+<td style="text-align: left;">表 2 的比值 0.5 处</td>
+</tr>
+<tr>
+<td style="text-align: left;">基组误差 <span class="math inline">\(O(a^2)\)</span></td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">命题 3.1（Zb010）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(g=E_0d\)</span>、<span class="math inline">\(\vert\varphi_0\vert=1\)</span></td>
+<td style="text-align: left;"><strong>I</strong></td>
+<td style="text-align: left;">顶点归一的映射</td>
+</tr>
+<tr>
+<td style="text-align: left;">截面系数 <span class="math inline">\(2\pi^2\alpha\)</span></td>
+<td style="text-align: left;"><strong>表外（换算）</strong></td>
+<td style="text-align: left;">换算 4.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">完整 CI 程序</td>
+<td style="text-align: left;"><strong>开放</strong></td>
+<td style="text-align: left;">本篇只给维数与 2x2 闭式</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<ol type="1">
+<li><strong>完整 FCI 的最小实例见 Zb111</strong>：H<span class="math inline">\(_2\)</span> 的三构型价键 CI（<span class="math inline">\(1s\)</span> 空间完备）给结合能 <span class="math inline">\(3.19\)</span> eV，比 Heitler–London 只高 <span class="math inline">\(0.07\)</span> eV；剩余差距是 <span class="math inline">\(2p\)</span> 基组（Zb111 命题 1.4，<span class="math inline">\(1s\)</span>-only 的上限）。Zb112 再给 <span class="math inline">\(2p\)</span> 极化的下一阶：<span class="math inline">\(1s\)</span>-only 的 <span class="math inline">\(3.19\)</span> eV＋极化 <span class="math inline">\(\sim1.0\)</span> eV <span class="math inline">\(\approx4.2\)</span> eV（实验 <span class="math inline">\(4.75\)</span>）。故”完整 FCI”的路是<strong>先扩基组、再扩构型</strong>，不是只加行列式。</li>
+<li><strong>2x2 是模型，不是 Fe 的 CI</strong>：两支（基态与双激发）只保留一个通道；真实 FCI 有 <span class="math inline">\(\binom{2K}{N}\)</span> 维的多通道耦合。<span class="math inline">\(5.54\)</span> Ha 是”这一通道的 MP2 误差”，不是 Fe 的关联能。</li>
+<li><strong>多参考门槛 <span class="math inline">\(x&gt;1.414\)</span> 依赖两支模型</strong>：通道间耦合会改变门槛；判据方向（<span class="math inline">\(x\)</span> 大必须多参考）是稳的，数值门槛是模型内的。</li>
+<li><strong>基组误差只验了氢 <span class="math inline">\(1s\)</span> 的径向格点</strong>：分子层的 <span class="math inline">\(t,\varepsilon_v\)</span> 是 C；三维格点的 <span class="math inline">\(O(a^2)\)</span> 依赖边界条件（Zb010 的舞台）。</li>
+<li><strong>积分吸收的 <span class="math inline">\(|\varphi_0|=1\)</span> 是归一选择</strong>：若模在驱动点的权重不是 <span class="math inline">\(1\)</span>，<span class="math inline">\(\int P\)</span> 要乘 <span class="math inline">\(|\varphi_0|^2\)</span>；这条写成 I，不默认。</li>
+<li><strong>截面系数表外</strong>：<span class="math inline">\(2\pi^2\alpha\)</span> 是从标准电偶极吸收式换算，本库没有独立的截面计算；只作”<span class="math inline">\(\propto f\)</span>“的桥。</li>
+<li><strong><span class="math inline">\(\beta_1\)</span> 的因果读法不在本篇</strong>：Zc033 的三层（存在/环数/选择）给”为什么要关联”，本篇给”关联多少、何时必须多参考”。</li>
+</ol>
+<hr />
+<h2 id="复跑">§7 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero261114</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/electron_correlation.py</span></code></pre></div>
+<p><strong>核对数</strong>（<code>data/electron_correlation.json</code>）：</p>
+<ul>
+<li>维数：<span class="math inline">\(K=2,N=2\)</span> 总 <span class="math inline">\(6\)</span>／<span class="math inline">\(S_z=0\)</span> 块 <span class="math inline">\(4\)</span>；<span class="math inline">\(K=10,N=10\)</span> 总 <span class="math inline">\(184756\)</span>／块 <span class="math inline">\(63504\)</span>。</li>
+<li><span class="math inline">\(2\times2\)</span>：<span class="math inline">\(V/\Delta=1\)</span> 给 FCI <span class="math inline">\(-0.618\)</span> vs MP2 <span class="math inline">\(-1.0\)</span>（比 <span class="math inline">\(0.618\)</span>）；<span class="math inline">\(x=5\)</span> 给 <span class="math inline">\(-4.525\)</span> vs <span class="math inline">\(-25.0\)</span>（<span class="math inline">\(0.181\)</span>）。</li>
+<li>Fe：<span class="math inline">\(4p\)</span> 通道 FCI <span class="math inline">\(-1.2166\)</span> vs MP2 <span class="math inline">\(-6.7522\)</span>（差 <span class="math inline">\(5.5355\)</span> Ha）；<span class="math inline">\(5s\)</span> 通道比 <span class="math inline">\(0.9968\)</span>。</li>
+<li>氢 <span class="math inline">\(1s\)</span> 格点：<span class="math inline">\(N=800\)</span> 给 <span class="math inline">\(-0.498756\)</span>（误差 <span class="math inline">\(0.001244\)</span>）。</li>
+<li>截面求和：<span class="math inline">\(f=0.98\)</span> 给 <span class="math inline">\(0.141163\)</span>；<span class="math inline">\(f=0.416\)</span> 给 <span class="math inline">\(0.059922\)</span>。</li>
+</ul>
+<p><strong>一句话</strong>：<strong>CI 的维数是 <span class="math inline">\(\binom{2K}{N}\)</span>（<span class="math inline">\(S_z\)</span> 块是两组合数之积）；多参考的必要性由 <span class="math inline">\(x=V/\Delta\)</span> 给（<span class="math inline">\(x&gt;1.414\)</span> 修正过半，Fe 的 <span class="math inline">\(4p\)</span> 通道 <span class="math inline">\(x=5.03\)</span>）；基组是舞台截断（<span class="math inline">\(O(a^2)\)</span>，完备极限 <span class="math inline">\(a\to0\)</span>）；电子–光子顶点的积分吸收 <span class="math inline">\(\propto f/\Delta E\)</span>，截面求和 <span class="math inline">\(2\pi^2\alpha f\)</span>。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc041,
+  title  = {电子关联的多参考与顶点：CI 维数、基组截断与吸收强度},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc041},
+  url    = {https://sdoygb.github.io/Zero/Zc041/}
+}</pre></div><div class="nav"><a href="../Zc040/">← Zc040</a><a href="../Zc042/">Zc042 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

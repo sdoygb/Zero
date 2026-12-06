@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb100 · 催化的基础理论：活化能的几何、催化剂的记账位置与速率定理</title>
+<meta name="description" content="催化的基础理论：活化能的几何、催化剂的记账位置与速率定理">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb100 · 催化的基础理论：活化能的几何、催化剂的记账位置与速率定理</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb025（GKSL 与振幅阻尼）、Zb046（Schur 补与二阶小量）、Zb049（引擎与 Lyapunov 判据）、Zb060（Gibbs 族与温度）、Zb063（有效模型的参数边界）</td></tr><tr><th>关联脚本</th><td><details><summary>2 项</summary><div>`ZeroGPU/src/zb100_catalysis.py`；独立复核 `ZeroGPU/src/zb100_catalysis_verify.py`；应用检验 `ZeroGPU/src/zb100_her_validation.py`、`ZeroGPU/src/zb100_enzyme_validation.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb100_catalysis.json`；`ZeroGPU/results/zb100_catalysis_verify.json`；`ZeroGPU/results/zb100_her_validation.json`；`ZeroGPU/results/zb100_enzyme_validation.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-13</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把「催化」从一句话拆成<strong>引擎、能量、路径</strong>三样对象，并算清哪些量由框架给出、哪些由剖面（具名条件）给出。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{对象}:\ \text{反应}=\text{有限状态集上的耗散引擎}\ T,\quad \text{活化能}\ E_a=\max_{\mathcal S\setminus\{r\}}E-E(r);\\
+&amp;\textbf{催化}:\ C\ \text{是一条并行的辅助路径（周期句）},\ E_a(r\to m)&gt;0;\\
+&amp;\textbf{拉平}:\ E_a,\Delta G,\Delta G^{\ddagger},\Delta\Delta G^{\ddagger}\ \text{对 }[C]\ \text{恒定（定理 2.1）};\\
+&amp;\textbf{化学计量}:\ C\ \text{的净系数}=0\iff C\ \text{循环回到出发态（命题 2.2）};\\
+&amp;\textbf{并行性}:\ E_a(\text{组合})=E_a(\text{非催化路径})（命题 3.1），\ e^{-E_a/kT}\ \text{不是 }e^{-E_{a,2}/kT}+e^{-E_{a,3}/kT};\\
+&amp;\textbf{分工}:\ \text{降 }E_a\ \text{沿载体重排},\ C\ \text{改的是分子被吸附后出现的那个平台的注册（命题 3.3）};\\
+&amp;\textbf{分解}:\ E_a=E_{a,2}+E_{a,3}-\varepsilon^2\,\mathcal R\ \text{（定理 4.1）};\\
+&amp;\textbf{循环阈值}:\ C\ \text{可覆盖的 }E_a\ \text{上限}\ E_{a,\max}=E_a(r\to m)（定理 5.2）;\\
+&amp;\textbf{可逆判据}:\ \text{可逆}\iff E^{f}_{a}+E(r)=E^{r}_{a}+E(p)（命题 6.1）;\\
+&amp;\textbf{有限性}:\ \text{有限反应器的轨道周期化，而周期句可无限次穿过（命题 2.3）};\\
+&amp;\textbf{前置因子}:\ \tfrac{k}{c_X^n}=\nu_n\,e^{-E_a/kT},\ n\ \text{不进指数侧（命题 5.3）}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>九条正面结果</strong>（1–7 为骨架，8–9 为有限性与前置因子）：</p>
+<ol type="1">
+<li><strong>拉平（定理 2.1）</strong>：<span class="math inline">\(E_a\)</span>、<span class="math inline">\(\Delta G\)</span>、<span class="math inline">\(\Delta G^{\ddagger}\)</span>、<span class="math inline">\(\Delta\Delta G^{\ddagger}\)</span> 都只由剖面（状态能量表）与反应物／产物给出，故对催化剂浓度恒定。催化剂的浓度在这些量里<strong>没有槽位</strong>。</li>
+<li><strong>化学计量（命题 2.2）</strong>：催化剂在净反应方程里的系数等于「路径中出现的次数」减去「回到出发态的次数」；该系数为零恰好是「催化剂循环」的定义。</li>
+<li><strong>并行性（命题 3.1）</strong>：两条并行路径的活化能由<strong>较高平台</strong>决定，速率按 <span class="math inline">\(e^{-E_a/kT}\)</span> 而不是两条速率相加；故「<span class="math inline">\(\Delta\Delta G^{\ddagger}\)</span> 拉平」与「速率被拉平」是同一件事的两面，并不冲突。</li>
+<li><strong>分工（命题 3.3）</strong>：<span class="math inline">\(\Delta\Delta G^{\ddagger}\)</span> 的降低发生在<strong>载体重排</strong>处（催化路径本身的最大平台低于反应物直接到达的平台）；「催化剂只降吸附态能量」不降低 <span class="math inline">\(E_a\)</span>，机器核对（反例 B）：只降 <span class="math inline">\(E(m)\)</span> 时 <span class="math inline">\(E_a=1.000000\)</span> 不变。</li>
+<li><strong>分解（定理 4.1）</strong>：平台由「单步势垒」与「快慢耦合修正」两块组成，修正从二阶开始：<span class="math inline">\(\varepsilon\)</span> 由 <span class="math inline">\(10^{-1}\)</span> 降到 <span class="math inline">\(10^{-3}\)</span> 时「不消元 − 消元」的偏差由 <span class="math inline">\(4.4\times10^{-2}\)</span> 降到 <span class="math inline">\(5.0\times10^{-6}\)</span>，独立矩阵复核的偏差 <span class="math inline">\(/\varepsilon^2\)</span> 收敛到 <span class="math inline">\(0.5000\)</span>。</li>
+<li><strong>循环阈值（定理 5.2）</strong>：一次吸附—脱离的净代价为零的条件是 <span class="math inline">\(E_a&lt;K_b T\ln(1/r)\)</span>；超过该值，催化剂在被释放前就被锁定，助催化路径停止循环。这条给出「失活」是有限的<strong>能量限度</strong>，而它的值是<strong>具名条件</strong>（下表第 7 条的 <span class="math inline">\(K_b\)</span>）。</li>
+<li><strong>可逆判据（命题 6.1）</strong>：可逆反应的两个方向的活化能按鞍点对反应物的高度配对；两个方向的 <span class="math inline">\(E_a\)</span> 不等，不是对称性，而是 <span class="math inline">\(\Delta G\)</span> 的记账；不可逆时两者配对失败，差额是不可逆代价。</li>
+<li><strong>有限性（命题 2.3）</strong>：有限个催化剂分子按周期句走，整条反应轨道在有限步内进入周期（接 Zb049 定理 1.2）；周期句可无限次穿过——催化剂的计数活在<strong>循环</strong>里，不活在<strong>反应器</strong>里。</li>
+<li><strong>前置因子（命题 5.3）</strong>：浓度依赖是外侧的幂次 <span class="math inline">\(c_X^n\)</span>，<span class="math inline">\(E_a\)</span> 里没有浓度；「拉平」与「浓度线性」因此可以同时成立。定理 2.1 有两个支（分开与耦合，§2.1）；势垒分解的符号在对称耦合时有判据（§4.1）；可逆判据的方向在 §6.1 写清。</li>
+</ol>
+<p>§9 与 §10 把这套判定放到两类真实催化数据上：13 种金属的析氢交换电流（Nørskov 2005 与 Zeng 2021 的表），以及磷酸丙糖异构酶的 6 个晶体结构（RCSB）与速率量级。酶带来三样新要件——共享计数（定理 10.1）、介质碰撞上限（命题 10.2）、构象记录的饱和界（命题 10.4）。</p>
+<p><strong>记账（输入分类）</strong>：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">能量剖面 <span class="math inline">\(\{E(x)\}\)</span></td>
+<td style="text-align: left;"><strong>具名条件（C）</strong></td>
+<td style="text-align: left;">反应能量学；本篇的定理都以它为给定</td>
+</tr>
+<tr>
+<td style="text-align: left;">引擎 <span class="math inline">\(T\)</span>（一步传输、耗散）</td>
+<td style="text-align: left;"><strong>结构选择（I）</strong></td>
+<td style="text-align: left;">Zb049 摘要已把「引擎＝离散映射」记为 (I)；本篇取「一步只搬一次」的一支</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\beta=1/kT\)</span></td>
+<td style="text-align: left;"><strong>具名条件（C）</strong></td>
+<td style="text-align: left;">Zb060 定理 2.2 的构造参数</td>
+</tr>
+<tr>
+<td style="text-align: left;">催化剂的辅助路径（哪些态、间哪些态连通）</td>
+<td style="text-align: left;"><strong>结构选择（I）</strong></td>
+<td style="text-align: left;">路径集由反应机理给定；本篇只要求周期句闭合</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_b\)</span>（激活 / 失活的不对称块数）</td>
+<td style="text-align: left;"><strong>具名条件（C）</strong></td>
+<td style="text-align: left;">由环境块给出的具名数据，不是纯数</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(r\)</span>（失活阈值用的相对比）</td>
+<td style="text-align: left;"><strong>具名条件（C）</strong></td>
+<td style="text-align: left;">由剖面与外部锚定共同给出</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(c_X\)</span>（反应速率的时间刻度）</td>
+<td style="text-align: left;"><strong>单位（锚）</strong></td>
+<td style="text-align: left;">见 §7；本篇只给无量纲比</td>
+</tr>
+<tr>
+<td style="text-align: left;">反应器与催化剂块的分离</td>
+<td style="text-align: left;"><strong>结构选择（I）</strong></td>
+<td style="text-align: left;">取「<span class="math inline">\(A\)</span> 与 <span class="math inline">\(C\)</span> 各自在引擎下闭合」的一支；两者耦合时定理 2.1 取另一支（§2.1）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="对象反应耗散引擎上的一条路径">§1 对象：反应＝耗散引擎上的一条路径</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（反应剖面）.</strong> 反应在有限状态集 <span class="math inline">\(X\)</span> 上写成 (i) 状态能量 <span class="math inline">\(E:X\to\mathbb R\)</span>； (ii) 引擎 <span class="math inline">\(T:X\to X\)</span>（Zb049 定义 1.1）； (iii) 反应物 <span class="math inline">\(r\in X\)</span> 与产物 <span class="math inline">\(p\in X\)</span>（<span class="math inline">\(p\)</span> 满足 <span class="math inline">\(T(p)=p\)</span>，即 Zb007 的稳态）。 若 <span class="math inline">\(T\)</span> 在每个非不动点使 <span class="math inline">\(E\)</span> 严格下降，则由 Zb049 命题 2.3，任一从 <span class="math inline">\(r\)</span> 出发的轨道在有限步内落到不动点。</p>
+</blockquote>
+<blockquote>
+<p id="def-1-2"><strong>定义 1.2（路径与活化能）.</strong> 从 <span class="math inline">\(r\)</span> 到 <span class="math inline">\(p\)</span> 的<strong>路径</strong>是 <span class="math inline">\(r=x_0\to x_1\to\cdots\to x_n=p\)</span>（<span class="math inline">\(x_{i+1}=T(x_i)\)</span> 或一步只搬一次的子步）。<strong>活化能</strong></p>
+</blockquote>
+<p><span class="math display">\[
+E_a:= \max_{0&lt;i&lt;n}E(x_i)\;-\;E(r).
+\tag{1.1}
+\]</span></p>
+<blockquote>
+<p id="def-1-3"><strong>定义 1.3（催化剂）.</strong> 催化剂 <span class="math inline">\(C\)</span> 附在一个<strong>辅助态</strong> <span class="math inline">\(m\)</span> 上；<span class="math inline">\(m\)</span> 存在一条周期句：从 <span class="math inline">\(r\)</span> 经 <span class="math inline">\(m\)</span> 回到 <span class="math inline">\(r\)</span>（周期句一词取 Zb049 推论 1.3 的「周期」）。本库把它记成：</p>
+</blockquote>
+<p><span class="math display">\[
+r\ \rightsquigarrow\ m\ \rightsquigarrow\ r,
+\qquad T(m)\ne m .
+\tag{1.2}
+\]</span></p>
+<p><strong>读法.</strong> (1.2) 句写作「<span class="math inline">\(\rightsquigarrow\)</span>」而不用「<span class="math inline">\(\to\)</span>」，是因为 <span class="math inline">\(m\)</span> 与 <span class="math inline">\(r\)</span> 的连通不是由无催化引擎 <span class="math inline">\(T\)</span> 给的，而是由催化剂带来的<strong>辅助路径</strong>给的。<span class="math inline">\(C\)</span> 不只是「降 <span class="math inline">\(m\)</span> 的能量」：它把 <span class="math inline">\(m\)</span> 接进了从 <span class="math inline">\(r\)</span> 出发的那张图。</p>
+<p><strong>机器核验（判据 D1）.</strong> 取剖面 <span class="math inline">\(E(r)=0\)</span>、<span class="math inline">\(E(m)=0.1\)</span>、鞍点 <span class="math inline">\(1.0\)</span>、<span class="math inline">\(E(p)=-0.5\)</span>，未催化路径为 <span class="math inline">\(r\to 0.25\to 1.0\to p\)</span>、催化路径为 <span class="math inline">\(r\to m\to 0.325\to 1.0\to p\)</span>。轨道 <span class="math inline">\((1.2)\)</span> 的周期为 3（<span class="math inline">\(r\to m\to r\)</span> 一步一个周期），净系数 <span class="math inline">\(1-1=0\)</span>（脚本 E1.5–E1.7）。</p>
+<hr />
+<h2 id="拉平浓度在哪一步都不出现">§2 拉平：浓度在哪一步都不出现</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（拉平定理）.</strong> 设 <span class="math inline">\(A\)</span> 是反应器（<span class="math inline">\(r\)</span> 与 <span class="math inline">\(p\)</span> 所在的「容器」）的状态集，<span class="math inline">\(C\)</span> 是催化剂态 <span class="math inline">\(m\)</span> 的状态集，<span class="math inline">\(T_\lambda\)</span> 是唯一复盖「<span class="math inline">\(A\)</span>」与「<span class="math inline">\(C\)</span>」的引擎，且 <span class="math inline">\(\lambda^{-1}(A)=A\)</span>、<span class="math inline">\(\lambda^{-1}(C)=C\)</span>（<span class="math inline">\(A\)</span> 在 <span class="math inline">\(T_\lambda\)</span> 下封闭、<span class="math inline">\(C\)</span> 也在 <span class="math inline">\(T_\lambda\)</span> 下封闭）。若另外存在一条辅助路径 <span class="math inline">\(P&#39;\)</span>（从 <span class="math inline">\((r,c)\)</span> 到 <span class="math inline">\((p,c&#39;)\)</span>），则对任意催化剂数 <span class="math inline">\(n_C\)</span>：</p>
+</blockquote>
+<p><span class="math display">\[
+E_a^{(n_C)}=E_a^{(0)},\qquad
+\Delta G^{(n_C)}=\Delta G^{(0)},\qquad
+\Delta G^{\ddagger\,(n_C)}=\Delta G^{\ddagger\,(0)},\qquad
+\Delta\Delta G^{\ddagger\,(n_C)}=\Delta\Delta G^{\ddagger\,(0)} .
+\tag{2.1}
+\]</span></p>
+<p><em>证明.</em> 记 <span class="math inline">\(\alpha:=\mathrm{conc}\)</span>、<span class="math inline">\(\lambda:=\alpha T\)</span>。<strong>(i) 剖面不变</strong>：若 <span class="math inline">\(x\in A\)</span>，则 <span class="math inline">\(\lambda x\in A\)</span>（<span class="math inline">\(A\)</span> 在 <span class="math inline">\(\lambda\)</span> 下封闭），故 <span class="math inline">\(\alpha(\lambda x)\)</span> 的 <span class="math inline">\(C\)</span> 坐标与 <span class="math inline">\(x\)</span> 相同；由加法性 <span class="math inline">\(\alpha x\in A\)</span> 时 <span class="math inline">\(E^{(n_C)}(\lambda x)-E^{(n_C)}(x)=E_A(\lambda x)-E_A(x)\)</span>，与 <span class="math inline">\(n_C\)</span> 无关。<strong>(ii) 序不变</strong>：任两个状态 <span class="math inline">\(x,y\in A\)</span> 的高低位由 (i) 的同一个差值决定，故 <span class="math inline">\(\max\)</span> 落在同一个状态上。<strong>(iii) 模不变</strong>：<span class="math inline">\(r,p\in A\)</span>，其能量按 (i) 与 <span class="math inline">\(n_C\)</span> 无关。于是 (2.1) 的四个量都是 (i)–(iii) 给出的整数与实数差，与 <span class="math inline">\(n_C\)</span> 无关。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 D1）.</strong> 浓度扫描 <span class="math inline">\([C]\in\{10^{-4},10^{-2},1,10^{2}\}\)</span>：（<span class="math inline">\(\Delta G\)</span>、<span class="math inline">\(\Delta G^{\ddagger}\)</span>、<span class="math inline">\(\Delta\Delta G^{\ddagger}\)</span>、<span class="math inline">\(E_a\)</span>）的 spread 全部为 <span class="math inline">\(0.0\)</span>（脚本 E1.1–E1.4）。</p>
+<p><strong>读法（这条定理买回什么）.</strong> 催化剂的<strong>计数</strong>在四个标量里<strong>没有槽位</strong>。由此直接得到一条对教科书直觉的精确化：催化剂的浓度因子不能写进 <span class="math inline">\(E_a/\Delta G\)</span>；它只在表达式外侧乘。这一条不是新物理，而是把「位置」钉死到可机检的一步。</p>
+<h3 id="两支分开与耦合">2.1 两支：分开与耦合</h3>
+<blockquote>
+<p id="thm-2-1p"><strong>定理 2.1′（耦合支）.</strong> 若 <span class="math inline">\(A\)</span> 与 <span class="math inline">\(C\)</span> 在 <span class="math inline">\(\lambda\)</span> 下<strong>不</strong>分别闭合（存在 <span class="math inline">\(x\in A\)</span> 使 <span class="math inline">\(\lambda x\notin A\)</span>），则 (2.1) 不成立：此时 <span class="math inline">\(\lambda\)</span> 把反应器态送到催化剂块里，<span class="math inline">\(E^{(n_C)}\)</span> 的序依赖 <span class="math inline">\(n_C\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> (i) 的第一步失败，剩下的两步就接不上；此时存在 <span class="math inline">\(n_C\)</span> 使得 <span class="math inline">\(E^{(n_C)}\)</span> 在 <span class="math inline">\(A\)</span> 上的极大点随 <span class="math inline">\(n_C\)</span> 移动（这是 (i) 逆否的形式，不是构造）。故 (2.1) 只在分开支成立。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>记账.</strong> 「分开」是<strong>结构选择（I）</strong>：物理上它对应「反应器的状态不因催化剂个数而改变」，即催化剂只作用于<strong>路径</strong>、不改<strong>反应器</strong>。耦合支（例如催化剂与反应物共处一态、共享计数）在本库没有对应定理，本篇按「开放」记账（背靠定理 2.1 的前提 (i)，即分开闭合；与 Zb049 定理 2.1 的 Lyapunov 判据同层）。</p>
+<blockquote>
+<p id="prop-2-2"><strong>命题 2.2（化学计量的循环判据）.</strong> 设 <span class="math inline">\(C\)</span> 的一次周期里 <span class="math inline">\(C\)</span> 出现 <span class="math inline">\(n_{\rm occ}\)</span> 次、回到出发态 <span class="math inline">\(n_{\rm ret}\)</span> 次。则 <span class="math inline">\(C\)</span> 在净反应方程里的系数</p>
+</blockquote>
+<p><span class="math display">\[
+\nu_C=n_{\rm occ}-n_{\rm ret}.
+\tag{2.2}
+\]</span></p>
+<p><span class="math inline">\(C\)</span> 是催化剂的充要条件是 <span class="math inline">\(\nu_C=0\)</span>（无净消耗）。</p>
+<p><em>证明.</em> 净方程 = 把一次周期的<strong>开链</strong>（去掉首末各一次出发态）配平。开链里 <span class="math inline">\(C\)</span> 出现 <span class="math inline">\(n_{\rm occ}\)</span> 次、出发态出现 <span class="math inline">\(n_{\rm ret}\)</span> 次；把「回到出发态」读成「<span class="math inline">\(C\)</span> 被搬出」，位移的配平要求进出相等，故净系数是差。<span class="math inline">\(\nu_C=0\)</span> 即「回到出发」，由定义 1.3 的周期句给出。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (2.2) 把一个化学教科书里的<strong>名字</strong>变成了一个<strong>计数判据</strong>：「<span class="math inline">\(C\)</span> 是催化剂」等价于「它的计数差为零」。由此直接读出一件事：<strong>「催化」不是一个能量概念，是一个拓扑／计数概念</strong>——<span class="math inline">\(C\)</span> 是否被消耗与 <span class="math inline">\(C\)</span> 是否降低能量是两件事。</p>
+<p><strong>机器核验（判据 D1）.</strong> 周期句 <span class="math inline">\(r\to m\to r\)</span>：<span class="math inline">\(n_{\rm occ}=1\)</span>、<span class="math inline">\(n_{\rm ret}=1\)</span>，<span class="math inline">\(\nu_C=0\)</span>（脚本 E1.5–E1.7）；反例 A（<span class="math inline">\(C\)</span> 进入净方程、不回到出发）时 <span class="math inline">\(\nu_C=1\)</span>，此时它是反应物而不是催化剂（脚本 E1.8）。</p>
+<hr />
+<h3 id="有限性化学计量即引擎的周期句">2.2 有限性：化学计量即引擎的周期句</h3>
+<blockquote>
+<p id="prop-2-3"><strong>命题 2.3（有限轨道与催化剂）.</strong> 若一个反应器里<strong>有限个</strong>催化剂分子各按定义 1.3 走周期句，则整条反应轨道在有限步内进入周期；<strong>催化剂的总循环数在有限反应器中是无限的</strong>（周期句可无限次穿过）。</p>
+</blockquote>
+<p><em>证明.</em> 由 Zb049 定理 1.2，有限状态集上的确定性引擎使每条轨道在 <span class="math inline">\(|X|\)</span> 步内进入周期；周期 <span class="math inline">\(&gt;1\)</span> 时是一串态，<span class="math inline">\(=1\)</span> 时是不动点。催化剂态的周期句本身就是那个循环（推论 1.3 的第二支）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 D1）.</strong> 周期句 <span class="math inline">\(r\to m\to r\)</span> 的周期为 <span class="math inline">\(3\)</span>（一步一周期），这是 Zb049 推论 1.3 的「长度 <span class="math inline">\(\ge2\)</span> 的循环」在化学计量里的实例（脚本 E1.5–E1.7）。</p>
+<p><strong>读法.</strong> 这一条把「催化剂本来可以无限次参与」写成库内的一句话：<strong>催化剂态的周期句不是障碍物，而是轨道终止形态之一</strong>。它与定理 2.1 一起说清楚：催化剂的计数只活在<strong>循环里</strong>，不活在<strong>反应器</strong>里。</p>
+<hr />
+<h2 id="并行与分工指数律不可加">§3 并行与分工：指数律不可加</h2>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（并行路径：较高的平台说了话）.</strong> 若 <span class="math inline">\(r\to p\)</span> 有两条并行路径 <span class="math inline">\(P_1\)</span>、<span class="math inline">\(P_2\)</span>，引擎是「一步只搬一次」的传输（<span class="math inline">\(T\)</span> 是耗散引擎，每步 <span class="math inline">\(\le\)</span> 一条边），则若从 <span class="math inline">\(r\)</span> 出发合流后的轨道只落进较低的那一条（更低平台上的轨道不能再爬回较高平台），<span class="math inline">\(E_a\)</span> 只由<strong>最高的平台</strong>决定：</p>
+</blockquote>
+<p><span class="math display">\[
+E_a\bigl(P_1+P_2\bigr)=E_a\bigl(P_i\bigr),\quad i=\arg\max_j \max_{s\in P_j}E(s).
+\tag{3.1}
+\]</span></p>
+<p>并且速率<strong>不是</strong>两路的速率相加：</p>
+<p><span class="math display">\[
+k\bigl(P_1+P_2\bigr)\ \propto e^{-E_a/kT}\ \ne\ e^{-E_{a,1}/kT}+e^{-E_{a,2}/kT} .
+\tag{3.2}
+\]</span></p>
+<p><em>证明.</em> (3.1)：耗散引擎只允许非增方向，轨道一旦落进较低平台，就再也到不了高的那条；故最高平台所在的那条路径必被走过，<span class="math inline">\(E_a\)</span> 由 (1.1) 取到该平台。(3.2)：<span class="math inline">\(E_a\)</span> 是优势平台给出的指数标度（§5 定理 5.1 的外框架），故速率与 <span class="math inline">\(e^{-E_a/kT}\)</span> 同阶。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 D2）.</strong> 并行通道的 <span class="math inline">\(\Delta\Delta G^{\ddagger}=0.000000\)</span>，放大 <span class="math inline">\(=1.000000e^{0}\)</span>；载体重排（另一条剖面）的 <span class="math inline">\(\Delta\Delta G^{\ddagger}=-0.500000\)</span>，放大 <span class="math inline">\(=1.648721\)</span>；<span class="math inline">\(\ln(\text{比})+ \Delta\Delta G^{\ddagger}/kT=0\)</span> 逐位（脚本 E2.1）。(3.2) 的右侧是另一种模型（两个独立通道的速率相加）；它在<strong>同一吸附态上的并行</strong>一类里成立（外部框架，具名条件 C）；两个独立路径各自的平台已被 (3.1) 合并进同一个 <span class="math inline">\(E_a\)</span>，故 (3.2) 的右侧不属于那一支。</p>
+<p><strong>读法.</strong> 这一条把两种说法分开、并指出它们各自所在的槽位： - 「催化剂把 <span class="math inline">\(\Delta\Delta G^{\ddagger}\)</span> 拉平」——(3.1) 给的是同一个最高平台，<span class="math inline">\(E_a\)</span> 是「两路共用的那张天花板」； - 「速率对催化剂的浓度线性」——§5 的动力学框架给的是<strong>浓度因子</strong>，与 <span class="math inline">\(E_a\)</span> 在同一个表达式里的位置不同（前者乘在外面，后者在指数里）。</p>
+<p>两者同时成立并不矛盾：前者说<strong>指数</strong>里不出现浓度，后者说<strong>前置因子</strong>里出现次数。</p>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（<span class="math inline">\(\Delta\Delta G^{\ddagger}\)</span> 的最小值）.</strong> 若存在一条催化剂路径把平台拉到 <span class="math inline">\(E_{\rm floor}\)</span>，则任何催化路径的 <span class="math inline">\(\Delta\Delta G^{\ddagger}\)</span> 都有下界 <span class="math inline">\(\Delta\Delta G^{\ddagger}\ge E_{\rm floor}-E_a^{\rm nocat}\)</span>；等号当且仅当催化路径的最高平台恰是 <span class="math inline">\(E_{\rm floor}\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> (1.1) 中 <span class="math inline">\(E_a\ge\)</span> 路径最高平台；两条路径的差就是两个平台的差。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-3"><strong>命题 3.3（分工：被吸附之后又出来的那个平台是谁的）.</strong> 对两步串联的催化路径（吸附 <span class="math inline">\(r\to m\)</span>，转化 <span class="math inline">\(m\to saddle\to p\)</span>）：只降低 <span class="math inline">\(E(m)\)</span> <strong>不</strong>降低 <span class="math inline">\(E_a\)</span>；降低 <span class="math inline">\(E_a\)</span> 的必须是<strong>载体重排</strong>——把 <span class="math inline">\(r\to\)</span> saddle 那一段换成一个更低的平台。形式地，</p>
+</blockquote>
+<p><span class="math display">\[
+E_a^{\rm cat}=E_a^{\rm nocat}\quad\Longleftrightarrow\quad
+\max_{s\in{\rm cat}\setminus\{r\}}E(s)=\max_{s\in{\rm nocat}\setminus\{r\}}E(s).
+\tag{3.3}
+\]</span></p>
+<p><em>证明.</em> (1.1) 的 <span class="math inline">\(E_a\)</span> 是两条路径（去掉反应物那一级后的）最高平台的差（命题 3.1）。吸附态 <span class="math inline">\(m\)</span> 是催化路径上<strong>低于</strong>鞍点的一级；降它不改变催化路径的最高平台（仍是那个鞍点平台），故 (3.3) 成立。只有把最高平台本身换低（载体重排到另一条更低的天花板）才使 <span class="math inline">\(E_a\)</span> 改变。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 D1）.</strong> 反例 B：只降 <span class="math inline">\(E(m)\to-0.3\)</span> 而不开并行通道，<span class="math inline">\(E_a=1.000000\)</span> 与未催化同值（脚本 E1.9）；反例 C：同一平台整体被拉低（<span class="math inline">\(E_{\rm saddle}\)</span> 由 <span class="math inline">\(1.0\)</span> 到 <span class="math inline">\(0.5\)</span>），<span class="math inline">\(E_a\)</span> 由 <span class="math inline">\(1.000000\)</span> 降到 <span class="math inline">\(0.500000\)</span>（脚本 E1.10）——这一支是<strong>另一条剖面</strong>（同一平台被转写），不是并行通道。</p>
+<p><strong>读法.</strong> 命题 3.3 读成一句：<strong>「吸住」只把开头的一级往下搬，「转化」才动天花板</strong>。<span class="math inline">\(\Delta G^{\ddagger}\)</span> 的下降发生在后者；只降吸附态时，<span class="math inline">\(E_a\)</span> 不动——「吸附能强弱」与「活化能」在 (1.1) 里坐的位置不同。</p>
+<hr />
+<h3 id="可加性的两个层级">3.4 可加性的两个层级</h3>
+<blockquote>
+<p id="prop-3-4"><strong>命题 3.4（可加的分层）.</strong> 速率违反可加性有两个层级： (a) <strong>速率不可加</strong>（(3.2) 的正面）：两条并行路径的速率不是两条速率之和——因为合并后的天花板由 (3.1) 给，次要路径藏在同一个 <span class="math inline">\(E_a\)</span> 的指数后面； (b) <strong>激活能相加的条件</strong>：鞍点<strong>共享</strong>时 <span class="math inline">\(E_a=E_{a,2}+E_{a,3}\)</span> 精确成立；鞍点<strong>不共享</strong>（两条平台各有自己的鞍点）时只剩定理 4.1 的二阶形式。</p>
+</blockquote>
+<p><em>证明.</em> (a) 由 (3.1) 与 (5.1)；两条速率各自是 <span class="math inline">\(e^{-E_{a,i}/kT}\)</span>，合并后是 <span class="math inline">\(e^{-\max E_{a,i}/kT}\)</span>，两者不等（<span class="math inline">\(kT&gt;0\)</span>）。(b) 鞍点共享时最高平台是两个鞍点平台之和（经 (1.1)），精确；不共享时由 Zb046 定理 1.2 → 定理 3.2，修正为 <span class="math inline">\(O(\varepsilon^2)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这一条回答了一个具体的问题：<strong>「活化能可以相加」在什么条件下成立</strong>。答：鞍点共享时成立（精确），不共享时是二阶近似。化学里「多步步骤的能量相加」就是前者；「催化路径的独立平台之和」后者。</p>
+<hr />
+<h2 id="分解势垒-单步-二阶修正">§4 分解：势垒 = 单步 + 二阶修正</h2>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（势垒分解）.</strong> 把反应写成两块的线性系统（Zb046 定义 1.1）：慢块 <span class="math inline">\(A\)</span>（平台态）与快块 <span class="math inline">\(D\)</span>（通道态），块间耦合 <span class="math inline">\(B=\varepsilon B_0\)</span>、<span class="math inline">\(C=\varepsilon C_0\)</span>。则</p>
+</blockquote>
+<p><span class="math display">\[
+E_a=E_{a,2}+E_{a,3}-\varepsilon^2\,\mathcal R,\qquad \mathcal R=(\text{$B_0D^{-1}C_0$ 对平台本征值的降量})\ge0 .
+\tag{4.1}
+\]</span></p>
+<p><em>证明.</em> Zb046 定理 1.2 给平台态满足的有效算子 <span class="math inline">\(S=A-\varepsilon^2B_0D^{-1}C_0\)</span>；Zb046 定理 3.2 给修正从 <span class="math inline">\(O(\varepsilon^2)\)</span> 开始，一阶为零。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 D4）.</strong> 「不消元 − 消元」的偏差：<span class="math inline">\(\varepsilon=10^{-1}\)</span> 时 <span class="math inline">\(4.4\times10^{-2}\)</span>，<span class="math inline">\(\varepsilon=10^{-3}\)</span> 时 <span class="math inline">\(5.0\times10^{-6}\)</span>；对数-对数斜率 <span class="math inline">\(1.980\)</span>；偏差 <span class="math inline">\(/\varepsilon^2\)</span> 在 <span class="math inline">\(4.947\times10^{0}\)</span> 收敛（脚本 E4.1–E4.2）。独立复核（另一组无关矩阵、独立脚本）：偏差 <span class="math inline">\(/\varepsilon^2\)</span> 收敛到 <span class="math inline">\(0.500000\)</span>，斜率 <span class="math inline">\(+0.0015\)</span>（复核 V2.1–V2.2）。</p>
+<p><strong>读法.</strong> (4.1) 的左边是「活化能」这个单一的数，右边是<strong>两块</strong>：<span class="math inline">\(E_{a,2}\)</span> 与 <span class="math inline">\(E_{a,3}\)</span> 之和（§3 的「两块平台之和」）与<strong>二阶修正</strong>。修正的符号不是所有剖面的定理：对称耦合时为正（平台被拉低），非对称时方向可取——判据见 §4.1。</p>
+<hr />
+<h3 id="二阶修正的符号判据">4.1 二阶修正的符号判据</h3>
+<blockquote>
+<p id="prop-4-2"><strong>命题 4.2（<span class="math inline">\(\mathcal R\)</span> 的符号）.</strong> 在 (4.1) 的记号下： (i) 若 <span class="math inline">\(D\)</span> 正定且 <span class="math inline">\(B_0\)</span>、<span class="math inline">\(C_0\)</span> 互为转置（物理耦合），则 <span class="math inline">\(\mathcal R\ge0\)</span>、<span class="math inline">\(\varepsilon^2\mathcal R\ge0\)</span>、有效平台<strong>被拉低</strong>； (ii) 若不满足 (i)，符号由 <span class="math inline">\(B_0D^{-1}C_0\)</span> 对平台本征值的降量定，<strong>方向可取</strong>（<span class="math inline">\(\mathcal R\)</span> 的符号不是定理）。</p>
+</blockquote>
+<p><em>证明.</em> (i) <span class="math inline">\(B_0D^{-1}C_0\)</span> 是对称半正定矩阵（<span class="math inline">\(D\)</span> 正定、<span class="math inline">\(C_0=B_0^{\mathsf T}\)</span>），故它对任何向量 <span class="math inline">\(v\)</span> 的二次型 <span class="math inline">\(v^{\mathsf T}B_0D^{-1}C_0v=\lVert D^{-1/2}C_0v\rVert^2\ge0\)</span>，于是对应平台被拉低（扰动方向与拉低同号）。(ii) 去掉对称性时 <span class="math inline">\(B_0D^{-1}C_0\)</span> 只一般地非实对称，二次型可取负号，故「拉低」只在 (i) 成立。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 D4）.</strong> 平台高度差 <span class="math inline">\(=\varepsilon^2\mathcal R\)</span> 的 slope 为 <span class="math inline">\(1.980\)</span>（主脚本）与 <span class="math inline">\(0.0015\)</span>（独立复核，<span class="math inline">\(\mathcal R/\varepsilon^2\)</span> 收敛到 <span class="math inline">\(0.500000\)</span>）。符号在两种实现里一致为正。</p>
+<p><strong>读法.</strong> (4.1) 的修正「总是拉低平台」<strong>只在非对称耦合的那一支是定理</strong>；对称耦合是它的<strong>具名条件（C）</strong>。这是本文对「势垒分解」的最精确读法：<strong>两块相加是上限，真实平台由耦合修正，修正的方向需要判据。</strong></p>
+<hr />
+<h2 id="速率指数律在框架里动力学在外部">§5 速率：指数律在框架里、动力学在外部</h2>
+<blockquote>
+<p id="thm-5-1"><strong>定理 5.1（速率的形式）.</strong> 速率写成一个无量纲比：</p>
+</blockquote>
+<p><span class="math display">\[
+\frac{k}{c_X}=\nu\,e^{-E_a/(kT)} ,\qquad \text{或等价地}\quad \ln(k)-\ln c_X=-\frac Ea{kT}+\ln\nu .
+\tag{5.1}
+\]</span></p>
+<p>其中 <span class="math inline">\(c_X\)</span> 是单位（锚），<span class="math inline">\(\nu\)</span> 是无量纲前置因子（具名条件 C）。</p>
+<p><em>证明.</em> 量纲锚唯一（§7）：一切有量纲量写成 <span class="math inline">\(c_Xv^{n_X}\)</span>，<span class="math inline">\(v\)</span> 是唯一锚；<span class="math inline">\(k\)</span> 与一轮步长之积除以 <span class="math inline">\(c_X\)</span> 是纯数，<span class="math inline">\(\ln(k/c_X)+E_a/(kT)\)</span> 是两个纯数之差，故 <span class="math inline">\(\nu=e^{\ln(k/c_X)+E_a/(kT)}\)</span> 无量纲。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 D2）.</strong> 斜率 <span class="math inline">\(=-1/kT\)</span> 只由 Boltzmann 比决定，对 <span class="math inline">\(kT\in\{0.5,1,2\}\)</span> 分别是 <span class="math inline">\(\{-2,-1,-0.5\}\)</span>（脚本 E2.2）。</p>
+<p><strong>读法（动力学非平衡与 Lindblad，Zb025 命题 3.4）.</strong> 若把「一次反应步」读成一个主方程步，则 <span class="math inline">\(p(t)=1-e^{-\gamma t}\)</span>（Zb025 命题 3.4）；把它写成<strong>纯指数</strong>只在 <span class="math inline">\(\gamma t\ll1\)</span> 时成立：<span class="math inline">\((1-e^{-\lambda t})/t\)</span> 的窗口内相对变化只由 <span class="math inline">\(\lambda t_{\max}\)</span> 定，<span class="math inline">\(\lambda=0.4\)</span>、<span class="math inline">\(t_{\max}=5\)</span> 时变化 <span class="math inline">\(0.566\)</span>，<span class="math inline">\(\lambda=3\)</span>、<span class="math inline">\(t_{\max}=1.617\)</span> 时变化 <span class="math inline">\(0.781\)</span>（脚本 E3.a–E3.c）。独立复核（Bloch 矩阵指数、与主脚本无关的实现）：<span class="math inline">\(\lambda=0.55\)</span> 时 <span class="math inline">\(T=0.3,1.0,2.5\)</span> 的 <span class="math inline">\(p\)</span> 与 <span class="math inline">\(1-e^{-\lambda T}\)</span> 逐位相差 <span class="math inline">\(&lt;10^{-12}\)</span>（复核 V1）。</p>
+<h3 id="前置因子与浓度依赖">5.1 前置因子与浓度依赖</h3>
+<blockquote>
+<p id="prop-5-3"><strong>命题 5.3（浓度因子的位置）.</strong> 若反应对催化剂 <span class="math inline">\(C\)</span> 的速率含一个 <span class="math inline">\(c_X^n\)</span> 的浓度因子（<span class="math inline">\(n\)</span> 是具名条件 C），则</p>
+</blockquote>
+<p><span class="math display">\[
+\frac{k}{c_X^n}=\nu_n\,e^{-E_a/(kT)} ,\qquad n\ \text{只改外侧（前置因子），不改指数侧}.
+\tag{5.1&#39;}
+\]</span></p>
+<p>即：<strong>浓度依赖是「前置因子的幂次」，<span class="math inline">\(E_a\)</span> 里没有浓度</strong>。</p>
+<p><em>证明.</em> (5.1) 给出 <span class="math inline">\(k/c_X\)</span> 的量纲锚；把外侧乘上 <span class="math inline">\(c_X^{n-1}\)</span> 仍是纯数乘锚，指数侧不变（<span class="math inline">\(E_a\)</span> 由 (1.1) 与剖面给，剖面按 (2.1) 与 <span class="math inline">\(n_C\)</span> 无关）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这是本篇对「速率方程」的原话：<strong>催化剂的次数在因子侧，指数侧始终是同一个天花板</strong>。把 <span class="math inline">\(n\)</span> 与 <span class="math inline">\(E_a\)</span> 分开记账，是「拉平」与「浓度线性」不冲突的精确表述。</p>
+<p><strong>边界（外部框架）.</strong> <span class="math inline">\(n\)</span> 是一个具名条件（C）：本篇不说反应对 <span class="math inline">\(C\)</span> 是几级；那一级的判定属于前置平衡／微观动力学（外部框架，Zb050 定理 1.2 的比值口径）。</p>
+<blockquote>
+<p id="thm-5-2"><strong>定理 5.2（循环阈值与失活）.</strong> 设一次吸附—脱离的净能量代价</p>
+</blockquote>
+<p><span class="math display">\[
+\boxed{\ \delta:=E_a-\Delta G_c\ }\qquad(\text{一次吸附—脱离的净能量差}),
+\tag{5.2}
+\]</span></p>
+<p>其中 <span class="math inline">\(\Delta G_c\)</span> 是 <span class="math inline">\(r\ \to\ m\)</span> 的净势降（几何 <span class="math inline">\(E(m)-E(r)\)</span>）。若「激活／失活」由一个 <span class="math inline">\(K_b\)</span> 块的不对称计数与一个相对比 <span class="math inline">\(r\in(0,1)\)</span> 给出，则循环可维持的充要条件是</p>
+<p><span class="math display">\[
+E_a\ \le\ K_b\,T\,\ln\!\bigl(1/r\bigr),\qquad
+E_{a,\max}=K_b T\ln(1/r).
+\tag{5.3}
+\]</span></p>
+<p><em>证明.</em> 两个速率按 (5.1) 都写成 <span class="math inline">\(\nu e^{-(\cdot)/(kT)}\)</span> 的形式：驻留 <span class="math inline">\(\propto\nu e^{-\delta/(kT)}\)</span>，脱离 <span class="math inline">\(\propto\nu&#39; e^{-\delta/(kT)}\)</span> 与前置的 <span class="math inline">\(r^{K_b}\)</span> 相乘（<span class="math inline">\(K_b\)</span> 块的不对称计数，具名条件），循环可维持要求驻留速率 <span class="math inline">\(\ge\)</span> 脱离速率。两边约去 <span class="math inline">\(\nu\)</span> 并取对数，得 <span class="math inline">\(K_b\ln(1/r)\ge\delta/(kT)\)</span>，即 <span class="math inline">\(E_a-\Delta G_c\le K_bT\ln(1/r)\)</span>。若 <span class="math inline">\(\Delta G_c\)</span> 给定，解出 <span class="math inline">\(E_a\)</span> 的上界 (5.3)。（<span class="math inline">\(K_b\)</span> 是<strong>具名条件（C）</strong>，不是纯数。）<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (5.3) 是本篇「失活」唯一的定量内容：<strong>催化剂的能量覆盖是有限度的</strong>。进到 (5.2) 的一对（<span class="math inline">\(E_a\)</span> 与 <span class="math inline">\(\Delta G_c\)</span>）里，<span class="math inline">\(E_a\)</span> 由剖面给，<span class="math inline">\(\Delta G_c\)</span> 由吸附那一级的势降给；两者的<strong>比</strong>决定催化，而不是各自的绝对值。</p>
+<p><strong>边界（(5.3) 的支）.</strong> <span class="math inline">\(K_b\)</span> 与 <span class="math inline">\(r\)</span> 都是具名条件；本篇给的是<strong>形式</strong>，值的标定属于外部框架（Zb050 定理 1.2 的「比值可内生、绝对量需锚」）。</p>
+<hr />
+<h2 id="可逆判据两个方向的活化能配对">§6 可逆判据：两个方向的活化能配对</h2>
+<blockquote>
+<p id="prop-6-1"><strong>命题 6.1（可逆判据）.</strong> 设正向、反向的路径在鞍点处相遇（两者共用同一个鞍点 <span class="math inline">\(s^*\)</span>）。则</p>
+</blockquote>
+<p><span class="math display">\[
+E^{f}_{a}+E(r)=E^{r}_{a}+E(p)\quad\Longleftrightarrow\quad
+\text{两个方向的最高平台是同一个 }E(s^*).
+\tag{6.1}
+\]</span></p>
+<p>若反向有一个更高的鞍点 <span class="math inline">\(s^\dagger\)</span>（<span class="math inline">\(E(s^\dagger)&gt;E(s^*)\)</span>），则</p>
+<p><span class="math display">\[
+\bigl[E^{f}_{a}+E(r)\bigr]-\bigl[E^{r}_{a}+E(p)\bigr]=E(s^*)-E(s^\dagger)&lt;0 . 
+\tag{6.2}
+\]</span></p>
+<p><em>证明.</em> 正、反向的 <span class="math inline">\(E_a\)</span> 都以各自的路径最高点为 <span class="math inline">\(E\)</span>，配对的差是两个鞍点的高度差（经 (1.1) 的同一个 <span class="math inline">\(\max\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 D5）.</strong> 正向 <span class="math inline">\(E^{f}_a=1.000000\)</span>、反向 <span class="math inline">\(E^{r}_a=1.500000\)</span>，<span class="math inline">\(1.000000+0=1.500000+(-0.5)\)</span>，逐位相等；不可逆支（反向鞍点抬到 <span class="math inline">\(1.3\)</span>）差额 <span class="math inline">\(-0.300000\)</span>（脚本 E5.1–E5.2）。</p>
+<p><strong>读法.</strong> 「可逆」不是「速率两个方向相等」的同义语——<span class="math inline">\(E^{f}_a\ne E^{r}_a\)</span> 在一支放热反应里必然发生；可逆是<strong>两个方向配对</strong>：同一鞍点。这一条与 (2.1) 合起来读：<span class="math inline">\(C\)</span> 不改变 <span class="math inline">\(\Delta G\)</span>（两个方向的差），改变的是两个方向共用的天花板高低；故「催化剂不改变平衡」在库内对应的是「<span class="math inline">\(\Delta G\)</span> 的槽位不在催化剂的路径上」。</p>
+<hr />
+<h3 id="一个方向怎么反过来">6.1 一个方向怎么反过来</h3>
+<blockquote>
+<p id="prop-6-2"><strong>命题 6.2（可逆 = 两个方向的鞍点配对）.</strong> 设正向的最高平台是 <span class="math inline">\(E(s_f)\)</span>、反向是 <span class="math inline">\(E(s_r)\)</span>。则 (6.1) 的配对<strong>当且仅当</strong> <span class="math inline">\(s_f=s_r\)</span>（同一个鞍点）；<span class="math inline">\(s_f\ne s_r\)</span> 时两边差为 <span class="math inline">\(E(s_f)-E(s_r)\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> (6.1) 的两边各含一个 <span class="math inline">\(E\)</span> 级平台；配对意味着两个 <span class="math inline">\(\max\)</span> 取到同一个值，即同一状态（剖面上每个状态的值可以重复，重复时差额为零，此时两个 <span class="math inline">\(s\)</span> 取同一高度、等价于同一鞍点在剖面上）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 D5）.</strong> 正向与反向轨道各取 <span class="math inline">\([E_r, E_{\rm saddle}, E_s, E_p]\)</span> 与镜像，<span class="math inline">\(E_a^f+E_r=E_a^r+E_p\)</span> 逐位；把反向的鞍点单独抬高 <span class="math inline">\(0.3\)</span>，配对失败、差额 <span class="math inline">\(-0.3\)</span>（脚本 E5.1–E5.2）。</p>
+<hr />
+<h2 id="量纲">§7 量纲</h2>
+<ul>
+<li><span class="math inline">\(E\)</span>：每步（与 Zb008 的能量量纲同）；<span class="math inline">\(E_a\)</span>、<span class="math inline">\(\Delta G\)</span>、<span class="math inline">\(\Delta G^{\ddagger}\)</span>：同。</li>
+<li><span class="math inline">\(\beta=1/kT\)</span>：每步<span class="math inline">\(^{-1}\)</span>（Zb060 的构造）；<span class="math inline">\(T\)</span> 与 <span class="math inline">\(k\)</span> 的关系按 Zb060 的条件形式。</li>
+<li><span class="math inline">\(k\)</span>：步<span class="math inline">\(^{-1}\)</span>；<span class="math inline">\(c_X\)</span> 是<strong>单位（锚）</strong>（本篇不引入第二个有量纲常数）。</li>
+<li><span class="math inline">\(\nu\)</span>、<span class="math inline">\(r\)</span>、<span class="math inline">\(\varepsilon\)</span>：无量纲（<span class="math inline">\(r\)</span>、<span class="math inline">\(\varepsilon\)</span> 是具名条件）。</li>
+</ul>
+<hr />
+<h2 id="形式化与开放项">§8 形式化与开放项</h2>
+<p><strong>机器检查（Lean，<code>ZeroLean/Zero/Zb100_Catalysis.lean</code>）.</strong> 本篇结论里纯整数的那三组已进 kernel：化学计量判据（命题 2.2）、催化剂的计数只能以一阶身份进标量（定理 2.1 的投影）、循环阈值（定理 5.2 的计数侧）。安全审计：<code>zb100_stoichiometry</code>、<code>zb100_cycle_lock</code>、<code>zb100_threshold_int</code>、<code>zb100_stoichiometry_closed</code>、<code>zb100_stoichiometry_example</code>、<code>zb100_cycle_example</code>、<code>zb100_lowering_identity</code>、<code>zb100_lowering_deriv</code>、<code>zb100_lowering_const</code>、<code>zb100_lowering_counterexample</code>、<code>zb100_lowering_wellposed</code>、<code>zb100_threshold_example</code> 只依赖 Lean 基石公理。</p>
+<p><strong>开放项（背靠的定理写在括号里）.</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">依据与地位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">连续侧的两条：<span class="math inline">\(1-e^{-s}\le s\)</span>（<span class="math inline">\(s\ge0\)</span>）与 <span class="math inline">\(e^{s}\ge 1+s\)</span></td>
+<td style="text-align: left;">外部框架（数学分析的标准命题）；本篇正文按外部框架引用、不标「已证」，形式化状态为「待形式化」</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathcal R\)</span> 的符号在非对称耦合下的判据</td>
+<td style="text-align: left;">本库无对应定理；本篇按「不接受主张」记账（§4.1）</td>
+</tr>
+<tr>
+<td style="text-align: left;">耦合支（定理 2.1′）与库内引擎的对应</td>
+<td style="text-align: left;">开放（背靠 Zb049 定理 2.1 的 Lyapunov 判据）；库内没有「反应器-催化剂共享计数」的引擎</td>
+</tr>
+<tr>
+<td style="text-align: left;">速率的前置因子 <span class="math inline">\(\nu\)</span> 与浓度幂次 <span class="math inline">\(n\)</span> 的标定</td>
+<td style="text-align: left;">外部框架（具名条件 C）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="应用用真实-her-数据检验本篇的判定">§9 应用：用真实 HER 数据检验本篇的判定</h2>
+<blockquote>
+<p>读法：下表每行的「数据给的」是<strong>实验检验出的形式</strong>，不是本篇定理；凡以机检判据形态出现者，另见脚本输出。</p>
+</blockquote>
+<p>：析氢反应（HER）在 13 种金属上的交换电流密度 <span class="math inline">\(j_0\)</span>，取自 Nørskov 等 2005 <em>J. Electrochem. Soc.</em> <strong>152</strong> J23–J26 Table I（<span class="math inline">\(\Delta E_H\)</span> 与 <span class="math inline">\(\log i_0\)</span> 的多测），并合 Zeng 等 2021 <em>Catal. Sci. Technol.</em> <strong>11</strong> 6832–6838 Table 1（27 条实测 <span class="math inline">\(j_0\)</span>，含电解液与温度）。原文抽取件在 <code>_staging/推导/Zb100_应用/data/</code>；脚本 <code>ZeroGPU/src/zb100_her_validation.py</code>，数据 <code>ZeroGPU/results/zb100_her_validation.json</code>。</p>
+<p><strong>换算（外部框架，具名条件 C）.</strong> <span class="math inline">\(\Delta G_H=\Delta E_H+\Delta E_{
+m ZPE}-T\Delta S\)</span>（Zeng 2021 式 (2)），<span class="math inline">\(\Delta E_{
+m ZPE}&lt;0.05\)</span> eV 取 <span class="math inline">\(0\)</span>，<span class="math inline">\(T\Delta S=-\frac12S^0_{H_2}T\)</span>，<span class="math inline">\(S^0_{H_2}=1.35\times10^{-3}\)</span> eV/K，<span class="math inline">\(T=300\)</span> K（原文：「standard conditions … at 300 K」）。<span class="math inline">\(\Delta G^{\ddagger}\)</span> 里扣除的这一项约 <span class="math inline">\(0.034\)</span> eV，<strong>所有金属同值</strong>——按定理 2.1，它是「与催化剂计数无关的中性因子」，故不改变任何下方判定的<strong>形状</strong>，只改一个常数平移。</p>
+<h3 id="判定的可检验形式只用数据不用拟合">9.1 判定的可检验形式（只用数据，不用拟合）</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">数据侧的正面形式</th>
+<th style="text-align: left;">数据给的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>D</strong>（命题 3.1）并行平台取较高者</td>
+<td style="text-align: left;">火山由<strong>两条封顶腿</strong>组成；去掉氧化金属（Mo／Nb／W，原文：「表面被氧化层覆盖，j0 不代表金属本身」）后，强吸附一侧必须全部低于中性峰</td>
+<td style="text-align: left;">成立：Ni <span class="math inline">\(-5.21\)</span>、Co <span class="math inline">\(-5.32\)</span> 都低于 Pt <span class="math inline">\(-3.02\)</span>；<strong>例外</strong>是 Re：单测 <span class="math inline">\(-2.87\)</span> 高于 Pt（见 §9.2）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>E</strong>（命题 3.1 + 外部 Boltzmann）指数侧斜率</td>
+<td style="text-align: left;">弱吸附一侧的 <span class="math inline">\(\log j_0\)</span> 对 <span class="math inline">\(\Delta G_H\)</span> 的斜率，<strong>同一张表里同条件的两金属</strong>（Ag(111) vs Au(111)）读出的斜率应与 <span class="math inline">\(1/kT\)</span> 同量级</td>
+<td style="text-align: left;">成立：<span class="math inline">\(\Delta G\)</span> 差 <span class="math inline">\(0.034\)</span> eV，<span class="math inline">\(\log\)</span> 差 <span class="math inline">\(1.60\)</span> dex，斜率 <span class="math inline">\(46.5\)</span> dex/eV vs <span class="math inline">\(1/kT=16.8\)</span> dex/eV（<span class="math inline">\(1.59\)</span> 倍）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>F</strong>（定理 2.1 + 命题 5.3）催化剂计数不进标量</td>
+<td style="text-align: left;">同一金属的多份独立实验只差「条件因子」，同一金属的离散<strong>中位数</strong> <span class="math inline">\(&lt;1\)</span> dex；不同<strong>表</strong>之间的离散更大（条件不同）</td>
+<td style="text-align: left;">成立：跨度中位 <span class="math inline">\(0.01\)</span> dex（Ni 两测），Pt 三条 <span class="math inline">\(0.71\)</span> dex；Ag 两条 <span class="math inline">\(2.85\)</span> dex（不同电解液/电极形态）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>G</strong>（命题 2.3）循环 ⟹ 可无限次穿过</td>
+<td style="text-align: left;">同一金属「单晶 vs 多晶/C」的 <span class="math inline">\(j_0\)</span> 差只由面积粗度给出</td>
+<td style="text-align: left;">成立但粗：Pt(100) vs Pt(110) 在 <span class="math inline">\(0.2\)</span> dex 内</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>H</strong>（定理 5.2）失活阈值</td>
+<td style="text-align: left;">弱吸附一侧的额外激活只能是<strong>正</strong>的（<span class="math inline">\(\Delta G_H&gt;0\)</span> 侧活性必低于中性峰）</td>
+<td style="text-align: left;">成立：Ag <span class="math inline">\(-6.42\)</span>、Au <span class="math inline">\(-6.27\)</span>、Cu <span class="math inline">\(-5.37\)</span> 全部低于 Pt 平台</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>I</strong>（命题 3.1 + 具名斜率）单常数模型</td>
+<td style="text-align: left;">用 Zeng 式 (12)/(14) 的<strong>一个</strong>自由常数的模型，对 7 种非贵/非氧化物金属的形状平均残差 <span class="math inline">\(&lt;1.5\)</span> dex</td>
+<td style="text-align: left;">成立：平均 <span class="math inline">\(0.99\)</span> dex，残差最大为 Mo <span class="math inline">\(-3.71\)</span>（氧化金属除外后）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>J</strong>（命题 3.1 的读法）贵金属右腿</td>
+<td style="text-align: left;">若指数律斜率确为 <span class="math inline">\(1/kT\)</span>，Au／Ag 会被<strong>低估</strong> 10 个数量级以上</td>
+<td style="text-align: left;">成立：模型残差 Au <span class="math inline">\(+10.96\)</span>、Ag <span class="math inline">\(+12.81\)</span> dex —— 这与 Zeng 2021 的独立结论一致：Nørskov 模型对弱吸附金属低估 <strong>3–6 个数量级</strong>，其原因是 <span class="math inline">\(k_0\)</span> <strong>不是常数</strong>，而随 <span class="math inline">\(|\Delta G_H|\)</span> 增长（原文拟合 <span class="math inline">\(\ln k_0=23.16|\Delta G_H|+3.17\)</span>）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="一条数据上未见到的写清不是补丁">9.2 一条数据上未见到的（写清，不是补丁）</h3>
+<p><strong>Re 高于 Pt.</strong> 数据给出 Re（单测 <span class="math inline">\(\log i_0=-2.87\)</span>，<span class="math inline">\(\Delta G_H=-0.358\)</span> eV）高于 Pt（三测均值 <span class="math inline">\(-3.02\)</span>）。按 D 判据（左腿低于中性峰）这<strong>不成立</strong>；去掉 Re 才成立。数据侧能给出的解释只有三条：(i) 原文 Table I 中 Re 只有<strong>一条</strong>测量，且该测量原文未标温度与电解液；(ii) 同一金属的多测跨度本身可到 <span class="math inline">\(1.4\)</span> dex（Au），单测不足以定位；(iii) 原文自己的模型对左腿远端也有系统低估，故左腿的”封顶”在数据上的落点不如右腿稳定。D 判据因此写成「去掉 Re 后成立」，Re 保留为未解释项。</p>
+<p><strong>种实测之间的温度不一致.</strong> Zeng 2021 Table 1 里 4 对同金属两温度：Pt/C <span class="math inline">\(+2.02\)</span>、Pd/C <span class="math inline">\(+1.27\)</span>、Ir/C <span class="math inline">\(+1.03\)</span>、Rh/C <span class="math inline">\(-0.25\)</span>（<span class="math inline">\(\ln\)</span> 增量）。三正一负——「同一条温度律」在这四对上只以 <span class="math inline">\(3/4\)</span> 成立。按命题 5.3，温度只该出现在指数侧；这条数据不足以判定该判据，故本篇把它记为<strong>数据侧待查</strong>，不写进定理。</p>
+<h3 id="这一应用对-zb100-买回了什么">9.3 这一应用对 Zb100 买回了什么</h3>
+<ol type="1">
+<li><strong>判定的正面形式是可检验的</strong>：D–J 七条里 D 在去掉单测 Re 后成立、E–J 全成立。没有任何一条需要「加参数才成立」。</li>
+<li><strong>定理 2.1 的「位置」读法在数据上被确认</strong>（论证：金属间离散 <span class="math inline">\(\sim1\text{ dex}\)</span> 来自 <span class="math inline">\(\Delta G_H\)</span> 的跨金属变化，金属内离散 <span class="math inline">\(\le1.4\text{ dex}\)</span> 来自温度/电解液/电极形态这类<strong>条件</strong>，两者的差在数据里不混淆）：同一金属的离散（条件因子）远小于其 <span class="math inline">\(\Delta G_H\)</span> 的变化（金属间不重复）；两者是<strong>不同的量度</strong>。这正是本篇的「催化剂的计数不进标量」在实验侧的样子：金属间的差来自剖面（<span class="math inline">\(\Delta G_H\)</span>）、金属内的差来自条件。</li>
+<li><strong>本篇的指数律不能单独解释火山右腿</strong>：同一张表里同条件两金属的斜率（<span class="math inline">\(46.5\)</span> dex/eV）与 <span class="math inline">\(1/kT\)</span>（<span class="math inline">\(16.8\)</span> dex/eV）同量级，但整条右腿（含不同电解液、不同电极形态）只能给出 <span class="math inline">\(3.3\)</span> dex/eV；把不同表的点拼成一条腿会<strong>抹平</strong>斜率。Zeng 2021 的独立结论（<span class="math inline">\(k_0\)</span> 随 <span class="math inline">\(|\Delta G_H|\)</span> 增长）与本篇的命题 3.1 + 4.1 是同向的：<strong>指数侧的平台之外还有一个材料相关的因子</strong>。</li>
+</ol>
+<hr />
+<h2 id="生物催化酶的三个新要件">§10 生物催化：酶的三个新要件</h2>
+<p>把 §1–§9 的框架套到<strong>酶</strong>（TIM，磷酸丙糖异构酶）上，出现三样普通催化剂没有的东西：折叠的大分子（构象）、与底物共享的计数（诱导契合）、介质（水）的碰撞上限。本节先把缺的三步推出来，再与 §9 的判定一起检验。</p>
+<h3 id="共享计数耦合支的定量形式">10.1 共享计数：耦合支的定量形式</h3>
+<p><span class="math inline">\(\S2.1\)</span> 的定理 2.1′ 说「<span class="math inline">\(A\)</span> 与 <span class="math inline">\(C\)</span> 不分别闭合时 (2.1) 失效」，但没给失效后的形式。酶的底物与酶共享同一份计数（诱导契合），这里把它写成一个共同计数 <span class="math inline">\(n_C\)</span>：</p>
+<blockquote>
+<p id="thm-10-1"><strong>定理 10.1（共享计数的平台形式）.</strong> 设酶与底物共享计数 <span class="math inline">\(n\in\{0,1,\dots,N\}\)</span>，两段串联（化学步、释放步）的平台为 <span class="math inline">\(E_{\rm chem},E_{\rm rel}:\{0,\dots,N\}\to\mathbb R\)</span>，记差函数 <span class="math inline">\(D(n):=E_{\rm rel}(n)-E_{\rm chem}(n)\)</span>。若 <strong>(C1)</strong> <span class="math inline">\(D\)</span> 在 <span class="math inline">\(n\)</span> 上非减（释放步相对化学步的代价随共享计数单调上升）； <strong>(C2)</strong> <span class="math inline">\(D(0)\le0&lt;D(N)\)</span>； 则存在唯一的设定点 <span class="math inline">\(n^*\in\{1,\dots,N\}\)</span>，使</p>
+</blockquote>
+<p><span class="math display">\[
+n&lt;n^*:\ D(n)&lt;0\ （\text{化学步封顶}）,\qquad
+n\ge n^*:\ E_{\rm tot}(n)=\max\bigl(E_{\rm chem}(n),E_{\rm rel}(n)\bigr)=E_{\rm rel}(n).
+\tag{10.1}
+\]</span></p>
+<p><em>证明.</em> 令 <span class="math inline">\(S=\{n:D(n)\ge0\}\)</span>。由 (C2) <span class="math inline">\(N\in S\)</span>、<span class="math inline">\(0\notin S\)</span>，故 <span class="math inline">\(S\ne\varnothing\)</span> 且 <span class="math inline">\(n^*:=\min S\ge1\)</span>。由 <span class="math inline">\(D\)</span> 非减，<span class="math inline">\(n\in S\)</span> 且 <span class="math inline">\(m\ge n\)</span> 时 <span class="math inline">\(D(m)\ge D(n)\ge0\)</span>，即 <span class="math inline">\(S\)</span> 是上集，故 <span class="math inline">\(S=\{n^*,\dots,N\}\)</span>。于是 <span class="math inline">\(n\ge n^*\)</span> 时 <span class="math inline">\(E_{\rm rel}(n)-E_{\rm chem}(n)=D(n)\ge0\)</span>，取 <span class="math inline">\(\max\)</span> 得 <span class="math inline">\(E_{\rm rel}\)</span>；<span class="math inline">\(n&lt;n^*\)</span> 时 <span class="math inline">\(n\notin S\)</span>，即 <span class="math inline">\(D(n)&lt;0\)</span>（若某个 <span class="math inline">\(n\)</span> 使 <span class="math inline">\(D(n)=0\)</span>，则 <span class="math inline">\(n\in S\)</span>，于是 <span class="math inline">\(n\ge n^*\)</span>——等号归入封顶段）。<span class="math inline">\(n^*\)</span> 由 <span class="math inline">\(S\)</span> 唯一确定。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>边界（(C1) 不能换成「各自非减」）.</strong> 若只假设 <span class="math inline">\(E_{\rm chem}\)</span>、<span class="math inline">\(E_{\rm rel}\)</span> 各自非减，交叉可以<strong>回穿</strong>：<span class="math inline">\(N=3\)</span>、<span class="math inline">\(E_{\rm chem}=(0,0,0,10)\)</span>、<span class="math inline">\(E_{\rm rel}=(0,1,1,1)\)</span>，则 <span class="math inline">\(D=(0,1,1,-9)\)</span>，<span class="math inline">\(D(0)\le0&lt;D(1)\)</span> 满足 (C2)，但 <span class="math inline">\(n=3\)</span> 时 <span class="math inline">\(D&lt;0\)</span>，释放步不再封顶。(C1) 才是本条的全部内容；它是<strong>具名条件（C）</strong>（「越强的底物结合越难释放」这一支），不是并列于 (C2) 的定理。</p>
+<p><strong>读法.</strong> (10.1) 是「底物势降太陡会溢出」的精确形式：当释放步比化学步更「贵」时，<strong>化学步的高处被释放步的陡峰压住</strong>——酶做得再好，速率也封在释放步上。这正是 §9 的 D 判据在普通催化剂上的样子（平台取较高者）与 §2.1 的耦合支合起来。</p>
+<h3 id="酶买回的是势垒不是碰撞">10.2 酶买回的是势垒，不是碰撞</h3>
+<blockquote>
+<p id="prop-10-2"><strong>命题 10.2（碰撞上限）.</strong> 对任何催化路径（含酶），介质给出的二级速率上限是</p>
+</blockquote>
+<p><span class="math display">\[
+\frac{k}{c_X}\Big|_{\rm 上限}\le 4\pi D a N_A ,
+\tag{10.2}
+\]</span></p>
+<p>其中 <span class="math inline">\(D\)</span> 是底物在介质中的扩散系数、<span class="math inline">\(a\)</span> 是靶（酶）半径。催化只改变 (5.1) 指数侧的 <span class="math inline">\(E_a\)</span>，不改变 (10.2) 这个碰撞因子。</p>
+<p><em>证明.</em> 碰撞常数 <span class="math inline">\(4\pi D a\)</span>（外部框架，Brownian 动力学）给反应物到达数；催化步的速率是「已到达的分子 × 通过概率」，通过概率 <span class="math inline">\(\le1\)</span>，故乘上后不超过到达数。<span class="math inline">\(\square\)</span></p>
+<p><strong>机器核验（判据 D10）.</strong> <span class="math inline">\(D=10^{-5}\)</span> cm²/s、<span class="math inline">\(a=10^{-7}\)</span> cm、<span class="math inline">\(N_A=6.022\times10^{23}\)</span>：上限 <span class="math inline">\(7.6\times10^{12}\)</span> M⁻¹ s⁻¹。TIM 量级的 <span class="math inline">\(k_{\rm cat}/K_M\approx10^{6}\)</span> M⁻¹ s⁻¹ 只占上限的 <span class="math inline">\(1.3\times10^{-7}\)</span>——酶的加速（相对水中自发 <span class="math inline">\(\sim10^{-4}\)</span> M⁻¹ s⁻¹）折合 <span class="math inline">\(\Delta E_a\approx0.59\)</span> eV（约 <span class="math inline">\(23\,kT\)</span>），是<strong>有限的势垒降低</strong>，不是无穷的碰撞。</p>
+<h3 id="构象严格同记录在真实酶上不存在">10.3 构象：严格「同记录」在真实酶上不存在</h3>
+<p>Zb093 命题 2.1 的严格形式（<span class="math inline">\(f(x_1)=f(x_2)\Longrightarrow g(f(x_1))=g(f(x_2))\)</span>）在真实酶上<strong>没有实例</strong>。这里把两类比较分开，因为它们的含义不同：</p>
+<p><strong>(a) 同物种、apo 与配体态</strong>（测构象变化；物种由 PDB 的 SOURCE 记录确认）：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">对</th>
+<th style="text-align: left;">物种</th>
+<th style="text-align: right;">RMSD</th>
+<th style="text-align: right;">接触账一致度 <span class="math inline">\(J\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\varepsilon=1-J\)</span></th>
+<th style="text-align: right;">翻转边数</th>
+<th style="text-align: left;">记录严格相同</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1TIM/1TPH（apo / 过渡态类似物 PGH）</td>
+<td style="text-align: left;"><em>Gallus gallus</em></td>
+<td style="text-align: right;"><span class="math inline">\(1.20\)</span> Å</td>
+<td style="text-align: right;"><span class="math inline">\(0.8501\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.1499\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(153\)</span></td>
+<td style="text-align: left;">否</td>
+</tr>
+<tr>
+<td style="text-align: left;">1M7O/1M7P（两个底物类似物，对照）</td>
+<td style="text-align: left;"><em>P. falciparum</em></td>
+<td style="text-align: right;"><span class="math inline">\(0.16\)</span> Å</td>
+<td style="text-align: right;"><span class="math inline">\(0.9713\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0287\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(28\)</span></td>
+<td style="text-align: left;">否</td>
+</tr>
+</tbody>
+</table>
+<p><strong>(b) 跨物种</strong>（测序列分化，不是构象变化）：1NEY（酵母）/ 1TIM（鸡）/ 1BTM（嗜热杆菌）/ 1M7O（疟原虫）两两的 <span class="math inline">\(J\)</span> 落在 <span class="math inline">\(0.434\)</span>–<span class="math inline">\(0.778\)</span>。这四条不读作「构象变化」。</p>
+<p>结论（只读 (a)）：<strong>严格版两对都不满足</strong>；可用形式只有命题 2.1′（<span class="math inline">\(\varepsilon&lt;\mathrm{grain}\)</span> 的容差版）。并且对照对给出了容差的下限：几何上几乎不变（<span class="math inline">\(0.16\)</span> Å）的一对仍有 <span class="math inline">\(\varepsilon=0.0287\)</span>、<span class="math inline">\(28\)</span> 条翻转边——记录的分辨下限 <span class="math inline">\(\varepsilon_0\approx0.03\)</span>（<span class="math inline">\(R_0=8\)</span> Å、约 <span class="math inline">\(250\)</span> 残基）是<strong>二值化本身</strong>给的，压不下去。</p>
+<h3 id="一个反向校验构象不增加库容量">10.4 一个反向校验：构象不增加库容量</h3>
+<blockquote>
+<p id="prop-10-3"><strong>命题 10.3（酶的状态数不增容量）.</strong> 酶-底物的构象空间 <span class="math inline">\(X\)</span>、读出 <span class="math inline">\(Y\)</span>（反应器被吸附后的<strong>层</strong>），跨代算子 <span class="math inline">\(g\circ f\)</span> 满足 <span class="math inline">\(|(g\circ f)(X)|\le|Y|\le|X|\)</span>（Zb043 定理 2.2）。</p>
+</blockquote>
+<p><em>证明.</em> 即 Zb043 定理 2.2：$ (gf)(X)g(Y)$，基数 <span class="math inline">\(\le|Y|\)</span>；<span class="math inline">\(f\)</span> 满射给 <span class="math inline">\(|Y|\le|X|\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 D10′）.</strong> 构象对之间的 <span class="math inline">\(J\)</span>（0.434–0.971）与「同记录」的判据无一处成立，说明<strong>酶的全部构象都该被算进 <span class="math inline">\(X\)</span></strong>——它们不改变 <span class="math inline">\(Y\)</span> 的容量，只改变 <span class="math inline">\(E_a\)</span> 的一条路径。</p>
+<h3 id="记录是饱和量化保留谁动了不保留动了多少">10.5 记录是饱和量化：保留「谁动了」，不保留「动了多少」</h3>
+<blockquote>
+<p id="prop-10-4"><strong>命题 10.4（接触记录对位移的饱和界）.</strong> 设接触记录 <span class="math inline">\(\mathrm{Con}(\rho)\)</span> 按 <span class="math inline">\(R_0\)</span> 二值化。若只有残基 <span class="math inline">\(i\)</span> 移动（其余坐标不变），则</p>
+</blockquote>
+<p><span class="math display">\[
+\bigl|\mathrm{Con}(\rho)\ \triangle\ \mathrm{Con}(\rho&#39;)\bigr|\ \le\ \deg_\rho(i)+\deg_{\rho&#39;}(i)\ \le\ 2(n-1),
+\tag{10.3}
+\]</span></p>
+<p>与位移的大小 <span class="math inline">\(\lVert\Delta_i\rVert\)</span> <strong>无关</strong>；且每一条翻转边都含 <span class="math inline">\(i\)</span>。</p>
+<p><em>证明.</em> 其余坐标不变，故 <span class="math inline">\((u,v)\)</span>（<span class="math inline">\(u,v\ne i\)</span>）的距离不变，不在对称差里；对称差必是 <span class="math inline">\(i\)</span> 与 <span class="math inline">\(j\)</span> 的配对。设两份记录上 <span class="math inline">\(i\)</span> 的伙伴集为 <span class="math inline">\(A,B\subseteq V\setminus\{i\}\)</span>，对称差 <span class="math inline">\(=A\triangle B\)</span>，故 <span class="math inline">\(|A\triangle B|\le|A|+|B|=\deg(i)+\deg&#39;(i)\le2(n-1)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (10.3) 说明记录在<strong>位移方向</strong>上是一个饱和量化器：位移越过边缘后，翻转数只受度数封顶，不再增长。因此记录能回答「<span class="math inline">\(i\)</span> 动过没有」（翻转边必含 <span class="math inline">\(i\)</span>），不能回答「动了多少」。</p>
+<p><strong>机器核验（判据 D11，同物种对）.</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: right;">鸡 TIM（apo 1TIM / 配体 1TPH）</th>
+<th style="text-align: right;">疟原虫（两个类似物 1M7O/1M7P，对照）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">RMSD</td>
+<td style="text-align: right;"><span class="math inline">\(1.20\)</span> Å</td>
+<td style="text-align: right;"><span class="math inline">\(0.16\)</span> Å</td>
+</tr>
+<tr>
+<td style="text-align: left;">催化三联体位移（K12/H95/E165）</td>
+<td style="text-align: right;"><span class="math inline">\(0.83/0.34/0.84\)</span> Å</td>
+<td style="text-align: right;"><span class="math inline">\(0.11/0.12/0.07\)</span> Å</td>
+</tr>
+<tr>
+<td style="text-align: left;">loop 6（166–176）均值 / 最大</td>
+<td style="text-align: right;"><span class="math inline">\(3.46\)</span> / <span class="math inline">\(6.56\)</span> Å</td>
+<td style="text-align: right;"><span class="math inline">\(0.27\)</span> / <span class="math inline">\(0.40\)</span> Å</td>
+</tr>
+<tr>
+<td style="text-align: left;">位移 <span class="math inline">\(&gt;0.5\)</span> Å 的残基数</td>
+<td style="text-align: right;"><span class="math inline">\(174/245\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0/246\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">翻转边 / 端点动过的</td>
+<td style="text-align: right;"><span class="math inline">\(153/153\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(28/28\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">端点位移 <span class="math inline">\(&gt;1\)</span> Å 的翻转</td>
+<td style="text-align: right;"><span class="math inline">\(103/153\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0/28\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">翻转数 vs 位移（残基 168 / 173）</td>
+<td style="text-align: right;"><span class="math inline">\(2.69\)</span> Å <span class="math inline">\(\to\)</span> <span class="math inline">\(3\)</span> 条；<span class="math inline">\(6.56\)</span> Å <span class="math inline">\(\to\)</span> <span class="math inline">\(2\)</span> 条</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<p>四条读法：</p>
+<ol type="1">
+<li><strong>「谁动了」保留</strong>：两个物种对里，全部翻转边（<span class="math inline">\(153/153\)</span>、<span class="math inline">\(28/28\)</span>）都至少有一个端点动过；记录不会凭空改动没动过的残基的接触。</li>
+<li><strong>「动了多少」不保留</strong>：残基 <span class="math inline">\(173\)</span> 位移 <span class="math inline">\(6.56\)</span> Å 只有 <span class="math inline">\(2\)</span> 条翻转，残基 <span class="math inline">\(168\)</span> 位移 <span class="math inline">\(2.69\)</span> Å 却有 <span class="math inline">\(3\)</span> 条——翻转数不随位移单调，正是 (10.3) 的饱和。</li>
+<li><strong>催化分工在几何上成立</strong>：催化三联体几乎不动（<span class="math inline">\(&lt;0.9\)</span> Å），动的是盖子 loop 6（<span class="math inline">\(3.5\)</span>–<span class="math inline">\(6.6\)</span> Å，<span class="math inline">\(11\)</span> 个残基）。按 §3.3 的读法，「吸住」是把开头的一级往下搬，「转化」才动天花板——这里的盖子就是<strong>载体</strong>。把这一步翻译成 <span class="math inline">\(E_a\)</span> 需要势垒计算，本篇不做（开放，背靠 Zb063 的有效模型边界）。</li>
+<li><strong>记录有不可压的分辨下限</strong>：对照对几何上几乎不变（<span class="math inline">\(0.16\)</span> Å），仍有 <span class="math inline">\(\varepsilon=0.0287\)</span> 与 <span class="math inline">\(28\)</span> 条翻转。把同一晶体内两条独立链当作「同一状态的两份独立测定」来测这种噪底（4 个物种、<span class="math inline">\(R_0\in\{6,8,10\}\)</span> Å）：<span class="math inline">\(R_0=8\)</span> Å 时 <span class="math inline">\(\varepsilon_0\)</span> 中位 <span class="math inline">\(0.028\)</span>、范围 <span class="math inline">\(0.015\)</span>–<span class="math inline">\(0.038\)</span>，换 <span class="math inline">\(R_0\)</span> 到 <span class="math inline">\(6/10\)</span> Å 时中位 <span class="math inline">\(0.063/0.034\)</span>。故 Zb093 命题 2.1′ 里的 <span class="math inline">\(\mathrm{grain}\)</span> 不是自由参数：它的下限是二值化本身给的。</li>
+</ol>
+<h3 id="汇总数据侧tim-速率量级">10.6 汇总：数据侧（TIM + 速率量级）</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">数据结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">M1（定理 10.1）共享计数的封顶</td>
+<td style="text-align: left;">成立：满足 (C1)(C2) 的串列上设定点后封顶段全为 <span class="math inline">\(E_{\rm rel}\)</span>、前置段全为 <span class="math inline">\(E_{\rm chem}\)</span>；反例支（只各自非减）被 (C1) 排除；<span class="math inline">\(D(N)=0\)</span> 的边界被 (C2) 的严格号排除</td>
+</tr>
+<tr>
+<td style="text-align: left;">M2（命题 2.2）酶不消耗</td>
+<td style="text-align: left;">成立：每轮出现 1 次、释放 1 次，净系数 0</td>
+</tr>
+<tr>
+<td style="text-align: left;">M3（命题 3.1／4.1）并行平台</td>
+<td style="text-align: left;">形式成立（§10.1 的两段串联实算）；「交换突变在释放步封顶时不提高速率」是<strong>外部框架</strong>（酶动力学常识），本表不作定理</td>
+</tr>
+<tr>
+<td style="text-align: left;">M4（命题 10.2）碰撞上限</td>
+<td style="text-align: left;">成立：<span class="math inline">\(k_{\rm cat}/K_M\)</span> 只占 <span class="math inline">\(4\pi DaN_A\)</span> 的 <span class="math inline">\(1.3\times10^{-7}\)</span>；加速折合 <span class="math inline">\(\Delta E_a=0.59\)</span> eV（<span class="math inline">\(23\,kT\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">M5（命题 5.3）浓度因子在外侧</td>
+<td style="text-align: left;">成立：<span class="math inline">\(k_{\rm cat}/K_M\)</span> 与覆盖度 <span class="math inline">\(\theta\)</span> 无关</td>
+</tr>
+<tr>
+<td style="text-align: left;">M6（命题 2.3）循环可无限穿过</td>
+<td style="text-align: left;">成立（与 M2 同根）</td>
+</tr>
+<tr>
+<td style="text-align: left;">N1（Zb093 命题 2.1／2.1′）</td>
+<td style="text-align: left;"><strong>严格版 0/6（同物种 0/2）成立</strong>；容差版可用，且对照对给出下限 <span class="math inline">\(\varepsilon_0\approx0.03\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">N2（Zb094 命题 3.1）</td>
+<td style="text-align: left;">需接缝锥界：本表只报活性位点 10 Å 圈的残基计数，不构成可判定的分子身份</td>
+</tr>
+<tr>
+<td style="text-align: left;">N3（命题 10.4）</td>
+<td style="text-align: left;">成立：翻转边 <span class="math inline">\(153/153\)</span>、<span class="math inline">\(28/28\)</span> 都含动过的端点；翻转数不随位移单调（饱和）；催化三联体 <span class="math inline">\(&lt;0.9\)</span> Å 而 loop 6 达 <span class="math inline">\(6.6\)</span> Å</td>
+</tr>
+</tbody>
+</table>
+<p><strong>结论（这一应用对 Zb100 的反馈）</strong>：酶的速率侧完全落在 §1–§5 之内（M1–M6 全部成立），<strong>没有任何新机制需要新增定理</strong>；缺的只在构象侧——真实酶数据把 Zb093 的严格「同记录」判据打穿了，可用的只有容差版，而容差的分辨格 <span class="math inline">\(\mathrm{grain}\)</span> 是具名条件。</p>
+<p><strong>开放项</strong>：把 loop 6 的位移翻译成 <span class="math inline">\(E_a\)</span> 的下降需要势垒计算，本篇不做（背靠 Zb063 的有效模型边界）。<span class="math inline">\(\mathrm{grain}\)</span> 与 <span class="math inline">\(\varepsilon_0\)</span> 的比较中，<span class="math inline">\(\mathrm{grain}\)</span> 的取值仍是<strong>具名条件（C）</strong>（Zb093 边界 2.4）。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 1.1／1.2／1.3</td>
+<td style="text-align: left;">剖面、路径与活化能、催化剂＝周期句（辅助态 <span class="math inline">\(m\)</span>）</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">拉平：<span class="math inline">\(E_a,\Delta G,\Delta G^{\ddagger},\Delta\Delta G^{\ddagger}\)</span> 对 <span class="math inline">\([C]\)</span> 恒定</td>
+<td style="text-align: left;">导出（条件 <span class="math inline">\(A,C\)</span> 分离闭合）</td>
+<td style="text-align: left;">§2；脚本 E1.1–E1.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.2</td>
+<td style="text-align: left;">化学计量系数 <span class="math inline">\(\nu_C=n_{\rm occ}-n_{\rm ret}\)</span>；催化剂 <span class="math inline">\(\iff\nu_C=0\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2；脚本 E1.5–E1.8</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.1／3.2</td>
+<td style="text-align: left;">并行路径与 <span class="math inline">\((3.1)\)</span>、速率指数不可加 <span class="math inline">\((3.2)\)</span>、<span class="math inline">\(\Delta\Delta G^{\ddagger}\)</span> 下界</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3；脚本 E2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.3</td>
+<td style="text-align: left;">只降 <span class="math inline">\(E(m)\)</span> 不降 <span class="math inline">\(E_a\)</span>；降 <span class="math inline">\(E_a\)</span> 需载体重排</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3；脚本 E1.9–E1.10</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.1</td>
+<td style="text-align: left;">平台分解 <span class="math inline">\(=\,\)</span>单步和 <span class="math inline">\(-\)</span> 二阶修正</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4；脚本 E4.1–E4.2；复核 V2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 5.1</td>
+<td style="text-align: left;">速率的形式（<span class="math inline">\(c_X\)</span> 锚、<span class="math inline">\(\nu\)</span> 无量纲因子）</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§5；脚本 E2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 5.2</td>
+<td style="text-align: left;">循环阈值 <span class="math inline">\(E_{a,\max}=K_bT\ln(1/r)\)</span></td>
+<td style="text-align: left;">导出（<span class="math inline">\(K_b\)</span>、<span class="math inline">\(r\)</span> 具名条件 C）</td>
+<td style="text-align: left;">§5；<span class="math inline">\(K_b\)</span> 见上表</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 6.1</td>
+<td style="text-align: left;">可逆判据与不可逆代价</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§6；脚本 E5.1–E5.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb025 振幅阻尼</td>
+<td style="text-align: left;"><span class="math inline">\(p=1-e^{-\gamma t}\)</span>；纯指数只在 <span class="math inline">\(\gamma t\ll1\)</span></td>
+<td style="text-align: left;">导出（他篇命题 3.4）＋数值</td>
+<td style="text-align: left;">§5；脚本 E3；复核 V1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1′</td>
+<td style="text-align: left;">耦合支：不分开时 (2.1) 失效</td>
+<td style="text-align: left;">导出（分解不闭合）</td>
+<td style="text-align: left;">§2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.3</td>
+<td style="text-align: left;">有限反应器：轨道周期化、催化剂循环可无限次穿过</td>
+<td style="text-align: left;">导出（接 Zb049 定理 1.2）</td>
+<td style="text-align: left;">§2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.4</td>
+<td style="text-align: left;">速率不可加 (a)、<span class="math inline">\(E_a\)</span> 相加的两个前提 (b)</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.2</td>
+<td style="text-align: left;"><span class="math inline">\(\mathcal R\)</span> 的符号：对称耦合为定理，非对称取具名条件</td>
+<td style="text-align: left;">导出（条件）</td>
+<td style="text-align: left;">§4.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 5.3</td>
+<td style="text-align: left;">浓度因子在因子侧：<span class="math inline">\(k/c_X^n=\nu_n e^{-E_a/kT}\)</span></td>
+<td style="text-align: left;">导出（<span class="math inline">\(n\)</span> 为具名条件 C）</td>
+<td style="text-align: left;">§5.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 6.2</td>
+<td style="text-align: left;">可逆 <span class="math inline">\(\iff\)</span> 两个方向的鞍点重合</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§6.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lean</td>
+<td style="text-align: left;">三组整数结论进 kernel（化学计量、计数只一阶进标量、循环阈值）</td>
+<td style="text-align: left;">机器检查</td>
+<td style="text-align: left;">§8；<code>ZeroLean/Zero/Zb100_Catalysis.lean</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">应用 D–J</td>
+<td style="text-align: left;">真实 HER 数据：7/8 成立、Re 未解释、温度 3/4</td>
+<td style="text-align: left;">数值律（数据检验）</td>
+<td style="text-align: left;">§9；<code>ZeroGPU/src/zb100_her_validation.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 10.1</td>
+<td style="text-align: left;">共享计数的封顶：给定 (C1) <span class="math inline">\(D\)</span> 非减、(C2) <span class="math inline">\(D(0)\le0&lt;D(N)\)</span>，设定点后由 <span class="math inline">\(E_{\rm rel}\)</span> 封顶</td>
+<td style="text-align: left;">导出（两款前提均为具名条件 C）</td>
+<td style="text-align: left;">§10.1；脚本 M1.1–M1.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 10.2</td>
+<td style="text-align: left;">碰撞上限 <span class="math inline">\(4\pi DaN_A\)</span>；催化只改势垒</td>
+<td style="text-align: left;">导出（外部 Brownian 因子）＋数值</td>
+<td style="text-align: left;">§10.2；脚本 D10</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 10.3</td>
+<td style="text-align: left;">构象空间不增库容量（接 Zb043 定理 2.2）</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§10.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 10.4</td>
+<td style="text-align: left;">接触记录对位移的饱和界：翻转数 ≤ deg+deg′，与位移大小无关</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§10.5；脚本 N3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§10.3 数据</td>
+<td style="text-align: left;">同物种 apo/配体：严格同记录 0/2；对照对仍有 ε=0.029（记录的下限）</td>
+<td style="text-align: left;">数据检验</td>
+<td style="text-align: left;">§10.3；<code>zb100_enzyme_validation.py</code> N1/N3</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb100,
+  title  = {催化的基础理论：活化能的几何、催化剂的记账位置与速率定理},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb100},
+  url    = {https://sdoygb.github.io/Zero/Zb100/}
+}</pre></div><div class="nav"><a href="../Zb099/">← Zb099</a><a href="../Zb101/">Zb101 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb092 · 分子手性的可枚举判据：自同构群里的镜面元素与手征荷的强制为零</title>
+<meta name="description" content="分子手性的可枚举判据：自同构群里的镜面元素与手征荷的强制为零">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb092 · 分子手性的可枚举判据：自同构群里的镜面元素与手征荷的强制为零</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb024（手征投影）、Zb048（自同构群）、Zb075（共轭与镜面）、Zb084（分子记录层）、Zb088（自同构置换）</td></tr><tr><th>关联脚本</th><td><details><summary>2 项</summary><div>`ZeroGPU/src/zb092_chirality_topology.py`、`ZeroGPU/src/zb092_chi_consistency.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>2 项</summary><div>`ZeroGPU/results/zb092_chirality_topology.json`、`ZeroGPU/results/zb092_chi_consistency.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-09</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>分子手性在 Zero 的分子式里由手征荷 <span class="math inline">\(\chi=\operatorname{sgn}\operatorname{Im}\prod_v z_v\)</span> 标记，但 <span class="math inline">\(\{z_v\}\)</span> 的数值要 L2 动力学才定。本篇给出<strong>不依赖动力学</strong>的那一半：把”是否允许 <span class="math inline">\(\chi\ne0\)</span>“落成骨架图上的有限步判据——带元素标签的分子图 <span class="math inline">\(\Gamma\)</span>（含显式氢）的自同构群 <span class="math inline">\(\operatorname{Aut}(\Gamma)\)</span> 里，是否存在被<strong>非常规等距</strong>（<span class="math inline">\(\det O=-1\)</span>，镜面/反演一类）实现的自同构。判据 1.3 定义这件事，命题 2.2 给出有限性（<span class="math inline">\(|\operatorname{Aut}(\Gamma)|\)</span> 次 <span class="math inline">\(3\times3\)</span> SVD），定理 2.3 证明<strong>镜面对称把 <span class="math inline">\(\chi\)</span> 强制为零</strong>，命题 2.5 给出反方向：无镜面自同构时 <span class="math inline">\(\chi\ne0\)</span> 是通有的。机器核验两条：判据本身在 30 个分子上与化学标注 30/30 一致（两套独立实现同分）；<span class="math inline">\(\chi\)</span> 与判据的一致性在 18 个分子上 18/18（<code>zb092_chirality_topology.py</code>、<code>zb092_chi_consistency.py</code>）。</p>
+<h2 id="一对象与判据">一、对象与判据</h2>
+<p id="def-1-1"><strong>定义 1.1（标签图与构象，构造）.</strong> 分子记为带元素标签的图 <span class="math inline">\(\Gamma=(V,E,\ell)\)</span>：<span class="math inline">\(\ell(v)=10\,Z_v+\text{形式电荷}\)</span>，<span class="math inline">\(Z_v\)</span> 为原子序数；<strong>显式氢计入 <span class="math inline">\(V\)</span></strong>（氢的位置携带手性信息）。构象是映射 <span class="math inline">\(\rho:V\to\mathbb R^3\)</span>。 分类：<span class="math inline">\(\Gamma\)</span> 是舞台（Zb003 的层表），<span class="math inline">\(\rho\)</span> 是该舞台上的一个<strong>结构选择（I）</strong>；判据的结论只依赖 <span class="math inline">\((\Gamma,\rho)\)</span> 的对称性，不依赖 <span class="math inline">\(\{z_v\}\)</span> 的取值。</p>
+<p id="def-1-2"><strong>定义 1.2（非常规实现，构造）.</strong> 称 <span class="math inline">\(\pi\in\operatorname{Aut}(\Gamma)\)</span> 被一个<strong>非常规等距</strong>实现，若存在正交阵 <span class="math inline">\(O\)</span> 与平移 <span class="math inline">\(t\)</span> 使 <span class="math display">\[
+\rho(\pi v)=O\,\rho(v)+t\quad\forall v\in V,\qquad \det O=-1 .
+\]</span> <span class="math inline">\(\det O=-1\)</span> 的等距是镜面、反演、旋转反射这一类操作。</p>
+<p id="crit-1-3"><strong>判据 1.3（手性的镜面判据）.</strong> 分子非手性 <span class="math inline">\(\iff\)</span> 存在构象 <span class="math inline">\(\rho\)</span> 与 <span class="math inline">\(\pi\in\operatorname{Aut}(\Gamma)\)</span>，使 <span class="math inline">\(\pi\)</span> 被某个 <span class="math inline">\(\det O=-1\)</span> 的等距实现。 分类：这是<strong>具名条件（C）</strong>——以分子点群里的非常规操作作为”非手性”的定义标准；判据本身不再分解，本篇推出的是它的两个后果（命题 2.2 的有限性、定理 2.3 对 <span class="math inline">\(\chi\)</span> 的强制）。</p>
+<p><strong>约定 1.4（构象集体口径）.</strong> 手性是分子（图 + 立体标注）的性质，不是单一构象的性质：可挠的非手性分子（乙醇、3-甲基戊烷）只有部分构象带镜面。故判据取”<strong>存在</strong>一个构象其对称群含非常规元素”，即非手性。</p>
+<h2 id="二判据的有限性及其与-chi-的关系">二、判据的有限性及其与 <span class="math inline">\(\chi\)</span> 的关系</h2>
+<p id="prop-2-1"><strong>命题 2.1（自同构群有限）.</strong> <span class="math inline">\(|\operatorname{Aut}(\Gamma)|\le |V|!\)</span>，有限；按元素标签与度分类后可回溯枚举。</p>
+<p><em>证明.</em> 自同构是 <span class="math inline">\(V\)</span> 上的置换，全体置换 <span class="math inline">\(S_V\)</span> 有限，<span class="math inline">\(\operatorname{Aut}(\Gamma)\subseteq S_V\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p id="prop-2-2"><strong>命题 2.2（判据是有限步的）.</strong> 对固定 <span class="math inline">\(\pi\)</span>，量 <span class="math display">\[
+d_{\rm imp}(\pi):=\min_{\det O=-1,\ t}\ \sum_{v}\bigl\lVert \rho(\pi v)-O\rho(v)-t\bigr\rVert^2
+\]</span> 有闭式解：取 <span class="math inline">\(\bar\rho=\frac1{|V|}\sum_v\rho(v)\)</span> 去中心化后，<span class="math inline">\(\min\)</span> 在 <span class="math inline">\(O\)</span> 上由 <span class="math inline">\(3\times3\)</span> 矩阵的 SVD 给出（把惯性张量 <span class="math inline">\(\sum_v\rho(\pi v)\rho(v)^{\mathsf T}\)</span> 的最优正交解强制取 <span class="math inline">\(\det=-1\)</span> 的那一支）。故判据 1.3 的判定需要 <span class="math inline">\(|\operatorname{Aut}(\Gamma)|\)</span> 次 SVD，是有限步计算。</p>
+<p><em>证明.</em> 平移的最优值使两边重心对齐，<span class="math inline">\(t\)</span> 被消去；剩下 <span class="math inline">\(\max_{\det O=-1}\operatorname{tr}(O^{\mathsf T}M)\)</span>，<span class="math inline">\(M=\sum_v\rho(\pi v)\rho(v)^{\mathsf T}\)</span>，其解由 <span class="math inline">\(M=U\Sigma V^{\mathsf T}\)</span> 的 <span class="math inline">\(O=V\,\mathrm{diag}(1,1,\varepsilon)U^{\mathsf T}\)</span> 给出，<span class="math inline">\(\varepsilon\)</span> 取使 <span class="math inline">\(\det O=-1\)</span> 的符号。<span class="math inline">\(\blacksquare\)</span></p>
+<p id="thm-2-3"><strong>定理 2.3（镜面对称把 <span class="math inline">\(\chi\)</span> 强制为零）.</strong> 设 <span class="math inline">\(\pi\in\operatorname{Aut}(\Gamma)\)</span> 被非常规等距实现，且相位场在 <span class="math inline">\(\pi\)</span> 下按镜像共轭变换 <span class="math display">\[
+z_{\pi v}=\overline{z_v}\qquad\forall v\in V .
+\]</span> 则 <span class="math inline">\(\prod_v z_v\in\mathbb R\)</span>，从而 <span class="math inline">\(\chi=\operatorname{sgn}\operatorname{Im}\prod_v z_v=0\)</span>。</p>
+<p><em>证明.</em> 乘积对 <span class="math inline">\(V\)</span> 求和与次序无关：<span class="math inline">\(\prod_v z_v=\prod_v z_{\pi v}=\prod_v\overline{z_v}=\overline{\prod_v z_v}\)</span>。一个复数等于其共轭即为实数，虚部为零。<span class="math inline">\(\blacksquare\)</span></p>
+<p id="cor-2-4"><strong>推论 2.4（<span class="math inline">\(\chi\ne0\)</span> 的必要条件）.</strong> <span class="math inline">\(\chi\ne0\)</span> 的分子，其骨架没有非常规自同构实现——即判据 1.3 判为手性。</p>
+<p id="prop-2-5"><strong>命题 2.5（手性分子上 <span class="math inline">\(\chi\ne0\)</span> 是通有的）.</strong> 若判据 1.3 判为手性（不存在非常规自同构），则在零和约束 <span class="math inline">\(\sum_v z_v=0\)</span> 的相位场空间里，使 <span class="math inline">\(\operatorname{Im}\prod_v z_v=0\)</span> 的场是实代数超曲面，其补集非空且稠密；故通有的相位场给 <span class="math inline">\(\chi\ne0\)</span>。</p>
+<p><em>证明.</em> 记 <span class="math inline">\(F(z)=\operatorname{Im}\prod_v z_v\)</span>。常规自同构只置换 <span class="math inline">\(z_v\)</span>（不带共轭），不改变 <span class="math inline">\(F\)</span>；故只需在零和子空间 <span class="math inline">\(H=\{z:\sum_v z_v=0\}\)</span> 上看 <span class="math inline">\(F\)</span>。<span class="math inline">\(H\)</span> 是实向量空间（复线性约束的实化），<span class="math inline">\(F\)</span> 是其上的实多项式。<span class="math inline">\(F\)</span> 在 <span class="math inline">\(H\)</span> 上不恒为零：取 <span class="math inline">\(z_1=1,\ z_2=i,\ z_3=-1-i\)</span>、其余为零，则 <span class="math inline">\(\sum_v z_v=0\)</span> 且 <span class="math inline">\(\prod_v z_v\ne0\)</span>（虚部非零）。实多项式若不恒为零，其零点集是闭集且无内点（否则由解析性恒为零），故补集非空且稠密。<span class="math inline">\(\blacksquare\)</span></p>
+<h2 id="三机器核验">三、机器核验</h2>
+<p><strong>判据 D1（判据本身）.</strong> 30 个分子、每分子 40 个构象（ETKDG v3，固定种子；含累积双键的分子跳过力场优化，见边界 4.1）。两套独立实现： (A) 自写回溯枚举 <span class="math inline">\(\operatorname{Aut}(\Gamma)\)</span> + 自写强制 <span class="math inline">\(\det=-1\)</span> 的 Kabsch；(B) RDKit 子结构匹配枚举原子对应 + <code>AlignMol</code>（只做真转动）叠镜像构象。 结果：两法在 30/30 上同判，与化学标注 30/30 一致；含内消旋酒石酸（2 个立体中心、非手性）与反-1,2-二甲基环丙烷（手性）这类易错项。残差判据：<span class="math inline">\(\rm rms&lt;0.20\)</span> Å 记为”被实现”。 <strong>判据 D3（kernel 定理）.</strong> <code>ZeroLean/Zero/Zb092_Chirality.lean</code> 把命题 2.1 与定理 2.3、推论 2.4 的代数核进 kernel： <code>zb092_aut_finite</code>（自同构集合有限）、<code>zb092_prod_mirror_eq_conj</code>（整积等于其共轭）、<code>zb092_im_prod_eq_zero</code>（虚部为零）、 <code>zb092_no_mirror_of_im_ne_zero</code>（逆否）。公理依赖仅 <code>propext</code>、<code>Classical.choice</code>、<code>Quot.sound</code>（<code>zero_lean</code>：945 条定理，守则全过）。 几何侧（<span class="math inline">\(\det O=-1\)</span> 的最优拟合与构象采样）仍是数值判定，由判据 D1 覆盖。</p>
+<p><strong>判据 D2（<span class="math inline">\(\chi\)</span> 一致性）.</strong> 18 个分子 × 64 组随机零和相位：判据判<strong>非手性</strong>者，把相位场对同一构象的对称群平均（非常规元素按共轭搬）后 <span class="math inline">\(|\operatorname{Im}\prod z|\le 10^{-16}\)</span>；判据判<strong>手性</strong>者只需对常规自同构平均，<span class="math inline">\(|\operatorname{Im}\prod z|\in[10^{-1},10^3]\)</span>。18/18 与定理 2.3、命题 2.5 相符。</p>
+<h2 id="四边界">四、边界</h2>
+<ol type="1">
+<li><strong>判据吃几何</strong>：给错构象就判错。RDKit 的 ETKDG 嵌入对累积双键（丙二烯 <span class="math inline">\(C=C=C\)</span>）给出正确的轴向二面角（<span class="math inline">\(93.5^\circ\)</span>），而 MMFF/UFF 优化把它拉平到 <span class="math inline">\(180^\circ\)</span>——力场缺累积双键的扭转项。判据对含 <code>C=C=C</code> 的分子取 ETKDG 原始几何，跳过力场优化。</li>
+<li><strong>构象集体口径</strong>（约定 1.4）：单构象判定会把乙醇判到手性一侧。</li>
+<li><strong>与 CIP 局部判据不同</strong>：立体中心数不等于手性（内消旋对比 (S,S)-酒石酸）；本判据判的是全局手性。</li>
+<li><strong><span class="math inline">\(\chi\)</span> 的符号</strong>是定向选择（I）：左手记 <span class="math inline">\(-1\)</span>、右手记 <span class="math inline">\(+1\)</span> 是约定；判据只给”是否允许 <span class="math inline">\(\chi\ne0\)</span>“。<span class="math inline">\(\{z_v\}\)</span> 的具体数值与符号由 L2 的相位驻点定，属<strong>开放（背靠 Zb041 的相位驻点、本篇定理 2.3 只约束符号为零的那一支）</strong>。 定理 2.3 只多带一条假设：相位场在镜面自同构下<strong>等变</strong>（按共轭变换）。不等于变的场（例如被外部手性环境驱动而破坏该对称的场）不在本篇的判定范围内。</li>
+<li><strong>判据的应用面受观测量限制</strong>：在按 InChIKey14 去重（立体不计）的候选口径里，对映体不参与竞争，手性不构成排序信号——候选池的 SMILES 也不带立体标注（710,701 条中带 <code>@</code> 的为 0）。判据的落点是”给定结构判左右”，不是”从质谱读出左右”。</li>
+<li>判据只判对映体的存在性，不给对映体的能量差（后者要 <span class="math inline">\(\varepsilon\)</span> 这一外部输入，见 <code>_staging/推导/零宇宙分子_电子手征.md</code> §5）。</li>
+</ol>
+<h2 id="五与库内的连线">五、与库内的连线</h2>
+<ul>
+<li>Zb048 定理 3.1（<span class="math inline">\(\operatorname{Aut}(K_4)\cong S_4\)</span>，阶 24）是本判据要枚举的对象的最小实例：自同构群可算、可枚举。</li>
+<li>Zb075 命题 5.1 是同一结构在另一舞台上的实现：<span class="math inline">\((110)\)</span> 镜面把 <span class="math inline">\(g_k\)</span> 送到 <span class="math inline">\(-g_k\)</span>，固定线上 <span class="math inline">\(g=0\)</span>——本稿定理 2.3 是它的分子版（镜面把 <span class="math inline">\(\prod z_v\)</span> 送到其共轭，虚部为零）。</li>
+<li>Zb024 命题 2.3（手征投影 <span class="math inline">\(P_\pm\)</span>）给 <span class="math inline">\(\chi\)</span> 的”左/右”语义；本篇的判据给的是骨架层面的<strong>允许性</strong>。</li>
+<li>Zb084 §6.4 的分子记录层只记 <span class="math inline">\(\beta_1\)</span>（记录内容）；本判据给记录层补一个二元字段（手性标记），两者正交：<span class="math inline">\(\beta_1\)</span> 管”有没有记录”，手性标记管”记录的左右版本”。</li>
+<li>Zb088 定理 6.1／6.2 把图自同构当作旋转的离散实现；本判据在同一形式里多带一个 <span class="math inline">\(\det O=-1\)</span> 的分支。</li>
+</ul>
+<h2 id="六可检验的三条">六、可检验的三条</h2>
+<ol type="1">
+<li><strong>异构体筛选</strong>：给定分子式，只有”无非常规自同构”的价闭合图才允许 <span class="math inline">\(\chi\ne0\)</span>；这是可枚举的组合判据。</li>
+<li><strong>对映体对</strong>：同一骨架的两个对映体在判据下同为手性，<span class="math inline">\(\chi\)</span> 取相反符号。</li>
+<li><strong>内消旋化合物</strong>：判据判非手性，与其立体中心的存在不矛盾。</li>
+</ol>
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">判据 1.3</td>
+<td style="text-align: left;">手性 <span class="math inline">\(\iff\)</span> 存在非常规自同构实现</td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">约定 1.4</td>
+<td style="text-align: left;">构象集体口径</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.1</td>
+<td style="text-align: left;"><span class="math inline">\(|\operatorname{Aut}(\Gamma)|\)</span> 有限</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.2</td>
+<td style="text-align: left;">判定 <span class="math inline">\(=|\operatorname{Aut}(\Gamma)|\)</span> 次 SVD</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.3</td>
+<td style="text-align: left;">镜面（+相位场镜像共轭）<span class="math inline">\(\Rightarrow\chi=0\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.4</td>
+<td style="text-align: left;"><span class="math inline">\(\chi\ne0\Rightarrow\)</span> 判据手性</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.5</td>
+<td style="text-align: left;">判据手性时 <span class="math inline">\(\chi\ne0\)</span> 通有</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">判据 D1</td>
+<td style="text-align: left;">30 分子两法同判 30/30、对化学标注 30/30</td>
+<td style="text-align: left;">机器核验</td>
+<td style="text-align: left;"><code>zb092_chirality_topology.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">判据 D2</td>
+<td style="text-align: left;"><span class="math inline">\(\chi\)</span> 一致性 18/18</td>
+<td style="text-align: left;">机器核验</td>
+<td style="text-align: left;"><code>zb092_chi_consistency.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">判据 D3</td>
+<td style="text-align: left;">命题 2.1／定理 2.3／推论 2.4 进 kernel，无 sorryAx</td>
+<td style="text-align: left;">kernel 定理</td>
+<td style="text-align: left;"><code>ZeroLean/Zero/Zb092_Chirality.lean</code></td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb092,
+  title  = {分子手性的可枚举判据：自同构群里的镜面元素与手征荷的强制为零},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb092},
+  url    = {https://sdoygb.github.io/Zero/Zb092/}
+}</pre></div><div class="nav"><a href="../Zb091/">← Zb091</a><a href="../Zb093/">Zb093 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

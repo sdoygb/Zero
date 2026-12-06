@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc028 · 肽段测序的可解性：读出、纤维与三条判定</title>
+<meta name="description" content="肽段测序的可解性：读出、纤维与三条判定">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc028 · 肽段测序的可解性：读出、纤维与三条判定</h1><hr />
+<h2 id="结论七条">§0 结论（七条）</h2>
+<ol type="1">
+<li><strong>唯一反演 ⟺ 单射</strong>（Zb043 命题 1.3 在”肽段—谱”这一映射上的实例）。</li>
+<li><strong>可读性定理</strong>：给定 <span class="math inline">\(n\)</span>，词由谱唯一确定 <span class="math inline">\(\iff\)</span> 每个未观测切割区间长度 <span class="math inline">\(\le1\)</span>（定理 2.1）。</li>
+<li><strong>纤维公式</strong>：<span class="math inline">\(\lvert f^{-1}(S)\rvert=\prod_{\text{区间}}L!/\prod_a c_a!\)</span>（推论 2.2）。</li>
+<li><strong>熵形式</strong>：缺失信息＝块内条件熵 <span class="math inline">\(H_{\rm cond}\)</span>（Zb047 定理 3.2 的实例，定理 3.1）。</li>
+<li><strong>两处质量简并</strong>：<span class="math inline">\(\mathrm G+\mathrm G\equiv\mathrm N\)</span>（<span class="math inline">\(0.09\)</span> ppm）、<span class="math inline">\(\mathrm G+\mathrm A\equiv\mathrm Q\)</span>（<span class="math inline">\(0.08\)</span> ppm）（命题 4.1）。</li>
+<li><strong>直链肽的序列是词，不是记录</strong>：<span class="math inline">\(\beta_1=0\Rightarrow\)</span> 记录内容为零（Zb084 推论 6.5），故序列层的分析不依赖引擎细节（判定 5.1）。</li>
+<li><strong>碎裂引擎</strong>：碎片多重集上的一次切割；每步碎片数 <span class="math inline">\(+1\)</span>，故观测到的 <span class="math inline">\(b/y\)</span> 峰数满足 <span class="math inline">\(P\le2(n-1)\)</span>（定义 6.1、推论 6.3）。</li>
+</ol>
+<hr />
+<h2 id="读出与纤维">§1 读出与纤维</h2>
+<p><strong>记号</strong>：字母表 <span class="math inline">\(\mathcal A\)</span>（20 残基，I≡L），残基质量 <span class="math inline">\(m:\mathcal A\to\mathbb R_{&gt;0}\)</span>（<strong>C</strong>）；词 <span class="math inline">\(w=a_1\cdots a_n\)</span>；谱 <span class="math inline">\(S\)</span> 为峰集 <span class="math inline">\(\mathcal P=\{(m/z,\text{强度})\}\)</span> 与前体中性质量 <span class="math inline">\(M\)</span>。</p>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（读出）.</strong> 谱是读出集的一个实例：读出集按定义是微观态集的商（Zb043 定义 1.1），其纤维即<strong>不可分辨类</strong>。 <span class="math display">\[f:\ \mathcal A^{n}\longrightarrow\mathcal Y\ (\text{谱空间}),\qquad \mathcal F(S):=f^{-1}(S).\]</span></p>
+</blockquote>
+<blockquote>
+<p id="prop-1-2"><strong>命题 1.2（唯一反演 ⟺ 单射）.</strong> 存在 <span class="math inline">\(g\)</span> 使 <span class="math inline">\(g\circ f=\mathrm{id}\)</span> 当且仅当 <span class="math inline">\(f\)</span> 单射。</p>
+<p><em>证明.</em> 同 Zb043 命题 1.3：若 <span class="math inline">\(f\)</span> 把两词映到同一谱，<span class="math inline">\(g\)</span> 只能取其一；<span class="math inline">\(f\)</span> 单射时取纤维唯一元即得。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<p><strong>读法.</strong> 肽段的 <span class="math inline">\(f\)</span> 不单射：Leu 与 Ile 残基质量相同；同组成的排列在前体质量上无差；缺峰使不同词给出同一观测集。故 §2 要问的是”<strong>何时</strong>单射”，不是”如何反演”。</p>
+<hr />
+<h2 id="可读性定理">§2 可读性定理</h2>
+<p><strong>切割点与离子</strong>：<span class="math inline">\(0&lt;i&lt;n\)</span> 为第 <span class="math inline">\(i\)</span>、<span class="math inline">\(i{+}1\)</span> 个残基之间的切割点； <span class="math display">\[m(b_i)=\textstyle\sum_{j\le i}m(a_j)+m(\mathrm H^+),\qquad m(y_{n-i})=\sum_{j&gt;i}m(a_j)+m(\mathrm{H_2O})+m(\mathrm H^+).\]</span></p>
+<blockquote>
+<p id="def-2-0"><strong>定义 2.0（可观集）.</strong> <span class="math inline">\(\mathcal R=\{0,n\}\cup\{i:\ b_i\ \text{或}\ y_{n-i}\ \text{被观测}\}\)</span>（容差 <span class="math inline">\(\tau\)</span>，即分辨格 <span class="math inline">\(\mathrm{grain}\)</span>，<strong>I</strong>）。相邻可观切割点构成<strong>区间</strong> <span class="math inline">\((i,j)\)</span>，长度 <span class="math inline">\(L=j-i\)</span>。</p>
+</blockquote>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（唯一可读性）.</strong> 给定 <span class="math inline">\(n\)</span>，词 <span class="math inline">\(w\)</span> 由 <span class="math inline">\((S,M)\)</span> 唯一确定 <span class="math inline">\(\iff\)</span> 所有区间长度 <span class="math inline">\(L\le1\)</span>。</p>
+<p><em>证明.</em> （<span class="math inline">\(\Leftarrow\)</span>）若所有 <span class="math inline">\(L\le1\)</span>，则每个相邻可观对 <span class="math inline">\((i,i{+}1)\)</span> 的质量差给出 <span class="math inline">\(m(a_{i+1})\)</span>；I≡L 合并后，残基质量唯一确定残基，故每一位被定出。 （<span class="math inline">\(\Rightarrow\)</span>）设某区间 <span class="math inline">\((i,j)\)</span> 有 <span class="math inline">\(L\ge2\)</span>。其中所有切割点两侧皆未被观测（否则它们会进 <span class="math inline">\(\mathcal R\)</span>）；观测只给出该段的<strong>组成</strong>（两个离子的质量差），不给次序。<span class="math inline">\(L\ge2\)</span> 的组成至少有两种排列，故至少两个词给出同一观测，唯一性不成立。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<blockquote>
+<p id="cor-2-2"><strong>推论 2.2（纤维的下界与正解）.</strong> 记 <span class="math inline">\(L=j-i\)</span>。各区间内部次序互相独立，故 <span class="math display">\[\lvert\mathcal F(S)\rvert=\prod_{(i,j)}\ \#\Bigl\{\,w\in\mathcal A^{L}:\ \textstyle\sum_{k}m(w_k)=M_{(i,j)}\,\Bigr\},\]</span> 其中 <span class="math inline">\(M_{(i,j)}\)</span> 是该区间的总质量（由两个可观切割点的质量差给出）。<strong>旧式</strong> <span class="math inline">\(\prod L!/\prod_a c_a!\)</span>（<span class="math inline">\(c_a\)</span> 为真值组成）是它的<strong>下界</strong>。</p>
+<p><em>证明.</em> 每区间的总质量是硬约束；长度 <span class="math inline">\(L\)</span> 由切割点位置给出；满足该约束的词数即上式的一因子，各区间独立相乘。旧式只数”组成与真值相同”的那些词，故为下界。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<p><strong>注（下界何时取等）.</strong> 当且仅当每个区间的<strong>组成</strong>被其总质量唯一确定时取等。<span class="math inline">\(L=1\)</span> 时恒取等（19 字母两两质量差 <span class="math inline">\(\ge284\)</span> ppm）；<span class="math inline">\(L=2\)</span> 起不恒等——例如 <span class="math inline">\(\{\mathrm G,\mathrm T\}\equiv\{\mathrm A,\mathrm S\}\)</span>（158.069 Da，差 <span class="math inline">\(&lt;1\)</span> mDa），因 <span class="math inline">\(\mathrm A-\mathrm G=\mathrm T-\mathrm S\)</span>。</p>
+<blockquote>
+<p id="cor-2-3"><strong>推论 2.3（必要条件）.</strong> 若 <span class="math inline">\(\lvert\mathcal F(S)\rvert=1\)</span>，则至少 <span class="math inline">\(n-1\)</span> 个切割点可观。</p>
+<p><em>证明.</em> 若某切割点不可观，它与相邻可观点构成 <span class="math inline">\(L\ge2\)</span> 的区间，由定理 2.1 纤维非单点。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<p><strong>读法.</strong> 定理 2.1 把 Zb043 的”唯一反演 ⟺ 单射”落成一个<strong>可算的</strong>判据：单射区＝“每个切割点至少一侧被看见”。推论 2.3 给出剪枝条件：可观切割点数少于 <span class="math inline">\(n-1\)</span> 时不必谈唯一。</p>
+<hr />
+<h2 id="熵形式缺失多少比特">§3 熵形式：缺失多少比特</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（缺失＝块内条件熵）.</strong> 记观测把词空间按纤维粗粒化，则缺失信息 <span class="math display">\[H_{\rm miss}=\mathbb E_S\bigl[\log\lvert\mathcal F(S)\rvert\bigr]\]</span> 等于 Zb047 定理 3.2 的块内条件熵 <span class="math inline">\(H_{\rm cond}\)</span>。</p>
+<p><em>证明.</em> 取块＝纤维，<span class="math inline">\(p\)</span> 为词空间先验；箱内条件分布均匀时 <span class="math inline">\(H(p(\cdot\mid B_k))=\log\lvert B_k\rvert\)</span>，代入 Zb047 定义 3.1 得 <span class="math inline">\(H_{\rm cond}=\mathbb E\log\lvert\mathcal F\rvert\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<p><strong>符号</strong>：Zb047 推论 3.3 说合并箱使熵<strong>减少</strong>，减少量即 <span class="math inline">\(H_{\rm cond}\)</span>。故观测之后剩下的不确定就是 <span class="math inline">\(H_{\rm cond}\)</span>，不是”观测带来了多少”。</p>
+<blockquote>
+<p id="cor-3-2"><strong>推论 3.2（分数分解）.</strong> 记 <span class="math inline">\(C_0=\Pr[\lvert\mathcal F\rvert=1]\)</span>、<span class="math inline">\(q\)</span> 为非单点谱上的先验命中率，则 <span class="math display">\[\text{score}=C_0\cdot1+(1-C_0)\cdot q,\qquad q=\frac{\text{score}-C_0}{1-C_0}.\]</span></p>
+<p><em>证明.</em> 按纤维是否单点分两类；单点上解唯一，取到即对；非单点上的正确率按定义为 <span class="math inline">\(q\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<p><strong>读法（须与推论 3.2 配合）</strong>：<span class="math inline">\(C_0\)</span> <strong>不是</strong>任何算法的上界——它只限制”把搜索限制在 <span class="math inline">\(\mathcal F_k\)</span> 内”的解码器。纤维 <span class="math inline">\(&gt;1\)</span> 的谱上，正确率由先验决定。均匀先验给 <span class="math inline">\(1/\lvert\mathcal F\rvert\)</span>（Zb047 定理 2.2），有信息的先验可以显著更高。</p>
+<p><strong>实测锚点（九物种基准，Mus musculus）</strong>：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: right;">值</th>
+<th style="text-align: left;">口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">每切割观测率 <span class="math inline">\(\hat p\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.727\)</span></td>
+<td style="text-align: left;">17,827 谱，b/y 1+/2+，20 ppm</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_0\)</span>（纤维单点）</td>
+<td style="text-align: right;"><span class="math inline">\(0.126\)</span></td>
+<td style="text-align: left;">同上（<span class="math inline">\(C_0\)</span> 只判区间长度，不受纤维公式口径影响）</td>
+</tr>
+<tr>
+<td style="text-align: left;">纤维中位</td>
+<td style="text-align: right;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: left;">同上，<strong>组成固定口径的下界</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">缺失比特中位</td>
+<td style="text-align: right;"><span class="math inline">\(2.58\)</span></td>
+<td style="text-align: left;">同上</td>
+</tr>
+<tr>
+<td style="text-align: left;">纯 bigram 计数先验的 <span class="math inline">\(q\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{\ge0.218}\)</span></td>
+<td style="text-align: left;">816 谱，<strong>硬容差</strong> DP（<span class="math inline">\(\tau=15\)</span> ppm）——下界；软似然未测</td>
+</tr>
+<tr>
+<td style="text-align: left;">反解官方基线所需 <span class="math inline">\(q\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.52\)</span></td>
+<td style="text-align: left;">由 <span class="math inline">\(\text{score}=C_0+(1-C_0)q\)</span>，<span class="math inline">\(\text{score}=0.5803\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：纯序列计数先验在<strong>硬容差</strong>下已给出 <span class="math inline">\(q\ge0.22\)</span>，而官方基线需要 <span class="math inline">\(q\approx0.52\)</span>。缺口<strong>不小于 <span class="math inline">\(0.30\)</span></strong>，且硬容差会在谱级丢掉九成样本（§边界 4），故 <span class="math inline">\(0.22\)</span> 是<strong>下界</strong>、真实先验水平更高——缺口的准确大小要等软似然实测。</p>
+<p>数据与脚本：<code>data/peptide_ms/</code>（MGF 带 <code>SEQ=</code> 注释）＋ <code>src/aipc2_fiber_real.py</code>、<code>src/aipc2_tradeoff_dp.py</code>。</p>
+<hr />
+<h2 id="两处质量简并">§4 两处质量简并</h2>
+<blockquote>
+<p id="prop-4-1"><strong>命题 4.1（跨长度的两处简并）.</strong> 在 20 标准残基的单同位素质量下， <span class="math display">\[\mathrm G+\mathrm G\equiv\mathrm N\ (0.09\ \mathrm{ppm}),\qquad \mathrm G+\mathrm A\equiv\mathrm Q\ (0.08\ \mathrm{ppm});\]</span> 而任意两个不同残基的最近质量差为 <span class="math inline">\(\mathrm Q{-}\mathrm K=284\)</span> ppm，任意三个残基之和不等于任何单残基（5 ppm 阈值，全表 0 命中）。</p>
+</blockquote>
+<p><em>证明.</em> 直接查表：<span class="math inline">\(2m(\mathrm G)-m(\mathrm N)=-1.0\times10^{-5}\)</span> Da、<span class="math inline">\(m(\mathrm G)+m(\mathrm A)-m(\mathrm Q)=-1.0\times10^{-5}\)</span> Da；其余为最小间隔的穷举（脚本 <code>src/aipc2_mass_degeneracy.py</code>，三条核验全过）。<span class="math inline">\(\blacksquare\)</span></p>
+<p id="cor-4-2"><strong>推论 4.2.</strong> 定理 2.1 与推论 2.2 在 <span class="math inline">\(n\)</span> 已知时不受命题 4.1 影响；<span class="math inline">\(n\)</span> 未知时，一个质量 <span class="math inline">\(114.04293\)</span> 的位置可读成 <span class="math inline">\(\mathrm N\)</span>（<span class="math inline">\(L=1\)</span>）或 <span class="math inline">\(\mathrm{GG}\)</span>（<span class="math inline">\(L=2\)</span>），<span class="math inline">\(n\)</span> 差 <span class="math inline">\(1\)</span> 而观测相同。</p>
+<p><strong>读法</strong>：这两处不随模型增大而消失——它们是<strong>观测不可分</strong>，不是算法不足。</p>
+<hr />
+<h2 id="两条结构性判定">§5 两条结构性判定</h2>
+<h3 id="直链肽的序列是词不是记录">5.1 直链肽的序列是词，不是记录</h3>
+<blockquote>
+<p><strong>判定 5.1.</strong> 直链肽的一级结构（残基以肽键相连的图）是链，<span class="math inline">\(\beta_1=0\)</span>；由 Zb084 推论 6.5，其<strong>环数记录内容为零</strong>。</p>
+<p><em>证明.</em> 链无独立环，<span class="math inline">\(\beta_1=\lvert E\rvert-\lvert V\rvert+c=0\)</span>；Zb084 命题 4.3：非零入档 <span class="math inline">\(\iff\beta_1&gt;0\)</span>，取逆否即得。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<p><strong>读法</strong>：序列层的全部判据（§2–§4）只用到<strong>词</strong>，不依赖引擎与记录；因此它们不因动力学模型的选择而改变。环肽是另一支：<span class="math inline">\(\beta_1=1\)</span>，序列成为记录。</p>
+<h3 id="键类能量档不能当-f-的步长判据">5.2 键类能量档不能当 (F) 的步长判据</h3>
+<p>记一步的结构量：<span class="math inline">\(\Delta E(S)=\sum_{b\in\text{改动键}}g(b)\)</span>（<span class="math inline">\(g\)</span> 为键类能量，<strong>C</strong>）、改动键数、改动位点数（sites）。</p>
+<blockquote>
+<p><strong>判定 5.2（支配 ⟹ 不可分）.</strong> 若正例 <span class="math inline">\(S_+\)</span> 在 <span class="math inline">\((\Delta E,\ \text{键数},\ \text{sites})\)</span> 上逐项 <span class="math inline">\(\ge\)</span> 负例 <span class="math inline">\(S_-\)</span>，则任何在这三项上单调不减的判据都不可能放过 <span class="math inline">\(S_+\)</span>、否掉 <span class="math inline">\(S_-\)</span>。</p>
+<p><em>证明.</em> 单调性直接给出。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<p><strong>实例（具名输入 C 下的数值）</strong>：取 <span class="math inline">\(g(\mathrm{C{-}O})=13.38\)</span>、<span class="math inline">\(g(\mathrm{C{-}N})=11.51\)</span>、<span class="math inline">\(\pi\)</span> 增量 <span class="math inline">\(8\)</span>（单位 <span class="math inline">\(E_{\rm soft}\)</span>，<strong>C</strong>）。 一步成过氧桥＋内酯：<span class="math inline">\(\Delta E=7.44+13.38+8=28.82\)</span>、键数 <span class="math inline">\(3\)</span>、sites <span class="math inline">\(2\)</span>； 一步两处成酰亚胺 <span class="math inline">\(\mathrm C{-}N\)</span>：<span class="math inline">\(\Delta E=2\times11.51=23.02\)</span>、键数 <span class="math inline">\(2\)</span>、sites <span class="math inline">\(2\)</span>。 前者逐项严格大于后者，故”改得多即非局域”这一形式在这两项例子上不成立。</p>
+<p><strong>改为相邻性</strong>：一步的判据应取因果偏序的<strong>覆盖关系</strong>（Zb071 定义 1.2）——<span class="math inline">\((P,Q)\)</span> 是覆盖，当且仅当 <span class="math inline">\(P\prec Q\)</span> 且无 <span class="math inline">\(R\)</span> 使 <span class="math inline">\(P\prec R\prec Q\)</span>；其粒度由引擎的一次迭代定。给定确定的 <span class="math inline">\(T\)</span>，轨道相邻对自动是覆盖。</p>
+<hr />
+<h2 id="碎裂引擎">§6 碎裂引擎</h2>
+<blockquote>
+<p id="def-6-1"><strong>定义 6.1（碎片态与引擎）.</strong> 碎片态是词的多重集 <span class="math inline">\(\mathcal M\)</span>。引擎 <span class="math inline">\(T\)</span> 一步：取 <span class="math inline">\(|w_k|\ge2\)</span> 与 <span class="math inline">\(1\le i&lt;|w_k|\)</span>，把 <span class="math inline">\(w_k\)</span> 换成它的前缀与后缀。 <span class="math display">\[T:\ \mathcal M\longmapsto\bigl(\mathcal M\setminus\{w_k\}\bigr)\cup\{w_k[1..i],\ w_k[i{+}1..]\}.\]</span></p>
+</blockquote>
+<blockquote>
+<p id="prop-6-2"><strong>命题 6.2（单调与终端）.</strong> 每步碎片数 <span class="math inline">\(+1\)</span>；至多 <span class="math inline">\(n-1\)</span> 步到全单残基；此后无可切。</p>
+<p><em>证明.</em> 一次切割把一个词换成两个，碎片数净增一。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<blockquote>
+<p id="cor-6-3"><strong>推论 6.3（峰数上界）.</strong> 若只计一阶 <span class="math inline">\(b/y\)</span> 离子，则观测到的离子数 <span class="math inline">\(P\le2(n-1)\)</span>，故 <span class="math inline">\(n\ge P/2+1\)</span>。</p>
+<p><em>证明.</em> 每个切割点最多给出 <span class="math inline">\(b_i\)</span> 与 <span class="math inline">\(y_{n-i}\)</span> 两个离子；切割点共 <span class="math inline">\(n-1\)</span> 个。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<p><strong>读法</strong>：<span class="math inline">\(T\)</span> 不是 Zb049 意义下的自映射（切断产生两个词），把态换成多重集后才是；位置权重属<strong>开放（背靠 Zb094 定义 1.1 (a) 的引擎实例化）</strong>——骨架酰胺键为同一类键，键类能量档给不出位置差异。</p>
+<hr />
+<h2 id="边界与开放">§7 边界与开放</h2>
+<ol type="1">
+<li><strong>环肽（开放，背靠 Zb084 命题 4.3）</strong>：<span class="math inline">\(\beta_1=1\)</span> 时序列是记录；读数须按旋转等价类，定理 2.1 的”或”（<span class="math inline">\(b_i\)</span> 或 <span class="math inline">\(y_{n-i}\)</span>）不直接成立。</li>
+<li><strong>位置权重（C）</strong>：<span class="math inline">\(E_a(i)\)</span> 的序列依赖无库内形式；本文只给引擎形式，不给速率。</li>
+<li><strong>二阶碎裂</strong>：<span class="math inline">\(a/x\)</span> 系列、内部碎片、中性丢失会破坏推论 6.3 的上界；本文只论一阶 <span class="math inline">\(b/y\)</span>。</li>
+<li><strong>离子指认</strong>：<span class="math inline">\(\mathcal R\)</span> 由”被指认为 <span class="math inline">\(b/y\)</span> 的峰”定义，指认本身需要序列——该循环本文未解，属工程问题。</li>
+<li><strong>容量界</strong>：Zb085 命题 4.2 的 <span class="math inline">\(I_{\rm rec}\le\ln(1+\lambda/\kappa)\)</span> 在谱上无定义量纲，未接。</li>
+<li><strong>两种”闭合”并列定义</strong>：Zb003 命题 2.3 的闭合是<strong>词回到起点</strong>，Zb084 命题 4.3 的闭合是<strong><span class="math inline">\(\beta_1&gt;0\)</span></strong>；在 <span class="math inline">\(K_{20}\)</span> 舞台上首尾同残基的直链肽满足前者而不满足后者。</li>
+</ol>
+<hr />
+<h2 id="一句话">§8 一句话</h2>
+<p><strong>谱是读出、纤维是不可分辨类；一根肽链能被谱读回，当且仅当每个切割点至少一侧被看见——漏看的每一段变成一个多重系数因子的纤维，而两处 <span class="math inline">\(0.1\)</span> ppm 的质量简并是任何模型都消不掉的。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc028,
+  title  = {肽段测序的可解性：读出、纤维与三条判定},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc028},
+  url    = {https://sdoygb.github.io/Zero/Zc028/}
+}</pre></div><div class="nav"><a href="../Zc027/">← Zc027</a><a href="../Zc029/">Zc029 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

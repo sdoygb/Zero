@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zs005 · 指标判据：比值、归一化与证据门槛</title>
+<meta name="description" content="指标判据：比值、归一化与证据门槛">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zs005 · 指标判据：比值、归一化与证据门槛</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zs001（三本账）、Zb050（观测量分栏、比值与锚、零模型同构）、Zb053（证据的计数判据）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`src/zs_core_checks.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`data/zs_core_checks.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-15</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把「一个指标能不能当证据」拆成三步：先分<strong>比值／绝对量</strong>，再查<strong>归一化不变性</strong>，最后过<strong>证据门槛</strong>。三步缺一，指标就只是读出层的数字。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{分栏}:\quad \text{比值无量纲（锚相消）};\qquad \text{绝对量}=v^n\times\text{无量纲数};\\
+&amp;\textbf{归一化}:\quad R(cx)=c^{\,p-q}R(x);\qquad p=q\iff R\ \text{归一化不变};\\
+&amp;\textbf{门槛}:\quad \mathbb E[\text{命中}]\approx M\varepsilon;\qquad \text{要}\ M\varepsilon\ll1;\\
+&amp;\textbf{零模型}:\quad \text{判据的零模型必须与判据同构，否则拟合是构造出来的}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>分栏（定理 1）</strong>：同量纲两量的比只含无量纲数；有量纲量 <span class="math inline">\(=v^n\times\)</span> 无量纲数。故可预言的是无量纲比，不是米制绝对值。</li>
+<li><strong>归一化不变性（定理 2）</strong>：若指标 <span class="math inline">\(R=N/D\)</span> 的分子、分母在标度 <span class="math inline">\(x\mapsto cx\)</span> 下分别是 <span class="math inline">\(p,q\)</span> 次齐次，则 <span class="math inline">\(R\mapsto c^{p-q}R\)</span>；只有 <span class="math inline">\(p=q\)</span> 时 <span class="math inline">\(R\)</span> 不变。</li>
+<li><strong>两个口径的判据（推论 3）</strong>：若两个归一化给出不同的超峰幅度，则<strong>符号</strong>（是否越峰）可以不变，<strong>幅度</strong>（超峰百分之几）不不变；结构结论只能建立在不变的那一部分上。</li>
+<li><strong>证据门槛（定理 4、5）</strong>：<span class="math inline">\(M\)</span> 个候选、容差 <span class="math inline">\(\varepsilon\)</span> 的期望命中是 <span class="math inline">\(M\varepsilon\)</span>；精度本身不构成证据；零模型必须与判据同构。</li>
+</ol>
+<p><strong>一处记账</strong>：把「指标」读成读出层的比值是<strong>结构选择（I）</strong>；给定读法，四条都是定理。归一化族与候选集 <span class="math inline">\(M\)</span> 是记账约定（C）。</p>
+<hr />
+<h2 id="比值与绝对量">§1 比值与绝对量</h2>
+<blockquote>
+<p id="thm-1"><strong>定理 1（分栏）.</strong> 设 <span class="math inline">\(X,Y\)</span> 是同量纲的量。则 <span class="math inline">\(X/Y\)</span> 无量纲，锚在商里相消；任何有量纲量 <span class="math inline">\(X\)</span> 可写成 <span class="math display">\[
+X=v^{\,n}\cdot(\text{无量纲数}),
+\tag{1.1}
+\]</span> 其中 <span class="math inline">\(v\)</span> 是唯一有量纲锚。故可预言的对象是无量纲数，不是 <span class="math inline">\(X\)</span> 的米制值。</p>
+</blockquote>
+<p><em>证明.</em> 见 Zb050 定理 1.2（比值的锚相消）与定理 2.1（锚的幂次）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-1-1"><strong>推论 1.1（等价改写）.</strong> 「预言 <span class="math inline">\(X\)</span> 的米制值」与「预言一个无量纲比」是同一件事的两种写法；判定时只能算后者。</p>
+</blockquote>
+<p><em>证明.</em> 见 Zb050 定理 3.2。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 一个指标若把不同量纲的量相除，它就不是无量纲比；若把同量纲的量相除，它的绝对值没有意义，只有比值有意义。先问「这个指标的分子分母同量纲吗」，再谈它的数值。</p>
+<hr />
+<h2 id="归一化不变性">§2 归一化不变性</h2>
+<blockquote>
+<p id="thm-2"><strong>定理 2（齐次性）.</strong> 设指标 <span class="math inline">\(R(x)=N(x)/D(x)\)</span>，且 <span class="math display">\[
+N(cx)=c^{\,p}N(x),\qquad D(cx)=c^{\,q}D(x)\qquad(c&gt;0).
+\tag{2.1}
+\]</span> 则 <span class="math display">\[
+R(cx)=c^{\,p-q}R(x).
+\tag{2.2}
+\]</span> 特别地，<span class="math inline">\(p=q\iff R\)</span> 在标度变换下不变。</p>
+</blockquote>
+<p><em>证明.</em> 代入 (2.1) 得 <span class="math inline">\(R(cx)=c^pN(x)/(c^qD(x))=c^{p-q}R(x)\)</span>；<span class="math inline">\(p=q\)</span> 时 <span class="math inline">\(R(cx)=R(x)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-3"><strong>定理 3（归一化依赖的判据）.</strong> 设 <span class="math inline">\(p\ne q\)</span>，且有一个「<span class="math inline">\(R&gt;T\)</span>」的判据。则存在标度 <span class="math inline">\(c\)</span> 使该判据的真值改变；故「<span class="math inline">\(R&gt;T\)</span>」不是归一化不变的结论。</p>
+</blockquote>
+<p><em>证明.</em> 由 (2.2)，<span class="math inline">\(R(cx)=c^{p-q}R(x)\)</span>。若 <span class="math inline">\(p&gt;q\)</span>，取 <span class="math inline">\(c\)</span> 足够大可使 <span class="math inline">\(R(cx)&gt;T\)</span>；取 <span class="math inline">\(c\)</span> 足够小可使 <span class="math inline">\(R(cx)&lt;T\)</span>。<span class="math inline">\(p&lt;q\)</span> 类似。故真值随 <span class="math inline">\(c\)</span> 改变。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-3"><strong>推论 3（两个口径）.</strong> 若两个归一化给出不同的超峰幅度，则由定理 3，<strong>幅度</strong>不是不变结论；<strong>符号</strong>（是否越过阈值）只有在两个口径同号时才可保留。结构结论必须建立在不随归一化改变的量上（例如 <span class="math inline">\(p=q\)</span> 的比值，或固定分割的占比）。</p>
+</blockquote>
+<p><em>证明.</em> 幅度是 <span class="math inline">\(R-T\)</span> 或 <span class="math inline">\((R-T)/T\)</span>，由定理 3 随 <span class="math inline">\(c\)</span> 改变；符号只在同号时不变。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 一个指标在两种归一化下给出两个不同的「超峰幅度」，这不是小数误差，而是<strong>口径依赖</strong>。可以报告「两个口径都越峰」（符号不变），但不能报告「超峰 39.6%」而不写口径；后者是把归一化选择当成了结构事实。</p>
+<hr />
+<h2 id="证据门槛">§3 证据门槛</h2>
+<blockquote>
+<p id="thm-4"><strong>定理 4（计数界）.</strong> 设搜索 <span class="math inline">\(M\)</span> 个候选、接受容差 <span class="math inline">\(\varepsilon\)</span>。则期望命中数约为 <span class="math inline">\(M\varepsilon\)</span>；要把偶然命中的期望压到 <span class="math inline">\(1\)</span> 以下，需要 <span class="math inline">\(\varepsilon&lt;1/M\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 见 Zb053 定理 1.2 与定理 2.1。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-4-1"><strong>推论 4.1（精度不构成证据）.</strong> <span class="math inline">\(\varepsilon\)</span> 的绝对小不构成证据；<span class="math inline">\(M\varepsilon\)</span> 才是判据。</p>
+</blockquote>
+<p><em>证明.</em> 由定理 4：给定 <span class="math inline">\(M\)</span>，<span class="math inline">\(\varepsilon\)</span> 越小期望命中越小；但「<span class="math inline">\(\varepsilon\)</span> 很小」本身没有比较基准，只有 <span class="math inline">\(M\varepsilon\)</span> 给出基准。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-5"><strong>定理 5（自由度）.</strong> 一条带 <span class="math inline">\(k\)</span> 个可调参数的式子，等价于把候选数 <span class="math inline">\(M\)</span> 乘上参数空间的有效点数。</p>
+</blockquote>
+<p><em>证明.</em> 见 Zb053 命题 3.2。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 「拟合得很好」不是证据：参数越多，等效候选数越大，门槛越严。一个指标若用同一批数据选口径、又用同一批数据报超峰，它的 <span class="math inline">\(M\)</span> 已经被口径选择放大，不能按单一口径的 <span class="math inline">\(\varepsilon\)</span> 计。</p>
+<hr />
+<h2 id="零模型同构">§4 零模型同构</h2>
+<blockquote>
+<p id="prop-6"><strong>命题 6（零模型同构）.</strong> 统计检验的零模型必须与判据<strong>同构</strong>；若用定标集自身去评判据，贴合是构造出来的。</p>
+</blockquote>
+<p><em>证明.</em> 见 Zb050 命题 4.5：壳层判据若用定标集自身去评，剔除后拟合度上升（<span class="math inline">\(0.2300\to0.2723\)</span>）；故零模型必须与判据同构。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 一个指标若在「选口径」和「做检验」两处使用同一批数据，它的显著性是被构造的。正确做法是：口径在样本外固定，检验在样本内做；或者把口径选择本身计入 <span class="math inline">\(M\)</span>。</p>
+<hr />
+<h2 id="判据表">§5 判据表</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">问题</th>
+<th style="text-align: left;">判据</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">指标是比值还是绝对量？</td>
+<td style="text-align: left;">同量纲比 ⟹ 无量纲；有量纲量 ⟹ 锚的幂</td>
+<td style="text-align: left;">定理 1</td>
+</tr>
+<tr>
+<td style="text-align: left;">结论随归一化变吗？</td>
+<td style="text-align: left;">分子分母同齐次 ⟹ 不变；不同齐次 ⟹ 变</td>
+<td style="text-align: left;">定理 2、3</td>
+</tr>
+<tr>
+<td style="text-align: left;">两个口径给出不同幅度怎么办？</td>
+<td style="text-align: left;">只保留同号的部分；幅度必须写口径</td>
+<td style="text-align: left;">推论 3</td>
+</tr>
+<tr>
+<td style="text-align: left;">这个命中是偶然吗？</td>
+<td style="text-align: left;"><span class="math inline">\(M\varepsilon\ll1\)</span>；精度本身不算</td>
+<td style="text-align: left;">定理 4</td>
+</tr>
+<tr>
+<td style="text-align: left;">拟合用了多少自由度？</td>
+<td style="text-align: left;"><span class="math inline">\(M\)</span> 乘上参数空间有效点数</td>
+<td style="text-align: left;">定理 5</td>
+</tr>
+<tr>
+<td style="text-align: left;">零模型和判据同构吗？</td>
+<td style="text-align: left;">不同构 ⟹ 拟合是构造的</td>
+<td style="text-align: left;">命题 6</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 六行按顺序过；任何一行不过，指标就还停在读出层，不能进结构结论。</p>
+<hr />
+<h2 id="边界与记账">§6 边界与记账</h2>
+<ol type="1">
+<li><strong>具名条件（C）</strong>：归一化族；候选集 <span class="math inline">\(M\)</span>；容差 <span class="math inline">\(\varepsilon\)</span>；零模型。</li>
+<li><strong>结构选择（I）</strong>：把指标读成比值；口径的选择；样本内外划分。</li>
+<li><strong>观测（F）</strong>：指标数值、超峰幅度、显著性。</li>
+<li><strong>退役（R）</strong>：把口径依赖的幅度当结构事实；把精度当证据；把样本内拟合当样本外预言。</li>
+<li><strong>开放（背靠 Zb050 命题 4.5）</strong>：具体指标的口径族如何枚举；这是记账约定，不是定理。</li>
+</ol>
+<hr />
+<h2 id="参考文献">参考文献</h2>
+<ul>
+<li>Zs001：三本账（§1）</li>
+<li>Zb050：比值与锚（定理 1.2、2.1）、等价改写（定理 3.2）、零模型同构（命题 4.5）</li>
+<li>Zb053：计数界（定理 1.2）、精度门槛（定理 2.1）、自由度（命题 3.2）</li>
+</ul>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zs005,
+  title  = {指标判据：比值、归一化与证据门槛},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zs005},
+  url    = {https://sdoygb.github.io/Zero/Zs005/}
+}</pre></div><div class="nav"><a href="../Zs004/">← Zs004</a><a href="../Zs006/">Zs006 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

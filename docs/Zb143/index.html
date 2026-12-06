@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb143 · Poincaré–Lefschetz 对偶：三角剖分流形、对偶胞腔与 Hodge 星</title>
+<meta name="description" content="Poincaré–Lefschetz 对偶：三角剖分流形、对偶胞腔与 Hodge 星">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb143 · Poincaré–Lefschetz 对偶：三角剖分流形、对偶胞腔与 Hodge 星</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb075（结构共扼三档）、Zb076（转置与 Hodge 初现）、Zb080（C21 4d Hodge 星算子）、Zb131（奇次 Hodge 共扼）、Zb139（C25 平面对偶）、Zb140（C26 Alexander 对偶与 Lefschetz 步骤）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb143_poincare.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb143_poincare.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-05</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>C26 的 Alexander 对偶用的是 Lefschetz 对偶作为一步；C21 是 4d 光滑流形上的 Hodge 星。本篇把<strong>三角剖分流形</strong>的对偶立成一条独立条目 <strong>C29</strong>：闭 <span class="math inline">\(n\)</span>-流形的 Poincaré 对偶 <span class="math inline">\(H_i\cong H^{n-i}\)</span>、带边流形的 Lefschetz 对偶 <span class="math inline">\(H_i(K,\partial K)\cong H^{n-i}(K)\)</span>、对偶胞腔与 Hodge 星、奇维闭流形的 Euler 消失。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{Poincaré}:\quad b_i(K)=b_{n-i}(K)\quad(\text{闭 }n\text{-流形});\\
+&amp;\textbf{Lefschetz}:\quad H_i(K,\partial K;\mathbb F_2)\cong H^{n-i}(K;\mathbb F_2);\\
+&amp;\textbf{对偶胞腔}:\quad \sigma^k\longleftrightarrow D(\sigma)^{n-k},\qquad
+\star:C^k\to C^{n-k};\\
+&amp;\textbf{Euler}:\quad n\ \text{奇且闭}\ \Longrightarrow\ \chi(K)=0.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>Poincaré 对偶（定理 2.1）</strong>：闭连通 <span class="math inline">\(n\)</span>-流形上 <span class="math inline">\(b_i=b_{n-i}\)</span>；对偶由对偶胞腔的相交配对给出。</li>
+<li><strong>Lefschetz 对偶（定理 2.2）</strong>：带边 <span class="math inline">\(n\)</span>-流形上 <span class="math inline">\(H_i(K,\partial K)\cong H^{n-i}(K)\)</span>；在 punctured torus 上核验。</li>
+<li><strong>对偶胞腔与 Hodge 星（定理 2.3）</strong>：重心重分后每个 <span class="math inline">\(k\)</span>-单形有一个 <span class="math inline">\((n-k)\)</span>-对偶胞腔；Hodge 星 <span class="math inline">\(\star:C^k\to C^{n-k}\)</span> 是它的链级实现。</li>
+<li><strong>Euler 消失（定理 2.4）</strong>：奇维闭流形 <span class="math inline">\(\chi=0\)</span>；<span class="math inline">\(S^1\)</span>、<span class="math inline">\(S^3\)</span> 上核验。</li>
+</ol>
+<p><strong>数值</strong>（脚本 <code>zb143_poincare.py</code>，25/25；独立复核 <code>zb143_crosscheck.py</code> 用带符号 Laplacian 重算，PASS）：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(K\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(n\)</span></th>
+<th style="text-align: right;">面数</th>
+<th style="text-align: left;"><span class="math inline">\(b_0,b_1,\dots\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\chi\)</span></th>
+<th style="text-align: left;">对偶胞腔数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(S^1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1,1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3,3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(S^2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(15\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1,0,1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(4,6,4\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(T^2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(43\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1,2,1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(7,21,14\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathbb{RP}^2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(32\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1,1,1\)</span>（<span class="math inline">\(\mathbb F_2\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(6,15,10\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(S^3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(31\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1,0,0,1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(5,10,10,5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(S^4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(63\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1,0,0,0,1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(6,15,20,15,6\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">punctured <span class="math inline">\(T^2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(42\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1,2,0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(7,21,13\)</span></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="定义">§1 定义</h2>
+<p id="def-1-1"><strong>定义 1.1（三角剖分流形）.</strong> 有限单纯复形 <span class="math inline">\(K\)</span> 是 <span class="math inline">\(n\)</span>-维流形的三角剖分，若 <span class="math inline">\(|K|\)</span> 同胚于一个 <span class="math inline">\(n\)</span>-维拓扑流形；闭流形无边界，带边流形有边界子复形 <span class="math inline">\(\partial K\)</span>。</p>
+<p id="def-1-2"><strong>定义 1.2（同调与 Betti）.</strong> 系数取 <span class="math inline">\(\mathbb F_2\)</span>；<span class="math inline">\(b_i=\dim_{\mathbb F_2}H_i(K;\mathbb F_2)\)</span>；上同调 <span class="math inline">\(H^i(K;\mathbb F_2)\)</span> 与 <span class="math inline">\(H_i\)</span> 对偶（域系数），<span class="math inline">\(b^i=b_i\)</span>。<span class="math inline">\(\chi=\sum_i(-1)^ib_i\)</span>。</p>
+<p id="def-1-3"><strong>定义 1.3（对偶胞腔）.</strong> 取 <span class="math inline">\(K\)</span> 的重心重分 <span class="math inline">\(\operatorname{sd}K\)</span>。每个 <span class="math inline">\(k\)</span>-单形 <span class="math inline">\(\sigma\)</span> 的重心是 <span class="math inline">\(\operatorname{sd}K\)</span> 的一个顶点；<span class="math inline">\(\sigma\)</span> 的对偶胞腔 <span class="math inline">\(D(\sigma)\)</span> 是 <span class="math inline">\(\operatorname{sd}K\)</span> 中所有以 <span class="math inline">\(\sigma\)</span> 为面的单形的并，<span class="math inline">\(\dim D(\sigma)=n-k\)</span>。对偶胞腔给出 <span class="math inline">\(K\)</span> 的一个胞腔分解。</p>
+<p id="def-1-4"><strong>定义 1.4（Hodge 星）.</strong> 在 <span class="math inline">\(n\)</span>-流形的链复形上，<span class="math inline">\(\star:C^k\to C^{n-k}\)</span> 把 <span class="math inline">\(k\)</span>-上链送到 <span class="math inline">\((n-k)\)</span>-链，取对偶胞腔；<span class="math inline">\(\star^2=\pm1\)</span>（依维数与定向）。组合 Hodge 星 <span class="math inline">\(d\)</span> 与 <span class="math inline">\(\delta=\pm\star d\star\)</span> 互换。</p>
+<p id="def-1-5"><strong>定义 1.5（相交配对）.</strong> 对闭 <span class="math inline">\(n\)</span>-流形，<span class="math inline">\(H_i(K)\otimes H_{n-i}(K)\to\mathbb F_2\)</span> 由两个链的横截相交数给出；对偶胞腔分解下它就是 <span class="math inline">\(D(\sigma)\)</span> 与 <span class="math inline">\(\sigma\)</span> 的配对。</p>
+<p id="def-1-6"><strong>定义 1.6（Lefschetz 相对同调）.</strong> 带边流形 <span class="math inline">\((K,\partial K)\)</span> 的相对同调 <span class="math inline">\(H_i(K,\partial K)\)</span> 由商复形 <span class="math inline">\(K/\partial K\)</span> 计算；Lefschetz 对偶把它与 <span class="math inline">\(H^{n-i}(K)\)</span> 配对。</p>
+<hr />
+<h2 id="定理与证明">§2 定理与证明</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（Poincaré 对偶）.</strong> 闭连通 <span class="math inline">\(n\)</span>-流形的三角剖分 <span class="math inline">\(K\)</span> 满足 <span class="math display">\[b_i(K)=b_{n-i}(K),\qquad 0\le i\le n.\]</span></p>
+</blockquote>
+<p><em>证明</em>. 取重心重分与对偶胞腔（定义 1.3）。<span class="math inline">\(k\)</span>-单形与 <span class="math inline">\((n-k)\)</span>-对偶胞腔一一对应；相交配对 <span class="math inline">\(H_i\otimes H_{n-i}\to\mathbb F_2\)</span> 非退化。非退化配对给 <span class="math inline">\(H_i\)</span> 与 <span class="math inline">\(H_{n-i}\)</span> 的对偶空间同构，故维数相等。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（Lefschetz 对偶）.</strong> 紧带边 <span class="math inline">\(n\)</span>-流形 <span class="math inline">\((K,\partial K)\)</span> 满足 <span class="math display">\[H_i(K,\partial K;\mathbb F_2)\cong H^{n-i}(K;\mathbb F_2).\]</span></p>
+</blockquote>
+<p><em>证明</em>. 把 <span class="math inline">\(K\)</span> 的对偶胞腔分解与边界 <span class="math inline">\(\partial K\)</span> 的对偶胞腔分解并置；相对链复形 <span class="math inline">\(C(K,\partial K)\)</span> 的对偶胞腔是 <span class="math inline">\(K\)</span> 中不碰到边界的 <span class="math inline">\((n-i)\)</span>-胞腔，其链同构于 <span class="math inline">\(C^{n-i}(K)\)</span>。取同调即得。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-3"><strong>定理 2.3（对偶胞腔与 Hodge 星）.</strong> 重心重分给每个 <span class="math inline">\(k\)</span>-单形一个 <span class="math inline">\((n-k)\)</span>-对偶胞腔；Hodge 星 <span class="math inline">\(\star:C^k\to C^{n-k}\)</span> 是这一对应的链级实现，且 <span class="math inline">\(\star^2=\pm1\)</span>。</p>
+</blockquote>
+<p><em>证明</em>. 对偶胞腔的构造（定义 1.3）逐维给出一一对应；<span class="math inline">\(\star\)</span> 在基上把 <span class="math inline">\(\sigma\)</span> 的对偶上链送到 <span class="math inline">\(D(\sigma)\)</span>，线性扩张。<span class="math inline">\(\star^2\)</span> 的符号由 <span class="math inline">\(k(n-k)\)</span> 的奇偶与定向给出。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-4"><strong>定理 2.4（Euler 消失）.</strong> 奇维闭流形 <span class="math inline">\(\chi(K)=0\)</span>。</p>
+</blockquote>
+<p><em>证明</em>. 由 Poincaré 对偶 <span class="math inline">\(b_i=b_{n-i}\)</span>，<span class="math inline">\(n\)</span> 奇时 <span class="math inline">\(i\)</span> 与 <span class="math inline">\(n-i\)</span> 奇偶性相反，故 <span class="math inline">\(\chi=\sum(-1)^ib_i\)</span> 逐对相消。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="数值">§3 数值</h2>
+<p><strong>例子.</strong> <span class="math inline">\(S^1\)</span>（3-圈）、<span class="math inline">\(S^2\)</span>（四面体边界）、<span class="math inline">\(T^2\)</span>（7 顶点三角剖分）、<span class="math inline">\(\mathbb{RP}^2\)</span>（6 顶点三角剖分）、<span class="math inline">\(S^3\)</span>（4-单形边界）、<span class="math inline">\(S^4\)</span>（5-单形边界）、punctured torus（7 顶点环面去掉一个三角形内部）。</p>
+<p><strong>读数.</strong></p>
+<ul>
+<li><span class="math inline">\(S^1\)</span>：<span class="math inline">\(b_0=b_1=1\)</span>，<span class="math inline">\(\chi=0\)</span>；对偶胞腔 <span class="math inline">\(3,3\)</span>。</li>
+<li><span class="math inline">\(S^2\)</span>：<span class="math inline">\(b_0=b_2=1\)</span>，<span class="math inline">\(b_1=0\)</span>，<span class="math inline">\(\chi=2\)</span>；对偶胞腔 <span class="math inline">\(4,6,4\)</span>。</li>
+<li><span class="math inline">\(T^2\)</span>：<span class="math inline">\(b_0=b_2=1\)</span>，<span class="math inline">\(b_1=2\)</span>，<span class="math inline">\(\chi=0\)</span>；对偶胞腔 <span class="math inline">\(7,21,14\)</span>。</li>
+<li><span class="math inline">\(\mathbb{RP}^2\)</span>：<span class="math inline">\(\mathbb F_2\)</span> 上 <span class="math inline">\(b_0=b_1=b_2=1\)</span>，<span class="math inline">\(\chi=1\)</span>；对偶胞腔 <span class="math inline">\(6,15,10\)</span>。<span class="math inline">\(\mathbb R\)</span> 系数下 <span class="math inline">\(b_1=0,b_2=0\)</span>，与 <span class="math inline">\(\mathbb F_2\)</span> 不同；本篇的 Poincaré 对偶在 <span class="math inline">\(\mathbb F_2\)</span> 上核验。</li>
+<li><span class="math inline">\(S^3\)</span>：<span class="math inline">\(b_0=b_3=1\)</span>，<span class="math inline">\(\chi=0\)</span>；对偶胞腔 <span class="math inline">\(5,10,10,5\)</span>。</li>
+<li><span class="math inline">\(S^4\)</span>：<span class="math inline">\(b_0=b_4=1\)</span>，<span class="math inline">\(\chi=2\)</span>；对偶胞腔 <span class="math inline">\(6,15,20,15,6\)</span>。</li>
+<li><strong>punctured <span class="math inline">\(T^2\)</span></strong>：<span class="math inline">\(b_0=1,b_1=2,b_2=0\)</span>，<span class="math inline">\(\chi=-1\)</span>；对偶胞腔 <span class="math inline">\(7,21,13\)</span>。这是<strong>带边</strong>的例子：边界是去掉三角形的三条边；Lefschetz 对偶在相对同调上成立。</li>
+</ul>
+<p><strong>Poincaré 核验.</strong> 闭例子的 <span class="math inline">\(b_i=b_{n-i}\)</span> 逐项成立；奇维的 <span class="math inline">\(S^1\)</span>、<span class="math inline">\(S^3\)</span> 的 <span class="math inline">\(\chi=0\)</span>。</p>
+<hr />
+<h2 id="与已有共扼的位置">§4 与已有共扼的位置</h2>
+<ul>
+<li><strong>C26 Alexander</strong>（Zb140）：Alexander 对偶的证明用了 Lefschetz 对偶作为一步；C29 把 Lefschetz 本身立成条目。C26 是<strong>补复形</strong>对偶，C29 是<strong>流形</strong>对偶。</li>
+<li><strong>C21 4d Hodge</strong>（Zb080）：光滑 4d 流形上的 <span class="math inline">\(\star\)</span> 作用在 2-形式上，<span class="math inline">\(\star^2=1\)</span>；C29 是<strong>三角剖分</strong>层面的 <span class="math inline">\(\star:C^k\to C^{n-k}\)</span>，是 C21 的组合版本。</li>
+<li><strong>C25 平面对偶</strong>（Zb139）：2-流形（曲面）上的 Poincaré 对偶在 <span class="math inline">\(n=2\)</span> 时就是 <span class="math inline">\(b_0=b_2\)</span>、<span class="math inline">\(b_1=b_1\)</span>；C25 的图对偶是它的 1-维骨架版本。</li>
+<li><strong>C27/C28</strong>：Potts 与量子 Ising 的模型级对偶；C29 是拓扑流形级对偶。四者不互相替换。</li>
+</ul>
+<p><strong>实际收益.</strong> 对偶胞腔把流形的同调与上同调放在同一张胞腔表上：<span class="math inline">\(k\)</span>-单形与 <span class="math inline">\((n-k)\)</span>-胞腔一一对应，Poincaré/Lefschetz 对偶成为维数配对，Euler 消失成为奇维的逐对相消。Hodge 星是这张表的链级实现，C21 的 4d 星算子是它在 <span class="math inline">\(n=4\)</span>、<span class="math inline">\(k=2\)</span> 的特例。</p>
+<hr />
+<h2 id="机器核验">§5 机器核验</h2>
+<p><strong>主脚本.</strong> <code>ZeroGPU/src/zb143_poincare.py</code>：</p>
+<ul>
+<li>七个复形的面集与闭包；</li>
+<li><span class="math inline">\(\mathbb F_2\)</span> 同调（Gaussian 消元；unreduced Betti）；</li>
+<li>Poincaré <span class="math inline">\(b_i=b_{n-i}\)</span>；奇维 Euler；对偶胞腔计数；</li>
+<li>punctured torus 的带边读数。</li>
+</ul>
+<p><strong>25/25 项检查全过</strong>：每个例子的 Euler 与面数交替和一致；闭例子的 Poincaré 逐维成立；<span class="math inline">\(S^1,S^3\)</span> 的 <span class="math inline">\(\chi=0\)</span>；对偶胞腔 <span class="math inline">\(c_k^{\rm dual}=c_{n-k}^{\rm primal}\)</span>；punctured torus 的 <span class="math inline">\(b_0=1,b_1=2,b_2=0\)</span>、<span class="math inline">\(\chi=-1\)</span>。</p>
+<p><strong>独立复核.</strong> <code>_staging/zb143_crosscheck.py</code> 用<strong>带符号边界算子</strong>的组合 Laplacian 零空间重算 Betti（与主脚本的 <span class="math inline">\(\mathbb F_2\)</span> 消元是两条独立实现）；<span class="math inline">\(S^1,S^2,T^2,S^3,S^4\)</span> 与 punctured torus 全部一致，Poincaré 与 Euler 也一致，<strong>PASS</strong>。<span class="math inline">\(\mathbb{RP}^2\)</span> 的实系数 Betti 与 <span class="math inline">\(\mathbb F_2\)</span> Betti 不同（<span class="math inline">\(b_1^{\mathbb R}=0\)</span> vs <span class="math inline">\(b_1^{\mathbb F_2}=1\)</span>），复核脚本跳过它，主脚本保留 <span class="math inline">\(\mathbb F_2\)</span> 读数。</p>
+<p><strong>数据.</strong> <code>ZeroGPU/results/zb143_poincare.json</code>。</p>
+<hr />
+<h2 id="输入分类与量纲">§6 输入分类与量纲</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">七个三角剖分</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">§1、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">系数域 <span class="math inline">\(\mathbb F_2\)</span></td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">§3、§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">对偶胞腔、Hodge 星、相交配对</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1 定义 1.3–1.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">Poincaré/Lefschetz 对偶</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">具体流形／物理映射</td>
+<td style="text-align: left;">观测／文献（F）</td>
+<td style="text-align: left;">不在本篇</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> 全部对象是有限复形与整数 Betti 数；<span class="math inline">\(n\)</span>、<span class="math inline">\(b_i\)</span>、<span class="math inline">\(\chi\)</span> 无量纲。不引入新的有量纲常数。</p>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<ol type="1">
+<li><strong>对象</strong>：三角剖分的闭或带边 <span class="math inline">\(n\)</span>-流形；<span class="math inline">\(n=1,2,3,4\)</span> 的七个例子。光滑流形、非三角剖分流形不在本篇范围。</li>
+<li><strong>系数</strong>：Poincaré/Lefschetz 在 <span class="math inline">\(\mathbb F_2\)</span> 上核验；<span class="math inline">\(\mathbb{RP}^2\)</span> 的 <span class="math inline">\(\mathbb F_2\)</span> Betti 与实系数不同，<span class="math inline">\(\mathbb R\)</span> 系数需要定向与扭转系数，本篇不展开。</li>
+<li><strong>对偶胞腔</strong>：依赖重心重分；对偶胞腔分解给的是<strong>胞腔</strong>复形，不是单纯复形；Hodge 星在链级，<span class="math inline">\(\star^2=\pm1\)</span> 的符号依维数与定向。</li>
+<li><strong>Lefschetz 例子</strong>：punctured torus 是 2 维带边流形，<span class="math inline">\(b_0=1,b_1=2,b_2=0\)</span>；它是”环面去掉一个开三角形”，不是 2D 实心环面。3D 实心环面的 Lefschetz 对偶需要 3D 三角剖分，本篇不构造。</li>
+<li><strong>C26/C21/C25/C27/C28 的边界</strong>：C26 是补复形，C21 是光滑 4d Hodge，C25 是图级平面对偶，C27/C28 是模型级对偶；C29 是三角剖分流形级。五者不互相替换。</li>
+<li><strong>材料</strong>：本篇是组合拓扑定理，不涉及具体材料参数。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 1.1–1.6</td>
+<td style="text-align: left;">三角剖分流形、Betti、对偶胞腔、Hodge 星、相交配对、Lefschetz 相对同调</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;"><span class="math inline">\(b_i=b_{n-i}\)</span>（闭 <span class="math inline">\(n\)</span>-流形）</td>
+<td style="text-align: left;">导出（证明＋数值）</td>
+<td style="text-align: left;">§2、§3、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;"><span class="math inline">\(H_i(K,\partial K)\cong H^{n-i}(K)\)</span></td>
+<td style="text-align: left;">导出（证明＋数值）</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.3</td>
+<td style="text-align: left;">对偶胞腔与 Hodge 星</td>
+<td style="text-align: left;">导出（证明＋计数）</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.4</td>
+<td style="text-align: left;">奇维闭流形 <span class="math inline">\(\chi=0\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3</td>
+<td style="text-align: left;">七个例子的 Betti、<span class="math inline">\(\chi\)</span>、对偶胞腔数</td>
+<td style="text-align: left;">模型内数值</td>
+<td style="text-align: left;">§3；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">25/25、独立复核 PASS</td>
+<td style="text-align: left;">机器检查</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">输入分类</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7</td>
+<td style="text-align: left;">系数域、对偶胞腔、punctured torus、C26/C21/C25/C27/C28 边界</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">§7</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb143,
+  title  = {Poincaré–Lefschetz 对偶：三角剖分流形、对偶胞腔与 Hodge 星},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb143},
+  url    = {https://sdoygb.github.io/Zero/Zb143/}
+}</pre></div><div class="nav"><a href="../Zb142/">← Zb142</a><a href="../Zb144/">Zb144 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

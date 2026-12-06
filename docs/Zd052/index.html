@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zd052 · 第一关的四件账：$M_{\rm eff}$、曲率、Little–Parks 振幅与实验窗口</title>
+<meta name="description" content="第一关的四件账：$M_{\rm eff}$、曲率、Little–Parks 振幅与实验窗口">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zd052 · 第一关的四件账：$M_{\rm eff}$、曲率、Little–Parks 振幅与实验窗口</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zd028（超晶格几何）、Zd029（界面链与 Ag/GO）、Zd031（$\lambda$ 的收敛定义与 $M_{\rm eff}$）、Zd043（制备窗口）、Zd051（三维拓扑界面网络）、Zb026（通量量子化）、Zb037（$h/2e$）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zd052_four_accounts.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zd052_four_accounts.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-05</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>第一关（<span class="math inline">\(20\)</span>–<span class="math inline">\(50\ \mathrm K\)</span>）的四件账，逐件给数与判据：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{模数}:\quad M_{\rm eff}=N\ \text{（理想链）},\quad \text{界面键刚度与无序把它压低};\\
+&amp;\textbf{曲率}:\quad \Delta E_{\rm curv}=4\text{–}18\ \mathrm{meV}/\text{原子}\ (R=50\text{–}100\ \mathrm{nm});\\
+&amp;\textbf{振幅}:\quad \Delta T_c/T_c\approx(\xi/R)^2;\\
+&amp;\textbf{窗口}:\quad N\approx16\ \text{层}\ (4\ \mathrm{nm}),\ \text{无序}\le5\%\ \Longrightarrow\ M_{\rm eff}\approx8,\ T_c\approx35\ \mathrm K .
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条结论</strong>：</p>
+<ol type="1">
+<li><strong><span class="math inline">\(M_{\rm eff}\)</span> 是界面键刚度的函数，不是几何的函数</strong>：一维链模型给 <span class="math inline">\(M_{\rm eff}=N\)</span>（界面键与涂层键同刚度、无无序）；界面键刚度为涂层的 <span class="math inline">\(1.2\)</span> 倍时掉到 <span class="math inline">\(5.4\)</span>、<span class="math inline">\(2\)</span> 倍时 <span class="math inline">\(2.0\)</span>；<span class="math inline">\(5\%\)</span> 质量无序把 <span class="math inline">\(N=16\)</span> 的 <span class="math inline">\(16\)</span> 压到 <span class="math inline">\(8.2\)</span>。第一关要 <span class="math inline">\(M_{\rm eff}\approx8\)</span>–<span class="math inline">\(9\)</span>，对应 <span class="math inline">\(N\approx16\)</span> 层、无序 <span class="math inline">\(\le5\%\)</span>、<span class="math inline">\(k_I/k_{\rm bulk}\le1.2\)</span>。</li>
+<li><strong><span class="math inline">\(M_{\rm eff}\)</span> 与 <span class="math inline">\(\omega_I\)</span> 有张力</strong>：高 <span class="math inline">\(\omega_I\)</span> 要硬界面键，多模要软界面键。同时满足 <span class="math inline">\(\omega_I\ge1091\ \mathrm K\)</span> 与 <span class="math inline">\(M_{\rm eff}\ge8\)</span> 的窗口是 <span class="math inline">\(k_I/k_{\rm bulk}\in[0.43,1.1]\)</span>；C–Ag 的实际比值约 <span class="math inline">\(1.8\)</span> 落在窗口外（<span class="math inline">\(\omega_I\)</span> 高、<span class="math inline">\(M_{\rm eff}\)</span> 低）。</li>
+<li><strong>曲率不是成相的主因</strong>：<span class="math inline">\(R=50\)</span>–<span class="math inline">\(100\ \mathrm{nm}\)</span>、<span class="math inline">\(t=3\)</span>–<span class="math inline">\(5\ \mathrm{nm}\)</span> 时 Gibbs–Thomson 与应变合计 <span class="math inline">\(4\)</span>–<span class="math inline">\(18\ \mathrm{meV}/\)</span>原子；<span class="math inline">\(R=20\ \mathrm{nm}\)</span> 时约 <span class="math inline">\(100\ \mathrm{meV}\)</span>。相对 <span class="math inline">\(\sim1\ \mathrm{eV}\)</span> 的重构能是几个百分点。</li>
+<li><strong>Little–Parks 的振幅够，但要求 <span class="math inline">\(R&gt;\xi\)</span></strong>：<span class="math inline">\(50\ \mathrm K\)</span>、<span class="math inline">\(R=100\ \mathrm{nm}\)</span> 给 <span class="math inline">\(\Delta T_c=0.8\)</span>–<span class="math inline">\(6.7\ \mathrm K\)</span>；<span class="math inline">\(R=300\ \mathrm{nm}\)</span> 给 <span class="math inline">\(0.1\)</span>–<span class="math inline">\(0.7\ \mathrm K\)</span>。一维条件给骨架尺寸：<span class="math inline">\(50\ \mathrm K\)</span> 用金刚石骨架 <span class="math inline">\(a=60\)</span>–<span class="math inline">\(180\ \mathrm{nm}\)</span>，<span class="math inline">\(20\ \mathrm K\)</span> 用 <span class="math inline">\(a=150\)</span>–<span class="math inline">\(440\ \mathrm{nm}\)</span>。</li>
+</ol>
+<hr />
+<h2 id="m_rm-eff一维链模型">§1 <span class="math inline">\(M_{\rm eff}\)</span>：一维链模型</h2>
+<blockquote>
+<p><strong>模型 1.1（界面链）.</strong> 界面键连着重金属（近似固定）与涂层第 <span class="math inline">\(1\)</span> 个原子；涂层是 <span class="math inline">\(N\)</span> 个等质量原子的链，链内键刚度为 <span class="math inline">\(1\)</span>，界面键刚度为 <span class="math inline">\(k_I\)</span>。第 <span class="math inline">\(\nu\)</span> 个模的频率 <span class="math inline">\(\omega_\nu\)</span>、界面原子振幅 <span class="math inline">\(e_\nu(1)\)</span>。耦合 <span class="math inline">\(g_\nu\propto u_{0,\nu}e_\nu(1)\)</span>，<span class="math inline">\(u_{0,\nu}^2\propto1/\omega_\nu\)</span>，故 <span class="math display">\[\lambda\propto\sum_\nu\frac{e_\nu(1)^2}{\omega_\nu^2},\qquad
+M_{\rm eff}:=\frac{\lambda}{\max_\nu\bigl(e_\nu(1)^2/\omega_\nu^2\bigr)} .\]</span></p>
+</blockquote>
+<p><em>读法.</em> <span class="math inline">\(M_{\rm eff}\)</span> 是”多模求和相对最强单模的倍数”，与 Zd031 命题 4.1 的 <span class="math inline">\(\lambda=M_{\rm eff}\lambda_1\)</span> 同口径。模型的三个前提：一维、简谐、耦合只到界面原子的位移。</p>
+<p><strong>数（<span class="math inline">\(N=12\)</span>）</strong>：</p>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(k_I\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0.1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0.2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0.5\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0.8\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1.0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1.2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1.5\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(2.0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(3.0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(5.0\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(M_{\rm eff}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6.7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7.3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10.8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.2\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（三条）</strong>：</p>
+<ol type="1">
+<li><strong>均匀链给 <span class="math inline">\(M_{\rm eff}=N\)</span></strong>（<span class="math inline">\(N=2,4,\dots,20\)</span> 精确）。<span class="math inline">\(k_I&lt;1\)</span> 时略低于 <span class="math inline">\(N\)</span>；<span class="math inline">\(k_I&gt;1\)</span> 时急剧下降——界面原子被钉住，涂层的模不再调制界面键。</li>
+<li><strong><span class="math inline">\(1.2\)</span> 倍处是链模型的共振边</strong>：这里的陡降是等质量链的简并造成的；稳健的趋势是 <span class="math inline">\(k_I&gt;k_{\rm bulk}\)</span> 后 <span class="math inline">\(M_{\rm eff}\)</span> 下降。真实界面有质量差与三维分支，陡降会变缓，但”硬界面压低多模”不变。</li>
+<li><strong><span class="math inline">\(M_{\rm eff}\)</span> 与 <span class="math inline">\(\omega_I\)</span> 的张力</strong>：<span class="math inline">\(\omega_I=\sqrt{k_I/\mu_I}\)</span>，<span class="math inline">\(\mu_I=3.86\)</span> amu（C–Ag，Zd031）。取涂层有效键刚度 <span class="math inline">\(k_{\rm bulk}=305\ \mathrm{N/m}\)</span>（由 <span class="math inline">\(\omega_{\rm C\text{-}C}=1336\ \mathrm K\)</span>、<span class="math inline">\(\mu=6\)</span> amu 反推，Zd016）：</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(k_I/k_{\rm bulk}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0.43\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0.5\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0.8\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1.0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1.2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1.5\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1.8\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\omega_I\)</span> (K)</td>
+<td style="text-align: right;"><span class="math inline">\(1092\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1178\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1490\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1666\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1824\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2040\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2235\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(M_{\rm eff}\)</span> (链，<span class="math inline">\(N=12\)</span>)</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><span class="math inline">\(9.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10.8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>窗口</strong>：<span class="math inline">\(\omega_I\ge1091\ \mathrm K\)</span> 给 <span class="math inline">\(k_I/k_{\rm bulk}\ge0.43\)</span>；<span class="math inline">\(M_{\rm eff}\ge8\)</span> 给 <span class="math inline">\(k_I/k_{\rm bulk}\le1.1\)</span>。两者同时成立是 <span class="math inline">\([0.43,1.1]\)</span>。按这个有效键刚度标定，C–Ag 的 <span class="math inline">\(k_I/k_{\rm bulk}\approx1.8\)</span>（<span class="math inline">\(\omega_I=2235\ \mathrm K\)</span>）落在窗口外。</p>
+<blockquote>
+<p id="prop-1-1"><strong>命题 1.1（无序的压低）.</strong> <span class="math inline">\(5\%\)</span> 的质量无序把 <span class="math inline">\(M_{\rm eff}\)</span> 从 <span class="math inline">\(N\)</span> 压到约 <span class="math inline">\(0.5N\)</span>；<span class="math inline">\(10\%\)</span> 压到约 <span class="math inline">\(0.36N\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 数值：<span class="math inline">\(N=12\)</span>，无序 <span class="math inline">\(0/2/5/10/20\%\)</span> 给 <span class="math inline">\(12.0/9.2/7.1/5.5/4.1\)</span>（每点 200 个样本，脚本）。无序使模局域化，界面原子的参与数下降。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>设计表</strong>（Ag/GO 标定：<span class="math inline">\(\lambda=0.0600M_{\rm eff}\)</span>，<span class="math inline">\(T_c\)</span> 取 Zd029 §4.3 的表）：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(t\)</span> (nm)</th>
+<th style="text-align: right;">无序</th>
+<th style="text-align: right;"><span class="math inline">\(M_{\rm eff}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\lambda\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(T_c^{\rm full}\)</span> (K)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.48\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(32\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.34\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.72\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(101\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7.1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.42\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(22\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.96\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(170\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.49\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(35\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 第一关（<span class="math inline">\(20\)</span>–<span class="math inline">\(50\ \mathrm K\)</span>）的边缘是 <span class="math inline">\(N=16\)</span>（<span class="math inline">\(4\ \mathrm{nm}\)</span>）、无序 <span class="math inline">\(5\%\)</span>：<span class="math inline">\(M_{\rm eff}\approx8.2\)</span>、<span class="math inline">\(T_c\approx35\ \mathrm K\)</span>。<span class="math inline">\(N=12\)</span> 在 <span class="math inline">\(5\%\)</span> 无序下只到 <span class="math inline">\(22\ \mathrm K\)</span>，<span class="math inline">\(N=8\)</span> 只到 <span class="math inline">\(8\ \mathrm K\)</span>。故涂层厚度不是”越薄越好”——薄到 <span class="math inline">\(N&lt;12\)</span> 时 <span class="math inline">\(M_{\rm eff}\)</span> 不够；上限由 <span class="math inline">\(f=1\)</span> 的 <span class="math inline">\(t\le2\xi\)</span> 给（<span class="math inline">\(50\ \mathrm K\)</span> 时 <span class="math inline">\(25\)</span>–<span class="math inline">\(73\ \mathrm{nm}\)</span>，远大于 <span class="math inline">\(4\ \mathrm{nm}\)</span>）。</p>
+<hr />
+<h2 id="曲率三种修正">§2 曲率：三种修正</h2>
+<blockquote>
+<p id="crit-2-1"><strong>判据 2.1（曲率修正）.</strong> 弯曲界面对重构驱动的修正由三项组成： <span class="math display">\[\Delta E_{\rm curv}=\underbrace{\frac{2\gamma\Omega}{R}}_{\text{Gibbs–Thomson}}+\underbrace{\frac12E\Bigl(\frac{t}{2R}\Bigr)^2\Omega}_{\text{涂层应变}}+\underbrace{\gamma\frac{2\delta}{R}}_{\text{Tolman}} .\]</span></p>
+</blockquote>
+<p><strong>数</strong>（<span class="math inline">\(\gamma=1\ \mathrm{J/m^2}\)</span>、<span class="math inline">\(\Omega=1\times10^{-29}\ \mathrm{m^3}\)</span>、<span class="math inline">\(\delta=0.3\ \mathrm{nm}\)</span>、<span class="math inline">\(E=200\ \mathrm{GPa}\)</span>，均记 C）：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(R\)</span> (nm)</th>
+<th style="text-align: right;"><span class="math inline">\(t\)</span> (nm)</th>
+<th style="text-align: right;">Gibbs–Thomson (meV)</th>
+<th style="text-align: right;">应变 (meV)</th>
+<th style="text-align: right;">合计 (meV)</th>
+<th style="text-align: right;">Tolman（相对）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6.2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(97.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(104\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\%\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(50\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(15.6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(18\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.2\%\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(100\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.6\%\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（两条）</strong>：</p>
+<ol type="1">
+<li><strong>量级</strong>：<span class="math inline">\(R=50\)</span>–<span class="math inline">\(100\ \mathrm{nm}\)</span> 时曲率修正是 <span class="math inline">\(5\)</span>–<span class="math inline">\(18\ \mathrm{meV}/\)</span>原子；<span class="math inline">\(R=20\ \mathrm{nm}\)</span> 时约 <span class="math inline">\(100\ \mathrm{meV}\)</span>。相对 <span class="math inline">\(\sim1\ \mathrm{eV}\)</span> 的重构能，这是 <span class="math inline">\(0.5\%\)</span>–<span class="math inline">\(10\%\)</span>。</li>
+<li><strong>主项是应变，不是 Gibbs–Thomson</strong>：涂层外表面的周向应变 <span class="math inline">\(\sim t/(2R)\)</span> 的弹性能大于曲率化学势。<span class="math inline">\(R\ge50\ \mathrm{nm}\)</span> 时曲率不改变成相的定性结论；<span class="math inline">\(R\le20\ \mathrm{nm}\)</span> 时它进 <span class="math inline">\(10\%\)</span> 量级，要进模型。</li>
+</ol>
+<hr />
+<h2 id="littleparks-振幅">§3 Little–Parks 振幅</h2>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（振幅，GL 一维环）.</strong> 环半径 <span class="math inline">\(R\)</span>、相干长度 <span class="math inline">\(\xi\)</span> 时，相位的动能项把转变温度移动 <span class="math display">\[\frac{\Delta T_c}{T_c}\approx\Bigl(\frac{\xi}{R}\Bigr)^2 .\]</span> 成立条件是线宽 <span class="math inline">\(\lesssim\xi\)</span>（一维极限）且 <span class="math inline">\(R&gt;\xi\)</span>（相位的绕数才是好量子数）。</p>
+</blockquote>
+<p><em>证明.</em> Ginzburg–Landau 自由能对环：<span class="math inline">\(\alpha|\psi|^2+\frac{\beta}{2}|\psi|^4+\frac{\hbar^2}{2m^*R^2}(n-\Phi/\Phi_0)^2|\psi|^2\)</span>。<span class="math inline">\(\alpha\)</span> 的移动即 <span class="math inline">\(T_c\)</span> 的移动；用 <span class="math inline">\(\xi^2=\hbar^2/(2m^*|\alpha|)\)</span> 归一。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数</strong>：</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(T_c\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(R=50\ \mathrm{nm}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(100\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(300\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(50\ \mathrm K\)</span>：<span class="math inline">\(\Delta T_c/T_c\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.065\)</span>–<span class="math inline">\(0.54\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.016\)</span>–<span class="math inline">\(0.135\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0018\)</span>–<span class="math inline">\(0.015\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(50\ \mathrm K\)</span>：<span class="math inline">\(\Delta T_c\)</span> (K)</td>
+<td style="text-align: right;"><span class="math inline">\(3.2\)</span>–<span class="math inline">\(27\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.8\)</span>–<span class="math inline">\(6.7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.1\)</span>–<span class="math inline">\(0.7\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(20\ \mathrm K\)</span>：<span class="math inline">\(\Delta T_c/T_c\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.40\)</span>–<span class="math inline">\(3.4\)</span>（<span class="math inline">\(R&lt;\xi\)</span>，公式失效）</td>
+<td style="text-align: right;"><span class="math inline">\(0.10\)</span>–<span class="math inline">\(0.84\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.011\)</span>–<span class="math inline">\(0.094\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(20\ \mathrm K\)</span>：<span class="math inline">\(\Delta T_c\)</span> (K)</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span>–<span class="math inline">\(17\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.2\)</span>–<span class="math inline">\(1.9\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（三条）</strong>：</p>
+<ol type="1">
+<li><strong><span class="math inline">\(50\ \mathrm K\)</span>、<span class="math inline">\(R=100\ \mathrm{nm}\)</span> 是甜点</strong>：振幅 <span class="math inline">\(0.8\)</span>–<span class="math inline">\(6.7\ \mathrm K\)</span>，且 <span class="math inline">\(R&gt;\xi\)</span>（<span class="math inline">\(\xi=12.7\)</span>–<span class="math inline">\(36.7\ \mathrm{nm}\)</span>）。<span class="math inline">\(R=50\ \mathrm{nm}\)</span> 在 <span class="math inline">\(\xi\)</span> 的高端已不满足 <span class="math inline">\(R&gt;\xi\)</span>；<span class="math inline">\(R=300\ \mathrm{nm}\)</span> 的振幅只有 <span class="math inline">\(0.1\)</span>–<span class="math inline">\(0.7\ \mathrm K\)</span>。</li>
+<li><strong><span class="math inline">\(20\ \mathrm K\)</span> 要更大的环</strong>：<span class="math inline">\(\xi=31.8\)</span>–<span class="math inline">\(91.8\ \mathrm{nm}\)</span>，<span class="math inline">\(R&lt;\xi\)</span> 时公式失效；<span class="math inline">\(R=100\)</span>–<span class="math inline">\(300\ \mathrm{nm}\)</span> 给 <span class="math inline">\(0.2\)</span>–<span class="math inline">\(17\ \mathrm K\)</span>。</li>
+<li><strong>骨架尺寸</strong>（金刚石骨架，<span class="math inline">\(R_{\rm eff}=0.4135a\)</span>）：<span class="math inline">\(50\ \mathrm K\)</span> 用 <span class="math inline">\(a=60\)</span>–<span class="math inline">\(180\ \mathrm{nm}\)</span>；<span class="math inline">\(20\ \mathrm K\)</span> 用 <span class="math inline">\(a=150\)</span>–<span class="math inline">\(440\ \mathrm{nm}\)</span>。</li>
+</ol>
+<hr />
+<h2 id="实验纳米多孔金属碳涂层">§4 实验：纳米多孔金属＋碳涂层</h2>
+<p><strong>几何</strong>：纳米多孔 Ag（去合金 Ag–Al 或 Ag–Zn，孔径 <span class="math inline">\(20\)</span>–<span class="math inline">\(40\ \mathrm{nm}\)</span>、孔隙率 <span class="math inline">\(0.4\)</span>–<span class="math inline">\(0.6\)</span>）＋ <span class="math inline">\(4\ \mathrm{nm}\)</span> 碳涂层（<span class="math inline">\(16\)</span> 层，PLD／PECVD／磁控，低温）。孔壁的曲率半径 <span class="math inline">\(R=10\)</span>–<span class="math inline">\(20\ \mathrm{nm}\)</span>，落在 §2 的 <span class="math inline">\(100\ \mathrm{meV}\)</span> 端；若用 <span class="math inline">\(40\)</span>–<span class="math inline">\(80\ \mathrm{nm}\)</span> 孔，<span class="math inline">\(R=20\)</span>–<span class="math inline">\(40\ \mathrm{nm}\)</span>，曲率修正降到 <span class="math inline">\(20\)</span>–<span class="math inline">\(50\ \mathrm{meV}\)</span>。</p>
+<p id="crit-4-1"><strong>判据 4.1（第一关）.</strong> 五条同时成立：</p>
+<ol type="1">
+<li><strong><span class="math inline">\(T_c\ge20\ \mathrm{K}\)</span></strong>，<span class="math inline">\(R(T)\)</span> 在孔壁网络里各向同性（多孔金属无外延，天然各向同性）；</li>
+<li><strong><span class="math inline">\(T_c(t)\)</span> 随碳涂层厚度先升后饱和</strong>：升段是 <span class="math inline">\(M_{\rm eff}\propto N\)</span>（<span class="math inline">\(t&lt;4\ \mathrm{nm}\)</span>），饱和段是 <span class="math inline">\(f=1\)</span> 与无序（<span class="math inline">\(t\gtrsim4\ \mathrm{nm}\)</span>）；</li>
+<li><strong>界面模 Raman 在 <span class="math inline">\(1300\)</span>–<span class="math inline">\(1700\ \mathrm{K}\)</span></strong>（<span class="math inline">\(900\)</span>–<span class="math inline">\(1200\ \mathrm{cm^{-1}}\)</span>），体相碳里没有；</li>
+<li><strong><span class="math inline">\(^{13}\mathrm C\)</span> 替换移动 <span class="math inline">\(T_c\)</span></strong>；</li>
+<li><strong>Little–Parks 周期族</strong>与孔壁网络的环面积分布一致（<span class="math inline">\(50\ \mathrm K\)</span> 用 <span class="math inline">\(a=60\)</span>–<span class="math inline">\(180\ \mathrm{nm}\)</span>）。</li>
+</ol>
+<p><strong>读法（三条）</strong>：</p>
+<ol type="1">
+<li><strong><span class="math inline">\(T_c(t)\)</span> 的”先升后饱和”是本篇的新判据</strong>：Zd029 判据 6.1 只有”随厚度减小而升”；本篇补上 <span class="math inline">\(M_{\rm eff}\propto N\)</span> 的升段——薄到 <span class="math inline">\(N&lt;12\)</span> 时 <span class="math inline">\(T_c\)</span> 掉下来，这是与”界面增强”相反的方向，能把 <span class="math inline">\(M_{\rm eff}\)</span> 机制与”界面层数”分开。</li>
+<li><strong>孔壁曲率是双刃</strong>：小孔提高界面密度，但 <span class="math inline">\(R\le20\ \mathrm{nm}\)</span> 的应变修正进 <span class="math inline">\(100\ \mathrm{meV}\)</span>；<span class="math inline">\(20\)</span>–<span class="math inline">\(40\ \mathrm{nm}\)</span> 的孔是折中。</li>
+<li><strong>信号走输运</strong>：多孔金属的比表面大、孔壁连通，四端 <span class="math inline">\(R(T)\)</span> 与 <span class="math inline">\(I_c\)</span> 干净；磁化信号被金属骨架稀释。</li>
+</ol>
+<p><strong>与 Zd051 的关系</strong>：Zd051 的三维网络给几何与拓扑（<span class="math inline">\(f\)</span>、<span class="math inline">\(\beta_1\)</span>、<span class="math inline">\(\Delta B\)</span>），本篇给第一关的模数、曲率、振幅与涂层厚度。两篇的窗口取交集：<span class="math inline">\(50\ \mathrm K\)</span> 时 <span class="math inline">\(a=60\)</span>–<span class="math inline">\(180\ \mathrm{nm}\)</span>、<span class="math inline">\(t=4\ \mathrm{nm}\)</span>、<span class="math inline">\(N=16\)</span>、<span class="math inline">\(M_{\rm eff}\approx8\)</span>。</p>
+<hr />
+<h2 id="判定">§5 判定</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">问题</th>
+<th style="text-align: left;">本库的答案</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(M_{\rm eff}\)</span> 由什么定？</td>
+<td style="text-align: left;">界面键刚度与无序；理想链给 <span class="math inline">\(N\)</span>，<span class="math inline">\(5\%\)</span> 无序给 <span class="math inline">\(\approx0.5N\)</span></td>
+<td style="text-align: left;">模型（C）＋数值</td>
+</tr>
+<tr>
+<td style="text-align: left;">第一关要多少层？</td>
+<td style="text-align: left;"><span class="math inline">\(N\approx16\)</span>（<span class="math inline">\(4\ \mathrm{nm}\)</span>）、无序 <span class="math inline">\(\le5\%\)</span>、<span class="math inline">\(k_I/k_{\rm bulk}\le1.2\)</span></td>
+<td style="text-align: left;">判定</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\omega_I\)</span> 与 <span class="math inline">\(M_{\rm eff}\)</span> 能同时满足吗？</td>
+<td style="text-align: left;">窗口 <span class="math inline">\(k_I/k_{\rm bulk}\in[0.43,1.1]\)</span>；按有效键刚度标定，C–Ag 的 <span class="math inline">\(1.8\)</span> 在窗口外</td>
+<td style="text-align: left;">判定（模型）</td>
+</tr>
+<tr>
+<td style="text-align: left;">曲率让成相更重吗？</td>
+<td style="text-align: left;"><span class="math inline">\(R=50\)</span>–<span class="math inline">\(100\ \mathrm{nm}\)</span> 时 <span class="math inline">\(5\)</span>–<span class="math inline">\(18\ \mathrm{meV}\)</span>，几个百分点；<span class="math inline">\(R\le20\ \mathrm{nm}\)</span> 时 <span class="math inline">\(\sim100\ \mathrm{meV}\)</span></td>
+<td style="text-align: left;">数（C）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Little–Parks 振幅够吗？</td>
+<td style="text-align: left;"><span class="math inline">\(50\ \mathrm K\)</span>、<span class="math inline">\(R=100\ \mathrm{nm}\)</span> 给 <span class="math inline">\(0.8\)</span>–<span class="math inline">\(6.7\ \mathrm K\)</span>；<span class="math inline">\(R=300\ \mathrm{nm}\)</span> 只 <span class="math inline">\(0.1\)</span>–<span class="math inline">\(0.7\ \mathrm K\)</span></td>
+<td style="text-align: left;">数（GL）</td>
+</tr>
+<tr>
+<td style="text-align: left;">第一关的实验几何？</td>
+<td style="text-align: left;">纳米多孔 Ag（<span class="math inline">\(20\)</span>–<span class="math inline">\(40\ \mathrm{nm}\)</span> 孔）＋ <span class="math inline">\(4\ \mathrm{nm}\)</span> 碳涂层；五条指纹</td>
+<td style="text-align: left;">设计</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 四件账里，最紧的是 <span class="math inline">\(M_{\rm eff}\)</span> 的窗口：它要求界面键<strong>软到与涂层键可比</strong>，而高 <span class="math inline">\(\omega_I\)</span> 要求它<strong>硬</strong>。这个张力是界面路线的真正瓶颈，比几何窗口紧。可行的折中是<strong>轻金属＋比 C–Ag 更软的界面键</strong>（轻质量把 <span class="math inline">\(\omega_I\)</span> 抬回窗口），配 <span class="math inline">\(4\ \mathrm{nm}\)</span> 有序碳涂层。</p>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<ol type="1">
+<li><strong>链模型是一维、简谐、单分支</strong>：真实涂层有三支声子、界面重构、非谐；<span class="math inline">\(M_{\rm eff}=N\)</span> 与 <span class="math inline">\(1.2\)</span> 倍处的陡降都是模型结论，量级可信、系数不可信。</li>
+<li><strong><span class="math inline">\(k_{\rm bulk}=305\ \mathrm{N/m}\)</span> 是有效键刚度</strong>：由 <span class="math inline">\(\omega_{\rm C\text{-}C}=1336\ \mathrm{K}\)</span>、<span class="math inline">\(\mu=6\)</span> amu 反推，不是第一性键刚度；窗口的边界随它移动。</li>
+<li><strong><span class="math inline">\(T_c\)</span> 用 Ag/GO 标定</strong>：<span class="math inline">\(\lambda=0.0600M_{\rm eff}\)</span> 与 Zd029 §4.3 的表；换金属（W／Ta）时 <span class="math inline">\(\lambda_1\)</span>、<span class="math inline">\(\omega_I\)</span>、<span class="math inline">\(\mu^*\)</span> 都变，<span class="math inline">\(T_c\)</span> 要重算。</li>
+<li><strong>曲率修正是 C</strong>：<span class="math inline">\(\gamma\)</span>、<span class="math inline">\(\Omega\)</span>、<span class="math inline">\(\delta\)</span>、<span class="math inline">\(E\)</span> 都是量级值；<span class="math inline">\(R\le20\ \mathrm{nm}\)</span> 的 <span class="math inline">\(100\ \mathrm{meV}\)</span> 要按具体界面重算。</li>
+<li><strong>LP 振幅是 GL 估计</strong>：系数是 <span class="math inline">\(O(1)\)</span>；无序、有限线宽、回路电感会进一步压低，精确值要解 Usadel／TDGL。</li>
+<li><strong>“第一关”是必要条件的合取</strong>：五条全过才算；单独一条正信号可以来自接触、碳化物或其它机制。</li>
+</ol>
+<hr />
+<h2 id="复跑">复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zd052_four_accounts.py</span></code></pre></div>
+<p><strong>核对数</strong>：<span class="math inline">\(M_{\rm eff}(N=12,k_I=1)=12.00\)</span>；<span class="math inline">\(k_I=1.2\)</span> 给 <span class="math inline">\(5.43\)</span>；<span class="math inline">\(5\%\)</span> 无序、<span class="math inline">\(N=16\)</span> 给 <span class="math inline">\(8.19\)</span>；曲率 <span class="math inline">\(R=50\ \mathrm{nm}\)</span>、<span class="math inline">\(t=5\ \mathrm{nm}\)</span> 给 <span class="math inline">\(18.1\ \mathrm{meV}\)</span>；LP <span class="math inline">\(50\ \mathrm K\)</span>、<span class="math inline">\(R=100\ \mathrm{nm}\)</span> 给 <span class="math inline">\(0.8\)</span>–<span class="math inline">\(6.7\ \mathrm K\)</span>。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">模型 1.1</td>
+<td style="text-align: left;">界面链与 <span class="math inline">\(M_{\rm eff}\)</span></td>
+<td style="text-align: left;">模型</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">§1 表</td>
+<td style="text-align: left;"><span class="math inline">\(M_{\rm eff}\)</span> 的 <span class="math inline">\(k_I\)</span>／无序／<span class="math inline">\(N\)</span> 扫描</td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 1.1</td>
+<td style="text-align: left;">无序压低 <span class="math inline">\(M_{\rm eff}\)</span></td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">§1 设计表</td>
+<td style="text-align: left;"><span class="math inline">\(N\)</span>／<span class="math inline">\(t\)</span>／<span class="math inline">\(M_{\rm eff}\)</span>／<span class="math inline">\(T_c\)</span></td>
+<td style="text-align: left;">数值＋Zd029</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">判据 2.1</td>
+<td style="text-align: left;">三种曲率修正</td>
+<td style="text-align: left;">判据（C）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.1</td>
+<td style="text-align: left;">LP 振幅</td>
+<td style="text-align: left;">定理（GL）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3 表</td>
+<td style="text-align: left;"><span class="math inline">\(\Delta T_c\)</span> 与骨架尺寸</td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">判据 4.1</td>
+<td style="text-align: left;">第一关五条</td>
+<td style="text-align: left;">判据</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">判定表</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§1–§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">边界六条</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zd052,
+  title  = {第一关的四件账：$M_{\rm eff}$、曲率、Little–Parks 振幅与实验窗口},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zd052},
+  url    = {https://sdoygb.github.io/Zero/Zd052/}
+}</pre></div><div class="nav"><a href="../Zd051/">← Zd051</a><a href="../Zs001/">Zs001 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

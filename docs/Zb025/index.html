@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb025 · 开放系统：完全正、Kraus 表示与 Lindblad 生成元的保迹性</title>
+<meta name="description" content="开放系统：完全正、Kraus 表示与 Lindblad 生成元的保迹性">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb025 · 开放系统：完全正、Kraus 表示与 Lindblad 生成元的保迹性</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb019（演化与 KMS）、Zb021（退相干与效应）、Zb023（门与耦合）</td></tr><tr><th>登记日期</th><td>2026-10-30</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把开放系统的三条代数事实写清：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{Kraus}:\ \Phi(\rho)=\sum_kM_k\rho M_k^\ast\ \Longrightarrow\ \Phi\ \text{完全正};\\
+&amp;\textbf{保迹}:\ \operatorname{tr}\Phi(\rho)=\operatorname{tr}\rho\iff\textstyle\sum_kM_k^\ast M_k=I;\\
+&amp;\textbf{Lindblad}:\ \dot\rho=-i[H,\rho]+\sum_k\Bigl(A_k\rho A_k^\ast-\tfrac12\{A_k^\ast A_k,\rho\}\Bigr)\ \text{保迹}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>三条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>完全正（定理 1.2）</strong>：任何 Kraus 形式都给出完全正映射，且 Kraus 形式对”系统-环境耦合 + 部分迹”完全等价（Zb023 定理 2.2 的逆命题）。</li>
+<li><strong>保迹判据（定理 2.1）</strong>：<span class="math inline">\(\sum_kM_k^\ast M_k=I\)</span> ⟺ 保迹。</li>
+<li><strong>Lindblad 保迹（定理 3.2）</strong>：GKSL 生成元逐项保迹，故 <span class="math inline">\(\operatorname{tr}\rho(t)\)</span> 是常数。</li>
+</ol>
+<p><strong>一处记账</strong>：取 GKSL 形式（而不取任意保迹正映射）是<strong>结构选择（I）</strong>——它限制在”马尔可夫、时间齐次”的一支；由它推出的保迹性是定理。</p>
+<hr />
+<h2 id="kraus-表示与完全正">§1 Kraus 表示与完全正</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（完全正）.</strong> 线性映射 <span class="math inline">\(\Phi:\mathcal B(\mathcal H)\to\mathcal B(\mathcal H)\)</span> 称为<strong>完全正</strong>，若对任意辅助维数 <span class="math inline">\(d\)</span>，<span class="math inline">\(\Phi\otimes I_d\)</span> 都是正映射（把正算子映到正算子）。</p>
+</blockquote>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（Kraus ⟹ 完全正）.</strong> 若 <span class="math inline">\(\Phi(\rho)=\sum_kM_k\rho M_k^\ast\)</span>，则 <span class="math inline">\(\Phi\)</span> 完全正。</p>
+</blockquote>
+<p><em>证明.</em> 对任意 <span class="math inline">\(d\)</span> 与任意 <span class="math inline">\(\rho&#39;\ge0\)</span>（在 <span class="math inline">\(\mathcal H\otimes\mathbb C^d\)</span> 上），</p>
+<p><span class="math display">\[
+(\Phi\otimes I_d)(\rho&#39;)=\sum_k(M_k\otimes I_d)\,\rho&#39;\,(M_k\otimes I_d)^\ast .
+\]</span></p>
+<p>每一项都是 <span class="math inline">\(BXX^\ast B^\ast\)</span> 型（半正定）：对任意 <span class="math inline">\(\lvert v\rangle\)</span>，<span class="math inline">\(\langle v\rvert (M\otimes I)\rho&#39;(M\otimes I)^\ast\lvert v\rangle=\langle (M\otimes I)^\ast v\rvert\rho&#39;\lvert(M\otimes I)^\ast v\rangle\ge0\)</span>。有限个半正算子之和半正。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-1-3"><strong>命题 1.3（等价性）.</strong> Kraus 形式与”耦合 + 部分迹”是同一类映射：每个 Kraus 形式都可由 Zb023 定理 2.2 的酉耦合实现，反之亦然。</p>
+</blockquote>
+<p><em>证明.</em> “Kraus ⟹ 耦合”见 Zb023 定理 2.2；“耦合 ⟹ Kraus”：对 <span class="math inline">\(U(\rho\otimes\lvert0\rangle\langle0\rvert)U^\ast\)</span> 取 <span class="math inline">\(\mathcal H_E\)</span> 的基 <span class="math inline">\(\{\lvert e_k\rangle\}\)</span>，得</p>
+<p><span class="math display">\[
+\operatorname{tr}_E(\cdots)=\sum_k(I\otimes\langle e_k\rvert)U(\rho\otimes\lvert0\rangle\langle0\rvert)U^\ast(I\otimes\lvert e_k\rangle)=\sum_kM_k\rho M_k^\ast,
+\]</span></p>
+<p>其中 <span class="math inline">\(M_k:=(I\otimes\langle e_k\rvert)U(I\otimes\lvert0\rangle)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="保迹判据">§2 保迹判据</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（保迹 ⟺ Kraus 完备）.</strong></p>
+</blockquote>
+<p><span class="math display">\[
+\operatorname{tr}\Phi(\rho)=\operatorname{tr}\rho\ \ \forall\rho\iff\sum_kM_k^\ast M_k=I .
+\tag{2.1}
+\]</span></p>
+<p><em>证明.</em> <strong>（⟸）</strong>：<span class="math inline">\(\operatorname{tr}\bigl(\sum_kM_k\rho M_k^\ast\bigr)=\sum_k\operatorname{tr}(M_k\rho M_k^\ast)=\sum_k\operatorname{tr}(M_k^\ast M_k\rho)=\operatorname{tr}\bigl((\sum_kM_k^\ast M_k)\rho\bigr)=\operatorname{tr}\rho\)</span>。 <strong>（⟹）</strong>：取 <span class="math inline">\(\rho=\lvert v\rangle\langle v\rvert\)</span>，得 <span class="math inline">\(\langle v\rvert\sum_kM_k^\ast M_k\lvert v\rangle=\langle v\rvert v\rangle=1\)</span> 对一切 <span class="math inline">\(v\)</span>。故 <span class="math inline">\(S:=\sum_kM_k^\ast M_k\)</span> 满足 <span class="math inline">\(\langle v\rvert S\lvert v\rangle=\langle v\rvert v\rangle\)</span> 对一切 <span class="math inline">\(v\)</span>，即 <span class="math inline">\(S=I\)</span>（极化恒等式）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-2"><strong>命题 2.2（正但不完全正的例子）.</strong> 转置映射 <span class="math inline">\(T(\rho)=\rho^{\mathsf T}\)</span> 正、保迹，但<strong>不</strong>完全正。</p>
+</blockquote>
+<p><em>证明.</em> 正性：<span class="math inline">\(\rho\ge0\Rightarrow\rho^{\mathsf T}\ge0\)</span>（转置不改变本征值）；保迹：<span class="math inline">\(\operatorname{tr}\rho^{\mathsf T}=\operatorname{tr}\rho\)</span>。不完全正：<strong>在计算基下</strong>取 <span class="math inline">\(\lvert\Omega\rangle=\frac{1}{\sqrt2}(\lvert00\rangle+\lvert11\rangle)\)</span>，则 <span class="math inline">\((T\otimes I)(\lvert\Omega\rangle\langle\Omega\rvert)\)</span>——即对第一个子系统作部分转置——的本征值为 <span class="math inline">\((\tfrac12,\tfrac12,\tfrac12,-\tfrac12)\)</span>，有一个负本征值 <span class="math inline">\(-1/2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（自算）.</strong> 部分转置的本征值逐项为 <span class="math inline">\([-0.5,\ 0.5,\ 0.5,\ 0.5]\)</span>。（转置依赖基的选择；上式默认计算基。）</p>
+<p><strong>读法.</strong> 这条是”为什么要求完全正而不是正”的判据：正性说的是”对系统本身”，完全正说的是”对系统加任意辅助系统”。开放系统必须用后者——因为环境随时可能纠缠进来。</p>
+<hr />
+<h2 id="lindblad-生成元">§3 Lindblad 生成元</h2>
+<blockquote>
+<p id="def-3-1"><strong>定义 3.1（GKSL 形式）.</strong></p>
+</blockquote>
+<p><span class="math display">\[
+\dot\rho=\mathcal L(\rho):=-i[H,\rho]+\sum_k\Bigl(A_k\rho A_k^\ast-\tfrac12\{A_k^\ast A_k,\rho\}\Bigr),
+\tag{3.1}
+\]</span></p>
+<p>其中 <span class="math inline">\(H=H^\ast\)</span>，<span class="math inline">\(A_k\)</span> 任意，<span class="math inline">\(\{X,\rho\}:=X\rho+\rho X\)</span>。</p>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（保迹）.</strong> <span class="math inline">\(\operatorname{tr}\mathcal L(\rho)=0\)</span> 对一切 <span class="math inline">\(\rho\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 逐项：</p>
+<p><span class="math display">\[
+\operatorname{tr}(-i[H,\rho])=-i\bigl(\operatorname{tr}(H\rho)-\operatorname{tr}(\rho H)\bigr)=0 ;
+\]</span></p>
+<p><span class="math display">\[
+\operatorname{tr}\bigl(A\rho A^\ast\bigr)=\operatorname{tr}(A^\ast A\rho),\qquad
+\operatorname{tr}\bigl(\tfrac12\{A^\ast A,\rho\}\bigr)=\tfrac12\bigl(\operatorname{tr}(A^\ast A\rho)+\operatorname{tr}(\rho A^\ast A)\bigr)=\operatorname{tr}(A^\ast A\rho).
+\]</span></p>
+<p>两项相消。对 <span class="math inline">\(k\)</span> 求和仍为零。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-3-3"><strong>推论 3.3.</strong> <span class="math inline">\(\operatorname{tr}\rho(t)=\operatorname{tr}\rho(0)\)</span> 对一切 <span class="math inline">\(t\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 由定理 3.2，<span class="math inline">\(\frac{d}{dt}\operatorname{tr}\rho=\operatorname{tr}\mathcal L(\rho)=0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-4"><strong>命题 3.4（振幅阻尼的显式解）.</strong> 取 <span class="math inline">\(H=0\)</span>、单个 <span class="math inline">\(A=\sqrt\gamma\,\sigma_-\)</span>（<span class="math inline">\(\sigma_-=\lvert0\rangle\langle1\rvert\)</span>）。则</p>
+</blockquote>
+<p><span class="math display">\[
+\rho(t)=\sum_{k=0,1}M_k(t)\,\rho(0)\,M_k(t)^\ast,\qquad
+M_0=\begin{pmatrix}1&amp;0\\0&amp;\sqrt{1-p}\end{pmatrix},\quad
+M_1=\begin{pmatrix}0&amp;\sqrt p\\0&amp;0\end{pmatrix},
+\tag{3.2}
+\]</span></p>
+<p>其中 <span class="math inline">\(p=1-e^{-\gamma t}\)</span>，且 <span class="math inline">\(\sum_kM_k^\ast M_k=I\)</span>。</p>
+<p><em>证明.</em> 直接计算 <span class="math inline">\(M_0^\ast M_0+M_1^\ast M_1=\operatorname{diag}(1,1-p)+\operatorname{diag}(0,p)=I\)</span>。把它对 <span class="math inline">\(t\)</span> 求导并与 (3.1)（<span class="math inline">\(A=\sqrt\gamma\sigma_-\)</span>）比较，两项逐项相同：<span class="math inline">\(\dot p=\gamma(1-p)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 振幅阻尼是 GKSL 形式的一个<strong>可显式求解</strong>的例子；它的 Kraus 完备性（<span class="math inline">\(\sum M^\ast M=I\)</span>）同时验证了定理 2.1 与定理 3.2。</p>
+<hr />
+<h2 id="记账">§4 记账</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">取 GKSL 形式</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">限制在马尔可夫、时间齐次的一支</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(H\)</span>、<span class="math inline">\(A_k\)</span></td>
+<td style="text-align: left;">由耦合给定</td>
+<td style="text-align: left;">来自 Zb023 的耦合模型</td>
+</tr>
+<tr>
+<td style="text-align: left;">保迹、完全正（Kraus）</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">定理 1.2、2.1、3.2</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="量纲">§5 量纲</h2>
+<ul>
+<li><span class="math inline">\(\rho\)</span> 无量纲；<span class="math inline">\(H\)</span>：每步；<span class="math inline">\(A_k\)</span>：每步<span class="math inline">\(^{1/2}\)</span>（使 <span class="math inline">\(A^\ast A\)</span> 与 <span class="math inline">\(H\)</span> 同量纲）。</li>
+<li>本篇不引入有量纲常数。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.2</td>
+<td style="text-align: left;">Kraus ⟹ 完全正</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 1.3</td>
+<td style="text-align: left;">Kraus 与”耦合＋部分迹”等价</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">保迹 ⟺ Kraus 完备</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.2</td>
+<td style="text-align: left;">转置：正但不完全正</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.2／推论 3.3</td>
+<td style="text-align: left;">GKSL 保迹</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.4</td>
+<td style="text-align: left;">振幅阻尼显式解</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb025,
+  title  = {开放系统：完全正、Kraus 表示与 Lindblad 生成元的保迹性},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb025},
+  url    = {https://sdoygb.github.io/Zero/Zb025/}
+}</pre></div><div class="nav"><a href="../Zb024/">← Zb024</a><a href="../Zb026/">Zb026 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

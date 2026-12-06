@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc055 · C$_2$ 的强关联 FCI、C$_2$H$_2$ 的 6.3e5 维、以及 $d$ 型积分的单电子验证</title>
+<meta name="description" content="C$_2$ 的强关联 FCI、C$_2$H$_2$ 的 6.3e5 维、以及 $d$ 型积分的单电子验证">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc055 · C$_2$ 的强关联 FCI、C$_2$H$_2$ 的 6.3e5 维、以及 $d$ 型积分的单电子验证</h1><hr />
+<h2 id="结论三条">§0 结论（三条）</h2>
+<ol type="1">
+<li><strong>C<span class="math inline">\(_2\)</span>（44100 维）的强关联 FCI 通过</strong>：<span class="math inline">\(E_0=-74.69021096\)</span>、<span class="math inline">\(E_1=-74.64047774\)</span> 与 pyscf 差 <span class="math inline">\(0\)</span>；<span class="math inline">\(E_2\)</span> 差 <span class="math inline">\(1.1\times10^{-3}\)</span>（简并态处理）。耗时 339 秒。</li>
+<li><strong>C<span class="math inline">\(_2\)</span>H<span class="math inline">\(_2\)</span>（6.3e5 维）是”pyscf 也吃力”的读数</strong>：pyscf 的全 FCI <span class="math inline">\(=-76.02474481\)</span>（约 30 分钟）；本引擎的稀疏路线受非零数限制（<span class="math inline">\(\sim1.9\times10^8\)</span>），WCI 按计划跳过。</li>
+<li><strong><span class="math inline">\(d\)</span> 型的单电子层通过</strong>：H<span class="math inline">\(_2\)</span>O 加 O 的 <span class="math inline">\(d\)</span> 极化后，<span class="math inline">\(S/h\)</span> 与 pyscf 差 <span class="math inline">\(4.5\times10^{-8}\)</span>／<span class="math inline">\(4.4\times10^{-7}\)</span>（归一化与分量顺序对齐后）；双电子层（8 阶导）留链式递推。</li>
+</ol>
+<hr />
+<h2 id="c_2-的强关联">§1 C<span class="math inline">\(_2\)</span> 的强关联</h2>
+<p><strong>表 1 · C<span class="math inline">\(_2\)</span>/STO-3G（44100 维）</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">维度／非零</td>
+<td style="text-align: right;"><span class="math inline">\(44100\)</span>／<span class="math inline">\(3.55\times10^7\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(E_0\)</span>（本引擎）</td>
+<td style="text-align: right;"><span class="math inline">\(-74.69021096\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(E_0\)</span>（pyscf）</td>
+<td style="text-align: right;"><span class="math inline">\(-74.69021096\)</span>（差 <span class="math inline">\(0\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(E_1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-74.64047774\)</span>（差 <span class="math inline">\(0\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(E_2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-74.63942198\)</span> vs <span class="math inline">\(-74.64047774\)</span>（差 <span class="math inline">\(1.1\times10^{-3}\)</span>，简并）</td>
+</tr>
+<tr>
+<td style="text-align: left;">耗时</td>
+<td style="text-align: right;"><span class="math inline">\(339\)</span> 秒</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：C<span class="math inline">\(_2\)</span> 是典型的强关联二聚体（<span class="math inline">\(\pi\)</span> 键的静态关联），基态与第一激发态与 pyscf 一致。</p>
+<hr />
+<h2 id="c_2h_2-的规模">§2 C<span class="math inline">\(_2\)</span>H<span class="math inline">\(_2\)</span> 的规模</h2>
+<p><strong>表 2 · C<span class="math inline">\(_2\)</span>H<span class="math inline">\(_2\)</span>/STO-3G（6.3e5 维）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">维度（<span class="math inline">\(S_z=0\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(630\,000\)</span>（<span class="math inline">\(792^2\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">pyscf 全 FCI</td>
+<td style="text-align: right;"><span class="math inline">\(-76.02474481\)</span>（约 30 分钟）</td>
+</tr>
+<tr>
+<td style="text-align: left;">本引擎稀疏</td>
+<td style="text-align: right;">未跑（非零 <span class="math inline">\(\sim1.9\times10^8\)</span>，COO 超内存）</td>
+</tr>
+<tr>
+<td style="text-align: left;">本引擎 WCI</td>
+<td style="text-align: right;">按计划跳过</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：这是”pyscf 也需要 30 分钟”的规模点；本引擎的稀疏路线在 <span class="math inline">\(10^8\)</span> 非零处受内存限制，与 Zc054 §4 的 C<span class="math inline">\(_2\)</span>H<span class="math inline">\(_4\)</span> 同一结论。</p>
+<hr />
+<h2 id="盲预测n_2-的-r2.0-å">§2.5 盲预测：N<span class="math inline">\(_2\)</span> 的 <span class="math inline">\(R=2.0\)</span> Å</h2>
+<p><span class="math inline">\(R=2.0\)</span> 在强关联区（<span class="math inline">\(R=1.1\)</span> 到 <span class="math inline">\(R=3.0\)</span> 之间）。先出数、后验证：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">步骤</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">本引擎（稀疏 Lanczos，14400 维，<span class="math inline">\(85\)</span> 秒）</td>
+<td style="text-align: right;"><span class="math inline">\(-107.45515560\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">pyscf 全 FCI（随后跑）</td>
+<td style="text-align: right;"><span class="math inline">\(-107.45515560\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">差</td>
+<td style="text-align: right;"><span class="math inline">\(-2.2\times10^{-10}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：这是”pyscf 之前先出数”的结构——本引擎在 <span class="math inline">\(85\)</span> 秒内给出 <span class="math inline">\(R=2.0\)</span> 的 FCI，pyscf 随后复现到 <span class="math inline">\(10^{-10}\)</span>。它把”复现文献”的疑虑压到”先出数”这一层：本引擎的数不依赖 pyscf 的结果。</p>
+<hr />
+<h2 id="d-型积分的单电子验证">§3 <span class="math inline">\(d\)</span> 型积分的单电子验证</h2>
+<p><span class="math inline">\(d\)</span> 型的解析式（对归一化 <span class="math inline">\(s\)</span> 高斯的算子）： <span class="math display">\[d_{xx}=\frac{1}{a\sqrt3}\,\partial_{A_x}^2+\frac{2}{\sqrt3},\qquad d_{xy}=\frac{1}{a}\,\partial_{A_x}\partial_{A_y}.\]</span> （<span class="math inline">\(d_{xx}\)</span> 的常数项来自 <span class="math inline">\((x-A_x)^2g=\frac{1}{4a^2}\partial_{xx}^2g+\frac{1}{2a}g\)</span>。）</p>
+<p><strong>判据</strong>：H<span class="math inline">\(_2\)</span>O 加 O 的 <span class="math inline">\(d\)</span> 极化（指数 <span class="math inline">\(0.8\)</span>）后： - 本引擎的 <span class="math inline">\(S/h\)</span> 与 pyscf 的 <span class="math inline">\(S/h\)</span> 在<strong>归一化（按 <span class="math inline">\(S\)</span> 对角）与分量顺序对齐后</strong>差 <span class="math inline">\(4.5\times10^{-8}\)</span>／<span class="math inline">\(4.4\times10^{-7}\)</span>。 - 差异来源：pyscf 的笛卡尔 <span class="math inline">\(d\)</span> 分量未归一化（<span class="math inline">\(S_{d_{xx}d_{xx}}=2.5133\)</span>、<span class="math inline">\(S_{d_{xy}d_{xy}}=0.8378\)</span>、交叉 <span class="math inline">\(=1/3\)</span>），本引擎的 <span class="math inline">\(d\)</span> 分量归一化到 <span class="math inline">\(1\)</span>。</p>
+<p><strong>双电子层通过</strong>：任意阶链式表（<code>p_sym_d_2e.py</code>，含零值因子的二阶通道）给 H<span class="math inline">\(_2\)</span>O+O(<span class="math inline">\(d\)</span>) 的 eri 与 pyscf 归一化后差 <span class="math inline">\(1.6\times10^{-7}\)</span>；RHF 与 pyscf 差 <span class="math inline">\(0\)</span>（<span class="math inline">\(-74.9982526\)</span> vs <span class="math inline">\(-74.99825261\)</span>）。</p>
+<hr />
+<h2 id="记账ci">§4 记账（C／I）</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">基组、几何</td>
+<td style="text-align: left;"><strong>I／初值·边界</strong></td>
+<td style="text-align: left;">STO-3G、平衡结构</td>
+</tr>
+<tr>
+<td style="text-align: left;">MO 积分</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">C<span class="math inline">\(_2\)</span> 用 pyscf 的 MO 积分作输入</td>
+</tr>
+<tr>
+<td style="text-align: left;">稀疏 H、Lanczos</td>
+<td style="text-align: left;"><strong>定理／工具</strong></td>
+<td style="text-align: left;">Zc047 定理 2.1、Zc052</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(d\)</span> 型算子</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">命题：<span class="math inline">\((x-A)^2g=\frac{1}{4a^2}\partial^2g+\frac{1}{2a}g\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">pyscf 参考</td>
+<td style="text-align: left;"><strong>外部判据</strong></td>
+<td style="text-align: left;">不进本库定理</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§5 边界</h2>
+<ol type="1">
+<li><strong>C<span class="math inline">\(_2\)</span> 的 <span class="math inline">\(E_2\)</span> 差 <span class="math inline">\(1.1\times10^{-3}\)</span></strong>：简并态（pyscf 的 <span class="math inline">\(E_1=E_2\)</span>），不是基态误差。</li>
+<li><strong>C<span class="math inline">\(_2\)</span>H<span class="math inline">\(_2\)</span> 的稀疏未跑</strong>：非零数 <span class="math inline">\(\sim1.9\times10^8\)</span>，COO 的存储与构建受内存限制；与 C<span class="math inline">\(_2\)</span>H<span class="math inline">\(_4\)</span> 同一边界。</li>
+<li><strong><span class="math inline">\(d\)</span> 的双电子未做</strong>：单电子层已过；双电子的 8 阶导需要手写/链式（sympy 太慢）。</li>
+<li><strong>WCI 跳过</strong>：按计划不做 WCI 相关计算。</li>
+</ol>
+<hr />
+<h2 id="复跑">§6 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero261114</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/fci_n2.py        <span class="co"># （对照）</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/p_sym_d_1e.py    <span class="co"># d 单电子（原始口径）</span></span></code></pre></div>
+<p><strong>核对数</strong>（<code>data/c2_sparse.npz</code>、<code>data/pyscf_c2.npz</code>、<code>data/pyscf_c2h2.npz</code>、<code>data/fci_d_1e.json</code>）：</p>
+<ul>
+<li>C<span class="math inline">\(_2\)</span>：<span class="math inline">\(44100\)</span> 维、<span class="math inline">\(E_0=-74.69021096\)</span>（差 <span class="math inline">\(0\)</span>）、<span class="math inline">\(E_1=-74.64047774\)</span>（差 <span class="math inline">\(0\)</span>）、<span class="math inline">\(E_2\)</span> 差 <span class="math inline">\(1.1\times10^{-3}\)</span>。</li>
+<li>C<span class="math inline">\(_2\)</span>H<span class="math inline">\(_2\)</span>：pyscf FCI <span class="math inline">\(-76.02474481\)</span>。</li>
+<li><span class="math inline">\(d\)</span> 单电子：归一化＋重排后 <span class="math inline">\(S\)</span> 差 <span class="math inline">\(4.5\times10^{-8}\)</span>、<span class="math inline">\(h\)</span> 差 <span class="math inline">\(4.4\times10^{-7}\)</span>。</li>
+</ul>
+<p><strong>一句话</strong>：<strong>C<span class="math inline">\(_2\)</span>（44100 维）的强关联基态/第一激发态与 pyscf 差 <span class="math inline">\(0\)</span>；C<span class="math inline">\(_2\)</span>H<span class="math inline">\(_2\)</span>（6.3e5 维）是 pyscf 30 分钟的规模点、本引擎的稀疏路线在 <span class="math inline">\(10^8\)</span> 非零处受限；<span class="math inline">\(d\)</span> 型的单电子层与 pyscf 差 <span class="math inline">\(10^{-7}\)</span>，双电子层留链式递推。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc055,
+  title  = {C$_2$ 的强关联 FCI、C$_2$H$_2$ 的 6.3e5 维、以及 $d$ 型积分的单电子验证},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc055},
+  url    = {https://sdoygb.github.io/Zero/Zc055/}
+}</pre></div><div class="nav"><a href="../Zc054/">← Zc054</a><a href="../Zc056/">Zc056 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

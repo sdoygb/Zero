@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb134 · 粒子–空穴共扼：半满 Hubbard 的 FCI 分块、负 U 对偶与 Tc 填充对称</title>
+<meta name="description" content="粒子–空穴共扼：半满 Hubbard 的 FCI 分块、负 U 对偶与 Tc 填充对称">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb134 · 粒子–空穴共扼：半满 Hubbard 的 FCI 分块、负 U 对偶与 Tc 填充对称</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zc047（FCI 组态图与 Slater–Condon）、Zc048（FCI 自旋/宇称分块）、Zc052（稀疏 Lanczos）、Zc049（FCI 指数墙）、Zb037（BCS 能隙）、Zb063（有限谱 BCS）、Zb075（BdG 粒子–空穴）、Zc035（舞台谱到 Tc）</td></tr><tr><th>关联脚本</th><td><details><summary>2 项</summary><div>`ZeroGPU/src/zb134_ph_fci.py`、`ZeroGPU/src/zb134_ph_tc.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>2 项</summary><div>`ZeroGPU/results/zb134_ph_fci.json`、`ZeroGPU/results/zb134_ph_tc.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-05</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>FCI 与超导理论共享一个此前没有写进库的共扼：<strong>粒子–空穴</strong>。本篇把它落成三条可跑的定理，并给出两处实际收益。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{半满自共扼}:\quad [H(U),P]=0,\qquad \dim P_\pm=\tfrac12\dim;\\
+&amp;\textbf{负 U 对偶}:\quad \operatorname{spec}H(-U)=\operatorname{spec}H(U)+\tfrac{U L}{2};\\
+&amp;\textbf{配对}\leftrightarrow\textbf{自旋}:\quad
+\langle\eta_i^\dagger\eta_j\rangle_{-U}=\langle S_i^+S_j^-\rangle_{+U},\quad
+\langle S_i^+S_j^-\rangle_{-U}=\langle\eta_i^\dagger\eta_j\rangle_{+U};\\
+&amp;\textbf{Tc 填充}:\quad T_c(n)=T_c(1-n)\quad(\text{粒子–空穴对称的舞台}).
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>三条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>半满 Hubbard 的 FCI 分块（定理 2.1）</strong>：在二分格点上，半满 Hubbard 在任意 <span class="math inline">\(U\)</span>（排斥或吸引）下都有粒子–空穴对合 <span class="math inline">\(P\)</span>；FCI 矩阵按 <span class="math inline">\(P=\pm1\)</span> 分成两个等维块。L=4/6、U=±4 的实测：<span class="math inline">\([H,P]\)</span> 的最大元 <span class="math inline">\(0\)</span>，块维数 <span class="math inline">\(18/18\)</span>、<span class="math inline">\(200/200\)</span>，基态 <span class="math inline">\(P\)</span> 宇称 <span class="math inline">\(\pm1\)</span>。</li>
+<li><strong>负 U 对偶（定理 3.1）</strong>：把 <span class="math inline">\(U\)</span> 换成 <span class="math inline">\(-U\)</span>，谱整体平移 <span class="math inline">\(U L/2\)</span>；<strong>配对</strong>关联与<strong>自旋</strong>关联互换。L=4 的读数：<span class="math inline">\(U=+4\)</span> 的配对 <span class="math inline">\(-0.169793\)</span>、自旋 <span class="math inline">\(-0.830207\)</span>；<span class="math inline">\(U=-4\)</span> 的配对 <span class="math inline">\(-0.830207\)</span>、自旋 <span class="math inline">\(-0.169793\)</span>。L=6 同样互换。谱平移的最大偏差 <span class="math inline">\(8.2\times10^{-15}\)</span>（L=4）、<span class="math inline">\(7.1\times10^{-14}\)</span>（L=6）。</li>
+<li><strong>Tc 的填充对称（定理 4.1）</strong>：对粒子–空穴对称的舞台（1D 链、3D 立方格），BCS 的 <span class="math inline">\(T_c\)</span> 满足 <span class="math inline">\(T_c(n)=T_c(1-n)\)</span>；<span class="math inline">\(\mu(n)=-\mu(1-n)\)</span>。3D 立方格在<strong>半满</strong>取极大（<span class="math inline">\(0.094834\)</span>），1D 链在<strong>带边对</strong>取极大（<span class="math inline">\(0.291604\)</span>，半满 <span class="math inline">\(0.122986\)</span>）——固定点都是半满，van Hove 的位置决定极大的位置。</li>
+</ol>
+<p><strong>两处实际收益</strong>：</p>
+<ul>
+<li><strong>负 U（超导）Hubbard 的 FCI</strong>：吸引 Hubbard 的谱就是排斥 Hubbard 的谱平移 <span class="math inline">\(U L/2\)</span>，配对关联就是自旋关联；同一套 FCI 矩阵、同一个 Lanczos，加一个 <span class="math inline">\(P\)</span> 块，块维数减半，就能把<strong>超导侧</strong>的配对与谱一起读出来。</li>
+<li><strong>Tc 的填充扫描减半</strong>：<span class="math inline">\(T_c(n)=T_c(1-n)\)</span> 把填充参数空间砍一半；半满是对称固定点，3D 的 van Hove 峰也在固定点。</li>
+</ul>
+<p><strong>边界</strong>：精确的 <span class="math inline">\(P\)</span> 属于<strong>半满二分 Hubbard</strong>；一般分子的单体 <span class="math inline">\(h\)</span> 破坏它，分子的“空穴表示”只给对偶核对，不给维数收益；本篇的实际对象是<strong>负 U Hubbard</strong>与<strong>粒子–空穴对称舞台的 Tc</strong>，不是任意分子。</p>
+<hr />
+<h2 id="粒子空穴共扼">§1 粒子–空穴共扼</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（FCI 的粒子–空穴变换）.</strong> 取 <span class="math inline">\(M\)</span> 个自旋轨道、<span class="math inline">\(N\)</span> 个电子。二分格点上定义 <span class="math display">\[
+P\,c_{i\sigma}P^{-1}=(-1)^i c_{i\sigma}^\dagger,\qquad
+P\,c_{i\sigma}^\dagger P^{-1}=(-1)^i c_{i\sigma}.
+\tag{1.1}
+\]</span> <span class="math inline">\(P\)</span> 是幺正对合（在 <span class="math inline">\(N=M/2\)</span> 的半满扇区上 <span class="math inline">\(P^2=1\)</span>）。它把 <span class="math inline">\(N\)</span> 电子行列式送到 <span class="math inline">\(M-N\)</span> 电子行列式；在半满 <span class="math inline">\(N=M/2\)</span> 时把该扇区送到自身。</p>
+</blockquote>
+<p><strong>行列式上的作用.</strong> <span class="math inline">\(P|D\rangle=\pm|\bar D\rangle\)</span>，<span class="math inline">\(\bar D\)</span> 是补集；符号来自费米子排序。FCI 矩阵在 <span class="math inline">\(P\)</span> 下变换为 <span class="math display">\[
+P\,H(h,v)\,P^{-1}=\tilde H(\tilde h,\tilde v),
+\tag{1.2}
+\]</span> 其中单体与两体积分按粒子–空穴重写；对<strong>自共扼</strong>的 <span class="math inline">\(H\)</span>（<span class="math inline">\(\tilde H=H\)</span> 加上常数），FCI 矩阵与 <span class="math inline">\(P\)</span> 对易。</p>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（自共扼的判据）.</strong> 若 <span class="math inline">\(\tilde h=h\)</span>、<span class="math inline">\(\tilde v=v\)</span>（差常数），则 <span class="math inline">\([H,P]=0\)</span>，FCI 矩阵按 <span class="math inline">\(P=\pm1\)</span> 分块。</p>
+</blockquote>
+<p><em>证明.</em> 由 (1.1)–(1.2) 逐项代入；常数项在固定 <span class="math inline">\(N\)</span> 的扇区上不影响本征向量。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>半满 Hubbard 是自共扼的.</strong> 取 <span class="math display">\[
+H(U)=-t\sum_{\langle i,j\rangle,\sigma}\bigl(c_{i\sigma}^\dagger c_{j\sigma}+\text{h.c.}\bigr)
++U\sum_i n_{i\uparrow}n_{i\downarrow},\qquad N=L .
+\tag{1.3}
+\]</span> 在二分格点上，跳跃项在 <span class="math inline">\(P\)</span> 下不变；<span class="math inline">\(U\)</span> 项变成 <span class="math display">\[
+U\sum_i(1-n_{i\uparrow})(1-n_{i\downarrow})
+=U\sum_i n_{i\uparrow}n_{i\downarrow}+U(L-N),
+\tag{1.4}
+\]</span> 半满 <span class="math inline">\(N=L\)</span> 时第二项是常数。故 <span class="math inline">\([H(U),P]=0\)</span> 对 <span class="math inline">\(U&gt;0\)</span> 与 <span class="math inline">\(U&lt;0\)</span> 同时成立。这是<strong>稳定子档</strong>：<span class="math inline">\(P\)</span> 是 <span class="math inline">\(H\)</span> 的对称，不是把它送到另一个 Hamiltonian。</p>
+<p><strong>两个矩阵，两个对象（一词一义）.</strong></p>
+<ul>
+<li><span class="math inline">\(P\)</span>：粒子–空穴对合，作用在<strong>结构</strong>上（<span class="math inline">\(N\leftrightarrow M-N\)</span>、<span class="math inline">\(i\mapsto\bar i\)</span>）；</li>
+<li><span class="math inline">\(\eta_i=(-1)^i c_{i\uparrow}c_{i\downarrow}\)</span>：<strong>配对</strong>算符，作用在态上，改变 <span class="math inline">\(N\)</span> 二；</li>
+<li><span class="math inline">\(S_i^+=c_{i\uparrow}^\dagger c_{i\downarrow}\)</span>：<strong>自旋</strong>算符，保持 <span class="math inline">\(N\)</span>。</li>
+</ul>
+<p>三者在同一 Fock 空间里，但不是同一个对象；定理 3.1 的“配对↔︎自旋”是 <span class="math inline">\(P\)</span> 与 <span class="math inline">\(U\mapsto-U\)</span> 联合作用的字典。</p>
+<p><strong>分子的空穴表示.</strong> 对一般分子，<span class="math inline">\(N\)</span> 电子与 <span class="math inline">\(M-N\)</span> 空穴的维数相同（<span class="math inline">\(\binom MN=\binom M{M-N}\)</span>），所以“换成空穴”不改变 FCI 维数；单体 <span class="math inline">\(h\)</span> 的粒子–空穴变换给出<strong>共扼分子</strong>，谱只差常数与单体重写时，空穴表示是对偶核对。<strong>维数收益来自半满 Hubbard 的 <span class="math inline">\(P\)</span> 块，不来自一般分子的空穴换元</strong>。</p>
+<hr />
+<h2 id="半满-hubbard-的-fci-分块">§2 半满 Hubbard 的 FCI 分块</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（FCI 分块）.</strong> 在二分格点、半满 <span class="math inline">\(N=L\)</span> 下，<span class="math inline">\(H(U)\)</span> 的 FCI 矩阵与 <span class="math inline">\(P\)</span> 对易；<span class="math inline">\(S_z=0\)</span> 扇区按 <span class="math inline">\(P=\pm1\)</span> 分成两个等维块。每个块承载一半的组态；Lanczos 的向量空间减半。</p>
+</blockquote>
+<p><em>证明.</em> 由 (1.4) 与 <span class="math inline">\([H(U),P]=0\)</span>；<span class="math inline">\(P\)</span> 是幺正对合，故 <span class="math inline">\(P_\pm=(1\pm P)/2\)</span> 是正交投影。<span class="math inline">\(P\)</span> 在行列式基上没有固定基矢（<span class="math inline">\(P|D\rangle=\pm|\bar D\rangle\)</span> 且 <span class="math inline">\(D\ne\bar D\)</span>），故行列式两两成对；每对的对称／反对称组合各给一个 <span class="math inline">\(P=\pm1\)</span> 态，两块等维。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值（脚本 <code>zb134_ph_fci.py</code>）.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(L\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(U\)</span></th>
+<th style="text-align: right;">维数</th>
+<th style="text-align: right;"><span class="math inline">\([H,P]_{\max}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(P_+\)</span>／<span class="math inline">\(P_-\)</span></th>
+<th style="text-align: right;">基态 <span class="math inline">\(P\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(E_0\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;"><span class="math inline">\(+4\)</span></td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;">18／18</td>
+<td style="text-align: right;"><span class="math inline">\(+1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.953145\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;"><span class="math inline">\(-4\)</span></td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;">18／18</td>
+<td style="text-align: right;"><span class="math inline">\(+1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-9.953145\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;"><span class="math inline">\(+4\)</span></td>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;">200／200</td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3.092565\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;"><span class="math inline">\(-4\)</span></td>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;">200／200</td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-15.092565\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 半满 Hubbard 的 FCI 矩阵有一半是“多余”的：基态落在其中一个 <span class="math inline">\(P\)</span> 块，另一个块给的是正交的激发扇区。L=4 的 36 维降到 18 维，L=6 的 400 维降到 200 维；这是<strong>精确</strong>的块，不是近似截断。<strong>负 U（吸引）模型同样适用</strong>：<span class="math inline">\(U=-4\)</span> 的块维数、宇称、<span class="math inline">\([H,P]=0\)</span> 与 <span class="math inline">\(U=+4\)</span> 相同——超导侧不需要另写一套矩阵。</p>
+<p><strong>边界（分子）.</strong> 对一般分子，<span class="math inline">\(P\)</span> 不是精确对称：单体 <span class="math inline">\(h\)</span> 的粒子–空穴变换给出另一个单体，FCI 矩阵不与 <span class="math inline">\(P\)</span> 对易。故这条分块属于<strong>半满二分 Hubbard</strong>（以及满足 <span class="math inline">\(\tilde h=h\)</span>、<span class="math inline">\(\tilde v=v\)</span> 的模型），不属于任意分子。分子的空穴表示是对偶核对，不是维数收益。</p>
+<hr />
+<h2 id="负-u-对偶与配对自旋">§3 负 U 对偶与配对↔︎自旋</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（负 U 对偶）.</strong> 在二分格点、半满 <span class="math inline">\(N=L\)</span> 下，<span class="math inline">\(H(-U)\)</span> 与 <span class="math inline">\(H(U)\)</span> 的谱满足 <span class="math display">\[
+\operatorname{spec}H(-U)=\operatorname{spec}H(U)+\frac{UL}{2}.
+\tag{3.1}
+\]</span> 并且基态关联互换： <span class="math display">\[
+\langle\eta_i^\dagger\eta_j\rangle_{-U}=\langle S_i^+S_j^-\rangle_{+U},\qquad
+\langle S_i^+S_j^-\rangle_{-U}=\langle\eta_i^\dagger\eta_j\rangle_{+U}.
+\tag{3.2}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 半满 Hubbard 的粒子–空穴×自旋结构（结构＋数值）给出“吸引↔︎排斥”的字典：谱平移 <span class="math inline">\(UL/2\)</span>，配对↔︎自旋。本篇把 (3.1)–(3.2) 作为 <span class="math inline">\(L=4/6\)</span> 的全谱与关联核验陈述（§6：谱平移最大偏差 <span class="math inline">\(8.2\times10^{-15}\)</span>／<span class="math inline">\(7.1\times10^{-14}\)</span>；配对／自旋互换差 <span class="math inline">\(\le5.1\times10^{-15}\)</span>）；SO(4) 结构是字典的读法。一般 <span class="math inline">\(L\)</span> 的逐项代数展开不在本篇，故定理 3.1 的档位是“模型内导出＋<span class="math inline">\(L=4/6\)</span> 数值”。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值（L=4/6，U=±4）.</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(L\)</span></th>
+<th style="text-align: right;">量</th>
+<th style="text-align: right;"><span class="math inline">\(U=+4\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(U=-4\)</span></th>
+<th style="text-align: right;">互换差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">配对 <span class="math inline">\(\sum_{i&lt;j}\langle\eta_i^\dagger\eta_j\rangle\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.169793\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.830207\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.9\times10^{-16}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">自旋 <span class="math inline">\(\sum_{i&lt;j}\langle S_i^+S_j^-\rangle\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.830207\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.169793\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.3\times10^{-17}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">配对</td>
+<td style="text-align: right;"><span class="math inline">\(-0.268896\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.231104\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.1\times10^{-15}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">自旋</td>
+<td style="text-align: right;"><span class="math inline">\(-1.231104\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.268896\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.1\times10^{-15}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>谱平移：L=4 的 <span class="math inline">\(UL/2=8\)</span>，最大偏差 <span class="math inline">\(8.2\times10^{-15}\)</span>；L=6 的 <span class="math inline">\(UL/2=12\)</span>，最大偏差 <span class="math inline">\(7.1\times10^{-14}\)</span>。</p>
+<p><strong>读法（负 U 超导的免费读数）.</strong> 吸引 Hubbard（<span class="math inline">\(U&lt;0\)</span>）是超导侧的最小模型；它的<strong>配对</strong>关联等于排斥 Hubbard 的<strong>自旋</strong>关联，谱等于排斥谱平移 <span class="math inline">\(UL/2\)</span>。故： - 已有排斥侧 FCI 的谱与自旋关联，就得到吸引侧的谱与配对关联；不必为 <span class="math inline">\(U&lt;0\)</span> 重跑一套 Lanczos； - <span class="math inline">\(P\)</span> 块在两侧都把维数减半； - 吸引侧的<strong>配对</strong>是排斥侧<strong>自旋</strong>的字典像，反之亦然。</p>
+<p>这是<strong>对偶档</strong>：<span class="math inline">\(U\mapsto-U\)</span> 把结构送到另一个结构（不是同一结构的稳定子）；固定点是 <span class="math inline">\(U=0\)</span>。<span class="math inline">\(P\)</span> 本身是<strong>稳定子档</strong>（同一 <span class="math inline">\(U\)</span> 的对称）；两者合起来给出 (0.1) 的负 U 对偶。</p>
+<p><strong>边界（分子）.</strong> 一般分子的两体积分不是 Hubbard 的局域 <span class="math inline">\(U\)</span>，<span class="math inline">\(U\mapsto-U\)</span> 对偶不成立；分子的“配对↔︎自旋”只在超导模型（负 U Hubbard）里有这条精确字典。分子的 FCI 与超导模型的 FCI 共享<strong>组态图与 Slater–Condon 三块</strong>（Zc047／Zc048），但共享的是引擎，不是这条对偶。</p>
+<hr />
+<h2 id="tc-的填充对称">§4 Tc 的填充对称</h2>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（Tc 的粒子–空穴共扼）.</strong> 设舞台谱满足 <span class="math inline">\(\varepsilon_k\mapsto-\varepsilon_k\)</span>（等价地，态密度 <span class="math inline">\(N(\varepsilon)=N(-\varepsilon)\)</span>）。BCS 的能隙方程与 <span class="math inline">\(T_c\)</span> 方程在 <span class="math display">\[
+n\mapsto1-n,\qquad \mu\mapsto-\mu,\qquad T_c\mapsto T_c,\qquad \Delta\mapsto\Delta
+\tag{4.1}
+\]</span> 下不变。故 <span class="math display">\[
+T_c(n)=T_c(1-n).
+\tag{4.2}
+\]</span> 半满 <span class="math inline">\(n=1/2\)</span> 是固定点。</p>
+</blockquote>
+<p><em>证明.</em> BCS 方程（Zb037 定理 2.2／Zc035 §4）只通过 <span class="math inline">\(|\varepsilon-\mu|\)</span> 与 <span class="math inline">\(N(\varepsilon)\)</span> 进入；把 <span class="math inline">\(\varepsilon\mapsto-\varepsilon\)</span>、<span class="math inline">\(\mu\mapsto-\mu\)</span> 代入，<span class="math inline">\(|\varepsilon-\mu|\)</span> 不变，<span class="math inline">\(N(\varepsilon)\)</span> 因对称不变；填充 <span class="math inline">\(n=\int N(\varepsilon)f(\varepsilon-\mu)\)</span> 变成 <span class="math inline">\(1-n\)</span>。故方程不变，<span class="math inline">\(T_c\)</span> 与 <span class="math inline">\(\Delta\)</span> 不变。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值（脚本 <code>zb134_ph_tc.py</code>；<span class="math inline">\(V=2\)</span>、<span class="math inline">\(\omega_D=0.5\)</span>、Lorentz 展宽 <span class="math inline">\(\eta=0.02\)</span>）.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">填充 <span class="math inline">\(n\)</span></th>
+<th style="text-align: right;">1D 链 <span class="math inline">\(T_c\)</span></th>
+<th style="text-align: right;">3D 立方格 <span class="math inline">\(T_c\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;"><span class="math inline">\(0.291604\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.080138\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;"><span class="math inline">\(0.175295\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.094210\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;"><span class="math inline">\(0.130648\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.092154\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;"><span class="math inline">\(0.122986\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.094834\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;"><span class="math inline">\(0.130648\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.092154\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">0.7</td>
+<td style="text-align: right;"><span class="math inline">\(0.175295\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.094210\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;"><span class="math inline">\(0.291604\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.080138\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>谱的粒子–空穴对称：<span class="math inline">\(\max|\varepsilon+\varepsilon|=1.8\times10^{-15}\)</span>；<span class="math inline">\(\mu(n)=-\mu(1-n)\)</span> 与 <span class="math inline">\(T_c(n)=T_c(1-n)\)</span> 都逐对成立（差 <span class="math inline">\(&lt;10^{-8}\)</span>）。</p>
+<p><strong>读法（两个 van Hove 位置）.</strong> 半满是对称固定点，但<strong>不一定是 <span class="math inline">\(T_c\)</span> 的极大</strong>：3D 立方格的 van Hove 对数在带心（半满），故半满 <span class="math inline">\(T_c\)</span> 最大；1D 链的 van Hove 在带边，故极大在 <span class="math inline">\(n=0.2/0.8\)</span> 的<strong>共扼对</strong>，半满反而较低。固定点与极大点是两个概念；<span class="math inline">\(T_c(n)=T_c(1-n)\)</span> 对两者都成立。</p>
+<p><strong>实际收益.</strong> 填充扫描只需算一半：<span class="math inline">\(n\)</span> 与 <span class="math inline">\(1-n\)</span> 的 <span class="math inline">\(T_c\)</span> 相同；半满是对称固定点；3D 的 van Hove 峰落在固定点。对材料筛查（Zd004/Zd007 的填充依赖）这是<strong>参数空间减半</strong>，不是近似。</p>
+<p><strong>与 BdG 的关系.</strong> Zb075 的 C18 给 BdG 的粒子–空穴 <span class="math inline">\(C H C^{-1}=-H\)</span>，是<strong>准粒子</strong>层的谱对称；定理 4.1 是<strong>多体</strong>层的 <span class="math inline">\(T_c\)</span> 对称。两者是同一个粒子–空穴结构的两层读数：准粒子层给谱成对，多体层给 <span class="math inline">\(n\leftrightarrow1-n\)</span> 与 <span class="math inline">\(T_c\)</span> 不变。</p>
+<p><strong>边界（舞台）.</strong> 定理 4.1 的前提是舞台谱的粒子–空穴对称。真实材料的能带可以有粒子–空穴不对称（次近邻跳跃、多带、表面）；那时 <span class="math inline">\(T_c(n)\ne T_c(1-n)\)</span>，对称只作为<strong>检验</strong>，不是定理。本篇的 1D 链与 3D 立方格都满足前提。</p>
+<hr />
+<h2 id="实际问题的位置">§5 实际问题的位置</h2>
+<p><strong>FCI 侧.</strong> 半满 Hubbard 的 FCI 有两个实际用途：</p>
+<ol type="1">
+<li><strong>负 U 超导模型</strong>：吸引 Hubbard 的谱是排斥谱平移 <span class="math inline">\(UL/2\)</span>，配对是自旋的字典像；同一套 FCI 引擎可以算超导侧的配对与谱，<span class="math inline">\(P\)</span> 块把 Lanczos 维数减半。</li>
+<li><strong>强关联基准</strong>：Zc049 的 Hubbard 标度表（L=4/6）都可加 <span class="math inline">\(P\)</span> 块；这是<strong>精确</strong>的对称块，不是截断，故不改变能量，只减少向量空间。</li>
+</ol>
+<p><strong>超导侧.</strong> 定理 4.1 给 BCS 的填充扫描减半；3D 的 van Hove 峰在固定点，1D 的峰在共扼带边。它与 Zc035 的“谱→DOS→能隙→<span class="math inline">\(T_c\)</span>”链相接：Zc035 给 <span class="math inline">\(T_c\)</span> 的<strong>形状</strong>，本篇给<strong>填充对称</strong>。</p>
+<p><strong>分子侧.</strong> 一般分子的 FCI 没有精确的 <span class="math inline">\(P\)</span>：单体 <span class="math inline">\(h\)</span> 的粒子–空穴变换给出另一个单体，维数 <span class="math inline">\(\binom MN=\binom M{M-N}\)</span> 也不减。分子的空穴表示是<strong>对偶核对</strong>（把 <span class="math inline">\(N\)</span> 电子问题写成 <span class="math inline">\(M-N\)</span> 空穴问题，检查积分与符号），不是维数收益。<strong>本篇的实际对象是负 U Hubbard 与粒子–空穴对称舞台，不是任意分子</strong>；分子的 FCI 与超导模型的 FCI 共享的是组态图与矩阵元引擎（Zc047／Zc048／Zc052），不是这条对称。</p>
+<p><strong>档位.</strong> 本篇的粒子–空穴共扼分三层：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">层</th>
+<th style="text-align: left;">结构</th>
+<th style="text-align: left;">档</th>
+<th style="text-align: left;">读数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">半满 Hubbard</td>
+<td style="text-align: left;"><span class="math inline">\([H,P]=0\)</span></td>
+<td style="text-align: left;">稳定子</td>
+<td style="text-align: left;">FCI 块维数减半；基态 <span class="math inline">\(P\)</span> 宇称</td>
+</tr>
+<tr>
+<td style="text-align: left;">负 U 对偶</td>
+<td style="text-align: left;"><span class="math inline">\(U\mapsto-U\)</span></td>
+<td style="text-align: left;">对偶</td>
+<td style="text-align: left;">谱平移 <span class="math inline">\(UL/2\)</span>；配对↔︎自旋</td>
+</tr>
+<tr>
+<td style="text-align: left;">BCS 舞台</td>
+<td style="text-align: left;"><span class="math inline">\(n\mapsto1-n\)</span></td>
+<td style="text-align: left;">对偶（半满固定）</td>
+<td style="text-align: left;"><span class="math inline">\(T_c\)</span> 不变；<span class="math inline">\(\mu\)</span> 反号</td>
+</tr>
+<tr>
+<td style="text-align: left;">分子空穴</td>
+<td style="text-align: left;"><span class="math inline">\(N\mapsto M-N\)</span></td>
+<td style="text-align: left;">对偶核对</td>
+<td style="text-align: left;">维数不变；积分/符号核对</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="机器核验">§6 机器核验</h2>
+<p><strong>脚本与数据.</strong></p>
+<ul>
+<li><code>ZeroGPU/src/zb134_ph_fci.py</code>：<strong>34/34</strong> 项通过；数据 <code>ZeroGPU/results/zb134_ph_fci.json</code>。</li>
+<li><code>ZeroGPU/src/zb134_ph_tc.py</code>：<strong>17/17</strong> 项通过；数据 <code>ZeroGPU/results/zb134_ph_tc.json</code>。</li>
+<li>独立复核 <code>_staging/zb134_crosscheck.py</code>：<strong>PASS</strong>。</li>
+</ul>
+<p><strong>FCI 核验内容.</strong> L=4/6，U=±4：</p>
+<ul>
+<li><span class="math inline">\([H,P]\)</span> 最大元 <span class="math inline">\(0\)</span>；<span class="math inline">\(P^2=1\)</span>；<span class="math inline">\(P\)</span> Hermitian；两块维数 <span class="math inline">\(18/18\)</span>、<span class="math inline">\(200/200\)</span>；基态 <span class="math inline">\(P\)</span> 宇称 <span class="math inline">\(\pm1\)</span>；<span class="math inline">\(E_0&lt; E_1\)</span>。</li>
+<li>谱平移 (3.1)：最大偏差 <span class="math inline">\(8.2\times10^{-15}\)</span>（L=4）、<span class="math inline">\(7.1\times10^{-14}\)</span>（L=6）。</li>
+<li>配对／自旋互换 (3.2)：最大差 <span class="math inline">\(5.1\times10^{-15}\)</span>（L=6）。</li>
+</ul>
+<p><strong>Tc 核验内容.</strong> 1D 链（<span class="math inline">\(N=400\)</span>）与 3D 立方格（<span class="math inline">\(20^3\)</span>）：谱对称 <span class="math inline">\(1.8\times10^{-15}\)</span>；<span class="math inline">\(\mu(n)=-\mu(1-n)\)</span>；<span class="math inline">\(T_c(n)=T_c(1-n)\)</span> 逐对 <span class="math inline">\(&lt;10^{-8}\)</span>；3D 半满 <span class="math inline">\(T_c\)</span> 最大；1D 带边对最大。</p>
+<p><strong>独立复核的两条路径.</strong></p>
+<ol type="1">
+<li><strong>FCI 的 <span class="math inline">\(P\)</span></strong>：主脚本用<strong>格点局域</strong>的粒子–空穴乘积；复核用 <strong>Jordan–Wigner 自旋轨道</strong>乘积（另一种构造）。两者差一个 <strong>Klein 因子</strong>（自旋轨道与格点的排序差），故不要求矩阵相等；复核检查的是<strong>不变量</strong>：<span class="math inline">\([H,P]=0\)</span>（两种 <span class="math inline">\(U\)</span> 都是 <span class="math inline">\(0\)</span>）、以及<strong>配对／自旋关联</strong>与主脚本逐位相同（差 <span class="math inline">\(0\)</span>）。</li>
+<li><strong>Tc</strong>：主脚本用<strong>本征值求和</strong>与 <span class="math inline">\(\eta=0.02\)</span>；复核用<strong>不同网格</strong>（1D <span class="math inline">\(N=300\)</span>、3D <span class="math inline">\(16^3\)</span>）与 <span class="math inline">\(\eta=0.03\)</span>，逐对检查 <span class="math inline">\(T_c(n)=T_c(1-n)\)</span>。两组数值不同（网格/展宽），对称关系相同。</li>
+</ol>
+<p><strong>一处口径.</strong> 3D 立方格在半满有 <span class="math inline">\(\varepsilon=0\)</span> 的态；BCS 求和的分母用 Lorentz 展宽 <span class="math inline">\(\eta\)</span> 正规化，<span class="math inline">\(T_c\)</span> 的绝对值依赖 <span class="math inline">\(\eta\)</span>，<strong>对称关系不依赖</strong>。本篇报的 <span class="math inline">\(T_c\)</span> 是模型读数（<span class="math inline">\(t=1\)</span> 的单位），不是材料预言。</p>
+<hr />
+<h2 id="输入分类与量纲">§7 输入分类与量纲</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">半满 Hubbard、二分格点</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">§1–§2；Zc047 的组态图</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(U/t\)</span>、<span class="math inline">\(L\)</span></td>
+<td style="text-align: left;">模型参数（C）</td>
+<td style="text-align: left;">§2；Zc049 的 Hubbard 标度</td>
+</tr>
+<tr>
+<td style="text-align: left;">FCI 组态基与 <span class="math inline">\(S_z=0\)</span> 扇区</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zc047 定义 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">粒子–空穴变换 <span class="math inline">\(P\)</span></td>
+<td style="text-align: left;">由 <span class="math inline">\(U(1)\)</span>／粒子数结构给出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">舞台谱 <span class="math inline">\(\varepsilon_k\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zc035 式 (1.1)</td>
+</tr>
+<tr>
+<td style="text-align: left;">BCS <span class="math inline">\(V\)</span>、<span class="math inline">\(\omega_D\)</span></td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">Zb037 定义 2.1；Zc035 §3</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lorentz 展宽 <span class="math inline">\(\eta\)</span></td>
+<td style="text-align: left;">数值（表外）</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(T_c\)</span></td>
+<td style="text-align: left;">计算值（模型内）</td>
+<td style="text-align: left;">§4；JSON</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> <span class="math inline">\(t\)</span> 是能量单位（本篇取 <span class="math inline">\(1\)</span>）；<span class="math inline">\(U\)</span>、<span class="math inline">\(T_c\)</span>、<span class="math inline">\(\Delta\)</span> 以 <span class="math inline">\(t\)</span> 为单位；<span class="math inline">\(n\)</span>、<span class="math inline">\(L\)</span>、<span class="math inline">\(\mu/t\)</span> 无量纲。不引入新的有量纲常数。</p>
+<hr />
+<h2 id="边界">§8 边界</h2>
+<ol type="1">
+<li><strong>对象</strong>：半满二分 Hubbard（任意 <span class="math inline">\(U\)</span>）、粒子–空穴对称的 1D 链与 3D 立方格舞台。一般分子的 FCI 不在精确 <span class="math inline">\(P\)</span> 的范围；次近邻跳跃、多带、表面破坏舞台对称时，定理 4.1 退为检验。</li>
+<li><strong><span class="math inline">\(P\)</span> 的精确性</strong>：<span class="math inline">\([H,P]=0\)</span> 依赖半满 <span class="math inline">\(N=L\)</span> 与二分格点；<span class="math inline">\(U\)</span> 项在 (1.4) 的一次项于半满成常数。<span class="math inline">\(N\ne L/2\)</span> 时 <span class="math inline">\(P\)</span> 把扇区送到 <span class="math inline">\(M-N\)</span>，不是同一扇区的对称；那时它给 <span class="math inline">\(N\leftrightarrow M-N\)</span> 的对偶，不给块。</li>
+<li><strong>负 U 对偶</strong>：<span class="math inline">\(U\mapsto-U\)</span> 属 Hubbard 的局域 <span class="math inline">\(U\)</span>；一般分子的两体积分没有这条对偶。吸引侧的“配对”是 <span class="math inline">\(\eta_i=(-1)^i c_{i\uparrow}c_{i\downarrow}\)</span> 的关联，不是分子超导的 <span class="math inline">\(T_c\)</span> 预言。</li>
+<li><strong>Tc 的前提</strong>：BCS 平均场、常数 <span class="math inline">\(V\)</span>、尖锐 <span class="math inline">\(\omega_D\)</span>、舞台谱粒子–空穴对称。3D 的 van Hove 峰在固定点；1D 的峰在带边对；固定点不等于极大点。</li>
+<li><strong>有限尺寸</strong>：FCI 只到 L=6（400 维）；<span class="math inline">\(T_c\)</span> 的网格 1D <span class="math inline">\(400\)</span>、3D <span class="math inline">\(20^3\)</span>；绝对数值是模型读数，不是热力学极限或材料值。</li>
+<li><strong>实际范围</strong>：本篇解决的是<strong>负 U Hubbard 的 FCI</strong>（谱、配对、块）与<strong>粒子–空穴对称舞台的 Tc 填充扫描</strong>；一般分子的指数墙不因这条共扼而降低，分子的空穴表示只作对偶核对。</li>
+<li><strong>负 U 对偶的核验范围</strong>：定理 3.1 的逐项核验在 <span class="math inline">\(L=4/6\)</span>；一般 <span class="math inline">\(L\)</span> 按 SO(4) 结构陈述，逐项代数展开不在本篇。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 1.1</td>
+<td style="text-align: left;">粒子–空穴 <span class="math inline">\(P\)</span></td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 1.1</td>
+<td style="text-align: left;">自共扼判据</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">半满 Hubbard 的 FCI 分块</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§2；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.1</td>
+<td style="text-align: left;">负 U 谱平移与配对↔︎自旋</td>
+<td style="text-align: left;">模型内导出＋数值（L=4/6）</td>
+<td style="text-align: left;">§3；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.1</td>
+<td style="text-align: left;"><span class="math inline">\(T_c(n)=T_c(1-n)\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§4；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">实际收益与分子边界</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">34＋17 项检查、独立复核</td>
+<td style="text-align: left;">机器检查</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">输入分类</td>
+<td style="text-align: left;">§7</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb134,
+  title  = {粒子–空穴共扼：半满 Hubbard 的 FCI 分块、负 U 对偶与 Tc 填充对称},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb134},
+  url    = {https://sdoygb.github.io/Zero/Zb134/}
+}</pre></div><div class="nav"><a href="../Zb133/">← Zb133</a><a href="../Zb135/">Zb135 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

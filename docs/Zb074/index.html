@@ -1,0 +1,1066 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb074 · 记录层与层间回写：闭合计数、三类核、势历史、以及端口</title>
+<meta name="description" content="记录层与层间回写：闭合计数、三类核、势历史、以及端口">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb074 · 记录层与层间回写：闭合计数、三类核、势历史、以及端口</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb001（公理、零＝ker L、场＝零和超平面）、Zb003（层表、闭合判据）、Zb004（守恒流与环流块）、Zb008（差分能量二次型）、Zb012（离散泊松）、Zb018（读出计数）、Zb021（测量、无信号）、Zb023（观察者作为子系统）、Zb028（张量积与局域代数）、Zb043（毁灭—重播种＝截面）、Zb045（层间映射的闭环形式）、Zb047（账本与粗粒化）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb074_record_interlayer.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb074_record_interlayer.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-05</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把「一次闭合事件怎样被计数、这笔计数怎样回头影响下一代的起点、势怎样带上自己的过去、以及子系统怎样接收与发出」写成五组可复核的命题。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{记录}:\ R_{t+1}=R_t+g(m_t),\quad g\ge0,\quad \text{逐点单调};\\
+&amp;\textbf{回写}:\ \mathrm{seed}_{t+1}=K\,R_t,\quad K\ \text{的支撑分三段};\\
+&amp;\textbf{槽}:\ f_k=\ln\frac{w_k}{w_{k+1}},\quad \text{记录只给形状};\\
+&amp;\textbf{势历史}:\ \partial_t^2\varphi=-c^2L\varphi+x(t),\quad \omega^2=c^2\lambda(q);\\
+&amp;\textbf{端口}:\ \mathcal H=\mathcal H_{\rm sys}\otimes\bigotimes_a\mathcal H_{\rm port_a},\quad \text{外部的改变只落在端口}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>核验（PASS 57/57，<code>ZeroGPU/src/zb074_record_interlayer.py</code>）</strong>：</p>
+<ol type="1">
+<li><strong>只增（命题 1.2）</strong>：<span class="math inline">\(g\ge0\)</span> 时 <span class="math inline">\(R\)</span> 逐点不减；「一次写」＝某个顶点上一份非零闭合计数，而不是一段内容。</li>
+<li><strong>三段核（定理 2.2、命题 2.3）</strong>：任何核按顶点对分三段 <span class="math inline">\(K=D+A+W\)</span>（对角／一跳邻域／其余），三段支撑互不相交；支撑只决定位置，不决定权重。恒等核、常数边权和外积核的常数性都需要额外条件。</li>
+<li><strong>记录 → 槽（命题 3.2）</strong>：K4 上记录降序为 <span class="math inline">\(4{:}2{:}0.75{:}0.5\)</span> 时，相邻比 <span class="math inline">\(r=(2,\ \tfrac83,\ \tfrac32)\)</span>，槽 <span class="math inline">\(f=\ln r=(0.6931,0.9808,0.4055)\)</span>——与 Zb007 的三频率槽指称值一致（最大差 <span class="math inline">\(4.7\times10^{-5}\)</span>）。</li>
+<li><strong>势历史（命题 4.2）</strong>：<span class="math inline">\(L\)</span> 在 K4 上只有两个本征值 <span class="math inline">\(\{0,4\}\)</span>，故二阶势按两个模态走；零模（均匀）作匀速运动，六个初值参数中一个退化为线性项，三个非零模按 <span class="math inline">\(\omega^2=c^2\lambda\)</span> 振荡。</li>
+<li><strong>端口（命题 5.2–5.5）</strong>：端口侧任意幺正不改系统约化态（最大偏差 <span class="math inline">\(5.6\times10^{-16}\)</span>）；端口记忆滤波（窄带保留比 <span class="math inline">\(0.624\)</span>、宽带 <span class="math inline">\(0.239\)</span>）；同一记录可作回写来源；<span class="math inline">\(n\)</span> 端口 × <span class="math inline">\(k\)</span> 读数 <span class="math inline">\(=nk\)</span>。</li>
+<li><strong>端口记忆的量纲（命题 6.1–6.3）</strong>：<span class="math inline">\(\tau\)</span> 是<strong>步数</strong>（无量纲）；换几何单位时 <span class="math inline">\(a/\Delta t\)</span> 不变，<span class="math inline">\(\tau\)</span> 的物理值 <span class="math inline">\(=\tau\Delta t\)</span>；角频率 <span class="math inline">\(\omega_c=1/\tau\)</span>（每步），循环频率 <span class="math inline">\(f_c=c/(2\pi a\tau)\)</span>。<span class="math inline">\(\tau\)</span> 只有「步」一个单位，没有第二个锚。</li>
+<li><strong>端口到记录的容量（命题 7.2–7.4）</strong>：在噪声底把记录轴分成 <span class="math inline">\(\lambda\)</span> 个增量的具名模型下，可分辨等级数 <span class="math inline">\(N=1+\lfloor\lambda/\kappa\rfloor\)</span>，故信息界 <span class="math inline">\(I_{\rm rec}\le\ln N\le\ln(1+\lambda/\kappa)\)</span>；白噪声残余按 <span class="math inline">\(\omega^{-2}\)</span> 衰减；半深分辨阈值为 <span class="math inline">\(2\tau\ln(2+\sqrt3)\)</span>。</li>
+<li><strong>区域生长（命题 8.2–8.4）</strong>：<span class="math inline">\(V^\star=V_{\max}(1-\lambda_d/p)\)</span>（<span class="math inline">\(p\le\lambda_d\)</span> 时不生长）；<span class="math inline">\(V^\star\)</span> 稳定（<span class="math inline">\(f&#39;=-\lambda_d&lt;0\)</span>）；候选耦合 <span class="math inline">\(g(H)=e^{-H/H_c}\)</span> 随记录总量递减，但它如何进入生长方程仍是结构选择。</li>
+<li><strong>两种读法（命题 9.2–9.5）</strong>：A 的有效写入有峰 <span class="math inline">\(H^\star\approx19.02\)</span>（<span class="math inline">\(\kappa=1\)</span>、<span class="math inline">\(H_c=60\)</span>）；B 单调；翻倍时 A 的耦合降、B 不变；读全 K4 三槽需 <span class="math inline">\(\tau\le1.02\)</span>。</li>
+<li><strong>闭合与能量（命题 10.2–10.4、引用 10.5）</strong>：零→零释放 <span class="math inline">\(0\)</span>；闭合前有偏离放 <span class="math inline">\(\delta_0^{\mathsf T}L\delta_0\)</span>；保守系统不析放、耗散才析放（<span class="math inline">\(\dot E=-\gamma\|\dot\varphi\|^2\)</span>）；初末构型不同放 <span class="math inline">\(Q=\Delta E\)</span>。</li>
+<li><strong>存储能（命题 11.1–11.4）</strong>：<span class="math inline">\(E_{\rm store}=\delta^{\mathsf T}L\delta\)</span>，<span class="math inline">\(\delta=R-\bar R\mathbf 1\)</span>；均匀记录 <span class="math inline">\(E=0\)</span>；同总量不同形状给不同 <span class="math inline">\(E\)</span>（K4：<span class="math inline">\(24/16/48\)</span>）；族 <span class="math inline">\((a,1,1,1)\)</span> 给 <span class="math inline">\(3(H-4)^2\)</span>；释放 <span class="math inline">\(Q=E_{\rm store}\)</span>。</li>
+<li><strong>形状驱动的形式（命题 12.1–12.4）</strong>：<span class="math inline">\(g_B(u)=e^{-u^{\mathsf T}Lu/\sigma^2}\)</span>，<span class="math inline">\(u=\delta/\|\delta\|\)</span>；K4 上 <span class="math inline">\(u^{\mathsf T}Lu=4\)</span> 恒成立（该二次型把方向抹平）；path16 上随方向变；未归一化的 <span class="math inline">\(E_{\rm store}\)</span> 同时依赖总量，不满足 B 的总量无关条件。</li>
+<li><strong>释放量（命题 13.1、§13.3、§13.5）</strong>：单次锚值 <span class="math inline">\(3\times10^{-21}\)</span>–<span class="math inline">\(4\times10^{-8}\)</span> J；若额外假设每次闭合释放一个锚，一生条件总量为 <span class="math inline">\(1.7\times10^{-16}\)</span>–<span class="math inline">\(2.3\times10^{-3}\)</span> J。这个总量不是由记录差分式推出的。</li>
+<li><strong>记账</strong>：闭合写记录是<strong>结构</strong>；回写取哪一段核、切分（系统／端口／外部）、端口记忆核的形式、源取差分 <span class="math inline">\(R_t-\bar R_t\)</span>、<span class="math inline">\(\tau\)</span> 的数值都是<strong>结构选择（I）</strong>。</li>
+</ol>
+<hr />
+<h2 id="记录闭合事件的计数">§1 记录：闭合事件的计数</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（闭合计数与记录）.</strong> 第 <span class="math inline">\(t\)</span> 代的<strong>闭合计数</strong>是逐顶点函数</p>
+</blockquote>
+<p><span class="math display">\[
+m_t:V\to\mathbb Z_{\ge0},\qquad m_t(v)\ge0 .
+\tag{1.1}
+\]</span></p>
+<p><strong>记录</strong>是递归定义的逐顶点计数</p>
+<p><span class="math display">\[
+R_{t+1}(v)=R_t(v)+g\bigl(m_t(v)\bigr),\qquad R_0\ \text{给定},\qquad g:\mathbb Z_{\ge0}\to\mathbb Z_{\ge0},\ g\ge0 .
+\tag{1.2}
+\]</span></p>
+<blockquote>
+<p id="prop-1-2"><strong>命题 1.2（只增）.</strong> 设 <span class="math inline">\(g\ge0\)</span>。则对每个 <span class="math inline">\(v\)</span>，序列 <span class="math inline">\(t\mapsto R_t(v)\)</span> 单调不减。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(R_{t+1}(v)-R_t(v)=g(m_t(v))\ge0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（R1）</strong>：<span class="math inline">\(m=[0,0,3,0]\)</span> 连加 5 代给出 <span class="math inline">\(R_2=15\)</span>，其余点恒 <span class="math inline">\(0\)</span>；本代非零顶点 <span class="math inline">\(1\)</span> 个。</p>
+<blockquote>
+<p id="def-1-3"><strong>定义 1.3（内容与计数）.</strong> 一次闭合事件在记录里留下的是<strong>它对某个顶点的一份计数</strong>，不是它经过的顶点序列。序列信息住在词层（Zb003 定义），它的类住在类层（Zb071 §10 的三层秩序），都不被 <span class="math inline">\(R\)</span> 区分。</p>
+</blockquote>
+<p><strong>读法.</strong> 记录的读数是「在哪个位置上有多少份闭合」：可数、可加、可比较；不含时间、不含位置、不含内容。这是后文「回写只能看见形状」的原因。</p>
+<hr />
+<h2 id="回写三段核">§2 回写：三段核</h2>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（回写的核）.</strong> 第 <span class="math inline">\(t+1\)</span> 代的起点由前一代的记录给出：</p>
+</blockquote>
+<p><span class="math display">\[
+\mathrm{seed}_{t+1}=K\,R_t,\qquad K\ \text{是 }V\times V\ \text{上的非负矩阵} .
+\tag{2.1}
+\]</span></p>
+<p><span class="math inline">\(K(v,u)\)</span> 读作「<span class="math inline">\(u\)</span> 处的一份记录在 <span class="math inline">\(v\)</span> 处的回写权重」。</p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（三段支撑分解）.</strong> 任何线性回写的核可写</p>
+</blockquote>
+<p><span class="math display">\[
+K=\underbrace{D}_{\text{对角}}+\underbrace{A}_{\text{一跳邻域}}+\underbrace{W}_{\text{其余}} ,
+\tag{2.2}
+\]</span></p>
+<p>其中 <span class="math inline">\(D\)</span> 的支撑在 <span class="math inline">\(v=u\)</span>、<span class="math inline">\(A\)</span> 的支撑在舞台邻接矩阵上（<span class="math inline">\(v\sim u\)</span>）、<span class="math inline">\(W\)</span> 的支撑在图距离 <span class="math inline">\(\ge2\)</span> 的顶点对上。三段支撑在顶点对上互不相交；三段各自的权重仍可任意。</p>
+<p><em>证明.</em> 按顶点对 <span class="math inline">\((v,u)\)</span> 分三类：<span class="math inline">\(v=u\)</span>、<span class="math inline">\(v\sim u\)</span>、其余。三者构成全部顶点对的划分。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-3"><strong>命题 2.3（三段支撑与额外条件）.</strong> 设三段非零元分别为 <span class="math inline">\(d_v,A_{vu},W_{vu}\)</span>：</p>
+</blockquote>
+<p><span class="math display">\[
+\text{(i)}\ \operatorname{supp}D\subseteq\{(v,v)\};\qquad
+\text{(ii)}\ \operatorname{supp}A\subseteq\operatorname{Ad}(\Gamma);\qquad
+\text{(iii)}\ K=fg^{\mathsf T},\ f,g\ne0\ \Longrightarrow\ \operatorname{rank}K=1 .
+\tag{2.3}
+\]</span></p>
+<p><em>证明.</em> <strong>(i)</strong> <span class="math inline">\(D_{vu}=0\)</span>（<span class="math inline">\(v\ne u\)</span>）。<strong>(ii)</strong> <span class="math inline">\(A_{vu}=0\)</span>（<span class="math inline">\(v\nsim u\)</span>）。<strong>(iii)</strong> 每行是 <span class="math inline">\(g\)</span> 的倍数。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>常数性的附加条件.</strong> <span class="math inline">\(D=\delta\)</span> 还要求 <span class="math inline">\(d_v=1\)</span>；<span class="math inline">\(A\)</span> 在边上逐项相等还要求边权均匀；<span class="math inline">\(fg^{\mathsf T}\)</span> 为常数核还要求 <span class="math inline">\(f,g\)</span> 均为常数。一般情形都不自动成立。</p>
+<p><strong>核验（R2）</strong>：自指核非对角非零元 <span class="math inline">\(=0\)</span>；邻域核非对角非零项 <span class="math inline">\(=12\)</span>（K4 的 12 条有向边）且逐项为 <span class="math inline">\(1\)</span>；常数核由 <span class="math inline">\(f\equiv g\equiv1\)</span> 给出。</p>
+<p><span class="math display">\[
+\boxed{\;\text{回写的结构内容 = 核的支撑（自指／一跳／全局）＋支撑上的权重}.\;}
+\tag{2.4}
+\]</span></p>
+<p><strong>记账.</strong> 取哪一段是<strong>结构选择（I）</strong>；给定段，核的形状是定理。</p>
+<hr />
+<h2 id="记录-槽相邻差">§3 记录 → 槽：相邻差</h2>
+<blockquote>
+<p id="def-3-1"><strong>定义 3.1（相邻比与相邻差槽）.</strong> 设 <span class="math inline">\(w=R/\sum R\)</span>，按降序排列为 <span class="math inline">\(w^\downarrow=(w_{[0]},\dots,w_{[V-1]})\)</span>。先取相邻比</p>
+</blockquote>
+<p><span class="math display">\[
+r_k:=\frac{w_{[k]}}{w_{[k+1]}}&gt;0,\qquad k=0,\dots,V-2,
+\tag{3.1a}
+\]</span></p>
+<p>再定义<strong>槽</strong></p>
+<p><span class="math display">\[
+f_k:=\ln r_k,\qquad k=0,\dots,V-2 .
+\tag{3.1}
+\]</span></p>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（槽数 <span class="math inline">\(V-1\)</span> 且与排序权重互逆）.</strong> 排序权重 <span class="math inline">\(w^\downarrow\)</span> 落在单纯形内部时，<span class="math inline">\(f\mapsto w^\downarrow\)</span> 与 <span class="math inline">\(w^\downarrow\mapsto f\)</span> 在排序权重空间上互逆。映射不保留顶点标签。</p>
+</blockquote>
+<p><em>证明.</em> 给定 <span class="math inline">\(f\)</span>，递推 <span class="math inline">\(w_{[k+1]}=w_{[k]}e^{-f_k}\)</span> 只确定各分量相对于第一分量的比例；归一化把总和定为 <span class="math inline">\(1\)</span>。排序约定已固定在输入侧。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（R3）</strong>：K4 上 <span class="math inline">\(w=(8,4,1.5,1)/14.5\)</span> 给 <span class="math inline">\(r=(2,\ \tfrac83,\ \tfrac32)\)</span>，<span class="math inline">\(f=\ln r=(0.6931,0.9808,0.4055)\)</span>，与 Zb007 的三频率槽指称值一致。</p>
+<p><span class="math display">\[
+\boxed{\;\text{记录只给槽，不给质量：槽是相邻差，质量是振幅平方（Zb039 定理 3.2）}.\;}
+\tag{3.3}
+\]</span></p>
+<hr />
+<h2 id="势历史二阶惯性">§4 势历史：二阶惯性</h2>
+<blockquote>
+<p id="def-4-1"><strong>定义 4.1（势的自身演化）.</strong> 源由记录驱动 <span class="math inline">\(x(t)=R_t-\bar R_t\)</span>，势取二阶形成：</p>
+</blockquote>
+<p><span class="math display">\[
+\partial_t^2\varphi=-c^2L\varphi+x(t).
+\tag{4.1}
+\]</span></p>
+<blockquote>
+<p id="prop-4-2"><strong>命题 4.2（色散与模态）.</strong> 无源时 (4.1) 的解按 <span class="math inline">\(L\)</span> 的本征集展开：</p>
+</blockquote>
+<p><span class="math display">\[
+\varphi(t)=a_0+b_0t+\sum_{\lambda_k&gt;0}\left[a_k\cos(\omega_kt)+\frac{b_k}{\omega_k}\sin(\omega_kt)\right],\qquad \omega_k^2=c^2\lambda_k .
+\tag{4.2}
+\]</span></p>
+<p>零模 <span class="math inline">\((\lambda=0)\)</span> 作匀速运动，非零模按 <span class="math inline">\(\omega_k\)</span> 振荡。</p>
+<p><em>证明.</em> 代入 <span class="math inline">\(e^{i\omega t}u\)</span>，得 <span class="math inline">\(-\omega^2u=-c^2\lambda u\)</span>，即 <span class="math inline">\(\omega^2=c^2\lambda\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（R4）</strong>：K4 的 <span class="math inline">\(L\)</span> 谱为 <span class="math inline">\(\{0,4,4,4\}\)</span>。对二阶方程 (4.1)，零模加速度为零，非零模频率为 <span class="math inline">\(\omega=\sqrt{4c^2}\)</span>；取 <span class="math inline">\(c^2=0.8\)</span> 做一整周期数值回返，最大误差为 <span class="math inline">\(4.1\times10^{-12}\)</span>。</p>
+<p><span class="math display">\[
+\boxed{\;\text{势的历史把「记录的变化」变成「传播」：源是代数量，源的过去是初始条件}.\;}
+\tag{4.3}
+\]</span></p>
+<p><strong>记账.</strong> <span class="math inline">\(c\)</span> 是单位（Zb005）；源取差分 <span class="math inline">\(R_t-\bar R_t\)</span> 是<strong>结构选择（I）</strong>（Zb008 判能量为差分型）。</p>
+<hr />
+<h2 id="端口接收与发出">§5 端口：接收与发出</h2>
+<h3 id="端口是切分">5.1 端口是切分</h3>
+<blockquote>
+<p id="def-5-1"><strong>定义 5.1（端口）.</strong> 设全系统分解为</p>
+</blockquote>
+<p><span class="math display">\[
+\mathcal H=\mathcal H_{\rm sys}\otimes\mathcal H_{\rm port_1}\otimes\cdots\otimes\mathcal H_{\rm port_n}.
+\tag{5.1}
+\]</span></p>
+<p>「端口」是切分中与外部耦合的那一块。端口数 <span class="math inline">\(n\)</span> 与每端口维数 <span class="math inline">\(d_a\)</span> 都是<strong>结构选择（I）</strong>。</p>
+<p><strong>读法.</strong> 端口不是额外的力，也不是额外的场；它是<strong>子系统边界上的一块</strong>。它与 Zb028 的张量积结构、Zb023 推论 3.3 的切分自由度同源。</p>
+<h3 id="输入耦合改变端口不改变系统">5.2 输入：耦合改变端口，不改变系统</h3>
+<blockquote>
+<p id="prop-5-2"><strong>命题 5.2（无信号）.</strong> 设 <span class="math inline">\(\rho=\rho_{\rm sys}\otimes\rho_{\rm port}\)</span>。对端口侧任意幺正 <span class="math inline">\(U\)</span>，系统的约化态不变：</p>
+</blockquote>
+<p><span class="math display">\[
+\operatorname{tr}_{\rm port}\bigl[(I\otimes U)\rho(I\otimes U)^\ast\bigr]=\rho_{\rm sys}.
+\tag{5.2}
+\]</span></p>
+<p><em>证明.</em> 在正交基下展开 <span class="math inline">\(\rho_{\rm sys}=\sum_i p_i\lvert i\rangle\langle i\rvert\)</span>、<span class="math inline">\(\rho_{\rm port}=\sum_aq_a\lvert a\rangle\langle a\rvert\)</span>。对端口取部分迹后，<span class="math inline">\(\sum_aq_a(u_{ca}u^\ast_{bc})=\delta_{cb}\sum_aq_a=\delta_{cb}\)</span>，故只余 <span class="math inline">\(\rho_{\rm sys}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（P1）</strong>：<span class="math inline">\(d_{\rm sys}=2\)</span>、<span class="math inline">\(d_{\rm port}=3\)</span>，积态上随机 20 个端口幺正，系统约化态最大偏差 <span class="math inline">\(5.6\times10^{-16}\)</span>。</p>
+<p><span class="math display">\[
+\boxed{\;\text{端口只接收：外部的扰动改变端口，系统侧看不见它}.\;}
+\tag{5.3}
+\]</span></p>
+<p><strong>读法.</strong> 这条与 Zb021 定理 2.2 同源（「无信号」不需要因果性或相对论）。系统要「感觉到」输入，只能通过之后与端口的再耦合。</p>
+<h3 id="输出与记录的双向位置">5.3 输出与记录的双向位置</h3>
+<blockquote>
+<p id="prop-5-3"><strong>命题 5.3（记录的双向位置）.</strong> 同一份记录 <span class="math inline">\(R\)</span> 同时出现在链的两端：它作为回写的<strong>来源</strong>（§2 的三段核 <span class="math inline">\(K\)</span>），也作为读出的<strong>输出</strong>（Zb018 的读出计数）。两个角色由不同的算子实现。</p>
+</blockquote>
+<p><em>证明.</em> 回写算子 <span class="math inline">\(K\)</span> 作用在 <span class="math inline">\(R\)</span> 上给出 <span class="math inline">\(\mathrm{seed}=KR\)</span>；读出算子由读出族 <span class="math inline">\(\{P_k\}\)</span> 给出计数 <span class="math inline">\(\operatorname{tr}(\rho P_k)\)</span>。两者作用的对象不同，故可同时有定义。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（P3）</strong>：<span class="math inline">\(R=(5,2,0.5,0)\)</span>；自指核给 <span class="math inline">\((5,2,0.5,0)\)</span>，一跳核给 <span class="math inline">\((2,5.5,2,0.5)\)</span>。</p>
+<p><span class="math display">\[
+\boxed{\;\text{一次动作既是被记录的对象，又是下一次记录的来源：同一份 }R\text{ 的两个算子}.\;}
+\tag{5.4}
+\]</span></p>
+<h3 id="端口的记忆通道的窗口">5.4 端口的记忆：通道的窗口</h3>
+<blockquote>
+<p id="def-5-4"><strong>定义 5.4（端口的记忆核）.</strong> 端口输入 <span class="math inline">\(x_t\)</span> 经一步时间窗为 <span class="math inline">\(\Delta t\)</span>、记忆参数为 <span class="math inline">\(\tau\)</span> 的因果指数核平滑：</p>
+</blockquote>
+<p><span class="math display">\[
+K_n=e^{-n\Delta t/\tau},\qquad
+y_t=\frac{\sum_{n\ge0}K_nx_{t-n}}{\sum_{n\ge0}K_n}.
+\tag{5.5}
+\]</span></p>
+<blockquote>
+<p id="prop-5-5"><strong>命题 5.5（窄带保留、宽带平滑）.</strong> 设驱动有自相关时间 <span class="math inline">\(\tau_{\rm in}\)</span>。<span class="math inline">\(\tau_{\rm in}\gg\tau\)</span> 时输出保留输入的幅度；<span class="math inline">\(\tau_{\rm in}\ll\tau\)</span> 时输出被平滑。</p>
+</blockquote>
+<p><em>证明.</em> 指数核的频谱在频宽 <span class="math inline">\(1/\tau\)</span> 内近似平，其外衰减。窄带信号的能量在通带内，故保留；宽带信号大部分在通带外，故被抹平。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（P2）</strong>：<span class="math inline">\(\tau=5\)</span>；去掉卷积边界后，窄带（周期 <span class="math inline">\(25\)</span> 的余弦）保留比 <span class="math inline">\(0.624\)</span>，白噪声 <span class="math inline">\(0.239\)</span>。</p>
+<p><span class="math display">\[
+\boxed{\;\text{端口是一个带宽有限的窗口：它决定「哪些输入听得见」}.\;}
+\tag{5.6}
+\]</span></p>
+<h3 id="端口计数">5.5 端口计数</h3>
+<blockquote>
+<p id="prop-5-6"><strong>命题 5.6（可区分输入数）.</strong> <span class="math inline">\(n\)</span> 个端口、每端口 <span class="math inline">\(k\)</span> 个可区分读数，顺序读数给 <span class="math inline">\(nk\)</span> 个读数对；同时读数给 <span class="math inline">\(k^n\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 顺序读数取直积的计数 <span class="math inline">\(n\cdot k\)</span>；同时读数按直积计数 <span class="math inline">\(k^n\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（P4）</strong>：<span class="math inline">\(n=5\)</span>、<span class="math inline">\(k=4\)</span>，顺序读数对 <span class="math inline">\(=20\)</span>。</p>
+<h3 id="端口与回写合成一条链">5.6 端口与回写合成一条链</h3>
+<p><span class="math display">\[
+\text{外部}\to\text{端口}\to\text{系统}\to\text{端口}\to R\xrightarrow[\text{三段核}]{\text{§2}}\mathrm{seed}\to\text{系统}.
+\tag{5.7}
+\]</span></p>
+<p>链上三个角色：<strong>端口</strong>管收与发，<strong>系统</strong>管决定，<strong>记录</strong>管累积。</p>
+<hr />
+<h2 id="端口记忆时间的量纲">§6 端口记忆时间的量纲</h2>
+<blockquote>
+<p id="prop-6-1"><strong>命题 6.1（<span class="math inline">\(\tau\)</span> 是步数）.</strong> 记忆核 <span class="math inline">\(K(t)=e^{-t/\tau}\)</span> 里的 <span class="math inline">\(t\)</span> 以<strong>步</strong>计；<span class="math inline">\(\tau\)</span> 与 <span class="math inline">\(t\)</span> 同单位，故 <span class="math inline">\(\tau\)</span> 是<strong>无量纲的步数</strong>，不是秒。</p>
+</blockquote>
+<p><em>证明.</em> 指数 <span class="math inline">\(t/\tau\)</span> 必须无量纲。<span class="math inline">\(t\)</span> 是整数步，故 <span class="math inline">\(\tau\)</span> 以同一单位计。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-6-2"><strong>命题 6.2（不变式：换步长，<span class="math inline">\(\tau\)</span> 不动）.</strong> 几何单位自由（Zb005 定义 4.1）意味着 <span class="math inline">\(a\)</span> 可任取；取 <span class="math inline">\(\Delta t=a/c\)</span>（Zb005 推论 4.7）。则对任意缩放因子 <span class="math inline">\(k\ne0\)</span></p>
+</blockquote>
+<p><span class="math display">\[
+\frac{a\cdot k}{\Delta t\cdot k}=\frac{a}{\Delta t}=c,\qquad \tau\ \text{（步）在此缩放下不变}.
+\tag{6.1}
+\]</span></p>
+<p><em>证明.</em> 商中 <span class="math inline">\(k\)</span> 相消；<span class="math inline">\(\tau\)</span> 是步的数目，与 <span class="math inline">\(a\)</span> 的具体取值无关。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（T2）</strong>：<span class="math inline">\(a\in\{0.5,1,2\}\times2.7334\times10^{-13}\)</span> m 时 <span class="math inline">\(a/\Delta t=2.9980\times10^{8}\)</span> m/s 不变。</p>
+<blockquote>
+<p id="prop-6-3"><strong>命题 6.3（截止角频率）.</strong> 端口的通带以角频率 <span class="math inline">\(\omega_c=1/\tau\)</span>（每步）为界；循环频率为</p>
+</blockquote>
+<p><span class="math display">\[
+f_c=\frac{c}{2\pi a\,\tau}.
+\tag{6.2}
+\]</span></p>
+<p><em>证明.</em> 每步相位 <span class="math inline">\(\omega=2\pi f\Delta t\)</span>；令 <span class="math inline">\(\omega=1/\tau\)</span>，代入 <span class="math inline">\(\Delta t=a/c\)</span> 得 <span class="math inline">\(f=c/(2\pi a\tau)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（T3）</strong>：<span class="math inline">\(\tau=2\)</span>、<span class="math inline">\(5\)</span>、<span class="math inline">\(20\)</span> 时 <span class="math inline">\(\omega_c=0.5\)</span>、<span class="math inline">\(0.2\)</span>、<span class="math inline">\(0.05\)</span>（每步），对应 <span class="math inline">\(f=8.73\times10^{19}\)</span>、<span class="math inline">\(3.49\times10^{19}\)</span>、<span class="math inline">\(8.73\times10^{18}\)</span> Hz。</p>
+<p><span class="math display">\[
+\boxed{\;\tau\ \text{没有自己的锚：它只以步计，换到秒只能经由 }a\ \text{与 }c\ \text{这一条不变式}.\;}
+\tag{6.3}
+\]</span></p>
+<p><strong>读法.</strong> 这一节把「端口记忆时间是多久」从待定参数变成一个<strong>二步读数</strong>：先给 <span class="math inline">\(\tau\)</span>（步数，结构选择 I），再给 <span class="math inline">\(a\)</span>（锚，单位）；二者合起来才给出秒。<span class="math inline">\(\tau\)</span> 本身<strong>不引入第二个量纲标度</strong>——它不会像第二个锚那样要求登记一个外部的无量纲比（Zb005 规则 4.6）。</p>
+<p><span class="math display">\[
+\underbrace{\tau}_{\text{结构选择（步）}}\longrightarrow \underbrace{f_c=\frac{c}{2\pi a\tau}}_{\text{物理读数}}
+\qquad\text{只经由 }(a,c)\text{ 换算}.
+\tag{6.4}
+\]</span></p>
+<hr />
+<h2 id="端口到记录的通道容量">§7 端口到记录的通道容量</h2>
+<h3 id="三个量确定容量">7.1 三个量确定容量</h3>
+<blockquote>
+<p id="def-7-1"><strong>定义 7.1（计数分辨率模型）.</strong> 噪声底取为 <span class="math inline">\(\kappa&gt;0\)</span>，连续记录轴按 <span class="math inline">\(\kappa\)</span> 分箱；<span class="math inline">\(\lambda\)</span> 表示零以上可分箱的增量个数。三个量是：</p>
+<ol type="i">
+<li>带宽 <span class="math inline">\(\omega_c=1/\tau\)</span>（§6 命题 6.3；每步）；</li>
+<li>噪声底 <span class="math inline">\(\kappa\)</span>（端口本身的涨落，结构选择 I）；</li>
+<li>可分辨增量数 <span class="math inline">\(\lambda\in\mathbb Z_{\ge0}\)</span>。</li>
+</ol>
+</blockquote>
+<blockquote>
+<p id="prop-7-2"><strong>命题 7.2（有限等级的信息上界）.</strong> 在定义 7.1 的分箱模型中，可分辨等级数为 <span class="math inline">\(N=1+\lfloor\lambda/\kappa\rfloor\)</span>。若记录只保留等级编号且无额外连续自由度，则记录熵满足</p>
+</blockquote>
+<p><span class="math display">\[
+I_{\rm rec}\ \le\ \ln N\ \le\ \ln(1+\lambda/\kappa),
+\tag{7.1}
+\]</span></p>
+<p>其中 <span class="math inline">\(\kappa\)</span> 是噪声底。<span class="math inline">\(\lambda\gg\kappa\)</span> 时 <span class="math inline">\(I_{\rm rec}\approx\ln(\lambda/\kappa)\)</span>。</p>
+<p><em>证明.</em> 有限 <span class="math inline">\(N\)</span> 个等级上的熵不超过 <span class="math inline">\(\ln N\)</span>（Zb047 定理 2.2）；又 <span class="math inline">\(\lfloor x\rfloor\le x\)</span>，故 <span class="math inline">\(N\le1+\lambda/\kappa\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（C3）</strong>：<span class="math inline">\(\kappa=1\)</span> 时，<span class="math inline">\(\lambda=1,10,10^2,10^3,10^4\)</span> 给严格界 <span class="math inline">\(\ln N=0.693, 2.398, 4.615, 6.909, 9.210\)</span>。</p>
+<p><span class="math display">\[
+\boxed{\;\lambda\gg\kappa\text{ 时，信息界约随 }\lambda\text{ 对数增长；}\lambda\text{ 翻倍约加 }\ln2\approx0.693\;\;}
+\tag{7.2}
+\]</span></p>
+<p><strong>读法.</strong> 这是分箱模型下的基数上限。若不假设每个记录值只编码一个有限等级，或允许记录保留连续自由度，<span class="math inline">\(\ln\lambda\)</span> 不自动成为物理容量上界。</p>
+<h3 id="带宽把输入截成哪一段">7.2 带宽把输入截成哪一段</h3>
+<blockquote>
+<p id="prop-7-3"><strong>命题 7.3（白噪声的残余）.</strong> 未归一化连续记忆核 <span class="math inline">\(K(t)=e^{-t/\tau}\)</span> 的传递权重为</p>
+</blockquote>
+<p><span class="math display">\[
+\left|\hat K(\omega)\right|^2=\frac{\tau^2}{1+(\omega\tau)^2}.
+\tag{7.3}
+\]</span></p>
+<p>对单位离散核 <span class="math inline">\(h_n=K_n/\sum_jK_j\)</span>，白噪声输出的方差比等于 <span class="math inline">\(\sum_nh_n^2\)</span>。<span class="math inline">\(\omega\gg1/\tau\)</span> 处 <span class="math inline">\(\left|\hat K\right|^2\propto\omega^{-2}\)</span>。</p>
+<p><em>证明.</em> 指数核的傅里叶变换是 <span class="math inline">\(\tau/(1+i\omega\tau)\)</span>，取模方即得。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（C1）</strong>：对单位离散核，<span class="math inline">\(\tau=2,5,10\)</span> 的方差比分别为 <span class="math inline">\(0.245,0.100,0.050\)</span>，与 <span class="math inline">\(\sum h_n^2\)</span> 一致。单边 FFT 的平均值 (1/2) 不是时域残余方差。</p>
+<h3 id="分辨上限">7.3 分辨上限</h3>
+<blockquote>
+<p id="prop-7-4"><strong>命题 7.4（半深分辨判据）.</strong> 两个等幅事件相隔 <span class="math inline">\(\Delta t\)</span> 步。采用“中点相对峰值降到一半以下”为可分辨判据，则</p>
+</blockquote>
+<p><span class="math display">\[
+\Delta t &gt; 2\tau\ln(2+\sqrt3)\approx2.634\tau .
+\tag{7.4}
+\]</span></p>
+<p><em>证明.</em> 两个单边指数响应在中点为 <span class="math inline">\(2e^{-\Delta t/(2\tau)}\)</span>，在端点附近峰值合计为 <span class="math inline">\(1+e^{-\Delta t/\tau}\)</span>。令比值小于 <span class="math inline">\(1/2\)</span>，写 <span class="math inline">\(x=e^{-\Delta t/(2\tau)}\)</span>： <span class="math display">\[
+\frac{2x}{1+x^2}&lt;\frac12\iff x&lt;2-\sqrt3.
+\]</span> 取对数得 (7.4)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（C2）</strong>：<span class="math inline">\(\tau=5\)</span> 时阈值为 <span class="math inline">\(13.1696\)</span> 步；<span class="math inline">\(0.99\)</span> 倍阈值给 <span class="math inline">\(0.5057\)</span>，<span class="math inline">\(1.01\)</span> 倍阈值给 <span class="math inline">\(0.4943\)</span>。</p>
+<p><span class="math display">\[
+\boxed{\;\text{半深判据下，端口记录分辨两个事件要求 }\Delta t&gt;2\tau\ln(2+\sqrt3)\;\;}
+\tag{7.5}
+\]</span></p>
+<h3 id="容量与记录量的关系">7.4 容量与记录量的关系</h3>
+<p><span class="math display">\[
+\underbrace{C=\ln(1+\lambda/\kappa)}_{\text{计数侧上界}}
+\quad + \quad
+\underbrace{\Delta t&gt;2\tau\ln(2+\sqrt3)}_{\text{时间侧分辨}}
+\quad\Longrightarrow\quad
+\text{每秒可写入的位数}\ \le\ \frac{c}{a}\cdot\frac{\ln(1+\lambda/\kappa)}{2\tau\ln(2+\sqrt3)}.
+\tag{7.6}
+\]</span></p>
+<p><strong>记账</strong>：分箱模型、<span class="math inline">\(\kappa\)</span> 的数值和带宽 <span class="math inline">\(1/\tau\)</span> 的取法都是<strong>结构选择（I）／具名条件（C）</strong>；给定它们，(7.1)–(7.6) 才是条件结论。</p>
+<hr />
+<h2 id="区域生长区域-端口-记录">§8 区域生长：区域 + 端口 + 记录</h2>
+<h3 id="三个输入">8.1 三个输入</h3>
+<blockquote>
+<p id="def-8-1"><strong>定义 8.1（身体作为区域）.</strong> 把「身体」写成三个输入之和（都是结构选择 I）：</p>
+</blockquote>
+<p><span class="math display">\[
+\text{身体}=\underbrace{R}_{\text{区域}}\ +\ \underbrace{n,\ d_a,\ \tau}_{\text{端口}}\ +\ \underbrace{\lambda}_{\text{记录}} .
+\tag{8.1}
+\]</span></p>
+<ul>
+<li><strong>区域</strong> <span class="math inline">\(R=(\Gamma_R,T_R,\tau)\)</span>：舞台的一个子图（Zb071 定义 1.1），大小记 <span class="math inline">\(V=|V_R|\)</span>；</li>
+<li><strong>端口</strong>：<span class="math inline">\(n\)</span> 个端口，每端口维数 <span class="math inline">\(d_a\)</span>（§5 定义 5.1）；</li>
+<li><strong>记录</strong> <span class="math inline">\(\lambda\)</span>：该区域上的闭合计数（§1 定义 1.1）。</li>
+</ul>
+<p><span class="math display">\[
+\boxed{\;\text{身体不是库里的原语：它是区域 ＋ 端口 ＋ 记录三者的一个切分.}\;}
+\tag{8.2}
+\]</span></p>
+<p><strong>边界（必须同读）</strong>：Zb071 命题 3.2 说明，<strong>有限区域里的因果链必有端点、端点必穿出区域</strong>；所以「身体」不是因果链的容器，而是因果链<strong>经过并留下计数</strong>的一块地方。这就是端口要存在的结构原因：链的端点就是端口。</p>
+<h3 id="生长方程">8.2 生长方程</h3>
+<blockquote>
+<p id="prop-8-2"><strong>命题 8.2（生长与饱和）.</strong> 设区域大小 <span class="math inline">\(V\)</span> 的更新受两个因素驱动：闭合率 <span class="math inline">\(p\)</span>（每代闭合事件的比例）产生增长，衰减率 <span class="math inline">\(\lambda_d\)</span> 产生损耗，容量上限 <span class="math inline">\(V_{\max}\)</span> 产生饱和：</p>
+</blockquote>
+<p><span class="math display">\[
+\dot V=p\,V\Bigl(1-\frac{V}{V_{\max}}\Bigr)-\lambda_d\,V .
+\tag{8.3}
+\]</span></p>
+<p>则定态为</p>
+<p><span class="math display">\[
+V^\star=V_{\max}\Bigl(1-\frac{\lambda_d}{p}\Bigr)\quad(p&gt;\lambda_d);\qquad V^\star=0\quad(p\le\lambda_d).
+\tag{8.4}
+\]</span></p>
+<p><em>证明.</em> 令 <span class="math inline">\(\dot V=0\)</span>：<span class="math inline">\(V=0\)</span> 或 <span class="math inline">\(p(1-V/V_{\max})=\lambda_d\)</span>，解出 (8.4)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（G1）</strong>：<span class="math inline">\(\lambda_d=1\)</span>、<span class="math inline">\(V_{\max}=100\)</span>；<span class="math inline">\(p=0.2,0.5,1\)</span> 给 <span class="math inline">\(V^\star=0\)</span>（未过阈值），<span class="math inline">\(p=2,5\)</span> 给 <span class="math inline">\(V^\star=50,80\)</span>。</p>
+<h3 id="稳定化与耦合的关系">8.3 稳定化与耦合的关系</h3>
+<blockquote>
+<p id="prop-8-3"><strong>命题 8.3（<span class="math inline">\(V^\star\)</span> 是稳定定态）.</strong> 在 <span class="math inline">\(V^\star&gt;0\)</span> 处，</p>
+</blockquote>
+<p><span class="math display">\[
+f&#39;(V^\star)=-\lambda_d&lt;0,\qquad f&#39;&#39;(V^\star)=-\frac{2p}{V_{\max}}&lt;0 .
+\tag{8.5}
+\]</span></p>
+<p>故生长曲线在 <span class="math inline">\(V^\star\)</span> 处收敛，收敛时间 <span class="math inline">\(\sim1/\lambda_d\)</span>。</p>
+<p><em>证明.</em> 对 (8.3) 求导：<span class="math inline">\(f&#39;(V)=p(1-2V/V_{\max})-\lambda_d\)</span>；代入 (8.4) 得 <span class="math inline">\(f&#39;(V^\star)=-\lambda_d\)</span>。二阶导 <span class="math inline">\(f&#39;&#39;=-2p/V_{\max}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（G3）</strong>：<span class="math inline">\(p=2\)</span>、<span class="math inline">\(V^\star=50\)</span> 处数值差分给 <span class="math inline">\(f&#39;(V^\star)=-1.0000\)</span>、<span class="math inline">\(f&#39;&#39;(V^\star)=-0.040000\)</span>，与解析式一致。</p>
+<h3 id="记录在这里起什么作用">8.4 记录在这里起什么作用</h3>
+<blockquote>
+<p id="prop-8-4"><strong>命题 8.4（候选耦合随记录递减）.</strong> 取记录总量 <span class="math inline">\(H=\sum_v\lambda_v\)</span>，并<strong>指定</strong>候选耦合</p>
+</blockquote>
+<p><span class="math display">\[
+g(H)=e^{-H/H_c}.
+\tag{8.6}
+\]</span></p>
+<p>则 <span class="math inline">\(g\)</span> 随 <span class="math inline">\(H\)</span> <strong>单调递减</strong>。这条只判定候选函数的方向，不判定区域生长与记录之间的因果关系。</p>
+<p><em>证明.</em> <span class="math inline">\(g\)</span> 对 <span class="math inline">\(H\)</span> 的导数 <span class="math inline">\(-e^{-H/H_c}/H_c&lt;0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（G2）</strong>：<span class="math inline">\(H_c=60\)</span>；<span class="math inline">\(H=10,60,300,1000\)</span> 给 <span class="math inline">\(g=0.8465,0.3679,0.0067,5.78\times10^{-8}\)</span>。</p>
+<p><span class="math display">\[
+\boxed{\;\text{候选耦合 }g(H)\text{ 随记录总量递减；它与生长方程的关系仍由结构选择给定}\;}
+\tag{8.7}
+\]</span></p>
+<p><strong>读法.</strong> <span class="math inline">\(g(H)=e^{-H/H_c}\)</span> 本身只是递减候选，并不出现在 (8.3) 的 <span class="math inline">\(p\)</span> 或 <span class="math inline">\(\lambda_d\)</span> 中。要把「记录越多、耦合越弱」接到区域生长，必须额外规定 <span class="math inline">\(g\)</span> 如何进入方程；本篇不把这一步写成导出。</p>
+<h3 id="先决条件决定模型能不能用">8.5 先决条件（决定模型能不能用）</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">条件</th>
+<th style="text-align: left;">库内状态</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">区域 <span class="math inline">\(R\)</span> 与「身体」的对应</td>
+<td style="text-align: left;">建模选择，旧库推导稿明确标注</td>
+<td style="text-align: left;">结构选择（I）</td>
+</tr>
+<tr>
+<td style="text-align: left;">闭合率 <span class="math inline">\(p\)</span>、衰减 <span class="math inline">\(\lambda_d\)</span>、容量 <span class="math inline">\(V_{\max}\)</span></td>
+<td style="text-align: left;">输入</td>
+<td style="text-align: left;">结构选择（I）</td>
+</tr>
+<tr>
+<td style="text-align: left;">记录 <span class="math inline">\(\lambda\)</span> 与生长方程的联系</td>
+<td style="text-align: left;">候选 <span class="math inline">\(g(H)\)</span> 尚未接入生长方程</td>
+<td style="text-align: left;">开放（背靠 Zb074 命题 8.4）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\lambda\to\)</span> 几何的映射</td>
+<td style="text-align: left;">缺</td>
+<td style="text-align: left;">开放（背靠 Zb074 命题 3.2）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>边界</strong>：本节的生长方程是<strong>最小模型</strong>，不是从公理推出的定理；它的作用是给「身体」一个可写的形状，并给出两条可反驳的预言：</p>
+<ol type="1">
+<li><strong>恒定闭合率</strong>下区域大小应趋于定值（而非无界增长）；</li>
+<li><strong>记录总量</strong>越过 <span class="math inline">\(H_c\)</span> 后，区域与记录的耦合应显著下降。</li>
+</ol>
+<hr />
+<h2 id="两种读法总量驱动与形状驱动">§9 两种读法：总量驱动与形状驱动</h2>
+<h3 id="差在-g-是否依赖总量">9.1 差在 <span class="math inline">\(g\)</span> 是否依赖总量</h3>
+<blockquote>
+<p id="def-9-1"><strong>定义 9.1（两种读法）.</strong> §8 的生长方程里，记录只通过一个耦合因子 <span class="math inline">\(g\)</span> 进入。两种读法：</p>
+</blockquote>
+<p><span class="math display">\[
+\text{A（总量驱动）}:\ g_A(H)=e^{-H/H_c};\qquad
+\text{B（形状驱动）}:\ g_B=g_B(s),\quad s=\frac{R}{H},\ H=\sum_vR_v .
+\tag{9.1}
+\]</span></p>
+<p>A 只依赖总量 <span class="math inline">\(H\)</span>；B 只依赖归一化正形状 <span class="math inline">\(s\)</span>，与总量无关。</p>
+<p>在把 §7 的计数上界用于 <span class="math inline">\(C(H)\)</span> 时，取当前记录总量 <span class="math inline">\(H\)</span> 作为该模型的等级增量参数 <span class="math inline">\(\lambda\)</span>。</p>
+<h3 id="有效写入峰还是单调">9.2 有效写入：峰还是单调</h3>
+<blockquote>
+<p id="prop-9-2"><strong>命题 9.2（A：有效写入有峰）.</strong> 记 <span class="math inline">\(C(H)=\ln(1+H/\kappa)\)</span>（§7 命题 7.2）。则</p>
+</blockquote>
+<p><span class="math display">\[
+F_A(H):=C(H)\,g_A(H)
+\tag{9.2}
+\]</span></p>
+<p>在</p>
+<p><span class="math display">\[
+(1+H^\star/\kappa)\ln(1+H^\star/\kappa)=\frac{H_c}{\kappa}
+\tag{9.3}
+\]</span></p>
+<p>处取极大。<span class="math inline">\(\kappa=1\)</span>、<span class="math inline">\(H_c=60\)</span> 给 <span class="math inline">\(H^\star\approx19.02\)</span>。</p>
+<p><em>证明.</em> <span class="math inline">\(F_A&#39;/F_A=C&#39;/C-g_A&#39;/g_A=1/[(1+H/\kappa)\kappa C]-1/H_c\)</span>；令其为零，等价于 (9.3)（<span class="math inline">\(C=\ln(1+H/\kappa)\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（S1）</strong>：网格极大 <span class="math inline">\(H^\star=19.021\)</span>，解析（二分）<span class="math inline">\(H^\star=19.021\)</span>。</p>
+<blockquote>
+<p id="prop-9-3"><strong>命题 9.3（B：有效写入单调）.</strong> 若 <span class="math inline">\(g_B\)</span> 与 <span class="math inline">\(H\)</span> 无关，则 <span class="math inline">\(F_B(H)=C(H)g_B\)</span> 随 <span class="math inline">\(H\)</span> 单调增。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(C(H)=\ln(1+H/\kappa)\)</span> 严格增，乘正常数 <span class="math inline">\(g_B\)</span> 仍严格增。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（S2）</strong>：<span class="math inline">\(H\in[10^{-3},200]\)</span> 上 <span class="math inline">\(C\)</span> 从 <span class="math inline">\(0.0010\)</span> 增到 <span class="math inline">\(5.3033\)</span>，无下降。</p>
+<p><span class="math display">\[
+\boxed{\;\text{两种读法给出方向相反的「有效写入—记录总量」曲线：A 有峰，B 单调}\;}
+\tag{9.4}
+\]</span></p>
+<h3 id="翻倍判据">9.3 翻倍判据</h3>
+<blockquote>
+<p id="prop-9-4"><strong>命题 9.4（总量翻倍）.</strong> <span class="math inline">\(H\to2H\)</span> 时：</p>
+</blockquote>
+<p><span class="math display">\[
+\frac{g_A(2H)}{g_A(H)}=e^{-H/H_c}&lt;1,\qquad
+\frac{g_B(2H)}{g_B(H)}=1 .
+\tag{9.5}
+\]</span></p>
+<p><em>证明.</em> 代入定义 9.1 直接得。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（S3）</strong>：<span class="math inline">\(H=30\to60\)</span> 时 A 的比值 <span class="math inline">\(0.6065=e^{-0.5}\)</span>，B 的比值 <span class="math inline">\(1\)</span>。</p>
+<h3 id="形状可读的带宽条件">9.4 形状可读的带宽条件</h3>
+<blockquote>
+<p id="prop-9-5"><strong>命题 9.5（槽频率可读的条件）.</strong> 若采用 Zb007 的频率读法，把槽 <span class="math inline">\(f_k\)</span> 解释为相位率，则它落在端口通带内当且仅当</p>
+</blockquote>
+<p><span class="math display">\[
+f_k\le\frac1\tau\quad\Longleftrightarrow\quad \tau\le\frac1{f_k}.
+\tag{9.6}
+\]</span></p>
+<p><em>证明.</em> 通带是 <span class="math inline">\(\omega\le\omega_c=1/\tau\)</span>；把槽的相位率记作 <span class="math inline">\(\omega=f_k\)</span> 即得。Zb007 到本段动力学频率的对应是<strong>具名条件（C）</strong>，不是由槽的静态比值自动推出。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（S4）</strong>：K4 三槽 <span class="math inline">\(f=(0.4055,0.6931,0.9808)\)</span>。读全需 <span class="math inline">\(\tau\le1/max f_k=1.0196\)</span>；只读最慢槽需 <span class="math inline">\(\tau\le2.4661\)</span>。<strong><span class="math inline">\(\tau=5\)</span> 时三槽全读不出。</strong></p>
+<p><span class="math display">\[
+\boxed{\;\text{读法 B 有额外面具：端口必须比形状变化快（}\tau\le1/\max f_k\text{）}\;}
+\tag{9.7}
+\]</span></p>
+<h3 id="判定">9.5 判定</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">读法</th>
+<th style="text-align: left;">与 §7 容量式</th>
+<th style="text-align: left;">方向</th>
+<th style="text-align: left;">额外要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A（总量）</td>
+<td style="text-align: left;">相容（容量式只约束总量侧）</td>
+<td style="text-align: left;">有效写入有峰 <span class="math inline">\(H^\star\)</span></td>
+<td style="text-align: left;">无</td>
+</tr>
+<tr>
+<td style="text-align: left;">B（形状）</td>
+<td style="text-align: left;">相容</td>
+<td style="text-align: left;">有效写入单调增</td>
+<td style="text-align: left;"><span class="math inline">\(\tau\le1/\max f_k\)</span>（读全形状）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>§7 的容量式不能判出哪一种</strong>：它只约束有限等级下的信息上界，不约束耦合因子 <span class="math inline">\(g\)</span> 是否依赖总量。判定要靠 §9.2 的峰形与 §9.5 的附加频率条件。</p>
+<h3 id="可反驳预言">9.6 可反驳预言</h3>
+<ol type="1">
+<li><strong>峰形</strong>：记录总量越过 <span class="math inline">\(H^\star\)</span> 后，生长率应下降（A）；</li>
+<li><strong>单调</strong>：生长率随总量单调升（B），且此时端口带宽必须足够（<span class="math inline">\(\tau\le1/\max f_k\)</span>）；</li>
+<li><strong>带宽门槛</strong>：若观测到「记录形状完全读不出」，则 <span class="math inline">\(\tau&gt;1/\min f_k\)</span>，读法 B 的形状通道关闭（在 K4 上即 <span class="math inline">\(\tau&gt;2.47\)</span>）。</li>
+</ol>
+<p><strong>边界</strong>：两种读法都是结构选择（I），不是定理；<span class="math inline">\(H^\star\)</span> 依赖 <span class="math inline">\(\kappa\)</span> 与 <span class="math inline">\(H_c\)</span>；读法 B 的 <span class="math inline">\(g_B\)</span> 具体形式未定，本节只判「它是否依赖总量」。</p>
+<hr />
+<h2 id="闭合与能量的释放">§10 闭合与能量的释放</h2>
+<h3 id="字面版零-零释放为零">10.1 字面版：零 → 零释放为零</h3>
+<blockquote>
+<p id="def-10-1"><strong>定义 10.1（能量与零）.</strong> 差分能量取 Zb008 定理 4.1：</p>
+</blockquote>
+<p><span class="math display">\[
+E(\delta)=\delta^{\mathsf T}L\delta\ge0,\qquad E(\delta)=0\iff\delta\ \text{在各连通分支上为常数}.
+\tag{10.1}
+\]</span></p>
+<p>舞台连通时零是 <span class="math inline">\(\ker L=\operatorname{span}\{\mathbf 1\}\)</span>（Zb001）；「回到零」即 <span class="math inline">\(\delta\to0\)</span>（模常数）。</p>
+<blockquote>
+<p id="prop-10-2"><strong>命题 10.2（零 → 零，释放为零）.</strong> 若闭合前 <span class="math inline">\(\delta_0=0\)</span>、闭合后 <span class="math inline">\(\delta_1=0\)</span>，则放出</p>
+</blockquote>
+<p><span class="math display">\[
+Q:=E(\delta_0)-E(\delta_1)=0 .
+\tag{10.2}
+\]</span></p>
+<p><em>证明.</em> 由 (10.1)，<span class="math inline">\(E(0)=0\)</span> 与 <span class="math inline">\(E(0)=0\)</span> 相减。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（K1）</strong>：<span class="math inline">\(\delta_0=\delta_1=0\)</span> 给 <span class="math inline">\(E_0=E_1=Q=0\)</span>。</p>
+<p><span class="math display">\[
+\boxed{\;\text{「从零出发、回到零」不释放能量：两端都是零，差为零}\;}
+\tag{10.3}
+\]</span></p>
+<h3 id="带初值放的是闭合前存的">10.2 带初值：放的是闭合前存的</h3>
+<blockquote>
+<p id="prop-10-3"><strong>命题 10.3（有偏离才放）.</strong> 若闭合前 <span class="math inline">\(\delta_0\ne0\)</span>、闭合后 <span class="math inline">\(\delta_1=0\)</span>，则</p>
+</blockquote>
+<p><span class="math display">\[
+Q=E(\delta_0)=\delta_0^{\mathsf T}L\delta_0&gt;0\quad(\delta_0\notin\ker L).
+\tag{10.4}
+\]</span></p>
+<p><em>证明.</em> <span class="math inline">\(E(\delta_0)&gt;0\)</span> 由 <span class="math inline">\(L|_{H_Q}\succ0\)</span>（Zb008 命题 4.2）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（K2）</strong>：K4 上 <span class="math inline">\(\delta_0=[1,-1,0,0]\)</span> 给 <span class="math inline">\(Q=8\)</span>。</p>
+<p><strong>读法.</strong> 闭合只是「把已有的偏离送回零」；释放的量由<strong>闭合之前</strong>的偏离决定，不由闭合动作本身产生。</p>
+<h3 id="时空变化版保守不释放耗散才释放">10.3 时空变化版：保守不释放，耗散才释放</h3>
+<blockquote>
+<p id="prop-10-4"><strong>命题 10.4（势的能量账）.</strong> 取二阶形成 <span class="math inline">\(\partial_t^2\varphi=-c^2L\varphi\)</span>（§4），定义</p>
+</blockquote>
+<p><span class="math display">\[
+E_\varphi=\tfrac12\langle\dot\varphi,\dot\varphi\rangle+\tfrac{c^2}2\langle\varphi,L\varphi\rangle .
+\tag{10.5}
+\]</span></p>
+<p>则：无阻尼时 <span class="math inline">\(E_\varphi\)</span> 守恒；加阻尼 <span class="math inline">\(\gamma&gt;0\)</span>（<span class="math inline">\(\partial_t^2\varphi=-c^2L\varphi-\gamma\dot\varphi\)</span>）时</p>
+<p><span class="math display">\[
+\dot E_\varphi=-\gamma\|\dot\varphi\|^2\le0 .
+\tag{10.6}
+\]</span></p>
+<p><em>证明.</em> 用 <span class="math inline">\(\dot\varphi\)</span> 点乘运动方程：<span class="math inline">\(\langle\dot\varphi,\ddot\varphi\rangle+c^2\langle\dot\varphi,L\varphi\rangle=-\gamma\|\dot\varphi\|^2\)</span>。左端恰是 <span class="math inline">\(\dot E_\varphi\)</span>（<span class="math inline">\(L\)</span> 自伴）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（K3）</strong>：K4、<span class="math inline">\(c^2=0.8\)</span>、<span class="math inline">\(\Delta t=0.01\)</span>、蛙跳 4000 步：无阻尼相对漂移 <span class="math inline">\(8.0\times10^{-5}\)</span>；<span class="math inline">\(\gamma=0.5\)</span> 时 <span class="math inline">\(E_\varphi\)</span> 从 <span class="math inline">\(3.199\)</span> 单调降到 <span class="math inline">\(0\)</span>。</p>
+<p><span class="math display">\[
+\boxed{\;\text{闭合的源跳变把能量注入势的模态；要「析放」需要耗散或辐射边界，否则只在动能与势能间振荡}\;}
+\tag{10.7}
+\]</span></p>
+<h3 id="构型差版初末不同才有-qdelta-e">10.4 构型差版：初末不同才有 <span class="math inline">\(Q=\Delta E\)</span></h3>
+<blockquote>
+<p><strong>引用（Zb065 定理 3.3，构型差）.</strong> 初末构型不同时：</p>
+</blockquote>
+<p><span class="math display">\[
+m_{\rm in}c^2=m_{\rm out}c^2+Q,\qquad Q=\Delta m\,c^2=\Delta E_B .
+\tag{10.8}
+\]</span></p>
+<p><strong>核验（K4）</strong>：D-T <span class="math inline">\(Q=17.59\)</span> MeV、裂变 <span class="math inline">\(Q=173.3\)</span> MeV。</p>
+<p><strong>读法.</strong> 这不是「零 → 零」，是「两个不同的闭合构型之间的差」。</p>
+<h3 id="判定表">10.5 判定表</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">版本</th>
+<th style="text-align: left;">释放 <span class="math inline">\(Q\)</span></th>
+<th style="text-align: left;">条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">字面：零 → 零</td>
+<td style="text-align: left;"><strong><span class="math inline">\(0\)</span></strong></td>
+<td style="text-align: left;">两端都是零</td>
+</tr>
+<tr>
+<td style="text-align: left;">带初值</td>
+<td style="text-align: left;"><span class="math inline">\(\delta_0^{\mathsf T}L\delta_0\)</span></td>
+<td style="text-align: left;">闭合前有偏离</td>
+</tr>
+<tr>
+<td style="text-align: left;">时空变化（保守）</td>
+<td style="text-align: left;"><strong><span class="math inline">\(0\)</span></strong></td>
+<td style="text-align: left;">无耗散／无辐射边界</td>
+</tr>
+<tr>
+<td style="text-align: left;">时空变化（耗散）</td>
+<td style="text-align: left;">注入 − 残留</td>
+<td style="text-align: left;"><span class="math inline">\(\gamma&gt;0\)</span> 或辐射边界</td>
+</tr>
+<tr>
+<td style="text-align: left;">构型差</td>
+<td style="text-align: left;"><span class="math inline">\(\Delta E\)</span></td>
+<td style="text-align: left;">初末构型不同</td>
+</tr>
+</tbody>
+</table>
+<p><strong>结论</strong>：猜想在<strong>字面版不成立</strong>——两端都是零，差为零。它在三种版本下成立：闭合前有偏离（放的是存储能）、有耗散或辐射边界（放的是注入后未留下的部分）、初末构型不同（<span class="math inline">\(Q=\Delta E\)</span>）。<strong>「时空变化造成释放」的正确形式是：闭合的源跳变把能量注入势的模态，之后由耗散或辐射边界送出；没有耗散，能量只在势与动能之间振荡。</strong></p>
+<h3 id="边界">10.6 边界</h3>
+<ol type="1">
+<li><span class="math inline">\(E=\delta^{\mathsf T}L\delta\)</span> 是<strong>差分型</strong>（Zb008 定理 4.1）：绝对零点没有意义，只有差有意义；「零 → 零」的 <span class="math inline">\(Q=0\)</span> 是这条记账的直接后果。</li>
+<li>势历史（§4 的二阶形成）是<strong>结构选择（I）</strong>；不加它，势瞬时跟随源，不存能量，也就没有可释放的部分。</li>
+<li>阻尼 <span class="math inline">\(\gamma\)</span> 与辐射边界都是<strong>结构选择（I）</strong>；给定它们，命题 10.4 是定理。</li>
+<li>命题 10.5 需要<strong>初末构型</strong>；单个闭合事件本身不给 <span class="math inline">\(Q\)</span>。</li>
+</ol>
+<hr />
+<h2 id="闭合前的存储能记录差分的二次型">§11 闭合前的存储能：记录差分的二次型</h2>
+<h3 id="存储能是什么">11.1 存储能是什么</h3>
+<blockquote>
+<p id="def-11-1"><strong>定义 11.1（存储能与记录差分）.</strong> 记录 <span class="math inline">\(R\)</span> 是闭合计数的累积（§1 定义 1.1）。取它的零和部分</p>
+</blockquote>
+<p><span class="math display">\[
+\delta:=R-\bar R\,\mathbf 1,\qquad \bar R=\frac1V\sum_vR_v .
+\tag{11.1}
+\]</span></p>
+<p><strong>存储能</strong>取差分能量（Zb008 定理 4.1）：</p>
+<p><span class="math display">\[
+E_{\rm store}:=E(\delta)=\delta^{\mathsf T}L\delta=\tfrac12\sum_{i,j}K_{ij}(\delta_i-\delta_j)^2 .
+\tag{11.2}
+\]</span></p>
+<p><strong>记账.</strong> 把「闭合前的偏离」取成「记录的零和部分」是<strong>结构选择（I）</strong>；给定它，<span class="math inline">\(E_{\rm store}\)</span> 是二次型。</p>
+<blockquote>
+<p id="prop-11-1"><strong>命题 11.1（均匀记录不存储）.</strong> 若 <span class="math inline">\(R=\bar R\,\mathbf 1\)</span>，则 <span class="math inline">\(\delta=0\)</span>，<span class="math inline">\(E_{\rm store}=0\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 代入 (11.1) 得 <span class="math inline">\(\delta=0\)</span>；由 (11.2) 与 <span class="math inline">\(L\mathbf 1=0\)</span> 得 <span class="math inline">\(E_{\rm store}=0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（L1）</strong>：<span class="math inline">\(H=0,8,32\)</span> 的均匀记录给 <span class="math inline">\(E_{\rm store}=0\)</span>。</p>
+<p><span class="math display">\[
+\boxed{\;\text{记录多不等于存储多：总量均匀时存储能为零}\;}
+\tag{11.3}
+\]</span></p>
+<h3 id="存储能由形状定不由总量定">11.2 存储能由形状定，不由总量定</h3>
+<blockquote>
+<p id="prop-11-2"><strong>命题 11.2（存储能不能只由总量决定）.</strong> 同一总量 <span class="math inline">\(H\)</span> 下，存在形状不同而 <span class="math inline">\(E_{\rm store}\)</span> 不同的记录；因此 <span class="math inline">\(E_{\rm store}\)</span> 不是 <span class="math inline">\(H\)</span> 的单变量函数。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(E_{\rm store}\)</span> 是 <span class="math inline">\(\delta\)</span> 的正定二次型。固定 <span class="math inline">\(H\)</span> 只固定 <span class="math inline">\(\delta\)</span> 的一个仿射超平面；在该超平面内改变方向即可改变二次型。K4 的 <span class="math inline">\(24,16,48\)</span> 给出显式例子。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（L2）</strong>：K4、<span class="math inline">\(H=8\)</span>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">记录</th>
+<th style="text-align: left;"><span class="math inline">\(\delta\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(E_{\rm store}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((4,2,1,1)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((2,0,-1,-1)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(24\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((3,3,1,1)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((1,1,-1,-1)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((5,1,1,1)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((3,-1,-1,-1)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(48\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[
+\boxed{\;\text{存储能是记录的形状泛函（非均匀性），不是总量的函数}\;}
+\tag{11.4}
+\]</span></p>
+<h3 id="一族显式标度e3h-42">11.3 一族显式标度：<span class="math inline">\(E=3(H-4)^2\)</span></h3>
+<blockquote>
+<p id="prop-11-3"><strong>命题 11.3（族 <span class="math inline">\((a,1,1,1)\)</span>）.</strong> K4 上取 <span class="math inline">\(R=(a,1,1,1)\)</span>，则</p>
+</blockquote>
+<p><span class="math display">\[
+E_{\rm store}=3(a-1)^2=3(H-4)^2,\qquad H=a+3 .
+\tag{11.5}
+\]</span></p>
+<p><em>证明.</em> K4 的 <span class="math inline">\(L=4I-J\)</span>，故对 <span class="math inline">\(\sum\delta=0\)</span> 有 <span class="math inline">\(\delta^{\mathsf T}L\delta=4\sum\delta^2-(\sum\delta)^2=4\sum\delta^2\)</span>。这里 <span class="math inline">\(\delta=(\tfrac{3(a-1)}4,-\tfrac{a-1}4,-\tfrac{a-1}4,-\tfrac{a-1}4)\)</span>，<span class="math inline">\(\sum\delta^2=\tfrac{3(a-1)^2}4\)</span>，故 <span class="math inline">\(E=3(a-1)^2\)</span>；代入 <span class="math inline">\(H=a+3\)</span> 得 (11.5)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（L3）</strong>：<span class="math inline">\(a=2,3,5,9\)</span> 给 <span class="math inline">\(E=3,12,48,192\)</span>，与 <span class="math inline">\(3(H-4)^2\)</span> 逐位一致。</p>
+<h3 id="与-10-的衔接释放-存储">11.4 与 §10 的衔接：释放 = 存储</h3>
+<blockquote>
+<p id="prop-11-4"><strong>命题 11.4（闭合释放的量）.</strong> 若闭合把 <span class="math inline">\(\delta\)</span> 送回零，则 §10 的释放量</p>
+</blockquote>
+<p><span class="math display">\[
+Q=E_{\rm store}=\delta^{\mathsf T}L\delta .
+\tag{11.6}
+\]</span></p>
+<p><em>证明.</em> §10 命题 10.3（<span class="math inline">\(\delta_0\ne0\)</span>、<span class="math inline">\(\delta_1=0\)</span> 时 <span class="math inline">\(Q=E(\delta_0)\)</span>）；代入 (11.2)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 于是「闭合释放多少」被定死为<strong>记录的差分二次型</strong>：</p>
+<p><span class="math display">\[
+Q=\delta^{\mathsf T}L\delta,\qquad \delta=R-\bar R\,\mathbf 1 .
+\tag{11.7}
+\]</span></p>
+<p><strong>特例</strong>：均匀记录（<span class="math inline">\(\delta=0\)</span>）时 <span class="math inline">\(Q=0\)</span>，<strong>无论 <span class="math inline">\(H\)</span> 多大</strong>。</p>
+<h3 id="判定-1">11.5 判定</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">问题</th>
+<th style="text-align: left;">判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">存储能 = 什么</td>
+<td style="text-align: left;"><strong>记录差分的二次型</strong> <span class="math inline">\(\delta^{\mathsf T}L\delta\)</span>，即记录的<strong>非均匀性</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">与总量的关系</td>
+<td style="text-align: left;">无直接关系；同 <span class="math inline">\(H\)</span> 不同形状给不同 <span class="math inline">\(E\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">与 §9 的一致性</td>
+<td style="text-align: left;">形状既决定耦合 <span class="math inline">\(g_B\)</span>（§9），也决定存储能（§11）</td>
+</tr>
+<tr>
+<td style="text-align: left;">与 §8 的一致性</td>
+<td style="text-align: left;">总量大但均匀 → 不存储、不释放</td>
+</tr>
+</tbody>
+</table>
+<p><strong>可检验</strong>：同一记录总量、不同分布 → 释放能不同；均匀记录 → 零释放。</p>
+<h3 id="边界-1">11.6 边界</h3>
+<ol type="1">
+<li><span class="math inline">\(\delta=R-\bar R\mathbf 1\)</span> 是<strong>结构选择（I）</strong>（源取差分，Zb008 判能量为差分型）；换成别的「偏离」定义，<span class="math inline">\(Q\)</span> 的数值变。</li>
+<li><span class="math inline">\(E_{\rm store}\le 4\sum\delta^2\)</span>（K4 上）且 <span class="math inline">\(\sum\delta^2\le H^2\)</span>，故存储能有<strong>总量上界</strong>；但族 <span class="math inline">\((a,1,1,1)\)</span> 显示上界随 <span class="math inline">\(H\)</span> 二次增长。</li>
+<li>存储能要变成释放，仍需 §10 的耗散或辐射出口；没有出口，<span class="math inline">\(Q\)</span> 只在动能与势能之间振荡。</li>
+<li>记录形状与几何的映射仍是开放（背靠 Zb074 命题 3.2）。</li>
+</ol>
+<hr />
+<h2 id="形状驱动的-g_b归一化与舞台选择">§12 形状驱动的 <span class="math inline">\(g_B\)</span>：归一化与舞台选择</h2>
+<h3 id="自然候选只依赖归一化形状">12.1 自然候选：只依赖归一化形状</h3>
+<blockquote>
+<p id="def-12-1"><strong>定义 12.1（零和形状耦合）.</strong> 对非均匀记录 <span class="math inline">\(\delta\ne0\)</span>，取零和方向 <span class="math inline">\(u\)</span> 与尺度 <span class="math inline">\(\sigma&gt;0\)</span>（结构选择 I）：</p>
+</blockquote>
+<p><span class="math display">\[
+u:=\frac{\delta}{\|\delta\|},\qquad
+g_B(u):=\exp\!\Bigl(-\frac{u^{\mathsf T}Lu}{\sigma^2}\Bigr).
+\tag{12.1}
+\]</span></p>
+<p><span class="math inline">\(u\)</span> 与总量 <span class="math inline">\(H\)</span> 无关（缩放 <span class="math inline">\(\delta\to k\delta\)</span> 不改变 <span class="math inline">\(u\)</span>），故 <span class="math inline">\(g_B\)</span> 在固定方向上满足 §9 读法 B 的总量无关条件。<span class="math inline">\(\delta=0\)</span> 时 <span class="math inline">\(u\)</span> 未定义，需在该点单独规定 <span class="math inline">\(g_B\)</span>。</p>
+<h3 id="判定一k4-上形状被抹平">12.2 判定一：K4 上形状被抹平</h3>
+<blockquote>
+<p id="prop-12-1"><strong>命题 12.1（K4 上 <span class="math inline">\(L|_{H_Q}=4I\)</span>）.</strong> K4 的拉普拉斯是 <span class="math inline">\(L=4I-J\)</span>，故对任何 <span class="math inline">\(\sum\omega=0\)</span> 的 <span class="math inline">\(\omega\)</span>：</p>
+</blockquote>
+<p><span class="math display">\[
+u^{\mathsf T}Lu=4\|u\|^2 .
+\tag{12.2}
+\]</span></p>
+<p><em>证明.</em> <span class="math inline">\(u^{\mathsf T}(4I-J)u=4\|u\|^2-(\sum u)^2=4\|u\|^2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-12-2"><strong>推论 12.2（K4 上这个二次型看不到方向）.</strong> <span class="math inline">\(\|u\|=1\)</span> 时 <span class="math inline">\(u^{\mathsf T}Lu=4\)</span>，故 <span class="math inline">\(g_B(u)=e^{-4/\sigma^2}\)</span> 与该零和二次型能分辨的方向无关。</p>
+</blockquote>
+<p><strong>核验（M1）</strong>：500 个随机零和形状，<span class="math inline">\(E\in[4.000000000000,4.000000000000]\)</span>。</p>
+<p><span class="math display">\[
+\boxed{\;\text{K4 太对称：形状驱动在 K4 上退化为常数}\;}
+\tag{12.3}
+\]</span></p>
+<h3 id="判定二需要谱多于两个值">12.3 判定二：需要谱多于两个值</h3>
+<blockquote>
+<p id="prop-12-3"><strong>命题 12.3（path16 上二次型有区别）.</strong> path16 的非零 <span class="math inline">\(L\)</span> 谱是 <span class="math inline">\(4\sin^2(k\pi/32)\)</span>，<span class="math inline">\(k=1,\dots,15\)</span>，共 15 个不同值；存在不同零和方向给出不同 <span class="math inline">\(u^{\mathsf T}Lu\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 谱值互不相同（<span class="math inline">\(\sin^2\)</span> 在 <span class="math inline">\((0,\pi/2)\)</span> 上严格增）。取两个位于不同本征向量的单位方向即得不同二次型值；下文给出端点对与中间对的显式数值。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（M2）</strong>：归一化零和方向的 <span class="math inline">\(E\)</span>：端点对 <span class="math inline">\(1\)</span>、中间对 <span class="math inline">\(3\)</span>、端部相邻对 <span class="math inline">\(3\)</span>。</p>
+<p><span class="math display">\[
+\boxed{\;\text{这个二次型形状耦合要求零和谱可分辨方向；K4 不能，path16 可以}\;}
+\tag{12.4}
+\]</span></p>
+<h3 id="判定三未归一化会破坏-b">12.4 判定三：未归一化会破坏 B</h3>
+<blockquote>
+<p id="prop-12-4"><strong>命题 12.4（用 <span class="math inline">\(E_{\rm store}\)</span> 当自变量会破坏 B 的条件）.</strong> 若取 <span class="math inline">\(g_B=g_B(E_{\rm store})\)</span>，由 §11 命题 11.3，族 <span class="math inline">\((a,1,1,1)\)</span> 给 <span class="math inline">\(E_{\rm store}=3(H-4)^2\)</span>。故 <span class="math inline">\(g_B\)</span> 随 <span class="math inline">\(H\)</span> 变，不再满足 B 的“与总量无关”定义。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(E_{\rm store}\)</span> 是 <span class="math inline">\(\delta\)</span> 的二次型；该族的 <span class="math inline">\(\delta\)</span> 幅度随 <span class="math inline">\(H\)</span> 变，故 <span class="math inline">\(E_{\rm store}\)</span> 随 <span class="math inline">\(H\)</span> 变。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>边界.</strong> “不再满足 B”只说明总量无关性失效，不推出它等于 §9 的特定函数 <span class="math inline">\(g_A(H)\)</span>，也不保证出现同一个峰。</p>
+<p><strong>核验（M3）</strong>：<span class="math inline">\(a=2,3,5,9\)</span> 给 <span class="math inline">\(E=3,12,48,192\)</span>。</p>
+<h3 id="判定表-1">12.5 判定表</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">形式</th>
+<th style="text-align: left;">依赖</th>
+<th style="text-align: left;">舞台要求</th>
+<th style="text-align: left;">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(g_B(u)\)</span>，<span class="math inline">\(u=\delta/\|\delta\|\)</span></td>
+<td style="text-align: left;">零和方向</td>
+<td style="text-align: left;">零和谱可分辨方向</td>
+<td style="text-align: left;"><strong>B 成立</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(g_B(E_{\rm store})\)</span></td>
+<td style="text-align: left;">方向＋总量尺度</td>
+<td style="text-align: left;">无</td>
+<td style="text-align: left;">B 的总量无关性失效</td>
+</tr>
+<tr>
+<td style="text-align: left;">K4 上的 <span class="math inline">\(g_B(u)\)</span></td>
+<td style="text-align: left;">常数</td>
+<td style="text-align: left;">零和谱只有一个值</td>
+<td style="text-align: left;">退化</td>
+</tr>
+</tbody>
+</table>
+<p><strong>与 §9 的一致性</strong>：B 的「与 <span class="math inline">\(H\)</span> 无关」由零和方向归一化保证；B 的「单调」在固定方向下是 <span class="math inline">\(C(H)\)</span> 的单调（§9 命题 9.3）。A 的峰属于函数 <span class="math inline">\(C(H)e^{-H/H_c}\)</span>，不能改标成未归一化的 <span class="math inline">\(E_{\rm store}\)</span>。</p>
+<h3 id="边界-2">12.6 边界</h3>
+<ol type="1">
+<li><span class="math inline">\(\sigma\)</span> 的数值是<strong>结构选择（I）</strong>；本节只给 <span class="math inline">\(g_B\)</span> 的形式，不给它的值。</li>
+<li><strong>K4 上该二次型退化是定理</strong>（<span class="math inline">\(L|_{H_Q}=4I\)</span>），不是数值巧合；这里只说明这个特定二次型不能分辨 K4 简并子空间内的方向。其他形状泛函不受此限制。</li>
+<li>path16 的数字是<strong>演示</strong>，不是物理预言；换图换尺度，<span class="math inline">\(E\)</span> 的具体值变。</li>
+<li>记录形状 <span class="math inline">\(\to\)</span> 几何的映射仍是开放（背靠 Zb074 命题 3.2）。</li>
+<li><span class="math inline">\(g_B\)</span> 取指数形式是<strong>结构选择（I）</strong>；K4 上无论换成什么函数，自变量都恒定。path16 上能否区分方向仍取决于替换后的函数是否在该标量自变量上非平凡，不能一概而论。</li>
+</ol>
+<hr />
+<h2 id="一次闭合释放多少锚的账">§13 一次闭合释放多少：锚的账</h2>
+<h3 id="为什么没有唯一数">13.1 为什么没有唯一数</h3>
+<p><span class="math inline">\(E_{\rm store}=\delta^{\mathsf T}L\delta\)</span> 是<strong>纯数</strong>（记录条数的单位，Zb008 定理 4.1）。换成焦耳需要一条<strong>锚</strong>（Zb005 定义 4.1）。库内有三个候选，量级差 <span class="math inline">\(10^{10}\)</span>：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">锚</th>
+<th style="text-align: left;">表达式</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">质量单元 <span class="math inline">\(A^2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(313.856\)</span> MeV（Zb065）</td>
+<td style="text-align: left;">质量-空间-能量转换的锚</td>
+</tr>
+<tr>
+<td style="text-align: left;">窗钟</td>
+<td style="text-align: left;"><span class="math inline">\(\hbar/\Delta t\)</span>，<span class="math inline">\(\Delta t=a/c\)</span>（§6 命题 6.2）</td>
+<td style="text-align: left;">结构（<span class="math inline">\(a\)</span> 是锚）</td>
+</tr>
+<tr>
+<td style="text-align: left;">热读出</td>
+<td style="text-align: left;"><span class="math inline">\(kT\ln2\)</span>（Zb059 条件层）</td>
+<td style="text-align: left;">条件（<span class="math inline">\(T\)</span> 是读出）</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[
+\varepsilon_{A^2}=5.03\times10^{-11}\ \text{J},\qquad
+\varepsilon_{\rm clock}=\frac{\hbar}{\Delta t}=1.16\times10^{-13}\ \text{J},\qquad
+\varepsilon_{kT}=2.97\times10^{-21}\ \text{J}.
+\tag{13.1}
+\]</span></p>
+<p><strong>核验（N2）</strong>：三者跨 <span class="math inline">\(10.2\)</span> 个量级。</p>
+<h3 id="人体尺度的格数">13.2 人体尺度的格数</h3>
+<blockquote>
+<p id="prop-13-1"><strong>命题 13.1（人体半径方向格数）.</strong> 取人体尺度 <span class="math inline">\(R=26\)</span> cm（旧库 §8.7 的 Dirichlet 球）、格距 <span class="math inline">\(a=2.7334\times10^{-13}\)</span> m（Zb005）：</p>
+</blockquote>
+<p><span class="math display">\[
+N=\frac{R}{a}=9.51\times10^{11}\ \text{格},\qquad
+\Delta t=\frac{a}{c}=9.1176\times10^{-22}\ \text{s}.
+\tag{13.2}
+\]</span></p>
+<p><em>证明.</em> 由 <span class="math inline">\(N=R/a\)</span> 与 <span class="math inline">\(a=2.7334\times10^{-13}\)</span> m、<span class="math inline">\(c=2.99792458\times10^{8}\)</span> m/s 直接代入（Zb005 定义 4.1）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（N1）</strong>：<span class="math inline">\(N=9.512\times10^{11}\)</span> 是半径方向格数，不是三维体积格数。</p>
+<h3 id="一生总释放">13.3 一生总释放</h3>
+<p>取一生闭合数 <span class="math inline">\(N_\star=2/\text{天}\times 80\ \text{年}=5.84\times10^{4}\)</span>（旧库 §7.10 的外部输入）。下面的表加了一条<strong>本篇未推出</strong>的额外假设：每次闭合都释放一个完整锚单位。它只用于条件量级估算：</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">锚</th>
+<th style="text-align: right;">单次 <span class="math inline">\(\varepsilon\)</span></th>
+<th style="text-align: right;">一生 <span class="math inline">\(H\varepsilon\)</span></th>
+<th style="text-align: right;">与一次心跳（<span class="math inline">\(1\)</span> J）之比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(A^2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.03\times10^{-11}\)</span> J</td>
+<td style="text-align: right;"><span class="math inline">\(2.94\times10^{-6}\)</span> J</td>
+<td style="text-align: right;"><span class="math inline">\(2.9\times10^{-6}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">窗钟</td>
+<td style="text-align: right;"><span class="math inline">\(1.16\times10^{-13}\)</span> J</td>
+<td style="text-align: right;"><span class="math inline">\(6.75\times10^{-9}\)</span> J</td>
+<td style="text-align: right;"><span class="math inline">\(6.8\times10^{-9}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">热读出</td>
+<td style="text-align: right;"><span class="math inline">\(2.97\times10^{-21}\)</span> J</td>
+<td style="text-align: right;"><span class="math inline">\(1.73\times10^{-16}\)</span> J</td>
+<td style="text-align: right;"><span class="math inline">\(1.7\times10^{-16}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[
+\boxed{\;\text{在“每次释放一个锚”的条件下，即使取最大的锚，一生总量也只到 }\mu\text{J 量级}\;}
+\tag{13.3}
+\]</span></p>
+<p><strong>核验（N3、N4）</strong>：<span class="math inline">\(2.94\times10^{-6}\)</span> J、<span class="math inline">\(6.75\times10^{-9}\)</span> J、<span class="math inline">\(1.73\times10^{-16}\)</span> J；最大锚/心跳 <span class="math inline">\(=2.9\times10^{-6}\)</span>。</p>
+<h3 id="判定-2">13.4 判定</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">问</th>
+<th style="text-align: left;">判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">一个锚值多少</td>
+<td style="text-align: left;">三条锚给 <span class="math inline">\(3\times10^{-21}\)</span>–<span class="math inline">\(1.2\times10^{-13}\)</span> J</td>
+</tr>
+<tr>
+<td style="text-align: left;">一生总量的条件估算</td>
+<td style="text-align: left;">在“每次一个锚”的附加假设下为 <span class="math inline">\(1.7\times10^{-16}\)</span>–<span class="math inline">\(2.9\times10^{-6}\)</span> J</td>
+</tr>
+<tr>
+<td style="text-align: left;">是否日常能量来源</td>
+<td style="text-align: left;">上述条件估算下，最大锚总量比一次心跳小 6 个量级</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> §10 的差分式要求同时给出初末构型，不能由闭合次数直接得到能量。这里的总量只在额外假设“一次闭合 = 一个质量单元”下成立，不能写成框架定理或物理预言。</p>
+<h3 id="用真空期望值-v-作锚">13.5 用真空期望值 <span class="math inline">\(v\)</span> 作锚</h3>
+<p><span class="math inline">\(v=246.2205\)</span> GeV 是 Zb005 的<strong>唯一锚</strong>（一切有量纲量 <span class="math inline">\(=c_Xv^{n_X}\)</span>）。把它用到闭合能量上，三种自然读法：</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">读法</th>
+<th style="text-align: left;"><span class="math inline">\(\varepsilon\)</span></th>
+<th style="text-align: right;">单次</th>
+<th style="text-align: right;">条件总量 <span class="math inline">\(N_\star\varepsilon\)</span></th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(v/784.5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(313.856\)</span> MeV</td>
+<td style="text-align: right;"><span class="math inline">\(5.03\times10^{-11}\)</span> J</td>
+<td style="text-align: right;"><span class="math inline">\(2.94\times10^{-6}\)</span> J</td>
+<td style="text-align: left;">与质量单元 <span class="math inline">\(A^2\)</span> 同（Zb039 命题 6.2）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(v\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(246.22\)</span> GeV</td>
+<td style="text-align: right;"><span class="math inline">\(3.95\times10^{-8}\)</span> J</td>
+<td style="text-align: right;"><span class="math inline">\(2.30\times10^{-3}\)</span> J</td>
+<td style="text-align: left;">最粗条件读法</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(v/\alpha^{-1}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.797\)</span> GeV</td>
+<td style="text-align: right;"><span class="math inline">\(2.88\times10^{-10}\)</span> J</td>
+<td style="text-align: right;"><span class="math inline">\(1.68\times10^{-5}\)</span> J</td>
+<td style="text-align: left;"><span class="math inline">\(\alpha\)</span> 抑制条件读法</td>
+</tr>
+</tbody>
+</table>
+<p><em>证明.</em> 三条都由 <span class="math inline">\(X=c_Xv\)</span> 直接代入：<span class="math inline">\(v/784.5\)</span> 即 <span class="math inline">\(A^2\)</span>；<span class="math inline">\(v\)</span> 即 <span class="math inline">\(c_X=1\)</span>；<span class="math inline">\(v/137.036\)</span> 即 <span class="math inline">\(c_X=\alpha\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（V1–V3）</strong>：<span class="math inline">\(v/784.5\)</span> 与 §13.1 的 <span class="math inline">\(A^2\)</span> 逐位一致；<span class="math inline">\(\varepsilon=v\)</span> 的一生总量 <span class="math inline">\(2.30\times10^{-3}\)</span> J；三条的量级顺序 <span class="math inline">\(v/784.5&lt;v/137&lt;v\)</span>。</p>
+<p><span class="math display">\[
+\boxed{\;\text{在“每次一个锚”的条件下，最粗的 }\varepsilon=v\text{ 一生总量也只到 }\text{mJ 量级}\;}
+\tag{13.4}
+\]</span></p>
+<p><strong>读法.</strong> <span class="math inline">\(v\)</span> 锚的三种读法对应三个不同的无量纲系数（<span class="math inline">\(1/784.5\)</span>、<span class="math inline">\(1\)</span>、<span class="math inline">\(\alpha\)</span>），系数由结构或约定给；<strong>能量量级由 <span class="math inline">\(v\)</span> 定，不由系数定</strong>——系数只改 1–3 个量级。这也说明 §13.1 的「质量单元」锚不是独立锚，它就是 <span class="math inline">\(v\)</span> 锚的具体化。</p>
+<h3 id="边界-3">13.6 边界</h3>
+<ol type="1">
+<li><strong><span class="math inline">\(A^2\)</span> 是夸克层单位</strong>（Zb065）；把它搬到「人体记录」是<strong>读法（I）</strong>，不是定理。</li>
+<li><strong><span class="math inline">\(kT\ln2\)</span> 的 <span class="math inline">\(T\)</span> 是 Zb059 条件层的读出</strong>，不是公理；换 <span class="math inline">\(T\)</span>，数按比例变。</li>
+<li><strong><span class="math inline">\(N_\star=5.84\times10^{4}\)</span> 是外部输入</strong>（每天 2 个重要事件 × 80 年）；若按神经事件（<span class="math inline">\(\sim10^{9}\)</span> 一生）算，热读出路线的条件总量升到 <span class="math inline">\(\sim10^{-11}\)</span> J，仍远小于日常。</li>
+<li><strong><span class="math inline">\(E_{\rm store}\)</span> 是差分型</strong>：绝对零点无意义，只有差有意义（§10 边界 1）。</li>
+<li>本节给的是<strong>量级估算</strong>，不是预言；三条锚的档位不同，不能混用。</li>
+</ol>
+<hr />
+<h2 id="边界-4">§14 边界</h2>
+<ol type="1">
+<li><strong>核验只在 K4（§1–§4）与 <span class="math inline">\(d_{\rm sys}=2\)</span>、<span class="math inline">\(d_{\rm port}=3\)</span>（§5）上做</strong>；一般舞台的核形状随谱变（Zb006 定理 3.2）。</li>
+<li><strong>记录不含内容</strong>：<span class="math inline">\(R\)</span> 是计数，不区分「做了什么」（定义 1.3）。</li>
+<li><strong>三段核的取舍是结构选择（I）</strong>；哪一段对应实际舞台上的回写，本篇没有判据（开放，背靠定理 2.2 的三段划分）。</li>
+<li><strong>二阶写法需要把 <span class="math inline">\(\varphi(t-1)\)</span> 放在 L1 上</strong>；两种读法给同一模态谱 (4.2)，层归属不同，本篇不裁定。</li>
+<li><strong>切分（系统／端口／外部）与端口记忆核形式都是结构选择（I）</strong>；本篇不给 <span class="math inline">\(n\)</span>、<span class="math inline">\(d_a\)</span>、<span class="math inline">\(\tau\)</span> 的值。</li>
+<li><strong>端口只传递状态与计数，不传递「是哪个字」这一层内容</strong>；那需要与定义 1.3 的内容读法配合。</li>
+<li><strong><span class="math inline">\(\tau\)</span> 的数值与噪声底 <span class="math inline">\(\kappa\)</span> 都是结构选择（I）</strong>；本篇给的是它们<strong>怎样换算与怎样限制容量</strong>（命题 6.2–6.3、7.2–7.4），不是它们的值。</li>
+<li><strong>容量式 (7.1) 的模型口径</strong>：它是有限等级计数的基数上界；<span class="math inline">\(\kappa\)</span> 是分箱尺度，不是通用量子噪声。若记录保留连续自由度或等级先验不等，这一上界不自动适用。</li>
+</ol>
+<hr />
+<h2 id="lean-覆盖">§15 Lean 覆盖</h2>
+<p><code>ZeroLean/Zero/Zb074_RecordInterlayer.lean</code> 共含 <strong>40 条 Lean 声明</strong>，<code>lake build</code> 通过。它们覆盖可写成标量或矩阵恒等式的代数片段：只增、对角支撑、邻域支撑、外积行形式、槽的 log 恒等式、色散恒等式、指数核单调性、计数恒等式、生长方程定态、K4 存储能等。</p>
+<p><strong>覆盖边界必须同读：</strong></p>
+<ul>
+<li>端口部分迹、通用酉群与密度矩阵部分迹只做了标量／脚手架声明，<strong>没有</strong>在 Lean 中形式化有限维部分迹的完整无信号定理；</li>
+<li>二阶势只形式化代数色散关系，<strong>没有</strong>形式化时域解或阻尼演化；</li>
+<li>容量只形式化 <span class="math inline">\(\log\)</span> 代数，<strong>没有</strong>形式化信道模型；</li>
+<li>生长稳定性部分形式化导数代数，<strong>没有</strong>形式化完整 ODE 动力学；</li>
+<li>若干定理是命题所需代数片段的接口声明，不能按“整条命题已形式化”引用。</li>
+</ul>
+<hr />
+<h2 id="复跑">§16 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zb074_record_interlayer.py     <span class="co"># PASS 57/57</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ZeroLean <span class="kw">&amp;&amp;</span> <span class="ex">lake</span> build                     <span class="co"># 构建 + 公理审计输出</span></span></code></pre></div>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb074,
+  title  = {记录层与层间回写：闭合计数、三类核、势历史、以及端口},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb074},
+  url    = {https://sdoygb.github.io/Zero/Zb074/}
+}</pre></div><div class="nav"><a href="../Zb073/">← Zb073</a><a href="../Zb075/">Zb075 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

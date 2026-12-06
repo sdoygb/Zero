@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc064 · 支撑与双激发球：FCI 化学精度的变分空间、维数公式与闭合选择</title>
+<meta name="description" content="支撑与双激发球：FCI 化学精度的变分空间、维数公式与闭合选择">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc064 · 支撑与双激发球：FCI 化学精度的变分空间、维数公式与闭合选择</h1><hr />
+<h2 id="结论七条">§0 结论（七条）</h2>
+<ol type="1">
+<li><strong>第一轮波包 = CISD 球</strong>（定理 1.1）：<span class="math inline">\(H|{\rm HF}\rangle\)</span> 的 <span class="math inline">\(d\le2\)</span> 球恰是全部单、双激发；维数闭式（定理 1.2）给 H<span class="math inline">\(_2\)</span>O <span class="math inline">\(141\)</span>、NH<span class="math inline">\(_3\)</span> <span class="math inline">\(316\)</span>、CH<span class="math inline">\(_4\)</span> <span class="math inline">\(561\)</span>、N<span class="math inline">\(_2\)</span> <span class="math inline">\(610\)</span>。</li>
+<li><strong>严格支撑更薄</strong>（命题 1.3）：Brillouin 定理使单激发振幅为零，严格非零支撑的第一轮是双激发球：H<span class="math inline">\(_2\)</span>O <span class="math inline">\(121\)</span>、NH<span class="math inline">\(_3\)</span> <span class="math inline">\(286\)</span>、CH<span class="math inline">\(_4\)</span> <span class="math inline">\(521\)</span>、N<span class="math inline">\(_2\)</span> <span class="math inline">\(568\)</span>。</li>
+<li><strong>支撑 <span class="math inline">\(\subset\)</span> 闭包</strong>（命题 2.1）：对角项保证 <span class="math inline">\(\mathcal V\subseteq\mathcal C(\mathcal V)\)</span>；闭包增长下 Rayleigh–Ritz 单调、残差为零即精确（引 Zc047 定理 5.1–5.2）。</li>
+<li><strong>化学精度所需 <span class="math inline">\(|V|\)</span></strong>（测量，表 2）：比 Zc053／Zc054 记录的 WCI <span class="math inline">\(|V|\)</span> 小 <span class="math inline">\(3.4\)</span>–<span class="math inline">\(28\)</span> 倍；相对 CISD 球小 <span class="math inline">\(1.6\)</span>–<span class="math inline">\(7.5\)</span> 倍；矩阵元数比全 <span class="math inline">\(H\)</span> 少 <span class="math inline">\(6.7\)</span>–<span class="math inline">\(143\)</span> 倍。</li>
+<li><strong>9M 维</strong>（表 3）：C<span class="math inline">\(_2\)</span>H<span class="math inline">\(_4\)</span> 的 <span class="math inline">\(9\,018\,009\)</span> 维空间，<span class="math inline">\(|V|=161\)</span> 时 PT2 落在化学精度内（<span class="math inline">\(1.3\times10^{-3}\)</span> Ha，累计矩阵元 <span class="math inline">\(6.6\times10^5\)</span>）；40 轮累计 <span class="math inline">\(1.4\times10^7\)</span>。同体系全 <span class="math inline">\(H\)</span> 的非零元 <span class="math inline">\(\sim2.7\times10^9\)</span>。</li>
+<li><strong>计算成本</strong>（表 4）：C 引擎下化学精度的墙钟为 H<span class="math inline">\(_2\)</span>O <span class="math inline">\(1.6\)</span> ms、NH<span class="math inline">\(_3\)</span> <span class="math inline">\(5.0\)</span> ms、CH<span class="math inline">\(_4\)</span> <span class="math inline">\(23\)</span> ms、N<span class="math inline">\(_2\)</span> <span class="math inline">\(11\)</span> ms、C<span class="math inline">\(_2\)</span> <span class="math inline">\(38\)</span> ms、H<span class="math inline">\(_2\)</span>O<span class="math inline">\(_2\)</span> <span class="math inline">\(33\)</span> ms、C<span class="math inline">\(_2\)</span>H<span class="math inline">\(_4\)</span> <span class="math inline">\(3.5\)</span> s；对 pyscf 的全 FCI 快 <span class="math inline">\(3\)</span>–<span class="math inline">\(520\)</span> 倍，对其阈值 selected CI 快 <span class="math inline">\(1.3\)</span>–<span class="math inline">\(17\)</span> 倍。更大的基组上，H<span class="math inline">\(_2\)</span>O/6-31G（<span class="math inline">\(1.66\times10^6\)</span> 维）用 2 001 个行列式到 <span class="math inline">\(1.44\)</span> mHa（<span class="math inline">\(0.56\)</span> s，§3.5）。</li>
+<li><strong>基不变性</strong>（§3.7）：化学精度所需 <span class="math inline">\(|V|\)</span> 不是单粒子基无关的量；MP2 自然轨道把 H<span class="math inline">\(_2\)</span>O/6-31G 的 <span class="math inline">\(2\,001\)</span> 压到 <span class="math inline">\(601\)</span>（<span class="math inline">\(3.3\)</span> 倍），同 FCI 参考、同 <span class="math inline">\(1.6\)</span> mHa 容差。</li>
+</ol>
+<hr />
+<h2 id="双激发球维数与两个口径">§1 双激发球：维数与两个口径</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（组态、距离、球、波包）.</strong> 固定 <span class="math inline">\(2K\)</span> 个自旋轨道与 <span class="math inline">\(N\)</span> 个电子，组态是占据集 <span class="math inline">\(A\)</span>（<span class="math inline">\(|A|=N\)</span>），<span class="math inline">\(d(D,D&#39;)=\frac12|A\triangle A&#39;|\)</span>（Zc047 定义 1.1）。以 <span class="math inline">\(D_c\)</span> 为心的<strong>球</strong> <span class="math inline">\(B_r(D_c)=\{D:d(D,D_c)\le r\}\)</span>。WCI 的波包 <span class="math inline">\(\mathcal W(D_c)\)</span> 取 <span class="math inline">\(H|D_c\rangle\)</span> 的 <span class="math inline">\(d\le2\)</span> 球（Zc047 §2、定理 2.1）。</p>
+</blockquote>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（第一轮 = CISD 球）.</strong> 设 <span class="math inline">\(D_0\)</span> 是 HF 行列式（闭壳层，<span class="math inline">\(S_z=0\)</span> 块内对角能量最低者），则 <span class="math display">\[\mathcal W(D_0)=B_2(D_0)=\{{\rm HF}\}\cup\{\text{单激发}\}\cup\{\text{双激发}\}={\rm CISD}.\]</span></p>
+</blockquote>
+<p><em>证明.</em> 由 Zc047 定理 2.1，<span class="math inline">\(H\)</span> 的 1–2 体项只连接 <span class="math inline">\(d\le2\)</span> 的组态；从 <span class="math inline">\(D_0\)</span> 出发，<span class="math inline">\(d=1\)</span> 是单激发（占据一个、虚空一个），<span class="math inline">\(d=2\)</span> 是两个自旋同时换或同自旋换两个，即双激发；<span class="math inline">\(d=0\)</span> 是 <span class="math inline">\(D_0\)</span> 自身。反过来每个单、双激发都满足 <span class="math inline">\(d(D,D_0)\le2\)</span>，故两侧相等。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（CISD 维数闭式）.</strong> 记 <span class="math inline">\(N_\uparrow=N_\downarrow=N/2\)</span>、<span class="math inline">\(K\)</span> 个空间轨道，则 <span class="math display">\[\dim{\rm CISD}=1+\underbrace{N_\uparrow(K-N_\uparrow)+N_\downarrow(K-N_\downarrow)}_{\text{单}}+\underbrace{\tbinom{N_\uparrow}{2}\tbinom{K-N_\uparrow}{2}+\tbinom{N_\downarrow}{2}\tbinom{K-N_\downarrow}{2}+N_\uparrow N_\downarrow(K-N_\uparrow)(K-N_\downarrow)}_{\text{双}}.\]</span></p>
+</blockquote>
+<p><em>证明.</em> 单激发：占据中取一个、虚空中取一个、自旋相同。双激发分三类：两个 <span class="math inline">\(\uparrow\)</span> 换两个 <span class="math inline">\(\uparrow\)</span>、两个 <span class="math inline">\(\downarrow\)</span> 换两个 <span class="math inline">\(\downarrow\)</span>、一 <span class="math inline">\(\uparrow\)</span> 一 <span class="math inline">\(\downarrow\)</span> 换一 <span class="math inline">\(\uparrow\)</span> 一 <span class="math inline">\(\downarrow\)</span>；各自是「占据对 × 虚空对」的组合数，三类互不重叠且穷尽。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-1-3"><strong>命题 1.3（严格支撑 = 双激发球）.</strong> 若波包取 <span class="math inline">\(H|D_0\rangle\)</span> 的<strong>严格非零</strong>支撑，则单激发不在其中（Brillouin 定理 <span class="math inline">\(\langle D_i^a|H|D_0\rangle=0\)</span>），第一轮变分空间是双激发球，维数 <span class="math inline">\(\dim{\rm CISD}\)</span> 减去单激发项。</p>
+</blockquote>
+<p><em>证明.</em> Brillouin：<span class="math inline">\(\langle D_i^a|H|D_0\rangle=h_{ai}+\sum_{j\in D_0}(\langle aj|ij\rangle-\langle aj|ji\rangle)=F_{ai}=0\)</span>（正则 HF 轨道）。故严格支撑只含 <span class="math inline">\(d=0\)</span> 与 <span class="math inline">\(d=2\)</span> 的组态。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>表 1 · 三个口径的维数</strong>（<span class="math inline">\(S_z=0\)</span> 块；维数 <span class="math inline">\(=\binom{K}{N/2}^2\)</span>）</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">体系</th>
+<th style="text-align: left;"><span class="math inline">\(K\)</span>／<span class="math inline">\(N\)</span></th>
+<th style="text-align: right;">全空间</th>
+<th style="text-align: right;">CISD（<span class="math inline">\(d\le2\)</span> 球）</th>
+<th style="text-align: right;">双激发球（严格支撑）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O</td>
+<td style="text-align: left;">7／10</td>
+<td style="text-align: right;">441</td>
+<td style="text-align: right;">141</td>
+<td style="text-align: right;">121</td>
+</tr>
+<tr>
+<td style="text-align: left;">NH<span class="math inline">\(_3\)</span></td>
+<td style="text-align: left;">8／10</td>
+<td style="text-align: right;">3 136</td>
+<td style="text-align: right;">316</td>
+<td style="text-align: right;">286</td>
+</tr>
+<tr>
+<td style="text-align: left;">CH<span class="math inline">\(_4\)</span></td>
+<td style="text-align: left;">9／10</td>
+<td style="text-align: right;">15 876</td>
+<td style="text-align: right;">561</td>
+<td style="text-align: right;">521</td>
+</tr>
+<tr>
+<td style="text-align: left;">N<span class="math inline">\(_2\)</span></td>
+<td style="text-align: left;">10／14</td>
+<td style="text-align: right;">14 400</td>
+<td style="text-align: right;">610</td>
+<td style="text-align: right;">568</td>
+</tr>
+<tr>
+<td style="text-align: left;">C<span class="math inline">\(_2\)</span></td>
+<td style="text-align: left;">10／12</td>
+<td style="text-align: right;">44 100</td>
+<td style="text-align: right;">805</td>
+<td style="text-align: right;">757</td>
+</tr>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O<span class="math inline">\(_2\)</span></td>
+<td style="text-align: left;">12／18</td>
+<td style="text-align: right;">48 400</td>
+<td style="text-align: right;">1 054</td>
+<td style="text-align: right;">1 000</td>
+</tr>
+<tr>
+<td style="text-align: left;">C<span class="math inline">\(_2\)</span>H<span class="math inline">\(_4\)</span></td>
+<td style="text-align: left;">14／16</td>
+<td style="text-align: right;">9 018 009</td>
+<td style="text-align: right;">3 241</td>
+<td style="text-align: right;">3 145</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：Zc053 的 <span class="math inline">\(\kappa\)</span> 是在第一轮波包上测的（H<span class="math inline">\(_2\)</span>O「1 轮 <span class="math inline">\(|V|=141\)</span>」、NH<span class="math inline">\(_3\)</span>「1 轮 <span class="math inline">\(|V|=316\)</span>」），由定理 1.1 它等于 <span class="math inline">\(\dim{\rm CISD}/\dim\)</span>——即「双激发球的占比」。球之外还要加球，才得到 CH<span class="math inline">\(_4\)</span> 的 <span class="math inline">\(2\,140\)</span>、N<span class="math inline">\(_2\)</span> 的 <span class="math inline">\(2\,821\)</span>。</p>
+<hr />
+<h2 id="支撑与闭包">§2 支撑与闭包</h2>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（支撑）.</strong> 对变分空间 <span class="math inline">\(\mathcal V\)</span>，本征态在 <span class="math inline">\(\mathcal V\)</span> 上的残差 <span class="math inline">\(r=H\psi_\mathcal V-E_\mathcal V\psi_\mathcal V\)</span>（<span class="math inline">\(\mathcal V\)</span> 外分量）。<span class="math inline">\(\mathcal V\)</span> 是<strong>支撑</strong>当且仅当 <span class="math inline">\(r=0\)</span>；化学精度意义下是 <span class="math inline">\(\lVert r\rVert\)</span> 足够小。Zc049 的 <span class="math inline">\(d_{\rm eff}\)</span> 是承载基态 <span class="math inline">\(99.9\%\)</span> 范数的最小支撑。</p>
+</blockquote>
+<blockquote>
+<p id="def-2-2"><strong>定义 2.2（闭包）.</strong> <span class="math inline">\(\mathcal C(\mathcal V)=\operatorname{supp}\bigl(H\cdot\bigr)\big|_{\mathcal V}\cup\mathcal V\)</span>，即 <span class="math inline">\(\mathcal V\)</span> 中每个行列式的 <span class="math inline">\(H\)</span>-连接目标全体。</p>
+</blockquote>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（闭包包含、RR 单调）.</strong> <span class="math inline">\(\mathcal V\subseteq\mathcal C(\mathcal V)\)</span>，且 <span class="math inline">\(\mathcal V\subseteq\mathcal V&#39;\)</span> 时 <span class="math inline">\(E_{\mathcal V&#39;}\le E_{\mathcal V}\)</span>（Zc047 定理 5.1）。</p>
+</blockquote>
+<p><em>证明.</em> 每个行列式与自身的对角项在 <span class="math inline">\(\operatorname{supp}(H|\cdot\rangle)\)</span> 中，故 <span class="math inline">\(\mathcal V\subseteq\mathcal C(\mathcal V)\)</span>。单调性是 Rayleigh–Ritz 的变分下界性质（Zc047 定理 5.1）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-2"><strong>命题 2.2（残差判据）.</strong> <span class="math inline">\(r=0\)</span> <span class="math inline">\(\iff\)</span> <span class="math inline">\(\psi_\mathcal V\)</span> 是 <span class="math inline">\(H\)</span> 的精确本征态（Zc047 定理 5.2）。</p>
+</blockquote>
+<p><em>证明.</em> 见 Zc047 定理 5.2：<span class="math inline">\(P_{\mathcal V^\perp}(H|\psi\rangle-E|\psi\rangle)=0\)</span> 等价于 <span class="math inline">\(H|\psi\rangle=E|\psi\rangle\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>算法（闭合增长）</strong>：<span class="math inline">\(\mathcal V_0=\{{\rm HF}\}\)</span>；第 <span class="math inline">\(t\)</span> 轮</p>
+<ol type="1">
+<li><span class="math inline">\(\mathcal V_t\)</span> 内 Rayleigh–Ritz 得 <span class="math inline">\(E_t,\psi_t\)</span>；</li>
+<li>算 <span class="math inline">\(\sigma=H\psi_t\)</span>（只碰 <span class="math inline">\(\mathcal C(\mathcal V_t)\)</span>）；</li>
+<li>对 <span class="math inline">\(\mathcal V_t\)</span> 外行列式算 <span class="math inline">\(r_i=(H\psi_t)_i\)</span> 与 Epstein–Nesbet 权重 <span class="math inline">\(w_i=r_i^2/|E_t-H_{ii}|\)</span>，取前 <span class="math inline">\(n\)</span> 个加入；</li>
+<li><span class="math inline">\(|E_{\rm PT2}-E_t|\)</span>（或 <span class="math inline">\(\lVert r\rVert\)</span>）小于容差即停。</li>
+</ol>
+<p><strong>选择权重的来源</strong>：<span class="math inline">\(w_i\)</span> 是标准的二阶（Epstein–Nesbet）微扰权重，属 [外部方法]，不是本库定理；本篇的增量是把它作用在<strong>闭包</strong>上，而不是把整球收下。</p>
+<hr />
+<h2 id="测量">§3 测量</h2>
+<p>脚本 <code>src/fci_selected.py</code>（matrix-free：不建全空间 <span class="math inline">\(H\)</span>，只碰 <span class="math inline">\(\mathcal C(\mathcal V)\)</span>）＋<code>src/fci_support_scan.py</code>；数据 <code>data/fci_selected_scan.json</code>。化学精度取 <span class="math inline">\(1.6\)</span> mHa。表 2／表 3 只记变分空间与矩阵元数；墙钟统一在 §3.4（表 4）。</p>
+<blockquote>
+<p><strong>表 2 · 化学精度所需变分空间</strong>（<span class="math inline">\(n=20\)</span>／轮；<code>V_var</code> 是变分能量首次落在 <span class="math inline">\(\pm1.6\)</span> mHa 内的 <span class="math inline">\(|V|\)</span>，<code>V_pt2</code> 是 <span class="math inline">\(E+\Delta E_{\rm PT2}\)</span> 首次落入的 <span class="math inline">\(|V|\)</span>）</p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">体系</th>
+<th style="text-align: right;">全空间</th>
+<th style="text-align: right;">WCI 记录 <span class="math inline">\(|V|\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(V_{\rm var}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(V_{\rm PT2}\)</span></th>
+<th style="text-align: right;">相对 WCI</th>
+<th style="text-align: right;">相对 CISD 球</th>
+<th style="text-align: right;">矩阵元数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O</td>
+<td style="text-align: right;">441</td>
+<td style="text-align: right;">141（Zc053）</td>
+<td style="text-align: right;"><strong>41</strong></td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">3.4×</td>
+<td style="text-align: right;">3.4×</td>
+<td style="text-align: right;">3 047</td>
+</tr>
+<tr>
+<td style="text-align: left;">NH<span class="math inline">\(_3\)</span></td>
+<td style="text-align: right;">3 136</td>
+<td style="text-align: right;">316（Zc053）</td>
+<td style="text-align: right;"><strong>81</strong></td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">3.9×</td>
+<td style="text-align: right;">3.9×</td>
+<td style="text-align: right;">50 248</td>
+</tr>
+<tr>
+<td style="text-align: left;">CH<span class="math inline">\(_4\)</span></td>
+<td style="text-align: right;">15 876</td>
+<td style="text-align: right;">2 140（Zc053）</td>
+<td style="text-align: right;"><strong>341</strong></td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">6.3×</td>
+<td style="text-align: right;">1.6×</td>
+<td style="text-align: right;">1 333 252</td>
+</tr>
+<tr>
+<td style="text-align: left;">N<span class="math inline">\(_2\)</span>（<span class="math inline">\(R=1.1\)</span> Å）</td>
+<td style="text-align: right;">14 400</td>
+<td style="text-align: right;">2 821（Zc054）</td>
+<td style="text-align: right;"><strong>141</strong></td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">20×</td>
+<td style="text-align: right;">4.3×</td>
+<td style="text-align: right;">103 140</td>
+</tr>
+<tr>
+<td style="text-align: left;">N<span class="math inline">\(_2\)</span>（<span class="math inline">\(R=3.0\)</span> Å）</td>
+<td style="text-align: right;">14 400</td>
+<td style="text-align: right;">2 290（Zc054）</td>
+<td style="text-align: right;"><strong>81</strong></td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">28×</td>
+<td style="text-align: right;">7.5×</td>
+<td style="text-align: right;">61 326</td>
+</tr>
+<tr>
+<td style="text-align: left;">C<span class="math inline">\(_2\)</span></td>
+<td style="text-align: right;">44 100</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong>441</strong></td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">1.8×</td>
+<td style="text-align: right;">1 267 463</td>
+</tr>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O<span class="math inline">\(_2\)</span></td>
+<td style="text-align: right;">48 400</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong>341</strong></td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">3.1×</td>
+<td style="text-align: right;">1 433 308</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>表 3 · 全 <span class="math inline">\(H\)</span> 与闭合的规模对照</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">体系</th>
+<th style="text-align: right;">全 <span class="math inline">\(H\)</span> 非零（Zc052／估计）</th>
+<th style="text-align: right;">表 2 的矩阵元数</th>
+<th style="text-align: right;">倍数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O</td>
+<td style="text-align: right;">62 181</td>
+<td style="text-align: right;">3 047</td>
+<td style="text-align: right;">20×</td>
+</tr>
+<tr>
+<td style="text-align: left;">NH<span class="math inline">\(_3\)</span></td>
+<td style="text-align: right;">990 976</td>
+<td style="text-align: right;">50 248</td>
+<td style="text-align: right;">20×</td>
+</tr>
+<tr>
+<td style="text-align: left;">CH<span class="math inline">\(_4\)</span></td>
+<td style="text-align: right;">8 891 316</td>
+<td style="text-align: right;">1 333 252</td>
+<td style="text-align: right;">6.7×</td>
+</tr>
+<tr>
+<td style="text-align: left;">N<span class="math inline">\(_2\)</span></td>
+<td style="text-align: right;">8 784 000</td>
+<td style="text-align: right;">103 140</td>
+<td style="text-align: right;">85×</td>
+</tr>
+<tr>
+<td style="text-align: left;">C<span class="math inline">\(_2\)</span>H<span class="math inline">\(_4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\sim2.7\times10^9\)</span>（估计）</td>
+<td style="text-align: right;"><span class="math inline">\(1.41\times10^7\)</span></td>
+<td style="text-align: right;">191×</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：</p>
+<ul>
+<li><strong>相对 WCI 的记录</strong>：<span class="math inline">\(3.4\)</span>–<span class="math inline">\(28\)</span> 倍。差距最大的是强关联的 N<span class="math inline">\(_2\)</span>——WCI 每轮收整球（几百个行列式），而化学精度只需要少数几个通道。</li>
+<li><strong>相对 CISD 球</strong>：<span class="math inline">\(1.6\)</span>–<span class="math inline">\(7.5\)</span> 倍。CH<span class="math inline">\(_4\)</span> 最接近球（<span class="math inline">\(1.6\)</span> 倍）：它的 CISD 球不大（<span class="math inline">\(561\)</span>）。</li>
+<li><strong>PT2 列非变分</strong>：表 2 的 <span class="math inline">\(V_{\rm PT2}\)</span> 只用 <span class="math inline">\(E+\Delta E_{\rm PT2}\)</span> 判停，不是变分下界；稳妥的读数是 <span class="math inline">\(V_{\rm var}\)</span> 列。</li>
+</ul>
+<h3 id="m-维">§3.3 9M 维</h3>
+<p>C<span class="math inline">\(_2\)</span>H<span class="math inline">\(_4\)</span>（<span class="math inline">\(K=14\)</span>、<span class="math inline">\(N=16\)</span>、<span class="math inline">\(S_z=0\)</span>）：全空间 <span class="math inline">\(9\,018\,009\)</span> 维。</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">轮</th>
+<th style="text-align: right;"><span class="math inline">\(|V|\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(E_{\rm var}\)</span> 误差</th>
+<th style="text-align: right;"><span class="math inline">\(E+\Delta E_{\rm PT2}\)</span> 误差</th>
+<th style="text-align: right;">累计矩阵元</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">141</td>
+<td style="text-align: right;"><span class="math inline">\(+1.85\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+1.63\times10^{-3}\)</span></td>
+<td style="text-align: right;">511 100</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">161</td>
+<td style="text-align: right;"><span class="math inline">\(+1.60\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+1.33\times10^{-3}\)</span></td>
+<td style="text-align: right;">655 385</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">221</td>
+<td style="text-align: right;"><span class="math inline">\(+1.10\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+7.8\times10^{-4}\)</span></td>
+<td style="text-align: right;">1 196 265</td>
+</tr>
+<tr>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">801</td>
+<td style="text-align: right;"><span class="math inline">\(+4.3\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+3.5\times10^{-4}\)</span></td>
+<td style="text-align: right;">14 103 674</td>
+</tr>
+</tbody>
+</table>
+<p>PT2 在 <span class="math inline">\(|V|=161\)</span>（第 8 轮）进入 <span class="math inline">\(1.6\)</span> mHa；变分列 40 轮未进入（<span class="math inline">\(4.3\)</span> mHa）。全 <span class="math inline">\(H\)</span> 的非零元估计 <span class="math inline">\(2.7\times10^9\)</span>，pyscf 的全 FCI 约 30 分钟（Zc054 表）。</p>
+<h3 id="计算成本c-引擎">§3.4 计算成本（C 引擎）</h3>
+<p><code>src/fci_engine.py</code> 调用 C 内核（<code>src/fci_fast.c</code> 的 <code>Eng</code>）：行列式表、下标映射、<span class="math inline">\(H\)</span> 装配、<span class="math inline">\(\sigma=H\psi\)</span> 都在 C 里；Python 每轮只做本征对与选点。<span class="math inline">\(|V|=n\)</span> 的行列式表按「入表时算一次连接、对角能量只算一次」组织，<span class="math inline">\(\sigma\)</span> 写成一次按表下标的累加。</p>
+<blockquote>
+<p><strong>表 4 · 化学精度的墙钟</strong>（本机单线程；同积分；每轮批量 <span class="math inline">\(n=60\)</span>–<span class="math inline">\(180\)</span>＝<strong>结构选择（I）</strong>）</p>
+</blockquote>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">体系</th>
+<th style="text-align: right;">本篇 <span class="math inline">\(|V|\)</span></th>
+<th style="text-align: right;">本篇墙钟</th>
+<th style="text-align: right;">pyscf 全 FCI</th>
+<th style="text-align: left;">倍数</th>
+<th style="text-align: right;">pyscf 阈值 SCI</th>
+<th style="text-align: left;">倍数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;"><strong>1.6 ms</strong></td>
+<td style="text-align: right;">28 ms</td>
+<td style="text-align: left;">17×</td>
+<td style="text-align: right;">10 ms</td>
+<td style="text-align: left;">6×</td>
+</tr>
+<tr>
+<td style="text-align: left;">NH<span class="math inline">\(_3\)</span></td>
+<td style="text-align: right;">181</td>
+<td style="text-align: right;"><strong>5.0 ms</strong></td>
+<td style="text-align: right;">36 ms</td>
+<td style="text-align: left;">7×</td>
+<td style="text-align: right;">10 ms</td>
+<td style="text-align: left;">2×</td>
+</tr>
+<tr>
+<td style="text-align: left;">CH<span class="math inline">\(_4\)</span></td>
+<td style="text-align: right;">361</td>
+<td style="text-align: right;"><strong>23 ms</strong></td>
+<td style="text-align: right;">69 ms</td>
+<td style="text-align: left;">3.0×</td>
+<td style="text-align: right;">30 ms</td>
+<td style="text-align: left;">1.3×</td>
+</tr>
+<tr>
+<td style="text-align: left;">N<span class="math inline">\(_2\)</span>（<span class="math inline">\(R=1.1\)</span>）</td>
+<td style="text-align: right;">241</td>
+<td style="text-align: right;"><strong>11 ms</strong></td>
+<td style="text-align: right;">93 ms</td>
+<td style="text-align: left;">8.5×</td>
+<td style="text-align: right;">80 ms</td>
+<td style="text-align: left;">7.3×</td>
+</tr>
+<tr>
+<td style="text-align: left;">C<span class="math inline">\(_2\)</span></td>
+<td style="text-align: right;">481</td>
+<td style="text-align: right;"><strong>38 ms</strong></td>
+<td style="text-align: right;">318 ms</td>
+<td style="text-align: left;">8.3×</td>
+<td style="text-align: right;">570 ms</td>
+<td style="text-align: left;">15×</td>
+</tr>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O<span class="math inline">\(_2\)</span></td>
+<td style="text-align: right;">361</td>
+<td style="text-align: right;"><strong>33 ms</strong></td>
+<td style="text-align: right;">509 ms</td>
+<td style="text-align: left;">15×</td>
+<td style="text-align: right;">560 ms</td>
+<td style="text-align: left;">17×</td>
+</tr>
+<tr>
+<td style="text-align: left;">C<span class="math inline">\(_2\)</span>H<span class="math inline">\(_4\)</span></td>
+<td style="text-align: right;">2 401</td>
+<td style="text-align: right;"><strong>3.5 s</strong></td>
+<td style="text-align: right;">约 30 min</td>
+<td style="text-align: left;">约 520×</td>
+<td style="text-align: right;">8.8 s（96 100 个）</td>
+<td style="text-align: left;">2.5×</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：</p>
+<ul>
+<li>表 4 的”对手”是 pyscf 2.15.1：<code>direct_spin1</code> 的全 FCI（取 3 次中位数）与 <code>fci.selected_ci</code> 的阈值实现（各自阈值取到化学精度）。两者都是<strong>外部参照</strong>，不是本库定理。</li>
+<li>对全 FCI 快 <span class="math inline">\(3\)</span>–<span class="math inline">\(520\)</span> 倍；对阈值 selected CI 快 <span class="math inline">\(1.3\)</span>–<span class="math inline">\(17\)</span> 倍。</li>
+<li>表 2／表 3 的 <span class="math inline">\(|V|\)</span> 用 <span class="math inline">\(n=20\)</span>；表 4 为压墙钟用 <span class="math inline">\(60\)</span>–<span class="math inline">\(180\)</span>，故 <span class="math inline">\(|V|\)</span> 略大（CH<span class="math inline">\(_4\)</span>：341→361）。批量是结构选择（I），见 §6 边界 8。</li>
+</ul>
+<h3 id="生产级对照h_2o6-31g1.66times106-维">§3.5 生产级对照：H<span class="math inline">\(_2\)</span>O/6-31G（<span class="math inline">\(1.66\times10^6\)</span> 维）</h3>
+<p>几何取标准构型；6-31G 给 <span class="math inline">\(K=13\)</span> 个空间轨道、<span class="math inline">\(N=10\)</span>，<span class="math inline">\(S_z=0\)</span> 块维数 <span class="math inline">\(1\,656\,369\)</span>。积分由 pyscf 生成，参考能量 <span class="math inline">\(-76.12084479\)</span> Ha。</p>
+<blockquote>
+<p><strong>表 5 · H<span class="math inline">\(_2\)</span>O/6-31G 的化学精度空间</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: right;">变分列</th>
+<th style="text-align: right;"><span class="math inline">\(E+\Delta E_{\rm PT2}\)</span> 列</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(|V|\)</span></td>
+<td style="text-align: right;">2 001</td>
+<td style="text-align: right;">401</td>
+</tr>
+<tr>
+<td style="text-align: left;">误差（Ha）</td>
+<td style="text-align: right;"><span class="math inline">\(+1.44\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+3.1\times10^{-5}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(|V|/\dim\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.21\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.42\times10^{-4}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">墙钟</td>
+<td style="text-align: right;">0.56 s（同一次运行）</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：</p>
+<ul>
+<li>与 Zc049 §2 记录的外部对照（该体系化学精度 <span class="math inline">\(k\approx2000\)</span>、<span class="math inline">\(0.13\%\)</span>）同量级：本篇 <span class="math inline">\(2\,001\)</span>（<span class="math inline">\(0.121\%\)</span>）。</li>
+<li>PT2 列在 <span class="math inline">\(401\)</span> 个行列式就到 <span class="math inline">\(3.1\times10^{-5}\)</span> Ha，比 <span class="math inline">\(1.6\)</span> mHa 的门限低 <span class="math inline">\(50\)</span> 倍。</li>
+<li>pyscf 的全 FCI 在这个体系上的非零元 <span class="math inline">\(\sim3.7\times10^9\)</span>（<span class="math inline">\(1.66\times10^6\times2241\)</span>），本文未跑。</li>
+<li>同系统的 pyscf 阈值 selected CI：阈值 <span class="math inline">\(2\times10^{-3}\)</span> 给 <span class="math inline">\(28\,900\)</span> 个行列式、误差 <span class="math inline">\(1.17\)</span> mHa、<span class="math inline">\(0.79\)</span> s；<span class="math inline">\(1\times10^{-3}\)</span> 给 <span class="math inline">\(85\,849\)</span> 个、<span class="math inline">\(0.42\)</span> mHa、<span class="math inline">\(1.49\)</span> s。本篇 <span class="math inline">\(2\,001\)</span> 个、<span class="math inline">\(1.44\)</span> mHa、<span class="math inline">\(0.56\)</span> s——空间比它小约 <span class="math inline">\(14\)</span> 倍，墙钟还短。</li>
+</ul>
+<p><strong>同系统上与 Quantum Package 2.2 的 CIPSI 实测</strong>（QP2 本机构建；其 SCF 能量与 pyscf 差 <span class="math inline">\(7\times10^{-9}\)</span> Ha）。QP 的轨迹：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(n_{\rm det}\)</span></th>
+<th style="text-align: right;">变分误差</th>
+<th style="text-align: right;"><span class="math inline">\(E+\Delta E_{\rm PT2}\)</span> 误差</th>
+<th style="text-align: right;">墙钟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"><span class="math inline">\(+1.37\times10^{-1}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3.39\times10^{-2}\)</span></td>
+<td style="text-align: right;">0.09 s</td>
+</tr>
+<tr>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;"><span class="math inline">\(+6.72\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-2.24\times10^{-3}\)</span></td>
+<td style="text-align: right;">0.18 s</td>
+</tr>
+<tr>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;"><span class="math inline">\(+4.28\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-6.13\times10^{-4}\)</span></td>
+<td style="text-align: right;">0.25 s</td>
+</tr>
+<tr>
+<td style="text-align: right;">208</td>
+<td style="text-align: right;"><span class="math inline">\(+1.73\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-2.60\times10^{-4}\)</span></td>
+<td style="text-align: right;">0.43 s</td>
+</tr>
+<tr>
+<td style="text-align: right;">417</td>
+<td style="text-align: right;"><span class="math inline">\(+6.78\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3.12\times10^{-4}\)</span></td>
+<td style="text-align: right;">1.4 s</td>
+</tr>
+<tr>
+<td style="text-align: right;">1 682</td>
+<td style="text-align: right;"><span class="math inline">\(+3.36\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-4.78\times10^{-5}\)</span></td>
+<td style="text-align: right;">2.5 s</td>
+</tr>
+<tr>
+<td style="text-align: right;">3 366</td>
+<td style="text-align: right;"><span class="math inline">\(+1.55\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+7.3\times10^{-6}\)</span></td>
+<td style="text-align: right;">3.9 s</td>
+</tr>
+<tr>
+<td style="text-align: right;">26 970</td>
+<td style="text-align: right;"><span class="math inline">\(+3.48\times10^{-5}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+6.1\times10^{-7}\)</span></td>
+<td style="text-align: right;">34.9 s</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>变分列进化学精度：QP 要 <span class="math inline">\(3\,366\)</span> 个；本篇 <span class="math inline">\(1\,841\)</span>–<span class="math inline">\(2\,001\)</span> 个（正则基）、<span class="math inline">\(601\)</span> 个（MP2-NO 基）。</li>
+<li><span class="math inline">\(E+{\rm PT2}\)</span> 列进化学精度：QP 要 <span class="math inline">\(102\)</span> 个（<span class="math inline">\(0.61\)</span> mHa）；本篇 <span class="math inline">\(41\)</span> 个。</li>
+<li>墙钟：QP 到 <span class="math inline">\(3\,366\)</span> 个用 <span class="math inline">\(3.9\)</span> s（12 线程）；本篇到 <span class="math inline">\(2\,001\)</span> 个用 <span class="math inline">\(0.56\)</span> s（单线程）。口径差异见 §6 边界 14。</li>
+</ul>
+<h3 id="更大的基组1.8times109-维">§3.6 更大的基组：<span class="math inline">\(1.8\times10^9\)</span> 维</h3>
+<p>H<span class="math inline">\(_2\)</span>O/cc-pVDZ：<span class="math inline">\(K=24\)</span>、<span class="math inline">\(N=10\)</span>，<span class="math inline">\(S_z=0\)</span> 块维数 <span class="math inline">\(1\,806\,590\,016\)</span>。这一档的全 <span class="math inline">\(H\)</span> 非零元远超可存范围，只作规模演示（参考能量未给）。</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">轮数</th>
+<th style="text-align: right;"><span class="math inline">\(|V|\)</span></th>
+<th style="text-align: right;">表大小</th>
+<th style="text-align: right;"><span class="math inline">\(E_{\rm var}\)</span>（Ha）</th>
+<th style="text-align: right;"><span class="math inline">\(\Delta E_{\rm PT2}\)</span>（Ha）</th>
+<th style="text-align: right;">墙钟</th>
+<th style="text-align: right;">峰值内存</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3 201</td>
+<td style="text-align: right;">2.07 M</td>
+<td style="text-align: right;"><span class="math inline">\(-76.23456\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-9.2\times10^{-3}\)</span></td>
+<td style="text-align: right;">5.4 s</td>
+<td style="text-align: right;">0.88 GB</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">6 401</td>
+<td style="text-align: right;">4.32 M</td>
+<td style="text-align: right;"><span class="math inline">\(-76.23739\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-6.3\times10^{-3}\)</span></td>
+<td style="text-align: right;">20.5 s</td>
+<td style="text-align: right;">2.0 GB</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：<span class="math inline">\(|V|/\dim\)</span> 在 <span class="math inline">\(|V|=6\,401\)</span> 时为 <span class="math inline">\(3.5\times10^{-6}\)</span>；PT2 在 16 轮内仍单调下降（<span class="math inline">\(-9.2\to-6.3\)</span> mHa），未到平台，故本表只记规模与开销，不作化学精度判定。</p>
+<h3 id="单粒子基的选择自然轨道压缩">§3.7 单粒子基的选择：自然轨道压缩</h3>
+<p>定理 1.1／1.2 的球与 §3 的 <span class="math inline">\(|V|\)</span> 都在正则 MO 基下计算。FCI 在正交 MO 旋转下不变，但行列式权重会变——所以化学精度所需的 <span class="math inline">\(|V|\)</span> 不是由分子与精度唯一决定的量，还依赖单粒子基。取 MP2 的 1-RDM 本征基（自然轨道，NO）重算：</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">体系</th>
+<th style="text-align: right;">正则 MO 基（<span class="math inline">\(n=100\)</span>／<span class="math inline">\(200\)</span>）</th>
+<th style="text-align: right;">MP2-NO 基</th>
+<th style="text-align: right;">CISD-NO 基</th>
+<th style="text-align: left;">墙钟（正则→NO）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O/6-31G</td>
+<td style="text-align: right;">1 901–2 001</td>
+<td style="text-align: right;"><strong>601</strong></td>
+<td style="text-align: right;">801</td>
+<td style="text-align: left;">0.9–1.2 s → 0.10–0.13 s</td>
+</tr>
+<tr>
+<td style="text-align: left;">CH<span class="math inline">\(_4\)</span>/STO-3G</td>
+<td style="text-align: right;">351</td>
+<td style="text-align: right;"><strong>251</strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: left;">0.04 s → 0.02 s</td>
+</tr>
+<tr>
+<td style="text-align: left;">NH<span class="math inline">\(_3\)</span>/STO-3G</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: left;">同</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：</p>
+<ul>
+<li>H<span class="math inline">\(_2\)</span>O/6-31G 上压 <span class="math inline">\(3.3\)</span> 倍；对 Zc049 §2 记录的 CIPSI <span class="math inline">\(k\approx2000\)</span>，<span class="math inline">\(601\)</span> 是它的 <span class="math inline">\(1/3.3\)</span>（记录在正则 MO 基，口径不同，见 §6 边界 13）。</li>
+<li>NO 基不改变 FCI 极限：<span class="math inline">\(|V|=3\,201\)</span> 时 NO 基的 <span class="math inline">\(E+\Delta E_{\rm PT2}=-76.12084423\)</span> Ha，与参考差 <span class="math inline">\(6\times10^{-7}\)</span>。</li>
+<li>压缩随体系变：CH<span class="math inline">\(_4\)</span> 只有 <span class="math inline">\(1.4\)</span> 倍、NH<span class="math inline">\(_3\)</span> 无增益——自然轨道不是普遍免费的。</li>
+<li>这不是本篇选择器的特例：pyscf 的阈值 selected CI 在 NO 基上也从 <span class="math inline">\(28\,900\)</span> 降到 <span class="math inline">\(20\,449\)</span>（阈值 <span class="math inline">\(2\times10^{-3}\)</span>），说明基的选择本身就是一阶效应。</li>
+</ul>
+<p><strong>强关联的对照</strong>（同口径，<span class="math inline">\(n=50\)</span>／轮；CI 自洽 NO 从正则基迭代一轮）：</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">体系</th>
+<th style="text-align: right;">正则 MO 基（<span class="math inline">\(n=50\)</span>）</th>
+<th style="text-align: right;">NO 基（一轮）</th>
+<th style="text-align: right;"><span class="math inline">\(\lvert c_{\rm HF}\rvert\)</span>（正则）</th>
+<th style="text-align: left;">压缩</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O/6-31G</td>
+<td style="text-align: right;">1 851</td>
+<td style="text-align: right;"><strong>601</strong></td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: left;">3.1×</td>
+</tr>
+<tr>
+<td style="text-align: left;">C<span class="math inline">\(_2\)</span></td>
+<td style="text-align: right;">451</td>
+<td style="text-align: right;"><strong>401</strong></td>
+<td style="text-align: right;">0.82</td>
+<td style="text-align: left;">1.1×</td>
+</tr>
+<tr>
+<td style="text-align: left;">N<span class="math inline">\(_2\)</span>（<span class="math inline">\(R=3.0\)</span>）</td>
+<td style="text-align: right;">151</td>
+<td style="text-align: right;">3 401（一轮后）</td>
+<td style="text-align: right;">0.005</td>
+<td style="text-align: left;">失稳</td>
+</tr>
+</tbody>
+</table>
+<p><strong>机制</strong>：NO 旋转把弱关联的少数通道集中起来，所以参考行列式权重 <span class="math inline">\(\lvert c_{\rm HF}\rvert^2\)</span> 越接近 1，压缩越大。N<span class="math inline">\(_2\)</span> 解离是强多参考（<span class="math inline">\(\lvert c_{\rm HF}\rvert=0.005\)</span>），旋转后参考权重归零，从单一参考出发的选择反而退化（<span class="math inline">\(151\to3\,401\)</span>）。<strong>NO 压缩是弱关联的加速器，不是普遍手段。</strong></p>
+<hr />
+<h2 id="判定">§4 判定</h2>
+<blockquote>
+<p><strong>判定 1（测量）.</strong> 化学精度下，闭合选择给出的变分空间比 WCI 的记录小 <span class="math inline">\(3.4\)</span>–<span class="math inline">\(28\)</span> 倍，矩阵元数比全 <span class="math inline">\(H\)</span> 少 <span class="math inline">\(6.7\)</span>–<span class="math inline">\(143\)</span> 倍（表 2、表 3）。</p>
+</blockquote>
+<blockquote>
+<p><strong>判定 2（结构）.</strong> 第一轮波包 = HF 的 <span class="math inline">\(d\le2\)</span> 球（即 CISD，定理 1.1）；严格非零支撑 = 双激发球（命题 1.3）。球的大小由 <span class="math inline">\(K,N\)</span> 的组合给出；基态的支撑是球内的子集（表 2 的 <span class="math inline">\(V_{\rm var}\)</span> 全部小于球维数）。</p>
+</blockquote>
+<blockquote>
+<p><strong>判定 3（边界）.</strong> 表 2 的 <span class="math inline">\(V_{\rm var}\)</span> 全部落在定理 1.2 的球内（<span class="math inline">\(41&lt;141\)</span>、<span class="math inline">\(81&lt;316\)</span>、<span class="math inline">\(341&lt;561\)</span>、<span class="math inline">\(141&lt;610\)</span>、<span class="math inline">\(81&lt;610\)</span>、<span class="math inline">\(441&lt;805\)</span>、<span class="math inline">\(341&lt;1054\)</span>）：闭合选择缩小的是球内的变分空间，球维数本身随 <span class="math inline">\(\binom{K}{N/2}^2\)</span> 增长（Zc049 定理 1.2）。强关联体系（N<span class="math inline">\(_2\)</span> 解离 <span class="math inline">\(R=3.0\)</span>、C<span class="math inline">\(_2\)</span>）的 <span class="math inline">\(V_{\rm var}\)</span> 与弱关联分子的差，是 Zc049 定理 2.1 支撑墙的读数。</p>
+</blockquote>
+<blockquote>
+<p><strong>判定 4（测量）.</strong> C 引擎下，化学精度的墙钟在七个体系上为 <span class="math inline">\(1.6\)</span>–<span class="math inline">\(38\)</span> ms（C<span class="math inline">\(_2\)</span>H<span class="math inline">\(_4\)</span> 为 <span class="math inline">\(3.5\)</span> s），对 pyscf 的全 FCI 快 <span class="math inline">\(3\)</span>–<span class="math inline">\(520\)</span> 倍、对其阈值 selected CI 快 <span class="math inline">\(1.3\)</span>–<span class="math inline">\(17\)</span> 倍（表 4）。</p>
+</blockquote>
+<blockquote>
+<p><strong>判定 5（测量）.</strong> 化学精度所需 <span class="math inline">\(|V|\)</span> 依赖单粒子基：H<span class="math inline">\(_2\)</span>O/6-31G 在正则 MO 基为 <span class="math inline">\(1\,901\)</span>–<span class="math inline">\(2\,001\)</span>、在 MP2 自然轨道基为 <span class="math inline">\(601\)</span>（<span class="math inline">\(3.3\)</span> 倍），同 FCI 参考、同容差；CH<span class="math inline">\(_4\)</span> 为 <span class="math inline">\(351\to251\)</span>、NH<span class="math inline">\(_3\)</span> 无增益（§3.7）。</p>
+</blockquote>
+<p><strong>开放</strong>：化学精度所需 <span class="math inline">\(|V|\)</span> 的最优选择（给定 <span class="math inline">\(|V|\)</span> 时误差最小）只以残差判据（命题 2.2，背靠 Zc047 定理 5.2）为界；最优选法的下界未给出。对称性分块（Zc048 定理 2.1–2.2）后的 <span class="math inline">\(|V|\)</span> 未测。</p>
+<hr />
+<h2 id="记账">§5 记账</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">基组、几何</td>
+<td style="text-align: left;"><strong>I／初值·边界</strong></td>
+<td style="text-align: left;">STO-3G；N<span class="math inline">\(_2\)</span> 的两个 <span class="math inline">\(R\)</span> 是初值；§3.5 的 6-31G 与标准构型同属此类</td>
+</tr>
+<tr>
+<td style="text-align: left;">MO 积分</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">pyscf 的 <span class="math inline">\(h_{pq}\)</span>、<span class="math inline">\((pq|rs)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(n=20\)</span>／轮、容差 <span class="math inline">\(1.6\)</span> mHa</td>
+<td style="text-align: left;"><strong>结构选择（I）</strong></td>
+<td style="text-align: left;">算法参数，见 §6 边界 2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 1.1／1.2、命题 1.3、2.1／2.2</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">由 Zc047 定理 2.1／5.1／5.2 与 Brillouin 定理</td>
+</tr>
+<tr>
+<td style="text-align: left;">选择权重 <span class="math inline">\(w_i\)</span></td>
+<td style="text-align: left;"><strong>外部方法</strong></td>
+<td style="text-align: left;">Epstein–Nesbet 二阶权重，CIPSI 一类</td>
+</tr>
+<tr>
+<td style="text-align: left;">表 2／表 3 的 <span class="math inline">\(|V|\)</span>、元素数</td>
+<td style="text-align: left;"><strong>测量</strong></td>
+<td style="text-align: left;">脚本可复跑</td>
+</tr>
+<tr>
+<td style="text-align: left;">表 4 的墙钟与倍数</td>
+<td style="text-align: left;"><strong>测量</strong></td>
+<td style="text-align: left;">C 引擎，单线程本机</td>
+</tr>
+<tr>
+<td style="text-align: left;">C 引擎（表／<span class="math inline">\(H\)</span>／<span class="math inline">\(\sigma\)</span> 的 C 实现）</td>
+<td style="text-align: left;"><strong>工具</strong></td>
+<td style="text-align: left;">实现，不含物理输入</td>
+</tr>
+<tr>
+<td style="text-align: left;">MP2／CISD 自然轨道旋转</td>
+<td style="text-align: left;"><strong>结构选择（I）</strong></td>
+<td style="text-align: left;">正交变换不改变 FCI 极限</td>
+</tr>
+<tr>
+<td style="text-align: left;">pyscf 的 FCI 值</td>
+<td style="text-align: left;"><strong>外部判据</strong></td>
+<td style="text-align: left;">只用于判停与对照，不进本库定理</td>
+</tr>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O/6-31G 的参考能量</td>
+<td style="text-align: left;"><strong>外部判据</strong></td>
+<td style="text-align: left;"><span class="math inline">\(-76.12084479\)</span>，只用于判停</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3.6 的 cc-pVDZ 基组</td>
+<td style="text-align: left;"><strong>I／初值·边界</strong></td>
+<td style="text-align: left;">与 §3.5 同属基组选择</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zc049 §2 的 CIPSI 记录</td>
+<td style="text-align: left;"><strong>外部判据</strong></td>
+<td style="text-align: left;">只作对照，不进本库定理</td>
+</tr>
+<tr>
+<td style="text-align: left;">Quantum Package 2.2 的 CIPSI</td>
+<td style="text-align: left;"><strong>外部对照组</strong></td>
+<td style="text-align: left;">本机构建后实测，只作对照</td>
+</tr>
+<tr>
+<td style="text-align: left;">最优选法的下界</td>
+<td style="text-align: left;"><strong>开放（背靠 Zc047 定理 5.2）</strong></td>
+<td style="text-align: left;">未给出</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<ol type="1">
+<li><strong>PT2 非变分</strong>：表 2 的 <span class="math inline">\(V_{\rm PT2}\)</span> 与 §3.3 的 PT2 列都只作判停；C<span class="math inline">\(_2\)</span>H<span class="math inline">\(_4\)</span> 的化学精度只在 PT2 列成立。</li>
+<li><strong><span class="math inline">\(n=20\)</span> 是结构选择（I）</strong>：每轮新增数改变选择路径与 <span class="math inline">\(|V|\)</span>（H<span class="math inline">\(_2\)</span>O 上 <span class="math inline">\(n=10\)</span> 给 <span class="math inline">\(21\)</span>、<span class="math inline">\(n=20\)</span> 给 <span class="math inline">\(41\)</span>）；本篇不声明最优 <span class="math inline">\(n\)</span>。</li>
+<li><strong>判停用了参考能量</strong>：表 2 的 <span class="math inline">\(V_{\rm var}\)</span> 是「第一次变分能量落在 <span class="math inline">\(\pm1.6\)</span> mHa 内」的行列式数，判停用已知 FCI 值（评测口径）。无参考时用 <span class="math inline">\(|E_{\rm PT2}-E|\)</span> 或 <span class="math inline">\(\lVert r\rVert\)</span>，数值会略有出入。</li>
+<li><strong>对称性未用</strong>：自旋/点群/宇称分块（Zc048 定理 2.1–2.2）未接；接上后 <span class="math inline">\(|V|\)</span> 会再小一个因子，本篇未测。</li>
+<li><strong>C<span class="math inline">\(_2\)</span>／H<span class="math inline">\(_2\)</span>O<span class="math inline">\(_2\)</span> 无全 <span class="math inline">\(H\)</span> 对照</strong>：它们只有表 2 的 <span class="math inline">\(|V|\)</span>，表 3 未列（未建全 <span class="math inline">\(H\)</span>）。</li>
+<li><strong>C<span class="math inline">\(_2\)</span>H<span class="math inline">\(_4\)</span> 的变分列未到化学精度</strong>：<span class="math inline">\(n=20\)</span> 的 40 轮 <span class="math inline">\(|V|=801\)</span> 仍差 <span class="math inline">\(4.3\)</span> mHa；表 4 的批量跑法 40 轮 <span class="math inline">\(|V|=2401\)</span> 到 <span class="math inline">\(1.7\)</span> mHa，也仍在 <span class="math inline">\(1.6\)</span> 门外。PT2 列 <span class="math inline">\(161\)</span> 是判停读数，不是变分读数。</li>
+<li><strong>化学精度的定义</strong>：<span class="math inline">\(1.6\)</span> mHa；换成 <span class="math inline">\(10^{-5}\)</span> Ha 时 <span class="math inline">\(|V|\)</span> 会变大（未测）。</li>
+<li><strong>表 4 的批量</strong>：每轮新增 <span class="math inline">\(60\)</span>–<span class="math inline">\(180\)</span>（I），与表 2／表 3 的 <span class="math inline">\(20\)</span> 不同，所以表 4 的 <span class="math inline">\(|V|\)</span> 略大；墙钟随批量变，未做最优批量扫描。</li>
+<li><strong>参照的范围</strong>：表 4 只与 pyscf 的全 FCI 和阈值 selected CI 比；生产级 selected CI（CIPSI／DMRG／FCIQMC）未在本文比较。</li>
+<li><strong>§3.5 的对照</strong>：6-31G 只跑了 H<span class="math inline">\(_2\)</span>O 一个体系；该体系无 pyscf 全 FCI 对照（非零元 <span class="math inline">\(\sim3.7\times10^9\)</span>，未跑），只与 Zc049 §2 的记录比较。</li>
+<li><strong>§3.6 无参考能量</strong>：cc-pVDZ 只记规模与开销；PT2 未到平台，不作化学精度判定。</li>
+<li><strong>§3.7 的 NO 只到 MP2／CISD 级</strong>：FCI 自洽 NO 未做；压缩随体系变（CH<span class="math inline">\(_4\)</span> <span class="math inline">\(1.4\)</span> 倍、NH<span class="math inline">\(_3\)</span> 无增益）。</li>
+<li><strong>§3.7 与记录的口径</strong>：Zc049 §2 的 <span class="math inline">\(k\approx2000\)</span> 在正则 MO 基；<span class="math inline">\(601\)</span> 在 MP2-NO 基。两者同 FCI 参考、同容差，但基不同。</li>
+<li><strong>§3.5 的 QP 对照</strong>：QP 用 12 线程、PT2 为随机采样、默认强制 <span class="math inline">\(S^2\)</span> 本征（补自旋伙伴）；本篇单线程、PT2 为精确求和、未强加 <span class="math inline">\(S^2\)</span>。<span class="math inline">\(n_{\rm det}\)</span> 与墙钟因此不可逐项对齐。</li>
+</ol>
+<hr />
+<h2 id="自检">§7 自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">条目</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.1</td>
+<td style="text-align: left;">第一轮波包 = CISD 球</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zc047 定理 2.1＋组合</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 1.2</td>
+<td style="text-align: left;"><span class="math inline">\(\dim{\rm CISD}\)</span> 闭式</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">组合计数</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 1.3</td>
+<td style="text-align: left;">严格支撑 = 双激发球</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Brillouin（正则 HF）</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.1</td>
+<td style="text-align: left;"><span class="math inline">\(\mathcal V\subseteq\mathcal C(\mathcal V)\)</span>、RR 单调</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zc047 定理 5.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.2</td>
+<td style="text-align: left;">残差为零 <span class="math inline">\(\iff\)</span> 精确</td>
+<td style="text-align: left;">导出（引）</td>
+<td style="text-align: left;">Zc047 定理 5.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">表 1</td>
+<td style="text-align: left;">三个口径的维数</td>
+<td style="text-align: left;">测量／组合</td>
+<td style="text-align: left;">脚本与组合式</td>
+</tr>
+<tr>
+<td style="text-align: left;">表 2、表 3</td>
+<td style="text-align: left;"><span class="math inline">\(|V|\)</span>、元素数</td>
+<td style="text-align: left;">测量</td>
+<td style="text-align: left;"><code>fci_support_scan.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">§3.3</td>
+<td style="text-align: left;">C<span class="math inline">\(_2\)</span>H<span class="math inline">\(_4\)</span> 的 161</td>
+<td style="text-align: left;">测量</td>
+<td style="text-align: left;"><code>data/fci_selected_c2h4.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">表 4</td>
+<td style="text-align: left;">墙钟与参照倍数</td>
+<td style="text-align: left;">测量</td>
+<td style="text-align: left;"><code>data/bench_engine.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">表 5</td>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O/6-31G 的 <span class="math inline">\(|V|\)</span></td>
+<td style="text-align: left;">测量</td>
+<td style="text-align: left;"><code>data/bench_h2o_631g.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">§3.5 的 pyscf SCI 对照</td>
+<td style="text-align: left;">阈值扫描</td>
+<td style="text-align: left;">测量</td>
+<td style="text-align: left;"><code>data/bench_pyscf_sci_631g.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">§3.5 的 QP2 CIPSI 对照</td>
+<td style="text-align: left;">轨迹表</td>
+<td style="text-align: left;">测量</td>
+<td style="text-align: left;"><code>_staging/QP2构建记录_20261130.md</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">§3.6</td>
+<td style="text-align: left;">cc-pVDZ 的规模与开销</td>
+<td style="text-align: left;">测量</td>
+<td style="text-align: left;"><code>data/bench_h2o_ccpvdz.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">§3.7</td>
+<td style="text-align: left;">NO 基的 <span class="math inline">\(|V|\)</span> 压缩</td>
+<td style="text-align: left;">测量</td>
+<td style="text-align: left;"><code>data/*_no_mo.npz</code>；<code>src/fci_no_iter.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">C 引擎</td>
+<td style="text-align: left;">表／<span class="math inline">\(H\)</span>／<span class="math inline">\(\sigma\)</span> 的 C 实现</td>
+<td style="text-align: left;">工具</td>
+<td style="text-align: left;"><code>src/fci_fast.c</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">选择权重</td>
+<td style="text-align: left;">Epstein–Nesbet</td>
+<td style="text-align: left;">外部方法</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">最优选择下界</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">开放</td>
+<td style="text-align: left;">背靠 Zc047 定理 5.2</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="复跑">§8 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/Downloads/Zero261114</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/fci_support_scan.py          <span class="co"># 表 2／表 3 的全表（约 80 秒）</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/fci_selected.py ch4 <span class="at">--e-exact</span> <span class="at">-39.80599489</span>   <span class="co"># 单体系，逐轮打印</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/fci_engine.py ch4 180        <span class="co"># 表 4 的 C 引擎（第二参数＝每轮批量）</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/fci_engine.py h2o631g 400    <span class="co"># 表 5（1.66×10⁶ 维）</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="va">PYTHONPATH</span><span class="op">=</span>/tmp/pyscf-lib <span class="ex">python3</span> src/bench_pyscf_sci_631g.py  <span class="co"># §3.5 的 pyscf SCI 对照</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> src/qp_cipsi_h2o.sh                <span class="co"># §3.5 的 QP2 CIPSI（需本机构建的 /tmp/qp2-master）</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/fci_engine.py h2o_ccpvdz 400  <span class="co"># §3.6（1.8×10⁹ 维）</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># §3.7：NO 基的 npz 由 pyscf 的 MP2／CISD 1-RDM 本征基旋转得到（`make_rdm1(ao_repr=False)`）</span></span></code></pre></div>
+<ul>
+<li>引擎：<code>src/fci_selected.py</code>（<code>SelectedCI</code>：<code>hf_mask</code>、<code>connections</code>、<code>run</code>；输出含每轮 <code>hist</code>）</li>
+<li>C 引擎：<code>src/fci_fast.c</code>（<code>Eng</code>）＋<code>src/fci_engine.py</code>（<code>run_e</code>）</li>
+<li>扫描：<code>src/fci_support_scan.py</code> → <code>data/fci_selected_scan.json</code></li>
+<li>单例：<code>data/fci_selected_c2h4.json</code>；<code>data/bench_engine.json</code>（表 4）</li>
+<li>对照：Zc047（波包与组态图）、Zc048（<span class="math inline">\(S^2\)</span>／宇称分块）、Zc049（两层墙）、Zc052（全 <span class="math inline">\(H\)</span> 的规模）、Zc053（<span class="math inline">\(\kappa\)</span> 记录）、Zc054（9M 维边界）</li>
+</ul>
+<p><strong>一句话</strong>：第一轮波包是 HF 的双激发球，基态的支撑是其内的子集；在球外按二阶权重长闭包，化学精度所需变分空间比球小 <span class="math inline">\(1.6\)</span>–<span class="math inline">\(7.5\)</span> 倍、比 WCI 的记录小 <span class="math inline">\(3.4\)</span>–<span class="math inline">\(28\)</span> 倍，9M 维的 C<span class="math inline">\(_2\)</span>H<span class="math inline">\(_4\)</span> 用 <span class="math inline">\(161\)</span> 个行列式进化学精度；C 引擎把化学精度的墙钟压到 <span class="math inline">\(1.6\)</span> ms–<span class="math inline">\(3.5\)</span> s，对 pyscf 的全 FCI 快 <span class="math inline">\(3\)</span>–<span class="math inline">\(520\)</span> 倍；<span class="math inline">\(1.66\times10^6\)</span> 维的 H<span class="math inline">\(_2\)</span>O/6-31G 用 <span class="math inline">\(2\,001\)</span> 个行列式、<span class="math inline">\(0.56\)</span> s。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc064,
+  title  = {支撑与双激发球：FCI 化学精度的变分空间、维数公式与闭合选择},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc064},
+  url    = {https://sdoygb.github.io/Zero/Zc064/}
+}</pre></div><div class="nav"><a href="../Zc063/">← Zc063</a><a href="../Zc065/">Zc065 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb059 · 热力学与统计力学的位置：读数、条件与构造三层</title>
+<meta name="description" content="热力学与统计力学的位置：读数、条件与构造三层">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb059 · 热力学与统计力学的位置：读数、条件与构造三层</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb047（账本熵）、Zb037（超导与配对）、Zb028（张量积）</td></tr><tr><th>登记日期</th><td>2026-10-31</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把“热力学／统计力学”在 Zero 中的位置分成三层，并给每层判据：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{读数层}:\ \text{熵 }S(\rho)\text{、能量 }E=\operatorname{Tr}\rho H\text{、模温度 }\beta=1
+\ \text{是状态／账本上的读数};\\
+&amp;\textbf{条件层}:\ \text{给定 }H\text{ 与状态族，第一／第二定律、系综、配分函数是有限维定理};\\
+&amp;\textbf{构造层}:\ \text{热力学极限、真正的相变、连续费米面／多体动力学；本库的账本熵 }H=O(\ln L)\text{，此层不成立}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>三条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>读数层（§1–§2）</strong>：账本给分布熵，状态给 von Neumann 熵；二者满足同一个上界 <span class="math inline">\(S\le\ln N\)</span>。模流给 KMS 的 <span class="math inline">\(\beta=1\)</span>（Zb019），这是 Zero 不靠能量读出就能给出的“温度读数”。</li>
+<li><strong>条件层（§3）</strong>：一旦给定能量读出 <span class="math inline">\(H\)</span>，Gibbs 变分、第一定律、条件第二定律、正则系综与配分函数都是有限维定理；<span class="math inline">\(H\)</span> 与状态族是输入，不是公理。</li>
+<li><strong>构造层（§4）</strong>：Zb047 已证账本熵只按 <span class="math inline">\(\ln L\)</span> 增长，故没有广延熵，也没有热力学极限；有限维配分函数是有限个指数之和，故没有真正的相变。要接传统统计力学，必须在条件层显式构造，或在构造层显式加入极限。</li>
+</ol>
+<p><strong>三处记账</strong>：能量读出 <span class="math inline">\(H\)</span> 是<strong>结构选择（I）</strong>；Gibbs 族／系综是<strong>条件构造（I）</strong>；热力学极限是<strong>外部结构（I）</strong>，不是 Zero 的定理。热力学温度 <span class="math inline">\(T=\partial E/\partial S\)</span> 只在给定 <span class="math inline">\(H\)</span> 与状态族时有定义；模温度 <span class="math inline">\(\beta=1\)</span> 是另一件事。</p>
+<hr />
+<h2 id="三个对象账本状态能量读出">§1 三个对象：账本、状态、能量读出</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（账本与分布）.</strong> 账本是整数多重集 <span class="math inline">\(n=(n_1,\dots,n_N)\)</span>，<span class="math inline">\(M=\sum_i n_i&gt;0\)</span>，分布 <span class="math inline">\(p_i=n_i/M\)</span>，熵</p>
+</blockquote>
+<p><span class="math display">\[
+H(p):=-\sum_{i=1}^N p_i\ln p_i .
+\tag{1.1}
+\]</span></p>
+<blockquote>
+<p id="def-1-2"><strong>定义 1.2（状态与 von Neumann 熵）.</strong> 在有限维代数 <span class="math inline">\(\mathcal A=M_N(\mathbb C)\)</span> 上取忠实态 <span class="math inline">\(\rho&gt;0\)</span>，<span class="math inline">\(\operatorname{Tr}\rho=1\)</span>，定义</p>
+</blockquote>
+<p><span class="math display">\[
+S(\rho):=-\operatorname{Tr}\rho\ln\rho .
+\tag{1.2}
+\]</span></p>
+<p>若 <span class="math inline">\(\rho\)</span> 在某个正交基下对角，<span class="math inline">\(\rho=\operatorname{diag}(p_1,\dots,p_N)\)</span>，则 <span class="math inline">\(S(\rho)=H(p)\)</span>。</p>
+<blockquote>
+<p id="def-1-3"><strong>定义 1.3（能量读出）.</strong> 取自伴算子 <span class="math inline">\(H=H^\dagger\in M_N(\mathbb C)\)</span>，定义</p>
+</blockquote>
+<p><span class="math display">\[
+E(\rho):=\operatorname{Tr}\rho H .
+\tag{1.3}
+\]</span></p>
+<p><span class="math inline">\(H\)</span> 的谱是读出值；<span class="math inline">\(H\)</span> 本身是<strong>结构选择（I）</strong>：Zero 的公理只给账本、状态与读出计数，不给一个特定的能量函数。</p>
+<p><strong>读法.</strong> 三个对象的分工是：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">对象</th>
+<th style="text-align: left;">来自哪里</th>
+<th style="text-align: left;">作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">账本 <span class="math inline">\(n\)</span></td>
+<td style="text-align: left;">Zb047 的记录多重集</td>
+<td style="text-align: left;">给分布熵 <span class="math inline">\(H(p)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">状态 <span class="math inline">\(\rho\)</span></td>
+<td style="text-align: left;">Zb018 的读出态</td>
+<td style="text-align: left;">给 <span class="math inline">\(S(\rho)\)</span>、期望值</td>
+</tr>
+<tr>
+<td style="text-align: left;">能量读出 <span class="math inline">\(H\)</span></td>
+<td style="text-align: left;"><strong>输入（I）</strong></td>
+<td style="text-align: left;">把状态映射成实数 <span class="math inline">\(E\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>没有 <span class="math inline">\(H\)</span> 时，Zero 仍有熵与模流，但没有“能量—温度”这一对读数；这正是下一节要分开的两件事。</p>
+<hr />
+<h2 id="读数层熵上界与模温度">§2 读数层：熵上界与模温度</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（熵上界）.</strong> 对任意态 <span class="math inline">\(\rho\)</span>，</p>
+</blockquote>
+<p><span class="math display">\[
+0\le S(\rho)\le\ln N,\qquad S(\rho)=\ln N\iff \rho=\frac IN .
+\tag{2.1}
+\]</span></p>
+<p><em>证明.</em> 令 <span class="math inline">\(\lambda_i\)</span> 为 <span class="math inline">\(\rho\)</span> 的特征值，<span class="math inline">\(\lambda_i\ge0\)</span>、<span class="math inline">\(\sum_i\lambda_i=1\)</span>。由 Gibbs 不等式 <span class="math inline">\(D(\rho\|I/N)\ge0\)</span>：</p>
+<p><span class="math display">\[
+0\le D\Bigl(\rho\Big\|\frac IN\Bigr)
+=\operatorname{Tr}\rho\ln\rho-\operatorname{Tr}\rho\ln\frac IN
+=-S(\rho)+\ln N .
+\]</span></p>
+<p>故 <span class="math inline">\(S(\rho)\le\ln N\)</span>；等号当且仅当 <span class="math inline">\(D=0\)</span>，即 <span class="math inline">\(\rho=I/N\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>对照（同一个上界的初等写法）.</strong> 把熵写成 <span class="math inline">\(S=\sum_i\lambda_i\ln(1/\lambda_i)\)</span>，由 Jensen 不等式（<span class="math inline">\(\ln\)</span> 的凹性）： <span class="math display">\[
+S\le\ln\sum_i\lambda_i\cdot\frac1{\lambda_i}=\ln N,
+\]</span> 等号同样要求 <span class="math inline">\(\lambda_i=1/N\)</span>。而 <span class="math inline">\(\ln x\le x-1\)</span> 逐项给的是反方向的下界 <span class="math inline">\(S\ge1-\sum_i\lambda_i^2\)</span>。</p>
+<p><strong>读法.</strong> (2.1) 与 Zb047 的账本上界 <span class="math inline">\(H(p)\le\ln N\)</span> 是同一个事实的两种写法：账本对角时 <span class="math inline">\(S=H\)</span>。<strong>熵是读数，不是广延量</strong>；它的上界由状态空间的维数 <span class="math inline">\(N\)</span> 定，而不是由“系统大小”定。</p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（模温度）.</strong> 设 <span class="math inline">\(\rho&gt;0\)</span>，模自同构 <span class="math inline">\(\sigma_t(A)=\rho^{it}A\rho^{-it}\)</span> 满足 KMS 条件</p>
+</blockquote>
+<p><span class="math display">\[
+\omega\bigl(A\,\sigma_t(B)\bigr)=\omega\bigl(\sigma_{t+i}(B)\,A\bigr)
+\tag{2.2}
+\]</span></p>
+<p>在模口径 <span class="math inline">\(\beta=1\)</span> 下成立（Zb019 定理 2.2）。</p>
+<p><em>证明.</em> 见 Zb019 §2：令 <span class="math inline">\(\rho=e^{-K}\)</span>，则 <span class="math inline">\(\sigma_t(A)=e^{itK}Ae^{-itK}\)</span>；KMS 关系由 <span class="math inline">\(\operatorname{Tr}(\rho A\rho^{it}B\rho^{-it})=\operatorname{Tr}(\rho^{it}B\rho^{-it}A\rho)\)</span> 直接验证。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（两个“温度”不能混）.</strong> (2.2) 的 <span class="math inline">\(\beta=1\)</span> 是<strong>模口径</strong>，它由态自身的模流给出，不需要能量读出 <span class="math inline">\(H\)</span>。热力学温度</p>
+<p><span class="math display">\[
+T:=\Bigl(\frac{\partial S}{\partial E}\Bigr)^{-1}
+\tag{2.3}
+\]</span></p>
+<p>需要 <span class="math inline">\(H\)</span> 与一条状态族；它在本篇是<strong>条件层</strong>的对象（Zb060），不是第二条公理。把 (2.2) 的 <span class="math inline">\(\beta=1\)</span> 当成“Zero 已经导出了热力学温度”，会把两个不同的对象混成一个。</p>
+<hr />
+<h2 id="条件层给定-h-之后">§3 条件层：给定 <span class="math inline">\(H\)</span> 之后</h2>
+<p>一旦给定 <span class="math inline">\(H\)</span>，有限维热力学可以整块写出。本篇只列判据；证明在 Zb060、Zb061。</p>
+<blockquote>
+<p><strong>条件 3.1（能量读出与状态族）.</strong> 取 <span class="math inline">\(H=H^\dagger\)</span>，并取一条由参数 <span class="math inline">\(\beta&gt;0\)</span> 标记的 Gibbs 族</p>
+</blockquote>
+<p><span class="math display">\[
+\rho_\beta:=\frac{e^{-\beta H}}{Z(\beta)},\qquad Z(\beta):=\operatorname{Tr}e^{-\beta H}.
+\tag{3.1}
+\]</span></p>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（Gibbs 变分）.</strong> 在固定 <span class="math inline">\(\operatorname{Tr}\rho H=E\)</span> 的态中，<span class="math inline">\(S(\rho)\)</span> 的最大值在 <span class="math inline">\(\rho=\rho_\beta\)</span> 取到；<span class="math inline">\(\beta\)</span> 由 <span class="math inline">\(E=-\partial_\beta\ln Z\)</span> 定。</p>
+</blockquote>
+<p><em>证明.</em> 见 Zb060 定理 2.2：用 Gibbs 不等式 <span class="math inline">\(D(\rho\|\rho_\beta)\ge0\)</span>，得 <span class="math inline">\(S(\rho)\le S(\rho_\beta)\)</span>，等号仅 <span class="math inline">\(\rho=\rho_\beta\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-3"><strong>命题 3.3（第一定律）.</strong> 对 Gibbs 族，</p>
+</blockquote>
+<p><span class="math display">\[
+S(\beta)=\beta E(\beta)+\ln Z(\beta),\qquad
+dE=T\,dS+\operatorname{Tr}(\rho_\beta\,dH),\qquad T=\frac1\beta .
+\tag{3.2}
+\]</span></p>
+<p><em>证明.</em> 见 Zb060 定理 3.1；固定 <span class="math inline">\(H\)</span> 时 <span class="math inline">\(dE=T\,dS\)</span>，<span class="math inline">\(H\)</span> 变时多出功项 <span class="math inline">\(\operatorname{Tr}(\rho_\beta dH)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-4"><strong>命题 3.4（条件第二定律）.</strong> 对 pinching 信道 <span class="math inline">\(\Delta(\rho)=\sum_iP_i\rho P_i\)</span>（<span class="math inline">\(P_i\)</span> 是正交投影），</p>
+</blockquote>
+<p><span class="math display">\[
+S(\Delta\rho)\ge S(\rho).
+\tag{3.3}
+\]</span></p>
+<p><em>证明.</em> 见 Zb060 定理 4.3：pinching 是 majorization 压缩，<span class="math inline">\(\Delta\rho\)</span> 的谱被 <span class="math inline">\(\rho\)</span> 的谱 majorize，由 Schur 凸性得 (3.3)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (3.2)、(3.3) 是<strong>条件定理</strong>：给定 <span class="math inline">\(H\)</span> 与 <span class="math inline">\(\rho_\beta\)</span>，它们成立；没有 <span class="math inline">\(H\)</span> 就没有 <span class="math inline">\(E\)</span>，没有 Gibbs 族就没有 <span class="math inline">\(T\)</span>。这不削弱它们——它只是把“哪一步是输入”写清楚。</p>
+<hr />
+<h2 id="构造层热力学极限与真正的相变">§4 构造层：热力学极限与真正的相变</h2>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（无广延熵）.</strong> 账本熵满足 <span class="math inline">\(H(p)\le\ln L\)</span>（Zb047 命题 5.2），故</p>
+</blockquote>
+<p><span class="math display">\[
+\frac{H(p)}{L}\longrightarrow0\qquad(L\to\infty).
+\tag{4.1}
+\]</span></p>
+<p><em>证明.</em> 由 Zb047 命题 5.2：<span class="math inline">\(H\le\ln L\)</span>，两边除以 <span class="math inline">\(L\)</span> 即得。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 热力学极限要求熵与系统大小同阶：<span class="math inline">\(S\propto L\)</span>，从而有强度量（温度、压强）。 (4.1) 说明 Zero 的账本熵<strong>不满足</strong>这个前提；它不是“还没算出来”，而是账本状态数只有 <span class="math inline">\(L\)</span> 个、熵的上界就是 <span class="math inline">\(\ln L\)</span>。因此：</p>
+<ul>
+<li><strong>没有热力学极限</strong>：不能通过 <span class="math inline">\(L\to\infty\)</span> 取到广延熵；</li>
+<li><strong>相变判据</strong>：有限维配分函数是有限个指数之和，自由能解析（Zb062 定理 2.2）；相变需要非解析点，非解析点需要极限；</li>
+<li><strong>没有连续费米面／多体动力学</strong>：BCS 在 Zb037 是有效模型，配对相互作用与声子机制是<strong>具名条件（C）</strong>；有限谱没有连续费米面（Zb063）。</li>
+</ul>
+<blockquote>
+<p><strong>判定 4.2（三层定位）.</strong> 热力学／统计力学不是第五个独立部门；它是三层读数：</p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">层</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">读数层</td>
+<td style="text-align: left;"><span class="math inline">\(S(\rho)\)</span>、<span class="math inline">\(H(p)\)</span>、模 <span class="math inline">\(\beta=1\)</span></td>
+<td style="text-align: left;">定理（Zb047、Zb019）</td>
+</tr>
+<tr>
+<td style="text-align: left;">条件层</td>
+<td style="text-align: left;"><span class="math inline">\(E=\operatorname{Tr}\rho H\)</span>、第一／第二定律、Gibbs 族、配分函数</td>
+<td style="text-align: left;">给定 <span class="math inline">\(H\)</span> 后的定理（Zb060、Zb061）</td>
+</tr>
+<tr>
+<td style="text-align: left;">构造层</td>
+<td style="text-align: left;">热力学极限、真正相变、连续费米面、多体动力学</td>
+<td style="text-align: left;">未导出；需外部结构（I）或有效模型（C）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>边界（这一条要写清）.</strong> 若要把传统统计力学接进来，只有两条路：</p>
+<ol type="1">
+<li><strong>条件层</strong>：显式给定 <span class="math inline">\(H\)</span>、<span class="math inline">\(\beta\)</span>、能级／相互作用，构造有限维热力学与有效模型（Zb060–Zb063）；</li>
+<li><strong>构造层</strong>：显式加入热力学极限（I），并验证它与 Zero 的账本结构相容；这一步不是 Zero 的定理，不能写成“已导出”。</li>
+</ol>
+<hr />
+<h2 id="记账">§5 记账</h2>
+<p><strong>边界汇总.</strong> 本篇的构造层（热力学极限、真相比变、连续费米面）与量子引力、宇宙学扰动的边界同表见 Zb126。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">分布熵 <span class="math inline">\(H(p)\)</span></td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">Zb047；账本多重集</td>
+</tr>
+<tr>
+<td style="text-align: left;">状态熵 <span class="math inline">\(S(\rho)\)</span></td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">§2；上界 <span class="math inline">\(\ln N\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">模温度 <span class="math inline">\(\beta=1\)</span></td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">Zb019 的 KMS 条件；模口径</td>
+</tr>
+<tr>
+<td style="text-align: left;">能量读出 <span class="math inline">\(H\)</span></td>
+<td style="text-align: left;"><strong>结构选择（I）</strong></td>
+<td style="text-align: left;">公理不指定 <span class="math inline">\(H\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">热力学温度 <span class="math inline">\(T=1/\beta\)</span></td>
+<td style="text-align: left;">条件</td>
+<td style="text-align: left;">给定 <span class="math inline">\(H\)</span> 与 Gibbs 族；Zb060</td>
+</tr>
+<tr>
+<td style="text-align: left;">第一定律</td>
+<td style="text-align: left;">条件定理</td>
+<td style="text-align: left;">给定 <span class="math inline">\(H\)</span>；Zb060</td>
+</tr>
+<tr>
+<td style="text-align: left;">条件第二定律</td>
+<td style="text-align: left;">条件定理</td>
+<td style="text-align: left;">pinching 信道；Zb060</td>
+</tr>
+<tr>
+<td style="text-align: left;">正则系综／配分函数</td>
+<td style="text-align: left;">条件构造（I）</td>
+<td style="text-align: left;">给定 <span class="math inline">\(H,\beta\)</span>；Zb061</td>
+</tr>
+<tr>
+<td style="text-align: left;">热力学极限</td>
+<td style="text-align: left;"><strong>外部结构（I）</strong></td>
+<td style="text-align: left;">未导出；Zb047 无广延熵</td>
+</tr>
+<tr>
+<td style="text-align: left;">真正的相变</td>
+<td style="text-align: left;">需极限；有限系统没有</td>
+<td style="text-align: left;">Zb062</td>
+</tr>
+<tr>
+<td style="text-align: left;">BCS</td>
+<td style="text-align: left;">有效模型（C）</td>
+<td style="text-align: left;">声子／配对是输入；Zb037、Zb063</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="量纲">§6 量纲</h2>
+<ul>
+<li><span class="math inline">\(S\)</span>、<span class="math inline">\(H(p)\)</span>、<span class="math inline">\(\beta\)</span> 无量纲（自然单位）；<span class="math inline">\(E\)</span>、<span class="math inline">\(T\)</span> 同量纲，<span class="math inline">\(T=1/\beta\)</span> 只在给定 <span class="math inline">\(H\)</span> 后成立。</li>
+<li>本篇不引入新的有量纲常数；<span class="math inline">\(H\)</span> 的谱是读出值，单位由外部锚定。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;"><span class="math inline">\(S(\rho)\le\ln N\)</span>，等号 <span class="math inline">\(\rho=I/N\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;">模流 KMS <span class="math inline">\(\beta=1\)</span></td>
+<td style="text-align: left;">导出（引 Zb019）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.2</td>
+<td style="text-align: left;">Gibbs 变分</td>
+<td style="text-align: left;">条件定理（引 Zb060）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.3</td>
+<td style="text-align: left;">第一定律</td>
+<td style="text-align: left;">条件定理（引 Zb060）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.4</td>
+<td style="text-align: left;">pinching 第二定律</td>
+<td style="text-align: left;">条件定理（引 Zb060）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.1</td>
+<td style="text-align: left;"><span class="math inline">\(H/L\to0\)</span></td>
+<td style="text-align: left;">导出（引 Zb047）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">判定 4.2</td>
+<td style="text-align: left;">三层定位</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb059,
+  title  = {热力学与统计力学的位置：读数、条件与构造三层},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb059},
+  url    = {https://sdoygb.github.io/Zero/Zb059/}
+}</pre></div><div class="nav"><a href="../Zb058/">← Zb058</a><a href="../Zb060/">Zb060 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc050 · p 型基函数的两电子积分：解析导数引擎与 H$_2$O/STO-3G 的 FCI</title>
+<meta name="description" content="p 型基函数的两电子积分：解析导数引擎与 H$_2$O/STO-3G 的 FCI">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc050 · p 型基函数的两电子积分：解析导数引擎与 H$_2$O/STO-3G 的 FCI</h1><hr />
+<h2 id="结论四条">§0 结论（四条）</h2>
+<ol type="1">
+<li><strong>恒等式</strong>：<span class="math inline">\(p\)</span> 型高斯 <span class="math inline">\((x-A_x)e^{-a|\mathbf r-\mathbf A|^2}\)</span> 的积分＝<span class="math inline">\((1/\sqrt a)\,\partial/\partial A_x\)</span> 作用于对应的 <span class="math inline">\(s\)</span> 型积分。<span class="math inline">\(s\)</span> 型积分只含 <span class="math inline">\(R^2\)</span>、<span class="math inline">\(P\)</span>（线性）、<span class="math inline">\(F_0/F_1\)</span>，故导数处处良定义（<span class="math inline">\(|\mathbf A-\mathbf B|=0\)</span> 也不奇）。</li>
+<li><strong>链式结构</strong>：<span class="math inline">\(H\)</span> 的 <span class="math inline">\(s\)</span> 型部分只依赖三个标量 <span class="math inline">\(u=|\mathbf A-\mathbf B|^2\)</span>、<span class="math inline">\(v=|\mathbf C-\mathbf D|^2\)</span>、<span class="math inline">\(w=|\mathbf P-\mathbf Q|^2\)</span>；对 <span class="math inline">\(F_0\)</span> 的 <span class="math inline">\(n\)</span> 阶导用 <span class="math inline">\(F_0^{(n)}=(-1)^nF_n\)</span>。任意阶导数＝<span class="math inline">\(F_n\)</span> 的倍数，不需要数值差分。</li>
+<li><strong>判据</strong>（表 1）：H<span class="math inline">\(_2\)</span>/STO-3G 与 H<span class="math inline">\(_2\)</span>O/STO-3G 的 RHF/FCI 与 pyscf 差 <span class="math inline">\(10^{-8}\)</span>；积分逐项对照 <span class="math inline">\(S\,4.9\times10^{-8}\)</span>、<span class="math inline">\(h\,6.2\times10^{-7}\)</span>、eri <span class="math inline">\(1.6\times10^{-7}\)</span>。</li>
+<li><strong>边界</strong>：本引擎覆盖 <span class="math inline">\(s\)</span>、<span class="math inline">\(p\)</span>；<span class="math inline">\(d\)</span> 型同框架（二阶导）但未跑判据；<strong>有限差分路线不可用</strong>（<span class="math inline">\(|\mathbf A-\mathbf B|=0\)</span> 处失效，见 §5）。</li>
+</ol>
+<hr />
+<h2 id="恒等式与-s-型结构">§1 恒等式与 <span class="math inline">\(s\)</span> 型结构</h2>
+<blockquote>
+<p id="prop-1-1"><strong>命题 1.1（<span class="math inline">\(p\)</span> 型的导数恒等式）.</strong> 归一化 <span class="math inline">\(s\)</span> 高斯 <span class="math inline">\(g_s(\mathbf r)=N_s e^{-a|\mathbf r-\mathbf A|^2}\)</span>，<span class="math inline">\(N_s=(2a/\pi)^{3/4}\)</span>；归一化 <span class="math inline">\(p_x\)</span> 高斯 <span class="math inline">\(g_{px}=N_p(x-A_x)e^{-a|\mathbf r-\mathbf A|^2}\)</span>，<span class="math inline">\(N_p=(4a)^{1/2}N_s\)</span>。则 <span class="math display">\[g_{px}=\frac1{\sqrt a}\,\frac{\partial g_s}{\partial A_x}.\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\partial g_s/\partial A_x=N_s\,2a(x-A_x)e^{-a|\mathbf r-\mathbf A|^2}\)</span>；乘 <span class="math inline">\(1/\sqrt a\)</span> 得 <span class="math inline">\(2\sqrt a N_s(x-A_x)e^{-a|\mathbf r-\mathbf A|^2}=N_p(x-A_x)e^{-a|\mathbf r-\mathbf A|^2}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-1-2"><strong>命题 1.2（<span class="math inline">\(s\)</span> 型积分的三个标量）.</strong> 设 <span class="math inline">\(\mathbf P=(a\mathbf A+b\mathbf B)/p\)</span>、<span class="math inline">\(p=a+b\)</span>、<span class="math inline">\(\mu=ab/p\)</span>、<span class="math inline">\(\mathbf Q=(c\mathbf C+d\mathbf D)/q\)</span>、<span class="math inline">\(\eta=pq/(p+q)\)</span>。则 <span class="math display">\[S=(\pi/p)^{3/2}e^{-\mu u},\quad T=\mu(3-2\mu u)(\pi/p)^{3/2}e^{-\mu u},\]</span> <span class="math display">\[V=-Z\,\frac{2\pi}{p}\,e^{-\mu u}F_0(p\,w_V),\qquad
+G=\frac{2\pi^{5/2}}{pq\sqrt{p+q}}\,e^{-\mu u}e^{-\mu_2 v}F_0(\eta\,w),\]</span> 其中 <span class="math inline">\(u=|\mathbf A-\mathbf B|^2\)</span>、<span class="math inline">\(v=|\mathbf C-\mathbf D|^2\)</span>、<span class="math inline">\(w=|\mathbf P-\mathbf Q|^2\)</span>、<span class="math inline">\(w_V=|\mathbf P-\mathbf C|^2\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 高斯乘积定理：<span class="math inline">\(e^{-a|\mathbf r-\mathbf A|^2}e^{-b|\mathbf r-\mathbf B|^2}=e^{-\mu u}e^{-p|\mathbf r-\mathbf P|^2}\)</span>；<span class="math inline">\(1/|\mathbf r_1-\mathbf r_2|\)</span> 的 Fourier 表示给 Boys 函数 <span class="math inline">\(F_0\)</span>（<span class="math inline">\(F_0(t)=\int_0^1e^{-tu^2}du\)</span>）。逐项积分即得四式。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-1-3"><strong>命题 1.3（<span class="math inline">\(F_0\)</span> 的高阶导）.</strong> <span class="math inline">\(F_0^{(n)}(t)=(-1)^nF_n(t)\)</span>，其中 <span class="math inline">\(F_n(t)=\int_0^1u^{2n}e^{-tu^2}du\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 对 <span class="math inline">\(F_0(t)=\int_0^1e^{-tu^2}du\)</span> 求 <span class="math inline">\(n\)</span> 阶导：<span class="math inline">\((-1)^n\int_0^1u^{2n}e^{-tu^2}du\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="引擎结构">§2 引擎结构</h2>
+<p>三件： 1. <strong>符号表达式</strong>（sympy）：把 §1 的 <span class="math inline">\(S/T/V/G\)</span> 写成核坐标与指数 <span class="math inline">\((a,b,c,d)\)</span> 的符号式。 2. <strong>角向＝求导</strong>：对每个基函数的每个 <span class="math inline">\(p\)</span> 方向，作用一次 <span class="math inline">\(\partial/\partial A_d\)</span>（或 <span class="math inline">\(B/C/D\)</span>），并乘 <span class="math inline">\(1/\sqrt{a}\)</span>（命题 1.1）。 3. <strong><span class="math inline">\(F_0\)</span> 的替换</strong>：把 <code>Derivative(F0(t), (t,n))</code> 换成 <span class="math inline">\((-1)^nF_n(t)\)</span>，再 lambdify 成数值函数。</p>
+<p><strong>实现要点（踩过的坑）</strong>：sympy 的二阶导可能以 <code>Derivative(F0(t), t, t)</code>（两个变量）表示，阶数必须按 <code>variables</code> <strong>累加</strong>（只取第一个会把二阶当一阶，V 的 <span class="math inline">\(p\)</span>–<span class="math inline">\(p\)</span> 项错 <span class="math inline">\(0.83\)</span> Ha）；一阶导以 <code>(t,1)</code> 表示。修好这一处后 V/G 的二阶与差分吻合到 <span class="math inline">\(4\times10^{-9}\)</span>。</p>
+<hr />
+<h2 id="判据">§3 判据</h2>
+<p><strong>表 1 · 与 pyscf 的对照（STO-3G）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: right;">本引擎</th>
+<th style="text-align: right;">pyscf</th>
+<th style="text-align: right;">差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span> E_RHF</td>
+<td style="text-align: right;"><span class="math inline">\(-1.11675931\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.1168\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\times10^{-5}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span> E_FCI</td>
+<td style="text-align: right;"><span class="math inline">\(-1.13728383\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.1373\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\times10^{-5}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O E_RHF</td>
+<td style="text-align: right;"><span class="math inline">\(-74.96294665\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-74.96294666\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\times10^{-8}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O E_FCI</td>
+<td style="text-align: right;"><span class="math inline">\(-75.01243741\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-75.01243743\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\times10^{-8}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O <span class="math inline">\(S\)</span>（逐元）</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><span class="math inline">\(4.9\times10^{-8}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O <span class="math inline">\(h\)</span>（逐元）</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><span class="math inline">\(6.2\times10^{-7}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O eri（逐元）</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><span class="math inline">\(1.6\times10^{-7}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>H<span class="math inline">\(_2\)</span> 的 <span class="math inline">\(10^{-5}\)</span> 来自对照值的四舍五入（<span class="math inline">\(-1.1168/-1.1373\)</span> 只有 5 位）；与 Zc047 的 <code>fci_zero</code> 一致到 <span class="math inline">\(10^{-8}\)</span>。</p>
+<p><strong>表 2 · 关键积分（H<span class="math inline">\(_2\)</span>O，AO 基）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">积分</th>
+<th style="text-align: right;">本引擎</th>
+<th style="text-align: right;">pyscf</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((1s\,1s\|1s\,1s)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.785066\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.785065\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((1s\,2p_x\|1s\,2p_x)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.024477\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.024477\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((2p_x\,2p_x\|2s\,2s)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.817023\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.817023\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((2p_x\,2p_x\|2p_x\,2p_x)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.880159\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.880159\)</span></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="记账ci">§4 记账（C／I）</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">基组 STO-3G</td>
+<td style="text-align: left;"><strong>I</strong></td>
+<td style="text-align: left;">结构选择</td>
+</tr>
+<tr>
+<td style="text-align: left;">核坐标、<span class="math inline">\(R\)</span></td>
+<td style="text-align: left;"><strong>初值·边界</strong></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(s\)</span> 型闭式、<span class="math inline">\(F_n\)</span></td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">命题 1.2–1.3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(p\)</span> 型恒等式</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">命题 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">sympy 符号求导</td>
+<td style="text-align: left;"><strong>工具（表外）</strong></td>
+<td style="text-align: left;">不是本库定理；判据是 pyscf</td>
+</tr>
+<tr>
+<td style="text-align: left;">pyscf 参考</td>
+<td style="text-align: left;"><strong>外部判据</strong></td>
+<td style="text-align: left;">不进本库定理</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§5 边界</h2>
+<ol type="1">
+<li><strong>只到 <span class="math inline">\(p\)</span></strong>：<span class="math inline">\(d\)</span> 型的二阶导（<span class="math inline">\(\partial^2/\partial A_d\partial A_e\)</span>，同中心）同样可写，但未跑判据；本引擎的框架（sympy 生成＋<span class="math inline">\(F_n\)</span> 替换）可直接延伸。</li>
+<li><strong>有限差分不可用</strong>（负结果）：在 <span class="math inline">\(|\mathbf A-\mathbf B|=0\)</span> 处 <span class="math inline">\(u\)</span> 的差分对称、二阶导给 <span class="math inline">\(0\)</span>（<span class="math inline">\(p\)</span>–<span class="math inline">\(p\)</span> 同中心重叠被清零），且步长 <span class="math inline">\(h\)</span> 的选取同时受”截断”与”舍入”夹击；本引擎改用解析导数后与 pyscf 对上。</li>
+<li><strong>对称性/收缩</strong>：STO-3G 的收缩系数按”归一化 primitive”乘（命题 1.1 的 <span class="math inline">\(1/\sqrt a\)</span> 是对<strong>单个 primitive</strong>），换基组时该归一化要重核。</li>
+<li><strong>与 Zb113 的关系</strong>：Zb113 的 <span class="math inline">\(2p\)</span> 积分表是 Slater 型的 MC 值（误差 <span class="math inline">\(10^{-2}\)</span>）；本引擎是高斯型（STO-3G），两者基组不同，不互证，只共享”<span class="math inline">\(2p\)</span> 的角向结构”。</li>
+</ol>
+<hr />
+<h2 id="复跑">§6 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero261114</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/p_sym.py</span></code></pre></div>
+<p><strong>核对数</strong>（<code>data/p_sym.json</code>、<code>data/pyscf_ref_h2o.npz</code>）：</p>
+<ul>
+<li>H<span class="math inline">\(_2\)</span>：RHF <span class="math inline">\(-1.11675931\)</span>、FCI <span class="math inline">\(-1.13728383\)</span>（与 <code>fci_zero</code> 一致）。</li>
+<li>H<span class="math inline">\(_2\)</span>O：RHF <span class="math inline">\(-74.96294665\)</span>、FCI <span class="math inline">\(-75.01243741\)</span>；<span class="math inline">\(E_{\rm corr}=-0.04949077\)</span>。</li>
+<li>积分逐元：<span class="math inline">\(S\,4.9\times10^{-8}\)</span>、<span class="math inline">\(h\,6.2\times10^{-7}\)</span>、eri <span class="math inline">\(1.6\times10^{-7}\)</span>。</li>
+</ul>
+<p><strong>一句话</strong>：<strong><span class="math inline">\(p\)</span> 型积分＝<span class="math inline">\(s\)</span> 型积分对中心坐标的解析导数（<span class="math inline">\((1/\sqrt a)\partial/\partial A\)</span>）；<span class="math inline">\(s\)</span> 型只含 <span class="math inline">\(R^2\)</span>、<span class="math inline">\(P\)</span>、<span class="math inline">\(F_0\)</span>，故求导无奇点；用 sympy 生成、<span class="math inline">\(F_0^{(n)}=(-1)^nF_n\)</span> 替换后，H<span class="math inline">\(_2\)</span>O/STO-3G 的 RHF/FCI 与 pyscf 差 <span class="math inline">\(10^{-8}\)</span>——<span class="math inline">\(p\)</span> 型两电子积分从缺件变成可复跑件。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc050,
+  title  = {p 型基函数的两电子积分：解析导数引擎与 H$_2$O/STO-3G 的 FCI},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc050},
+  url    = {https://sdoygb.github.io/Zero/Zc050/}
+}</pre></div><div class="nav"><a href="../Zc049/">← Zc049</a><a href="../Zc051/">Zc051 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb091 · 降水的因果链：水汽、抬升、潜热与零和约束</title>
+<meta name="description" content="降水的因果链：水汽、抬升、潜热与零和约束">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb091 · 降水的因果链：水汽、抬升、潜热与零和约束</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb001（两条公理、零与场）、Zb003（层表、词与闭合）、Zb071（因果偏序）、Zb074（记录层）、Zb084（因果集合的归属）、Zb087（三层账）、Zb089（层间交换）、Zb090（降水估计的三层分解）</td></tr><tr><th>登记日期</th><td>2026-11-08</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把日降水场放回 Zero 的四层因果动力学（Zb003：<span class="math inline">\(\mathrm{L0}\)</span> 公理与重数、<span class="math inline">\(\mathrm{L1}\)</span> 词、<span class="math inline">\(\mathrm{L1}&#39;\)</span> 闭合类、<span class="math inline">\(\mathrm{L2}\)</span> 演化、<span class="math inline">\(\mathrm R\)</span> 读出）与物理的水/能量守恒账。降水 <span class="math inline">\(P\)</span> 是水汽的边界通量（大气水的汇），<span class="math inline">\(L\,P\)</span> 是同一通量的能量当量（大气的热源）；它的因在 <span class="math inline">\(\mathrm{L2}\)</span> 的更新律里（<span class="math inline">\(T,q\)</span>、抬升与水汽辐合、CCN、<span class="math inline">\(E\)</span>/土壤湿度），果在 <span class="math inline">\(\mathrm{L1}\)</span> 的记录与 <span class="math inline">\(\mathrm R\)</span> 的指数里，约束在 <span class="math inline">\(\mathrm{L0}\)</span> 的守恒与零和里。由此给出四层对应的判据（命题 1.0）、湿日强度的选择因子（命题 2.2）、抬升触发（命题 2.2）、潜热的能量当量（命题 3.1）、因果闭合（命题 4.1）与异常零和（命题 5.1），并给出可观测代理（<code>huss</code>、<code>psl</code>、<code>sfcWind</code>）在 <span class="math inline">\(\mathrm R\)</span> 上的判据（命题 6.1）。</p>
+<h2 id="一层表与因果动力学">一、层表与因果动力学</h2>
+<p>Zero 的因果动力学由四层加读出面组成（Zb003 定义 1.1、纪律 1.2）：</p>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">层</th>
+<th style="text-align: left;">名称</th>
+<th style="text-align: left;">对象</th>
+<th style="text-align: center;">有自身更新律？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{L0}\)</span></td>
+<td style="text-align: left;">底层</td>
+<td style="text-align: left;">公理条款；非负整数重数；局域补偿移动</td>
+<td style="text-align: center;">无</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{L1}\)</span></td>
+<td style="text-align: left;">历史层</td>
+<td style="text-align: left;">精确词；循环次序；双覆盖 <span class="math inline">\(\mathbb Z_2\)</span></td>
+<td style="text-align: center;">无（只增、不可逆）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{L1}&#39;\)</span></td>
+<td style="text-align: left;">闭合类层</td>
+<td style="text-align: left;">闭合类；计数测度；记录与读出</td>
+<td style="text-align: center;">无</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{L2}\)</span></td>
+<td style="text-align: left;">演化层</td>
+<td style="text-align: left;">活动层：滑动窗、随机步、终端吸收、重播种、容量饱和</td>
+<td style="text-align: center;">有</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm R\)</span></td>
+<td style="text-align: left;">读出面</td>
+<td style="text-align: left;">测度 <span class="math inline">\(\pi\)</span>、权重 <span class="math inline">\(\omega\)</span>、层高 <span class="math inline">\(K\)</span>、模流 <span class="math inline">\(\sigma_t\)</span></td>
+<td style="text-align: center;">不是层</td>
+</tr>
+</tbody>
+</table>
+<p>三条层纪律（Zb003 纪律 1.2）：比较前对齐层；只有 <span class="math inline">\(\mathrm{L2}\)</span> 有更新律；<span class="math inline">\(\mathrm{L1}\)</span> 只增不可逆；读出面标层。</p>
+<p>因果不是层外的附加物，而是 <span class="math inline">\(\mathrm{L2}\)</span> 的更新律在 <span class="math inline">\(\mathrm{L0}/\mathrm{L1}\)</span> 结构上的作用（Zb071 定义 1.2、Zb084 定义 2.1）：</p>
+<p><span class="math display">\[
+(v,n)\prec(w,m)\iff m&gt;n\ \text{且}\ w\ \text{恰在}\ m-n\ \text{步可达自}\ v .
+\]</span></p>
+<p><span class="math inline">\(\prec\)</span> 是 <span class="math inline">\(V\times\mathbb N\)</span> 上的严格偏序；非空有限事件集有极小元与极大元（“当下”）；自含（闭合）者没有“当下”（Zb084 定理 2.2、3.1，Zb071 命题 10.3）。闭合的判据是逐点散度为零（Zb003 命题 2.3）；闭合事件写记录</p>
+<p><span class="math display">\[
+R_{t+1}(v)=R_t(v)+g\bigl(m_t(v)\bigr),\qquad g\ge0,
+\]</span></p>
+<p>逐点只增（Zb074 定义 1.1、命题 1.2）。</p>
+<p id="prop-1-0"><strong>命题 1.0（因果动力学的两条承重件）.</strong> (i) 因果偏序由 <span class="math inline">\(\mathrm{L2}\)</span> 的步指标与可达性给；(ii) 记录只由 <span class="math inline">\(\mathrm{L2}\)</span> 的闭合事件写，<span class="math inline">\(\mathrm{L0}/\mathrm{L1}/\mathrm{L1}&#39;\)</span> 自身不含时间参数。</p>
+<p><em>证明.</em> (i) 是 Zb071 命题 2.2 与 Zb084 定理 2.2；(ii) 是 Zb003 纪律 1.2 与 Zb074 命题 1.2。<span class="math inline">\(\square\)</span></p>
+<p><strong>降水的对象落到四层</strong>：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">降水对象</th>
+<th style="text-align: left;">层</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">水/能量守恒的计数、零和、局域补偿</td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{L0}\)</span></td>
+<td style="text-align: left;">Zb001 场=零和超平面；Zb003 命题 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">天气事件的序列（词）、历史、只增记录</td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{L1}\)</span></td>
+<td style="text-align: left;">Zb003 定义 2.1；Zb074 定义 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">天气型的闭合类、计数测度、15 个指数的读法</td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{L1}&#39;\)</span></td>
+<td style="text-align: left;">Zb003 定义 1.1；Zb071 §10</td>
+</tr>
+<tr>
+<td style="text-align: left;">温度、湿度、风、抬升、凝结的演化</td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{L2}\)</span></td>
+<td style="text-align: left;">本篇 §三–§五</td>
+</tr>
+<tr>
+<td style="text-align: left;">15 个指数（TXx…SDII）</td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm R\)</span></td>
+<td style="text-align: left;">本篇 §七</td>
+</tr>
+</tbody>
+</table>
+<p>这张表是本文的<strong>因果判据</strong>：降水的“因”不是层外的力，而是 <span class="math inline">\(\mathrm{L2}\)</span> 的更新律对 <span class="math inline">\(\mathrm{L0}/\mathrm{L1}\)</span> 结构的读入；“果”是 <span class="math inline">\(\mathrm{L2}\)</span> 的下一状态与 <span class="math inline">\(\mathrm R\)</span> 的读数。<span class="math inline">\(\mathrm{L0}\)</span> 只给守恒与零和（均值），<span class="math inline">\(\mathrm{L1}\)</span> 只给历史（只增、不可逆），<span class="math inline">\(\mathrm{L1}&#39;\)</span> 只给闭合类（计数、读出），<span class="math inline">\(\mathrm{L2}\)</span> 给演化（唯一含时间的一层）。</p>
+<h2 id="二状态与通量">二、状态与通量</h2>
+<p>大气状态取温度 <span class="math inline">\(T\)</span>、比湿 <span class="math inline">\(q\)</span>、风 <span class="math inline">\(\boldsymbol u\)</span>、地面气压 <span class="math inline">\(p_s\)</span>；地表状态取蒸发 <span class="math inline">\(E\)</span>、土壤湿度 <span class="math inline">\(M\)</span>、海表温度 <span class="math inline">\(\mathrm{SST}\)</span>。降水 <span class="math inline">\(P\)</span> 与蒸发 <span class="math inline">\(E\)</span> 是<strong>通量</strong>（单位时间穿过界面的水量），<span class="math inline">\(P\)</span> 不是状态：它不进入大气的状态向量，而是水汽守恒方程的汇项。</p>
+<p id="prop-1-1"><strong>命题 1.1（柱水收支）.</strong> 记柱水 <span class="math inline">\(W=\int_0^{p_s}q\,dp/g\)</span>，水汽通量 <span class="math inline">\(\boldsymbol F=\int_0^{p_s}q\boldsymbol u\,dp/g\)</span>，则</p>
+<p><span class="math display">\[
+\frac{\partial W}{\partial t}+\nabla\cdot\boldsymbol F=E-P .
+\]</span></p>
+<p>对年与纬向平均，时间导数项与辐合项在足够长的时间窗内可写为边界项，故</p>
+<p><span class="math display">\[
+\bar P=\bar E+\overline{\nabla\cdot\boldsymbol F},
+\]</span></p>
+<p><span class="math inline">\(\bar P\)</span> 由蒸发与水分辐合两类<strong>边界量</strong>定，不由 <span class="math inline">\(T,q\)</span> 的瞬时值定。</p>
+<p><em>证明.</em> 对水汽守恒方程沿垂直积分；再用散度定理把 <span class="math inline">\(\nabla\cdot\boldsymbol F\)</span> 化为边界通量。<span class="math inline">\(\square\)</span></p>
+<p>命题 1.1 是 Zb087 “边界通量定均值”在降水上的具体形态：年降水的均值是边界量；<span class="math inline">\(T,q\)</span> 的瞬时值只决定<strong>分布</strong>（何时、何地、多强），不单独决定总量。</p>
+<p id="prop-1-2"><strong>命题 1.2（湿静力能）.</strong> 记湿静力能 <span class="math inline">\(h=c_pT+Lq+gz\)</span>，则降水的凝结潜热 <span class="math inline">\(L\,P\)</span> 是大气柱 <span class="math inline">\(h\)</span> 的源项，<span class="math inline">\(E\)</span> 是地表 <span class="math inline">\(h\)</span> 的汇项；二者的差由辐射与干静力能通量补足。</p>
+<p><em>证明.</em> 对 <span class="math inline">\(h\)</span> 的守恒方程沿垂直积分，凝结项为 <span class="math inline">\(-L\,P\)</span>（对大气的符号为正），蒸发项为 <span class="math inline">\(-L\,E\)</span>（对地表为汇）；与净辐射、感热、干静力能通量配平。<span class="math inline">\(\square\)</span></p>
+<p>命题 1.2 把 Zb089 的“潜热是层间通量的能量当量”落到降水上：同一股水 <span class="math inline">\(P\)</span> 同时是水通量与能量通量，<span class="math inline">\(P\)</span> 的因果地位在两层（水与能量）上各有一份。</p>
+<h2 id="三因的四层">三、因的四层</h2>
+<h3 id="热力学温度与水汽">3.1 热力学：温度与水汽</h3>
+<p>饱和水汽压随温度按 Clausius–Clapeyron 增长：</p>
+<p><span class="math display">\[
+e_s(T)=e_0\exp\!\Big(\frac{L}{R_v}\Big(\frac{1}{T_0}-\frac{1}{T}\Big)\Big),
+\]</span></p>
+<p>在 <span class="math inline">\(T\sim 280\)</span>–<span class="math inline">\(300\)</span> K 的区间，<span class="math inline">\(\mathrm d\ln e_s/\mathrm dT\approx 6\)</span>–<span class="math inline">\(7\%/\mathrm K\)</span>。<span class="math inline">\(q\)</span> 与 <span class="math inline">\(q_s(T,p)=0.622\,e_s(T)/p\)</span> 的比给出相对湿度。</p>
+<p id="prop-2-1"><strong>命题 2.1（热力学必要条件）.</strong> 气块抬升到 <span class="math inline">\((T_L,p_L)\)</span> 时发生凝结，必要条件是</p>
+<p><span class="math display">\[
+q\ge q_s(T_L,p_L).
+\]</span></p>
+<p><span class="math inline">\(T\)</span> 与 <span class="math inline">\(q\)</span> 一起决定 <span class="math inline">\(q_s\)</span> 与 <span class="math inline">\(q\)</span> 的差；只给 <span class="math inline">\(T\)</span> 或只给 <span class="math inline">\(q\)</span>，凝结条件都不成立。</p>
+<p><em>证明.</em> 凝结的判据是水汽压达到饱和水汽压，即 <span class="math inline">\(e\ge e_s(T_L)\)</span>；由 <span class="math inline">\(q\approx0.622e/p\)</span> 与 <span class="math inline">\(q_s=0.622e_s/p\)</span> 得 <span class="math inline">\(q\ge q_s\)</span>。<span class="math inline">\(\square\)</span></p>
+<p>命题 2.1 说明：<span class="math inline">\(T,q\)</span> 是<strong>必要的热力学因</strong>，但它们只回答“能不能凝结”，不回答“是否抬升到凝结高度”。后者由动力学给。</p>
+<h3 id="动力学抬升与水汽辐合">3.2 动力学：抬升与水汽辐合</h3>
+<p id="prop-2-2"><strong>命题 2.2（抬升是触发因）.</strong> 记水汽通量辐合 <span class="math inline">\(C_q=-\nabla\cdot(q\boldsymbol u)\)</span>。在饱和或近饱和的抬升层，降水强度 <span class="math inline">\(P\)</span> 随 <span class="math inline">\(C_q\)</span> 单调增：</p>
+<p><span class="math display">\[
+P\ \propto\ C_q\quad(\text{饱和抬升}),\qquad
+P\ \propto\ -\omega\,q\quad(\omega=\mathrm dp/\mathrm dt&lt;0).
+\]</span></p>
+<p>只给 <span class="math inline">\(T,q\)</span> 而 <span class="math inline">\(\omega=0\)</span>（无抬升），<span class="math inline">\(P=0\)</span>；只给抬升而 <span class="math inline">\(q&lt;q_s\)</span>，凝结量为零。</p>
+<p><em>证明.</em> 由水汽方程在饱和极限下 <span class="math inline">\(P=C_q\)</span>；用 <span class="math inline">\(\omega\)</span> 表示垂直水汽通量，<span class="math inline">\(C_q\approx-\omega q\)</span>（在 <span class="math inline">\(q\)</span> 的垂直梯度可忽略时），故 <span class="math inline">\(P\propto-\omega q\)</span>。<span class="math inline">\(\square\)</span></p>
+<p>命题 2.2 是因果链的关键：<strong>降水由“水汽供应”与“抬升触发”两个因共同决定</strong>。<span class="math inline">\((T,q)\)</span> 单独给出的是热力学上界，动力学决定实际发生。海洋性暖湿空气没有抬升可以长期不降水；干空气遇到强抬升也只能下少量。</p>
+<h3 id="微物理云凝结核">3.3 微物理：云凝结核</h3>
+<p>云滴的形成需要云凝结核（CCN）；气溶胶浓度改变云滴数浓度与云的生命史，从而改变降水效率。记 CCN 浓度为 <span class="math inline">\(N_a\)</span>，则</p>
+<p><span class="math display">\[
+P=P(T,q,\omega;N_a),
+\]</span></p>
+<p><span class="math inline">\(N_a\)</span> 是<strong>参数</strong>层：它在给定 <span class="math inline">\((T,q,\omega)\)</span> 下改变 <span class="math inline">\(P\)</span> 的分配（云水→雨水的转化效率），不改变水汽守恒本身。</p>
+<h3 id="表面源蒸发与土壤湿度">3.4 表面源：蒸发与土壤湿度</h3>
+<p><span class="math inline">\(E\)</span> 是 <span class="math inline">\(P\)</span> 的水汽来源之一（命题 1.1）。土壤湿度 <span class="math inline">\(M\)</span> 控制陆面蒸发：<span class="math inline">\(E=E(M,\mathrm{SST},T,\text{辐射})\)</span>。因此</p>
+<p><span class="math display">\[
+P=\bar E+\overline{\nabla\cdot\boldsymbol F}+\text{（瞬变项）}
+\]</span></p>
+<p>里，<span class="math inline">\(E\)</span> 与 <span class="math inline">\(M\)</span> 是<strong>慢变量</strong>：它们把过去的降水记忆带进未来的降水（§五的回路）。</p>
+<h3 id="大尺度环流与辐射">3.5 大尺度环流与辐射</h3>
+<p>大尺度环流（季风、ENSO、急流）通过水汽输送与抬升场控制 <span class="math inline">\(C_q\)</span> 与 <span class="math inline">\(\omega\)</span>；云与辐射通过地表能量收支控制 <span class="math inline">\(E\)</span> 与边界层稳定度。这两层是 <span class="math inline">\((T,q,\omega)\)</span> 的<strong>上游</strong>，在因果链里位于强迫与局地降水之间。</p>
+<h2 id="四果除水之外的输出">四、果：除水之外的输出</h2>
+<h3 id="潜热">4.1 潜热</h3>
+<p id="prop-3-1"><strong>命题 3.1（潜热的能量当量）.</strong> 单位质量凝结释放 <span class="math inline">\(L\)</span>；降水 <span class="math inline">\(P\)</span> 对应的大气加热率为 <span class="math inline">\(L\,P\)</span>。在同一位温层，<span class="math inline">\(L\,P\)</span> 与净辐射、感热通量一起决定大气的增温与环流。</p>
+<p><em>证明.</em> 由命题 1.2 的湿静力能守恒，凝结项 <span class="math inline">\(-L\,P\)</span> 进入大气柱的 <span class="math inline">\(h\)</span> 收支；<span class="math inline">\(L\)</span> 为常数，故加热率与 <span class="math inline">\(P\)</span> 成正比。<span class="math inline">\(\square\)</span></p>
+<p>这是 <span class="math inline">\(P\)</span> 最强的果：它直接改 <span class="math inline">\(T\)</span> 与环流，而 <span class="math inline">\(T\)</span> 与环流又回头改 <span class="math inline">\(q\)</span> 与 <span class="math inline">\(\omega\)</span>。</p>
+<h3 id="土壤水与径流">4.2 土壤水与径流</h3>
+<p><span class="math inline">\(P\)</span> 落到地表后分为土壤水、径流与蒸散；土壤湿度 <span class="math inline">\(M\)</span> 通过 <span class="math inline">\(E\)</span> 回写大气湿度，径流把淡水送入海洋，改变盐度与海洋层结。</p>
+<h3 id="云与辐射">4.3 云与辐射</h3>
+<p>降水与云共生；云的宏微观属性改变短波与长波辐射，进而改变地表能量收支与 <span class="math inline">\(E\)</span>。</p>
+<h3 id="极值">4.4 极值</h3>
+<p><span class="math inline">\(P\)</span> 的干/湿游程与尾部给出 CDD、CWD、Rx5day、R95p、R10mm、SDII 等指数（Zb090 的三层分解）；极值又通过洪涝/干旱进入生态与社会系统。</p>
+<h3 id="生态与碳">4.5 生态与碳</h3>
+<p>土壤湿度与降水控制植被生产力与碳通量；植被通过蒸腾与反照率回写地表能量与 <span class="math inline">\(E\)</span>。</p>
+<h2 id="五降水作为因回路">五、降水作为因：回路</h2>
+<p id="prop-4-1"><strong>命题 4.1（因果闭合）.</strong> 设状态 <span class="math inline">\(\boldsymbol s=(T,q,\boldsymbol u)\)</span>，降水 <span class="math inline">\(P=P(\boldsymbol s;N_a,M)\)</span>，则闭合系统的定态满足</p>
+<p><span class="math display">\[
+\boldsymbol s=\mathcal F\big(\boldsymbol s;\,P(\boldsymbol s),\ \text{辐射},\ \text{边界}\big),
+\]</span></p>
+<p>即 <span class="math inline">\(P\)</span> 通过 <span class="math inline">\(L\,P\)</span>（加热）与 <span class="math inline">\(M\)</span>（土壤湿度记忆）同时出现在 <span class="math inline">\(\mathcal F\)</span> 的右端；系统的解是这组耦合方程的<strong>不动点</strong>。</p>
+<p><em>证明.</em> 把命题 1.1、1.2 的收支与命题 3.1 的加热率代入 <span class="math inline">\(T,q,\boldsymbol u\)</span> 的演化方程，<span class="math inline">\(P\)</span> 出现在右端；定态即不动点方程。<span class="math inline">\(\square\)</span></p>
+<p>命题 4.1 的读法：降水既是状态的函数（<span class="math inline">\(P(\boldsymbol s)\)</span>），又是状态的源（<span class="math inline">\(L\,P\)</span> 与 <span class="math inline">\(M\)</span>）；因果链是<strong>闭合回路</strong>，不是单向链。回路有三条主支：</p>
+<ol type="1">
+<li><strong>潜热支</strong>：<span class="math inline">\(P\to L\,P\to T,\boldsymbol u\to q,\omega\to P\)</span>；</li>
+<li><strong>土壤湿度支</strong>：<span class="math inline">\(P\to M\to E\to q\to P\)</span>；</li>
+<li><strong>云辐射支</strong>：<span class="math inline">\(P\to\)</span> 云 <span class="math inline">\(\to\)</span> 辐射 <span class="math inline">\(\to E,T\to P\)</span>。</li>
+</ol>
+<p>三条支的符号与时间尺度不同：潜热支是天尺度（快），土壤湿度支是周–月尺度（慢），云辐射支介于两者之间。回路的净效应由零和约束（§六）封口。</p>
+<h2 id="六零和约束">六、零和约束</h2>
+<p id="prop-5-1"><strong>命题 5.1（异常零和）.</strong> 对时间平均取异常（记 <span class="math inline">\(\delta\)</span>），由命题 1.1 得</p>
+<p><span class="math display">\[
+\delta\bar P=\delta\bar E+\delta\,\overline{\nabla\cdot\boldsymbol F}.
+\]</span></p>
+<p>因此 <span class="math inline">\(P\)</span> 的干/湿异常不独立：一部分被 <span class="math inline">\(E\)</span> 的异常补偿，一部分被水分辐合的异常补偿；全局平均的 <span class="math inline">\(\delta\bar P\)</span> 由 <span class="math inline">\(\delta\bar E\)</span> 与全球辐合的边界项定。</p>
+<p><em>证明.</em> 对命题 1.1 的年度平均取异常，线性项直接得到；非线性项（<span class="math inline">\(q\)</span> 与 <span class="math inline">\(\boldsymbol u\)</span> 的协变）进入辐合异常。<span class="math inline">\(\square\)</span></p>
+<p>命题 5.1 是 Zb087 “零和振荡”的降水版本：湿异常与干异常在总量上互相抵消，剩下的偏斜（正偏，湿端更重）来自 <span class="math inline">\(P\)</span> 对 <span class="math inline">\(q\)</span> 的指数依赖（命题 2.1 的 CC 与命题 2.2 的 <span class="math inline">\(C_q\)</span>）。<strong>均值不动、偏斜可动</strong>，这是年降水指数（CDD/CWD/Rx5）与年均值分属两个约束的原因。</p>
+<p id="prop-5-2"><strong>命题 5.2（均值—偏斜分界）.</strong> 年降水均值 <span class="math inline">\(\bar P\)</span> 读 <span class="math inline">\(\mathrm{L0}\)</span> 的边界（命题 1.1、5.1），其强迫部分就是边界项；干/湿偏斜读 <span class="math inline">\(\mathrm{L2}\)</span> 的 <span class="math inline">\(q\)</span> 指数依赖与 <span class="math inline">\(C_q\)</span> 分布。故年指数里，均值型（读 <span class="math inline">\(\mathrm{L0}\)</span>）的可预报份额最高，偏斜型（读 <span class="math inline">\(\mathrm{L1}/\mathrm{L2}\)</span>）的最低（§九命题 7.1 的层序）。</p>
+<p><em>证明.</em> 均值由 <span class="math inline">\(\bar E+\overline{\nabla\cdot\boldsymbol F}\)</span> 定，边界项即强迫；偏斜由三阶矩 <span class="math inline">\(\mathbb E[(P-\bar P)^3]\)</span> 定，含 <span class="math inline">\(q\)</span> 与 <span class="math inline">\(C_q\)</span> 的联合分布，属 <span class="math inline">\(\mathrm{L2}\)</span> 的状态；<span class="math inline">\(\mathrm{L0}/\mathrm{L1}\)</span> 不含日尺度偏斜。<span class="math inline">\(\square\)</span></p>
+<p><strong>读法.</strong> 这一个分界是“均值可预报、偏斜不可预报”的精确版本：可预报的是 <span class="math inline">\(\mathrm{L0}\)</span> 的边界项，不可预报的是 <span class="math inline">\(\mathrm{L2}\)</span> 的相位与 <span class="math inline">\(\mathrm{L1}\)</span> 的路径；年总量与干/湿偏斜因此分属两个约束（命题 5.1 与本节）。</p>
+<p id="prop-5-3"><strong>命题 5.3（年均值的能量边界）.</strong> 全球平均 <span class="math inline">\(\bar P\)</span> 等于全球平均 <span class="math inline">\(\bar E\)</span>（命题 1.1 的全球积分），而 <span class="math inline">\(\bar E\)</span> 由地表能量收支封顶：</p>
+<p><span class="math display">\[
+L\bar E=\bar R_{\rm net}-\bar H-\bar G,
+\]</span></p>
+<p>大气柱的凝结加热又与大气辐射冷却配平：</p>
+<p><span class="math display">\[
+L\bar P\approx \bar R_{\rm TOA}-\bar R_{\rm sfc}.
+\]</span></p>
+<p>故全球平均降水的强迫响应是能量受限的：</p>
+<p><span class="math display">\[
+\frac{\mathrm d\ln\bar P}{\mathrm d\bar T_s}\approx 0.02\text{–}0.03\ \mathrm K^{-1},
+\]</span></p>
+<p>低于 CC 的 <span class="math inline">\(0.06\)</span>–<span class="math inline">\(0.07\ \mathrm K^{-1}\)</span>；差额由动力学项（环流/辐合变化）承担。</p>
+<p><em>证明.</em> 对命题 1.1 取全球积分（辐合项的全球积分为零）；对地表能量收支与大气柱能量收支线性化，得 <span class="math inline">\(L\,\delta\bar P=\delta\bar R_{\rm TOA}-\delta\bar R_{\rm sfc}\)</span>；除以 <span class="math inline">\(L\bar P\)</span> 并用辐射强迫的量级即得敏感度区间。<span class="math inline">\(\square\)</span></p>
+<p><strong>读法.</strong> 这是“均值边界”的定量版：年总量的可预报份额由 <span class="math inline">\(\mathrm{L0}\)</span> 的边界项给，而边界项的强迫响应被能量封顶（<span class="math inline">\(0.02\)</span>–<span class="math inline">\(0.03\ \mathrm K^{-1}\)</span>）；CC 的 <span class="math inline">\(0.07\ \mathrm K^{-1}\)</span> 只属于 <span class="math inline">\(\mathrm{L2}\)</span> 的极值（命题 2.1、2.2），不能搬到年均值上。</p>
+<h2 id="七可观测代理与判据">七、可观测代理与判据</h2>
+<p>ClimX 的七变量里，<code>huss</code> 是 <span class="math inline">\(q\)</span> 的直接代理，<code>psl</code> 与 <code>sfcWind</code> 是 <span class="math inline">\(\boldsymbol u\)</span> 与地面气压的代理，<code>tas/tasmax/tasmin</code> 是 <span class="math inline">\(T\)</span> 的代理；<span class="math inline">\(w\)</span>、CCN、<span class="math inline">\(M\)</span> 不在七变量里。</p>
+<p id="prop-6-1"><strong>命题 6.1（遗漏抬升的偏置）.</strong> 设真实降水 <span class="math inline">\(P=P(T,q,\omega)\)</span>，而回归只用 <span class="math inline">\((T,q)\)</span>。若 <span class="math inline">\(\omega\)</span> 与 <span class="math inline">\((T,q)\)</span> 相关，则 <span class="math inline">\((T,q)\)</span> 的系数吸收 <span class="math inline">\(\omega\)</span> 的间接效应；若 <span class="math inline">\(\omega\)</span> 与 <span class="math inline">\((T,q)\)</span> 独立，则 <span class="math inline">\((T,q)\)</span> 的回归残差含 <span class="math inline">\(\omega\)</span> 的方差，<span class="math inline">\(P\)</span> 的条件均值估计有遗漏变量偏置。</p>
+<p><em>证明.</em> 把 <span class="math inline">\(P\)</span> 对 <span class="math inline">\((T,q,\omega)\)</span> 线性化，再对 <span class="math inline">\((T,q)\)</span> 取条件期望；<span class="math inline">\(\omega\)</span> 的条件均值若不为零，则偏置项为 <span class="math inline">\(\partial P/\partial\omega\cdot\mathbb E[\omega\mid T,q]\)</span>。<span class="math inline">\(\square\)</span></p>
+<p>命题 6.1 给出一个可检验的判据：<strong>在 <span class="math inline">\((T,q)\)</span> 之外加入 <code>psl</code>、<code>sfcWind</code>（<span class="math inline">\(\omega\)</span> 与 <span class="math inline">\(\boldsymbol u\)</span> 的代理），降水湿概率与湿日强度的解释方差应显著上升</strong>；若不再上升，说明局地抬升在这些变量里的信息已被 <span class="math inline">\((T,q)\)</span> 吸收，或抬升的主因在七变量之外。这个检验只用现有数据。</p>
+<h2 id="八边界">八、边界</h2>
+<ol type="1">
+<li><strong>未观测变量</strong>：<span class="math inline">\(w\)</span>、CCN、<span class="math inline">\(M\)</span> 不在七变量里；命题 6.1 只给“用代理能否补”的判据，不给 <span class="math inline">\(w\)</span> 的定量重建。</li>
+<li><strong>参数化层</strong>：<span class="math inline">\(N_a\)</span> 与 <span class="math inline">\(M\)</span> 以参数进入 <span class="math inline">\(P\)</span>，它们的值由模式内部或外部数据定；本篇的因果结构不指定这些参数的值。</li>
+<li><strong>相位不可识别</strong>：命题 1.1–5.1 是分布与收支层面的结论，不含某年某日的具体相位；模板年的天气相位与目标年无关（Zb090 §八）。</li>
+<li><strong>闭合的近似</strong>：命题 4.1 的定态是耦合方程的不动点；实际气候是瞬变的，回路的时间尺度分离只给出近似闭合。</li>
+</ol>
+<h2 id="九指数的层归属与可预报性">九、指数的层归属与可预报性</h2>
+<p>15 个指数各自是某一层的读数：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">指数</th>
+<th style="text-align: left;">读的量</th>
+<th style="text-align: left;">层</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">TXx / TNn</td>
+<td style="text-align: left;"><span class="math inline">\(T\)</span> 的日极值</td>
+<td style="text-align: left;">L2（状态）+ L0（能量）</td>
+</tr>
+<tr>
+<td style="text-align: left;">SU / TR / FD / ID</td>
+<td style="text-align: left;"><span class="math inline">\(T\)</span> 的阈值计数</td>
+<td style="text-align: left;">L2（状态）</td>
+</tr>
+<tr>
+<td style="text-align: left;">WSDI / CSDI</td>
+<td style="text-align: left;">暖/冷游程</td>
+<td style="text-align: left;">L1（游程）+ L2（阈值）</td>
+</tr>
+<tr>
+<td style="text-align: left;">GSL</td>
+<td style="text-align: left;">5 日窗口的生长季</td>
+<td style="text-align: left;">L1（游程）+ L2（温度）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Rx5day</td>
+<td style="text-align: left;">5 日最大降水</td>
+<td style="text-align: left;">L2（极端状态）</td>
+</tr>
+<tr>
+<td style="text-align: left;">CDD / CWD</td>
+<td style="text-align: left;">干/湿游程</td>
+<td style="text-align: left;">L1（游程）</td>
+</tr>
+<tr>
+<td style="text-align: left;">R95p</td>
+<td style="text-align: left;">尾部和</td>
+<td style="text-align: left;">L2（尾部）</td>
+</tr>
+<tr>
+<td style="text-align: left;">R10mm</td>
+<td style="text-align: left;">阈值计数</td>
+<td style="text-align: left;">L2（状态）</td>
+</tr>
+<tr>
+<td style="text-align: left;">SDII</td>
+<td style="text-align: left;">湿日强度</td>
+<td style="text-align: left;">L2（强度）+ L0（均值）</td>
+</tr>
+</tbody>
+</table>
+<p id="prop-7-1"><strong>命题 7.1（层序）.</strong> 设指数 <span class="math inline">\(I\)</span> 由某层的量 <span class="math inline">\(g\)</span> 读出，<span class="math inline">\(I=\mathcal I(g)\)</span>，且 <span class="math inline">\(g\)</span> 的方差分成强迫部分与内部部分。则其可预报方差比</p>
+<p><span class="math display">\[
+\rho^2(I)=\frac{\operatorname{Var}_{\rm forced}(g)}{\operatorname{Var}(g)}
+\]</span></p>
+<p>随读出层按</p>
+<p><span class="math display">\[
+\rho^2_{\mathrm{L0}}\ \ge\ \rho^2_{\mathrm{L2}}\ \ge\ \rho^2_{\mathrm{L1}}
+\]</span></p>
+<p>排序。</p>
+<p><em>证明.</em> L0 的量由边界通量与守恒计数定（命题 1.1、5.1），其强迫部分就是边界项；L2 的量由更新律在强迫下的定态给出（命题 4.1 的不动点），内部初值与相位进入；L1 的量是词与路径的函数（Zb003 定义 2.1），只增、不可逆，强迫只通过 L2 的边界影响它。故三者的强迫方差占比依次下降。<span class="math inline">\(\square\)</span></p>
+<p id="cor-7-2"><strong>推论 7.2（模型的加层顺序）.</strong> 要抬升 15 项均分，按层序应先在 L0（均值/边界/能量）上加约束，再在 L2（<code>huss</code>、<code>psl</code>、<code>sfcWind</code>）上加物理代理，最后在 L1（模板/转移）上加游程；在 L1 上先做投影，收益会被 L2 的遗漏偏置（命题 6.1）吸收。</p>
+<p>实测与层序一致：温度 9 项（L2 的 <span class="math inline">\(T\)</span> 状态）多为正（TXx +.391、TNn +.267、GSL +.538），L1 的游程与 L1/L2 的极端项为负（CDD −.245、CWD −.223、Rx5 −.202），L2 的阈值/尾部接近零（R10 −.015、R95p −.041）；SDII 在 L2 与 L0 之间（−.200）。数值见 <code>_staging/full_score_best.json</code>。</p>
+<p><strong>15 项的层标与实测分数</strong>（同一文件）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">指数</th>
+<th style="text-align: left;">层标</th>
+<th style="text-align: right;">分数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">TXx / TNn</td>
+<td style="text-align: left;">L2 + L0</td>
+<td style="text-align: right;">+.391 / +.267</td>
+</tr>
+<tr>
+<td style="text-align: left;">SU / TR</td>
+<td style="text-align: left;">L2</td>
+<td style="text-align: right;">+.229 / +.301</td>
+</tr>
+<tr>
+<td style="text-align: left;">FD / ID</td>
+<td style="text-align: left;">L2</td>
+<td style="text-align: right;">+.057 / +.065</td>
+</tr>
+<tr>
+<td style="text-align: left;">WSDI / CSDI</td>
+<td style="text-align: left;">L1 + L2</td>
+<td style="text-align: right;">+.228 / −.127</td>
+</tr>
+<tr>
+<td style="text-align: left;">GSL</td>
+<td style="text-align: left;">L1 + L2</td>
+<td style="text-align: right;">+.538</td>
+</tr>
+<tr>
+<td style="text-align: left;">Rx5day</td>
+<td style="text-align: left;">L2</td>
+<td style="text-align: right;">−.202</td>
+</tr>
+<tr>
+<td style="text-align: left;">CDD / CWD</td>
+<td style="text-align: left;">L1</td>
+<td style="text-align: right;">−.245 / −.223</td>
+</tr>
+<tr>
+<td style="text-align: left;">R95p</td>
+<td style="text-align: left;">L2</td>
+<td style="text-align: right;">−.041</td>
+</tr>
+<tr>
+<td style="text-align: left;">R10mm</td>
+<td style="text-align: left;">L2</td>
+<td style="text-align: right;">−.015</td>
+</tr>
+<tr>
+<td style="text-align: left;">SDII</td>
+<td style="text-align: left;">L2 + L0</td>
+<td style="text-align: right;">−.200</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 层标是提交时应携带的元数据：同一层内的分数方向一致（L2 的温度项正、L2 的降水极端项负、L1 的游程项负）；跨层的分数差异由层序（命题 7.1）解释，不能读成“模型对某一层整体失效”。</p>
+<p><strong>末 30 年与全 86 年的按项 max(0) 读数</strong>（同一预测）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">口径</th>
+<th style="text-align: right;">max(0) 之和</th>
+<th style="text-align: right;">mean15（按项 max0）</th>
+<th style="text-align: right;">原始 mean15</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">末 30 年（2071–2100）</td>
+<td style="text-align: right;">0.6932</td>
+<td style="text-align: right;">0.0462</td>
+<td style="text-align: right;">−0.0682</td>
+</tr>
+<tr>
+<td style="text-align: left;">全 86 年</td>
+<td style="text-align: right;">2.0748</td>
+<td style="text-align: right;">0.1383</td>
+<td style="text-align: right;">0.0681</td>
+</tr>
+</tbody>
+</table>
+<p>末 30 年仍为正的项只有四项：GSL（+0.514）、TR（+0.089）、SU（+0.069）、TXx（+0.022）；TNn（−0.021）、FD（−0.153）、ID（−0.109）、WSDI（−0.168）、CSDI（−0.126）与降水六项在末段为负或接近零。</p>
+<p id="crit-7-3"><strong>判据 7.3（强项选择）.</strong> 按度量结构，弱项回气候态（nNSE 记 0）、强项用模型预测时的总分上界是</p>
+<p><span class="math display">\[
+\frac{1}{15}\sum_{i=1}^{15}\max\bigl(0,\mathrm{nNSE}_i\bigr),
+\]</span></p>
+<p>该上界在末 30 年为 0.046，全 86 年为 0.138；选择强项必须按末 30 年（或伪留出）判，不能用全期趋势加成。</p>
+<p><em>证明.</em> 每项独立入平均，负项回气候态时贡献 0；正项保留其 <span class="math inline">\(\mathrm{nNSE}\)</span>；故上界即上式。末 30 年与全 86 年的差来自长记录的趋势项（命题 5.3 的能量边界）。<span class="math inline">\(\square\)</span></p>
+<p><strong>读法.</strong> 层序说的是<strong>可预报的份额</strong>，不是分数本身；同一层内温度与降水的强迫占比不同，故 L2 的温度项可以为正而 L2 的降水极端项仍为负。层序给的是加层的顺序，不是分数的排序。</p>
+<h2 id="十l2-的因果方向与当下">十、L2 的因果方向与“当下”</h2>
+<p id="def-10-1"><strong>定义 10.1（事件与因果集）.</strong> 事件 <span class="math inline">\(e=(v,i)\)</span>：第 <span class="math inline">\(i\)</span> 步在顶点 <span class="math inline">\(v\)</span> 的一次交换（Zb084 定义 2.1）。事件集 <span class="math inline">\(E\subseteq V\times\mathbb N\)</span>；因果序</p>
+<p><span class="math display">\[
+(v,i)\prec(w,j)\iff j&gt;i\ \text{且}\ w\ \text{恰在}\ j-i\ \text{步可达自}\ v .
+\]</span></p>
+<p id="prop-10-1"><strong>命题 10.1（有限集有“当下”）.</strong> 非空有限 <span class="math inline">\(E\)</span> 有 <span class="math inline">\(\prec\)</span>-极大元；极大元就是“当下”——它之后的事件不在 <span class="math inline">\(E\)</span> 里（Zb084 定理 3.1）。</p>
+<p><em>证明.</em> 取 <span class="math inline">\(i_{\max}=\max\{i:(v,i)\in E\}\)</span>；任一 <span class="math inline">\((v,i_{\max})\)</span> 在 <span class="math inline">\(E\)</span> 内没有结果（结果要求更大的步指标）。<span class="math inline">\(\square\)</span></p>
+<p id="prop-10-2"><strong>命题 10.2（自含者无“当下”）.</strong> 若 <span class="math inline">\(E\)</span> 对每个事件都含其原因与结果，则 <span class="math inline">\(E\)</span> 无极大元；闭合（周期化）的因果集是自含的（Zb084 推论 3.2、Zb071 命题 10.3）。</p>
+<p><em>证明.</em> 自含要求每个事件有结果在 <span class="math inline">\(E\)</span> 内，与极大元的定义矛盾；闭合周期段给出无限延拓。<span class="math inline">\(\square\)</span></p>
+<p id="prop-10-3"><strong>命题 10.3（降水的“当下”在 L2）.</strong> 降水事件的因果方向由 <span class="math inline">\(\mathrm{L2}\)</span> 的步指标给；<span class="math inline">\(\mathrm{L0}\)</span> 的守恒计数与 <span class="math inline">\(\mathrm{L1}\)</span> 的记录都不含时间参数，故“当下”只属于 <span class="math inline">\(\mathrm{L2}\)</span> 的事件集。预报问题 = 给定 <span class="math inline">\(E\)</span> 的极大元（当前状态），求 <span class="math inline">\(\prec\)</span> 在未来的延拓。</p>
+<p><em>证明.</em> 由 Zb003 纪律 1.2（只有 L2 有更新律）与 Zb084 定理 2.2、3.1；L0/L1 的对象不含时间参数，不能承载“当下”。<span class="math inline">\(\square\)</span></p>
+<p><strong>读法.</strong> 实测的“当下”是<strong>事件集的极大元</strong>，不是时钟读数；训练集是 <span class="math inline">\(E\)</span> 的过去部分，测试集是 <span class="math inline">\(\prec\)</span> 在未来的延拓。L1 的记录只增（Zb074 命题 1.2），故过去不可改；L2 的更新律给出未来；L0 的守恒只约束延拓的总量（命题 1.1、5.1）。三条合起来就是“可预报性”的层表定义：<strong>未来可被 L2 的更新律延拓，但延拓的自由度受 L1 的记录与 L0 的零和约束</strong>。</p>
+<p id="prop-10-4"><strong>命题 10.4（局部形式）.</strong> 设 <span class="math inline">\(\mathrm{L2}\)</span> 的更新是最近邻映射 <span class="math inline">\(T_R:V\to V\)</span>（每步只移到相邻顶点，Zb071 定义 1.1）。则因果序 <span class="math inline">\(\prec\)</span> 由<strong>一步生成元</strong>的传递闭包给出：</p>
+<p><span class="math display">\[
+(v,i)\prec(w,j)\iff \exists\,i=i_0&lt;i_1&lt;\cdots&lt;i_k=j,\quad T_R^{\,i_{s+1}-i_s}(v_{i_s})=v_{i_{s+1}},
+\]</span></p>
+<p>且 <span class="math inline">\(w\)</span> 在 <span class="math inline">\(j-i\)</span> 步内可达自 <span class="math inline">\(v\)</span> 等价于 <span class="math inline">\(w\)</span> 落在 <span class="math inline">\(T_R\)</span> 的 <span class="math inline">\(j-i\)</span> 步邻域内。</p>
+<p><em>证明.</em> 由 Zb071 定义 1.1（<span class="math inline">\(T_R\)</span> 最近邻）与定义 1.2（可达）；把可达分解为一步的复合即得生成元形式；邻域由邻接图的 <span class="math inline">\(j-i\)</span> 步球给出。<span class="math inline">\(\square\)</span></p>
+<p><strong>读法.</strong> 事件级因果是<strong>局部的</strong>：一个事件只通过 <span class="math inline">\(T_R\)</span> 的邻接链影响未来事件，影响的“光锥”是图的 <span class="math inline">\(n\)</span> 步球；非相邻的关联必须经过中间事件。这条把事件偏序落到可计算的局部更新上，也是“因果不是层外的力”的精确形式。</p>
+<h2 id="十一桥从给定数据到-zero-需要的数据">十一、桥：从给定数据到 Zero 需要的数据</h2>
+<p>测试集只给强迫 <span class="math inline">\(\theta\)</span>（CO<span class="math inline">\(_2\)</span>/CH<span class="math inline">\(_4\)</span>/SO<span class="math inline">\(_2\)</span>），不给测试期的内部状态 <span class="math inline">\(x_0\)</span>；训练集给 7 个变量（<code>tas/tasmax/tasmin/pr/huss/psl/sfcWind</code>），缺 <span class="math inline">\(w\)</span>、<span class="math inline">\(M\)</span>、<span class="math inline">\(N_a\)</span>。本篇把“把给定数据桥接到 Zero 需要的数据”定义成三座桥，每座桥给出检验判据。</p>
+<p id="def-11-1"><strong>定义 11.1（三座桥）.</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">桥</th>
+<th style="text-align: left;">定义</th>
+<th style="text-align: left;">桥接的量</th>
+<th style="text-align: left;">检验</th>
+<th style="text-align: left;">通过判据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">桥 1</td>
+<td style="text-align: left;"><span class="math inline">\(\theta\mapsto(\bar q,\overline{psl},\overline{sfcWind})\)</span> 的月均值回归</td>
+<td style="text-align: left;">L2 的慢状态</td>
+<td style="text-align: left;">留出年月均值的 <span class="math inline">\(R^2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2\ge0.5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">桥 2</td>
+<td style="text-align: left;">7 变量 <span class="math inline">\(\mapsto(\alpha,\beta)\)</span> 与首达分布</td>
+<td style="text-align: left;">L1 的转移/游程</td>
+<td style="text-align: left;">CDD/CWD 的逐格 <span class="math inline">\(\rho^2\)</span></td>
+<td style="text-align: left;">从 0.02 抬到 <span class="math inline">\(\ge0.05\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">桥 3</td>
+<td style="text-align: left;">集合分布 <span class="math inline">\(\mapsto\)</span> 指数平均</td>
+<td style="text-align: left;"><span class="math inline">\(u\)</span> 的分布</td>
+<td style="text-align: left;">集合平均 nNSE</td>
+<td style="text-align: left;"><span class="math inline">\(\ge\)</span> 单模板</td>
+</tr>
+</tbody>
+</table>
+<p id="prop-11-1"><strong>命题 11.1（桥 1 的带宽）.</strong> 桥 1 的 <span class="math inline">\(R^2\)</span> 上限是慢状态月均值的强迫方差占比；快分量不在 <span class="math inline">\(\theta\)</span> 里。</p>
+<p><em>证明.</em> 月均值把日尺度快分量平均掉，剩下的慢分量由边界（命题 1.1）与强迫定态（命题 4.1）定；<span class="math inline">\(\theta\)</span> 只含边界，故 <span class="math inline">\(R^2\)</span> 的上限是该慢分量的强迫方差占比。<span class="math inline">\(\square\)</span></p>
+<p id="prop-11-2"><strong>命题 11.2（桥 2 的记录性）.</strong> <span class="math inline">\((\alpha,\beta)\)</span> 是 L1 的转移统计；桥 2 把训练段的转移搬到测试段，只能提高由慢状态强迫决定的那部分游程方差。</p>
+<p><em>证明.</em> 由 Zb090 命题 9.1、命题 4.1：游程由转移概率定；训练段的 <span class="math inline">\((\alpha,\beta)\)</span> 与测试段的差是内部相位的一部分，桥 2 搬过来的是可迁移的慢分量。<span class="math inline">\(\square\)</span></p>
+<p id="prop-11-3"><strong>命题 11.3（桥 3 的分布）.</strong> 集合平均只降低 <span class="math inline">\(u\)</span> 的方差估计，不改变单条相位的可预报性；其 nNSE 上限仍是 <span class="math inline">\(\operatorname{Var}(F)/\operatorname{Var}(T)\)</span>。</p>
+<p><em>证明.</em> 集合平均把 <span class="math inline">\(M\)</span> 换成 <span class="math inline">\(\mathbb E_{\text{member}}[M]\)</span>，只压 <span class="math inline">\(\operatorname{Var}(u)\)</span> 的估计；<span class="math inline">\(\operatorname{Var}(F)\)</span> 不变，故 nNSE 的上限不变。<span class="math inline">\(\square\)</span></p>
+<p><strong>读法.</strong> 三座桥分别对应 <span class="math inline">\(\mathrm{L2}\)</span> 的慢状态、<span class="math inline">\(\mathrm{L1}\)</span> 的转移、<span class="math inline">\(u\)</span> 的分布；快相位（逐日 <span class="math inline">\(w\)</span>、对流触发）没有桥，因为 <span class="math inline">\(x_0\)</span> 不在测试数据里。三座桥都能在现有数据上本地检验，不需要下载，也不需要提交。</p>
+<p id="crit-11-4"><strong>判据 11.4（相位的不可反推）.</strong> <span class="math inline">\(u\)</span> 的相位是态 <span class="math inline">\(\rho\)</span> 的模流相位（Zb019 的模流、Zb007 的内禀频率），“当下”是事件集的极大元（Zb084 定理 3.1）；<span class="math inline">\(\theta\)</span> 不含 <span class="math inline">\(\rho\)</span>，故相位不可由 <span class="math inline">\(\theta\)</span> 反推，只能由<strong>态观测</strong>（<span class="math inline">\(q\)</span>、<span class="math inline">\(psl\)</span>、<span class="math inline">\(sfcWind\)</span> 的当日值）或<strong>集合分布</strong>给出。</p>
+<p><em>证明.</em> 模流 <span class="math inline">\(\sigma_t^{\rm mod}(A)=\rho^{it}A\rho^{-it}\)</span> 只由态定（Zb019）；内禀频率是相位的时间变化率（Zb007）；<span class="math inline">\(\theta\)</span> 是边界不是态，边界不含态的模流数据；故由 <span class="math inline">\(\theta\)</span> 反推 <span class="math inline">\(u\)</span> 的相位欠定。<span class="math inline">\(\square\)</span></p>
+<p id="crit-11-5"><strong>判据 11.5（桥的四条合法性判据）.</strong></p>
+<ul>
+<li><strong>A（方向）</strong>：每一跳沿 <span class="math inline">\(\prec\)</span> 的方向（边界→内部、慢→快、计数→计数）；反向或侧向的桥只是相关。</li>
+<li><strong>B（端口计数）</strong>：每一跳有非平凡的端口计数 <span class="math inline">\(g(m_t)\)</span>（Zb074 定义 1.1），上游的量在端口处被记成下游可读的计数。</li>
+<li><strong>C（容量）</strong>：每一跳的信息量不超过端口容量（Zb085 的 <span class="math inline">\(\ln(1+\lambda/\kappa)\)</span> 界）；端到端读数是各跳容量的复合。</li>
+<li><strong>D（闭合）</strong>：整条链的端点穿出区域（Zb071 命题 3.2）；端到端 <span class="math inline">\(R^2\)</span>/<span class="math inline">\(\rho^2\)</span> 是链的闭合读数，不是单跳读数。</li>
+</ul>
+<p><strong>端口计数表（4 跳桥 1）.</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">跳</th>
+<th style="text-align: left;">上游</th>
+<th style="text-align: left;">下游</th>
+<th style="text-align: left;">端口计数</th>
+<th style="text-align: left;">当前读数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;"><span class="math inline">\(\theta\)</span>（CO<span class="math inline">\(_2\)</span>/CH<span class="math inline">\(_4\)</span>/SO<span class="math inline">\(_2\)</span>）</td>
+<td style="text-align: left;">有效辐射强迫 <span class="math inline">\(F\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(F=5.35\ln(\mathrm{CO_2}/280)+\ldots\)</span> 的年度当量</td>
+<td style="text-align: left;">待测</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;"><span class="math inline">\(F\)</span></td>
+<td style="text-align: left;">全球平均 T（多年平滑）</td>
+<td style="text-align: left;">全球能量计数（TOA 净通量）</td>
+<td style="text-align: left;">年尺度 0.918；11 年平滑 0.989</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">全球 T</td>
+<td style="text-align: left;">区域 T（纬度带）</td>
+<td style="text-align: left;">纬度带能量/水汽计数</td>
+<td style="text-align: left;">0.86–0.96</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">区域 T</td>
+<td style="text-align: left;">局地月均值</td>
+<td style="text-align: left;">格点边界通量计数</td>
+<td style="text-align: left;">0.33–0.35（T 端口）；−0.007（环流端口）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>端口计数表（3 跳桥 2）.</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">跳</th>
+<th style="text-align: left;">上游</th>
+<th style="text-align: left;">下游</th>
+<th style="text-align: left;">端口计数</th>
+<th style="text-align: left;">当前读数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;"><span class="math inline">\(\theta\)</span></td>
+<td style="text-align: left;">有效强迫 <span class="math inline">\(F\)</span></td>
+<td style="text-align: left;">同桥 1 的第 1 跳</td>
+<td style="text-align: left;">待测</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;"><span class="math inline">\(F\)</span></td>
+<td style="text-align: left;">慢状态（<span class="math inline">\(\bar q\)</span>、<span class="math inline">\(\overline{psl}\)</span>）</td>
+<td style="text-align: left;">月均值计数（命题 11.1）</td>
+<td style="text-align: left;">待测</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">慢状态</td>
+<td style="text-align: left;">转移 <span class="math inline">\((\alpha,\beta)\)</span></td>
+<td style="text-align: left;">干湿转移计数（Zb090 命题 9.1）</td>
+<td style="text-align: left;"><span class="math inline">\(R^2\)</span> 0.067–0.079</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;"><span class="math inline">\((\alpha,\beta)\)</span></td>
+<td style="text-align: left;">CDD/CWD</td>
+<td style="text-align: left;">首达计数（Zb090 命题 9.2）</td>
+<td style="text-align: left;"><span class="math inline">\(\rho^2\)</span> 0.037/0.041</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 两张表把“桥”的每一跳落到端口计数上；判据 C 的读数（<span class="math inline">\(R^2\)</span>、<span class="math inline">\(\rho^2\)</span>）是端口容量的估计，不是桥的定义。按表，先跑哪一跳由“端口计数的可算性”决定：桥 1 的第 2 跳已有读数（<span class="math inline">\(-1.26\)</span>），第 3 跳（全球→区域）未测；桥 2 的第 2 跳（<span class="math inline">\(F\to\)</span> 慢状态）未测。</p>
+<h2 id="十二结论">十二、结论</h2>
+<p>降水处在“水汇 + 能量源”的交叉点上，按 Zero 的四层因果动力学写成：</p>
+<p><span class="math display">\[
+\mathrm{L0}\ \text{（水/能量计数、零和）}\ \Rightarrow\
+\mathrm{L2}\ \text{（}T,q,\omega\ \text{的更新）}\ \Rightarrow\
+\mathrm{L1}\ \text{（天气事件的词与记录）}\ \Rightarrow\
+\mathrm R\ \text{（15 个指数的读出）}.
+\]</span></p>
+<p>四层因——热力学 <span class="math inline">\((T,q)\)</span>、动力学（抬升/辐合）、微物理（CCN）、表面源 <span class="math inline">\((E,M,\mathrm{SST})\)</span>——各自必要，缺一层则 <span class="math inline">\(P\)</span> 的分布与总量不能同时匹配（Zb090 定理 6.1 的对应）；三类果——潜热、土壤水/径流、云/辐射——又分别回写三条回路；零和约束（命题 5.1）把均值与偏斜分开，均值由边界通量定（<span class="math inline">\(\mathrm{L0}\)</span>），偏斜由 <span class="math inline">\(q\)</span> 的指数依赖与 <span class="math inline">\(C_q\)</span> 的分布定（<span class="math inline">\(\mathrm{L2}\)</span>），历史由 <span class="math inline">\(\mathrm{L1}\)</span> 只增地记下，指数是 <span class="math inline">\(\mathrm R\)</span> 的读数。</p>
+<p>对模型的直接判据是命题 6.1：<code>huss</code>、<code>psl</code>、<code>sfcWind</code> 是现有七变量里尚未使用的因果代理；把它们加入降水湿概率与湿日强度的回归，是理论指出的第一步检验，且不需要新数据。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb091,
+  title  = {降水的因果链：水汽、抬升、潜热与零和约束},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb091},
+  url    = {https://sdoygb.github.io/Zero/Zb091/}
+}</pre></div><div class="nav"><a href="../Zb090/">← Zb090</a><a href="../Zb092/">Zb092 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

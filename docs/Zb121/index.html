@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb121 · 游走局部时间的 Green 协方差：传播子从转移核来</title>
+<meta name="description" content="游走局部时间的 Green 协方差：传播子从转移核来">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb121 · 游走局部时间的 Green 协方差：传播子从转移核来</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb003（词层）、Zb004（守恒与流）、Zb006（舞台与谱）、Zb018（推前）、Zb049（引擎）、Zb120（计数权重）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb121_green_covariance.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb121_green_covariance.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-03</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zb120 给出计数测度在词频上的密度：权重是熵的指数，协方差是 <span class="math inline">\(\frac{1}{qM}I\)</span>——<strong>不含距离</strong>。本篇把”词”从符号序列收紧为<strong>舞台上的游走</strong>，算同一个读出（局部时间）的协方差。三条正面结果：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{Green}:\ \lim_{M\to\infty}M\,\mathrm{Cov}_\pi(\ell)=2\,\mathrm{diag}(\pi)Z-\mathrm{diag}(\pi)+\pi\pi^{\mathsf T},\quad Z=(I-P+\Pi)^{-1}-\Pi;\\
+&amp;\textbf{正则}:\ \pi=\tfrac{\mathbf 1}{q},\ P=D^{-1}A\ \Longrightarrow\ \Sigma_\infty=\frac{2d}{q}L^{+}-\frac1q\Bigl(I-\frac Jq\Bigr);\\
+&amp;\textbf{模形式}:\ \text{在 }L\text{ 的模 }\lambda\text{ 上精度}=\frac{q\lambda}{2d-\lambda},\qquad \lambda\to0\ \text{给出 Dirichlet 型}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>一处记账</strong>：转移核 <span class="math inline">\(P=D^{-1}A\)</span> 由邻接约束定出——从 <span class="math inline">\(u\)</span> 出发可用的下一步恰是 <span class="math inline">\(d_u\)</span> 个邻点，计数测度给各 <span class="math inline">\(1/d_u\)</span>。它是<strong>约束的均匀读法</strong>，不是外加权重，故 Zb001 公理②照旧成立。</p>
+<hr />
+<h2 id="游走词核从约束来">§1 游走词：核从约束来</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（游走词与局部时间）.</strong> 设 <span class="math inline">\(\Gamma=(V,E)\)</span> 连通，<span class="math inline">\(q=|V|\)</span>，<span class="math inline">\(d_v=\deg v\)</span>。长度 <span class="math inline">\(M\)</span> 的<strong>游走词</strong>是 <span class="math inline">\(w=(v_0,\dots,v_M)\)</span> 且 <span class="math inline">\(\{v_{t-1},v_t\}\in E\)</span>。取 <span class="math inline">\([0,M]\)</span> 上计数的均匀测度（每个游走词一个单位）。<strong>局部时间</strong>（读出）为 <span class="math display">\[
+\ell_v(w):=\frac1M\sum_{t=1}^M \mathbf 1\{v_t=v\},\qquad \sum_v\ell_v=1 .
+\tag{1.1}
+\]</span></p>
+</blockquote>
+<blockquote>
+<p id="prop-1-2"><strong>命题 1.2（条件分布是 <span class="math inline">\(P\)</span>）.</strong> 给定 <span class="math inline">\(v_{t-1}=u\)</span>，在计数测度下 <span class="math inline">\(v_t\)</span> 在 <span class="math inline">\(\mathcal N(u)\)</span> 上均匀；故 <span class="math inline">\(v_t\)</span> 的条件分布矩阵是 <span class="math display">\[
+P:=D^{-1}A,\qquad P_{uv}=\frac{A_{uv}}{d_u}.
+\tag{1.2}
+\]</span> 平稳分布 <span class="math inline">\(\pi_v=d_v/\sum_u d_u\)</span>；<span class="math inline">\(d\)</span>-正则时 <span class="math inline">\(\pi=\frac{\mathbf 1}{q}\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 从 <span class="math inline">\(u\)</span> 出发，下一条边有 <span class="math inline">\(d_u\)</span> 种选法，每种对应同样多的后续词；均匀测度下概率各 <span class="math inline">\(1/d_u\)</span>。平稳性：<span class="math inline">\(\sum_u\pi_uP_{uv}=\sum_u\frac{d_u}{\sum d}\frac{A_{uv}}{d_u}=\frac{d_v}{\sum d}=\pi_v\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 词集被舞台的邻接<strong>限制</strong>了：可用的下一符号是邻点，不是全表。这个限制在计数测度下的均匀读法就是 <span class="math inline">\(P\)</span>。Zb120 的符号表是 <span class="math inline">\(\Gamma=K_q\)</span>、<span class="math inline">\(P=\Pi\)</span> 的退化情形（每步可去任何符号，均匀），见命题 3.4。</p>
+<hr />
+<h2 id="协方差green-形式">§2 协方差：Green 形式</h2>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（记号）.</strong> <span class="math inline">\(\Pi:=\mathbf 1\pi^{\mathsf T}\)</span>（每行都是 <span class="math inline">\(\pi\)</span>），<span class="math inline">\(Z:=\displaystyle\sum_{k\ge0}(P^k-\Pi)=(I-P+\Pi)^{-1}-\Pi\)</span>。设 <span class="math inline">\(P\)</span> 不可约且<strong>可逆</strong>（<span class="math inline">\(\pi_uP_{uv}=\pi_vP_{vu}\)</span>）。</p>
+</blockquote>
+<blockquote>
+<p id="lem-2-2"><strong>引理 2.2（精确双和）.</strong> 从 <span class="math inline">\(\pi\)</span> 出发，对任意 <span class="math inline">\(M\ge1\)</span>： <span class="math display">\[
+M\,\mathrm{Cov}_\pi(\ell)=\bigl(\mathrm{diag}(\pi)-\pi\pi^{\mathsf T}\bigr)
++\sum_{k=1}^{M-1}\Bigl(1-\frac kM\Bigr)\Bigl[\mathrm{diag}(\pi)(P^k-\Pi)+(P^k-\Pi)^{\mathsf T}\mathrm{diag}(\pi)\Bigr].
+\tag{2.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 记 <span class="math inline">\(X_t=v_t\)</span>。<span class="math inline">\(\mathrm{Cov}(\mathbf 1\{X_s=v\},\mathbf 1\{X_t=w\})=\pi_v(P^{t-s})_{vw}-\pi_v\pi_w\)</span>（<span class="math inline">\(s\le t\)</span>）。按 <span class="math inline">\(s=t\)</span>、<span class="math inline">\(s&lt;t\)</span>、<span class="math inline">\(s&gt;t\)</span> 三类求和：对角类给 <span class="math inline">\(M\)</span> 项；<span class="math inline">\(s&lt;t\)</span> 给定 <span class="math inline">\(k=t-s\)</span> 有 <span class="math inline">\(M-k\)</span> 对，贡献 <span class="math inline">\(\pi_v(P^k)_{vw}-\pi_v\pi_w\)</span>；<span class="math inline">\(s&gt;t\)</span> 对称给 <span class="math inline">\(\pi_w(P^k)_{wv}-\pi_v\pi_w\)</span>。除以 <span class="math inline">\(M^2\)</span> 再乘 <span class="math inline">\(M\)</span> 即 (2.1)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-3"><strong>定理 2.3（协方差是 Green 函数）.</strong> 在定义 2.1 的条件下， <span class="math display">\[
+\lim_{M\to\infty}M\,\mathrm{Cov}_\pi(\ell)=\Sigma_\infty:=2\,\mathrm{diag}(\pi)Z-\mathrm{diag}(\pi)+\pi\pi^{\mathsf T}.
+\tag{2.2}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 记 <span class="math inline">\(A_k:=P^k-\Pi\)</span>。不可约有限链有谱隙，故 <span class="math inline">\(\|A_k\|\le C\rho^k\)</span>（<span class="math inline">\(\rho&lt;1\)</span>），于是 <span class="math inline">\(\sum_k\|A_k\|&lt;\infty\)</span>。由 (2.1)， <span class="math display">\[
+\sum_{k=1}^{M-1}\Bigl(1-\frac kM\Bigr)A_k-\sum_{k\ge1}A_k=-\sum_{k\ge M}A_k-\frac1M\sum_{k&lt;M}kA_k\ \longrightarrow\ 0
+\]</span> （第一项 <span class="math inline">\(\le C\rho^M/(1-\rho)\)</span>，第二项 <span class="math inline">\(\le\frac CM\sum_k k\rho^k\to0\)</span>）。又 <span class="math inline">\(\sum_{k\ge1}A_k=Z-(I-\Pi)\)</span>。可逆性给 <span class="math inline">\((P^k)^{\mathsf T}\mathrm{diag}(\pi)=\mathrm{diag}(\pi)P^k\)</span> 与 <span class="math inline">\(\Pi^{\mathsf T}\mathrm{diag}(\pi)=\pi\pi^{\mathsf T}=\mathrm{diag}(\pi)\Pi\)</span>，故 <span class="math inline">\(Z^{\mathsf T}\mathrm{diag}(\pi)=\mathrm{diag}(\pi)Z\)</span>。代入 (2.1)： <span class="math display">\[
+\Sigma_\infty=\mathrm{diag}(\pi)-\pi\pi^{\mathsf T}+2\bigl[\mathrm{diag}(\pi)Z-\mathrm{diag}(\pi)+\pi\pi^{\mathsf T}\bigr]
+=2\,\mathrm{diag}(\pi)Z-\mathrm{diag}(\pi)+\pi\pi^{\mathsf T}.\qquad\blacksquare
+\]</span></p>
+<p><strong>读法.</strong> (2.2) 把协方差写成 <span class="math inline">\(\mathrm{diag}(\pi)Z\)</span> 的对称部分减去散粒项。<span class="math inline">\(Z\)</span> 是链的<strong>基本矩阵</strong>：它把”某点的涨落”传到”另一点的涨落”，其衰减率由谱隙定。Zb120 的 <span class="math inline">\(\frac{1}{qM}I\)</span> 是 <span class="math inline">\(Z=I-\Pi\)</span>（无传播）的特例。</p>
+<hr />
+<h2 id="正则舞台显式形式与模形式">§3 正则舞台：显式形式与模形式</h2>
+<blockquote>
+<p id="cor-3-1"><strong>推论 3.1（<span class="math inline">\(d\)</span>-正则舞台）.</strong> 设 <span class="math inline">\(\Gamma\)</span> 连通 <span class="math inline">\(d\)</span>-正则，<span class="math inline">\(P=D^{-1}A\)</span>，则 <span class="math inline">\(I-P=L/d\)</span>，<span class="math inline">\(Z=dL^{+}\)</span>，且 <span class="math display">\[
+\Sigma_\infty=\frac{2d}{q}L^{+}-\frac1q\Bigl(I-\frac Jq\Bigr).
+\tag{3.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 由 <span class="math inline">\(A=dI-L\)</span> 得 <span class="math inline">\(P=I-L/d\)</span>。在 <span class="math inline">\(\mathbf 1^\perp\)</span> 上 <span class="math inline">\((I-P+\Pi)=L/d\)</span>，逆为 <span class="math inline">\(dL^{+}\)</span>；在 <span class="math inline">\(\mathbf 1\)</span> 上 <span class="math inline">\((I-P+\Pi)\mathbf 1=\Pi\mathbf 1=\mathbf 1\)</span>，逆为 <span class="math inline">\(1\)</span>。故 <span class="math inline">\(Z=dL^{+}+\Pi-\Pi=dL^{+}\)</span>。代入 (2.2)，<span class="math inline">\(\pi=\frac{\mathbf 1}{q}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-3-2"><strong>推论 3.2（模形式）.</strong> 取 <span class="math inline">\(L\)</span> 的本征模 <span class="math inline">\(\lambda&gt;0\)</span>。则 <span class="math inline">\(\Sigma_\infty\)</span> 在该模上的本征值是 <span class="math display">\[
+\sigma(\lambda)=\frac{2d-\lambda}{q\lambda},
+\tag{3.2}
+\]</span> 故高斯的精度（指数 <span class="math inline">\(\frac12\delta^{\mathsf T}\Sigma^{-1}\delta\)</span> 的系数）为 <span class="math display">\[
+\frac{1}{\sigma(\lambda)}=\frac{q\lambda}{2d-\lambda}\ \xrightarrow[\lambda\to0]{}\ \frac{q}{2d}\,\lambda .
+\tag{3.3}
+\]</span> 长波模上二次型 <span class="math inline">\(\propto \lambda\)</span>，即 <span class="math inline">\(L\)</span> 的 Dirichlet 型（系数 <span class="math inline">\(\frac{q}{4d}\)</span>）；短波模上分母 <span class="math inline">\(2d-\lambda\)</span> 使系数变大。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(L^{+}\)</span> 在模 <span class="math inline">\(\lambda\)</span> 上取 <span class="math inline">\(1/\lambda\)</span>；代入 (3.1) 并用 <span class="math inline">\(J\delta=0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-3"><strong>命题 3.3（二部舞台的退化模）.</strong> 若 <span class="math inline">\(\Gamma\)</span> 是 <span class="math inline">\(d\)</span>-正则二部图，取 <span class="math inline">\(\chi_v=(-1)^{\text{部}(v)}\)</span>。则 <span class="math inline">\(L\chi=2d\chi\)</span>，故 <span class="math inline">\(\sigma(2d)=0\)</span>——交替模的方差为零（该模由游走的奇偶交替确定）。</p>
+</blockquote>
+<p><em>证明.</em> 二部图的每个顶点，其 <span class="math inline">\(d\)</span> 个邻点全在另一部，故 <span class="math inline">\((A\chi)_v=\sum_{u\sim v}\chi_u=d(-\chi_v)\)</span>，即 <span class="math inline">\(L\chi=d\chi-A\chi=2d\chi\)</span>。代入 (3.2) 得 <span class="math inline">\(\sigma=0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-4"><strong>命题 3.4（Zb120 是 <span class="math inline">\(P=\Pi\)</span> 的特例）.</strong> 取 <span class="math inline">\(P=\Pi\)</span>（每步独立、在 <span class="math inline">\(q\)</span> 个符号上均匀）。则 <span class="math inline">\(Z=I-\Pi\)</span>， <span class="math display">\[
+\Sigma_\infty=\mathrm{diag}(\pi)-\pi\pi^{\mathsf T}=\frac1q\Bigl(I-\frac Jq\Bigr),
+\tag{3.4}
+\]</span> 即 Zb120 推论 3.4 的 <span class="math inline">\(\Sigma=\frac{1}{qM}(I-\frac Jq)\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(P=\Pi\)</span> 给 <span class="math inline">\(P^k=\Pi\)</span>（<span class="math inline">\(k\ge1\)</span>），故 <span class="math inline">\(Z=(I-\Pi)+\sum_{k\ge1}0=I-\Pi\)</span>。代入 (2.2)。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="数值核验">§4 数值核验</h2>
+<p>脚本 <code>zb121_green_covariance.py</code>（四条判据的 FAIL 语义写在脚本头），数据 <code>zb121_green_covariance.json</code>。</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">舞台</th>
+<th style="text-align: right;"><span class="math inline">\(q\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(d\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(\lvert\Sigma_M-\Sigma_\infty\rvert\)</span>，<span class="math inline">\(M=8\to128\)</span></th>
+<th style="text-align: right;">与 (3.1) 之差</th>
+<th style="text-align: left;"><span class="math inline">\(\Sigma_\infty\)</span> 谱</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_4\)</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;"><span class="math inline">\(8.8\times10^{-3}\to5.5\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.7\times10^{-16}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0,\ 0.125\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(P_4\)</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">非正则</td>
+<td style="text-align: left;"><span class="math inline">\(3.1\times10^{-2}\to1.9\times10^{-3}\)</span></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: left;"><span class="math inline">\(0,\ 0.667\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_4\)</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;"><span class="math inline">\(5.6\times10^{-17}\)</span>（各 <span class="math inline">\(M\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(1.7\times10^{-16}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0,\ 0.25\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_6\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;"><span class="math inline">\(3.1\times10^{-2}\to1.9\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.9\times10^{-15}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0,\ 0.5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(Q_3\)</span></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;"><span class="math inline">\(1.1\times10^{-2}\to6.9\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.4\times10^{-16}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0,\ 0.25\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_2\)</span></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span>（各 <span class="math inline">\(M\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(1.9\times10^{-16}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0,\ 0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_5\)</span></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;"><span class="math inline">\(6.4\times10^{-3}\to4.0\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.1\times10^{-16}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0,\ 0.12\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>三点读法：</p>
+<ol type="1">
+<li><strong>收敛阶</strong>：<span class="math inline">\(M\)</span> 每翻 16 倍误差降 16 倍 ⟹ <span class="math inline">\(O(1/M)\)</span>，与定理 2.3 的极限一致。</li>
+<li><strong>两个硬特例自己验出来</strong>：<span class="math inline">\(K_2\)</span> 上协方差恒为 <span class="math inline">\(0\)</span>（二顶点游走是确定性交替，局部时间精确为 <span class="math inline">\(\frac12\)</span>）；<span class="math inline">\(C_4,C_6,Q_3\)</span> 上 <span class="math inline">\(\Sigma_\infty\)</span> 的最小本征值为 <span class="math inline">\(0\)</span>，即命题 3.3 的交替模。</li>
+<li><strong>系数对账</strong>：<span class="math inline">\(K_4\)</span> 上 <span class="math inline">\(\Sigma_\infty\)</span> 的系数 <span class="math inline">\(0.125=(q-2)/q^2\)</span>；<span class="math inline">\(K_5\)</span> 上 <span class="math inline">\(0.12=3/25\)</span>，都由 (3.1) 给出。</li>
+</ol>
+<p><strong>判据说明</strong>：<span class="math inline">\(P_4\)</span> 非正则；定理 2.3 的陈述按一般 <span class="math inline">\(\pi\)</span> 写出，(2.2) 对任意不可约可逆链给出。推论 3.1 的显式形式用 <span class="math inline">\(d\)</span>-正则（<span class="math inline">\(\pi=\mathbf 1/q\)</span>）。</p>
+<hr />
+<h2 id="记账">§5 记账</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">结论</th>
+<th style="text-align: left;">类别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">转移核 <span class="math inline">\(P=D^{-1}A\)</span></td>
+<td style="text-align: left;">命题 1.2</td>
+<td style="text-align: left;"><strong>导出</strong>（约束的均匀读法）</td>
+</tr>
+<tr>
+<td style="text-align: left;">协方差的 Green 形式</td>
+<td style="text-align: left;">定理 2.3</td>
+<td style="text-align: left;">导出</td>
+</tr>
+<tr>
+<td style="text-align: left;">二次型 = Dirichlet 型（长波）</td>
+<td style="text-align: left;">推论 3.2</td>
+<td style="text-align: left;">导出</td>
+</tr>
+<tr>
+<td style="text-align: left;">谱隙 <span class="math inline">\(\lambda_1\)</span></td>
+<td style="text-align: left;">舞台的谱</td>
+<td style="text-align: left;"><strong>输入（I）</strong>（Zb006 命题 4.0）</td>
+</tr>
+<tr>
+<td style="text-align: left;">散粒项 <span class="math inline">\(-\frac1q(I-\frac Jq)\)</span></td>
+<td style="text-align: left;">(3.1) 的修正</td>
+<td style="text-align: left;">导出；短波模上不可略</td>
+</tr>
+</tbody>
+</table>
+<p><strong>与 Zb120 的分工.</strong> Zb120 的协方差是 <span class="math inline">\(\frac{1}{qM}I\)</span>（无传播）；本篇是 <span class="math inline">\(\frac{2d}{qM}L^{+}\)</span> 加散粒修正（有传播）。两篇合起来是自由高斯的全貌：<strong>权重来自计数（Zb120 定理 2.2），传播子来自舞台（本篇定理 2.3）</strong>。</p>
+<p><strong>与 Zb006 的接口.</strong> (3.2) 的衰减率是 <span class="math inline">\(\lambda_1\)</span>：关联长度 <span class="math inline">\(\xi\propto1/\sqrt{\lambda_1}\)</span>。“质量间隙”因此在 Zero 的记账里落在 <span class="math inline">\(\lambda_1\)</span> 上——它是一个纯数（以格距为单位），不是新的有量纲常数。把它换成有量纲的量要锚（Zb050 定理 2.1）。</p>
+<hr />
+<h2 id="开放">§6 开放</h2>
+<ol type="1">
+<li><strong>全分布</strong>：本篇只算二阶矩。局部时间的联合分布收敛到高斯（中心极限）需要非周期性与鞅逼近——<strong>开放（背靠 Zb049 定理 1.2）</strong>。</li>
+<li><strong>闭合词</strong>：本篇的游走词不要求回到起点；闭合词（<span class="math inline">\(\sum_v d_w(v)=0\)</span>，Zb001 §1.2 (1.3)）的局部时间协方差是另一件事——<strong>开放（背靠 Zb004 定理 2.2）</strong>。</li>
+<li><strong>反射正性</strong>：有了 <span class="math inline">\(L\)</span> 与图反射 <span class="math inline">\(\theta\)</span>（无 <span class="math inline">\(V_+\!-\!V_-\)</span> 边），可以检验 <span class="math inline">\(\langle f,\theta\Sigma_\infty f\rangle\ge0\)</span>——<strong>开放（背靠 Zb018 定理 3.1）</strong>。</li>
+<li><strong>体积极限</strong>：<span class="math inline">\(q\to\infty\)</span> 时 <span class="math inline">\(\lambda_1\)</span> 是否有一致下界，决定 (3.2) 的衰减是否一致——<strong>开放（背靠 Zb054 定理 3.1）</strong>。</li>
+</ol>
+<p><strong>边界.</strong> 本篇的范围是固定舞台上的局部时间二阶矩；不涉及质量间隙的数值、不涉及场振幅的量纲值、不涉及相互作用。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb121,
+  title  = {游走局部时间的 Green 协方差：传播子从转移核来},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb121},
+  url    = {https://sdoygb.github.io/Zero/Zb121/}
+}</pre></div><div class="nav"><a href="../Zb120/">← Zb120</a><a href="../Zb122/">Zb122 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

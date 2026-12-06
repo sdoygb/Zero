@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc034 · 大分子化学的 Zero 计算框架：分子图上的场泛函</title>
+<meta name="description" content="大分子化学的 Zero 计算框架：分子图上的场泛函">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc034 · 大分子化学的 Zero 计算框架：分子图上的场泛函</h1><hr />
+<h2 id="结论五条">§0 结论（五条）</h2>
+<ol type="1">
+<li><strong>四步链在库内</strong>：分子式 → 价数序列（Zb003 命题 2.3：每顶点 <span class="math inline">\(d_w=0\)</span> ⟺ 成键数=价数）→ 候选图枚举 → 角度驻点（球面排斥）→ 能量极小。前三步是构造，第四步用键能账。</li>
+<li><strong>电子结构的 Zero 入口</strong>：分子轨道＝<strong>分子图 <span class="math inline">\(\Gamma\)</span> 的 Laplacian/邻接谱</strong>（Hückel 型）。给定图，MO 能级就是 <span class="math inline">\(\Gamma\)</span> 的本征值；占据按 Pauli 填充（Zb020）。这是”非传统”的落点：<strong>不做行列式、不做基组</strong>。</li>
+<li><strong>小分子的核验</strong>：乙烯 <span class="math inline">\(\pm1\)</span>、丁二烯 <span class="math inline">\(1.618/0.618/-0.618/-1.618\)</span>、苯 <span class="math inline">\(2,1,1,-1,-1,-2\)</span>、环丁二烯 <span class="math inline">\(2,0,0,-2\)</span>、烯丙基 <span class="math inline">\(\pm1.414,0\)</span>——图谱与 Hückel 闭式逐项一致（π 能量 <span class="math inline">\(2/4.472/8/4/2.828\beta\)</span>）。</li>
+<li><strong>成本是多项式的</strong>：图谱用 <span class="math inline">\(O(V^3)\)</span>（对称矩阵对角化）或 <span class="math inline">\(O(V\cdot|E|)\)</span>（迭代），<strong>没有行列式的指数墙</strong>——这是大分子路线的根据。</li>
+<li><strong>边界</strong>：关联泛函是开放（背靠 Zb012 的 Laplacian＋Zb020 的交换；电子关联不在库内）；角度与键能账是构造（I）；核源是输入（C）。</li>
+</ol>
+<hr />
+<h2 id="四步链分子式到能量">§1 四步链：分子式到能量</h2>
+<h3 id="价闭合-图">§1.1 价闭合 → 图</h3>
+<p>Zb003 命题 2.3：价闭合 <span class="math inline">\(\iff\)</span> 每顶点入度=出度 <span class="math inline">\(\iff\)</span> 成键数=价数。故分子式</p>
+<p><span class="math display">\[
+\mathrm{C_2H_6O}\ \longrightarrow\ \{4,4,2,1,1,1,1,1,1\}\ \longrightarrow\ \{\Gamma_i\}
+\tag{1.1}
+\]</span></p>
+<p>（<span class="math inline">\(\mathrm{C_2H_6O}\)</span> 恰有两个连通简单图：乙醇与二甲醚）。</p>
+<h3 id="角度-能量">§1.2 角度 → 能量</h3>
+<p>给定顶点的配位数与孤对数，入射方向是球面库仑能的驻点：四面体 <span class="math inline">\(109.47^\circ\)</span>、三角 <span class="math inline">\(120^\circ\)</span>、弯曲 <span class="math inline">\(104.5^\circ\)</span>。候选图的能量＝键能账＋角度能，取极小。</p>
+<p><strong>读法</strong>：四步里只有”能量极小”用到数值；图与角度是组合与几何的——这正是大分子路线的便宜之处。</p>
+<hr />
+<h2 id="电子结构图-laplacian-的谱">§2 电子结构：图 Laplacian 的谱</h2>
+<h3 id="从原子到分子">§2.1 从原子到分子</h3>
+<p>原子层已有径向 SCF（Zc032 的模型：密度、交换、<span class="math inline">\(1/r\)</span>）。分子的不同在<strong>多中心</strong>：把每个原子看成图 <span class="math inline">\(\Gamma\)</span> 的一个顶点，成键看成边。</p>
+<p><strong>一电子近似</strong>：分子的有效单电子哈密顿量取</p>
+<p><span class="math display">\[
+H=-\sum_{v}\varepsilon_v\,|v\rangle\langle v|
+-t\sum_{(v,w)}|v\rangle\langle w|\ +\text{h.c.}
+\tag{2.1}
+\]</span></p>
+<p>（<span class="math inline">\(|v\rangle\)</span> 是顶点 <span class="math inline">\(v\)</span> 的原子轨道；<span class="math inline">\(\varepsilon_v\)</span> 是原子能级；<span class="math inline">\(t\)</span> 是跳跃——由 Zb042 的每格能量与 <span class="math inline">\(1/r\)</span> 定标）。对同种原子（<span class="math inline">\(\varepsilon_v=\varepsilon\)</span>），<span class="math inline">\(H=\varepsilon I-tA\)</span>，<span class="math inline">\(A\)</span> 是邻接矩阵。</p>
+<p><strong>本征问题</strong>：</p>
+<p><span class="math display">\[
+A\,\psi_k=\mu_k\,\psi_k,\qquad
+E_k=\varepsilon-t\,\mu_k .
+\tag{2.2}
+\]</span></p>
+<p><strong>分子轨道＝图的谱模式</strong>。占据按 Pauli（Zb020）：从最低能级填到 <span class="math inline">\(\varepsilon_F\)</span>，每级 2 电子。</p>
+<h3 id="与图-laplacian-的关系">§2.2 与图 Laplacian 的关系</h3>
+<p>图 Laplacian <span class="math inline">\(L=D-A\)</span>（Zb012：<span class="math inline">\(L\varphi=-x\)</span> 的算子）。对正则图（每个顶点度 <span class="math inline">\(d\)</span>），<span class="math inline">\(L=dI-A\)</span>，故 <span class="math inline">\(\mu_k=d-\lambda_k\)</span>——邻接谱与 Laplacian 谱只差平移。<strong>闭式谱</strong>（常用图）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: left;">谱（邻接）</th>
+<th style="text-align: right;">π 能量/<span class="math inline">\(\beta\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">2 顶点（乙烯）</td>
+<td style="text-align: left;"><span class="math inline">\(\pm1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">4 路径（丁二烯）</td>
+<td style="text-align: left;"><span class="math inline">\(\pm1.618,\pm0.618\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.472\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">6 环（苯）</td>
+<td style="text-align: left;"><span class="math inline">\(2,1,1,-1,-1,-2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">4 环（环丁二烯）</td>
+<td style="text-align: left;"><span class="math inline">\(2,0,0,-2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">3 路径（烯丙基）</td>
+<td style="text-align: left;"><span class="math inline">\(\pm1.414,0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.828\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（π 能量 <span class="math inline">\(=\sum_{\rm occ}2(\alpha+\mu_k\beta)\)</span>。）</p>
+<h3 id="场泛函的完整形式">§2.3 场泛函的完整形式</h3>
+<p>若不用 Hückel 而用密度：顶点的电子密度 <span class="math inline">\(n_v\)</span>、核源 <span class="math inline">\(s_v\)</span>（输入 C），能量泛函</p>
+<p><span class="math display">\[
+E[n]=\frac{t}{2}\sum_{(v,w)}(n_v-n_w)^2
++\frac12\sum_{v\ne w}\frac{n_v n_w}{r_{vw}}
++\text{（交换，Zb020）}
++\text{（关联，开放）},
+\tag{2.3}
+\]</span></p>
+<p>变分给离散泊松 <span class="math inline">\(L\varphi=-(n-s)\)</span>（Zb012）与自洽场。<strong>Hückel 是 <span class="math inline">\(E[n]\)</span> 在单粒子、无关联极限的谱形式</strong>。</p>
+<p><strong>读法</strong>：<span class="math inline">\(E[n]\)</span> 的四件里，前三件在库内（Laplacian、<span class="math inline">\(1/r\)</span>、交换），第四件是开放——与 Zc033 的强关联边界同源。</p>
+<hr />
+<h2 id="核验小分子的图谱">§3 核验：小分子的图谱</h2>
+<p>用邻接矩阵对角化（<code>numpy.linalg.eigvalsh</code>）复算上表：</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-</span> <span class="op">&lt;&lt;&#39;PY&#39;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="st">import numpy as np</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="st">def pi(n,edges,nocc):</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="st">    A=np.zeros((n,n))</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="st">    for i,j in edges: A[i,j]=A[j,i]=1</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="st">    w=np.linalg.eigvalsh(A)[::-1]</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="st">    return np.round(w,4), round(sum(2*x for x in w[:nocc]),4)</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="st">print(&quot;乙烯&quot;, pi(2,[(0,1)],1))</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="st">print(&quot;丁二烯&quot;, pi(4,[(0,1),(1,2),(2,3)],2))</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="st">print(&quot;苯&quot;, pi(6,[(i,(i+1)%6) for i in range(6)],3))</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="st">print(&quot;环丁二烯&quot;, pi(4,[(i,(i+1)%4) for i in range(4)],2))</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="st">print(&quot;烯丙基&quot;, pi(3,[(0,1),(1,2)],1))</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="op">PY</span></span></code></pre></div>
+<p><strong>核对数</strong>：乙烯 <span class="math inline">\(2\)</span>、丁二烯 <span class="math inline">\(4.472\)</span>、苯 <span class="math inline">\(8\)</span>、环丁二烯 <span class="math inline">\(4\)</span>、烯丙基 <span class="math inline">\(2.828\)</span>（π 能量/<span class="math inline">\(\beta\)</span>）。</p>
+<p><strong>读法</strong>：苯的 <span class="math inline">\(8\beta\)</span> 比”三个乙烯”的 <span class="math inline">\(6\beta\)</span> 多 <span class="math inline">\(2\beta\)</span>——离域能；环丁二烯的两个零模（非键）是反芳香性的图论标志。</p>
+<hr />
+<h2 id="大分子为什么便宜">§4 大分子：为什么便宜</h2>
+<ol type="1">
+<li><strong>成本</strong>：图谱是 <span class="math inline">\(O(V^3)\)</span>（稠密对角化）或 <span class="math inline">\(O(V|E|)\)</span>（Lanczos）；无行列式、无基组、无四中心积分。传统方法每加一个原子，行列式数按指数涨；图谱只按 <span class="math inline">\(V\)</span> 涨。</li>
+<li><strong>可分块</strong>：大图先按连通分支/桥分解（<span class="math inline">\(\beta_1=0\)</span> 的桥不传递离域，Zb084 的 <span class="math inline">\(\beta_1\)</span> 语义）——分子越大，块的并行越自然。</li>
+<li><strong>可判</strong>：手性用 Zb092 的自同构镜面判据；因果可导出性用 Zb094 的四层齐备式；分子间相互作用用 JJ1/MM1 的离散限制。</li>
+</ol>
+<p><strong>读法</strong>：大分子的”可算”不是因为近似更狠，而是因为<strong>对象换了</strong>——从波函数（指数维）换成图（多项式维）。</p>
+<hr />
+<h3 id="界面化学网络保留与键垒超导方向的接口">§4.4 界面化学：网络保留与键垒（超导方向的接口）</h3>
+<p>超导方向要的界面是”轻元素强键网络＋重金属层”。化学侧要回答两件事，都由同一张图给：</p>
+<ol type="1">
+<li><strong>高 <span class="math inline">\(\omega\)</span> 的来源</strong>：强键（sp<span class="math inline">\(^3\)</span> 碳、C–N）的键能高、键的回复力大，声子频率高——这是超导侧 <span class="math inline">\(\omega_{\log}\)</span> 天花板的结构来源。界面局域模的分支（轻链带顶之上）要求界面键的回复力<strong>大于</strong>层内平均（两链模型：<span class="math inline">\(K_I&gt;2K\)</span>）。</li>
+<li><strong>网络保留（亚稳舞台）</strong>：界面处断键/重构要跨过键垒 <span class="math inline">\(E_a\)</span>；300 K 下寿命 <span class="math inline">\(\tau\sim e^{E_a/kT}\)</span>，<span class="math inline">\(E_a\ge1.5\)</span> eV 给 <span class="math inline">\(\tau\ge10^4\)</span> 年——网络在实验时标上被<strong>冻结</strong>，重构被动力学挡住。</li>
+</ol>
+<p><strong>读法</strong>：高 <span class="math inline">\(\omega\)</span> 与网络保留不是两个独立旋钮——都从”强键”来。故界面设计的第一判据是<strong>键垒</strong>：<span class="math inline">\(E_a\)</span> 太小则网络重构（亚稳塌），太大则界面模频率够但耦合与接触难兼得。零侧的记账：键能＝图的边权，键垒＝改图（断键/重组）的能差，亚稳＝图在时间窗内不变（Zb006 的舞台）。</p>
+<h3 id="键能到声子力常数是键能的二阶导">§4.5 键能到声子：力常数是键能的二阶导</h3>
+<p>化学的键与超导的声子由一步相接：<strong>力常数＝键能的二阶导</strong>。</p>
+<p><span class="math display">\[
+\Phi_{ij}=\frac{\partial^2E_b}{\partial R^2}\Big|_{R_0},\qquad
+\omega_0=\sqrt{\frac{\Phi}{\mu}},\qquad \mu=\frac{m_1m_2}{m_1+m_2}.
+\tag{4.1}
+\]</span></p>
+<p>键势取 Morse 型 <span class="math inline">\(E_b=D(1-e^{-a(R-R_0)})^2\)</span> 时，<span class="math inline">\(\Phi=2Da^2\)</span>、<span class="math inline">\(\omega_0=a\sqrt{2D/\mu}\)</span>——<strong>键深 <span class="math inline">\(D\)</span>、键程 <span class="math inline">\(a\)</span>、折合质量 <span class="math inline">\(\mu\)</span> 定声子频率</strong>；强键＋短程＝高 <span class="math inline">\(\omega\)</span>。</p>
+<p><strong>核验（C–C／金刚石）</strong>：<span class="math inline">\(D=3.6\)</span> eV、<span class="math inline">\(R_0=1.54\)</span> Å、<span class="math inline">\(\omega=1332\ \mathrm{cm^{-1}}=1916\)</span> K ⟹ <span class="math inline">\(a=2.33\)</span> Å<span class="math inline">\(^{-1}\)</span>、<span class="math inline">\(\Phi=627\)</span> N/m（共价键经典区间 <span class="math inline">\(400\)</span>–<span class="math inline">\(600\)</span> 的上侧）。</p>
+<p><strong>链条</strong>：</p>
+<p><span class="math display">\[
+\text{键能（§1 的四步）}\ \longrightarrow\ E_b&#39;&#39;(R_0)=\Phi\ \longrightarrow\ \omega_0=\sqrt{\Phi/\mu}\ \longrightarrow\ \omega_{\log}\ \longrightarrow\ T_c .
+\tag{4.2}
+\]</span></p>
+<p><strong>边界</strong>：芯排斥的具体形式是 C；真实晶体要算晶格和（多键）与色散；这里给的是<strong>单键→光学模</strong>的接口。</p>
+<h2 id="记账">§5 记账</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">分子式 → 价数 → 图</td>
+<td style="text-align: left;">构造（I）</td>
+<td style="text-align: left;">Zb003 命题 2.3＋枚举</td>
+</tr>
+<tr>
+<td style="text-align: left;">角度驻点（<span class="math inline">\(109.47^\circ\)</span> 等）</td>
+<td style="text-align: left;">构造</td>
+<td style="text-align: left;">球面排斥</td>
+</tr>
+<tr>
+<td style="text-align: left;">能量极小（键能账）</td>
+<td style="text-align: left;">构造</td>
+<td style="text-align: left;">键能账</td>
+</tr>
+<tr>
+<td style="text-align: left;">图 Laplacian/邻接谱</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb012 的算子</td>
+</tr>
+<tr>
+<td style="text-align: left;">MO 能级＝图谱</td>
+<td style="text-align: left;">导出（Hückel 极限）</td>
+<td style="text-align: left;">(2.2)</td>
+</tr>
+<tr>
+<td style="text-align: left;">占据（Pauli）</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb020</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(1/r\)</span> 与每格能量</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb042</td>
+</tr>
+<tr>
+<td style="text-align: left;">关联泛函</td>
+<td style="text-align: left;"><strong>开放</strong></td>
+<td style="text-align: left;">背靠 Zb012＋Zb020；关联不在库内</td>
+</tr>
+<tr>
+<td style="text-align: left;">核源 <span class="math inline">\(s_v\)</span></td>
+<td style="text-align: left;">输入（C）</td>
+<td style="text-align: left;">Zb017 的源</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<ol type="1">
+<li><strong>Hückel 的适用域</strong>：单粒子、单一 <span class="math inline">\(t\)</span>、无关联；共轭 π 体系是它的最佳域。σ 体系与强关联需要 <span class="math inline">\(E[n]\)</span> 的完整形式（§2.3），其中关联开放。</li>
+<li><strong><span class="math inline">\(t\)</span> 的定标</strong>：<span class="math inline">\(t\)</span> 由 Zb042 的每格能量与 <span class="math inline">\(1/r\)</span> 定标；具体值随图（键长）变，是 C。</li>
+<li><strong>几何的精度</strong>：角度驻点给理想角（<span class="math inline">\(109.47^\circ\)</span> 等）；真实键长/畸变要泛函极小——构造（I）。</li>
+<li><strong>大分子的近似</strong>：块分解与图谱是可算的；分子间相互作用（JJ1/MM1）是下一步。</li>
+</ol>
+<hr />
+<h2 id="复跑">§7 复跑</h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero261114</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-</span> <span class="op">&lt;&lt;&#39;PY&#39;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="st">import numpy as np</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="st">def pi(n,edges,nocc):</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="st">    A=np.zeros((n,n))</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="st">    for i,j in edges: A[i,j]=A[j,i]=1</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="st">    w=np.linalg.eigvalsh(A)[::-1]</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="st">    return np.round(w,4), round(sum(2*x for x in w[:nocc]),4)</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="st">print(&quot;乙烯&quot;, pi(2,[(0,1)],1))</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="st">print(&quot;丁二烯&quot;, pi(4,[(0,1),(1,2),(2,3)],2))</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="st">print(&quot;苯&quot;, pi(6,[(i,(i+1)%6) for i in range(6)],3))</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="st">print(&quot;环丁二烯&quot;, pi(4,[(i,(i+1)%4) for i in range(4)],2))</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="st">print(&quot;烯丙基&quot;, pi(3,[(0,1),(1,2)],1))</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="op">PY</span></span></code></pre></div>
+<p><strong>核对数</strong>：π 能量/<span class="math inline">\(\beta\)</span>：<span class="math inline">\(2/4.472/8/4/2.828\)</span>；苯的离域 <span class="math inline">\(2\beta\)</span>。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc034,
+  title  = {大分子化学的 Zero 计算框架：分子图上的场泛函},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc034},
+  url    = {https://sdoygb.github.io/Zero/Zc034/}
+}</pre></div><div class="nav"><a href="../Zc033/">← Zc033</a><a href="../Zc035/">Zc035 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

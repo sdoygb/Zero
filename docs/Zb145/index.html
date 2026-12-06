@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb145 · 超图对偶：边–顶点转置、关联矩阵对偶与度/边交换</title>
+<meta name="description" content="超图对偶：边–顶点转置、关联矩阵对偶与度/边交换">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb145 · 超图对偶：边–顶点转置、关联矩阵对偶与度/边交换</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb004（关联矩阵与流）、Zb076（转置与线图）、Zb077（C13 拟阵对偶）、Zb139（C25 平面对偶）、Zb141（C27 Potts 随机簇）、Zb144（C30 图 zeta）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb145_hypergraph.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb145_hypergraph.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-05</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>C02 收了矩阵转置，C04 收了二部图，C25 收了平面对偶，C27 收了 Potts 随机簇。本篇把它们汇到<strong>超图</strong>这一层，立成 <strong>C31</strong>：超图 <span class="math inline">\(H=(V,E)\)</span> 的对偶 <span class="math inline">\(H^*=(E,\{E_v\})\)</span> 把顶点与边互换，关联矩阵转置，度与边大小互换；Fano 平面自对偶；超图上的 Potts 随机簇可以逐点枚举。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{对偶}:\quad H^*=(E,\{E_v\}_{v\in V}),\quad E_v=\{e\in E:v\in e\};\\
+&amp;\textbf{转置}:\quad B(H^*)=B(H)^\top;\\
+&amp;\textbf{度/边}:\quad \deg_{H^*}(e)=|e|,\quad |E_v|=\deg_H(v);\\
+&amp;\textbf{Fano}:\quad H^*\cong H;\\
+&amp;\textbf{Potts}:\quad Z_H(q,v)=\sum_{A\subseteq E}q^{k_H(A)}v^{|A|}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>对偶与转置（定理 2.1）</strong>：<span class="math inline">\(H^{**}=H\)</span>；<span class="math inline">\(B(H^*)=B(H)^\top\)</span>；四个例子逐项核验。</li>
+<li><strong>度/边交换（定理 2.2）</strong>：对偶顶点的度等于原超边的大小；对偶超边的大小等于原顶点的度。</li>
+<li><strong>Fano 自对偶（定理 2.3）</strong>：7 点 7 线、每点 3 线、每线 3 点；<span class="math inline">\(H^*\cong H\)</span>。</li>
+<li><strong>超图 Potts（定理 2.4）</strong>：<span class="math inline">\(Z_H(q,v)=\sum_A q^{k_H(A)}v^{|A|}\)</span>；Fano 上 <span class="math inline">\(q=2,3\)</span> 与 <span class="math inline">\(v=0.5,1\)</span> 逐点算出有限正值。</li>
+</ol>
+<p><strong>数值</strong>（脚本 <code>zb145_hypergraph.py</code>，22/22；独立复核 <code>zb145_crosscheck.py</code> 用独立关联矩阵重算，PASS）：</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(H\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(V/E\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(H^*\)</span> <span class="math inline">\(V/E\)</span></th>
+<th style="text-align: left;">原度</th>
+<th style="text-align: left;">原边大小</th>
+<th style="text-align: left;">对偶度</th>
+<th style="text-align: left;">对偶边大小</th>
+<th style="text-align: left;">自对偶</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Fano</td>
+<td style="text-align: left;"><span class="math inline">\(7/7\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(7/7\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3^7\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3^7\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3^7\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3^7\)</span></td>
+<td style="text-align: left;">是</td>
+</tr>
+<tr>
+<td style="text-align: left;">star</td>
+<td style="text-align: left;"><span class="math inline">\(4/3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3/4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1,1,1,3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2,2,2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2,2,2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1,1,1,3\)</span></td>
+<td style="text-align: left;">否</td>
+</tr>
+<tr>
+<td style="text-align: left;">path</td>
+<td style="text-align: left;"><span class="math inline">\(4/3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3/4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1,1,2,2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2,2,2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2,2,2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1,1,2,2\)</span></td>
+<td style="text-align: left;">否</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_5^3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(5/10\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(10/5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(6^5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3^{10}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3^{10}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(6^5\)</span></td>
+<td style="text-align: left;">否</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fano 上的 Potts</strong>：<span class="math inline">\(Z(2,0.5)=304.546875\)</span>，<span class="math inline">\(Z(2,1)=788.0\)</span>，<span class="math inline">\(Z(3,0.5)=3224.8828125\)</span>，<span class="math inline">\(Z(3,1)=4962.0\)</span>。</p>
+<hr />
+<h2 id="定义">§1 定义</h2>
+<p id="def-1-1"><strong>定义 1.1（超图）.</strong> <span class="math inline">\(H=(V,E)\)</span>，<span class="math inline">\(V\)</span> 是顶点集，<span class="math inline">\(E\)</span> 是超边集，每条超边 <span class="math inline">\(e\subseteq V\)</span>。</p>
+<p id="def-1-2"><strong>定义 1.2（对偶超图）.</strong> <span class="math inline">\(H^*=(E,\{E_v\}_{v\in V})\)</span>：顶点集是原超边集 <span class="math inline">\(E\)</span>；对每个原顶点 <span class="math inline">\(v\)</span>，超边 <span class="math inline">\(E_v=\{e\in E:v\in e\}\)</span> 是 <span class="math inline">\(v\)</span> 的星。</p>
+<p id="def-1-3"><strong>定义 1.3（关联矩阵）.</strong> <span class="math inline">\(B(H)\)</span> 是 <span class="math inline">\(|V|\times|E|\)</span> 矩阵，<span class="math inline">\(B_{v,e}=1\)</span> 若 <span class="math inline">\(v\in e\)</span>，否则 <span class="math inline">\(0\)</span>。<span class="math inline">\(B(H^*)\)</span> 是 <span class="math inline">\(|E|\times|V|\)</span> 矩阵。</p>
+<p id="def-1-4"><strong>定义 1.4（度与边大小）.</strong> <span class="math inline">\(\deg_H(v)=|\{e:v\in e\}|\)</span>，<span class="math inline">\(|e|\)</span> 是超边大小。</p>
+<p id="def-1-5"><strong>定义 1.5（超图 Potts / 随机簇）.</strong> 对 <span class="math inline">\(A\subseteq E\)</span>，<span class="math inline">\(k_H(A)\)</span> 是超图 <span class="math inline">\((V,A)\)</span> 的连通分支数（超边内部全连）。随机簇配分函数</p>
+<p><span class="math display">\[
+Z_H(q,v)=\sum_{A\subseteq E}q^{k_H(A)}v^{|A|}.
+\tag{1.1}
+\]</span></p>
+<p id="def-1-6"><strong>定义 1.6（自对偶）.</strong> <span class="math inline">\(H\)</span> 与 <span class="math inline">\(H^*\)</span> 同构（存在顶点与超边的双射保持关联）称自对偶。</p>
+<hr />
+<h2 id="定理与证明">§2 定理与证明</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（对偶与转置）.</strong> <span class="math inline">\(H^{**}=H\)</span>，且 <span class="math inline">\(B(H^*)=B(H)^\top\)</span>。</p>
+</blockquote>
+<p><em>证明</em>. <span class="math inline">\(H^*\)</span> 的顶点是 <span class="math inline">\(E\)</span>，超边是 <span class="math inline">\(E_v\)</span>；对 <span class="math inline">\(H^*\)</span> 再取对偶，顶点是 <span class="math inline">\(\{E_v\}\)</span>，超边是每个 <span class="math inline">\(e\in E\)</span> 的星 <span class="math inline">\(\{E_v:e\in E_v\}=\{E_v:v\in e\}\)</span>。把 <span class="math inline">\(e\)</span> 与它对应的星等同，<span class="math inline">\(H^{**}=H\)</span>。关联矩阵：<span class="math inline">\(B(H^*)_{e,E_v}=1\)</span> 当且仅当 <span class="math inline">\(e\in E_v\)</span> 当且仅当 <span class="math inline">\(v\in e\)</span>，即 <span class="math inline">\(B(H)_{v,e}\)</span>。故 <span class="math inline">\(B(H^*)=B(H)^\top\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（度/边交换）.</strong> <span class="math inline">\(\deg_{H^*}(e)=|e|\)</span>，<span class="math inline">\(|E_v|=\deg_H(v)\)</span>。</p>
+</blockquote>
+<p><em>证明</em>. <span class="math inline">\(H^*\)</span> 中顶点 <span class="math inline">\(e\)</span> 的度是包含 <span class="math inline">\(e\)</span> 的对偶超边数，即 <span class="math inline">\(|\{v:v\in e\}|=|e|\)</span>。对偶超边 <span class="math inline">\(E_v\)</span> 的大小是 <span class="math inline">\(|\{e:v\in e\}|=\deg_H(v)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-3"><strong>定理 2.3（Fano 自对偶）.</strong> Fano 平面（7 点、7 线、每点 3 线、每线 3 点）满足 <span class="math inline">\(H^*\cong H\)</span>。</p>
+</blockquote>
+<p><em>证明</em>. 取 <span class="math inline">\(V=\mathbb Z_7\)</span>，线 <span class="math inline">\(L_i=\{i,i+1,i+3\}\)</span>（<span class="math inline">\(i\in\mathbb Z_7\)</span>）。每条线 3 点；每个点落在 3 条线（<span class="math inline">\(i\)</span>、<span class="math inline">\(i-1\)</span>、<span class="math inline">\(i-3\)</span>）。对偶超图的 7 个顶点是 7 条线，7 条超边是 7 个点的星，每星 3 线；用 <span class="math inline">\(i\mapsto L_i\)</span> 的双射把星映成线即得同构。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-4"><strong>定理 2.4（超图 Potts）.</strong> <span class="math inline">\(Z_H(q,v)\)</span> 由 (1.1) 给出；对 Fano 平面，<span class="math inline">\(q=2,3\)</span>、<span class="math inline">\(v=0.5,1\)</span> 的值有限且正。</p>
+</blockquote>
+<p><em>证明</em>. (1.1) 是有限和，每项 <span class="math inline">\(q^{k}v^{|A|}\)</span> 正；<span class="math inline">\(k_H(A)\ge1\)</span>、<span class="math inline">\(|A|\le|E|\)</span>。Fano 的 <span class="math inline">\(2^7=128\)</span> 个边子集逐项枚举给数值。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="数值">§3 数值</h2>
+<p><strong>对偶与转置.</strong> 四个例子（Fano、star、path、<span class="math inline">\(K_5^3\)</span>）逐项核验 <span class="math inline">\(H^{**}=H\)</span>、<span class="math inline">\(B(H^*)=B(H)^\top\)</span>；关联矩阵的转置逐位相等。</p>
+<p><strong>度/边交换.</strong> 表见摘要；Fano 的 7 个度全 3、7 个边大小全 3；star 的度 <span class="math inline">\(1,1,1,3\)</span> 与边大小 <span class="math inline">\(2,2,2\)</span> 在对偶侧互换；path 的度 <span class="math inline">\(1,1,2,2\)</span> 与边大小 <span class="math inline">\(2,2,2\)</span> 互换；<span class="math inline">\(K_5^3\)</span> 的度全 6、边大小全 3 互换。</p>
+<p><strong>自对偶.</strong> Fano 的度/边大小多重集相同、关联矩阵转置同构；star/path/<span class="math inline">\(K_5^3\)</span> 不是自对偶（度与边大小的多重集不同）。</p>
+<p><strong>超图 Potts.</strong> Fano 上 <span class="math inline">\(q=2\)</span>：<span class="math inline">\(Z(0.5)=304.546875\)</span>，<span class="math inline">\(Z(1)=788.0\)</span>；<span class="math inline">\(q=3\)</span>：<span class="math inline">\(Z(0.5)=3224.8828125\)</span>，<span class="math inline">\(Z(1)=4962.0\)</span>。<span class="math inline">\(q=2\)</span> 的值与 2-态 Potts 的随机簇一致（超边内部全连，与图上的边不同）。</p>
+<hr />
+<h2 id="与已有共扼的位置">§4 与已有共扼的位置</h2>
+<ul>
+<li><strong>C02 转置</strong>（Zb076）：矩阵转置是 <span class="math inline">\(B\mapsto B^\top\)</span>；C31 把它解释为超图对偶的关联矩阵。</li>
+<li><strong>C04 二部图</strong>（Zb076）：关联矩阵 <span class="math inline">\(B\)</span> 给出顶点–超边的二部图；C31 的 <span class="math inline">\(H^*\)</span> 是这个二部图的另一侧投影。</li>
+<li><strong>C25 平面对偶</strong>（Zb139）：平面图的边–面对偶是 <span class="math inline">\(n=2\)</span> 的特例；C31 是任意维超图的边–顶点对偶。</li>
+<li><strong>C27 Potts</strong>（Zb141）：C27 的 FK 随机簇在图上；C31 把同一随机簇推广到超图（超边内部全连）。</li>
+<li><strong>C13 拟阵</strong>（Zb077）：超图的关联矩阵给一个拟阵；C31 的对偶是矩阵转置，和拟阵对偶在同一个矩阵上。</li>
+</ul>
+<p><strong>实际收益.</strong> 超图对偶把”顶点—超边”的关联矩阵转置立成一条可核验的共扼：度与边大小在转置下互换，Fano 这类对称设计是自对偶的不动点。Potts 随机簇在超图上仍可逐点枚举，<span class="math inline">\(q=2\)</span> 与 2-态 Potts 一致可能是超边内部全连的直接结果。</p>
+<hr />
+<h2 id="机器核验">§5 机器核验</h2>
+<p><strong>主脚本.</strong> <code>ZeroGPU/src/zb145_hypergraph.py</code>：</p>
+<ul>
+<li>四个超图（Fano、star、path、<span class="math inline">\(K_5^3\)</span>）；</li>
+<li>对偶超图、关联矩阵、转置；</li>
+<li>度/边交换；</li>
+<li>自对偶；</li>
+<li>Fano 上的超图 Potts。</li>
+</ul>
+<p><strong>22/22 项检查全过</strong>：<span class="math inline">\(H^{**}=H\)</span>、<span class="math inline">\(B(H^*)=B(H)^\top\)</span>、对偶度/边交换、Fano 自对偶、Potts 正值。</p>
+<p><strong>独立复核.</strong> <code>_staging/zb145_crosscheck.py</code> 用<strong>独立的关联矩阵构造</strong>（逐点检查 <span class="math inline">\(v\in e\)</span>）重算 <span class="math inline">\(B\)</span> 与 <span class="math inline">\(B^\top\)</span>，并直接枚举 Fano 的边子集算 Potts；四个例子与四个 Potts 值全部一致，<strong>PASS</strong>。</p>
+<p><strong>数据.</strong> <code>ZeroGPU/results/zb145_hypergraph.json</code>。</p>
+<hr />
+<h2 id="输入分类与量纲">§6 输入分类与量纲</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Fano、star、path、<span class="math inline">\(K_5^3\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">§1、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">对偶、关联矩阵、度/边</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1 定义 1.1–1.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">超图 Potts</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1 定义 1.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">自对偶</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1 定义 1.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">具体材料／物理映射</td>
+<td style="text-align: left;">观测／文献（F）</td>
+<td style="text-align: left;">不在本篇</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> 超图是有限组合对象；<span class="math inline">\(q\)</span>、<span class="math inline">\(v\)</span>、<span class="math inline">\(Z\)</span> 无量纲。不引入新的有量纲常数。</p>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<ol type="1">
+<li><strong>对象</strong>：有限超图；四个例子（Fano、star、path、<span class="math inline">\(K_5^3\)</span>）。无限超图、带权超图不在本篇范围。</li>
+<li><strong>对偶</strong>：<span class="math inline">\(H^*\)</span> 的顶点是原超边；星 <span class="math inline">\(E_v\)</span> 可以为空（孤立顶点），此时 <span class="math inline">\(H^*\)</span> 有零大小的超边；本篇的例子都无孤立点。</li>
+<li><strong>Fano</strong>：7 点 7 线、每点 3 线、每线 3 点；自对偶在同构意义下，不是逐点恒等。</li>
+<li><strong>Potts</strong>：超图随机簇的”连通”是超边内部全连；<span class="math inline">\(q=2\)</span> 与 2-态 Potts 数值一致，是否一般 <span class="math inline">\(q\)</span> 也一致不在本篇（开放，背靠 Zb141 定理 2.1 的图版本）。</li>
+<li><strong>C02/C04/C25/C27/C13 的边界</strong>：C02 是矩阵转置，C04 是二部图，C25 是平面对偶，C27 是图上 Potts，C13 是拟阵；C31 是超图对偶。五者不互相替换。</li>
+<li><strong>材料</strong>：本篇是组合定理，不涉及具体材料参数。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 1.1–1.6</td>
+<td style="text-align: left;">超图、对偶、关联矩阵、度/边、Potts、自对偶</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;"><span class="math inline">\(H^{**}=H\)</span>、<span class="math inline">\(B(H^*)=B(H)^\top\)</span></td>
+<td style="text-align: left;">导出（证明＋数值）</td>
+<td style="text-align: left;">§2、§3、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;">度/边交换</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.3</td>
+<td style="text-align: left;">Fano 自对偶</td>
+<td style="text-align: left;">导出（构造＋数值）</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.4</td>
+<td style="text-align: left;">超图 Potts；Fano 数值</td>
+<td style="text-align: left;">导出（定义＋枚举）</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3</td>
+<td style="text-align: left;">四个例子的度/边、自对偶、Potts</td>
+<td style="text-align: left;">模型内数值</td>
+<td style="text-align: left;">§3；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">22/22、独立复核 PASS</td>
+<td style="text-align: left;">机器检查</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">输入分类</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7</td>
+<td style="text-align: left;">对偶空星、Fano 同构、Potts 与图版本的关系（背靠 Zb141 定理 2.1）、C02/C04/C25/C27/C13 边界</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">§7</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb145,
+  title  = {超图对偶：边–顶点转置、关联矩阵对偶与度/边交换},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb145},
+  url    = {https://sdoygb.github.io/Zero/Zb145/}
+}</pre></div><div class="nav"><a href="../Zb144/">← Zb144</a><a href="../Zb146/">Zb146 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

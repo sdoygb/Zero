@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb008 · 代数骨架：零和、传输、能量与两导数族</title>
+<meta name="description" content="代数骨架：零和、传输、能量与两导数族">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb008 · 代数骨架：零和、传输、能量与两导数族</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb001（公理、零和）、Zb003（维数字典）、Zb004（守恒与整数可达）、Zb005（色散与单位）、Zb006（舞台）</td></tr><tr><th>登记日期</th><td>2026-10-30</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇是引力线的<strong>代数骨架</strong>：从零和出发，走到”场方程族只有两项”这一步，并把每一步的<strong>档位</strong>标清。其中”场方程是二阶的”这一条由 §10 从舞台的<strong>对称性</strong>导出，不作假设。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{零和}:\ \dim H_Q=m-1,\quad \operatorname{im}B=H_Q,\quad \text{整数可达};\\
+&amp;\textbf{能量}:\ E(\varphi)=\varphi^{\mathsf T}L\varphi\ge0,\quad \ker L=\operatorname{span}\{\mathbf 1\},\quad L|_{H_Q}\succ0;\\
+&amp;\textbf{度规反解}:\ Q=\sqrt{\det h}\,h^{-1}\Longrightarrow h=(\det Q)^{\frac1{d-2}}Q^{-1}\ (d\ne2);\\
+&amp;\textbf{两导数族}:\ \nabla^aE_{ab}=0\Longrightarrow E\in\operatorname{span}\{g_{ab},G_{ab}\}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>本篇给出四件可证的事</strong>（§2–§5、§9），四件<strong>具名条件</strong>（§6–§8、§11），以及<strong>三处引用</strong>（标准微分几何、Lovelock 定理、图可迁性）。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">余维 1、传输秩与整数可达、差分能量、两导数族唯一性、局域性分岔</td>
+<td style="text-align: left;">§2–§4、§9、§12</td>
+</tr>
+<tr>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">边可迁 ⟹ 均匀导纳；体积一致性 ⟹ 度规反解；正交分裂 ⟹ 号差</td>
+<td style="text-align: left;">§5–§7</td>
+</tr>
+<tr>
+<td style="text-align: left;">引用（数学事实）</td>
+<td style="text-align: left;">曲率由标准微分几何确定；Lovelock 定理；图的自同构轨道</td>
+<td style="text-align: left;">§8、§10</td>
+</tr>
+<tr>
+<td style="text-align: left;">结构选择（I）／约定</td>
+<td style="text-align: left;">舞台（Zb006 已登记）、号差符号、<span class="math inline">\(G\)</span> 与 <span class="math inline">\(\Lambda\)</span> 的写法</td>
+<td style="text-align: left;">§7、§11</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="底层提供了什么">§1 底层提供了什么</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">底层提供</th>
+<th style="text-align: left;">底层不提供</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">状态</td>
+<td style="text-align: left;">整数格上的余维 1 仿射约束</td>
+<td style="text-align: left;">维数、坐标、流形</td>
+</tr>
+<tr>
+<td style="text-align: left;">传输</td>
+<td style="text-align: left;">连通可逆的补偿移动</td>
+<td style="text-align: left;">距离、体积、度量</td>
+</tr>
+<tr>
+<td style="text-align: left;">能量</td>
+<td style="text-align: left;">差分型二次型</td>
+<td style="text-align: left;">导纳来源、连续极限</td>
+</tr>
+<tr>
+<td style="text-align: left;">时间</td>
+<td style="text-align: left;">步指标 <span class="math inline">\(\tau\)</span></td>
+<td style="text-align: left;">时间方向、光锥</td>
+</tr>
+<tr>
+<td style="text-align: left;">记录</td>
+<td style="text-align: left;">闭合类的重数多重集</td>
+<td style="text-align: left;">微态计数与熵</td>
+</tr>
+<tr>
+<td style="text-align: left;">权重</td>
+<td style="text-align: left;">整数重数</td>
+<td style="text-align: left;">概率、作用量、耦合常数</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 这张表是<strong>记账表</strong>：右列每一项若要出现，必须在此后某一步被显式买入（标为 C／I／初值／锚）。</p>
+<hr />
+<h2 id="引理-1零和只固定余维-1">§2 引理 1：零和只固定余维 1</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（余维 1）.</strong> 设 <span class="math inline">\(\Gamma\)</span> 有 <span class="math inline">\(m\)</span> 个顶点，<span class="math inline">\(H_Q=\{x\in\mathbb R^m:\sum_v x_v=0\}\)</span>。则</p>
+</blockquote>
+<p><span class="math display">\[
+\dim H_Q=m-1,\qquad \{e_j-e_1\}_{j=2}^{m}\ \text{是}\ H_Q\ \text{的一组基}.
+\tag{2.1}
+\]</span></p>
+<p><em>证明.</em> <span class="math inline">\(H_Q\)</span> 是线性函数 <span class="math inline">\(\mathbf 1^{\mathsf T}\)</span> 的核，<span class="math inline">\(\mathbf 1\ne0\)</span>，故 <span class="math inline">\(\dim H_Q=m-1\)</span>。基的断言：<span class="math inline">\(e_j-e_1\)</span> 都在 <span class="math inline">\(H_Q\)</span> 中（各自和为 <span class="math inline">\(1-1=0\)</span>），且两两线性无关（<span class="math inline">\(e_j\)</span> 只在第 <span class="math inline">\(j\)</span> 位为 <span class="math inline">\(1\)</span>，<span class="math inline">\(j\ge2\)</span> 互不相同）；共有 <span class="math inline">\(m-1\)</span> 个，恰为维数。<span class="math inline">\(\blacksquare\)</span></p>
+<p id="cor-2-2"><strong>推论 2.2（维数的两个口径）.</strong> 「四维」要分开写：<strong>空间三维</strong> <span class="math inline">\(\iff m-1=3\iff m=4\)</span>（Zb003 定理 4.4，结构选择 I）；<strong>时空四维</strong> <span class="math inline">\(\iff \dim T=m=4\)</span>（§7 的分解 <span class="math inline">\(T=H_Q\oplus\mathbb R_\tau\)</span>）。<span class="math inline">\(m-1=4\)</span> 给的是空间四维（<span class="math inline">\(m=5\)</span>），与时空四维不是同一个条件。另一条独立路线见 Zb011 定理 2.5（传播自由度 <span class="math inline">\(=2\)</span>）。</p>
+<hr />
+<h2 id="引理-2传输秩与整数可达">§3 引理 2：传输秩与整数可达</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（传输秩）.</strong> 设 <span class="math inline">\(\Gamma\)</span> 连通，<span class="math inline">\(B\)</span> 为其定向关联矩阵（<span class="math inline">\(m\times|E|\)</span>）。则</p>
+</blockquote>
+<p><span class="math display">\[
+\operatorname{im}B=H_Q,\qquad \operatorname{rank}B=m-1 .
+\tag{3.1}
+\]</span></p>
+<p><em>证明.</em> <span class="math inline">\(B\)</span> 的每列和为 <span class="math inline">\(0\)</span>，故 <span class="math inline">\(\operatorname{im}B\subseteq H_Q\)</span>。反向：任给 <span class="math inline">\(x\in H_Q\)</span>，取生成树 <span class="math inline">\(T\)</span>，按叶到根解（与 Zb004 定理 3.1 同一构造）得 <span class="math inline">\(f\)</span> 使 <span class="math inline">\(Bf=x\)</span>；故 <span class="math inline">\(H_Q\subseteq\operatorname{im}B\)</span>。秩：<span class="math inline">\(\dim\operatorname{im}B=\dim H_Q=m-1\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（整数可达）.</strong> 若 <span class="math inline">\(x\in H_Q\cap\mathbb Z^m\)</span>，则存在 <span class="math inline">\(f\in\mathbb Z^{E}\)</span> 使 <span class="math inline">\(Bf=x\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 生成树 <span class="math inline">\(T\)</span> 上的约化矩阵 <span class="math inline">\(M\)</span> 满足 <span class="math inline">\(\det M=\pm1\)</span>（Zb004 定理 3.1 的论证），故 <span class="math inline">\(f|_T=M^{-1}x&#39;\)</span> 是整数向量；其余边取零即得。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 局域补偿足以生成全部零和态，且保持整数性——这条是后面”荷是计数型”的基础。</p>
+<hr />
+<h2 id="引理-3差分型能量">§4 引理 3：差分型能量</h2>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（差分能量）.</strong> 取对称非负导纳 <span class="math inline">\(K=(K_{ij})\)</span>、势 <span class="math inline">\(\varphi\in\mathbb R^m\)</span>，定义</p>
+</blockquote>
+<p><span class="math display">\[
+E(\varphi):=\tfrac12\sum_{i,j}K_{ij}(\varphi_i-\varphi_j)^2 .
+\tag{4.1}
+\]</span></p>
+<p>则 <span class="math inline">\(E(\varphi)=\varphi^{\mathsf T}L\varphi\)</span>，其中 <span class="math inline">\(L\)</span> 为加权 Laplacian，且</p>
+<p><span class="math display">\[
+E\ge0,\qquad E(\varphi)=0\iff\varphi\ \text{在每个连通分支上为常数},\qquad L\mathbf 1=0,\qquad L(H_Q)\subseteq H_Q .
+\tag{4.2}
+\]</span></p>
+<p><em>证明.</em> 展开：<span class="math inline">\(\tfrac12\sum_{i,j}K_{ij}(\varphi_i^2-2\varphi_i\varphi_j+\varphi_j^2)=\sum_i\varphi_i^2\big(\sum_jK_{ij}\big)-\sum_{i,j}K_{ij}\varphi_i\varphi_j=\varphi^{\mathsf T}L\varphi\)</span>，其中 <span class="math inline">\(L_{ii}=\sum_jK_{ij}\)</span>、<span class="math inline">\(L_{ij}=-K_{ij}\)</span>。半正定：每项 <span class="math inline">\(K_{ij}(\varphi_i-\varphi_j)^2\ge0\)</span>。等号刻画：所有项为零 <span class="math inline">\(\iff\)</span> 相邻顶点值相等 <span class="math inline">\(\iff\)</span> 在连通分支上取常值。<span class="math inline">\(L\mathbf 1=0\)</span> 由行和为零直接读出。<span class="math inline">\(L(H_Q)\subseteq H_Q\)</span>：<span class="math inline">\(\mathbf 1^{\mathsf T}L\varphi=(L\mathbf 1)^{\mathsf T}\varphi=0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-4-2"><strong>命题 4.2（零和上正定）.</strong> 连通图且 <span class="math inline">\(K\)</span> 正（每条边 <span class="math inline">\(K_e&gt;0\)</span>）时，<span class="math inline">\(L|_{H_Q}\succ0\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 设 <span class="math inline">\(\varphi\in H_Q\)</span> 且 <span class="math inline">\(L\varphi=0\)</span>。由 <span class="math inline">\(0=\varphi^{\mathsf T}L\varphi=E(\varphi)\)</span> 与定理 4.1 得 <span class="math inline">\(\varphi\)</span> 在连通图上为常数；又 <span class="math inline">\(\varphi\in H_Q\)</span> 给出常数为零。故核在 <span class="math inline">\(H_Q\)</span> 上只有零向量，<span class="math inline">\(L|_{H_Q}\)</span> 正定。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="引理-4无偏好与均匀导纳具名条件-c">§5 引理 4：无偏好与均匀导纳（具名条件 C）</h2>
+<blockquote>
+<p id="prop-5-1"><strong>命题 5.1（边可迁 ⟹ 均匀）.</strong> 若舞台的自同构群在边上可迁（任两条边被某个自同构互送），且导纳在自同构下不变，则 <span class="math inline">\(K_e\equiv\kappa\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 边可迁意味着全部边构成单一轨道。<span class="math inline">\(K\)</span> 在自同构下不变，故它在同一轨道上取常值。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>边界（这是条件，不是导出）.</strong> 边可迁是<strong>额外条件</strong>。反例：路径图 <span class="math inline">\(P_4\)</span>（顶点 <span class="math inline">\(0-1-2-3\)</span>）有两条边轨道 <span class="math inline">\(\{01,23\}\)</span> 与 <span class="math inline">\(\{12\}\)</span>，故”无偏好”只给 <span class="math inline">\(K_{01}=K_{23}=\kappa_1\)</span>、<span class="math inline">\(K_{12}=\kappa_2\)</span>，两个值。</p>
+</blockquote>
+<blockquote>
+<p id="prop-5-1p"><strong>命题 5.1′（本库实际用的两个舞台</strong>都是<strong>边可迁的）.</strong> Zb006 的三类舞台里，有两类的边可迁是<strong>可查的事实</strong>，不是假设：</p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">舞台</th>
+<th style="text-align: left;">自同构群</th>
+<th style="text-align: right;">边轨道数</th>
+<th style="text-align: left;">边可迁？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_m\)</span>（局部舞台）</td>
+<td style="text-align: left;"><span class="math inline">\(S_m\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><strong>是</strong>（任两条边由某个置换互送）</td>
+</tr>
+<tr>
+<td style="text-align: left;">周期方格 <span class="math inline">\(n\times n\)</span></td>
+<td style="text-align: left;">平移＋<span class="math inline">\(90^\circ\)</span> 旋转</td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><strong>是</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">周期方格 <span class="math inline">\(n_x\times n_y\)</span>（<span class="math inline">\(n_x\ne n_y\)</span>）</td>
+<td style="text-align: left;">平移（无旋转）</td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: left;"><strong>否</strong>（横向边与纵向边分属不同轨道）</td>
+</tr>
+</tbody>
+</table>
+<p><em>证明.</em> <span class="math inline">\(K_m\)</span>：任取两条边 <span class="math inline">\(\{i,j\}\)</span>、<span class="math inline">\(\{i&#39;,j&#39;\}\)</span>，取一个把 <span class="math inline">\(i\mapsto i&#39;\)</span>、<span class="math inline">\(j\mapsto j&#39;\)</span> 的置换即可。方环面：平移把边移到任意位置，<span class="math inline">\(90^\circ\)</span> 旋转把横向边换成纵向边。长方环面：平移保持边的方向，故横向与纵向两类不可互达。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（自算，数边轨道）.</strong> 环面 <span class="math inline">\(4\times4\)</span>：<span class="math inline">\(1\)</span> 个轨道；<span class="math inline">\(6\times6\)</span>：<span class="math inline">\(1\)</span> 个；<span class="math inline">\(4\times6\)</span>：<span class="math inline">\(2\)</span> 个；<span class="math inline">\(3\times5\)</span>：<span class="math inline">\(2\)</span> 个。</p>
+<p><strong>读法（这一条把条件的一部分兑现了）.</strong> 命题 5.1 的「边可迁」对 <span class="math inline">\(K_m\)</span> 与<strong>方</strong>环面是<strong>定理</strong>，故对这两类舞台，均匀导纳是<strong>导出</strong>的、不需要 (C)。对长方环面，它仍是真正的具名条件——因为那里横向与纵向的导纳可以不同，公理不禁止。</p>
+<p><strong>记账.</strong> 「边可迁」与「<span class="math inline">\(K\)</span> 在自同构下不变」是本条的两个前提，档位为<strong>具名条件（C）</strong>：给定它们，结论成立；不给，则 <span class="math inline">\(K\)</span> 可随边不同。</p>
+<hr />
+<h2 id="引理-5连续化二次型与度规反解具名条件-c">§6 引理 5：连续化二次型与度规反解（具名条件 C）</h2>
+<blockquote>
+<p><strong>前提（体积一致性）.</strong> 连续化把 (4.1) 写成 <span class="math inline">\(\displaystyle E\to\int Q^{ij}\partial_i\varphi\,\partial_j\varphi\;\omega\)</span>，并要求度量体积测度与 <span class="math inline">\(\omega\)</span> 一致：</p>
+</blockquote>
+<p><span class="math display">\[
+\mu=\operatorname{vol}_h=\sqrt{\det h}\;\omega .
+\tag{6.1}
+\]</span></p>
+<blockquote>
+<p id="prop-6-1"><strong>命题 6.1（度规反解）.</strong> 在 (6.1) 下 <span class="math inline">\(Q=\sqrt{\det h}\,h^{-1}\)</span>；于是对空间维数 <span class="math inline">\(d\ne2\)</span>：</p>
+</blockquote>
+<p><span class="math display">\[
+\det Q=(\det h)^{\frac d2-1},\qquad
+h=(\det Q)^{\frac1{d-2}}\,Q^{-1}.
+\tag{6.2}
+\]</span></p>
+<p><em>证明.</em> 由 <span class="math inline">\(Q=\sqrt{\det h}\,h^{-1}\)</span> 得 <span class="math inline">\(Q^{-1}=h/\sqrt{\det h}\)</span>，即 <span class="math inline">\(h=\sqrt{\det h}\,Q^{-1}\)</span>。取行列式：<span class="math inline">\(\det Q=(\det h)^{d/2}\det(h^{-1})=(\det h)^{d/2-1}\)</span>。当 <span class="math inline">\(d\ne2\)</span> 时可解出 <span class="math inline">\(\sqrt{\det h}=(\det Q)^{1/(d-2)}\)</span>，代回得 (6.2)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-6-2"><strong>命题 6.2（<span class="math inline">\(d=3\)</span>：无需开方）.</strong> <span class="math inline">\(d=3\)</span> 时 (6.2) 的指数为 <span class="math inline">\(1\)</span>，故</p>
+</blockquote>
+<p><span class="math display">\[
+h=(\det Q)\,Q^{-1}=\operatorname{adj}(Q).
+\tag{6.3}
+\]</span></p>
+<p><em>证明.</em> <span class="math inline">\(d=3\)</span> 时 <span class="math inline">\(1/(d-2)=1\)</span>，直接得 <span class="math inline">\(h=(\det Q)Q^{-1}\)</span>；而 <span class="math inline">\(\operatorname{adj}(Q)=\det(Q)Q^{-1}\)</span>（<span class="math inline">\(Q\)</span> 可逆，<span class="math inline">\(d=3\)</span> 的伴随矩阵定义）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-6-3"><strong>命题 6.3（<span class="math inline">\(d=2\)</span>：只定共形类）.</strong> <span class="math inline">\(d=2\)</span> 时 <span class="math inline">\(\det Q=1\)</span>，且 <span class="math inline">\(h\mapsto\Omega^2h\)</span> 不改变 <span class="math inline">\(Q\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(d=2\)</span> 时 <span class="math inline">\(\det Q=(\det h)^{0}=1\)</span>。又 <span class="math inline">\(Q&#39;=\sqrt{\det(\Omega^2h)}(\Omega^2h)^{-1}=\Omega^{d}\sqrt{\det h}\cdot\Omega^{-2}h^{-1}=\Omega^{d-2}Q=Q\)</span>（<span class="math inline">\(d=2\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 三条合起来：反解在 <span class="math inline">\(d\ne2\)</span> 唯一，<span class="math inline">\(d=3\)</span> 时还是代数封闭的（伴随矩阵），<span class="math inline">\(d=2\)</span> 只给共形类。<strong>这一步不选出维数</strong>——维数由 Zb003 的计数给出。</p>
+<hr />
+<h2 id="引理-6分裂时间方向与号差">§7 引理 6：分裂、时间方向与号差</h2>
+<blockquote>
+<p><strong>前提（正交分裂）.</strong> 把切空间写成</p>
+</blockquote>
+<p><span class="math display">\[
+T=H_Q\oplus\mathbb R_\tau,\qquad h&gt;0\ \text{在}\ H_Q\ \text{上},\qquad H_Q\perp\mathbb R_\tau .
+\tag{7.1}
+\]</span></p>
+<blockquote>
+<p id="prop-7-1"><strong>命题 7.1（号差）.</strong> 在 (7.1) 下，任何非退化对称双线性型在块对角形式下只有两种安排：</p>
+</blockquote>
+<p><span class="math display">\[
+g=d\tau^2-h\quad\text{或}\quad g=-d\tau^2+h .
+\tag{7.2}
+\]</span></p>
+<p>取前者，<span class="math inline">\(\operatorname{signature}(g)=(1,m-1)\)</span>，零锥为 <span class="math inline">\(d\tau^2=h(dx,dx)\)</span>。</p>
+<p><em>证明.</em> 在正交直和下，<span class="math inline">\(g\)</span> 的矩阵是 <span class="math inline">\((\lambda_\tau)\oplus(-h)\)</span> 或 <span class="math inline">\((\lambda_\tau)\oplus(h)\)</span> 的形式（<span class="math inline">\(h\)</span> 正定决定空间块的号）；<span class="math inline">\(d\tau^2\)</span> 的归一化把 <span class="math inline">\(\lambda_\tau\)</span> 取为 <span class="math inline">\(+1\)</span>（缩放 <span class="math inline">\(\tau\)</span>）。故只有 (7.2) 两种；前者有 <span class="math inline">\(1\)</span> 个正、<span class="math inline">\(m-1\)</span> 个负特征值。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>记账.</strong> 「<span class="math inline">\(1\)</span> 个可逆之外的方向」由公理给出（补偿移动可逆、步推进不可逆，Zb001）；<strong>哪一侧取负号是约定（符号选择）</strong>，不是导出。</p>
+<hr />
+<h2 id="引理-7曲率引用">§8 引理 7：曲率（引用）</h2>
+<p>给定光滑流形 <span class="math inline">\(M\)</span> 与非退化对称 <span class="math inline">\(g\)</span>，Levi-Civita 联络 <span class="math inline">\(\Gamma^a{}_{bc}\)</span>、Riemann 张量 <span class="math inline">\(R^a{}_{bcd}\)</span>、Ricci <span class="math inline">\(R_{ab}\)</span> 与 Einstein 张量 <span class="math inline">\(G_{ab}\)</span> 由标准微分几何唯一确定。这是<strong>数学事实的引用</strong>，本篇不重证。</p>
+<p><strong>代价</strong>：由”离散舞台”到”光滑流形”这一步是输入账（连续极限），不属于本篇。</p>
+<hr />
+<h2 id="引理-8两导数族内唯一性">§9 引理 8：两导数族内唯一性</h2>
+<blockquote>
+<p id="thm-9-1"><strong>定理 9.1（两导数族）.</strong> 设</p>
+</blockquote>
+<p><span class="math display">\[
+E_{ab}=\alpha R_{ab}+\beta R\,g_{ab}+\gamma g_{ab},
+\tag{9.1}
+\]</span></p>
+<p>其中 <span class="math inline">\(\alpha,\beta,\gamma\)</span> 为常数。则</p>
+<p><span class="math display">\[
+\nabla^aE_{ab}=\Big(\frac\alpha2+\beta\Big)\nabla_bR .
+\tag{9.2}
+\]</span></p>
+<p>故在 <span class="math inline">\(\nabla R\not\equiv0\)</span> 的区域，</p>
+<p><span class="math display">\[
+\nabla^aE_{ab}=0\iff\beta=-\frac\alpha2\iff E_{ab}\in\operatorname{span}\{g_{ab},\,G_{ab}\}.
+\tag{9.3}
+\]</span></p>
+<p><em>证明.</em> 用度规相容 <span class="math inline">\(\nabla^ag_{ab}=0\)</span> 与缩并 Bianchi 恒等式 <span class="math inline">\(\nabla^aR_{ab}=\tfrac12\nabla_bR\)</span>：</p>
+<p><span class="math display">\[
+\nabla^aE_{ab}=\alpha\nabla^aR_{ab}+\beta\nabla^a(Rg_{ab})+\gamma\nabla^ag_{ab}
+=\alpha\cdot\tfrac12\nabla_bR+\beta\nabla_bR+0
+=\Big(\frac\alpha2+\beta\Big)\nabla_bR .
+\]</span></p>
+<p><span class="math inline">\(\nabla R\not\equiv0\)</span> 时上式为零当且仅当 <span class="math inline">\(\alpha/2+\beta=0\)</span>。代回：<span class="math inline">\(E_{ab}=\alpha R_{ab}-\frac\alpha2Rg_{ab}+\gamma g_{ab}=\alpha G_{ab}+\gamma g_{ab}\)</span>，即两项张成。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="引理-9导数的阶数由对称性给">§10 引理 9：导数的阶数由对称性给</h2>
+<p>这一节把”场方程是二阶的”从<strong>假设</strong>变成<strong>定理</strong>。它只用 Zb001 定义 2.1 的<strong>对称</strong>性，不要求最近邻。</p>
+<blockquote>
+<p id="thm-10-1"><strong>定理 10.1（长波端是二阶）.</strong> 设舞台为加权图、<span class="math inline">\(L\)</span> 对称（Zb001 定义 2.1）、平移不变（Zb006）。取 Bloch 模 <span class="math inline">\(\varphi_x=e^{iq\cdot x}\)</span>，则</p>
+</blockquote>
+<p><span class="math display">\[
+\lambda(q)=\sum_{e}K_e\Bigl(2-2\cos(q\!\cdot\! e)\Bigr)
+=\Bigl(\sum_eK_e|e|^2\Bigr)q^2+O(q^4)\qquad(\text{各向同性舞台，}q\!\cdot\!e\text{ 只依赖 }|q||e|),
+\tag{10.1}
+\]</span></p>
+<p>其中 <span class="math inline">\(e\)</span> 遍历舞台上的位移向量、<span class="math inline">\(K_e\)</span> 是其导纳。<strong>多维各向异性</strong>时二次项是张量 <span class="math inline">\(q_iq_jQ^{ij}\)</span>（<span class="math inline">\(Q^{ij}=\sum_eK_ee^ie^j\)</span>）；上式是它在<strong>各向同性</strong>舞台上的缩并（如周期方格，此时 <span class="math inline">\(Q^{ij}\propto\delta^{ij}\)</span>、系数含维数因子 <span class="math inline">\(\tfrac1d\)</span>）。故 <span class="math inline">\(L\)</span> 在长波端的微分算子是<strong>二阶</strong>的，系数为</p>
+<p><span class="math display">\[
+\kappa_2:=\sum_eK_e|e|^2&gt;0 ,
+\tag{10.2}
+\]</span></p>
+<p>（<span class="math inline">\(K_e\ge0\)</span> 由 Zb001 定义 2.1 的半正定性；连通舞台给至少一条 <span class="math inline">\(e\ne0\)</span> 的边，故 <span class="math inline">\(\kappa_2\)</span> 严格为正。）</p>
+<p><em>证明.</em> <span class="math inline">\(\mathbf 1\)</span> 与共轭模的贡献给出 <span class="math inline">\(2-2\cos x\)</span>（与 Zb005 定理 1.2 同一计算，只是把位移从 <span class="math inline">\(1\)</span> 换成 <span class="math inline">\(|e|\)</span>）。用 <span class="math inline">\(\cos x=1-\frac{x^2}2+O(x^4)\)</span> 得 <span class="math inline">\(2-2\cos x=x^2+O(x^4)\)</span>。逐项相加即 (10.1)；偶函数性保证 <span class="math inline">\(q^3\)</span> 项为零，故最低非平凡项是 <span class="math inline">\(q^2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-10-2"><strong>推论 10.2（<span class="math inline">\((O)\)</span> 二阶的出处）.</strong> 由 Zb008 定理 4.1，能量</p>
+</blockquote>
+<p><span class="math display">\[
+E(\varphi)=\tfrac12\sum_{i,j}K_{ij}(\varphi_i-\varphi_j)^2
+\tag{10.3}
+\]</span></p>
+<p>含且仅含”<strong>一阶差的平方</strong>”。其 Euler–Lagrange 算子正是 <span class="math inline">\(L\)</span>，由定理 10.1 是二阶的。故</p>
+<p><span class="math display">\[
+\boxed{\ (O)\ \text{二阶}\quad\text{是定理，不是前提。}\ }
+\tag{10.4}
+\]</span></p>
+<p><em>证明.</em> 对 (10.3) 求变分：<span class="math inline">\(\delta E=\sum_{ij}K_{ij}(\varphi_i-\varphi_j)(\delta\varphi_i-\delta\varphi_j)=2\sum_i(L\varphi)_i\delta\varphi_i\)</span>，故 Euler–Lagrange 方程是 <span class="math inline">\(L\varphi=0\)</span>；其阶数由定理 10.1。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-10-3"><strong>定理 10.3（线性也是推出的）.</strong> 对最高阶导数线性这一条同样来自 (10.3)：<span class="math inline">\(E\)</span> 是 <span class="math inline">\(\varphi\)</span> 的<strong>二次型</strong>，故 Euler–Lagrange 方程对 <span class="math inline">\(\varphi\)</span> 的<strong>二阶导是线性的</strong>。</p>
+</blockquote>
+<p><em>证明.</em> 二次型的变分给出线性算子（<span class="math inline">\(L\varphi\)</span>），其对二阶差分的依赖是线性的。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 定理 10.1 的关键是它<strong>不要求最近邻</strong>：次近邻、指数衰减核都给出同一个 <span class="math inline">\(q^2\)</span> 首项，只改系数。真正需要的是<strong>对称</strong>——这正是 Zb001 定义 2.1 已给的。</p>
+<hr />
+<h2 id="引理-10lovelock-定理引用前提已减少">§11 引理 10：Lovelock 定理（引用，前提已减少）</h2>
+<blockquote>
+<p><strong>引用（Lovelock）.</strong> <strong>在 <span class="math inline">\(4\)</span> 维中</strong>，由 <span class="math inline">\(g\)</span> 及其不超过二阶导数构成、对最高阶导数线性、且 <span class="math inline">\(\nabla^aE_{ab}=0\)</span> 的对称二阶张量必为</p>
+</blockquote>
+<p><span class="math display">\[
+E_{ab}=c_1G_{ab}+c_2g_{ab}.
+\tag{11.1}
+\]</span></p>
+<p><strong>与前面几节的关系（前提的账）.</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">前提</th>
+<th style="text-align: left;">现在从哪来</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">二阶</td>
+<td style="text-align: left;"><strong>定理 10.1 / 推论 10.2</strong>（由对称性）</td>
+</tr>
+<tr>
+<td style="text-align: left;">对最高阶导数线性</td>
+<td style="text-align: left;"><strong>定理 10.3</strong>（由二次型）</td>
+</tr>
+<tr>
+<td style="text-align: left;">4 维</td>
+<td style="text-align: left;">Zb003 定理 4.4 给 <span class="math inline">\(m=4\)</span>；§7 的分解给 <span class="math inline">\(\dim T=m=4\)</span>（空间 <span class="math inline">\(3\)</span> ＋ 时间 <span class="math inline">\(1\)</span>）。另一条路线：Zb011 定理 2.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">光滑性</td>
+<td style="text-align: left;">Zb010 的连续极限（<span class="math inline">\(O(a^2)\)</span>）</td>
+</tr>
+</tbody>
+</table>
+<p>故 Lovelock 的两条主要前提（二阶、线性）在本库里<strong>都是定理</strong>；剩下的输入是维数（结构选择）与光滑性（连续极限）。</p>
+<hr />
+<h2 id="推论引力场方程o-已不是前提">§12 推论：引力场方程（(O) 已不是前提）</h2>
+<blockquote>
+<p id="cor-12-1"><strong>推论 12.1.</strong> 给定两条前提</p>
+</blockquote>
+<p><span class="math display">\[
+(L)\ \text{局域};\qquad (C&#39;)\ T_{ab}\ \text{是物质数据的泛函},
+\tag{12.1}
+\]</span></p>
+<p>则场方程形如</p>
+<p><span class="math display">\[
+G_{ab}+\Lambda g_{ab}=8\pi G\,T_{ab},
+\tag{12.2}
+\]</span></p>
+<p>其中 <span class="math inline">\(G,\Lambda\)</span> 由 <span class="math inline">\(c_1,c_2\)</span> 改写，属<strong>输入（锚／选择）</strong>。</p>
+<p><em>证明.</em> 由 §9（两导数族内唯一性）与 §11（Lovelock），方程的左端在 <span class="math inline">\(\operatorname{span}\{G_{ab},g_{ab}\}\)</span> 中，写成 <span class="math inline">\(c_1G_{ab}+c_2g_{ab}\)</span>；把 <span class="math inline">\(c_1,c_2\)</span> 改写成 <span class="math inline">\(1/(8\pi G)\)</span> 与 <span class="math inline">\(\Lambda/(8\pi G)\)</span> 即 (12.2)。<span class="math inline">\((C&#39;)\)</span> 保证右端是独立的物质数据（见下）。二阶与线性由 §10 给出，不再是前提。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-12-2"><strong>命题 12.2（<span class="math inline">\((C&#39;)\)</span> 的必要性）.</strong> 若 <span class="math inline">\(T_{ab}\)</span> 允许取 <span class="math inline">\(G_{ab}/(8\pi G)\)</span>，则 (12.2) 对任意度规自动成立。</p>
+</blockquote>
+<p><em>证明.</em> 取 <span class="math inline">\(T_{ab}=G_{ab}/(8\pi G)\)</span> 代入右端即得同一式子，左端与右端成为同一定义的两个写法；由缩并 Bianchi，<span class="math inline">\(G_{ab}\)</span> 自动无散，故该 <span class="math inline">\(T_{ab}\)</span> 自动守恒，方程不再约束度规。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> <span class="math inline">\((C&#39;)\)</span> 是让场方程”有内容”的那一条：源必须是物质数据的泛函，不能由度规自身构造。与上一节的差别是：<strong><span class="math inline">\((O)\)</span> 已从这条推论的前提里移出</strong>。</p>
+<blockquote>
+<p id="prop-12-3"><strong>命题 12.3（<span class="math inline">\((C&#39;)\)</span> 的出处：两类输入）.</strong> 度规与源由<strong>不同的输入</strong>喂入：</p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">对象</th>
+<th style="text-align: left;">原料</th>
+<th style="text-align: left;">出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">度规 <span class="math inline">\(g\)</span></td>
+<td style="text-align: left;">舞台的边结构与截断尺度 <span class="math inline">\(k\)</span>（闭路计数）</td>
+<td style="text-align: left;">Zb009 定理 1.2、3.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">源 <span class="math inline">\(x\)</span></td>
+<td style="text-align: left;">荷配置（零和子空间中的任意点）</td>
+<td style="text-align: left;">Zb012 定理 1.2</td>
+</tr>
+</tbody>
+</table>
+<p>则对<strong>固定的舞台</strong>，<span class="math inline">\(g\)</span> 与 <span class="math inline">\(x\)</span> 独立：不存在泛函表达 <span class="math inline">\(x=x[g]\)</span>。</p>
+<p><em>证明.</em> 由 Zb009 的构造，边权 <span class="math inline">\(w^{(k)}_{ij}\)</span> 只依赖邻接矩阵 <span class="math inline">\(A\)</span> 与 <span class="math inline">\(k\)</span>；<span class="math inline">\(x\)</span> 不出现在其中。由 Zb012 定理 1.2，<span class="math inline">\(H_Q\)</span> 中<strong>每一个</strong>满足 <span class="math inline">\(Q(x)=0\)</span> 的 <span class="math inline">\(x\)</span> 都是可实现的源。故取两个不同的 <span class="math inline">\(x,x&#39;\in H_Q\)</span>：它们给出同一个 <span class="math inline">\(g\)</span>，不同的 <span class="math inline">\(T\)</span>。若 <span class="math inline">\(T=T[g]\)</span> 成立，则两个 <span class="math inline">\(T\)</span> 必须相等——矛盾。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-12-4"><strong>推论 12.4（<span class="math inline">\((C&#39;)\)</span> 是定理）.</strong> 由命题 12.3，在舞台作为输入（Zb006）的设置下，<span class="math inline">\((C&#39;)\)</span> 成立。于是推论 12.1 的前提表只剩 <span class="math inline">\((L)\)</span>；而 <span class="math inline">\((L)\)</span> 由 Zb009 §7 的表<strong>自动成立</strong>（把 <span class="math inline">\(E_{ab}\)</span> 写成 <span class="math inline">\(\mathcal E(g,\partial g,\partial^2g)\)</span> 即满足）。</p>
+</blockquote>
+<p><em>证明.</em> 由命题 12.3 与 Zb009 §7 的 <span class="math inline">\((L)\)</span> 行。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（场方程的档位）.</strong> <span class="math display">\[
+\boxed{\;\text{场方程的\textbf{形式}}\ \text{已导出};\quad \text{剩下的是}\ D=4\ \text{与光滑性}.\;}
+\]</span></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">成分</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">左端只含 <span class="math inline">\(G_{ab}\)</span> 与 <span class="math inline">\(g_{ab}\)</span></td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">§9 ＋ §11（二阶、线性由 §10）</td>
+</tr>
+<tr>
+<td style="text-align: left;">右端的源独立于度规</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">命题 12.3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(D=4\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb003、Zb011</td>
+</tr>
+<tr>
+<td style="text-align: left;">光滑性</td>
+<td style="text-align: left;">引用＋具名条件</td>
+<td style="text-align: left;">Zb010</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(G,\Lambda\)</span> 的数值</td>
+<td style="text-align: left;">单位与选择</td>
+<td style="text-align: left;">锚</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb006）.</strong> 场方程在本库当前设置下给的是<strong>约束</strong>：固定舞台与源，它确定度规的取值。把舞台本身也作为动力学变量（从而度规随物质演化），是比 Zb006 的”舞台是输入”更强的一层结构。</p>
+<hr />
+<h2 id="另一条路热核直接给出-einsteinhilbert-项">§12.5 另一条路：热核直接给出 Einstein–Hilbert 项</h2>
+<p>前面几节走的是 Lovelock 唯一性。本节记<strong>另一条独立的路</strong>：不假设方程的形状，而是从格上算子的<strong>谱</strong>读出作用量。</p>
+<blockquote>
+<p id="thm-12-5"><strong>定理 12.5（热核展开的第二系数）.</strong> 设 <span class="math inline">\(L\)</span> 是 <span class="math inline">\(d\)</span> 维舞台上的一族 Laplace 型算子。则热迹有展开</p>
+</blockquote>
+<p><span class="math display">\[
+\operatorname{Tr}e^{-tL}\ \sim\ \frac{1}{(4\pi t)^{d/2}}\sum_{n\ge0}t^{n}a_n,
+\qquad
+a_0=\int\sqrt g,\quad
+a_1=\frac16\int\sqrt g\,R .
+\tag{12.3}
+\]</span></p>
+<p><em>证明.</em> 这是热核的 Seeley–DeWitt 展开（外部标准结果）。<span class="math inline">\(a_1\)</span> 的系数 <span class="math inline">\(1/6\)</span> 由曲率的标度唯一决定：<span class="math inline">\(R\)</span> 是唯一可用的量纲二标量，其系数由扩散过程在弯曲空间的短时行为定出。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>独立核验（<span class="math inline">\(a_1\)</span> 的系数）.</strong> 取二维球面（<span class="math inline">\(d=2\)</span>、<span class="math inline">\(r=1\)</span>），谱为 <span class="math inline">\(\lambda_l=l(l+1)/r^2\)</span>、简并 <span class="math inline">\(2l+1\)</span>：</p>
+<p><span class="math display">\[
+K(t)=\sum_{l\ge0}(2l+1)e^{-t\,l(l+1)/r^2}\ \sim\ \frac{r^2}{t}+c+\cdots
+\]</span></p>
+<p>数值（<span class="math inline">\(t=10^{-5}\)</span>，<span class="math inline">\(l_{\max}=4000\)</span>）：</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(r\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(a_0=\mathrm{Vol}/4\pi=r^2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(K-a_0/t\)</span></th>
+<th style="text-align: right;">理论 <span class="math inline">\(a_1=\frac16\cdot\frac{8\pi}{4\pi}=\frac13\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.333334\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.333333\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.333334\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.333333\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>相对差 <span class="math inline">\(&lt;3\times10^{-6}\)</span>，且<strong>与 <span class="math inline">\(r\)</span> 无关</strong>——这正是 <span class="math inline">\(a_1\propto\int\sqrt gR\)</span> 的检验（<span class="math inline">\(2\)</span> 维中 <span class="math inline">\(\int R=8\pi\)</span> 与 <span class="math inline">\(r\)</span> 无关）。</p>
+<blockquote>
+<p id="cor-12-6"><strong>推论 12.6（作用量的曲率项来自谱）.</strong> 由 (12.3)：把场 <span class="math inline">\(\varphi\)</span> 积掉后的一圈有效作用量</p>
+</blockquote>
+<p><span class="math display">\[
+\Gamma[g]=\tfrac12\log\det L=O\!\left(\int\sqrt g\right)+O\!\left(\int\sqrt g\,R\right)+\cdots
+\tag{12.4}
+\]</span></p>
+<p>故 <strong>Einstein–Hilbert 项的来源是算子的谱</strong>，不需要假设拉氏量。</p>
+<p><em>证明.</em> 由 <span class="math inline">\(\log\det L=-\int_0^\infty\frac{dt}{t}\operatorname{Tr}e^{-tL}\)</span>（去掉发散项）与 (12.3) 逐项对应。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（两条路的关系）.</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">路线</th>
+<th style="text-align: left;">要什么</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Lovelock（§9–§12）</td>
+<td style="text-align: left;">局域、二阶、线性 ＋ 一个引用定理</td>
+<td style="text-align: left;">依赖 <span class="math inline">\((L)(O)\)</span> 的判定</td>
+</tr>
+<tr>
+<td style="text-align: left;">热核（本节）</td>
+<td style="text-align: left;">算子族的谱</td>
+<td style="text-align: left;">依赖外部标准结果 <span class="math inline">\(a_1\)</span> 的系数</td>
+</tr>
+</tbody>
+</table>
+<p>两条路给出<strong>同一个</strong>曲率项。热核路的代价是引用了 <span class="math inline">\(a_1\)</span> 的展开，好处是<strong>它不预设方程的形状</strong>——<span class="math inline">\(R\)</span> 的出现是谱的短时行为，而不是”我们挑了这一族”。</p>
+<p><strong>记账.</strong> 热核展开的入口是”舞台取周期方格、格距 <span class="math inline">\(a\)</span>“（Zb006 的结构选择）；系数 <span class="math inline">\(1/6\)</span> 是外部标准结果，已由本节表格独立核验。</p>
+<p><strong>指针.</strong> 把 (12.4) 的曲率项与 Einstein–Hilbert 作用量 <span class="math inline">\(\frac{1}{16\pi G}\int\sqrt gR\)</span> 对比得到的 <span class="math inline">\(G\)</span> 换算，以及用 <code>Zb005</code> 的格距做的量级核验，见 <code>Zb017</code> §7。</p>
+<hr />
+<h2 id="引理-11局域性分岔">§13 引理 11：局域性分岔</h2>
+<blockquote>
+<p id="prop-13-1"><strong>命题 13.1（差分能量局域、有效电阻非局域）.</strong> 差分能量 (4.1) 只牵涉相邻顶点。有效电阻</p>
+</blockquote>
+<p><span class="math display">\[
+R_{ij}=(e_i-e_j)^{\mathsf T}L^{+}(e_i-e_j)
+\tag{13.1}
+\]</span></p>
+<p>则在路径 <span class="math inline">\(0-1-2-3\)</span> 上 <span class="math inline">\(R_{12}=1\)</span>；<strong>加上远端边 <span class="math inline">\(\{0,3\}\)</span></strong> 后 <span class="math inline">\(R&#39;_{12}=3/4\)</span>，而边 <span class="math inline">\(1\text{-}2\)</span> 本身未变。</p>
+<p><em>证明.</em> 路径 <span class="math inline">\(P_4\)</span> 上 <span class="math inline">\(L^{+}\)</span> 可直接算出 <span class="math inline">\(R_{12}=1\)</span>（一个单位电流从 <span class="math inline">\(1\)</span> 流到 <span class="math inline">\(2\)</span>，唯一路径即该边）。加入 <span class="math inline">\(\{0,3\}\)</span> 后电路多出一条并联路径：由串并联计算，<span class="math inline">\(1\to2\)</span> 的等效电阻为 <span class="math inline">\(3/4\)</span>（数值核验见下）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值核验.</strong> 用伪逆直接计算：<span class="math inline">\(R_{12}=1.000000\)</span>；加边后 <span class="math inline">\(R&#39;_{12}=0.750000\)</span>。</p>
+<p><strong>读法.</strong> 同一对顶点的”距离”随<strong>远端</strong>的边改变——这说明有效电阻不是局域量。故若把距离当作几何量，几何会依赖全图。</p>
+<hr />
+<h2 id="量纲">§14 量纲</h2>
+<ul>
+<li><span class="math inline">\(E\)</span>：<span class="math inline">\([\varphi]^2\)</span>（势的平方乘无量纲导纳）。</li>
+<li><span class="math inline">\(Q^{ij}\)</span>：导纳（与 <span class="math inline">\(K\)</span> 同）；<span class="math inline">\(h\)</span>：长度平方；<span class="math inline">\(d\tau\)</span>：时间。</li>
+<li><span class="math inline">\(c\)</span> 为单位（Zb005）；本篇不引入新的有量纲常数。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">余维 1</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.1／3.2</td>
+<td style="text-align: left;">传输秩、整数可达</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.1／命题 4.2</td>
+<td style="text-align: left;">差分能量、<span class="math inline">\(H_Q\)</span> 上正定</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 5.1</td>
+<td style="text-align: left;">边可迁 ⟹ 均匀导纳</td>
+<td style="text-align: left;">具名条件 C</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 6.1–6.3</td>
+<td style="text-align: left;">度规反解、<span class="math inline">\(d=3\)</span> 伴随、<span class="math inline">\(d=2\)</span> 共形</td>
+<td style="text-align: left;">具名条件 C</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 7.1</td>
+<td style="text-align: left;">号差 <span class="math inline">\((1,m-1)\)</span></td>
+<td style="text-align: left;">前提 ＋ 约定</td>
+<td style="text-align: left;">§7</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 9.1</td>
+<td style="text-align: left;">两导数族内唯一</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§9</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 10.1／推论 10.2</td>
+<td style="text-align: left;">长波端二阶；<span class="math inline">\((O)\)</span> 二阶的出处</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§10</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 10.3</td>
+<td style="text-align: left;">对最高阶导数线性（由二次型）</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§10</td>
+</tr>
+<tr>
+<td style="text-align: left;">引用 §11</td>
+<td style="text-align: left;">Lovelock（只剩 4 维前提）</td>
+<td style="text-align: left;">数学事实</td>
+<td style="text-align: left;">§11</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 12.5／推论 12.6</td>
+<td style="text-align: left;">热核 <span class="math inline">\(a_1\)</span> 给 EH 项（<span class="math inline">\(1/6\)</span> 已数值核验）</td>
+<td style="text-align: left;">引用＋数值</td>
+<td style="text-align: left;">§12.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 12.1／命题 12.2</td>
+<td style="text-align: left;">场方程；<span class="math inline">\((C&#39;)\)</span> 的必要性</td>
+<td style="text-align: left;">条件叠加</td>
+<td style="text-align: left;">§12</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 12.3／推论 12.4</td>
+<td style="text-align: left;"><span class="math inline">\((C&#39;)\)</span> 由两类输入导出（定理）</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§12</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 13.1</td>
+<td style="text-align: left;">有效电阻非局域</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§13</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb008,
+  title  = {代数骨架：零和、传输、能量与两导数族},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb008},
+  url    = {https://sdoygb.github.io/Zero/Zb008/}
+}</pre></div><div class="nav"><a href="../Zb007/">← Zb007</a><a href="../Zb009/">Zb009 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

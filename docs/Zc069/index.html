@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc069 · 记录上的自旋模型与超交换：精确块、有效跳跃与收敛判据</title>
+<meta name="description" content="记录上的自旋模型与超交换：精确块、有效跳跃与收敛判据">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc069 · 记录上的自旋模型与超交换：精确块、有效跳跃与收敛判据</h1><hr />
+<h2 id="结论九条">§0 结论（九条）</h2>
+<ol type="1">
+<li><strong>记录分解</strong>（定理 1.1）：<span class="math inline">\(S_z=0\)</span> 的 Fock 空间按空间记录型正交直和分解，<span class="math inline">\(\dim\mathcal H_r=\binom{s_r}{s_r/2}\)</span>。</li>
+<li><strong>记录内块 = 铁磁交换模型</strong>（定理 2.1）：在记录 <span class="math inline">\(r=(D,S)\)</span> 内， <span class="math display">\[H_r=C_r\,\mathbf 1+\sum_{i&lt;j\in S}J_{ij}P_{ij},\qquad J_{ij}=-(ij|ji),\quad P_{ij}=2\mathbf S_i\!\cdot\!\mathbf S_j+\tfrac12 .\]</span> 机器核验：N<span class="math inline">\(_2\)</span> <span class="math inline">\(R=3.0\)</span> 的原子记录（<span class="math inline">\(s=6\)</span>，<span class="math inline">\(20\)</span> 维）上残差 <span class="math inline">\(2.8\times10^{-14}\)</span>。<span class="math inline">\(J&lt;0\)</span> ⟹ 记录内<strong>铁磁</strong>（Hund）。</li>
+<li><strong>记录外 = 电荷转移，消去后是反铁磁超交换</strong>（定理 3.2，引 Zb046 定理 1.2）： <span class="math display">\[H^{\rm eff}_r=H_r+\sum_{r&#39;}\frac{H_{rr&#39;}H_{r&#39;r}}{E-\bar E_{r&#39;}}+\cdots,\qquad J^{\rm AF}_{ij}\approx\frac{2|t_{ij}|^2}{\Delta_{ij}}&gt;0 .\]</span></li>
+<li><strong><span class="math inline">\(t\)</span> 闭式精确</strong>（定理 4.1）：<span class="math inline">\(t_{ij}=h_{ij}+\sum_{d\in D}[2(ij|dd)-(id|dj)]+\sum_{k\in S\setminus\{i,j\}}[(ij|kk)-(ik|kj)]\)</span>；核验 <span class="math inline">\(|t_{\rm cl}|/|t_{\rm ex}|=1.000000\)</span>（<span class="math inline">\(52\)</span> 对、六体系）；同一原子内 <span class="math inline">\(i\ne j\)</span> 的 <span class="math inline">\(t=0\)</span> 也精确；<span class="math inline">\(t\)</span> <strong>依赖旁观者自旋</strong>（推论 4.2）。</li>
+<li><strong>二阶算符</strong>（定理 5.1，Hubbard 二聚体标定）：<span class="math inline">\(\delta H_{ij}=J_{ij}(P_{ij}-\mathbf 1)\)</span>，<span class="math inline">\(J_{ij}=\sum_{\rm 方向}t_{ij}^2/\Delta_{ij}\)</span>；单态降 <span class="math inline">\(2J\)</span>、三重态不动；与 <span class="math inline">\(E_{\rm s}-E_{\rm t}=4t^2/U\)</span> 一致。</li>
+<li><strong>阈值化判据</strong>（测量 5.2、5.3）：<span class="math inline">\(\rho=\max|G|\cdot\|\delta\|\)</span> 可算；<span class="math inline">\(\rho&lt;0.3\)</span> 时三阶残差 <span class="math inline">\(&lt;0.001\)</span> mHa；<span class="math inline">\(\rho\approx0.78\)</span>–<span class="math inline">\(0.85\)</span> 时 <span class="math inline">\(0.001\)</span>–<span class="math inline">\(0.74\)</span> mHa。<span class="math inline">\(\rho\)</span> 是比 <span class="math inline">\(t/\Delta\)</span> 更好的判据量。</li>
+<li><strong>块预解式 = 多重态和</strong>（定理 6.1）：<span class="math inline">\(G_{r&#39;}(E)=\sum_S P_S/(E-E_S)\)</span>，项数 <span class="math inline">\(\le s_{r&#39;}/2+1\)</span>；核验迹与精确逆相对差 <span class="math inline">\(7\times10^{-13}\)</span>、<span class="math inline">\(9\times10^{-12}\)</span>。</li>
+<li><strong>地板增长律</strong>（定理 7.1）：<span class="math inline">\(k_{\rm det}(\varepsilon)\ge(1-\varepsilon/w_r)^2\binom{s}{s/2}\)</span>，<span class="math inline">\(c\ge(s/L)\ln2\)</span>。记录数 <span class="math inline">\(k_{\rm rec}\)</span> 那一半<strong>开放</strong>（背靠 Zc067 定理 2.1）。</li>
+<li><strong>单记录误差跨三个量级</strong>（测量 3.3）：<span class="math inline">\(R=3.0/2.0/1.1\)</span> 上 <span class="math inline">\(1.49/96.3/2221\)</span> mHa；记录内最低态是高自旋 <span class="math inline">\(S=3\)</span>，单态比它高 <span class="math inline">\(0.137\)</span> mHa——单态的结合能住在电荷转移里。</li>
+</ol>
+<hr />
+<h2 id="记录分解">§1 记录分解</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（记录型）.</strong> 行列式 <span class="math inline">\(D=(A,B)\)</span>。<strong>空间记录型</strong> <span class="math inline">\(r(D):=(A\cap B,\;A\triangle B)=:(D_r,S_r)\)</span>，<span class="math inline">\(s_r:=|S_r|\)</span>；<span class="math inline">\(\mathcal H_r\)</span> 为同一 <span class="math inline">\(r\)</span> 的全部 <span class="math inline">\(S_z=0\)</span> 行列式张成的子空间。</p>
+</blockquote>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（正交直和分解）.</strong> 固定 <span class="math inline">\(N\)</span> 与 <span class="math inline">\(S_z=0\)</span>，<span class="math inline">\(\mathcal H=\bigoplus_r\mathcal H_r\)</span>，<span class="math inline">\(\dim\mathcal H_r=\binom{s_r}{s_r/2}\)</span>，且 <span class="math inline">\(\mathcal H_r\perp\mathcal H_{r&#39;}\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 行列式是正交归一基；两个行列式同记录 <span class="math inline">\(\iff\)</span> 双占集与单占集都相同 <span class="math inline">\(\iff\)</span> 只在单占集的自旋标号上不同。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="记录内块铁磁交换模型">§2 记录内块：铁磁交换模型</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（记录内精确形式）.</strong> 在记录 <span class="math inline">\(r=(D,S)\)</span> 内， <span class="math display">\[H_r=C_r\,\mathbf 1+\sum_{i&lt;j\in S}J_{ij}\,P_{ij},\qquad J_{ij}=-(ij|ji),\qquad P_{ij}=2\mathbf S_i\!\cdot\!\mathbf S_j+\tfrac12 .\]</span></p>
+</blockquote>
+<p><em>证明.</em> 组态间只差两处自旋位时矩阵元 <span class="math inline">\(=\pm\)</span> 交换积分（由行列式的符号与二体项结构定），其余为零；对角元归入 <span class="math inline">\(C_r\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验</strong>：N<span class="math inline">\(_2\)</span> <span class="math inline">\(R=3.0\)</span> 原子记录（<span class="math inline">\(20\)</span> 维）与精确块逐元差 <span class="math inline">\(2.8\times10^{-14}\)</span>（<code>src/record_theorem.py</code>）。<span class="math inline">\(J_{ij}&lt;0\)</span> ⟹ 铁磁（Hund）。</p>
+<p><strong>高自旋</strong>：该记录最低态 <span class="math inline">\(S=3\)</span>；<span class="math inline">\(S=0\)</span> 比它高 <span class="math inline">\(0.137\)</span> mHa。故「一个记录承载 <span class="math inline">\(0.998\)</span>」（Zc067 表 1）是<strong>自旋空间</strong>的陈述。</p>
+<hr />
+<h2 id="记录外电荷转移与超交换">§3 记录外：电荷转移与超交换</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（记录外矩阵元）.</strong> 两个记录 <span class="math inline">\(r\ne r&#39;\)</span> 之间，只有差一个电子的组态对才有非零元；该矩阵元就是有效跳跃 <span class="math inline">\(t_{ij}\)</span>（定理 4.1）。</p>
+</blockquote>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（Schur 消去，引 Zb046 定理 1.2）.</strong> 消去记录外分量： <span class="math display">\[H^{\rm eff}_r=H_r+\sum_{r&#39;}\frac{H_{rr&#39;}H_{r&#39;r}}{E-\bar E_{r&#39;}}+\cdots,\qquad J^{\rm AF}_{ij}\approx\frac{2|t_{ij}|^2}{\Delta_{ij}} .\]</span> 总自旋耦合 <span class="math inline">\(J_{ij}=-(ij|ji)+2|t_{ij}|^2/\Delta_{ij}\)</span>：内是 Hund 铁磁，间是超交换反铁磁。</p>
+</blockquote>
+<p><strong>判据</strong>：记录描述受控 <span class="math inline">\(\iff t/\Delta\ll1\)</span>。</p>
+<blockquote>
+<p id="meas-3-3"><strong>测量 3.3（单记录的误差，SCF 记录）</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">体系</th>
+<th style="text-align: right;"><span class="math inline">\(R\)</span></th>
+<th style="text-align: right;">单态误差（mHa）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">N<span class="math inline">\(_2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.49\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">N<span class="math inline">\(_2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(96.3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">N<span class="math inline">\(_2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2221\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：跨三个量级，与 <span class="math inline">\(t/\Delta\)</span> 判据同向——解离区受控，平衡区失控。</p>
+<hr />
+<h2 id="有效跳跃的闭式">§4 有效跳跃的闭式</h2>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（<span class="math inline">\(t_{ij}\)</span> 的闭式，精确）.</strong> 记录 <span class="math inline">\(r=(D,S)\)</span>，<span class="math inline">\(i,j\in S\)</span>；设 <span class="math inline">\(j\)</span> 上自旋 <span class="math inline">\(\sigma\)</span>、<span class="math inline">\(i\)</span> 上 <span class="math inline">\(-\sigma\)</span>（跳跃把 <span class="math inline">\(j\)</span> 的 <span class="math inline">\(\sigma\)</span> 电子搬到 <span class="math inline">\(i\)</span>）。则 <span class="math display">\[t_{ij}^{(\sigma)}=\langle r_{i\leftarrow j}|H|r\rangle
+=h_{ij}+\sum_{d\in D}\bigl[2(ij|dd)-(id|dj)\bigr]
++\sum_{k\in S\setminus\{j\}}\bigl[(ij|kk)-\delta_{\sigma_k\sigma}\,(ik|kj)\bigr],\]</span> 其中 <span class="math inline">\(k\)</span> 取遍除被腾空者之外的全体单占轨道（含目标轨道 <span class="math inline">\(i\)</span> 自身的另一自旋），交换项只对与移动电子同自旋的旁观者出现。</p>
+</blockquote>
+<p><em>证明.</em> 单粒子项给 <span class="math inline">\(h_{ij}\)</span>。两体项中能净剩一次跳的只有「与一个旁观自旋轨道配成密度」的项：旁观者 <span class="math inline">\(k\)</span> 的库仑 <span class="math inline">\((ij|kk)\)</span> 对每个旁观自旋轨道各出现一次；交换 <span class="math inline">\(-(ik|kj)\)</span> 要求 <span class="math inline">\(k\)</span> 的自旋等于跳跃自旋（否则该自旋轨道上没有可交换的电子）。<span class="math inline">\(d\in D\)</span> 双占，两个自旋轨道各给一次库仑（合 <span class="math inline">\(2(ij|dd)\)</span>），交换只出现一次（同自旋那一支）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="meas-4-2"><strong>测量 4.2（闭式对精确矩阵元）</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">体系</th>
+<th style="text-align: right;">对数</th>
+<th style="text-align: right;"><span class="math inline">\(\lvert t_{\rm cl}\rvert/\lvert t_{\rm ex}\rvert\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">N<span class="math inline">\(_2\)</span> <span class="math inline">\(R=3.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.000000\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">N<span class="math inline">\(_2\)</span> <span class="math inline">\(R=2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.000000\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">N<span class="math inline">\(_2\)</span> <span class="math inline">\(R=1.1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.000000\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">C<span class="math inline">\(_2\)</span> <span class="math inline">\(R=1.25\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.000000\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O</td>
+<td style="text-align: right;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.000000\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">BN <span class="math inline">\(R=3.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.000000\)</span></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p id="cor-4-3"><strong>推论 4.3（自旋依赖）.</strong> <span class="math inline">\(t^{(\sigma)}\)</span> 依赖旁观者自旋（<span class="math inline">\(\sigma_k=\sigma\)</span> 的交换项），故同一对 <span class="math inline">\(i,j\)</span> 的两条通道 <span class="math inline">\(t^{(\uparrow)}\)</span>、<span class="math inline">\(t^{(\downarrow)}\)</span> 一般不同；差只在被跳过的那一支。</p>
+</blockquote>
+<hr />
+<h2 id="二阶算符与收敛判据">§5 二阶算符与收敛判据</h2>
+<blockquote>
+<p id="thm-5-1"><strong>定理 5.1（二阶算符，Hubbard 二聚体标定）.</strong> 记录外的单跳被消去后 <span class="math display">\[\delta H_{ij}=J_{ij}\,(P_{ij}-\mathbf 1),\qquad J_{ij}=\sum_{\rm 方向}\frac{t_{ij}^2}{\Delta_{ij}},\]</span> 单态降 <span class="math inline">\(2J\)</span>、三重态不动；与 Hubbard 二聚体的 <span class="math inline">\(E_{\rm s}-E_{\rm t}=4t^2/U\)</span> 一致。</p>
+</blockquote>
+<p><em>证明.</em> Schur 补的第二阶项是 <span class="math inline">\(\sum_{r&#39;}H_{rr&#39;}H_{r&#39;r}/(E-\bar E_{r&#39;})\)</span>：记录外的单跳把一对自旋 <span class="math inline">\(\tfrac12\)</span> 扫到同一轨道，等价于一个中间态，其权重 <span class="math inline">\(t_{ij}/\Delta_{ij}\)</span>；两个通道（<span class="math inline">\(\uparrow\)</span>、<span class="math inline">\(\downarrow\)</span>）以相反符号进入同一中间态，故二体算符是秩一的，作用在 <span class="math inline">\(S=0\)</span> 上给 <span class="math inline">\(-2J\)</span>、在 <span class="math inline">\(S=1\)</span> 上给 <span class="math inline">\(0\)</span>——即 <span class="math inline">\(\delta H=J(P-\mathbf 1)\)</span>。与 Hubbard 二聚体（<span class="math inline">\(U\)</span> 大、<span class="math inline">\(t\)</span> 小）的 <span class="math inline">\(E_{\rm s}-E_{\rm t}=4t^2/U\)</span> 逐项一致。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>自旋通道</strong>（§5.3）：两个自旋通道映射到同一中间行列式，符号相反，<span class="math inline">\(v=(t_\downarrow,-t_\uparrow)\)</span>；二阶是秩一投影；每条方向的分裂 <span class="math inline">\(E_s-E_t=-2t_\downarrow t_\uparrow/\Delta\)</span>。自旋依赖只在 <span class="math inline">\(\delta^2\)</span> 阶出现，测量上 <span class="math inline">\(\delta/|t|\le4.5\%\)</span>。</p>
+<blockquote>
+<p id="meas-5-2"><strong>测量 5.2（收敛参数与残差）</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">体系</th>
+<th style="text-align: right;"><span class="math inline">\(\rho\)</span></th>
+<th style="text-align: right;">三阶残差（mHa）</th>
+<th style="text-align: right;">二阶误差（mHa）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">N<span class="math inline">\(_2\)</span> <span class="math inline">\(R=3.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.295\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0009\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0001\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">N<span class="math inline">\(_2\)</span> <span class="math inline">\(R=2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.780\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.001\)</span>–<span class="math inline">\(0.21\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.21\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">N<span class="math inline">\(_2\)</span> <span class="math inline">\(R=1.1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.847\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.74\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(24.5\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：<span class="math inline">\(\rho&lt;0.3\)</span> ⟹ 三阶残差 <span class="math inline">\(&lt;0.001\)</span> mHa；<span class="math inline">\(\rho\approx0.78\)</span>–<span class="math inline">\(0.85\)</span> ⟹ <span class="math inline">\(0.001\)</span>–<span class="math inline">\(0.74\)</span> mHa。<span class="math inline">\(\rho\)</span> 内含间隙与两跳耦合，不用另取 <span class="math inline">\(\max\)</span>。</p>
+<blockquote>
+<p id="meas-5-3"><strong>测量 5.3（三档误差分工）</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">档</th>
+<th style="text-align: left;">定它的量</th>
+<th style="text-align: right;"><span class="math inline">\(R=3.0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(R=2.0\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">二阶</td>
+<td style="text-align: left;"><span class="math inline">\(\rho\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0001\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.21\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">单跳空间完整性</td>
+<td style="text-align: left;">union <span class="math inline">\(-\)</span> FCI</td>
+<td style="text-align: right;"><span class="math inline">\(0.27\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(30.6\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">单记录</td>
+<td style="text-align: left;">两者叠加</td>
+<td style="text-align: right;"><span class="math inline">\(1.4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(90.9\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（单位 mHa。）</p>
+<hr />
+<h2 id="块预解式多重态和">§6 块预解式：多重态和</h2>
+<blockquote>
+<p id="thm-6-1"><strong>定理 6.1（块预解式）.</strong> 中间记录 <span class="math inline">\(r&#39;\)</span> 的块由定理 2.1 精确给出，故 <span class="math display">\[G_{r&#39;}(E)=\sum_{S}\frac{P_S}{E-E_S},\]</span> 项数 <span class="math inline">\(\le s_{r&#39;}/2+1\)</span>（多重态数），不是 <span class="math inline">\(\binom{s_{r&#39;}}{s_{r&#39;}/2}\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 由定理 2.1，块 <span class="math inline">\(H_{r&#39;}=C_{r&#39;}\mathbf 1+\sum J_{ij}P_{ij}\)</span> 只含常数量与交换算符，故与总自旋 <span class="math inline">\(\mathbf S^2\)</span> 对易；其谱按多重态 <span class="math inline">\(S\)</span> 分组，每个 <span class="math inline">\(S\)</span> 的投影 <span class="math inline">\(P_S\)</span> 的秩为 <span class="math inline">\(2S+1\)</span>，特征值 <span class="math inline">\(E_S\)</span> 只依赖 <span class="math inline">\(S\)</span>。<span class="math inline">\(s_{r&#39;}\)</span> 个自旋-$ frac12$ 的耦合给出 <span class="math inline">\(S=0,1,\dots,s_{r&#39;}/2\)</span> 共 <span class="math inline">\(s_{r&#39;}/2+1\)</span> 个多重态。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验</strong>：迹与精确逆相对差 <span class="math inline">\(7\times10^{-13}\)</span>、<span class="math inline">\(9\times10^{-12}\)</span>（<code>src/record_count.py</code> 的块迹检）。</p>
+<p><strong>读法</strong>：这是把「块求逆」从 <span class="math inline">\(O(\binom{s}{s/2}^3)\)</span> 降到 <span class="math inline">\(O(s)\)</span> 项的解析形式；代价是先要对每个记录做一次多重态分解。</p>
+<hr />
+<h2 id="地板增长律">§7 地板增长律</h2>
+<blockquote>
+<p id="thm-7-1"><strong>定理 7.1（纤维下界与指数率）.</strong> 若状态把 <span class="math inline">\(1-\varepsilon\)</span> 权重放在单占数 <span class="math inline">\(s\)</span> 的记录上， <span class="math display">\[k_{\rm det}(\varepsilon)\ \ge\ \Bigl(1-\frac{\varepsilon}{w_r}\Bigr)^2\binom{s}{s/2},\qquad c\ \ge\ \frac{s}{L}\ln2 .\]</span></p>
+</blockquote>
+<p><em>证明.</em> 设该记录承载权重 <span class="math inline">\(w_r\)</span> 中比例为 <span class="math inline">\(\lambda\)</span> 的部分；要承载 <span class="math inline">\(1-\varepsilon\)</span> 的总权重，必须有 <span class="math inline">\(\lambda w_r\ge1-\varepsilon\)</span>，故 <span class="math inline">\(\lambda\ge(1-\varepsilon/w_r)\)</span>——下界中的平方来自 <span class="math inline">\(\lambda^2\)</span>（<span class="math inline">\(k_{\rm det}\)</span> 数的是行列式个数，权重按 <span class="math inline">\(|c|^2\)</span> 计）。该记录内有 <span class="math inline">\(\binom{s}{s/2}\)</span> 个 <span class="math inline">\(S_z=0\)</span> 行列式，故 <span class="math inline">\(k_{\rm det}\ge\lambda^2\binom{s}{s/2}\)</span>。指数率：若状态把 <span class="math inline">\(1-\varepsilon\)</span> 放在单占数 <span class="math inline">\(s\)</span> 的记录上，则 <span class="math inline">\(\ln k_{\rm det}\ge(s/L)\ln2\cdot L\)</span> 的每轨道份额是 <span class="math inline">\(\ln2\cdot s/L\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：地板的下界由<strong>纤维</strong>给出（<span class="math inline">\(s\)</span> 大则爆炸），记录数那一半无界——地板完整分解 <span class="math inline">\(\ln k_{\rm det}=\ln k_{\rm rec}+\ln N_{\rm fib}\)</span> 的第一项<strong>开放</strong>（背靠 Zc067 定理 2.1：它只给计数结构，不给记录数的界）。</p>
+<hr />
+<h2 id="记账">§8 记账</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">记录分解、定理 2.1</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">§1、§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">Schur 消元、定理 3.2</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">Zb046 定理 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(t\)</span> 闭式</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">§4，<span class="math inline">\(52\)</span> 对核验</td>
+</tr>
+<tr>
+<td style="text-align: left;">二阶算符、<span class="math inline">\(\rho\)</span></td>
+<td style="text-align: left;"><strong>导出＋测量</strong></td>
+<td style="text-align: left;">§5；Hubbard 二聚体标定</td>
+</tr>
+<tr>
+<td style="text-align: left;">块预解式</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">§6，迹核验</td>
+</tr>
+<tr>
+<td style="text-align: left;">增长律</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">§7</td>
+</tr>
+<tr>
+<td style="text-align: left;">舞台基、几何</td>
+<td style="text-align: left;"><strong>I／初值·边界</strong></td>
+<td style="text-align: left;">Zc067 定则 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">FCI 值</td>
+<td style="text-align: left;"><strong>外部判据</strong></td>
+<td style="text-align: left;">pyscf</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§9 边界</h2>
+<ol type="1">
+<li><strong>记录数无界</strong>（背靠 Zc067 定理 2.1）：增长律只给纤维那一半；<span class="math inline">\(\ln k_{\rm det}=\ln k_{\rm rec}+\ln N_{\rm fib}\)</span> 的第一项开放。</li>
+<li><strong>二阶只到二阶</strong>：三阶残差用 <span class="math inline">\(\rho\)</span> 判；<span class="math inline">\(\rho\approx0.85\)</span> 时残差 <span class="math inline">\(0.74\)</span> mHa，不能当化学精度。</li>
+<li><strong><span class="math inline">\(\delta/|t|\le4.5\%\)</span> 是测量</strong>：自旋通道的符号与大小只在六体系上核过。</li>
+<li><strong>块预解式的多重态和</strong>只对单个记录块精确；跨记录的耦合仍要逐阶展开。</li>
+<li><strong>单记录误差跨三个量级</strong>：<span class="math inline">\(1.49\)</span>–<span class="math inline">\(2221\)</span> mHa 说明记录描述在平衡区不成立；<span class="math inline">\(\rho\)</span> 判据与之同向但未定量挂钩。</li>
+</ol>
+<hr />
+<h2 id="自检">§10 自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">条目</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">记录内精确形式</td>
+<td style="text-align: left;">导出（残差 <span class="math inline">\(2.8\times10^{-14}\)</span>）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.1</td>
+<td style="text-align: left;"><span class="math inline">\(t\)</span> 闭式</td>
+<td style="text-align: left;">导出（<span class="math inline">\(52\)</span> 对 <span class="math inline">\(1.000000\)</span>）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 6.1</td>
+<td style="text-align: left;">块预解式</td>
+<td style="text-align: left;">导出（迹差 <span class="math inline">\(7\times10^{-13}\)</span>）</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">测量 5.2</td>
+<td style="text-align: left;"><span class="math inline">\(\rho\)</span> 与残差</td>
+<td style="text-align: left;">测量</td>
+<td style="text-align: left;"><code>src/schur_orders.py</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="复跑">§11 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/Downloads/Zero261114</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="va">PYTHONPATH</span><span class="op">=</span>/tmp/pyscf-lib <span class="ex">python3</span> src/record_theorem.py     <span class="co"># 定理 2.1 核验</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="va">PYTHONPATH</span><span class="op">=</span>/tmp/pyscf-lib <span class="ex">python3</span> src/superexchange_test.py <span class="co"># t 闭式（7 体系）</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="va">PYTHONPATH</span><span class="op">=</span>/tmp/pyscf-lib <span class="ex">python3</span> src/schur_orders.py       <span class="co"># 逐阶展开、rho</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="va">PYTHONPATH</span><span class="op">=</span>/tmp/pyscf-lib <span class="ex">python3</span> src/spin_channel.py       <span class="co"># 自旋通道</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="va">PYTHONPATH</span><span class="op">=</span>/tmp/pyscf-lib <span class="ex">python3</span> src/record_count.py       <span class="co"># 块预解式核验</span></span></code></pre></div>
+<ul>
+<li>数据：<code>data/record_theorem.json</code>、<code>data/superexchange.json</code>、<code>data/schur_orders.json</code>、<code>data/spin_channel.json</code></li>
+<li>对照：Zc067（地板结构、记录数）、Zc072（成本账与截断）</li>
+</ul>
+<p><strong>一句话</strong>：记录内是精确的铁磁交换模型（残差 <span class="math inline">\(10^{-14}\)</span>），记录外是反铁磁超交换（<span class="math inline">\(2t^2/\Delta\)</span>）；<span class="math inline">\(t\)</span> 有精确闭式、二阶算符由 Hubbard 二聚体标定、收敛参数 <span class="math inline">\(\rho\)</span> 把判据变成可算阈值；块预解式是多重态和。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc069,
+  title  = {记录上的自旋模型与超交换：精确块、有效跳跃与收敛判据},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc069},
+  url    = {https://sdoygb.github.io/Zero/Zc069/}
+}</pre></div><div class="nav"><a href="../Zc067/">← Zc067</a><a href="../Zc072/">Zc072 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

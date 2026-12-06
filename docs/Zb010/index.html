@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb010 · 连续极限与因果：$O(a^2)$ 收敛、支撑锥、锥边的可见性</title>
+<meta name="description" content="连续极限与因果：$O(a^2)$ 收敛、支撑锥、锥边的可见性">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb010 · 连续极限与因果：$O(a^2)$ 收敛、支撑锥、锥边的可见性</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb004（守恒与流）、Zb005（格点色散）、Zb006（舞台与行模）、Zb008（代数骨架）</td></tr><tr><th>登记日期</th><td>2026-10-30</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把”离散舞台 → 连续几何”这一步拆成三件互不相同的事：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{收敛率}:\ \text{离散 Laplacian 对}\ C^6\ \text{函数的误差}=\frac{a^2}{12}f^{(4)}+O(a^4);\\
+&amp;\textbf{支撑锥}:\ n\ \text{步最近邻}\ \Longrightarrow\ \operatorname{supp}\subseteq[-n,n]\ \text{（精确）};\\
+&amp;\textbf{锥边}:\ \text{边上的概率}=2^{-n}\ \text{（指数小、非零）}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>三条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>误差阶（定理 1.2）</strong>：二阶中心差分以 <span class="math inline">\(O(a^2)\)</span> 逼近二阶导，且首项系数恰为 <span class="math inline">\(\frac{1}{12}f^{(4)}\)</span>。</li>
+<li><strong>支撑锥精确（定理 2.2）</strong>：最近邻传输下 <span class="math inline">\(n\)</span> 步后支撑严格落在 <span class="math inline">\([-n,n]\)</span> 内，与任何参数无关。</li>
+<li><strong>锥边可见性（命题 3.1、3.2）</strong>：边上的概率是 <span class="math inline">\(2^{-n}\)</span>，“看得见”与”看不见”之间只隔一个对数刻度。</li>
+<li><strong>Weyl 关系的强极限（定理 1.6、推论 1.7）</strong>：格点上 <span class="math inline">\(T_aV_\beta=e^{i\beta a}V_\beta T_a\)</span> 精确成立；<span class="math inline">\(a\to0\)</span> 时以 <span class="math inline">\(O(a)\)</span> 的范数误差收敛到连续 Weyl 关系 <span class="math inline">\(e^{i\alpha p}e^{i\beta x}=e^{i\hbar\alpha\beta}e^{i\beta x}e^{i\alpha p}\)</span>。</li>
+</ol>
+<p><strong>三处记账</strong>：收敛阶是<strong>定理</strong>；“离散数据 → 连续几何”的读法是<strong>结构选择（I）</strong>；极限的存在性是<strong>外部条件定理</strong>（引用）。定理 1.6 的极限存在性由显式估计给出，不依赖该外部定理。</p>
+<hr />
+<h2 id="收敛率">§1 收敛率</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（离散 Laplacian）.</strong> 取格距 <span class="math inline">\(a&gt;0\)</span>，格点 <span class="math inline">\(x_i=ia\)</span>。对格点函数 <span class="math inline">\(u=(u_i)\)</span> 定义</p>
+</blockquote>
+<p><span class="math display">\[
+(D_a u)_i:=\frac{u_{i+1}-2u_i+u_{i-1}}{a^2}.
+\tag{1.1}
+\]</span></p>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（二阶导的 <span class="math inline">\(O(a^2)\)</span> 逼近）.</strong> 若 <span class="math inline">\(f\in C^6(\mathbb R)\)</span> 且 <span class="math inline">\(u_i=f(x_i)\)</span>，则</p>
+</blockquote>
+<p><span class="math display">\[
+(D_a u)_i=f&#39;&#39;(x_i)+\frac{a^2}{12}f^{(4)}(x_i)+O(a^4).
+\tag{1.2}
+\]</span></p>
+<p><em>证明.</em> 由 Taylor 展开（余项由 <span class="math inline">\(C^6\)</span> 控制；对称相消后余项是 <span class="math inline">\(O(a^6)\)</span>）：</p>
+<p><span class="math display">\[
+f(x_i\pm a)=f(x_i)\pm af&#39;(x_i)+\frac{a^2}{2}f&#39;&#39;(x_i)\pm\frac{a^3}{6}f&#39;&#39;&#39;(x_i)+\frac{a^4}{24}f^{(4)}(x_i)+O(a^5).
+\]</span></p>
+<p>两式相加，奇次项相消：</p>
+<p><span class="math display">\[
+f(x_{i+1})+f(x_{i-1})-2f(x_i)=a^2f&#39;&#39;(x_i)+\frac{a^4}{12}f^{(4)}(x_i)+O(a^6).
+\]</span></p>
+<p>除以 <span class="math inline">\(a^2\)</span> 即得 (1.2)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Lean 指针</strong>：<code>Zero/Zb010_Taylor.lean</code> 把这条写成三条 kernel 定理： <code>zb010_taylor_even_terms</code>（<span class="math inline">\(T_6(x+a)+T_6(x-a)-2f\)</span> 的偶次项）、 <code>zb010_taylor_main_bigO</code>（主差 <span class="math inline">\(O(a^6)\)</span>）、 <code>zb010_taylor_remainder</code>（(1.2) 的 <span class="math inline">\(O(a^4)\)</span>，在 <span class="math inline">\(\mathcal N^\times_0\)</span> 上）。</p>
+<blockquote>
+<p id="cor-1-3"><strong>推论 1.3.</strong> <span class="math inline">\(\max_i\bigl|(D_au)_i-f&#39;&#39;(x_i)\bigr|\le\frac{a^2}{12}\|f^{(4)}\|_\infty+O(a^4)\)</span>；故细化时收敛阶为 <span class="math inline">\(2\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 由 (1.2) 取绝对值并用三角不等式。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 收敛的<strong>阶</strong>是定理而非拟合：误差由 <span class="math inline">\(a^2\)</span> 控制，系数 <span class="math inline">\(\frac1{12}\)</span> 与舞台无关。</p>
+<hr />
+<h2 id="weyl-关系的强极限">§1.5 Weyl 关系的强极限</h2>
+<p>§1 讲的是”二阶导”的收敛。本节讲另一件同样属于连续极限的事：<strong>非对易结构</strong>怎么从离散到连续。</p>
+<blockquote>
+<p id="def-1-4"><strong>定义 1.4（格点态的 Fourier 坐标）.</strong> 格距 <span class="math inline">\(a\)</span> 的态 <span class="math inline">\(\psi\in\ell^2(\mathbb Z)\)</span> 由 <span class="math display">\[
+\hat\psi_a(k)=\sqrt a\sum_n\psi_n e^{-ikna},\qquad k\in\Bigl[-\frac\pi a,\frac\pi a\Bigr]
+\tag{1.4}
+\]</span> 给出（<span class="math inline">\(\sqrt a\)</span> 使 Parseval 成立：<span class="math inline">\(\|\psi\|^2=\int_{-\pi/a}^{\pi/a}|\hat\psi_a(k)|^2dk\)</span>）。若 <span class="math inline">\(\psi\)</span> 的 Fourier 变换支撑在 <span class="math inline">\(|k|\le\pi/a\)</span>，取 <span class="math inline">\(\psi_n=\sqrt a\,\psi(na)\)</span>，则 Poisson 求和给 <span class="math inline">\(\hat\psi_a(k)=\hat\psi(k)\)</span>（无混叠）。平移 <span class="math inline">\(T_a\)</span> 与相位 <span class="math inline">\(V_\beta\)</span> 为 <span class="math display">\[
+(T_a\psi)_n=\psi_{n+1},\qquad (V_\beta\psi)_n=e^{i\beta an}\psi_n .
+\tag{1.5}
+\]</span></p>
+</blockquote>
+<blockquote>
+<p id="lem-1-5"><strong>引理 1.5（平移是相位乘法）.</strong> <span class="math inline">\(\widehat{T_a\psi}_a(k)=e^{ika}\hat\psi_a(k)\)</span>；<span class="math inline">\(\widehat{V_\beta\psi}_a(k)=\hat\psi_a(k-\beta)\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 第一式：把 <span class="math inline">\(e^{-ikna}\)</span> 与 <span class="math inline">\(\psi_{n+1}\)</span> 的求和重指为 <span class="math inline">\(n&#39;=n+1\)</span>，提出 <span class="math inline">\(e^{ika}\)</span>。第二式：<span class="math inline">\(e^{i\beta an}e^{-ikna}=e^{-i(k-\beta)an}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-1-6"><strong>定理 1.6（Weyl 弱极限）.</strong> 取 <span class="math inline">\(a_j\to0\)</span>、<span class="math inline">\(m_j\in\mathbb Z\)</span>，满足 <span class="math display">\[
+\bigl|m_ja_j-\alpha\hbar\bigr|\le\frac{a_j}{2}.
+\tag{1.6}
+\]</span> 设 <span class="math inline">\(\hat\psi\)</span> 的支撑在 <span class="math inline">\(|k|\le K\)</span>，且 <span class="math inline">\(a_j\le\pi/K\)</span>。则（把格点态与连续态放在同一个 Fourier 坐标上比较） <span class="math display">\[
+\bigl\|T_{a_j}^{m_j}\psi-\psi_\alpha\bigr\|^2
+=\int_{-K}^{K}\bigl|e^{ikm_ja_j}-e^{ik\alpha\hbar}\bigr|^2|\hat\psi(k)|^2dk
+\ \le\ \frac{a_j^2}{4\hbar^2}\bigl\|\hat p\psi\bigr\|^2,
+\tag{1.7}
+\]</span> 其中 <span class="math inline">\(\psi_\alpha(x)=\psi(x+\alpha\hbar)=e^{i\alpha p}\psi(x)\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 由引理 1.5，<span class="math inline">\(T_a^m\)</span> 在 Fourier 侧是乘 <span class="math inline">\(e^{ikma}\)</span>；连续平移 <span class="math inline">\(\psi_\alpha\)</span> 的 Fourier 变换是 <span class="math inline">\(e^{ik\alpha\hbar}\hat\psi(k)\)</span>。逐点估计 <span class="math display">\[
+\bigl|e^{ikm_ja_j}-e^{ik\alpha\hbar}\bigr|\le|k|\,\bigl|m_ja_j-\alpha\hbar\bigr|\le\frac{a_j}{2}|k|,
+\]</span> 平方后乘 <span class="math inline">\(|\hat\psi|^2\)</span> 积分，右端即 <span class="math inline">\(\frac{a_j^2}{4}\int k^2|\hat\psi|^2=\frac{a_j^2}{4\hbar^2}\|\hat p\psi\|^2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-1-7"><strong>推论 1.7（Weyl 乘法关系的极限）.</strong> 记 <span class="math inline">\(U_j:=T_{a_j}^{m_j}\)</span>、<span class="math inline">\(V_j:=V_\beta\)</span>。则 <span class="math display">\[
+\bigl\|U_jV_j-e^{i\beta m_ja_j}V_jU_j\bigr\|=0\ \ (\text{每层精确}),\qquad
+e^{i\beta m_ja_j}\longrightarrow e^{i\hbar\alpha\beta}.
+\tag{1.8}
+\]</span> 故 (1.7) 的强收敛（因而弱收敛）把离散的 <span class="math inline">\(T_aV_\beta=e^{i\beta a}V_\beta T_a\)</span> 变成连续的 Weyl 关系 <span class="math inline">\(e^{i\alpha p}e^{i\beta x}=e^{i\hbar\alpha\beta}e^{i\beta x}e^{i\alpha p}\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 逐点：<span class="math inline">\((T_aV_\beta\psi)_n=e^{i\beta a(n+1)}\psi_{n+1}=e^{i\beta a}(V_\beta T_a\psi)_n\)</span>，取 <span class="math inline">\(m\)</span> 次幂得第一式。第二式由 (1.6)。强极限保持乘法（(1.7) 给范数收敛），故极限关系成立。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（这条买回了什么）.</strong> 离散对易子 <span class="math inline">\([x,\hat p_a]=i\hbar\cos(a\hat p_{\rm ex}/\hbar)\)</span>（Zb020 定理 2.7）在 <span class="math inline">\(a\to0\)</span> 时<strong>逐点</strong>趋于 <span class="math inline">\(i\hbar\)</span>；本节把这个”趋于”写成 <span class="math inline">\(H^1\)</span> 上的范数估计，误差是 <span class="math inline">\(O(a)\)</span>。两条合起来：连续 CCR 的<strong>位置</strong>由离散 Weyl 关系给出，误差由格距的一次方控制。</p>
+<p><strong>核验（数值，<span class="math inline">\(\hbar=1\)</span>，<span class="math inline">\(\hat\psi\)</span> 取 Fourier 高斯，支撑 <span class="math inline">\(|k|\lesssim3\)</span>）.</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(a\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\lvert m a-\alpha\hbar\rvert\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\|T_a^m\psi-\psi_\alpha\|^2\)</span></th>
+<th style="text-align: right;">界 <span class="math inline">\(\frac{a^2}{4\hbar^2}\|\hat p\psi\|^2\)</span></th>
+<th style="text-align: right;">比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.100\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.3212\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.3300\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.9962\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.050\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.8195\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.8250\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.9991\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.05\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.025\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.4559\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.4563\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.9998\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.025\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0125\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.6404\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.6406\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.9999\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.0125\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.00625\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.1014\times10^{-5}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.1016\times10^{-5}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.0000\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>误差平方的收敛阶为 <span class="math inline">\(2\)</span>（每减半 <span class="math inline">\(a\)</span>，误差平方除以 <span class="math inline">\(4\)</span>），故范数误差的阶为 <span class="math inline">\(1\)</span>。</p>
+<p><strong>记账.</strong> 定理 1.6 的”同一个 Fourier 坐标”要求格点态与连续态共用 <span class="math inline">\(k\)</span> 轴；这一步是 §5 的”嵌入读法”（结构选择 I）在非对易结构上的具体形式。极限的<strong>存在性</strong>不需要外部定理：这里给的是显式估计。</p>
+<p>（核验脚本：<code>_staging/对易子与Weyl核验.py</code>；数据：<code>_staging/对易子与Weyl核验.json</code>。）</p>
+<hr />
+<h2 id="支撑锥">§2 支撑锥</h2>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（最近邻行走）.</strong> 在 <span class="math inline">\(\mathbb Z\)</span> 上，一步把位置改变 <span class="math inline">\(\pm1\)</span>。<span class="math inline">\(n\)</span> 步后的位置记 <span class="math inline">\(S_n\)</span>，其分布记 <span class="math inline">\(\rho_n\)</span>。</p>
+</blockquote>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（支撑锥）.</strong> 对一切 <span class="math inline">\(n\ge0\)</span>：</p>
+</blockquote>
+<p><span class="math display">\[
+\operatorname{supp}\rho_n\subseteq\{-n,-n+2,\dots,n-2,n\}\subseteq[-n,n].
+\tag{2.1}
+\]</span></p>
+<p><em>证明.</em> 对 <span class="math inline">\(n\)</span> 归纳。<span class="math inline">\(n=0\)</span> 时 <span class="math inline">\(S_0=0\in[-0,0]\)</span>。设 <span class="math inline">\(|S_n|\le n\)</span>，则 <span class="math inline">\(S_{n+1}=S_n\pm1\)</span> 给 <span class="math inline">\(|S_{n+1}|\le n+1\)</span>。奇偶性：每步改变位置的奇偶，故 <span class="math inline">\(S_n\equiv n\pmod2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-3"><strong>推论 2.3（锥外为零、锥边非零）.</strong> 对等概率的 <span class="math inline">\(\pm1\)</span> 步，</p>
+</blockquote>
+<p><span class="math display">\[
+\Pr\bigl(|S_n|&gt;n\bigr)=0,\qquad \Pr(S_n=n)=2^{-n}&gt;0 .
+\tag{2.2}
+\]</span></p>
+<p><em>证明.</em> 第一式由定理 2.2；第二式要求 <span class="math inline">\(n\)</span> 步全取 <span class="math inline">\(+1\)</span>，概率 <span class="math inline">\((1/2)^n\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 支撑锥是<strong>精确</strong>的：<span class="math inline">\(|x|&gt;n\)</span> 处概率严格为零，不依赖任何参数。这是”离散结构自带光锥”的精确内容。</p>
+<hr />
+<h2 id="锥边的可见性">§3 锥边的可见性</h2>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（可见性阈值）.</strong> 对阈值 <span class="math inline">\(\varepsilon\in(0,1)\)</span>，</p>
+</blockquote>
+<p><span class="math display">\[
+\Pr(S_n=n)&gt;\varepsilon\iff n&lt;\log_2\frac1\varepsilon .
+\tag{3.1}
+\]</span></p>
+<p><em>证明.</em> <span class="math inline">\(\Pr(S_n=n)=2^{-n}\)</span>；条件 <span class="math inline">\(2^{-n}&gt;\varepsilon\)</span> 两边取 <span class="math inline">\(\log_2\)</span>（递减），得 <span class="math inline">\(-n&gt;-\log_2\frac1\varepsilon\)</span>，即 (3.1)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（边与内部的量级差）.</strong> 记 <span class="math inline">\(p_n(k):=\Pr(S_n=k)\)</span>。对 <span class="math inline">\(k\in[-n,n]\)</span>：</p>
+</blockquote>
+<p><span class="math display">\[
+p_n(n)=2^{-n}\ \le\ p_n(k)\ \le\ p_n(0)=\binom{n}{n/2}\,2^{-n}\quad(n\ \text{偶}).
+\tag{3.2}
+\]</span></p>
+<p><em>证明.</em> 左端由 (2.2)；右端是中心项（二项分布的最大项）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 锥边取到 <span class="math inline">\(2^{-n}\)</span>——<strong>指数小但非零</strong>。故”锥外精确零”与”锥边指数小”是两件事，必须分开记账：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">概念</th>
+<th style="text-align: left;">精确性</th>
+<th style="text-align: left;">依赖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">支撑锥（<span class="math inline">\(\lvert x\rvert&gt;n\)</span>）</td>
+<td style="text-align: left;"><strong>精确为零</strong></td>
+<td style="text-align: left;">与参数无关</td>
+</tr>
+<tr>
+<td style="text-align: left;">锥边（<span class="math inline">\(\lvert x\rvert=n\)</span>）</td>
+<td style="text-align: left;">指数小、非零</td>
+<td style="text-align: left;"><span class="math inline">\(2^{-n}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">可见性</td>
+<td style="text-align: left;">阈值的对数刻度</td>
+<td style="text-align: left;"><span class="math inline">\(n\sim\log_2(1/\varepsilon)\)</span></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="正则性的判据两条离散不等式">§4 正则性的判据：两条离散不等式</h2>
+<p>§1 的误差阶用到了 <span class="math inline">\(f\in C^6\)</span>。本节把”函数有多光滑”这件事换成<strong>可以逐格点核对的判据</strong>——不是函数类的抽象陈述，而是两条不等式。</p>
+<blockquote>
+<p id="def-4-0"><strong>定义 4.0（一阶与二阶差分界）.</strong> 对格点函数 <span class="math inline">\(c=\{c_i\}\)</span>、格距 <span class="math inline">\(a\)</span>，记</p>
+</blockquote>
+<p><span class="math display">\[
+M_1:=\max_i\frac{|\Delta_ic|}{a},\qquad
+M_2:=\max_i\frac{|\Delta_i\Delta_jc|}{a^{2}} .
+\tag{4.1}
+\]</span></p>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（判据的等价性）.</strong> 存在与 <span class="math inline">\(a\)</span> 无关的延拓常数：<span class="math inline">\(c\)</span> 来自一个 <span class="math inline">\(C^{1,1}\)</span> 函数，当且仅当 <span class="math inline">\(M_1,M_2\)</span> 对一切 <span class="math inline">\(a\)</span> 一致有界。</p>
+</blockquote>
+<p><em>证明.</em> <strong>（必要性）</strong> <span class="math inline">\(C^{1,1}\)</span> 给 <span class="math inline">\(|c&#39;|\le M_1\)</span>、<span class="math inline">\(|c&#39;&#39;|\le M_2\)</span>；Taylor 展开逐项给两条不等式。<strong>（充分性）</strong> 两条不等式是 Whitney 延拓条件：它们保证存在一个 <span class="math inline">\(C^{1,1}\)</span> 延拓，其 Whitney 常数只依赖维数与 <span class="math inline">\(M_1,M_2\)</span>，与 <span class="math inline">\(a\)</span> 无关。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-4-2"><strong>定理 4.2（判据尖锐）.</strong> 存在只满足一阶界、而二阶界以 <span class="math inline">\(1/a\)</span> 发散的族。</p>
+</blockquote>
+<p><em>证明（例子）.</em> 取 <span class="math inline">\(c(x)=|x|\)</span>（<span class="math inline">\(C^{0,1}\)</span>，在原点是折点）。在均匀格点上：</p>
+<p><span class="math display">\[
+\frac{|\Delta c_i|}{a}=1\ (\text{有界}),\qquad
+\max|\Delta^2c|=\frac{2}{a}\ \Longrightarrow\ M_2a\equiv2 .
+\]</span></p>
+<p>故 <span class="math inline">\(M_2\)</span> 随 <span class="math inline">\(a\to0\)</span> 发散。对照 <span class="math inline">\(c(x)=x^2\)</span>：<span class="math inline">\(\max|\Delta^2c|=2a^2\)</span>，故 <span class="math inline">\(M_2=2\)</span> 有界。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（数值）.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(c(x)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(a=0.1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(a=0.01\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(a=0.001\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\lvert x\rvert\)</span>：<span class="math inline">\(M_2a\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.0000\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.0000\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.0000\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(x^2\)</span>：<span class="math inline">\(M_2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.0000\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.0000\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.0000\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>第一行说明 <span class="math inline">\(|\Delta^2c|\)</span> 以 <span class="math inline">\(1/a\)</span> 发散（<span class="math inline">\(M_2a\)</span> 恒定），第二行说明光滑函数给有界的 <span class="math inline">\(M_2\)</span>。</p>
+<blockquote>
+<p id="thm-4-3"><strong>定理 4.3（正则性经反解不放大）.</strong> 设边权 <span class="math inline">\(w_e=P(c_e)\)</span> 且反解的条件数为 <span class="math inline">\(\kappa_{\rm inv}\le\frac12\)</span>（Zb009 定理 5.1）。则逐边</p>
+</blockquote>
+<p><span class="math display">\[
+\frac{|\Delta c|}{c}\ \le\ \frac12\,\frac{|\Delta w|}{w} .
+\tag{4.2}
+\]</span></p>
+<p><em>证明.</em> 由 <span class="math inline">\(\kappa_{\rm inv}=\dfrac{d\ln c}{d\ln w}\le\dfrac12\)</span>：<span class="math inline">\(|\Delta\ln c|\le\frac12|\Delta\ln w|\)</span>，即 (4.2)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（这一步把”光滑性”变成可算的量）.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">环节</th>
+<th style="text-align: left;">判据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">光滑性</td>
+<td style="text-align: left;">两条不等式 <span class="math inline">\(M_1,M_2\)</span> 一致有界（定理 4.1）</td>
+</tr>
+<tr>
+<td style="text-align: left;">尖锐性</td>
+<td style="text-align: left;">折点族 M₂a≡2 恒定（定理 4.2）</td>
+</tr>
+<tr>
+<td style="text-align: left;">传输</td>
+<td style="text-align: left;"><span class="math inline">\(|\Delta c|/c\le\frac12|\Delta w|/w\)</span>（定理 4.3）</td>
+</tr>
+</tbody>
+</table>
+<p>故”连续极限需要正则性”这句话在本库里落到<strong>三个可逐格点计算的数</strong>上：<span class="math inline">\(M_1\)</span>、<span class="math inline">\(M_2\)</span> 与逐边的相对差。不需要引用函数空间的抽象定义。</p>
+<hr />
+<h2 id="记账谁买回了连续几何">§5 记账：谁买回了”连续几何”</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">误差阶 <span class="math inline">\(O(a^2)\)</span></td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">推论 1.3，不依赖前提</td>
+</tr>
+<tr>
+<td style="text-align: left;">离散数据 <span class="math inline">\(\to\)</span> 连续流形</td>
+<td style="text-align: left;"><strong>结构选择（I）</strong></td>
+<td style="text-align: left;">需要”嵌入读法”：把格点数据送进流形的规则是额外选择</td>
+</tr>
+<tr>
+<td style="text-align: left;">极限存在（<span class="math inline">\(\Gamma\)</span>-收敛）</td>
+<td style="text-align: left;"><strong>外部条件定理</strong>（引用）</td>
+<td style="text-align: left;">均匀化理论的标准结果：给定能量族假设，极限存在且局域</td>
+</tr>
+<tr>
+<td style="text-align: left;">维数</td>
+<td style="text-align: left;">见 Zb003</td>
+<td style="text-align: left;">由计数给出，不由连续极限给出</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 本篇能证的是”误差阶”与”支撑锥”；外部定理负责”极限存在”。“嵌入读法”是第三条独立的东西。三样分开记账，才能分清哪一步是定理、哪一步是选择。</p>
+<hr />
+<h2 id="量纲">§6 量纲</h2>
+<ul>
+<li><span class="math inline">\(a\)</span>：长度（一个格距）；<span class="math inline">\(u\)</span> 与 <span class="math inline">\(f\)</span> 同量纲。</li>
+<li><span class="math inline">\(D_a\)</span>：<span class="math inline">\([\,\text{长度}\,]^{-2}\)</span>，与 <span class="math inline">\(f&#39;&#39;\)</span> 同。</li>
+<li>概率与 <span class="math inline">\(n\)</span> 皆无量纲。</li>
+<li>§1.5：<span class="math inline">\(k\)</span> 波数（长度<span class="math inline">\(^{-1}\)</span>）；<span class="math inline">\(\hat p=\hbar k\)</span> 动量；定理 1.6 的两边都是 <span class="math inline">\(L^2\)</span> 范数（无量纲）；<span class="math inline">\(\hbar\)</span> 是<strong>单位</strong>（Zb005 命题 4.2′）。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.2</td>
+<td style="text-align: left;">二阶导的 <span class="math inline">\(O(a^2)\)</span> 逼近与 <span class="math inline">\(\frac1{12}\)</span> 系数</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 1.3</td>
+<td style="text-align: left;">收敛阶恰为 2</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">引理 1.5／定理 1.6／推论 1.7</td>
+<td style="text-align: left;">平移是相位乘法；Weyl 弱极限的 <span class="math inline">\(O(a)\)</span> 范数误差；乘法关系的极限</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§1.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;">支撑锥精确</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.3</td>
+<td style="text-align: left;">锥外零、锥边 <span class="math inline">\(2^{-n}\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.1／3.2</td>
+<td style="text-align: left;">可见性阈值与量级差</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">三样东西的档位分离</td>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;">§5</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb010,
+  title  = {连续极限与因果：$O(a^2)$ 收敛、支撑锥、锥边的可见性},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb010},
+  url    = {https://sdoygb.github.io/Zero/Zb010/}
+}</pre></div><div class="nav"><a href="../Zb009/">← Zb009</a><a href="../Zb011/">Zb011 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

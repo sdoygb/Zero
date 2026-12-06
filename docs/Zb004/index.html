@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb004 · 守恒与流：离散连续性方程、整数流与交换输运</title>
+<meta name="description" content="守恒与流：离散连续性方程、整数流与交换输运">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb004 · 守恒与流：离散连续性方程、整数流与交换输运</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（构造篇）</td></tr><tr><th>前置</th><td>Zb001（零和、场＝零和超平面）、Zb002（力的正交分解）、Zb003（词与闭合、维数字典）</td></tr><tr><th>登记日期</th><td>2026-10-30</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把「守恒」写成一条<strong>精确的整数恒等式</strong>，并把「流」立成边上的对象：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{连续性}\quad x(\tau)-x(0)=Bf,\qquad f\in\mathbb Z^{E};\\
+&amp;\textbf{守恒}\quad Q=\mathbf 1^{\mathsf T}x\ \text{对一切历史不变};\\
+&amp;\textbf{守恒泛函}:\ c^{\mathsf T}x\ \text{守恒}\iff c\in\operatorname{span}\{\mathbf 1\};\\
+&amp;\textbf{状态函数}:\ E\ \text{守恒}\iff E\equiv\text{常数}\ (\text{连通可达集上});\\
+&amp;\textbf{交换输运}\quad J_{ij}=K_{ij}(\varphi_i-\varphi_j)\ \text{是同一守恒律的流}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>五条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>连续性方程（定理 2.2）</strong>：净荷变化恰等于关联矩阵作用在边净流上；由此 <span class="math inline">\(Q\)</span> 守恒，且流是整数。</li>
+<li><strong>整数可达（定理 3.1）</strong>：零和的整数分布之间，存在<strong>整数</strong>流把它们连起来。证明用生成树显式构造。</li>
+<li><strong>守恒泛函唯一（定理 4.2）</strong>：线性守恒量只有 <span class="math inline">\(Q\)</span> 的倍数一个方向。</li>
+<li><strong>守恒的状态函数只有常数（定理 5.1）</strong>：连通可达集上，“沿一切历史守恒”<span class="math inline">\(\iff\)</span>“恒为常数”。故非平凡守恒的状态函数不在候选集里——“没有能量这个守恒量”是连通性加全移动可用的直接后果。</li>
+<li><strong>交换输运（命题 7.2、7.3）</strong>：由势差驱动的流自动守恒，且是交换能量的梯度流。</li>
+</ol>
+<p><strong>范围</strong>：本篇的流是<strong>边上的量</strong>（取 <span class="math inline">\(E\)</span> 指标）；把边流读成逐点密度需要边—顶点的配对，本篇不设该配对，故全部守恒结论都在<strong>总量</strong>层面。</p>
+<hr />
+<h2 id="记号">§1 记号</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">符号</th>
+<th style="text-align: left;">含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(V\)</span></td>
+<td style="text-align: left;">通道集，<span class="math inline">\(|V|=n\)</span>；<span class="math inline">\(\Gamma=(V,E)\)</span> 连通</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(x\in\mathbb Z^{V}\)</span></td>
+<td style="text-align: left;">荷分布</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(Q(x):=\sum_{v}x_v\)</span></td>
+<td style="text-align: left;">总荷</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(B\)</span></td>
+<td style="text-align: left;">定向关联矩阵（<span class="math inline">\(n\times|E|\)</span>）：边 <span class="math inline">\(e\)</span> 定向 <span class="math inline">\(u\to v\)</span> 时 <span class="math inline">\(B_{ue}=-1\)</span>、<span class="math inline">\(B_{ve}=+1\)</span>，其余为 <span class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(f\in\mathbb Z^{E}\)</span></td>
+<td style="text-align: left;">边净流（沿定向为正）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(T_{u\to v}\)</span></td>
+<td style="text-align: left;">补偿移动：<span class="math inline">\(x\mapsto x+e_v-e_u\)</span></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（移动）.</strong> 一次移动把一单位荷从 <span class="math inline">\(u\)</span> 搬到 <span class="math inline">\(v\)</span>，即 <span class="math inline">\(x\mapsto x+e_v-e_u\)</span>；<span class="math inline">\(\tau\)</span> 记步指标。</p>
+</blockquote>
+<hr />
+<h2 id="连续性方程">§2 连续性方程</h2>
+<blockquote>
+<p id="lem-2-1"><strong>引理 2.1（单步＝一列）.</strong> 对边 <span class="math inline">\(e\)</span>（定向 <span class="math inline">\(u\to v\)</span>），一次补偿移动满足</p>
+</blockquote>
+<p><span class="math display">\[
+x&#39;=x+B\mathbf e_e ,
+\tag{2.1}
+\]</span></p>
+<p>其中 <span class="math inline">\(\mathbf e_e\)</span> 是第 <span class="math inline">\(e\)</span> 个标准基向量。</p>
+<p><em>证明.</em> <span class="math inline">\(B\)</span> 的第 <span class="math inline">\(e\)</span> 列恰是 <span class="math inline">\(-e_u+e_v\)</span>，故 <span class="math inline">\(x+B\mathbf e_e=x+e_v-e_u=x&#39;\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（离散连续性方程）.</strong> 对任意历史（<span class="math inline">\(x(0),\dots,x(\tau)\)</span>），存在 <span class="math inline">\(f\in\mathbb Z^{E}\)</span> 使</p>
+</blockquote>
+<p><span class="math display">\[
+x(\tau)-x(0)=Bf,\qquad
+Q\bigl(x(\tau)\bigr)=Q\bigl(x(0)\bigr).
+\tag{2.2}
+\]</span></p>
+<p><em>证明.</em> 由引理 2.1，第 <span class="math inline">\(k\)</span> 步沿定向走给 <span class="math inline">\(x(k)-x(k-1)=+B\mathbf e_{e_k}\)</span>，逆定向走给 <span class="math inline">\(-B\mathbf e_{e_k}\)</span>。令</p>
+<p><span class="math display">\[
+f:=\sum_{k=1}^{\tau}\sigma_k\,\mathbf e_{e_k}\in\mathbb Z^{E},\qquad
+\sigma_k=\begin{cases}+1&amp;\text{第 }k\text{ 步沿定向}\\-1&amp;\text{第 }k\text{ 步逆定向}\end{cases}
+\]</span></p>
+<p>（即边 <span class="math inline">\(e\)</span> 上的<strong>净</strong>搬运次数，带符号），累加得 (2.2) 第一式。第二式：<span class="math inline">\(B\)</span> 的每一列和为 <span class="math inline">\(-1+1=0\)</span>，故 <span class="math inline">\(\mathbf 1^{\mathsf T}B=0\)</span>，于是 <span class="math inline">\(\mathbf 1^{\mathsf T}(x(\tau)-x(0))=\mathbf 1^{\mathsf T}Bf=0\)</span>。整数性由 <span class="math inline">\(f\)</span> 是搬运次数的差给出。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 守恒在这里<strong>不需要</strong>作用量、Lagrange 量或 Noether 定理：它由”一次移动＝沿一条边搬一单位荷”这一条<strong>移动律</strong>直接给出。<span class="math inline">\(\mathbf 1^{\mathsf T}B=0\)</span> 是全部内容。</p>
+<hr />
+<h2 id="整数流的可达性">§3 整数流的可达性</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（整数可达）.</strong> 设 <span class="math inline">\(\Gamma\)</span> 连通，<span class="math inline">\(v\in\mathbb Z^{V}\)</span> 且 <span class="math inline">\(Q(v)=0\)</span>。则存在 <span class="math inline">\(f\in\mathbb Z^{E}\)</span> 使 <span class="math inline">\(Bf=v\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 取生成树 <span class="math inline">\(T\subseteq E\)</span>（<span class="math inline">\(|T|=n-1\)</span>）。删去一个顶点 <span class="math inline">\(r\)</span> 所在的行，得 <span class="math inline">\((n-1)\times|E|\)</span> 的矩阵 <span class="math inline">\(B&#39;\)</span>，并把 <span class="math inline">\(v\)</span> 对应地删去第 <span class="math inline">\(r\)</span> 个分量得 <span class="math inline">\(v&#39;\)</span>。在 <span class="math inline">\(T\)</span> 的边上，<span class="math inline">\(B&#39;\)</span> 限制为方阵 <span class="math inline">\(M=B&#39;|_{T}\)</span>。</p>
+<p>按”叶到根”的顺序给 <span class="math inline">\(T\)</span> 的顶点编号，则 <span class="math inline">\(M\)</span> 是上三角矩阵、对角元为 <span class="math inline">\(\pm1\)</span>（每行恰有一条通向父节点的边）；故 <span class="math inline">\(\det M=\pm1\)</span>，<span class="math inline">\(M\)</span> 在整数上可逆，<span class="math inline">\(M^{-1}\)</span> 为整数矩阵。令</p>
+<p><span class="math display">\[
+f|_{T}=M^{-1}v&#39;,\qquad f|_{E\setminus T}=0 .
+\]</span></p>
+<p>则 <span class="math inline">\(B&#39;f=v&#39;\)</span>。剩下的第 <span class="math inline">\(r\)</span> 行自动成立：<span class="math inline">\(B\)</span> 每列零和 ⟹ <span class="math inline">\(Q(Bf)=0=Q(v)\)</span>，而前 <span class="math inline">\(n-1\)</span> 行已等于 <span class="math inline">\(v&#39;\)</span>，故第 <span class="math inline">\(r\)</span> 行也必须等于 <span class="math inline">\(v_r\)</span>。于是 <span class="math inline">\(Bf=v\)</span> 且 <span class="math inline">\(f\in\mathbb Z^{E}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（解的结构）.</strong> 把 <span class="math inline">\(B&#39;\)</span> 按生成树 <span class="math inline">\(T\)</span> 与弦集 <span class="math inline">\(C:=E\setminus T\)</span> 分块：<span class="math inline">\(B&#39;=(M,\,N)\)</span>。则 <span class="math inline">\(B&#39;f=v&#39;\)</span> 的解<strong>恰是</strong></p>
+</blockquote>
+<p><span class="math display">\[
+f=f_{\rm tree}+\delta f,\qquad \bigl(f_{\rm tree}|_T,\ f_{\rm tree}|_C\bigr)=(M^{-1}v&#39;,\ 0),\qquad \delta f\in\ker B&#39; .
+\]</span></p>
+<p>即<strong>树支撑的特解唯一</strong>，齐次部分任取环流。</p>
+<p><em>证明.</em> <span class="math inline">\(B&#39;f=M\,f|_T+N\,f|_C\)</span>。<span class="math inline">\(M\)</span> 可逆（定理 3.1），故给定弦边分量后树边分量被唯一确定：<span class="math inline">\(f|_T=M^{-1}(v&#39;-N\,f|_C)\)</span>。取 <span class="math inline">\(f|_C=0\)</span> 得特解 <span class="math inline">\(f_{\rm tree}\)</span>；任意两解之差满足 <span class="math inline">\(B&#39;\delta f=0\)</span>，即 <span class="math inline">\(\delta f\in\ker B&#39;\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>推论（树边分量不是固定的）.</strong> 由上式，<span class="math inline">\(f|_T=M^{-1}(v&#39;-N\,f|_C)\)</span> <strong>随弦边分量变</strong>；只有弦边分量取零时才有 <span class="math inline">\(f|_T=M^{-1}v&#39;\)</span>。故”树边固定”只在<strong>特解</strong>上成立，不是通解的性质。</p>
+<p><strong>读法.</strong> 定理 3.1 是”整数性”的完整内容：零和的整数分布之间<strong>总能用整数流连接</strong>。这条在后面的量子化（计数型谱）与禁闭（整数荷）两处都要用。</p>
+<hr />
+<h2 id="守恒的线性泛函">§4 守恒的线性泛函</h2>
+<blockquote>
+<p id="thm-4-2"><strong>定理 4.2（守恒泛函一维）.</strong> 设 <span class="math inline">\(c\in\mathbb R^{V}\)</span>。则 <span class="math inline">\(c^{\mathsf T}x\)</span> 对一切历史不变，当且仅当 <span class="math inline">\(c\in\operatorname{span}\{\mathbf 1\}\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> （<span class="math inline">\(\Leftarrow\)</span>）<span class="math inline">\(c=\lambda\mathbf 1\)</span> 时 <span class="math inline">\(c^{\mathsf T}(x(\tau)-x(0))=\lambda\mathbf 1^{\mathsf T}Bf=0\)</span>。 （<span class="math inline">\(\Rightarrow\)</span>）要求 <span class="math inline">\(c^{\mathsf T}Bf=0\)</span> 对一切 <span class="math inline">\(f\in\mathbb Z^{E}\)</span>，即 <span class="math inline">\(B^{\mathsf T}c=0\)</span>。<span class="math inline">\(B\)</span> 的第 <span class="math inline">\(e\)</span> 列（定向 <span class="math inline">\(u\to v\)</span>）给方程 <span class="math inline">\(-c_u+c_v=0\)</span>，即相邻顶点的 <span class="math inline">\(c\)</span> 相等；<span class="math inline">\(\Gamma\)</span> 连通使 <span class="math inline">\(c\)</span> 在所有顶点上取同值，即 <span class="math inline">\(c\in\operatorname{span}\{\mathbf 1\}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 线性守恒量<strong>只有一个方向</strong>：总量。任何别的线性组合都随历史改变。这条把”守恒”的账一次算清——后面凡出现”某量守恒”，它必须是 <span class="math inline">\(Q\)</span> 的倍数（或非线性的、另行证明的量）。</p>
+<hr />
+<h2 id="状态函数什么时候守恒一条充要条件">§5 状态函数什么时候守恒：一条充要条件</h2>
+<p>§4 问的是”哪些<strong>线性泛函</strong>守恒”。本节问一个更一般的问题：<strong>任意状态函数</strong>什么时候守恒？</p>
+<blockquote>
+<p id="def-5-0"><strong>定义 5.0（可达集与历史）.</strong> 固定总荷 <span class="math inline">\(Q\)</span> 后，记 <span class="math inline">\(\mathcal R\subseteq H_Q\)</span> 为在允许的移动（§1 的补偿移动）下<strong>可达</strong>的状态集。称 <span class="math inline">\(\mathcal R\)</span> <strong>连通</strong>，若任意两个状态之间有历史把它们连接起来。</p>
+</blockquote>
+<blockquote>
+<p id="thm-5-1"><strong>定理 5.1（守恒的状态函数是常数）.</strong> 设 <span class="math inline">\(\mathcal R\)</span> 连通、<span class="math inline">\(E:\mathcal R\to\mathbb R\)</span> 是任意<strong>状态函数</strong>。则</p>
+</blockquote>
+<p><span class="math display">\[
+E\bigl(x(\tau)\bigr)=E\bigl(x(0)\bigr)\ \text{对一切历史}
+\iff
+E\equiv\text{常数}\ \text{在}\ \mathcal R\ \text{上}.
+\tag{5.1}
+\]</span></p>
+<p><em>证明.</em> <span class="math inline">\((\Leftarrow)\)</span> 常数当然守恒。<span class="math inline">\((\Rightarrow)\)</span> 设 <span class="math inline">\(E\)</span> 沿一切历史守恒；因 <span class="math inline">\(\mathcal R\)</span> 连通，任取 <span class="math inline">\(x,y\in\mathcal R\)</span> 存在历史把 <span class="math inline">\(x\)</span> 连到 <span class="math inline">\(y\)</span>，沿该历史 <span class="math inline">\(E\)</span> 守恒给 <span class="math inline">\(E(x)=E(y)\)</span>。<span class="math inline">\(x,y\)</span> 任意，故 <span class="math inline">\(E\)</span> 为常数。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（这条怎么读”能量守恒”）.</strong> 标准物理里”能量守恒”是一条<strong>非平凡</strong>陈述：<span class="math inline">\(E\)</span> 是状态函数、沿历史守恒、且<strong>不是常数</strong>（它区分不同的态）。定理 5.1 说：在”一切允许的移动都被实例化”的动力学下，<strong>非平凡且守恒的状态函数从一开始就不在候选集里</strong>——守恒的那一支里只剩常数。</p>
+<p>故”本库没有能量这个守恒量”不是”还没找到”，而是<strong>连通性 + 全移动可用</strong>的直接后果。</p>
+<blockquote>
+<p id="prop-5-2"><strong>命题 5.2（与守恒泛函的关系）.</strong> 定理 4.2（线性泛函只有 <span class="math inline">\(\operatorname{span}\{\mathbf 1\}\)</span>）是定理 5.1 在<strong>线性</strong>情形下的特例。</p>
+</blockquote>
+<p><em>证明.</em> 线性泛函 <span class="math inline">\(c^{\mathsf T}x\)</span> 是状态函数；若它守恒，由定理 5.1 它在 <span class="math inline">\(\mathcal R\)</span> 上是常数，即 <span class="math inline">\(c\in\operatorname{span}\{\mathbf 1\}\)</span>（在 <span class="math inline">\(H_Q\)</span> 上取常数）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（为什么这条是”正面”的）.</strong> 它把两件事分开：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">问法</th>
+<th style="text-align: left;">答法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">哪些量守恒？</td>
+<td style="text-align: left;">只有常数（定理 5.1）</td>
+</tr>
+<tr>
+<td style="text-align: left;">守恒这个性质有多强？</td>
+<td style="text-align: left;"><strong>很强</strong>：一般状态函数要么不守恒、要么是常数</td>
+</tr>
+</tbody>
+</table>
+<p>这与 Zb049 的 Lyapunov 判据<strong>不矛盾</strong>：那里的 <span class="math inline">\(\Phi\)</span> 是<strong>沿轨道下降</strong>的（不守恒），这里说的是<strong>守恒</strong>的（不下降）。两者是相反方向的两类函数。</p>
+<hr />
+<h2 id="边空间的正交分解源是梯度守恒是环流">§6 边空间的正交分解：源是梯度，守恒是环流</h2>
+<p>§4 说守恒泛函只有一维。本节从<strong>另一头</strong>看同一件事：边空间本身分成两块，而这两块各对应一种物理解读。</p>
+<blockquote>
+<p id="def-6-0"><strong>定义 6.0（关联矩阵）.</strong> 对定向的边 <span class="math inline">\(e=(i\to j)\)</span>，令 <span class="math inline">\(B_{i,e}=+1\)</span>、<span class="math inline">\(B_{j,e}=-1\)</span>，其余为 <span class="math inline">\(0\)</span>。</p>
+</blockquote>
+<p><strong>与 §1 的符号差一处，必须点明.</strong> §1 的记号表取 <span class="math inline">\(B_{ue}=-1\)</span>、<span class="math inline">\(B_{ve}=+1\)</span>（<strong>出</strong>流为正），本节取 <span class="math inline">\(B_{i,e}=+1\)</span>、<span class="math inline">\(B_{j,e}=-1\)</span>（<strong>入</strong>流为正）。两者相差一个整体符号：<span class="math inline">\(B^{\S6}=-B^{\S1}\)</span>。由于 <span class="math inline">\(\ker B\)</span> 与 <span class="math inline">\(\operatorname{im}B^{\mathsf T}\)</span> 在 <span class="math inline">\(B\mapsto-B\)</span> 下<strong>不变</strong>，本节的两条结论不受影响；但<strong>引用具体矩阵元时要说明用的是哪一版</strong>。下文 §6 用的是本节这一版。</p>
+<p>则 <span class="math inline">\((\operatorname{div}f)_i=(Bf)_i\)</span>。</p>
+<blockquote>
+<p id="thm-6-1"><strong>定理 6.1（边空间的正交分解）.</strong> 设 <span class="math inline">\(\Gamma\)</span> 连通、<span class="math inline">\(|V|=n\)</span>、<span class="math inline">\(|E|=m_E\)</span>（边<strong>数</strong>用 <span class="math inline">\(m_E\)</span>，与边<strong>集</strong> <span class="math inline">\(E\)</span> 区分）。则</p>
+</blockquote>
+<p><span class="math display">\[
+\mathbb R^{E}=\operatorname{im}B^{\mathsf T}\ \oplus\ \ker B,
+\tag{6.1}
+\]</span></p>
+<p>两块互相正交，维数分别是 <span class="math inline">\(n-1\)</span> 与 <span class="math inline">\(m_E-n+1\)</span>。</p>
+<p><em>证明.</em> <strong>(i) 正交</strong>：对 <span class="math inline">\(u\in\operatorname{im}B^{\mathsf T}\)</span>（即 <span class="math inline">\(u=B^{\mathsf T}\varphi\)</span>）与 <span class="math inline">\(f\in\ker B\)</span>，</p>
+<p><span class="math display">\[
+\langle u,f\rangle=\varphi^{\mathsf T}Bf=0 .
+\]</span></p>
+<p><strong>(ii) 维数</strong>：<span class="math inline">\(\operatorname{rank}B=n-1\)</span>（连通图，定理 4.2 的证明已用），故 <span class="math inline">\(\dim\operatorname{im}B^{\mathsf T}=n-1\)</span>、<span class="math inline">\(\dim\ker B=E-(n-1)=E-n+1\)</span>。两者维数之和为 <span class="math inline">\(E\)</span>，加上正交性即得直和。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验.</strong> <span class="math inline">\(n=5\)</span>、<span class="math inline">\(m_E=7\)</span> 的连通图（含一个环）：<span class="math inline">\(\operatorname{rank}B=4\)</span>，<span class="math inline">\(\dim\operatorname{im}B^{\mathsf T}=4\)</span>、<span class="math inline">\(\dim\ker B=3\)</span>，<span class="math inline">\(4+3=7\)</span>；两块的内积最大绝对值 <span class="math inline">\(9.9\times10^{-17}\)</span>；任意边向量的重构误差 <span class="math inline">\(7.8\times10^{-16}\)</span>。</p>
+<p><strong>读法（两块各是什么）.</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">块</th>
+<th style="text-align: left;">数学描述</th>
+<th style="text-align: left;">物理读法</th>
+<th style="text-align: left;">出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{im}B^{\mathsf T}\)</span></td>
+<td style="text-align: left;">某个势的差分：<span class="math inline">\(u_e=\varphi_i-\varphi_j\)</span></td>
+<td style="text-align: left;"><strong>梯度型</strong>——由势产生，故可作”源”的载体</td>
+<td style="text-align: left;">§6 定理 6.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\ker B\)</span></td>
+<td style="text-align: left;">每点入出相等</td>
+<td style="text-align: left;"><strong>环流型</strong>——无源无汇，故是守恒流</td>
+<td style="text-align: left;">命题 3.2</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[\boxed{\;\text{梯度型}=\text{源};\qquad\text{环流型}=\text{守恒};\qquad\text{两者正交且张满边空间}.\;}\]</span></p>
+<p><strong>这条分解管住什么.</strong> 它说明”源”与”守恒流”在本库里不是两种猜想，而是边空间的两个正交子空间：</p>
+<ul>
+<li>任何边上的流唯一分解为 <span class="math inline">\(f=f_{\rm grad}+f_{\rm circ}\)</span>；</li>
+<li>只有 <span class="math inline">\(f_{\rm circ}\)</span> 部分能承载”守恒”（<span class="math inline">\(\operatorname{div}=0\)</span>）；</li>
+<li>只有 <span class="math inline">\(f_{\rm grad}\)</span> 部分能写成势的差分（Zb012 的泊松方程正是往这一块投影）。</li>
+</ul>
+<p>故 Zb017 对源的判定（“必须是带方向的守恒流”）在本库里有一个<strong>几何读法</strong>：它落在 <span class="math inline">\(\ker B\)</span> 之外的、与梯度块正交的那一半。</p>
+<hr />
+<h2 id="交换输运流从势来">§7 交换输运：流从势来</h2>
+<blockquote>
+<p id="def-7-1"><strong>定义 7.1（交换导纳与流）.</strong> 给对称、非负、零对角的导纳矩阵 <span class="math inline">\(K=(K_{ij})\)</span> 与势 <span class="math inline">\(\varphi\in\mathbb R^{V}\)</span>，定义边流</p>
+</blockquote>
+<p><span class="math display">\[
+J_{ij}:=K_{ij}\,(\varphi_i-\varphi_j),\qquad J_{ji}=-J_{ij},
+\tag{7.1}
+\]</span></p>
+<p>以及逐点的净流出 <span class="math inline">\((\operatorname{div}J)_i:=\sum_j J_{ij}\)</span>。</p>
+<blockquote>
+<p id="prop-7-2"><strong>命题 7.2（交换流守恒）.</strong> 对任意 <span class="math inline">\(\varphi\)</span>：<span class="math inline">\(\displaystyle\sum_i(\operatorname{div}J)_i=0\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\sum_i\sum_j K_{ij}(\varphi_i-\varphi_j)=\sum_{i&lt;j}K_{ij}\bigl[(\varphi_i-\varphi_j)+(\varphi_j-\varphi_i)\bigr]=0\)</span>，其中用到 <span class="math inline">\(K\)</span> 对称。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-7-3"><strong>命题 7.3（交换能量与梯度流）.</strong> 令 <span class="math inline">\(E_{\rm ex}(\varphi):=\tfrac12\sum_{i,j}K_{ij}(\varphi_i-\varphi_j)^2\)</span>，则</p>
+</blockquote>
+<p><span class="math display">\[
+\frac{\partial E_{\rm ex}}{\partial\varphi_i}=2(\operatorname{div}J)_i .
+\tag{7.2}
+\]</span></p>
+<p><em>证明.</em> 对 <span class="math inline">\(\varphi_i\)</span> 求导：<span class="math inline">\(\partial_i E_{\rm ex}=\tfrac12\sum_j K_{ij}\cdot2(\varphi_i-\varphi_j)\cdot1+\tfrac12\sum_j K_{ji}\cdot2(\varphi_j-\varphi_i)\cdot(-1)\)</span>。由 <span class="math inline">\(K\)</span> 对称，两项相同，各为 <span class="math inline">\(\sum_j K_{ij}(\varphi_i-\varphi_j)=(\operatorname{div}J)_i\)</span>，合计 <span class="math inline">\(2(\operatorname{div}J)_i\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 式 (7.2) 说明：<strong>流是势的梯度</strong>，势差的驱动与守恒是同一条式子的两面。这也解释了 Zb002 里”只剩正交分量驱场”为什么能与守恒并存——守恒约束的是总量方向，梯度流走的是零和方向。</p>
+<hr />
+<h2 id="范围">§8 范围</h2>
+<p>本篇的流取 <span class="math inline">\(E\)</span> 指标（每条边一个数）。把边流读成<strong>逐点密度</strong>（即标准连续性方程 <span class="math inline">\(\partial_t\rho+\nabla\!\cdot j=0\)</span> 的离散版）需要边—顶点之间的一个配对；本库的配对由舞台与度量给出，属后续内容。故本篇的守恒结论都在<strong>总量</strong>层面，逐点形式的推导留给引入该配对的篇。</p>
+<hr />
+<h2 id="量纲">§9 量纲</h2>
+<ul>
+<li><span class="math inline">\(x\)</span>、<span class="math inline">\(Q\)</span>：荷（计数）；<span class="math inline">\(f\)</span>：搬运次数（无量纲整数）。</li>
+<li><span class="math inline">\(K\)</span>：无量纲（导纳比）；<span class="math inline">\(\varphi\)</span> 与 <span class="math inline">\(J\)</span> 同量纲（<span class="math inline">\(J=K\cdot\Delta\varphi\)</span>）。</li>
+<li>本篇不引入任何有量纲常数。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">引理 2.1</td>
+<td style="text-align: left;">单步＝关联矩阵的一列</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;">连续性方程＋<span class="math inline">\(Q\)</span> 守恒＋整数流</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.1</td>
+<td style="text-align: left;">整数可达（生成树构造）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.2</td>
+<td style="text-align: left;">解的结构（<strong>树支撑特解唯一</strong>；通解＝特解＋<span class="math inline">\(\ker B&#39;\)</span> 中的环流）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.2</td>
+<td style="text-align: left;">线性守恒泛函一维</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 7.2／7.3</td>
+<td style="text-align: left;">交换流守恒、是梯度流</td>
+<td style="text-align: left;">§7</td>
+</tr>
+<tr>
+<td style="text-align: left;">范围</td>
+<td style="text-align: left;">逐点形式需边—顶点配对</td>
+<td style="text-align: left;">§8</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb004,
+  title  = {守恒与流：离散连续性方程、整数流与交换输运},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb004},
+  url    = {https://sdoygb.github.io/Zero/Zb004/}
+}</pre></div><div class="nav"><a href="../Zb003/">← Zb003</a><a href="../Zb005/">Zb005 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb102 · 黄道—CMB 的 ~90°（精确 88.45°）：容许角与 seed 的传递定理</title>
+<meta name="description" content="黄道—CMB 的 ~90°（精确 88.45°）：容许角与 seed 的传递定理">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb102 · 黄道—CMB 的 ~90°（精确 88.45°）：容许角与 seed 的传递定理</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb007（seed 的初值与守恒）、Zb074（重播种 seed \(=KR_t\)）、Zb097（格点等距群）、Zb016（K4 的特征角）、Zb051（立方舞台的各向异性）、Zb054（均匀即零）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb102_seed_direction.py`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-19</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把”黄道面与 CMB 四极/八极的 ~90°“拆成三件事：事实、容许角、种子传递。<strong>精确值不是 90°，是 88.45°（四极法向，距黄道面 1.55°）</strong>；八极法向给 87.42° 与 79.69°。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{事实}:\quad \text{四极法向与黄极 }88.45^\circ\text{（距黄道面 }1.55^\circ\text{）；八极法向 }87.42^\circ/79.69^\circ;\\
+&amp;\textbf{分类}:\quad \text{离散舞台的容许角}=\{90^\circ,45^\circ,54.7356^\circ,70.5288^\circ,109.4712^\circ\};\\
+&amp;\textbf{定理}:\quad \text{与格点等距群交换的 }K\ \text{把 seed 的偶极传递为记录的偶极（共线，可能反向；或零）};\\
+&amp;\textbf{判定}:\quad \text{seed 传递方向，不选择方向；~90° 是记录（初值）的方向}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>五条正面结果</strong>：</p>
+<ol type="1">
+<li><p><strong>事实（§1）</strong>：四极法向与黄极 (88.45^)（距黄道面 (1.55^)）；八极法向 (87.42^) 与 (79.69^)；CMB 偶极距黄道面约 (11.5^)。精确值不是 (90^)。</p></li>
+<li><p><strong>容许角（§2）</strong>：离散舞台给五类角；观测的 (88.45^) 距”坐标面 vs 坐标面”的 (90^) 为 (1.55^)——<strong>靠近，不精确等于</strong>。</p></li>
+<li><p><strong>传递定理（定理 4.1）</strong>：与格点等距群交换的核 (K) 满足 (d(KR)=,d(R))；全局核给 ()。</p></li>
+<li><p><strong>数值核验（§5）</strong>：(5) 立方舞台上，自指与一跳核保持偶极方向（(0^)），全局核归零，非各向同性的 (x) 核把体对角记录旋转 (6.45^)。</p></li>
+<li><p><strong>畸变量级（§2.1）</strong>：88.45° 的 1.55° 偏离，最小对应 (1.55^) 的剪切；四方拉伸需 ()。剪切下容许角连续，离散角预言只在未剪切立方格成立。</p></li>
+</ol>
+<p><strong>两处记账</strong>：seed 是<strong>初值类</strong>（Zb007 命题 3.5／推论 3.6），不是导出；非各向同性 (K) 是<strong>结构选择（I）</strong>，方向是放进来的，不是导出的。</p>
+<p><strong>本篇解决的是什么</strong>：关闭”seed 选择 88.45°“这个假设——<strong>seed 只传递记录的方向，不选择新轴</strong>。88.45° 是记录（初值）的方向；要把它变成推导，需要记录大尺度形状的定理（开放，背靠 Zb074）或非各向同性核（I）。</p>
+<hr />
+<h2 id="观测事实">§1 观测事实</h2>
+<p>Copi–Huterer–Schwarz–Starkman 2006（WMAP 多极矢量）给出的关系是：</p>
+<p><strong>精确值</strong>（Copi et al. 2006 表 2，点积与北黄极 NEP）：</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">向量</th>
+<th style="text-align: right;">(wNEP)</th>
+<th style="text-align: right;">与 NEP 的角</th>
+<th style="text-align: right;">距黄道面</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">四极法向 (w(2;1,2))</td>
+<td style="text-align: right;">(0.027)</td>
+<td style="text-align: right;">(88.45^)</td>
+<td style="text-align: right;">(1.55^)</td>
+</tr>
+<tr>
+<td style="text-align: left;">八极法向 (w(3;1,3))</td>
+<td style="text-align: right;">(0.045)</td>
+<td style="text-align: right;">(87.42^)</td>
+<td style="text-align: right;">(2.58^)</td>
+</tr>
+<tr>
+<td style="text-align: left;">八极法向 (w(3;1,2))</td>
+<td style="text-align: right;">(0.179)</td>
+<td style="text-align: right;">(79.69^)</td>
+<td style="text-align: right;">(10.31^)</td>
+</tr>
+<tr>
+<td style="text-align: left;">八极法向 (w(3;2,3))</td>
+<td style="text-align: right;">(0.523)</td>
+<td style="text-align: right;">(58.47^)</td>
+<td style="text-align: right;">(31.53^)</td>
+</tr>
+</tbody>
+</table>
+<p>故<strong>精确值不是 (90^)</strong>：四极法向与黄极成 (88.45^)（距黄道面 (1.55^)），八极给 (87.42^) 与 (79.69^)；第四个八极法向不对齐。原文的”perpendicular … within a couple of degrees”与这组数一致。</p>
+<ul>
+<li><strong>四极平面</strong>与<strong>黄道面</strong>的夹角是 (88.45^)（距垂直 (1.55^)）；八极的两个法向给 (87.42<sup>)、(79.69</sup>)；</li>
+<li>四极法向几乎躺在黄道面内（距面 (1.55^)），故四极平面几乎垂直于黄道面；</li>
+<li>黄道面在 120° 天区内把强/弱极值分开，沿零等值线走，偏差”在几度之内”；</li>
+<li>给定四极—八极已对齐，它们与黄道的对齐在原文中记为 “unlikely at &gt;99.9% C.L.”；Planck 时代的前景/天空切割重分析使显著性有争议，本篇按<strong>异常</strong>（datum）处理，不按定论。</li>
+</ul>
+<p><strong>几何澄清（必须写）</strong>：若把”四极八极轴”理解为该平面的法向，则它与黄道面的夹角是 <strong>(1.55^)</strong>（几乎在面内），不是 (90<sup>)；(88.45</sup>) 是<strong>两个平面</strong>之间的夹角。本篇的”~90°“一律指<strong>面—面</strong>，精确值是 (88.45^)。</p>
+<p><strong>偶极方位（对照）</strong>：CMB 偶极顶点 ((l,b)(264<sup>,48</sup>))，北黄极 ((l,b)(96.4<sup>,29.8</sup>))，夹角约 (101.5^)——偶极距黄道面约 (11.5^)。四极法向与偶极垂直、且距黄道面 (1.55^)，与”面—面 88.45°“一致。</p>
+<hr />
+<h2 id="容许角">§2 容许角</h2>
+<p>由 Zb097，舞台的等距群是离散的 (Z^dO(d;Z))；由 Zb016，K4/四面体的特征角是 (70.5288^) 与 (109.4712^)；由 Zb051 §6，立方舞台区分”轴”与”体对角”。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">对象对</th>
+<th style="text-align: right;">夹角</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">立方坐标面 vs 坐标面</td>
+<td style="text-align: right;">(90^)</td>
+</tr>
+<tr>
+<td style="text-align: left;">立方轴 vs 面对角</td>
+<td style="text-align: right;">(45^)</td>
+</tr>
+<tr>
+<td style="text-align: left;">立方轴 vs 体对角</td>
+<td style="text-align: right;">((1/)=54.7356^)</td>
+</tr>
+<tr>
+<td style="text-align: left;">面对角 vs 体对角</td>
+<td style="text-align: right;">(=35.2644^)</td>
+</tr>
+<tr>
+<td style="text-align: left;">四面体（K4）内二面角</td>
+<td style="text-align: right;">(70.5288^)</td>
+</tr>
+<tr>
+<td style="text-align: left;">四面体（K4）外法向</td>
+<td style="text-align: right;">(109.4712^)</td>
+</tr>
+</tbody>
+</table>
+<p>观测的四极法向 (88.45^) 距第一行 (90^) 为 (1.55^)；八极法向 (87.42<sup>)／(79.69</sup>) 距第一行为 (2.58<sup>)／(10.3</sup>)。故它<strong>靠近</strong>第一行，但不精确等于 (90^)。<strong>第一行也不唯一</strong>：K4 的某些镜面组合也能给 (90^)，故角度本身不能反推纤维是立方还是四面体。</p>
+<h3 id="的偏离对应什么畸变">§2.1 1.55° 的偏离对应什么畸变</h3>
+<p>观测的 88.45° 比 90° 少 1.55°。两种最简单的格点畸变给不同的量级：</p>
+<ul>
+<li><strong>剪切</strong>：取基矢 (a=(1,0,0))、(b=(,,0))、(c=(0,0,1))。((100)) 与 ((010)) 平面的夹角是 (90^-)。取 (^) 即得 (88.45^)——<strong>最小畸变是一个 (1.55^) 的剪切</strong>。</li>
+<li><strong>四方拉伸</strong>：取 (a=b=1)、(c=1+)。((101)) 与 ((001)) 的夹角是 ((c))；要到 (88.45^) 需 (c=36.96)，即 ()——<strong>不是小畸变</strong>。</li>
+</ul>
+<p><strong>后果</strong>：剪切下容许角<strong>连续</strong>（() 可任意），故 §2 的离散角预言只在<strong>未剪切的立方格</strong>成立；(1.55^) 的偏离要么是一个 (1.55^) 的剪切（I），要么是测量/前景的散射。它不选中某个离散角。</p>
+<p><strong>16 槽位环的闭合缺陷（检验）</strong>：Zb031 定理 2.4 的残余比是 (r=3-2=a^2)，(a=-1)。把 (r) 解释成 16 槽位环的闭合缺陷，有几种自然映射：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">映射</th>
+<th style="text-align: right;">角</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">(2r)（(r) 作整圈比例）</td>
+<td style="text-align: right;">(61.77^)</td>
+</tr>
+<tr>
+<td style="text-align: left;">(r)</td>
+<td style="text-align: right;">(80.12^)</td>
+</tr>
+<tr>
+<td style="text-align: left;">(r) rad</td>
+<td style="text-align: right;">(9.83^)</td>
+</tr>
+<tr>
+<td style="text-align: left;">(a) rad</td>
+<td style="text-align: right;">(23.73^)</td>
+</tr>
+<tr>
+<td style="text-align: left;">(a^3) rad</td>
+<td style="text-align: right;">(4.07^)</td>
+</tr>
+<tr>
+<td style="text-align: left;">(a^4) rad</td>
+<td style="text-align: right;"><strong>(1.687^)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">(a^5) rad</td>
+<td style="text-align: right;">(0.699^)</td>
+</tr>
+<tr>
+<td style="text-align: left;">(r/(2)) rad（ad hoc）</td>
+<td style="text-align: right;">(1.565^)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定</strong>：自然映射<strong>不给出 (1.5646^)</strong>；最接近的是 (a<sup>4=1.687</sup>)（差 (8.8%)）。(1.5646^) 需要 (r/(2)) 这一除法，而它是”把比例当弧度再除 (2)“的单位换算，不是闭合缺陷角。故 <strong>“残余相位 = 闭合缺陷角”这条机制不成立</strong>；16 槽位给的是一个 (1.687^) 的自然候选（在当前几度散射内），不是 (1.5646^)。</p>
+<p><strong>记账</strong>：剪切是嵌入的结构选择（I）（Zb097）；它不改变 §4 的传递定理（传递只依赖核的各向同性，不依赖格点是否被剪切）。</p>
+<hr />
+<h2 id="seed-是哪一类对象">§3 seed 是哪一类对象</h2>
+<p>库里的 seed 有两个对象：</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">对象</th>
+<th style="text-align: left;">出处</th>
+<th style="text-align: left;">是什么</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">per-vertex seed (w=(w_0,,w_3))</td>
+<td style="text-align: left;">Zb007 定义 3.1</td>
+<td style="text-align: left;">顶点上的正数列；相邻比给三个频率槽</td>
+<td style="text-align: left;"><strong>初值</strong>（命题 3.5／推论 3.6：简并子空间内比值是守恒量）</td>
+</tr>
+<tr>
+<td style="text-align: left;">重播种 seed (_{t+1}=K R_t)</td>
+<td style="text-align: left;">Zb074 定义 2.1</td>
+<td style="text-align: left;">记录 (R_t) 经核 (K) 回写得到的逐顶点向量</td>
+<td style="text-align: left;">(K) 的段是<strong>结构选择（I）</strong>；给定段，核形状是定理</td>
+</tr>
+</tbody>
+</table>
+<p>本篇用第二个。它是<strong>逐顶点向量</strong>；只有舞台被嵌入为格点之后（Zb097：嵌入是 I），它才有三维方向。<strong>方向由两部分决定：记录 (R_t) 的形状，和核 (K) 的各向同性。</strong> §4 说清后者。</p>
+<hr />
+<h2 id="传递定理">§4 传递定理</h2>
+<blockquote>
+<p id="def-4-0"><strong>定义 4.0（偶极）.</strong> 对逐顶点标量 (s) 与格点坐标 (r_v)，</p>
+</blockquote>
+<p><span class="math display">\[
+\mathbf d(s):=\sum_v s(v)\,\bigl(\mathbf r_v-\bar{\mathbf r}\bigr),\qquad
+\bar{\mathbf r}:=\frac1{|V|}\sum_v\mathbf r_v .
+\tag{4.1}
+\]</span></p>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（各向同性核传递偶极方向）.</strong> 设格点 () 的等距群为 (G)（立方 (O_h)，四面体 (T_d)），核 (K) 与 (G) 交换。则存在 (R)，使</p>
+</blockquote>
+<p><span class="math display">\[
+\mathbf d(KR)=\lambda\,\mathbf d(R)\qquad(\forall R).
+\tag{4.2}
+\]</span></p>
+<p>若 (K) 是全局平均 (J)，则 ()。</p>
+<p><em>证明.</em> (d) 是 (s) 到 (G) 的<strong>矢量表示</strong> (V) 的投影（差一个归一化）。(K) 与 (G) 交换，故 (K) 把 (V) 映到 (V) 且与 (G) 作用交换。立方与四面体的矢量表示 (V) 都不可约（(O_h)、(T_d) 的三维矢量表示），由 Schur 引理，(K|_V=,_V)。(J) 的像落在常数函数上，而常数函数的偶极为零，故 ()。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-4-2"><strong>推论 4.2（传递，不选择）.</strong> seed 的偶极与记录的偶极<strong>共线</strong>（可能反向；或零）。与 (G) 交换的 (K) <strong>不能</strong>把记录的方向旋转到另一条格点轴；它只能缩放（或归零）。</p>
+</blockquote>
+<p><em>证明.</em> 由 (4.2)，(d(KR)) 与 (d(R)) 共线。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>边界（开边界）</strong>：有限开边界的一跳核在边界处不严格与 (G) 交换（边界破坏了平移/反射）。§5 的 (5) 数值显示：对测试的记录形状，方向仍保持 (0^)（边界改变幅度，不旋转方向）；定理的严格版本适用于周期/无限格点或体的内部。</p>
+<blockquote>
+<p id="prop-4-3"><strong>命题 4.3（非各向同性核可以旋转）.</strong> 若 (K) 不与 (G) 交换（例如只连 (x) 方向邻点），则 (d(KR)) 一般不与 (d(R)) 共线。§5 给一个 (6.45^) 的例子。</p>
+</blockquote>
+<p><em>证明.</em> 非交换核在 (V) 上不是标量；它可以把 (V) 的不同分量混合。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：<strong>“seed 选择 90°”这条假设被定理 4.1／推论 4.2 关闭</strong>——seed 只传递记录的方向。要”选择”一条新轴，必须让 (K) 非各向同性；而 (K) 的段与权重是 Zb074 的结构选择（I），方向是放进来的，不是导出的。</p>
+<hr />
+<h2 id="数值核验">§5 数值核验</h2>
+<p><strong>设定</strong>：(5) 立方格点（125 顶点），坐标 (r=(i,j,k))。三种记录：</p>
+<ul>
+<li>均匀 (R=1)；</li>
+<li>(x) 梯度 (R=i)；</li>
+<li>体对角 (R=i+j+k)。</li>
+</ul>
+<p>四种核：</p>
+<ul>
+<li>(I)（自指）；</li>
+<li>(A)（一跳邻接，六邻居）；</li>
+<li>(J)（全局平均）；</li>
+<li>(D_x=I+ A_x)（只连 (x) 方向，非各向同性）。</li>
+</ul>
+<p><strong>结果</strong>（与记录偶极的夹角）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">记录</th>
+<th style="text-align: right;">(K=I)</th>
+<th style="text-align: right;">(K=A)</th>
+<th style="text-align: right;">(K=J)</th>
+<th style="text-align: right;">(K=D_x)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">均匀</td>
+<td style="text-align: right;">无方向</td>
+<td style="text-align: right;">无方向</td>
+<td style="text-align: right;">无方向</td>
+<td style="text-align: right;">无方向</td>
+</tr>
+<tr>
+<td style="text-align: left;">(x) 梯度</td>
+<td style="text-align: right;">(0^)</td>
+<td style="text-align: right;">(0^)</td>
+<td style="text-align: right;">归零</td>
+<td style="text-align: right;">(0^)</td>
+</tr>
+<tr>
+<td style="text-align: left;">体对角</td>
+<td style="text-align: right;">(0^)</td>
+<td style="text-align: right;">(0^)</td>
+<td style="text-align: right;">归零</td>
+<td style="text-align: right;">(6.45^)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：自指与一跳（各向同性）保持方向；全局核把方向归零（均匀即零，Zb054）；只有非各向同性的 (D_x) 才旋转方向，且旋转量依赖记录与核——<strong>方向是核放进来的</strong>。</p>
+<p><strong>K4 对照</strong>：K4 的一跳核是完全图（各向同性），把偶极翻转 (180^)（仍共线，()）；全局核归零。K4 的特征角（(70.53<sup>/109.47</sup>)）只在记录本身沿四面体方向时出现，不由核产生。</p>
+<hr />
+<h2 id="判定">§6 判定</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">问题</th>
+<th style="text-align: left;">判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">seed 能选择 88.45° 吗？</td>
+<td style="text-align: left;"><strong>不能</strong>（定理 4.1／推论 4.2）；它只传递记录的方向</td>
+</tr>
+<tr>
+<td style="text-align: left;">88.45° 是谁的方向？</td>
+<td style="text-align: left;">记录（初值）的偶极方向；若记录沿坐标轴，则面—面为 90°（观测 88.45°，偏 1.55°）</td>
+</tr>
+<tr>
+<td style="text-align: left;">要”推出” 88.45° 缺什么？</td>
+<td style="text-align: left;">(a) 记录大尺度形状的定理（为什么记录沿坐标轴）——开放，背靠 Zb074；(b) 或非各向同性核（I），方向是放进去的</td>
+</tr>
+<tr>
+<td style="text-align: left;">1.55° 偏离对应什么？</td>
+<td style="text-align: left;">最小是 (1.55^) 剪切（I）；四方拉伸需 ()；剪切下离散角连续</td>
+</tr>
+<tr>
+<td style="text-align: left;">16 槽位能给出它吗？</td>
+<td style="text-align: left;">自然映射给 (a<sup>4=1.687</sup>)（差 8.8%）；(1.5646^) 需 ad hoc (r/(2))，不是闭合缺陷</td>
+</tr>
+<tr>
+<td style="text-align: left;">可检验什么？</td>
+<td style="text-align: left;">角必须落在 §2 的离散集合；同一 seed 方向应在 CMB 偶极、半球不对称、宇宙偶极中共线；精确角 ~1° 可分辨 88.45° vs 90° vs 109.47°</td>
+</tr>
+</tbody>
+</table>
+<p><strong>边界</strong>：观测的 (88.45^) 距 (90^) 为 (1.55^)，在 Copi et al. 的几度散射内；Planck 时代的前景/切割重分析使显著性有争议。若未来把精度压到 (&lt;0.5^) 且值稳定在 (88.4^)，则立方 (90^) 落在 (3) 外——那时对齐不落在离散集合的 (90^) 上，本篇的分类（而非传递定理）被削弱。</p>
+<hr />
+<h2 id="记账">§7 记账</h2>
+<p><strong>边界汇总.</strong> 本篇的黄道–CMB 角属于 Zb126 所列的「两条读出判据」之一。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">四极＋八极平面 ⊥ 黄道面</td>
+<td style="text-align: left;">观测事实</td>
+<td style="text-align: left;">§1；Copi et al. 2006；显著性有争议</td>
+</tr>
+<tr>
+<td style="text-align: left;">容许角表</td>
+<td style="text-align: left;">导出（几何）</td>
+<td style="text-align: left;">Zb097、Zb016、Zb051</td>
+</tr>
+<tr>
+<td style="text-align: left;">(d(KR)=d(R))</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">§4；Schur 引理</td>
+</tr>
+<tr>
+<td style="text-align: left;">全局核归零</td>
+<td style="text-align: left;">推论</td>
+<td style="text-align: left;">(J) 的像为常数；Zb054</td>
+</tr>
+<tr>
+<td style="text-align: left;">非各向同性核旋转</td>
+<td style="text-align: left;">命题＋数值</td>
+<td style="text-align: left;">§4、§5；(6.45^)</td>
+</tr>
+<tr>
+<td style="text-align: left;">(1.55^) 剪切</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">§2.1；剪切给 (88.45^)，四方需 ()</td>
+</tr>
+<tr>
+<td style="text-align: left;">16 槽位自然候选 (a<sup>4=1.687</sup>)</td>
+<td style="text-align: left;">候选（F）；自然映射</td>
+<td style="text-align: left;">§2.1；与 1.55° 差 8.8%</td>
+</tr>
+<tr>
+<td style="text-align: left;">seed 传递、不选择</td>
+<td style="text-align: left;"><strong>判定</strong></td>
+<td style="text-align: left;">定理 4.1／推论 4.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">88.45° 是记录的方向</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">记录大尺度形状的定理</td>
+<td style="text-align: left;"><strong>开放</strong></td>
+<td style="text-align: left;">背靠 Zb074（seed 的回写核与记录形状）</td>
+</tr>
+<tr>
+<td style="text-align: left;">非各向同性核</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb074 §2：核的段与权重可任意</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="量纲">§8 量纲</h2>
+<ul>
+<li>全部角度、偶极方向、() 都是无量纲量；本篇不引入有量纲常数，不涉及锚。</li>
+<li>格点坐标 (r_v) 以格距为单位；换成物理长度只乘一个公共因子，不改变角度。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">§1</td>
+<td style="text-align: left;">四极 88.45°、八极 87.42°/79.69°；距黄道面 1.55°/2.58°/10.3°</td>
+<td style="text-align: left;">观测事实</td>
+<td style="text-align: left;">Copi et al. 2006 表 2</td>
+</tr>
+<tr>
+<td style="text-align: left;">§2</td>
+<td style="text-align: left;">五类容许角</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb097、Zb016、Zb051</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.1</td>
+<td style="text-align: left;">各向同性核传递偶极方向</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4，Schur 引理</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 4.2</td>
+<td style="text-align: left;">seed 传递、不选择</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">定理 4.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.3</td>
+<td style="text-align: left;">非各向同性核可旋转</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§4、§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§2.1</td>
+<td style="text-align: left;">剪切 (1.55^) 给 (88.45^)；四方需 ()</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">§2.1</td>
+<td style="text-align: left;">16 槽位自然候选 (a<sup>4=1.687</sup>)；(r/(2)) 不是闭合缺陷</td>
+<td style="text-align: left;">候选（F）＋检验</td>
+<td style="text-align: left;">§2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">表格：(0<sup>)／归零／(6.45</sup>)</td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">脚本 <code>zb102_seed_direction.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">88.45° 是记录方向；缺记录形状定理</td>
+<td style="text-align: left;">判定＋开放</td>
+<td style="text-align: left;">背靠 Zb074</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7</td>
+<td style="text-align: left;">档位表</td>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb102,
+  title  = {黄道—CMB 的 ~90°（精确 88.45°）：容许角与 seed 的传递定理},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb102},
+  url    = {https://sdoygb.github.io/Zero/Zb102/}
+}</pre></div><div class="nav"><a href="../Zb101/">← Zb101</a><a href="../Zb103/">Zb103 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

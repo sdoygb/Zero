@@ -1,0 +1,1055 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb047 · 账本熵：多重集的熵、最大值在均匀、以及粗粒化不减</title>
+<meta name="description" content="账本熵：多重集的熵、最大值在均匀、以及粗粒化不减">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb047 · 账本熵：多重集的熵、最大值在均匀、以及粗粒化不减</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb003（层与词层）、Zb043（毁灭—重播种）、Zb018（读出计数）</td></tr><tr><th>登记日期</th><td>2026-10-30</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇文章把”账本”（记录多重集）变成一个<strong>可算的量</strong>，并给出三条定理：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{熵}:\ H(p)=-\sum_ip_i\ln p_i,\qquad p_i=\frac{n_i}{M};\\
+&amp;\textbf{最大}:\ H(p)\le\ln N,\qquad H(p)=\ln N\iff p_i=\tfrac1N\ \forall i;\\
+&amp;\textbf{粗粒化}:\ \text{合并箱}\ \Longrightarrow\ H\ \text{减少，减少量}=H_{\rm cond}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>七条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>非负与规范（命题 1.2）</strong>：<span class="math inline">\(0\le H(p)\le\ln N\)</span>。</li>
+<li><strong>最大值刻画（定理 2.2）</strong>：等号当且仅当分布均匀（用 <span class="math inline">\(\ln\)</span> 的严格凹性）。</li>
+<li><strong>粗粒化的分解（定理 3.2、推论 3.3）</strong>：<span class="math inline">\(H(p)=H(P)+H_{\rm cond}\)</span>，故合并箱使熵<strong>减少</strong>；减少量恰是块内条件熵。</li>
+<li><strong>层内结构（定理 4.1／4.3）</strong>：词取反把每层分成等大的两半（<span class="math inline">\(b_h\)</span> 偶、<span class="math inline">\(a_h=1/b_h\)</span>），这解释了 Zb022 里 <span class="math inline">\(\ln2\)</span> 的来源（<span class="math inline">\(d_h=2\)</span>）；层内分裂 <span class="math inline">\(\Delta K=\ln\frac{1+a}{1-a}\le\ln3\)</span>，且 <span class="math inline">\(L=4\)</span> 的完整谱是 <span class="math inline">\(\{\log\frac{12}5,\log4(\text{二重}),\log12\}\)</span>。</li>
+<li><strong>不广延（命题 5.2）</strong>：<span class="math inline">\(H\le\ln L\)</span>，故 <span class="math inline">\(H/L\to0\)</span>——本库的熵是 <span class="math inline">\(O(\ln L)\)</span>。</li>
+<li><strong><span class="math inline">\(L\)</span> 增长时权重的移动（命题 4.4）</strong>：<span class="math inline">\(\langle h\rangle\propto\sqrt L\)</span>（比例 <span class="math inline">\(0.717\to0.801\)</span> 随 <span class="math inline">\(L=8\to48\)</span>），形状<strong>近似</strong>自相似（<span class="math inline">\(L=16\)</span> 偏 <span class="math inline">\(8\%\)</span>）；固定 <span class="math inline">\(h\)</span> 的 <span class="math inline">\(w_h\)</span> 最终单调趋于 <span class="math inline">\(0\)</span>。</li>
+<li><strong>热力学八项的对账（命题 6.1／6.2）</strong>：熵、箭头、测度、广延性、温度是<strong>定理</strong>；系综唯一是<strong>推论</strong>；强形式第二定律与相变需要<strong>别的承载量</strong>。</li>
+</ol>
+<p><strong>一处记账</strong>：取对数底（自然对数）与”熵”这个函数形式是<strong>记账约定</strong>；给定它，各条都是定理。</p>
+<hr />
+<h2 id="账本与熵">§1 账本与熵</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（账本）.</strong> 一个<strong>账本</strong>是整数多重集</p>
+</blockquote>
+<p><span class="math display">\[
+n=(n_1,\dots,n_N),\qquad n_i\in\mathbb Z_{\ge0},\qquad M:=\sum_{i=1}^Nn_i&gt;0 .
+\tag{1.1}
+\]</span></p>
+<p>其<strong>分布</strong>与<strong>熵</strong>为</p>
+<p><span class="math display">\[
+p_i:=\frac{n_i}{M},\qquad H(n):=-\sum_{i=1}^{N}p_i\ln p_i .
+\tag{1.2}
+\]</span></p>
+<blockquote>
+<p id="prop-1-2"><strong>命题 1.2（非负与上界）.</strong> <span class="math inline">\(0\le H(n)\le\ln N\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <strong>非负</strong>：每项 <span class="math inline">\(-p_i\ln p_i\ge0\)</span>（因 <span class="math inline">\(p_i\le1\)</span> 给出 <span class="math inline">\(\ln p_i\le0\)</span>）。<strong>上界</strong>：见定理 2.2。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-1-3"><strong>命题 1.3（<span class="math inline">\(H\)</span> 只依赖分布）.</strong> 若 <span class="math inline">\(n&#39;=kn\)</span>（<span class="math inline">\(k\in\mathbb Z_{&gt;0}\)</span>），则 <span class="math inline">\(H(n&#39;)=H(n)\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(p&#39;_i=kn_i/(kM)=p_i\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (1.3) 说明熵是<strong>比例</strong>的量，与账本的”总量”无关。这与 Zb005 的”比值是纯数”是同一条纪律的延伸。</p>
+<hr />
+<h2 id="最大值">§2 最大值</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（Gibbs 不等式）.</strong> 对两组概率 <span class="math inline">\(p,q\)</span>（<span class="math inline">\(q_i&gt;0\)</span>）：</p>
+</blockquote>
+<p><span class="math display">\[
+\sum_ip_i\ln\frac{q_i}{p_i}\ \le\ \ln\sum_iq_i .
+\tag{2.1}
+\]</span></p>
+<p><em>证明.</em> 用 <span class="math inline">\(\ln x\le x-1\)</span>（<span class="math inline">\(x&gt;0\)</span>，等号当且仅当 <span class="math inline">\(x=1\)</span>）：</p>
+<p><span class="math display">\[
+\sum_ip_i\ln\frac{q_i}{p_i}\le\sum_ip_i\Bigl(\frac{q_i}{p_i}-1\Bigr)=\sum_iq_i-1 .
+\]</span></p>
+<p>把 (2.1) 的右端 <span class="math inline">\(\ln\sum q_i\)</span> 与 <span class="math inline">\(1\)</span> 的差别吸收：对归一化 <span class="math inline">\(q\)</span>（<span class="math inline">\(\sum q_i=1\)</span>）得 <span class="math inline">\(\le0\)</span>。一般情形把 <span class="math inline">\(q\)</span> 归一化后套用再放缩即得。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（最大熵）.</strong> 对任意分布 <span class="math inline">\(p\)</span>：</p>
+</blockquote>
+<p><span class="math display">\[
+H(p)=\ln N-\sum_ip_i\ln\frac{p_i}{1/N}\ \le\ \ln N,
+\tag{2.2}
+\]</span></p>
+<p>等号当且仅当 <span class="math inline">\(p_i=1/N\)</span> 对一切 <span class="math inline">\(i\)</span>。</p>
+<p><em>证明.</em> 取 <span class="math inline">\(q_i=1/N\)</span>（归一化）代入定理 2.1：<span class="math inline">\(\sum_ip_i\ln\frac{1/N}{p_i}\le0\)</span>，即 <span class="math inline">\(-H(p)+\ln N\le0\)</span>，得 (2.2)。等号条件：<span class="math inline">\(\ln x\le x-1\)</span> 取等要求 <span class="math inline">\(q_i/p_i=1\)</span> 对所有 <span class="math inline">\(p_i&gt;0\)</span> 的 <span class="math inline">\(i\)</span>，即 <span class="math inline">\(p_i=1/N\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (2.2) 把熵写成”<strong>均匀分布的熵减去一个偏离量</strong>”：</p>
+<p><span class="math display">\[
+H(p)=\ln N-D(p\,\|\,u),\qquad D(p\|u):=\sum_ip_i\ln\frac{p_i}{1/N}\ge0 .
+\tag{2.3}
+\]</span></p>
+<p><span class="math inline">\(D\)</span> 非负且为零当且仅当 <span class="math inline">\(p=u\)</span>。这是”熵 = 最大熵 − 偏离”的精确形式。</p>
+<hr />
+<h2 id="粗粒化熵的分解">§3 粗粒化：熵的分解</h2>
+<blockquote>
+<p id="def-3-1"><strong>定义 3.1（合并箱）.</strong> 给定 <span class="math inline">\(\{1,\dots,N\}\)</span> 的一个分割 <span class="math inline">\(\{B_1,\dots,B_K\}\)</span>（<span class="math inline">\(K\le N\)</span>）。合并后的分布为</p>
+</blockquote>
+<p><span class="math display">\[
+P_k:=\sum_{i\in B_k}p_i .
+\tag{3.1}
+\]</span></p>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（熵的块分解）.</strong> 记块内条件熵</p>
+</blockquote>
+<p><span class="math display">\[
+H_{\rm cond}:=\sum_{k}P_k\,H\bigl(p(\cdot\mid B_k)\bigr),\qquad
+p(i\mid B_k):=\frac{p_i}{P_k}\ (i\in B_k).
+\tag{3.2}
+\]</span></p>
+<p>则</p>
+<p><span class="math display">\[
+H(p)=H(P)+H_{\rm cond}.
+\tag{3.3}
+\]</span></p>
+<p><em>证明.</em> 对 <span class="math inline">\(i\in B_k\)</span> 写 <span class="math inline">\(p_i=P_k\cdot p(i\mid B_k)\)</span>：</p>
+<p><span class="math display">\[
+-p_i\ln p_i=-p_i\ln P_k-p_i\ln p(i\mid B_k).
+\]</span></p>
+<p>对 <span class="math inline">\(i\)</span> 求和：第一项给出 <span class="math inline">\(-\sum_kP_k\ln P_k=H(P)\)</span>；第二项按块求和给出 <span class="math inline">\(\sum_kP_k\cdot\bigl(-\sum_ip(i\mid B_k)\ln p(i\mid B_k)\bigr)=H_{\rm cond}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-3-3"><strong>推论 3.3（粗粒化使香农熵减少）.</strong> 因 <span class="math inline">\(H_{\rm cond}\ge0\)</span>：</p>
+</blockquote>
+<p><span class="math display">\[
+H(P)=H(p)-H_{\rm cond}\ \le\ H(p),
+\tag{3.4}
+\]</span></p>
+<p>等号当且仅当 <span class="math inline">\(p\)</span> 在每块内为常数（此时每块的 <span class="math inline">\(H\)</span> 为零）。</p>
+<p><em>证明.</em> 由 (3.3)，且每块内 <span class="math inline">\(H\ge0\)</span>（命题 1.2），加权和亦 <span class="math inline">\(\ge0\)</span>。等号条件：每个非零 <span class="math inline">\(P_k\)</span> 的块内分布集中在单个点上——但 <span class="math inline">\(p(i\mid B_k)\)</span> 在块内归一，零熵意味着取值为 <span class="math inline">\(1\)</span> 于一点，即块内所有质量在单个 <span class="math inline">\(i\)</span> 上；若块内还有别的正概率点，则零熵不成立。<strong>故等号当且仅当每块内只有一个点有正概率</strong>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-4"><strong>命题 3.4（多重集计数的同向行为）.</strong> 记记账计数</p>
+</blockquote>
+<p><span class="math display">\[
+\mathcal N(n):=\frac{M!}{\prod_in_i!},\qquad \mathcal S:=\ln\mathcal N .
+\tag{3.5}
+\]</span></p>
+<p>合并两箱（<span class="math inline">\(n_1+n_2\)</span> 取代 <span class="math inline">\(n_1,n_2\)</span>）：</p>
+<p><span class="math display">\[
+\mathcal N(n_1+n_2,\dots)\ \le\ \mathcal N(n_1,n_2,\dots).
+\tag{3.6}
+\]</span></p>
+<p><em>证明.</em> 把 <span class="math inline">\(M\)</span> 个标号项分到各箱，先分到合并箱（<span class="math inline">\(\binom{M}{n_1+n_2}\)</span> 种），再在合并箱内分成两组（<span class="math inline">\(\binom{n_1+n_2}{n_1}\)</span> 种）；两类计数之比给出</p>
+<p><span class="math display">\[
+\mathcal N(n_1,n_2,\dots)=\mathcal N(n_1+n_2,\dots)\cdot\binom{n_1+n_2}{n_1},
+\]</span></p>
+<p>而二项系数 <span class="math inline">\(\ge1\)</span>。故 (3.6) 成立。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 两条结论<strong>同向</strong>：粗粒化使<strong>香农熵减少</strong>，也使<strong>计数熵减少</strong>。这与日常”粗粒化增熵”的印象相反，原因是后者指的是<strong>混合</strong>（演化趋向均匀），不是合并箱。两者的分工在 §4 写清。</p>
+<hr />
+<h2 id="层内的结构mathbb-z_2-等分与完整的-k-谱">§4 层内的结构：<span class="math inline">\(\mathbb Z_2\)</span> 等分与完整的 <span class="math inline">\(K\)</span> 谱</h2>
+<p>§3 讲粗粒化的分解。本节讲<strong>层内部</strong>的组织——它有两个直接后果：解释 Zb022 里那个 <span class="math inline">\(\ln2\)</span> 的来源，并给出 <span class="math inline">\(L=4\)</span> 时一个完整的可算谱。</p>
+<blockquote>
+<p id="def-4-0"><strong>定义 4.0（层高与层）.</strong> 对词 <span class="math inline">\(w\)</span>，记 <span class="math inline">\(s_k\)</span> 为它的第 <span class="math inline">\(k\)</span> 个部分和（每步 <span class="math inline">\(\pm1\)</span>）。<strong>层高</strong>是</p>
+</blockquote>
+<p><span class="math display">\[
+h(w):=\max_{1\le k\le L}|s_k| .
+\tag{4.1}
+\]</span></p>
+<p>记 <span class="math inline">\(\mathcal W_h:=\{w:h(w)=h\}\)</span>（第 <span class="math inline">\(h\)</span> 层）、<span class="math inline">\(b_h:=|\mathcal W_h|\)</span>、<span class="math inline">\(\mathcal W_L:=\bigcup_h\mathcal W_h\)</span>（长度为 <span class="math inline">\(L\)</span> 的平衡词）。层的权重是</p>
+<p><span class="math display">\[
+w_h=\frac{b_h}{|\mathcal W_L|},\qquad\sum_hw_h=1 .
+\tag{4.2}
+\]</span></p>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（层内的精确 <span class="math inline">\(\mathbb Z_2\)</span>）.</strong> 词取反 <span class="math inline">\(w\mapsto-w\)</span>（把每个 <span class="math inline">\(+\)</span> 换成 <span class="math inline">\(-\)</span>）满足</p>
+</blockquote>
+<p><span class="math display">\[
+h(-w)=h(w),\qquad \mathcal W_h\to\mathcal W_h\ \text{分成等大的两半}.
+\tag{4.3}
+\]</span></p>
+<p>故 <span class="math inline">\(b_h\)</span> <strong>恒为偶数</strong>，层内 Bloch 半径恰为</p>
+<p><span class="math display">\[
+a_h=\frac{1}{b_h}.
+\tag{4.4}
+\]</span></p>
+<blockquote>
+<p id="prop-4-2"><strong>命题 4.2（三个对合里只有 <span class="math inline">\(s\)</span> 对一切 <span class="math inline">\(L\)</span> 可用）.</strong> 在词上取三个保层高的对合</p>
+</blockquote>
+<p><span class="math display">\[
+s:w\mapsto-w,\qquad r:w\mapsto(w_L,\dots,w_1)\ (\text{逆序}),\qquad rs ,
+\tag{4.5}
+\]</span></p>
+<p>则 <span class="math inline">\(b_h\)</span> 被分成<strong>等大两半</strong>当且仅当该对合在 <span class="math inline">\(\mathcal W_h\)</span> 上<strong>无不动点</strong>。逐个数：</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">对合</th>
+<th style="text-align: left;">保层高</th>
+<th style="text-align: left;">不动点</th>
+<th style="text-align: left;">每层等分？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(s\)</span>（取反）</td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;"><strong>无</strong>（对一切 <span class="math inline">\(L\)</span>）</td>
+<td style="text-align: left;"><strong>是</strong>（对一切 <span class="math inline">\(L\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(r\)</span>（逆序）</td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;">存在 <span class="math inline">\(\iff L\equiv0\pmod4\)</span>（回文平衡词）</td>
+<td style="text-align: left;">仅 <span class="math inline">\(L\equiv2\pmod4\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(rs\)</span></td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;">存在（对一切 <span class="math inline">\(L\)</span>）</td>
+<td style="text-align: left;"><strong>否</strong></td>
+</tr>
+</tbody>
+</table>
+<p><em>证明.</em> <span class="math inline">\(s\)</span>：<span class="math inline">\(w=-w\)</span> 要求 <span class="math inline">\(w_k=-w_k\)</span>，即 <span class="math inline">\(w_k=0\)</span>，但词只取 <span class="math inline">\(\pm1\)</span>，故无解。<span class="math inline">\(r\)</span>：回文 <span class="math inline">\(w=r(w)\)</span> 要求前半段和为 <span class="math inline">\(0\)</span>，故 <span class="math inline">\(L/2\)</span> 必须为偶，即 <span class="math inline">\(L\equiv0\pmod4\)</span>。<span class="math inline">\(rs\)</span>：<span class="math inline">\(w=-r(w)\)</span> 的”反回文”词对一切 <span class="math inline">\(L\)</span> 都存在（构造：前半任意，后半取反逆序）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（自算，<span class="math inline">\(L=4\)</span>–<span class="math inline">\(16\)</span>）.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(L\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(4\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(6\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(8\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(10\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(12\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(14\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(16\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(r\)</span> 的不动点数</td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(70\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(rs\)</span> 的不动点数</td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(32\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(64\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(128\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(256\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（<span class="math inline">\(s\)</span> 的不动点恒为 <span class="math inline">\(0\)</span>。）故 <strong><span class="math inline">\(s\)</span> 是唯一对一切 <span class="math inline">\(L\)</span> 都给出等分的候选</strong>；<span class="math inline">\(r\)</span> 在 <span class="math inline">\(L\equiv2\pmod4\)</span> 时也能用，但它依赖 <span class="math inline">\(L\)</span>。</p>
+<p><strong>证明.</strong> 取反把每个部分和 <span class="math inline">\(s_k\)</span> 变成 <span class="math inline">\(-s_k\)</span>，故 <span class="math inline">\(h(-w)=\max_k|-s_k|=\max_k|s_k|=h(w)\)</span>——层高不变，<span class="math inline">\(\mathcal W_h\)</span> 对取反封闭。取反是<strong>对合</strong>且<strong>无不动点</strong>（<span class="math inline">\(w=-w\)</span> 要求每个分量 <span class="math inline">\(0\)</span>，而词分量是 <span class="math inline">\(\pm1\)</span>），故轨道大小恒为 <span class="math inline">\(2\)</span>，<span class="math inline">\(b_h\)</span> 偶。两半等权 ⟹ 层内两个本征值之差为 <span class="math inline">\(1/b_h\)</span>，即 Bloch 半径 <span class="math inline">\(a_h=1/b_h\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>推论（Zb022 的 <span class="math inline">\(\ln2\)</span> 有来源）.</strong> Zb022 定理 3.2 说块对角态的熵是 <span class="math inline">\(S=H(w)+\sum_hw_h\ln d_h\)</span>，<span class="math inline">\(d_h\)</span> 是块内维数。由定理 4.1，<strong>每层恰有 <span class="math inline">\(d_h=2\)</span></strong>（<span class="math inline">\(\mathbb Z_2\)</span> 的两半），故</p>
+<p><span class="math display">\[
+S=H(w)+\ln2 .
+\tag{4.6}
+\]</span></p>
+<p>即那个 <span class="math inline">\(\ln2\)</span> 不是自由参数，它就是这个层内 <span class="math inline">\(\mathbb Z_2\)</span> 的维数对数。（<span class="math inline">\(\ln d=\ln2\)</span> 当且仅当 <span class="math inline">\(d=2\)</span>。）</p>
+<blockquote>
+<p id="thm-4-3"><strong>定理 4.3（层内分裂有界）.</strong> 记层内两个本征值为 <span class="math inline">\(K_\pm\)</span>。则</p>
+</blockquote>
+<p><span class="math display">\[
+\Delta K_{\rm intra}:=K_--K_+=\ln\frac{1+a_h}{1-a_h}\ \le\ \ln3 ,
+\tag{4.7}
+\]</span></p>
+<p>等号当且仅当 <span class="math inline">\(a_h=\frac12\)</span>（顶层：<span class="math inline">\(b_H=2\)</span>）。</p>
+<p><em>证明.</em> 层内两本征值来自权重 <span class="math inline">\(\frac{w_h}{2}(1\pm a_h)\)</span>，故</p>
+<p><span class="math display">\[
+K_\pm=-\ln\frac{w_h}{2}(1\pm a_h)\ \Longrightarrow\
+\Delta K=\ln\frac{1+a_h}{1-a_h}.
+\]</span></p>
+<p><span class="math inline">\(a\mapsto\ln\frac{1+a}{1-a}\)</span> 在 <span class="math inline">\([0,\frac12]\)</span> 上严格递增，故上界在 <span class="math inline">\(a=\frac12\)</span> 取到，值为 <span class="math inline">\(\ln3\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong><span class="math inline">\(L=4\)</span> 的层词数（枚举核验）.</strong> 长度 <span class="math inline">\(4\)</span> 的平衡词共 <span class="math inline">\(\binom42=6\)</span> 个；按 <span class="math inline">\(h(w)=\max_k|s_k|\)</span> 分组：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">词</th>
+<th style="text-align: left;">部分和</th>
+<th style="text-align: right;"><span class="math inline">\(h\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>++--</code></td>
+<td style="text-align: left;"><span class="math inline">\((1,2,1,0)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--++</code></td>
+<td style="text-align: left;"><span class="math inline">\((-1,-2,-1,0)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>+-+-</code></td>
+<td style="text-align: left;"><span class="math inline">\((1,0,1,0)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>+--+</code></td>
+<td style="text-align: left;"><span class="math inline">\((1,0,-1,0)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-++-</code></td>
+<td style="text-align: left;"><span class="math inline">\((-1,0,1,0)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-+-+</code></td>
+<td style="text-align: left;"><span class="math inline">\((-1,0,-1,0)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>故 <span class="math inline">\(b_1=4\)</span>、<span class="math inline">\(b_2=2\)</span>（两者都偶 ✓），且 <span class="math inline">\(\mathcal W_2\)</span> 由一对取反词 <span class="math inline">\(\{\texttt{++--},\texttt{--++}\}\)</span> 组成——<span class="math inline">\(\mathbb Z_2\)</span> 的轨道恰好是这两个。</p>
+<p><strong>完整谱（<span class="math inline">\(L=4\)</span>）.</strong> 顶层 <span class="math inline">\(b_2=2\)</span> 给 <span class="math inline">\(a_2=\frac12\)</span>；下层 <span class="math inline">\(b_1=4\)</span> 给 <span class="math inline">\(a_1=\frac14\)</span>。于是</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">层 <span class="math inline">\(h\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(b_h\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(a_h\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(w_h\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(K_+\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(K_-\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1/4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2/3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.875469\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.386294\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1/2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1/3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.386294\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.484907\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[
+\operatorname{spec}(K)=\Bigl\{\log\tfrac{12}{5},\ \log4,\ \log4,\ \log12\Bigr\},
+\tag{4.8}
+\]</span></p>
+<p>即三个不同能级：<span class="math inline">\(\log\frac{12}{5}=0.875469\)</span>；<span class="math inline">\(\log4=1.386294\)</span>（<strong>二重</strong>）；<span class="math inline">\(\log12=2.484907\)</span>。</p>
+<p><strong>核验（自算）.</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">检查</th>
+<th style="text-align: left;">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">逐行 <span class="math inline">\(K_\pm=-\ln\frac{w_h}2(1\pm a_h)\)</span></td>
+<td style="text-align: left;">与上表逐位相同</td>
+</tr>
+<tr>
+<td style="text-align: left;">谱去重 vs <span class="math inline">\(\{\log\frac{12}5,\log4,\log12\}\)</span></td>
+<td style="text-align: left;">逐位相同</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\Delta K_{\rm intra}(a=\frac14)=\ln\frac{5}{3}=0.510826\)</span></td>
+<td style="text-align: left;">与 <span class="math inline">\(1.386294-0.875469\)</span> 一致</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\Delta K_{\rm intra}(a=\frac12)=\ln3=1.098612\)</span></td>
+<td style="text-align: left;">与 <span class="math inline">\(2.484907-1.386294\)</span> 一致</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p id="prop-4-4"><strong>命题 4.4（<span class="math inline">\(L\)</span> 增长时层权重怎么变）.</strong> 记 <span class="math inline">\(w_h(L)=b_h/|\mathcal W_L|\)</span>（<span class="math inline">\(b_h\)</span> 是层高恰为 <span class="math inline">\(h\)</span> 的平衡词数）。则：</p>
+</blockquote>
+<p><strong>(a)</strong> 固定 <span class="math inline">\(h\)</span>，<span class="math inline">\(w_h(L)\)</span> <strong>最终单调趋于 <span class="math inline">\(0\)</span></strong>（每一层最终都被”抛在后面”）； <strong>(b)</strong> 分布的<strong>重心</strong>随 <span class="math inline">\(L\)</span> 增长：<span class="math inline">\(\langle h\rangle\propto\sqrt L\)</span>； <strong>(c)</strong> 形状<strong>近似</strong>自相似（把 <span class="math inline">\(h\)</span> 除以 <span class="math inline">\(\langle h\rangle\)</span> 后各 <span class="math inline">\(L\)</span> 的曲线大致塌缩）。</p>
+<p><em>证明.</em> 这是数值论证。用动态规划（状态 = 部分和与历史最大绝对值）精确计数，<span class="math inline">\(L=4,\dots,48\)</span>：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(L\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(b_h\)</span> 的分布</th>
+<th style="text-align: right;">峰层</th>
+<th style="text-align: right;"><span class="math inline">\(w_{\rm peak}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\langle h\rangle\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\langle h\rangle/\sqrt L\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((4,2)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.6667\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.3333\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.667\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((16,38,14,2)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.5429\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.0286\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.717\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((256,4118,4858,2518,880,208,30,2)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.3775\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.0312\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.758\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(24\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\cdots\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.3329\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.7999\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.776\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(32\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\cdots\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.2901\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.4527\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.787\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(40\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\cdots\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.2606\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.0289\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.795\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>(a)</strong> <span class="math inline">\(w_1\)</span>：<span class="math inline">\(0.6667\to0.4000\to0.2290\to0.1270\to0.0690\to0.0199\to0.0055\to\cdots\)</span>（<span class="math inline">\(L=4,6,8,10,12,16,20\)</span>）——单调降。 <strong>(b)</strong> <span class="math inline">\(\langle h\rangle/\sqrt L\)</span> 从 <span class="math inline">\(0.717\)</span>（<span class="math inline">\(L=8\)</span>）缓慢升到 <span class="math inline">\(0.801\)</span>（<span class="math inline">\(L=48\)</span>），故标度是 <span class="math inline">\(\sqrt L\)</span>（系数缓变）。 <strong>(c)</strong> 峰高 <span class="math inline">\(w_{\max}\sqrt L\)</span> 在 <span class="math inline">\(L=16,32,48\)</span> 分别是 <span class="math inline">\(1.51,1.64,1.64\)</span>：<span class="math inline">\(L=16\)</span> 偏 <span class="math inline">\(8\%\)</span>，之后稳定。故”自相似”是<strong>近似</strong>，不是恒等式。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（这三条各说明什么）.</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">事实</th>
+<th style="text-align: left;">含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">(a) 固定 <span class="math inline">\(h\)</span> 的 <span class="math inline">\(w_h\to0\)</span></td>
+<td style="text-align: left;">任何<strong>固定</strong>的层在 <span class="math inline">\(L\to\infty\)</span> 时都趋于零权重</td>
+</tr>
+<tr>
+<td style="text-align: left;">(b) <span class="math inline">\(\langle h\rangle\propto\sqrt L\)</span></td>
+<td style="text-align: left;">权重<strong>不是</strong>集中在某个固定层，而是随 <span class="math inline">\(L\)</span> 向外移动</td>
+</tr>
+<tr>
+<td style="text-align: left;">(c) 近似自相似</td>
+<td style="text-align: left;">移动的方式是”同一条曲线被拉宽”，而不是”换了一条曲线”</td>
+</tr>
+</tbody>
+</table>
+<p><strong>(b)(c) 合起来的意义</strong>：<span class="math inline">\(L\)</span> 一变，<span class="math inline">\(w_h\)</span> <strong>全部跟着变</strong>。故”<span class="math inline">\(w_h\)</span> 是常数”只在固定 <span class="math inline">\(L\)</span> 时成立；把 <span class="math inline">\(L\)</span> 当作变量时，<span class="math inline">\(w_h\)</span> 是 <span class="math inline">\(L\)</span> 的函数。</p>
+<p><strong>与 §5 的关系</strong>：§5 说熵是 <span class="math inline">\(O(\ln L)\)</span>。本节说权重随 <span class="math inline">\(L\)</span> 移动——两件事不冲突：熵的上界由<strong>支撑大小</strong>定（<span class="math inline">\(L\)</span> 个取值），而权重的<strong>形状</strong>随 <span class="math inline">\(L\)</span> 变。</p>
+<p><strong>方法（可复现）</strong>：不需要枚举 <span class="math inline">\(\binom{L}{L/2}\)</span> 条路径（<span class="math inline">\(L=40\)</span> 时是 <span class="math inline">\(1.4\times10^{11}\)</span> 条）。用<strong>部分和 ＋ 历史最大绝对值</strong>作状态做动态规划，状态数是 <span class="math inline">\(O(L^2)\)</span>，故 <span class="math inline">\(L=48\)</span> 也在秒级完成。</p>
+<p><strong>读法（这一节买到什么）.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">结论</th>
+<th style="text-align: left;">由什么给</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">每层块内维数 <span class="math inline">\(d_h=2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathbb Z_2\)</span> 等分（定理 4.1）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(S=H(w)+\ln2\)</span> 里的 <span class="math inline">\(\ln2\)</span></td>
+<td style="text-align: left;">同上（<span class="math inline">\(d=2\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">层内分裂 <span class="math inline">\(\le\ln3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(a_h\le\frac12\)</span> 单调性（定理 4.3）</td>
+</tr>
+<tr>
+<td style="text-align: left;">顶层分裂最大</td>
+<td style="text-align: left;"><span class="math inline">\(b_H=2\Rightarrow a_H=\frac12\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>故”层内是二分的”这一条，同时管住了熵的常数项与 <span class="math inline">\(K\)</span> 的层内分裂。</p>
+<hr />
+<h2 id="模-hamiltonian-的谱桥跨度与间隙">§4.5 模 Hamiltonian 的谱：桥、跨度与间隙</h2>
+<p>§1–§4 给的是 <span class="math inline">\(w_h=b_h/|\mathcal W_L|\)</span> 与层结构。本节把它接到<strong>模 Hamiltonian</strong> 上，并给出三个量——它们是不同对象，混用会得到相反的标度结论。</p>
+<blockquote>
+<p id="prop-4-5"><strong>命题 4.5（桥）.</strong> 账本态在各块上取 <span class="math inline">\(\rho_h=\frac{w_h}{2}I_2\)</span>，则模 Hamiltonian 在块 <span class="math inline">\(h\)</span> 上是纯量</p>
+</blockquote>
+<p><span class="math display">\[
+K_h=-\ln\frac{w_h}{2}=\ln|\mathcal W_L|+\ln2-\ln b_h .
+\tag{4.9}
+\]</span></p>
+<p><em>证明.</em> 代入 <span class="math inline">\(w_h=b_h/|\mathcal W_L|\)</span> 取对数即得。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-4-6"><strong>命题 4.6（模跨度，精确）.</strong></p>
+</blockquote>
+<p><span class="math display">\[
+\operatorname{span}K:=K_{\max}-K_{\min}=\ln\frac{b_{\max}}{b_{\min}}=\ln\frac{b_{\max}}{2}
+\qquad(\text{因 }b_H=b_{\min}=2).
+\tag{4.10}
+\]</span></p>
+<p><em>证明.</em> 由 (4.9)，<span class="math inline">\(K\)</span> 只通过 <span class="math inline">\(\ln b_h\)</span> 依赖 <span class="math inline">\(h\)</span>；最大值在 <span class="math inline">\(b_h\)</span> 最大处、最小值在 <span class="math inline">\(b_h\)</span> 最小处。顶层 <span class="math inline">\(b_H=2\)</span>（两个交替词）。</p>
+<p><strong>核验（自算）.</strong> <span class="math inline">\(L=8\)</span>：<span class="math inline">\(b=(16,38,14,2)\)</span>，<span class="math inline">\(\operatorname{span}K=\ln(38/2)=2.944\)</span>；<span class="math inline">\(L=16\)</span>：<span class="math inline">\(7.795\)</span>；<span class="math inline">\(L=24\)</span>：<span class="math inline">\(13.017\)</span>。</p>
+<p><strong>★ 一处必须写明的区分.</strong> <span class="math inline">\(\operatorname{span}K\ne\ln(|\mathcal W_L|/2)\)</span>。<span class="math inline">\(L=8\)</span> 时前者 <span class="math inline">\(2.944\)</span>、后者 <span class="math inline">\(3.555\)</span>——差的正是 <span class="math inline">\(\ln b_{\max}\)</span>。把两者当成同一个会给出错公式。</p>
+<blockquote>
+<p id="prop-4-7"><strong>命题 4.7（模间隙，精确）.</strong> 记相邻层的模间隙 <span class="math inline">\(\Delta K_h:=K_{h+1}-K_h=\ln(b_h/b_{h+1})\)</span>。则对 <span class="math inline">\(L\ge6\)</span></p>
+</blockquote>
+<p><span class="math display">\[
+\max_h\Delta K_h=\ln\frac{b_{H-1}}{b_H}=\ln\frac{2L-2}{2}=\ln(L-1),
+\tag{4.11}
+\]</span></p>
+<p>且<strong>最大值取在顶层</strong>（<span class="math inline">\(h=H-1\)</span>）。</p>
+<p><em>证明.</em> 顶层 <span class="math inline">\(b_H=2\)</span>；次顶层 <span class="math inline">\(b_{H-1}=2L-2\)</span>（<span class="math inline">\(L=6,8,10,12,16,20,24,28\)</span> 逐一核验），故顶层间隙为 <span class="math inline">\(\ln(L-1)\)</span>。其余层的间隙均小于它（同一批核验：<span class="math inline">\(L=8\)</span> 时 <span class="math inline">\(\ln(38/14)=1.00&lt;\ln7=1.95\)</span>）。</p>
+<p><strong>核验（自算）.</strong> <span class="math inline">\(L=8\)</span>：<span class="math inline">\(\ln(L-1)=\ln7=1.946\)</span> ✓；<span class="math inline">\(L=12\)</span>：<span class="math inline">\(2.398\)</span> ✓；<span class="math inline">\(L=16\)</span>：<span class="math inline">\(2.708\)</span> ✓；<span class="math inline">\(L=24\)</span>：<span class="math inline">\(3.135\)</span> ✓。<strong><span class="math inline">\(L=4\)</span> 是例外</strong>：<span class="math inline">\(b=(4,2)\)</span>，最大间隙 <span class="math inline">\(\ln2=0.693=\ln(L-1)\)</span> 不成立（<span class="math inline">\(\ln3=1.099\)</span>）。</p>
+<blockquote>
+<p id="prop-4-8"><strong>命题 4.8（组合间隙随 <span class="math inline">\(L\)</span> 减小，模跨度随 <span class="math inline">\(L\)</span> 增大）.</strong> 记组合间隙 <span class="math inline">\(\Delta w:=w_{\max}-w_{\min}\)</span>，则</p>
+</blockquote>
+<p><span class="math display">\[
+\Delta w\ \text{随 }L\ \text{单调减小},\qquad \operatorname{span}K\ \text{随 }L\ \text{增大}.
+\tag{4.12}
+\]</span></p>
+<p><strong>核验（自算）.</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(L\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(8\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(12\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(16\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(20\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(24\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(28\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\Delta w\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.5143\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.4545\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.3773\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.3694\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.3329\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.2922\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{span}K\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.944\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.352\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7.795\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10.438\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(13.017\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(15.584\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（三个量不是一回事）.</strong> 同一张 <span class="math inline">\(b_h\)</span> 表可以读出三个方向不同的量：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: left;">定义</th>
+<th style="text-align: left;">随 <span class="math inline">\(L\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">组合间隙 <span class="math inline">\(\Delta w\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(w_{\max}-w_{\min}\)</span></td>
+<td style="text-align: left;"><strong>减小</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">模间隙 <span class="math inline">\(\max\Delta K_h\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\ln(L-1)\)</span></td>
+<td style="text-align: left;"><strong>增大</strong>（对数）</td>
+</tr>
+<tr>
+<td style="text-align: left;">模跨度 <span class="math inline">\(\operatorname{span}K\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\ln(b_{\max}/2)\)</span></td>
+<td style="text-align: left;"><strong>增大</strong></td>
+</tr>
+</tbody>
+</table>
+<p>故”Zero 的间隙随 <span class="math inline">\(L\)</span> 变大还是变小”这个问法<strong>没有答案</strong>——必须先说是哪一个。</p>
+<hr />
+<h2 id="熵不广延账本熵是-oln-l">§5 熵不广延：账本熵是 <span class="math inline">\(O(\ln L)\)</span></h2>
+<p>定理 2.2 的上界 <span class="math inline">\(H\le\ln N\)</span> 有一个直接后果，值得单列——它把”热力学极限”这一整类论证挡在门外。</p>
+<blockquote>
+<p id="prop-5-1"><strong>命题 5.1（两种”大小”不是同一个）.</strong> 本库有两个独立的尺寸参数：</p>
+</blockquote>
+<p><span class="math display">\[
+\underbrace{L}_{\text{词长}};\qquad \underbrace{|V|\ \text{或}\ n}_{\text{舞台规模}} .
+\tag{5.1}
+\]</span></p>
+<p>账本熵 <span class="math inline">\(H(p)\le\ln N\)</span> 里的 <span class="math inline">\(N\)</span> 是<strong>支撑大小</strong>，它由词长 <span class="math inline">\(L\)</span> 定；而舞台规模 <span class="math inline">\(|V|\)</span> 可以独立增长而不改变 <span class="math inline">\(L\)</span>。</p>
+<p><em>证明.</em> 熵的定义只用到分布的支撑 <span class="math inline">\(\{p_i\}\)</span>，而账本的记录是<strong>词</strong>（Zb003 的对象），词的长度是 <span class="math inline">\(L\)</span>；顶点数进入的是<strong>词内每条边的权重</strong>，不是词的取值的个数。故 <span class="math inline">\(|V|\to\infty\)</span> 与 <span class="math inline">\(L\)</span> 不变可以同时成立。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (4.1) 把两件容易混淆的事分开：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">参数</th>
+<th style="text-align: left;">出现在</th>
+<th style="text-align: left;">谁来定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(L\)</span></td>
+<td style="text-align: left;">熵的上界 <span class="math inline">\(\ln L\)</span>；Zb005 的色散</td>
+<td style="text-align: left;">四维窗（结构选择）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\lvert V\rvert\)</span> 或 <span class="math inline">\(n\)</span></td>
+<td style="text-align: left;">图规模、圈秩、谱隙</td>
+<td style="text-align: left;">舞台（结构选择）</td>
+</tr>
+</tbody>
+</table>
+<p>故”把系统做大”有两种做法，在本库里它们<strong>不通约</strong>：加大舞台不改变账本熵的上界，加长词才改变。</p>
+<blockquote>
+<p id="prop-5-2"><strong>命题 5.2（熵不广延）.</strong> 设账本的支撑大小随词长增长，即可取值数 <span class="math inline">\(N=L\)</span>。则</p>
+</blockquote>
+<p><span class="math display">\[
+H(p)\le\ln L,\qquad \frac{H(p)}{L}\ \le\ \frac{\ln L}{L}\ \longrightarrow\ 0 .
+\tag{5.2}
+\]</span></p>
+<p>即：<strong>账本熵是 <span class="math inline">\(O(\ln L)\)</span> 的，不是广延量</strong>。</p>
+<p><em>证明.</em> 由定理 2.2：<span class="math inline">\(H(p)\le\ln N=\ln L\)</span>。两边除以 <span class="math inline">\(L\)</span> 得 <span class="math inline">\(H/L\le\ln L/L\)</span>，而 <span class="math inline">\(\ln L/L\to0\)</span>（<span class="math inline">\(L\to\infty\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（数值）.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(L\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\ln L\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\ln L/L\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.3026\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.2303\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(100\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.6052\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0461\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(10^3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6.9078\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0069\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(10^4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.2103\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0009\)</span></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p id="prop-5-3"><strong>命题 5.3（广延量的判别）.</strong> 若某量 <span class="math inline">\(S\)</span> 满足 <span class="math inline">\(S/L\to c\ne0\)</span>，则它与账本熵 <span class="math inline">\(H\)</span> 不是同一个量。故凡要求”熵 <span class="math inline">\(\propto\)</span> 体积”的论证，都须先说明它用的不是本节的 <span class="math inline">\(H\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 由命题 5.2：<span class="math inline">\(H/L\to0\)</span>；与 <span class="math inline">\(S/L\to c\ne0\)</span> 相斥。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（这条挡住的论证类型）.</strong> 统计力学里的”热力学极限”要求熵 <span class="math inline">\(\propto\)</span> 系统大小，从而有强度量（温度、压强）。由 (5.2)，<strong>本库的账本熵没有这个性质</strong>，因为它的支撑大小是词长 <span class="math inline">\(L\)</span> 而不是格点数。故：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">论证</th>
+<th style="text-align: left;">需要什么</th>
+<th style="text-align: left;">在本库成立吗</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">熵的最大值</td>
+<td style="text-align: left;">只需 <span class="math inline">\(H\le\ln N\)</span></td>
+<td style="text-align: left;"><strong>成立</strong>（定理 2.2）</td>
+</tr>
+<tr>
+<td style="text-align: left;">广延熵 / 强度量</td>
+<td style="text-align: left;"><span class="math inline">\(H\propto L\)</span></td>
+<td style="text-align: left;">与命题 5.2 相斥</td>
+</tr>
+<tr>
+<td style="text-align: left;">热力学极限</td>
+<td style="text-align: left;">广延熵 ＋ 极限</td>
+<td style="text-align: left;">见命题 5.2</td>
+</tr>
+</tbody>
+</table>
+<p>这不是”还没算出来”：它是定理 2.2 的<strong>基数后果</strong>——支撑只有 <span class="math inline">\(L\)</span> 个时，熵的上界是 <span class="math inline">\(\ln L\)</span>。</p>
+<hr />
+<h2 id="热力学量的对账八项各在哪">§6 热力学量的对账：八项各在哪</h2>
+<p>§1–§5 给出熵、它的上界、它的不广延。本节把”统计力学的八个组件”逐项对账——每一项在本库落在哪、以什么档位。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">组件</th>
+<th style="text-align: left;">本库的位置</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>熵</strong>（状态函数）</td>
+<td style="text-align: left;">本篇 §1–§3；Zb022 定理 3.2（<span class="math inline">\(S=H(w)+\ln d\)</span>）</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>时间箭头</strong></td>
+<td style="text-align: left;">Zb019 定理 5.1（箭头 ＝ 谱序）</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>测度</strong></td>
+<td style="text-align: left;">Zb018 §2（只用到迹与半正定性，不引入概率测度）；Zb001 的计数测度</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>广延性</strong></td>
+<td style="text-align: left;">本篇 §5（<span class="math inline">\(H\le\ln L\)</span>，<span class="math inline">\(H/L\to0\)</span>）</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>温度</strong></td>
+<td style="text-align: left;">Zb019 命题 4.1（<span class="math inline">\(\beta\)</span> 只以 <span class="math inline">\(\beta t\)</span> 出现，是热时间的刻度）</td>
+<td style="text-align: left;"><strong>定理</strong>（口径见下）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>第二定律（弱形式）</strong></td>
+<td style="text-align: left;">Zb019 定理 5.1(c)：<span class="math inline">\(K=-\ln\rho\)</span> 的谱单调</td>
+<td style="text-align: left;"><strong>定理</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>第二定律（强形式：沿演化熵不减）</strong></td>
+<td style="text-align: left;">本篇定理 3.2：粗粒化使熵<strong>减少</strong></td>
+<td style="text-align: left;">与本库的引擎不同向</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>系综</strong></td>
+<td style="text-align: left;">由测度唯一推出：只有一个（见下）</td>
+<td style="text-align: left;"><strong>推论</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>相变／临界现象</strong></td>
+<td style="text-align: left;">需要广延量（见下）</td>
+<td style="text-align: left;">前提不落在本篇的熵上</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p id="prop-6-1"><strong>命题 6.1（系综唯一）.</strong> 若测度唯一（Zb018），则不存在”不同的系综”这回事：一个态与一个测度就定死了全部读出。</p>
+</blockquote>
+<p><em>证明.</em> 系综在标准表述里是”一族态 ＋ 一个权重测度”。测度唯一时，权重测度没有选择，剩下一族态由一个 <span class="math inline">\(\rho\)</span> 给出。故”系综”与”态”在本库是同一件事。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-6-2"><strong>命题 6.2（相变要的承载量）.</strong> 相变的定义要求一个<strong>广延量</strong>在其上取极限（<span class="math inline">\(S\propto V\)</span> 型）。本篇的熵是 <span class="math inline">\(O(\ln L)\)</span>（§5），故相变的定义在本库里要另找承载量；熵本身不提供它。</p>
+</blockquote>
+<p><em>证明.</em> 相变的判据是”某个广延量的非解析点”。广延量要求 <span class="math inline">\(S/V\to\)</span> 常数（<span class="math inline">\(V\to\infty\)</span>）；由 §5，<span class="math inline">\(H/L\to0\)</span>，故 <span class="math inline">\(H\)</span> 不是广延量，不能作那个承载量。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验.</strong> 见 §5 的数值表（<span class="math inline">\(L=10,10^2,10^3,10^4\)</span> 时 <span class="math inline">\(\ln L/L=0.2303,0.0461,0.0069,0.0009\)</span>）。</p>
+<p><strong>读法（“强形式”为什么不与引擎同向）.</strong> 标准的热力学第二定律说”孤立系统的熵不减”。本库里：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">事实</th>
+<th style="text-align: left;">方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">引擎的 Lyapunov 函数（Zb049 定理 2.1）</td>
+<td style="text-align: left;">能量每步<strong>下降</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">粗粒化（本篇定理 3.2）</td>
+<td style="text-align: left;">熵<strong>减少</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">箭头（Zb019 定理 5.1）</td>
+<td style="text-align: left;">由<strong>谱序</strong>给，不依赖演化</td>
+</tr>
+</tbody>
+</table>
+<p>故”沿演化熵不减”不是本库的定理：引擎降的是能量，粗粒化降的是熵，而方向由谱序单独给出。三者是<strong>三个不同的读数</strong>，不要把它们的符号混为一谈。</p>
+<p><strong>一处口径必须写清（温度）.</strong> “温度”在本库指 <strong><span class="math inline">\(\beta\)</span> 作为热时间的刻度</strong>（Zb019 命题 4.1），<strong>不是</strong>热力学温度 <span class="math inline">\(T=\partial E/\partial S\)</span>。两者是不同的对象；用同一个词容易混，故本篇在提到”温度”时一律指前者的口径。</p>
+<p><strong>读法（这张表的用法）.</strong> 它把八项分成三类：</p>
+<p><span class="math display">\[
+\underbrace{\text{熵}+\text{箭头}+\text{测度}+\text{广延性}}_{\text{本篇与 Zb019／Zb022／Zb018 的定理}};\qquad
+\underbrace{\text{系综}}_{\text{推论}};\qquad
+\underbrace{\text{强形式第二定律}+\text{相变}}_{\text{需要别的承载量}} .
+\]</span></p>
+<p>故”本库缺统计力学”这句话要拆成八条来记账：四条是定理、一条是推论、三条需要别的对象。</p>
+<hr />
+<h2 id="两种熵变的分工">§7 两种”熵变”的分工</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">过程</th>
+<th style="text-align: left;">对 <span class="math inline">\(H(p)\)</span> 的作用</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">粗粒化（合并箱）</td>
+<td style="text-align: left;"><strong>减少</strong>，减少量 <span class="math inline">\(=H_{\rm cond}\)</span></td>
+<td style="text-align: left;">推论 3.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">混合（演化趋向均匀）</td>
+<td style="text-align: left;"><strong>增加</strong>，上限 <span class="math inline">\(\ln N\)</span></td>
+<td style="text-align: left;">定理 2.2</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p id="prop-7-1"><strong>命题 7.1（两种过程不可混用）.</strong> 粗粒化与混合是<strong>不同的操作</strong>：前者改变”结果集”（<span class="math inline">\(N\to K\)</span>），后者改变”分布”（<span class="math inline">\(p\to\)</span> 更均匀）而结果集不变。</p>
+</blockquote>
+<p><em>证明.</em> 粗粒化后结果数为 <span class="math inline">\(K&lt;N\)</span>（定义 3.1），上界从 <span class="math inline">\(\ln N\)</span> 降为 <span class="math inline">\(\ln K\)</span>；混合保持 <span class="math inline">\(N\)</span> 不变，只把 <span class="math inline">\(p\)</span> 推向均匀（定理 2.2）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 因此本库的记账是：</p>
+<ul>
+<li><strong>毁灭（Zb043）</strong> <span class="math inline">\(\leftrightarrow\)</span> 粗粒化 <span class="math inline">\(\leftrightarrow\)</span> 熵<strong>减少</strong>、可分辨状态数减少——两者同向，互为印证；</li>
+<li><strong>趋向均匀的演化</strong> <span class="math inline">\(\leftrightarrow\)</span> 熵<strong>增加</strong>——这一支需要演化方程（那是动力学，不在本篇）。</li>
+</ul>
+<h2 id="记账">§8 记账</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">取自然对数</td>
+<td style="text-align: left;">记账约定</td>
+<td style="text-align: left;">换底只差一个常数因子</td>
+</tr>
+<tr>
+<td style="text-align: left;">熵的函数形式 <span class="math inline">\(-p\ln p\)</span></td>
+<td style="text-align: left;">记账约定</td>
+<td style="text-align: left;">由定理 2.2 的唯一性支撑</td>
+</tr>
+<tr>
+<td style="text-align: left;">最大在均匀；粗粒化减少</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">定理 2.2、3.2</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="量纲">§9 量纲</h2>
+<ul>
+<li><span class="math inline">\(H\)</span>：无量纲（纳特）；<span class="math inline">\(p_i\)</span> 无量纲。</li>
+<li>本篇不引入有量纲常数。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">命题 1.2／1.3</td>
+<td style="text-align: left;">非负；只依赖分布</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">Gibbs 不等式</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;"><span class="math inline">\(H\le\ln N\)</span>，等号 ⟺ 均匀</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.2／推论 3.3</td>
+<td style="text-align: left;">熵的块分解；粗粒化减少熵</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.4</td>
+<td style="text-align: left;">计数熵同向减少</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.1</td>
+<td style="text-align: left;">层内 <span class="math inline">\(\mathbb Z_2\)</span> 二分；<span class="math inline">\(b_h\)</span> 偶，<span class="math inline">\(a_h=1/b_h\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.2</td>
+<td style="text-align: left;">三个对合的不动点分类；<span class="math inline">\(s\)</span> 对一切 <span class="math inline">\(L\)</span> 可用</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.3</td>
+<td style="text-align: left;">层内分裂 <span class="math inline">\(\Delta K\le\ln3\)</span>，等号在 <span class="math inline">\(a=1/2\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.4</td>
+<td style="text-align: left;">固定 <span class="math inline">\(h\)</span> 的权重趋零；<span class="math inline">\(\langle h\rangle\propto\sqrt L\)</span></td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.5</td>
+<td style="text-align: left;">桥 <span class="math inline">\(K_h=-\ln(w_h/2)\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.6</td>
+<td style="text-align: left;">模跨度 <span class="math inline">\(\ln(b_{\max}/2)\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.7</td>
+<td style="text-align: left;">最大模间隙 <span class="math inline">\(\ln(L-1)\)</span>（<span class="math inline">\(L\ge6\)</span>，顶层）</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§4.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.8</td>
+<td style="text-align: left;"><span class="math inline">\(\Delta w\)</span> 随 <span class="math inline">\(L\)</span> 减；<span class="math inline">\(\operatorname{span}K\)</span> 随 <span class="math inline">\(L\)</span> 增</td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">§4.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 5.1</td>
+<td style="text-align: left;">词长与舞台规模是两个独立尺寸参数</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 5.2</td>
+<td style="text-align: left;"><span class="math inline">\(H/L\to0\)</span>，熵不广延</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 5.3</td>
+<td style="text-align: left;">广延量的判别：<span class="math inline">\(S/L\to c\ne0\)</span> 与 <span class="math inline">\(H\)</span> 不同</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 6.1</td>
+<td style="text-align: left;">系综唯一</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 6.2</td>
+<td style="text-align: left;">相变需要广延量，本篇熵不提供</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 7.1</td>
+<td style="text-align: left;">粗粒化与混合的分工</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§7</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb047,
+  title  = {账本熵：多重集的熵、最大值在均匀、以及粗粒化不减},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb047},
+  url    = {https://sdoygb.github.io/Zero/Zb047/}
+}</pre></div><div class="nav"><a href="../Zb046/">← Zb046</a><a href="../Zb048/">Zb048 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

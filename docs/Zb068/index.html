@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb068 · 通道几何：正则单纯形与 Gram 秩</title>
+<meta name="description" content="通道几何：正则单纯形与 Gram 秩">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb068 · 通道几何：正则单纯形与 Gram 秩</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb003（维数字典）、Zb011（维数账）</td></tr><tr><th>登记日期</th><td>2026-10-31</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>设通道数 <span class="math inline">\(m=D+1\)</span>，通道向量 <span class="math display">\[
+u_a:=e_a-\frac1m\mathbf 1\in H_Q:=\{x:\textstyle\sum_ix_i=0\},\qquad a=1,\dots,m .
+\tag{0.1}
+\]</span> 本篇算这族向量的 Gram 几何，并把「秩 <span class="math inline">\(=D\)</span>」化成一条唯一性判据：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{零和}:\ \textstyle\sum_a u_a=0;\\
+&amp;\textbf{等长等角}:\ \langle u_a,u_a\rangle=1-\frac1m,\quad
+\langle u_a,u_b\rangle=-\frac1m\ (a\ne b);\\
+&amp;\textbf{归一化}:\ \rho:=\frac{\langle u_a,u_b\rangle}{\langle u_a,u_a\rangle}=-\frac1{m-1}=-\frac1D;\\
+&amp;\textbf{Gram}:\ G=(1-\rho)I+\rho J,\qquad G\mathbf 1=\bigl(1+(m-1)\rho\bigr)\mathbf 1;\\
+&amp;\textbf{秩判据}:\ 3\le m,\ \rho\ne1,\ \operatorname{rank}G=m-1\ \Longrightarrow\ \rho=-\frac1{m-1}.
+\end{aligned}\;}
+\tag{0.2}
+\]</span></p>
+<p><strong>四条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>零和与等长等角（定理 1.2）</strong>：<span class="math inline">\(u_a\)</span> 落在 <span class="math inline">\(H_Q\)</span> 内，两两内积只有两个值；归一化夹角余弦为 <span class="math inline">\(-1/D\)</span>。</li>
+<li><strong>Gram 行和（定理 2.1）</strong>：<span class="math inline">\(G\mathbf 1=(1+(m-1)\rho)\mathbf 1\)</span>。</li>
+<li><strong>秩唯一性（定理 2.2）</strong>：在等长等角族内，<span class="math inline">\(\operatorname{rank}G=D\)</span> 唯一逼出 <span class="math inline">\(\rho=-1/D\)</span>。</li>
+<li><strong>正则单纯形（定理 3.1）</strong>：<span class="math inline">\(u_1,\dots,u_m\)</span> 构成 <span class="math inline">\(H_Q\)</span> 里的正则 <span class="math inline">\((m-1)\)</span>-单纯形； <span class="math inline">\(D=3\)</span>（<span class="math inline">\(m=4\)</span>）给四面体角 <span class="math inline">\(\cos=-1/3\)</span>，<span class="math inline">\(D=4\)</span>（<span class="math inline">\(m=5\)</span>）给 <span class="math inline">\(\cos=-1/4\)</span>。</li>
+</ol>
+<p><strong>一处记账</strong>：<span class="math inline">\(m=D+1\)</span> 与「通道向量等长等角」是<strong>结构选择（I）</strong>；给定它们，秩条件把 <span class="math inline">\(\rho\)</span> 唯一逼出。 本篇的推论只到「给定等长等角族，秩条件逼出 <span class="math inline">\(\rho=-1/D\)</span>」；通道数 <span class="math inline">\(m\)</span> 的取值由 Zb003／Zb011 的计数读法给出。</p>
+<hr />
+<h2 id="通道向量与内积">§1 通道向量与内积</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（通道向量与内积）.</strong> 在 <span class="math inline">\(\mathbb R^m\)</span> 上取标准内积 <span class="math display">\[
+\langle x,y\rangle:=\sum_{i=1}^m x_iy_i,
+\qquad
+u_a:=e_a-\frac1m\mathbf 1 .
+\tag{1.1}
+\]</span> 记 <span class="math inline">\(H_Q=\{x:\sum_ix_i=0\}\)</span>，<span class="math inline">\(\dim H_Q=m-1=:D\)</span>。</p>
+</blockquote>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（零和、等长、等角）.</strong> 对 <span class="math inline">\(m\ge1\)</span>： <span class="math display">\[
+\sum_{a=1}^m u_a=0,\qquad
+\langle u_a,u_a\rangle=1-\frac1m,\qquad
+\langle u_a,u_b\rangle=-\frac1m\ (a\ne b).
+\tag{1.2}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 逐分量展开：<span class="math inline">\(\sum_a(e_a-\frac1m\mathbf 1)=\mathbf 1-\mathbf 1=0\)</span>； &gt; <span class="math display">\[
+&gt; \langle u_a,u_a\rangle=1-\frac2m+\frac{m}{m^2}=1-\frac1m,
+&gt; \qquad
+&gt; \langle u_a,u_b\rangle=0-\frac1m-\frac1m+\frac{m}{m^2}=-\frac1m .
+&gt; \]</span> &gt; <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> <span class="math inline">\(u_a\)</span> 全落在超平面 <span class="math inline">\(H_Q\)</span> 内；两两内积只有「自己」与「别人」两个值，故这族向量 在 <span class="math inline">\(H_Q\)</span> 里是<strong>等长等角</strong>的。归一化后 <span class="math display">\[
+\rho=\frac{-1/m}{1-1/m}=-\frac1{m-1}=-\frac1D .
+\tag{1.3}
+\]</span></p>
+<p><strong>Lean 指针</strong>：<code>Zero/Zb068_Simplex.lean</code>，主定理 <code>zb068_simplex_sum_zero</code>、<code>zb068_simplex_self</code>、 <code>zb068_simplex_pair</code>、<code>zb068_simplex_rho</code>、<code>zb068_simplex_equilateral</code>。</p>
+<hr />
+<h2 id="gram-矩阵与秩">§2 Gram 矩阵与秩</h2>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（Gram 矩阵）.</strong> <span class="math inline">\(G_{ab}:=\langle u_a,u_b\rangle\)</span>。由 (1.2)， <span class="math display">\[
+G=(1-\rho)I+\rho J,
+\tag{2.1}
+\]</span> 其中 <span class="math inline">\(J\)</span> 是全 1 矩阵，<span class="math inline">\(\rho=-1/(m-1)\)</span>。</p>
+</blockquote>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（行和）.</strong> 对任意 <span class="math inline">\(\rho\)</span>， <span class="math display">\[
+G\mathbf 1=\bigl(1+(m-1)\rho\bigr)\mathbf 1 .
+\tag{2.2}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(I\mathbf 1=\mathbf 1\)</span>、<span class="math inline">\(J\mathbf 1=m\mathbf 1\)</span>，故 <span class="math inline">\(G\mathbf 1=(1-\rho)\mathbf 1+\rho m\mathbf 1=(1+(m-1)\rho)\mathbf 1\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-3"><strong>定理 2.3（秩唯一性）.</strong> 设 <span class="math inline">\(3\le m\)</span>、<span class="math inline">\(\rho\ne1\)</span>，且 <span class="math inline">\(\operatorname{rank}G=m-1\)</span>。则 <span class="math display">\[
+\rho=-\frac1{m-1}.
+\tag{2.3}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 若 <span class="math inline">\(1+(m-1)\rho\ne0\)</span>，则 <span class="math inline">\(Gx=0\)</span> 逐分量给 <span class="math inline">\((1-\rho)x_i+\rho S=0\)</span>（<span class="math inline">\(S=\sum_jx_j\)</span>）， 故 <span class="math inline">\(x\)</span> 是常向量 <span class="math inline">\(c\mathbf 1\)</span>；代入行和得 <span class="math inline">\(c(1+(m-1)\rho)=0\)</span>，故 <span class="math inline">\(c=0\)</span>，即 <span class="math inline">\(\ker G=\{0\}\)</span>， <span class="math inline">\(\operatorname{rank}G=m\)</span>，与 <span class="math inline">\(\operatorname{rank}G=m-1\)</span> 矛盾。故 <span class="math inline">\(1+(m-1)\rho=0\)</span>，解出 (2.3)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>秩表（三种情形）</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(\rho\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(G\)</span></th>
+<th style="text-align: left;">秩</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(J\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(-1/(m-1)\)</span></td>
+<td style="text-align: left;">全 1 向量落核</td>
+<td style="text-align: left;"><span class="math inline">\(m-1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">其他</td>
+<td style="text-align: left;"><span class="math inline">\(\ker G=\{0\}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(m\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Lean 指针</strong>：<code>Zero/Zb068_GramRank.lean</code>，主定理 <code>zb068_gram_mulVec_one</code>、 <code>zb068_gram_kernel_one</code>、<code>zb068_gram_rank_forces_rho</code>。</p>
+<hr />
+<h2 id="正则单纯形">§3 正则单纯形</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（正则单纯形）.</strong> <span class="math inline">\(m\ge1\)</span> 时，<span class="math inline">\(u_1,\dots,u_m\)</span> 是 <span class="math inline">\(H_Q\)</span> 里的正则 <span class="math inline">\((m-1)\)</span>-单纯形： 它们张成 <span class="math inline">\(H_Q\)</span>，两两距离相等，且任意两点的内积相同。</p>
+</blockquote>
+<p><em>证明.</em> 由定理 1.2，<span class="math inline">\(\sum_au_a=0\)</span>、<span class="math inline">\(\langle u_a,u_a\rangle=1-1/m\)</span>、<span class="math inline">\(\langle u_a,u_b\rangle=-1/m\)</span>； 故两两距离平方 <span class="math display">\[
+\|u_a-u_b\|^2=\langle u_a,u_a\rangle+\langle u_b,u_b\rangle-2\langle u_a,u_b\rangle
+=2\Bigl(1-\frac1m\Bigr)+\frac2m=2
+\tag{3.1}
+\]</span> 与 <span class="math inline">\(a,b\)</span> 无关。<span class="math inline">\(m\)</span> 个点、两两等距、落在 <span class="math inline">\((m-1)\)</span> 维超平面内，即正则 <span class="math inline">\((m-1)\)</span>-单纯形。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>两个具体角</strong>：</p>
+<ul>
+<li><span class="math inline">\(D=3\)</span>（<span class="math inline">\(m=4\)</span>）：<span class="math inline">\(\rho=-1/3\)</span>，即正四面体的中心角；</li>
+<li><span class="math inline">\(D=4\)</span>（<span class="math inline">\(m=5\)</span>）：<span class="math inline">\(\rho=-1/4\)</span>，即四维正则单纯形的中心角。</li>
+</ul>
+<p id="cor-3-2"><strong>推论 3.2（秩条件选出正则单纯形）.</strong> 在等长等角族 <span class="math inline">\(G=(1-\rho)I+\rho J\)</span> 内， <span class="math inline">\(\operatorname{rank}G=D\)</span> 的唯一成员是 <span class="math inline">\(\rho=-1/D\)</span>，即定理 3.1 的正则单纯形。</p>
+<p><em>证明.</em> 由定理 2.3，秩 <span class="math inline">\(m-1=D\)</span> 逼出 <span class="math inline">\(\rho=-1/(m-1)=-1/D\)</span>；代回 (2.1) 即得定理 3.1 的 Gram 矩阵。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Lean 指针</strong>：<code>Zero/Zb068_Simplex.lean</code>，主定理 <code>zb068_simplex_equilateral</code>、 <code>zb068_simplex_rho_tetra</code>（<span class="math inline">\(m=4\)</span>）、<code>zb068_simplex_rho_five</code>（<span class="math inline">\(m=5\)</span>）。</p>
+<hr />
+<h2 id="记账">§4 记账</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(m=D+1\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">由 Zb003／Zb011 的计数读法给；本篇不重推</td>
+</tr>
+<tr>
+<td style="text-align: left;">通道向量等长等角</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">「无偏好」的几何读法</td>
+</tr>
+<tr>
+<td style="text-align: left;">零和、等长、等角、Gram 行和</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">定理 1.2、2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">秩唯一性 <span class="math inline">\(\rho=-1/D\)</span></td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">定理 2.3（给定等长等角族）</td>
+</tr>
+<tr>
+<td style="text-align: left;">正则单纯形</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">定理 3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">「色空间 <span class="math inline">\(\mathbb C^3\)</span> 是基本对象」</td>
+<td style="text-align: left;">具名输入（C）</td>
+<td style="text-align: left;">属 Zb032，不是本篇</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="量纲">§5 量纲</h2>
+<p>全部为有限维实内积与矩阵秩；无量纲。本篇不引入有量纲常数。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.2</td>
+<td style="text-align: left;">零和、等长、等角</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;">Gram 行和</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.3</td>
+<td style="text-align: left;">秩唯一性 <span class="math inline">\(\rho=-1/(m-1)\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.1</td>
+<td style="text-align: left;">正则单纯形</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 3.2</td>
+<td style="text-align: left;">秩条件选出正则单纯形</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(m=D+1\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb068,
+  title  = {通道几何：正则单纯形与 Gram 秩},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb068},
+  url    = {https://sdoygb.github.io/Zero/Zb068/}
+}</pre></div><div class="nav"><a href="../Zb067/">← Zb067</a><a href="../Zb069/">Zb069 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

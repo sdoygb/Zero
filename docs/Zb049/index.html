@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb049 · 引擎：更新映射、轨道的周期结构、以及 Lyapunov 判据下的收敛</title>
+<meta name="description" content="引擎：更新映射、轨道的周期结构、以及 Lyapunov 判据下的收敛">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb049 · 引擎：更新映射、轨道的周期结构、以及 Lyapunov 判据下的收敛</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb004（守恒与流）、Zb007（稳态）、Zb043（毁灭—重播种）、Zb046（慢模）</td></tr><tr><th>登记日期</th><td>2026-10-30</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇文章把”引擎”写成<strong>一个映射加一条判据</strong>，并把它的行为算清：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{引擎}:\ T:X\to X\quad(\text{离散更新});\\
+&amp;\textbf{有限}:\ |X|&lt;\infty\ \Longrightarrow\ \text{每条轨道终将周期};\\
+&amp;\textbf{判据}:\ \text{存在严格 Lyapunov 函数}\ \Phi\ \Longrightarrow\ \text{唯一不动点且全轨道收敛到它}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>周期化（定理 1.2）</strong>：有限状态集上，每条轨道在 <span class="math inline">\(|X|\)</span> 步内进入周期，且周期 <span class="math inline">\(\le|X|\)</span>。</li>
+<li><strong>收敛判据（定理 2.1）</strong>：严格递减的整值 Lyapunov 函数迫使轨道落到不动点。</li>
+<li><strong>收缩判据（命题 2.3）</strong>：在度量空间上，压缩映射给唯一不动点（Banach），并给出 <span class="math inline">\(O(q^n)\)</span> 的收敛速率。</li>
+<li><strong>线性化（定理 5.1／5.2／5.3）</strong>：<strong>有限阶线性递推</strong>补全状态后成为矩阵推进，故有特征方程；二阶递推 <span class="math inline">\(h_{n+1}=(c+1)h_n-ch_{n-1}\)</span> 在 <span class="math inline">\(c\ne1\)</span> 时的通解是 <span class="math inline">\(\alpha+\beta c^n\)</span>（<span class="math inline">\(c=1\)</span> 时为 <span class="math inline">\(\alpha+\beta n\)</span>）；形如 <span class="math inline">\(\lambda^2=S(\lambda+1)\)</span> 的两根一正一负。</li>
+</ol>
+<p><strong>一处记账</strong>：「引擎是离散映射 <span class="math inline">\(T\)</span>」是<strong>结构选择（I）</strong>——连续时间或带噪声的更新是别的取法</p>
+<p><strong>这一笔为什么只能是结构选择（不能由公理定出）.</strong> 公理②（不设权重）给出的是<strong>计数测度</strong>：它说”体系不含选择规则”，故可用测度只有均匀计数（Zb001 §1.2 的 (iii)）。但”不设权重”本身<strong>不指定</strong>引擎——它只规定”若有引擎，它不能带偏好”。要把引擎<strong>定死</strong>成”每条允许的移动都被实例化”（即补偿图上的均匀游走），需要<strong>另加一句</strong>：</p>
+<blockquote>
+<p><strong>（全分支读法）</strong> 每个被允许的运动都被实例化，不从中选一个。</p>
+</blockquote>
+<p>这一句<strong>不在</strong>本库的两条公理里。故：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">有公理②</th>
+<th style="text-align: left;">再有”全分支”</th>
+<th style="text-align: left;">引擎</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">✓</td>
+<td style="text-align: left;">✗</td>
+<td style="text-align: left;">结构选择（I）：只要求不带偏好</td>
+</tr>
+<tr>
+<td style="text-align: left;">✓</td>
+<td style="text-align: left;">✓</td>
+<td style="text-align: left;"><strong>唯一</strong>：补偿图上的均匀游走（§4.5 的定理 4.7）</td>
+</tr>
+</tbody>
+</table>
+<p>故 §4.5 给出的那个具体引擎，其”唯一性”来自<strong>“全分支”这一条</strong>，而不是来自公理②。本库把”全分支”留作结构选择，引擎的取法因此保持为 (I)。；给定它，三条都是定理。</p>
+<hr />
+<h2 id="更新映射与轨道">§1 更新映射与轨道</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（引擎与轨道）.</strong> <strong>引擎</strong>是映射 <span class="math inline">\(T:X\to X\)</span>。轨道为</p>
+</blockquote>
+<p><span class="math display">\[
+x_{n+1}=T(x_n),\qquad n\ge0 .
+\tag{1.1}
+\]</span></p>
+<p>若 <span class="math inline">\(x_m=x_n\)</span>（<span class="math inline">\(m&lt;n\)</span>），称轨道<strong>周期化</strong>，周期为 <span class="math inline">\(n-m\)</span>；若 <span class="math inline">\(T(x)=x\)</span>，称 <span class="math inline">\(x\)</span> 为<strong>不动点</strong>（与 Zb007 的稳态是同一对象）。</p>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（有限状态集必然周期化）.</strong> 若 <span class="math inline">\(|X|=N&lt;\infty\)</span>，则每条轨道满足</p>
+</blockquote>
+<p><span class="math display">\[
+x_{j+k}=x_j\ \text{对某个}\ 1\le k\le N\ \text{与某个}\ 0\le j\le N-1 .
+\tag{1.2}
+\]</span></p>
+<p><em>证明.</em> 看前 <span class="math inline">\(N+1\)</span> 个点 <span class="math inline">\(x_0,\dots,x_N\)</span>：它们都在 <span class="math inline">\(N\)</span> 元集合里，由鸽笼原理存在 <span class="math inline">\(0\le j&lt;m\le N\)</span> 使 <span class="math inline">\(x_j=x_m\)</span>。取 <span class="math inline">\(k=m-j\le N\)</span>，则确定性更新给出 <span class="math inline">\(x_{j+k}=x_m=x_j\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-1-3"><strong>推论 1.3（终态的两种形态）.</strong> 有限引擎的每条轨道最终落入</p>
+</blockquote>
+<p><span class="math display">\[
+\text{一个不动点}\quad\text{或}\quad\text{一个长度}\ge2\ \text{的循环}.
+\tag{1.3}
+\]</span></p>
+<p><em>证明.</em> 由 (1.2) 得周期段；若周期为 <span class="math inline">\(1\)</span> 则是不动点。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (1.3) 把”终态”分成两类。要把循环排除、只留下不动点，需要额外判据——那就是 §2。</p>
+<hr />
+<h2 id="收敛判据">§2 收敛判据</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（严格 Lyapunov 判据，有限情形）.</strong> 设 <span class="math inline">\(|X|&lt;\infty\)</span>，且存在函数 <span class="math inline">\(\Phi:X\to\mathbb Z\)</span> 与常数 <span class="math inline">\(c&gt;0\)</span> 使</p>
+</blockquote>
+<p><span class="math display">\[
+\Phi\bigl(T(x)\bigr)\ \le\ \Phi(x)-c\qquad(\text{对所有非不动点 }x).
+\tag{2.1}
+\]</span></p>
+<p>则每条轨道在有限步内到达不动点，且不动点存在。</p>
+<p><em>证明.</em> 沿轨道 <span class="math inline">\(\Phi(x_{n+1})\le\Phi(x_n)-c\)</span>，故 <span class="math inline">\(\Phi\)</span> 严格下降。由于 <span class="math inline">\(X\)</span> 有限，<span class="math inline">\(\Phi\)</span> 的取值有下界 <span class="math inline">\(\min_X\Phi\)</span>；下降序列不能无限，故存在某个 <span class="math inline">\(n\)</span> 使 (2.1) 的严格不等式无法再取——这只能发生在 <span class="math inline">\(x_n\)</span> 是不动点（因为非不动点必使 <span class="math inline">\(\Phi\)</span> 至少降 <span class="math inline">\(c\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-2"><strong>推论 2.2（循环的形态）.</strong> 在定理 2.1 的条件下，轨道上的循环只能是长度 <span class="math inline">\(1\)</span>（即落在不动点上）。</p>
+</blockquote>
+<p><em>证明.</em> 沿循环走一圈，<span class="math inline">\(\Phi\)</span> 必须回到原值，但每步至少降 <span class="math inline">\(c&gt;0\)</span>，矛盾。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (2.1) 是”引擎必然停下来”的精确判据。它要求两点：<strong>状态有限</strong>（或 <span class="math inline">\(\Phi\)</span> 有下界）与<strong>每步严格下降</strong>。缺任何一个，周期轨道都可能存在。</p>
+<blockquote>
+<p id="prop-2-3"><strong>命题 2.3（<span class="math inline">\(\Phi\)</span> 取能量时的三个条件）.</strong> 在本库的语境里 <span class="math inline">\(\Phi\)</span> 可取 Zb008 的能量 <span class="math inline">\(E=\varphi^{\mathsf T}L\varphi\)</span>。定理 2.1 要用上去，需要<strong>三条</strong>同时成立：</p>
+</blockquote>
+<p><span class="math display">\[
+\text{(a) }X\ \text{有限};\qquad
+\text{(b) }E\ \text{在每个非不动点严格下降};\qquad
+\text{(c) }E\ \text{有下界}.
+\tag{2.2}
+\]</span></p>
+<p>其中 (a) + (b) 才给出 (2.1) 里的<strong>一致间隙</strong> <span class="math inline">\(c&gt;0\)</span>：</p>
+<p><span class="math display">\[
+c:=\min_{x\ \text{非不动点}}\bigl(E(x)-E(Tx)\bigr)&gt;0
+\qquad(\text{有限个正数的最小值}).
+\tag{2.3}
+\]</span></p>
+<p><em>证明.</em> <span class="math inline">\(L\)</span> 半正定给 <span class="math inline">\(E\ge0\)</span>，即 (c)。在有限 <span class="math inline">\(X\)</span> 上，<span class="math inline">\(\{E(x)-E(Tx):x\ \text{非不动点}\}\)</span> 是<strong>有限集</strong>，每项由 (b) 为正，故最小值 <span class="math inline">\(c&gt;0\)</span> 存在——(2.3) 成立，即 (2.1)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>边界（(a) 不能省）.</strong> 若 <span class="math inline">\(X\)</span> 无限而只有逐点严格下降（无一致间隙），轨道可能<strong>收敛而不到达</strong>——例如 <span class="math inline">\(X=\{1/n\}\cup\{0\}\)</span>、<span class="math inline">\(T(1/n)=1/(n+1)\)</span>、<span class="math inline">\(T(0)=0\)</span>：<span class="math inline">\(E\)</span> 沿轨道严格降、有下界，但起点 <span class="math inline">\(1\)</span> 永远到不了 <span class="math inline">\(0\)</span>。故”有下界”本身<strong>不足以</strong>用定理 2.1。</p>
+<hr />
+<h2 id="度量空间上的收缩">§3 度量空间上的收缩</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（Banach 收缩）.</strong> 设 <span class="math inline">\((X,d)\)</span> 完备，<span class="math inline">\(T\)</span> 满足</p>
+</blockquote>
+<p><span class="math display">\[
+d\bigl(T(x),T(y)\bigr)\ \le\ q\,d(x,y),\qquad 0&lt;q&lt;1 .
+\tag{3.1}
+\]</span></p>
+<p>则 <span class="math inline">\(T\)</span> 有唯一不动点 <span class="math inline">\(x_*\)</span>，且对任意 <span class="math inline">\(x_0\)</span>：</p>
+<p><span class="math display">\[
+d(x_n,x_*)\ \le\ \frac{q^n}{1-q}\,d\bigl(x_0,T(x_0)\bigr).
+\tag{3.2}
+\]</span></p>
+<p><em>证明（结构）.</em> <strong>Cauchy</strong>：对 <span class="math inline">\(n&lt;m\)</span>，三角不等式与 (3.1) 迭代给</p>
+<p><span class="math display">\[
+d(x_n,x_m)\le\sum_{k=n}^{m-1}d(x_k,x_{k+1})\le\Bigl(\sum_{k\ge n}q^k\Bigr)d(x_0,T x_0)=\frac{q^n}{1-q}d(x_0,Tx_0),
+\]</span></p>
+<p>故 <span class="math inline">\((x_n)\)</span> 是 Cauchy 列，由完备性收敛到某个 <span class="math inline">\(x_*\)</span>。 <strong>不动点</strong>：<span class="math inline">\(T\)</span> 连续（由 (3.1)），故 <span class="math inline">\(T(x_*)=\lim T(x_n)=\lim x_{n+1}=x_*\)</span>。 <strong>唯一</strong>：若 <span class="math inline">\(T(x_*)=x_*\)</span> 与 <span class="math inline">\(T(y_*)=y_*\)</span>，则 <span class="math inline">\(d(x_*,y_*)=d(Tx_*,Ty_*)\le q\,d(x_*,y_*)\)</span>，由 <span class="math inline">\(q&lt;1\)</span> 得 <span class="math inline">\(d=0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（速率的读法）.</strong> (3.2) 说明误差按 <span class="math inline">\(q^n\)</span> <strong>几何衰减</strong>；<span class="math inline">\(q\)</span> 越接近 <span class="math inline">\(1\)</span>，收敛越慢。</p>
+</blockquote>
+<p><em>证明.</em> 右边是关于 <span class="math inline">\(n\)</span> 的指数式。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (3.1) 与 (2.1) 是两个不同强度的判据：Banach 给<strong>速率</strong>且不要求有限状态；Lyapunov 给<strong>终止性</strong>但不管速率。两者可以同时用。</p>
+<hr />
+<h2 id="与相邻篇章的衔接">§4 与相邻篇章的衔接</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">关系</th>
+<th style="text-align: left;">表述</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">稳态</td>
+<td style="text-align: left;">引擎的不动点就是 Zb007 的稳态</td>
+<td style="text-align: left;">定义 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">耗散</td>
+<td style="text-align: left;">每步降能量的引擎满足定理 2.1</td>
+<td style="text-align: left;">命题 2.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">快慢分离</td>
+<td style="text-align: left;">慢模算子 <span class="math inline">\(S\)</span>（Zb046）本身可作引擎</td>
+<td style="text-align: left;">Zb046 定理 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">线性化</td>
+<td style="text-align: left;">有限阶线性递推补全后成矩阵推进，有特征方程（§5）</td>
+<td style="text-align: left;">定理 5.1–5.3</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p id="prop-4-1"><strong>命题 4.1（引擎与守恒的关系）.</strong> 若引擎保一个非平凡的守恒量（Zb004 的 <span class="math inline">\(Bf\)</span> 型），则守恒量的水平集在 <span class="math inline">\(T\)</span> 下不变。</p>
+</blockquote>
+<p><em>证明.</em> 设 <span class="math inline">\(C:X\to\mathbb R\)</span> 满足 <span class="math inline">\(C(Tx)=C(x)\)</span>。则对任意 <span class="math inline">\(c\)</span>，<span class="math inline">\(C^{-1}(c)\)</span> 在 <span class="math inline">\(T\)</span> 下封闭：<span class="math inline">\(x\in C^{-1}(c)\Rightarrow C(Tx)=C(x)=c\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 命题 4.1 说明守恒量与 Lyapunov 函数可以共存：前者给<strong>约束</strong>（轨道不离开水平集），后者给<strong>方向</strong>（在水平集内下降）。两者合起来才是”有守恒的耗散引擎”。</p>
+<hr />
+<h2 id="一个具体的引擎平衡词上的补偿图">§4.5 一个具体的引擎：平衡词上的补偿图</h2>
+<p>前面的引擎 <span class="math inline">\(T\)</span> 一直是<strong>任意</strong>映射。本节的这一条把它<strong>具体化</strong>——给出一个由已建结构唯一确定的 <span class="math inline">\(T\)</span>，并证明它满足”计数测度是平稳分布”。</p>
+<blockquote>
+<p id="def-4-5"><strong>定义 4.5（补偿图）.</strong> 固定偶 <span class="math inline">\(L\)</span>，取 <span class="math inline">\(X=\mathcal W_L\)</span>（Zb003 的平衡词集，<span class="math inline">\(|\mathcal W_L|=\binom{L}{L/2}\)</span>）。对 <span class="math inline">\(w\in X\)</span>，把任意一对 <span class="math inline">\((+1,-1)\)</span> 交换（即 Zb004 定义 1.1 的补偿移动 <span class="math inline">\(x\mapsto x+e_v-e_u\)</span> 在词上的写法）作为一条边。</p>
+</blockquote>
+<blockquote>
+<p id="prop-4-6"><strong>命题 4.6（补偿图正则且连通）.</strong></p>
+</blockquote>
+<p><span class="math display">\[
+\deg(w)=\#\{+1\}\times\#\{-1\}=\frac L2\cdot\frac L2=\Bigl(\frac L2\Bigr)^{2}\quad(\text{对一切 }w),
+\tag{4.3}
+\]</span></p>
+<p>即图是 <span class="math inline">\(\bigl(\tfrac L2\bigr)^2\)</span>-正则的；且它连通。</p>
+<p><em>证明.</em> <strong>正则</strong>：平衡词恰有 <span class="math inline">\(L/2\)</span> 个 <span class="math inline">\(+1\)</span> 与 <span class="math inline">\(L/2\)</span> 个 <span class="math inline">\(-1\)</span>，可交换的对数就是两者的乘积——与 <span class="math inline">\(w\)</span> 无关。 <strong>连通</strong>：对任意 <span class="math inline">\(w,w&#39;\)</span>，从最左一个不同的位置起，把 <span class="math inline">\(w\)</span> 该处的符号与一个”还不对”的对侧符号交换，直到与 <span class="math inline">\(w&#39;\)</span> 逐位相同；每一步都是合法的补偿移动，且步数有限。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-4-7"><strong>定理 4.7（均匀计数测度是平稳分布）.</strong> 在补偿图上取”每边等权”的游走（每次从 <span class="math inline">\(\deg(w)\)</span> 条边里等概率选一条），则均匀分布 <span class="math inline">\(\pi(w)=1/|X|\)</span> 满足</p>
+</blockquote>
+<p><span class="math display">\[
+\sum_{u}\pi(u)\,P(u\to w)=\pi(w)\qquad(\forall w).
+\tag{4.4}
+\]</span></p>
+<p><em>证明.</em> 正则无向图上，<span class="math inline">\(P(u\to w)=1/\deg(u)=1/d\)</span> 当 <span class="math inline">\(u\sim w\)</span>。左边 <span class="math inline">\(=\sum_{u\sim w}\frac1{|X|}\cdot\frac1d=\frac{\deg(w)}{|X|d}=\frac{1}{|X|}=\pi(w)\)</span>（用正则性 <span class="math inline">\(\deg(w)=d\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（自算）.</strong> <span class="math inline">\(L=4,6,8\)</span>：<span class="math inline">\(|\mathcal W_L|=6,20,70\)</span>（<span class="math inline">\(=\binom{L}{L/2}\)</span>）；度的取值集合分别是 <span class="math inline">\(\{4\},\{9\},\{16\}\)</span>（恰为 <span class="math inline">\((L/2)^2\)</span>，全图同度）；BFS 给分量数 <span class="math inline">\(1\)</span>（连通）。</p>
+<p><strong>读法（这条买回什么）.</strong> 它把”引擎”从任意映射变成<strong>由结构定出的</strong>一个：<strong>移动的集合</strong>由 Zb004 给、<strong>状态集</strong>由 Zb003 给，剩下的只是”每条边等权”这一条——而那正是公理②（不设权重）所排除的那种选择。故在这个具体情形里，<span class="math inline">\(T\)</span> 不是自由参数。</p>
+<p><strong>边界</strong>：这条给的是<strong>荷分布的</strong>游走；它与舞台（度规）的演化无关——舞台的 <span class="math inline">\(K^{\rm TT}\)</span> 演化律仍不在本篇范围内。</p>
+<hr />
+<h2 id="l4-补偿图的谱">§4.6 <span class="math inline">\(L=4\)</span> 补偿图的谱</h2>
+<p>§4.5 把引擎定成补偿图上的均匀游走。<span class="math inline">\(L=4\)</span> 时状态集只有 6 个平衡词，图可完全写出； 本节给出它的谱与谱隙。</p>
+<blockquote>
+<p id="prop-4-8"><strong>命题 4.8（<span class="math inline">\(L=4\)</span> 的谱落在三个值上）.</strong> 取 <span class="math inline">\(L=4\)</span> 的补偿图邻接矩阵 <span class="math inline">\(A\)</span>（6 个平衡词， 每点 4 个邻居）。则 <span class="math display">\[
+(A-4I)\,A\,(A+2I)=0,
+\tag{4.5}
+\]</span> 故 <span class="math inline">\(\operatorname{spec}(A)\subseteq\{4,0,-2\}\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 逐项验证 (4.5) 的 <span class="math inline">\(6\times6\)</span> 矩阵为零；等价地，每个顶点的邻居指示向量满足 <span class="math inline">\(A^3-2A^2-8A=0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-4-9"><strong>推论 4.9（谱隙）.</strong> 令 <span class="math inline">\(P=A/4\)</span>。则 <span class="math inline">\(P\)</span> 的非主特征值满足 <span class="math inline">\(|\lambda|\le1/2\)</span>，故谱隙 <span class="math display">\[
+\mathrm{gap}(P)\ge\frac12,\qquad \tau_{\rm rel}\le2\ \text{步}.
+\tag{4.6}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 由 (4.5)，<span class="math inline">\(P\)</span> 的特征值落在 <span class="math inline">\(\{1,0,-1/2\}\)</span>；主特征值 <span class="math inline">\(1\)</span> 由均匀向量取到， 其余 <span class="math inline">\(|\lambda|\le1/2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>记账（重数）.</strong> <span class="math inline">\(4\)</span> 与 <span class="math inline">\(0\)</span> 确实出现（均匀向量；行相同给出的核向量）。<span class="math inline">\(0\)</span> 的三重与 <span class="math inline">\(-2\)</span> 的二重 由迹等式 <span class="math inline">\(4+0\cdot m_0-2\cdot m_2=0\)</span> 与维数 <span class="math inline">\(6\)</span> 给出；这两个重数记在账本里，本篇用 「谱落在 <span class="math inline">\(\{4,0,-2\}\)</span>」与「<span class="math inline">\(4,0\)</span> 出现」来支撑谱隙 (4.6)。</p>
+<p><strong>Lean 指针</strong>：<code>Zero/Zb049_Spectrum.lean</code>，主定理 <code>zb049_mobility_regular</code>、 <code>zb049_mobility_trace</code>、<code>zb049_spectrum_annihilator</code>、<code>zb049_uniform_stationary</code>。</p>
+<blockquote>
+<p id="cor-4-10"><strong>推论 4.10（共扼闭包：对径 Z2）.</strong> 对径映射 <span class="math inline">\(s=(0\,5)(1\,4)(2\,3)\)</span> 保持邻接矩阵； 0 特征向量 <span class="math inline">\(e_0-e_5\)</span> 在 <span class="math inline">\(s\)</span> 下变号，<span class="math inline">\(-2\)</span> 特征向量 <span class="math inline">\(e_0+e_5-e_2-e_3\)</span> 在 <span class="math inline">\(s\)</span> 下不变。 故共扼后的 0／<span class="math inline">\(-2\)</span> 特征方程仍是同一方程。</p>
+</blockquote>
+<p><em>证明.</em> 图在 <span class="math inline">\(s\)</span> 下逐元不变；对向量逐分量验证变换律；特征方程由 <span class="math inline">\(Av=\lambda v\)</span> 与图不变性得到。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>档位.</strong> 共扼闭包（推论）：只补八面体特征空间的 Z2 对称，不引入新物理输入。机器检查：<code>zb049_mobility_adj_antipodal</code>、<code>zb049_zero_eigenvector_antipodal</code>、<code>zb049_minus_two_eigenvector_antipodal</code>（<code>Zero/Zb049_Spectrum.lean</code>）；S/L/A 判据见 Zb070 §2。</p>
+<hr />
+<h2 id="线性化补全状态后的特征方程">§5 线性化：补全状态后的特征方程</h2>
+<p>§1–§3 讲的是<strong>有限映射</strong>的定性行为（周期化、收敛）。本节补一个定量工具：<strong>把有限阶线性递推写成矩阵推进</strong>，从而有特征方程与闭式。</p>
+<blockquote>
+<p id="thm-5-1"><strong>定理 5.1（有限阶线性递推 ⟹ 矩阵推进）.</strong> 若引擎的每一步由前 <span class="math inline">\(r\)</span> 个历史量的<strong>固定线性组合</strong>给出，则可把状态<strong>补全</strong>为一个有限维向量 <span class="math inline">\(H_n\)</span>，使一步推进成为<strong>矩阵</strong>映射</p>
+</blockquote>
+<p><span class="math display">\[
+H_{n+1}=M\,H_n,\qquad M\ \text{与}\ n\ \text{无关}.
+\tag{5.1}
+\]</span></p>
+<p>于是 <span class="math inline">\(H_n=M^nH_0\)</span>，增长率由 <span class="math inline">\(M\)</span> 的谱给。</p>
+<p><em>证明.</em> 设 <span class="math inline">\(h_{n+1}=\sum_{k=0}^{r-1}a_kh_{n-k}\)</span>（<span class="math inline">\(a_k\)</span> 固定）。取 <span class="math inline">\(H_n=(h_n,h_{n-1},\dots,h_{n-r+1})^{\mathsf T}\)</span>，则 <span class="math inline">\(H_{n+1}=MH_n\)</span>，其中 <span class="math inline">\(M\)</span> 的第一行是 <span class="math inline">\((a_0,\dots,a_{r-1})\)</span>，次对角线全为 <span class="math inline">\(1\)</span>，其余为 <span class="math inline">\(0\)</span>。故一步推进是线性的。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-5-2"><strong>定理 5.2（二阶递推的闭式）.</strong> 若某量满足</p>
+</blockquote>
+<p><span class="math display">\[
+h_{n+1}=(c+1)h_n-c\,h_{n-1}\qquad(c\ne1\ \text{常数}),
+\tag{5.2}
+\]</span></p>
+<p>则其特征多项式是 <span class="math inline">\((r-1)(r-c)\)</span>；<span class="math inline">\(c\ne1\)</span> 时通解为</p>
+<p><span class="math display">\[
+h_n=\alpha+\beta\,c^{\,n},
+\tag{5.3}
+\]</span></p>
+<p>而 <span class="math inline">\(c=1\)</span>（重根）时通解为 <span class="math inline">\(h_n=\alpha+\beta n\)</span>。</p>
+<p><em>证明.</em> 代入 <span class="math inline">\(h_n=r^n\)</span> 得 <span class="math inline">\(r^2-(c+1)r+c=0\)</span>，即 <span class="math inline">\((r-1)(r-c)=0\)</span>，两根 <span class="math inline">\(1\)</span> 与 <span class="math inline">\(c\)</span>。<span class="math inline">\(c\ne1\)</span> 时两个线性无关解是 <span class="math inline">\(1^n=1\)</span> 与 <span class="math inline">\(c^n\)</span>，故通解形如 (5.3)；<span class="math inline">\(c=1\)</span> 时两根重合，通解为 <span class="math inline">\(\alpha+\beta n\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（数值）.</strong> 取 <span class="math inline">\(c=1.7\)</span>、<span class="math inline">\(h_0=1\)</span>、<span class="math inline">\(h_1=3\)</span>，按 (5.2) 递推 <span class="math inline">\(12\)</span> 项；用前两项定 <span class="math inline">\(\alpha=h_0-\beta\)</span>、<span class="math inline">\(\beta=\frac{h_1-h_0}{c-1}\)</span>，再与 (5.3) 对比：<strong>最大差 <span class="math inline">\(3.9\times10^{-12}\)</span></strong>。</p>
+<blockquote>
+<p id="thm-5-3"><strong>定理 5.3（两条特征的合成形式）.</strong> 若特征方程形如</p>
+</blockquote>
+<p><span class="math display">\[
+\lambda^2=S(\lambda+1)\qquad(S\ \text{由推进的计数数据给}),
+\tag{5.4}
+\]</span></p>
+<p>则两根为</p>
+<p><span class="math display">\[
+\lambda_\pm=\frac{S\pm\sqrt{S^2+4S}}{2},
+\tag{5.5}
+\]</span></p>
+<p>一正一负（<span class="math inline">\(S&gt;0\)</span>）：正的给增长模态，负的给交替衰减模态。</p>
+<p><em>证明.</em> 把 (5.4) 写成 <span class="math inline">\(\lambda^2-S\lambda-S=0\)</span>，代求根公式即得；<span class="math inline">\(S&gt;0\)</span> 时 <span class="math inline">\(\sqrt{S^2+4S}&gt;S\)</span>，故两根异号。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（数值）.</strong> <span class="math inline">\(S=3\)</span>：<span class="math inline">\(\lambda_+=3.791288\)</span>、<span class="math inline">\(\lambda_-=-0.791288\)</span>；代回 <span class="math inline">\(\lambda^2-S\lambda-S\)</span> 得 <span class="math inline">\(0\)</span>（逐位）。</p>
+<p><strong>读法（“为什么是幂”——这条与本库别处的一处结构性事实同源）.</strong></p>
+<p>定理 5.2 的闭式里出现 <span class="math inline">\(c^n\)</span>，原因是<strong>每步的比相同</strong>。若每步的比不同，解就会依赖整条剖面而不是单一比值。同一个道理在 Zb031 定理 2.4 里以另一种形式出现：中微子质量的 <span class="math inline">\((2/9)^{15}\)</span> 之所以是<strong>幂</strong>，正因为那条链上每一步的联合权重都是 <span class="math inline">\(2/9\)</span>。两处是同一件事（常比 ⟹ 幂）的两个实例。</p>
+<p><strong>边界（这条工具的范围）.</strong> 定理 5.1 要求<strong>递推本身是线性的</strong>（有限阶线性递推）；一般的有限记忆非线性映射不会被补全成线性。<strong>补全是否唯一、以及不同的补全是否给同一个谱</strong>，是两个不同的问题；本节不涉及。</p>
+<hr />
+<h2 id="记账">§6 记账</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">引擎 = 离散映射</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">连续时间／带噪声是别的取法</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lyapunov 函数 <span class="math inline">\(\Phi\)</span></td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">给定它，判据成立</td>
+</tr>
+<tr>
+<td style="text-align: left;">收缩常数 <span class="math inline">\(q\)</span></td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">由引擎的显式形式定</td>
+</tr>
+<tr>
+<td style="text-align: left;">周期化、收敛、唯一性</td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">定理 1.2、2.1、3.1</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="量纲">§7 量纲</h2>
+<ul>
+<li><span class="math inline">\(\Phi\)</span> 取能量量纲（Zb008）；<span class="math inline">\(q\)</span> 无量纲。</li>
+<li>本篇不引入有量纲常数。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.2／推论 1.3</td>
+<td style="text-align: left;">有限状态必周期化；两种终态</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1／推论 2.2</td>
+<td style="text-align: left;">Lyapunov 判据；循环长度为 1</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.3</td>
+<td style="text-align: left;"><span class="math inline">\(\Phi\)</span> 取能量时的三条条件；一致间隙 <span class="math inline">\(c&gt;0\)</span> 由”有限＋逐点严格下降”给出</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.1／命题 3.2</td>
+<td style="text-align: left;">Banach 收缩、速率</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.1</td>
+<td style="text-align: left;">守恒量与水平集</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.6</td>
+<td style="text-align: left;">补偿图正则且连通；度 <span class="math inline">\((L/2)^2\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§4.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.7</td>
+<td style="text-align: left;">均匀计数测度是平稳分布</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§4.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.8／推论 4.9</td>
+<td style="text-align: left;"><span class="math inline">\(L=4\)</span> 补偿图的谱 <span class="math inline">\(\subseteq\{4,0,-2\}\)</span>；谱隙 <span class="math inline">\(\ge1/2\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 4.10</td>
+<td style="text-align: left;">对径 Z2：图不变、0 变号、−2 不变</td>
+<td style="text-align: left;">推论（共扼闭包）</td>
+<td style="text-align: left;">§4.6；Zb070 §2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 5.1</td>
+<td style="text-align: left;">有限阶线性递推补全为矩阵推进</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 5.2</td>
+<td style="text-align: left;">二阶递推闭式（<span class="math inline">\(c\ne1\)</span>；<span class="math inline">\(c=1\)</span> 为 <span class="math inline">\(\alpha+\beta n\)</span>）</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 5.3</td>
+<td style="text-align: left;"><span class="math inline">\(\lambda^2=S(\lambda+1)\)</span> 两根一正一负</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§5</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb049,
+  title  = {引擎：更新映射、轨道的周期结构、以及 Lyapunov 判据下的收敛},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb049},
+  url    = {https://sdoygb.github.io/Zero/Zb049/}
+}</pre></div><div class="nav"><a href="../Zb048/">← Zb048</a><a href="../Zb050/">Zb050 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

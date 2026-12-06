@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zd037 · 不做纳米多层的替代路线：界面密度与工艺</title>
+<meta name="description" content="不做纳米多层的替代路线：界面密度与工艺">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zd037 · 不做纳米多层的替代路线：界面密度与工艺</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（设计篇）</td></tr><tr><th>前置</th><td>Zd036（B–Mo 多层的层厚与设计）、Zd035（B–Mo 最高）、Zd028（$2\xi$ 鞘与界面密度）、Zd031（$\lambda$）、Zd034（锚口径）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`src/layer_design.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>2 项</summary><div>`data/layer_design.json`、`data/external/Supercon_data.csv`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-23</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zd036 的多层要 <span class="math inline">\(28\)</span> 个周期、两种靶、原位 XRR——工艺重。本篇给四条不靠纳米多层的路线，按<strong>界面密度</strong>与<strong>工艺难度</strong>排序，并用库内的材料表做现实检查。</p>
+<p><strong>四条结果</strong>：</p>
+<ol type="1">
+<li><strong>单层超薄膜</strong>：<span class="math inline">\(3\)</span>–<span class="math inline">\(5\ \mathrm{nm}\)</span> 的 Mo 镀在含硼基底上，一个界面、整膜在 <span class="math inline">\(2\xi\)</span> 鞘内——最省。</li>
+<li><strong>纳米晶 Mo＋晶界 B</strong>：球磨＋放电等离子烧结，晶粒 <span class="math inline">\(10\)</span>–<span class="math inline">\(40\ \mathrm{nm}\)</span> 给界面密度 <span class="math inline">\(50\)</span>–<span class="math inline">\(200\ \mu\mathrm m^{-1}\)</span>，与多层的 <span class="math inline">\(286\ \mu\mathrm m^{-1}\)</span> 同量级。</li>
+<li><strong>硼化物本身</strong>：<span class="math inline">\(\mathrm{Mo_2BC}\)</span>、<span class="math inline">\(\mathrm{MoB_2}\)</span> 类化合物——最省，但库内表里 Mo–B 体系是 <span class="math inline">\(8\)</span>–<span class="math inline">\(12\ \mathrm K\)</span>。</li>
+<li><strong>库内的现实检查</strong>：<span class="math inline">\(734\)</span> 条含 Mo 材料，去掉铜氧化物与铁基后最高 <span class="math inline">\(16.0\ \mathrm K\)</span>；Mo–B 体系 <span class="math inline">\(8\)</span>–<span class="math inline">\(12\ \mathrm K\)</span>。Zd035 的 <span class="math inline">\(205\ \mathrm K\)</span> 在这张表里没有对应物。</li>
+</ol>
+<p><strong>一条判定</strong>：工艺上最省的是「单层超薄膜＋含硼基底」，但<strong>四条替代路线都不改变 <span class="math inline">\(T_c\)</span> 的绝对数</strong>——它们只决定”能不能测到这个机制”。库内表的 <span class="math inline">\(8\)</span>–<span class="math inline">\(16\ \mathrm K\)</span> 上限说明：先做的实验应当回答”有没有界面增强”，而不是”能不能到 205 K”。</p>
+<hr />
+<h2 id="工艺难点">§1 工艺难点</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">难点</th>
+<th style="text-align: left;">具体</th>
+<th style="text-align: left;">后果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">硼的溅射</td>
+<td style="text-align: left;">B 靶慢（<span class="math inline">\(0.2\)</span>–<span class="math inline">\(0.5\ \mathrm{\AA/s}\)</span>）、易氧化、热压靶贵</td>
+<td style="text-align: left;">周期控制难，B 层厚度漂</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(28\)</span> 个周期</td>
+<td style="text-align: left;">每层 <span class="math inline">\(3\)</span>–<span class="math inline">\(4\ \mathrm{nm}\)</span>，累积误差</td>
+<td style="text-align: left;">界面粗糙度累积，<span class="math inline">\(2\xi\)</span> 鞘变形</td>
+</tr>
+<tr>
+<td style="text-align: left;">原位监控</td>
+<td style="text-align: left;">XRR 每 <span class="math inline">\(5\)</span> 周期</td>
+<td style="text-align: left;">设备要求高</td>
+</tr>
+<tr>
+<td style="text-align: left;">硼化物</td>
+<td style="text-align: left;">Mo–B 互扩散</td>
+<td style="text-align: left;">界面变成化合物，机制变</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="四条路线">§2 四条路线</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">路线</th>
+<th style="text-align: left;">做法</th>
+<th style="text-align: right;">界面密度</th>
+<th style="text-align: left;">工艺</th>
+<th style="text-align: left;">能测什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>A 单层超薄膜</strong></td>
+<td style="text-align: left;">Mo（或 Re）<span class="math inline">\(3\)</span>–<span class="math inline">\(5\ \mathrm{nm}\)</span> 溅射／电镀到 <span class="math inline">\(\mathrm{B_4C}\)</span>、<span class="math inline">\(\mathrm{BN}\)</span>、硼膜上</td>
+<td style="text-align: right;">整膜在鞘内（<span class="math inline">\(f=1\)</span>）</td>
+<td style="text-align: left;">一次沉积，无周期</td>
+<td style="text-align: left;">输运 <span class="math inline">\(R(T)\)</span>、磁化率</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>B 纳米晶＋晶界 B</strong></td>
+<td style="text-align: left;">Mo 粉＋<span class="math inline">\(1\)</span>–<span class="math inline">\(3\ \mathrm{at\%}\)</span> B，球磨 <span class="math inline">\(20\)</span>–<span class="math inline">\(40\ \mathrm h\)</span>，SPS <span class="math inline">\(700\)</span>–<span class="math inline">\(900\ ^\circ\mathrm C\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2/d_{\rm grain}\)</span>：<span class="math inline">\(50\)</span>–<span class="math inline">\(200\ \mu\mathrm m^{-1}\)</span></td>
+<td style="text-align: left;">粉末冶金，成熟</td>
+<td style="text-align: left;">体输运、磁化率、比热</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>C 硼化物／碳硼化物</strong></td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{Mo_2BC}\)</span>、<span class="math inline">\(\mathrm{MoB_2}\)</span> 电弧熔炼或烧结</td>
+<td style="text-align: right;">原子级（全部 B–Mo 键）</td>
+<td style="text-align: left;">最省</td>
+<td style="text-align: left;">体输运</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>D 离子注入</strong></td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{B^+}\)</span> <span class="math inline">\(30\)</span>–<span class="math inline">\(100\ \mathrm{keV}\)</span>，<span class="math inline">\(10^{16}\)</span>–<span class="math inline">\(10^{17}\ \mathrm{cm^{-2}}\)</span> 注入 Mo 表面</td>
+<td style="text-align: right;">注入层 <span class="math inline">\(50\)</span>–<span class="math inline">\(200\ \mathrm{nm}\)</span></td>
+<td style="text-align: left;">注入机</td>
+<td style="text-align: left;">表面输运</td>
+</tr>
+</tbody>
+</table>
+<p><strong>界面密度对照</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">结构</th>
+<th style="text-align: right;">周期／晶粒／颗粒</th>
+<th style="text-align: right;">界面密度 (<span class="math inline">\(\mu\mathrm m^{-1}\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">多层（Zd036）</td>
+<td style="text-align: right;"><span class="math inline">\(7\ \mathrm{nm}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(286\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">纳米晶</td>
+<td style="text-align: right;"><span class="math inline">\(10\ \mathrm{nm}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(200\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">纳米晶</td>
+<td style="text-align: right;"><span class="math inline">\(20\ \mathrm{nm}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(100\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">纳米晶</td>
+<td style="text-align: right;"><span class="math inline">\(40\ \mathrm{nm}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(50\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">颗粒复合（<span class="math inline">\(r=20\ \mathrm{nm}\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(40\ \mathrm{nm}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(150\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">颗粒复合（<span class="math inline">\(r=50\ \mathrm{nm}\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(100\ \mathrm{nm}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(60\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：路线 B 的界面密度与多层同量级，工艺却是标准粉末冶金——它是”工艺不好做”的最佳替代。路线 A 最省，但只有一个界面，样品量小（只适合输运）。</p>
+<hr />
+<h2 id="库内的现实检查">§3 库内的现实检查</h2>
+<p>取库内 <code>data/external/Supercon_data.csv</code>（<span class="math inline">\(16\,415\)</span> 条）：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">口径</th>
+<th style="text-align: right;">条数</th>
+<th style="text-align: right;">最高 <span class="math inline">\(T_c\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">含 Mo 的全部</td>
+<td style="text-align: right;"><span class="math inline">\(734\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(131.5\ \mathrm K\)</span>（<span class="math inline">\(\mathrm{Hg_{0.8}Mo_{0.2}Ba_2Ca_2Cu_3O_{8.4}}\)</span>，铜氧化物）</td>
+</tr>
+<tr>
+<td style="text-align: left;">含 Mo、无 Cu／O／铁基元素的金属间</td>
+<td style="text-align: right;"><span class="math inline">\(547\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16.0\ \mathrm K\)</span>（<span class="math inline">\(\mathrm{V_{2.97}Mo_{0.03}Si_1}\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mo 开头的硼化物</td>
+<td style="text-align: right;"><span class="math inline">\(28\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12.2\ \mathrm K\)</span>（<span class="math inline">\(\mathrm{Mo_1B_{0.01}C_{0.82}}\)</span>）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（三条）</strong>：</p>
+<ol type="1">
+<li><strong>Mo 基金属间的上限是 <span class="math inline">\(16\ \mathrm K\)</span></strong>：库内 <span class="math inline">\(734\)</span> 条含 Mo 材料里，凡不是铜氧化物／铁基的，最高 <span class="math inline">\(16.0\ \mathrm K\)</span>。<span class="math inline">\(205\ \mathrm K\)</span> 在这张表里没有对应物。</li>
+<li><strong>Mo 开头的硼化物 <span class="math inline">\(8\)</span>–<span class="math inline">\(12\ \mathrm K\)</span></strong>：<span class="math inline">\(\mathrm{Mo_1B_{0.03}C_{0.82}}\)</span> <span class="math inline">\(11.8\)</span>、<span class="math inline">\(\mathrm{Mo_5P_{1.1}B_{1.9}}\)</span> <span class="math inline">\(9.2\)</span>、<span class="math inline">\(\mathrm{Mo_2B_1C_1}\)</span> <span class="math inline">\(7.5\ \mathrm K\)</span> 都在这个带里——它们就是”全部 B–Mo 键”的极限情形（路线 C）。路线 C 已经做过，结果是 <span class="math inline">\(8\)</span>–<span class="math inline">\(12\ \mathrm K\)</span>。</li>
+<li><strong>这说明什么</strong>：Zd035 的 <span class="math inline">\(205\ \mathrm K\)</span> 是模型值（<span class="math inline">\(D_I\)</span>、<span class="math inline">\(N_B\)</span> 都用理想化）；库内表给的是”同样含 B–Mo 键的真实材料”的读数。两者差 <span class="math inline">\(20\)</span> 倍——先做实验要回答的是”模型哪一环高估了”，不是”怎么做到 205 K”。</li>
+</ol>
+<hr />
+<h2 id="推荐顺序">§4 推荐顺序</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">序</th>
+<th style="text-align: left;">路线</th>
+<th style="text-align: left;">理由</th>
+<th style="text-align: left;">判据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;"><strong>A 单层超薄膜</strong></td>
+<td style="text-align: left;">一次沉积、最省；能测”有没有”</td>
+<td style="text-align: left;"><span class="math inline">\(R(T)\)</span> 的 <span class="math inline">\(T_c\)</span> 是否高于纯 Mo 的 <span class="math inline">\(0.9\ \mathrm K\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;"><strong>B 纳米晶＋晶界 B</strong></td>
+<td style="text-align: left;">界面密度同量级、工艺成熟、样品量大</td>
+<td style="text-align: left;"><span class="math inline">\(T_c\)</span> 随晶粒尺寸变；B 含量扫</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;"><strong>D 离子注入</strong></td>
+<td style="text-align: left;">表面一层，快</td>
+<td style="text-align: left;">表面 <span class="math inline">\(R(T)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;"><strong>C 硼化物</strong></td>
+<td style="text-align: left;">最省但已知 <span class="math inline">\(8\)</span>–<span class="math inline">\(12\ \mathrm K\)</span>，只作对照</td>
+<td style="text-align: left;">复现库值</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">多层（Zd036）</td>
+<td style="text-align: left;">工艺最重，留作”确定性的机制检验”</td>
+<td style="text-align: left;">五条判据全过</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：先做 A，用最小的代价回答”界面增强存在吗”；A 给了正信号再上 B（放大样品量）；多层放最后，只在 A／B 都指向同一机制时才值得做。</p>
+<hr />
+<h2 id="边界">§5 边界</h2>
+<ol type="1">
+<li><strong>路线 A 的样品量</strong>：一个界面、<span class="math inline">\(3\)</span>–<span class="math inline">\(5\ \mathrm{nm}\)</span> 膜，信号小；磁化率可能测不到，只靠输运。</li>
+<li><strong>路线 B 的偏析</strong>：B 在晶界偏析还是生成硼化物，取决于烧结温度与 B 含量；<span class="math inline">\(700\)</span>–<span class="math inline">\(900\ ^\circ\mathrm C\)</span> 是估计（I）。</li>
+<li><strong>路线 C 的读数不是”上限”</strong>：<span class="math inline">\(8\)</span>–<span class="math inline">\(12\ \mathrm K\)</span> 是平衡相；亚稳的 B–Mo 界面可能不同，这正是 A／B 要测的。</li>
+<li><strong>库内表的边界</strong>：<span class="math inline">\(16\,415\)</span> 条是实验／计算混合的汇编，<span class="math inline">\(734\)</span> 条含 Mo 里铜氧化物占多数；“<span class="math inline">\(16\ \mathrm K\)</span>”是金属间的上限，不是理论的界。</li>
+<li><strong>模型的高估项</strong>：<span class="math inline">\(D_I\)</span> 用带边值、<span class="math inline">\(N_B\)</span> 用对称带峰、<span class="math inline">\(\Gamma\)</span> 用自洽约定——三处都可能把 <span class="math inline">\(T_c\)</span> 抬高；Zd033 §7 与 Zd034 §6 已列。</li>
+</ol>
+<hr />
+<h2 id="复跑">复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero261117</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/layer_design.py      <span class="co"># 界面密度</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-</span> <span class="op">&lt;&lt;&#39;PY&#39;</span>                 <span class="st"># 库内检查</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="st">import csv</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="st">rows=[(r[&#39;name&#39;],float(r[&#39;Tc&#39;])) for r in csv.DictReader(open(&#39;data/external/Supercon_data.csv&#39;)) if r[&#39;Tc&#39;]]</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="st">mo=[(n,t) for n,t in rows if &#39;Mo&#39; in n]</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="st">print(len(mo), max((t for n,t in mo if not any(s in n for s in &#39;OCuHgBiYBaCaSrLaTl&#39;)), default=None))</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="op">PY</span></span></code></pre></div>
+<p><strong>核对数</strong>：界面密度 <span class="math inline">\(286\)</span>（多层 <span class="math inline">\(7\ \mathrm{nm}\)</span>）／<span class="math inline">\(200\)</span>（晶粒 <span class="math inline">\(10\ \mathrm{nm}\)</span>）／<span class="math inline">\(100\)</span>（<span class="math inline">\(20\ \mathrm{nm}\)</span>）／<span class="math inline">\(60\)</span>（颗粒 <span class="math inline">\(r=50\ \mathrm{nm}\)</span>）<span class="math inline">\(\mu\mathrm m^{-1}\)</span>；库内 <span class="math inline">\(734\)</span> 条含 Mo、金属间上限 <span class="math inline">\(16.0\ \mathrm K\)</span>、Mo–B 上限 <span class="math inline">\(12.5\ \mathrm K\)</span>。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">§1</td>
+<td style="text-align: left;">工艺难点四条</td>
+<td style="text-align: left;">事实</td>
+<td style="text-align: left;">Zd036</td>
+</tr>
+<tr>
+<td style="text-align: left;">§2</td>
+<td style="text-align: left;">四条路线与界面密度</td>
+<td style="text-align: left;">设计（I）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3</td>
+<td style="text-align: left;">库内检查</td>
+<td style="text-align: left;">数值（F）</td>
+<td style="text-align: left;"><code>Supercon_data.csv</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">§4</td>
+<td style="text-align: left;">推荐顺序</td>
+<td style="text-align: left;">结构判断（I）</td>
+<td style="text-align: left;">§2–§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5 边界</td>
+<td style="text-align: left;">五条</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zd037,
+  title  = {不做纳米多层的替代路线：界面密度与工艺},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zd037},
+  url    = {https://sdoygb.github.io/Zero/Zd037/}
+}</pre></div><div class="nav"><a href="../Zd036/">← Zd036</a><a href="../Zd038/">Zd038 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

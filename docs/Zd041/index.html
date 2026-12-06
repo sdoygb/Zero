@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zd041 · 换模型不够：现有特征集对高温前沿的可识别性上限</title>
+<meta name="description" content="换模型不够：现有特征集对高温前沿的可识别性上限">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zd041 · 换模型不够：现有特征集对高温前沿的可识别性上限</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（核查篇）</td></tr><tr><th>前置</th><td>Zd040（$\lambda$ 分档的召回失败）、Zd020（结构 → $\lambda$ 的三段桥）、Zb072 §11（$T_c$ 与 Allen–Dynes）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zd041_feature_ceiling.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zd041_feature_ceiling.json`；特征与数据沿用 `_staging/材料筛选_λ分档_20261106.py`（JARVIS 1046 条）</div></details></td></tr><tr><th>登记日期</th><td>2026-12-04</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zd040 把 <span class="math inline">\(\lambda\)</span> 分档的失败定位到召回：top-<span class="math inline">\(10\)</span> 真 <span class="math inline">\(T_c\)</span> 只保留 <span class="math inline">\(1/10\)</span>。一个自然的补救是换模型类或换损失。本篇在同一组库内特征上试了四个模型：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">模型</th>
+<th style="text-align: right;"><span class="math inline">\(\ln\)</span> 相关</th>
+<th style="text-align: right;">top-<span class="math inline">\(10\)</span></th>
+<th style="text-align: right;">top-<span class="math inline">\(20\)</span></th>
+<th style="text-align: right;">top-<span class="math inline">\(50\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">线性岭回归，<span class="math inline">\(\ln T_c\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.450\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">随机森林，<span class="math inline">\(\ln T_c\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.558\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">梯度提升，<span class="math inline">\(\ln T_c\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.402\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">线性 <span class="math inline">\(\ln\lambda\)</span> + AD（对照）</td>
+<td style="text-align: right;"><span class="math inline">\(0.611\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(19\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>三条结果</strong>：</p>
+<ol type="1">
+<li><strong>换模型类没有改变召回</strong>：三个 <span class="math inline">\(T_c\)</span> 定向模型的 top-<span class="math inline">\(10\)</span> 是 <span class="math inline">\(0/0/1\)</span>，与 Zd040 的 <span class="math inline">\(\lambda\)</span> 分档（<span class="math inline">\(1/10\)</span>）同量级；top-<span class="math inline">\(50\)</span> 最好的是 <span class="math inline">\(\lambda\)</span>+AD 的 <span class="math inline">\(19/50\)</span>。</li>
+<li><strong>特征集是上限</strong>：这组特征是元素分数＋<span class="math inline">\(\ln\omega_{\log}\)</span>＋<span class="math inline">\(\ln M\)</span>＋<span class="math inline">\(\ln V\)</span>＋<span class="math inline">\(\ln\omega_2\)</span>；它们含 <span class="math inline">\(\omega\)</span>，不含 <span class="math inline">\(\lambda\)</span>。高温前沿（高 <span class="math inline">\(\omega\)</span>、中等 <span class="math inline">\(\lambda\)</span>）是楔形的例外，特征里没有一个量能把它与「高 <span class="math inline">\(\omega\)</span>、低 <span class="math inline">\(\lambda\)</span>」分开。</li>
+<li><strong>与 <span class="math inline">\(\lambda\)</span> 反推的四条路一致</strong>：16 特征回归残差地板 <span class="math inline">\(1.35\times\)</span>、结构反推 <span class="math inline">\(\ln\)</span> 相关 <span class="math inline">\(-0.086\)</span>、<span class="math inline">\(\omega_{\log}\)</span> 一参数 <span class="math inline">\(1.42\times\)</span>——缺的量是 <span class="math inline">\(\langle I^2\rangle\)</span>（波函数），不是模型容量。</li>
+</ol>
+<p><strong>一条判定</strong>：在这组特征上换模型类不是杠杆；杠杆在特征集（<span class="math inline">\(\lambda\)</span>／EPC 描述符）或直接走「门 + DFPT」。模型调参到此为止。</p>
+<hr />
+<h2 id="口径">§1 口径</h2>
+<p><strong>数据.</strong> JARVIS 1046 条（<code>材料筛选_λ分档_20261106.py</code> 的 <code>build_rows</code>）；特征 <span class="math inline">\(X\)</span> = 元素分数＋<span class="math inline">\(\ln\omega_{\log}\)</span>＋<span class="math inline">\(\ln M\)</span>＋<span class="math inline">\(\ln V\)</span>＋<span class="math inline">\(\ln\omega_2\)</span>；<span class="math inline">\(T_c\)</span> 用该模型自带的 AD（<span class="math inline">\(\mu^*=0.085\)</span>，无 <span class="math inline">\(f_1f_2\)</span>）。</p>
+<p><strong>目标.</strong> <span class="math inline">\(\ln(T_c+0.5)\)</span>（加 <span class="math inline">\(0.5\)</span> 避免 <span class="math inline">\(\ln0\)</span>；<span class="math inline">\(T_c=0\)</span> 的条目落在 <span class="math inline">\(\ln0.5\)</span>）。</p>
+<p><strong>切分.</strong> 按化学式（元素集）分组，<code>GroupKFold(n_splits=5)</code>：同一元素集不出现在训练与测试两侧。四个模型同一折、同一特征。</p>
+<p><strong>模型.</strong> ①线性岭回归（训练折内标准化，<span class="math inline">\(\lambda_{\rm ridge}=1\)</span>）；②随机森林（400 棵，<code>min_samples_leaf=3</code>，<code>max_features=sqrt</code>）；③直方图梯度提升（400 轮，学习率 <span class="math inline">\(0.05\)</span>，31 叶）；④对照：线性 <span class="math inline">\(\ln\lambda\)</span> + AD（Zd040 的 <span class="math inline">\(\lambda\)</span> 分档同族）。</p>
+<p><strong>指标.</strong> <span class="math inline">\(\ln\)</span> 相关；top-<span class="math inline">\(k\)</span> 按真 <span class="math inline">\(T_c\)</span> 排序与按预测 <span class="math inline">\(T_c\)</span> 排序的重叠条数（<span class="math inline">\(k=10/20/50\)</span>）。</p>
+<hr />
+<h2 id="结果">§2 结果</h2>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（四个模型的 top-<span class="math inline">\(k\)</span>）.</strong> 上表。三个 <span class="math inline">\(T_c\)</span> 定向模型的 top-<span class="math inline">\(10\)</span> 是 <span class="math inline">\(0/0/1\)</span>；<span class="math inline">\(\lambda\)</span>+AD 是 <span class="math inline">\(1\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 逐折预测、拼回全表、排序取交（脚本 <code>ZeroGPU/src/zd041_feature_ceiling.py</code>；数据 <code>ZeroGPU/results/zd041_feature_ceiling.json</code>）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（三条）.</strong></p>
+<ol type="1">
+<li><strong>非线性没有救回前沿</strong>：随机森林的 <span class="math inline">\(\ln\)</span> 相关最高（<span class="math inline">\(0.558\)</span>），但 top-<span class="math inline">\(10\)</span> 仍是 <span class="math inline">\(0\)</span>；梯度提升的 top-<span class="math inline">\(10\)</span> 是 <span class="math inline">\(1\)</span>。三个模型的 top-<span class="math inline">\(50\)</span> 都低于 <span class="math inline">\(\lambda\)</span>+AD 的 <span class="math inline">\(19\)</span>——<span class="math inline">\(T_c\)</span> 定向的目标把模型拉向低 <span class="math inline">\(T_c\)</span> 的多数样本。</li>
+<li><strong><span class="math inline">\(\lambda\)</span>+AD 仍是最好的</strong>：<span class="math inline">\(\ln\)</span> 相关 <span class="math inline">\(0.611\)</span>、top-<span class="math inline">\(50\)</span> <span class="math inline">\(19/50\)</span>；这与 Zd040 的 <span class="math inline">\(\lambda\)</span> 分档同族，说明「先 <span class="math inline">\(\lambda\)</span> 再 AD」比「直接回归 <span class="math inline">\(T_c\)</span>」更稳，但 top-<span class="math inline">\(10\)</span> 仍是 <span class="math inline">\(1/10\)</span>。</li>
+<li><strong>top-<span class="math inline">\(k\)</span> 的形状</strong>：四个模型在 <span class="math inline">\(k=10\)</span> 都在 <span class="math inline">\(0\)</span>–<span class="math inline">\(1\)</span>，到 <span class="math inline">\(k=50\)</span> 才到 <span class="math inline">\(6\)</span>–<span class="math inline">\(19\)</span>。前沿的条数太少（<span class="math inline">\(T_c\ge20\ \mathrm K\)</span> 只有 <span class="math inline">\(16\)</span> 条），任何平均误差目标都会把它们当噪声。</li>
+</ol>
+<hr />
+<h2 id="为什么特征集是上限">§3 为什么特征集是上限</h2>
+<p><strong>特征里没有 <span class="math inline">\(\lambda\)</span>.</strong> 这组特征含 <span class="math inline">\(\omega_{\log}\)</span>、<span class="math inline">\(M\)</span>、<span class="math inline">\(V\)</span>、<span class="math inline">\(\omega_2\)</span> 与成分；<span class="math inline">\(\lambda\)</span> 只以「群体里 <span class="math inline">\(\lambda\)</span> 与 <span class="math inline">\(\omega\)</span> 反相关」的统计关系间接出现。楔形是真的（<span class="math inline">\(\operatorname{corr}(\ln\omega,\ln\lambda)=-0.775\)</span>），所以模型学到「高 <span class="math inline">\(\omega\)</span> 判低 <span class="math inline">\(\lambda\)</span>」是<strong>平均最优</strong>的；但高温前沿恰好是楔形的例外（B<span class="math inline">\(_2\)</span>Mg：<span class="math inline">\(\omega=846\ \mathrm K\)</span>、<span class="math inline">\(\lambda=0.696\)</span>、<span class="math inline">\(T_c=32.7\ \mathrm K\)</span>）。特征里没有量能把它与「高 <span class="math inline">\(\omega\)</span>、低 <span class="math inline">\(\lambda\)</span>」分开，换模型类也分不开。</p>
+<p><strong>这与 <span class="math inline">\(\lambda\)</span> 反推的四条路一致.</strong> ①结构（McMillan–Hopfield）<span class="math inline">\(\ln\)</span> 相关 <span class="math inline">\(-0.086\)</span>；②<span class="math inline">\(\omega_{\log}\)</span> 一参数残差 <span class="math inline">\(1.42\times\)</span>、接 <span class="math inline">\(T_c\)</span> 后相关翻负；③16 特征回归残差地板 <span class="math inline">\(1.35\times\)</span>；④补层（LDA 偏负 <span class="math inline">\(23\%\)</span>、两参数留一 <span class="math inline">\(0/4\)</span>）。四条路的共同结论是：<span class="math inline">\(\langle I^2\rangle\)</span> 依赖波函数形状，不由标量矩决定。</p>
+<p><strong>推论（筛查的含义）.</strong> 在这组特征上，模型类、损失、重加权都不是杠杆；杠杆只有两个：<strong>加一个 <span class="math inline">\(\lambda\)</span>／EPC 描述符</strong>（Zd020 的三段桥、补层二/三），或<strong>直接走「必要门 + DFPT」</strong>（Zd040 的 <span class="math inline">\(200\)</span> 条/阳性预算）。</p>
+<hr />
+<h2 id="判定">§4 判定</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">问题</th>
+<th style="text-align: left;">本库的答案</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">换模型类能救回 top-<span class="math inline">\(10\)</span> 吗？</td>
+<td style="text-align: left;">三个 <span class="math inline">\(T_c\)</span> 定向模型给 <span class="math inline">\(0/0/1\)</span>；<span class="math inline">\(\lambda\)</span>+AD 给 <span class="math inline">\(1\)</span></td>
+<td style="text-align: left;">数据（1046 条，5 折）</td>
+</tr>
+<tr>
+<td style="text-align: left;">最好的 <span class="math inline">\(\ln\)</span> 相关是多少？</td>
+<td style="text-align: left;"><span class="math inline">\(\lambda\)</span>+AD <span class="math inline">\(0.611\)</span>；RF <span class="math inline">\(0.558\)</span>；线性 <span class="math inline">\(0.450\)</span></td>
+<td style="text-align: left;">数据</td>
+</tr>
+<tr>
+<td style="text-align: left;">杠杆在哪？</td>
+<td style="text-align: left;">特征集（缺 <span class="math inline">\(\lambda\)</span>／<span class="math inline">\(\langle I^2\rangle\)</span>），不在模型类</td>
+<td style="text-align: left;">判定</td>
+</tr>
+<tr>
+<td style="text-align: left;">现在能做什么？</td>
+<td style="text-align: left;">门 + DFPT（<span class="math inline">\(200\)</span> 条/阳性，<span class="math inline">\(T_c\ge30\ \mathrm K\)</span>）；或补 <span class="math inline">\(\lambda\)</span> 描述符</td>
+<td style="text-align: left;">判定</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 这不是「模型不够好」，是「特征不够」：平均误差目标在楔形群体上会把例外压掉，而筛查要的正是例外。<strong>停止在这组特征上调参</strong>；下一步要么补 <span class="math inline">\(\lambda\)</span> 描述符，要么接受 DFPT 预算。</p>
+<hr />
+<h2 id="边界">§5 边界</h2>
+<ol type="1">
+<li><strong>一个数据集、五个折、四组超参</strong>：JARVIS 1046 条；换数据集、换特征、换目标（如排序损失）可能改变数。这里的结论是「在这组特征与这些模型类上，top-<span class="math inline">\(10\)</span> 召回 <span class="math inline">\(0\)</span>–<span class="math inline">\(1\)</span>」；换特征（例如补 <span class="math inline">\(\lambda\)</span>／EPC 描述符）是另一个问题。</li>
+<li><strong><span class="math inline">\(T_c\)</span> 口径</strong>：AD，<span class="math inline">\(\mu^*=0.085\)</span>，无 <span class="math inline">\(f_1f_2\)</span>；与 Zd039 的完整 AD 差 <span class="math inline">\(10\%\)</span>–<span class="math inline">\(20\%\)</span>，不影响 top-<span class="math inline">\(k\)</span> 的定性。</li>
+<li><strong>重复条目</strong>：top-<span class="math inline">\(k\)</span> 按条目计，B<span class="math inline">\(_2\)</span>Mg 有两个 jid；按化学式去重会把 top-<span class="math inline">\(10\)</span> 的分母变小，召回数会更低。</li>
+<li><strong>超参</strong>：RF 的 400 棵、HGB 的 400 轮、岭回归的 <span class="math inline">\(1\)</span> 都是常用值，没有为指标调过；调参可能挪动 <span class="math inline">\(1\)</span>–<span class="math inline">\(2\)</span> 条，不会把 <span class="math inline">\(0\)</span>–<span class="math inline">\(1\)</span> 变成 <span class="math inline">\(5\)</span>。</li>
+<li><strong>「特征集上限」是操作结论</strong>：指这五个特征与这些模型类；补层／EPC 描述符是另一组特征，不在本篇的否定范围内。</li>
+</ol>
+<hr />
+<h2 id="复跑">复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zd041_feature_ceiling.py</span></code></pre></div>
+<p><strong>核对数</strong>：线性 <span class="math inline">\(0.450\)</span>／<span class="math inline">\(0/2/6\)</span>；RF <span class="math inline">\(0.558\)</span>／<span class="math inline">\(0/1/10\)</span>；HGB <span class="math inline">\(0.402\)</span>／<span class="math inline">\(1/3/16\)</span>；<span class="math inline">\(\lambda\)</span>+AD <span class="math inline">\(0.611\)</span>／<span class="math inline">\(1/4/19\)</span>。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">§1 口径</td>
+<td style="text-align: left;">特征、目标、5 折、四模型</td>
+<td style="text-align: left;">方法</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.1</td>
+<td style="text-align: left;">四个模型的 top-<span class="math inline">\(k\)</span></td>
+<td style="text-align: left;">数据（1046 条）</td>
+<td style="text-align: left;">脚本、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3 读法</td>
+<td style="text-align: left;">特征里没有 <span class="math inline">\(\lambda\)</span>；楔形例外</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">Zd040、Zd020</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3 四条路</td>
+<td style="text-align: left;"><span class="math inline">\(\lambda\)</span> 反推的四条路</td>
+<td style="text-align: left;">引用</td>
+<td style="text-align: left;"><code>_staging/Tc精度与覆盖_评估_20261106.md</code> §四</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4 判定</td>
+<td style="text-align: left;">杠杆在特征集</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§2–§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5 边界</td>
+<td style="text-align: left;">五条</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zd041,
+  title  = {换模型不够：现有特征集对高温前沿的可识别性上限},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zd041},
+  url    = {https://sdoygb.github.io/Zero/Zd041/}
+}</pre></div><div class="nav"><a href="../Zd040/">← Zd040</a><a href="../Zd042/">Zd042 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

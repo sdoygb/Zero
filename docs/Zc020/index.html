@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc020 · 奇经八脉与三脉七轮：零和调济的零模与非零模</title>
+<meta name="description" content="奇经八脉与三脉七轮：零和调济的零模与非零模">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc020 · 奇经八脉与三脉七轮：零和调济的零模与非零模</h1><hr />
+<h2 id="结论">§0 结论</h2>
+<ol type="1">
+<li><strong>用户的“零和”直觉对</strong>：闭合网络里总荷 <span class="math inline">\(Q\)</span> 守恒（Zb004 定理 2.2/4.2、Zb054 定理 1.2、Zb086 定理 1.3/2.1）；局部变化带容度权求和为 0。任何“这边多、那边少”必须先满足这条。</li>
+<li><strong>但零和只是零模</strong>：谁补谁、补多少，是<strong>非零模</strong>的响应，由网络格林函数 <span class="math inline">\(G=L^+\)</span> 与拓扑决定（Zc016 定理 4.1）。零和只给总和，不给分布。</li>
+<li><strong>奇经八脉＝12 经＋8 水库</strong>：十二经有余→流入奇经（“湖泽”），不足→溢出；这正是边界通量/储能问题。计算：ST→SP 偶极 + ST–SP 阻断，<strong>冲脉 <span class="math inline">\(\Delta q=+0.739\)</span>（最大正项）</strong>；任/带/阴跷等为供方；总和 <span class="math inline">\(0\)</span>（<span class="math inline">\(10^{-16}\)</span> 量级）。</li>
+<li><strong>三脉七轮＝左/中/右 × 7 轮桥</strong>：纯左右偶极是<strong>差模</strong>（左 <span class="math inline">\(+0.493\)</span>、右 <span class="math inline">\(-0.493\)</span>、中 <span class="math inline">\(0\)</span>）；左→中偶极时中/右补偿（左 <span class="math inline">\(+0.364\)</span>、中 <span class="math inline">\(-0.235\)</span>、右 <span class="math inline">\(-0.129\)</span>）；心轮桥阻断（脉结）使左右差从 <span class="math inline">\(0.493\)</span> 升到 <span class="math inline">\(0.885\)</span>，中脉不参与这次介导。</li>
+<li><strong>同一守恒律，两种拓扑</strong>：奇经的“蓄溢”是水库/端口拓扑；三脉七轮的“互补”是三通道/轮桥拓扑。文献提供结构（M），Zero 提供守恒＋格林函数（定理），计算给分配（I）。</li>
+<li><strong>边界</strong>：计数、会穴、轮位、电容、电导都是输入（M/I）；“气血＝Q”是读法（I）；不把藏/中医术语混为同一物；不给临床结论。</li>
+</ol>
+<p><strong>一句话</strong>：<strong>零和是零模，互补是非零模；奇经八脉与三脉七轮是同一守恒律的两种拓扑——前者是 12 经＋8 水库的蓄溢，后者是左/中/右＋7 轮桥的差模/共模；谁补谁由 <span class="math inline">\(G=L^+\)</span> 算，不由“零和”三个字决定。</strong></p>
+<hr />
+<h2 id="文献两种调济的说法">§1 文献：两种“调济”的说法</h2>
+<h3 id="中医奇经八脉湖泽蓄溢沟渠m">1.1 中医奇经八脉：湖泽、蓄溢、沟渠（M）</h3>
+<p>《难经·二十八难》：</p>
+<blockquote>
+<p>“比于圣人图设沟渠，沟渠满溢，流于深湖，故圣人不能拘通也。而人脉隆盛，入于八脉，而不环周，故十二经亦不能拘之。”</p>
+</blockquote>
+<p>李时珍《奇经八脉考》把奇经喻为“湖泽”。中医基础理论的表述更直接：</p>
+<blockquote>
+<p>“当十二经脉的气血旺盛而有余时，则流注于奇经八脉，蓄以备用；当人体生理功能活动需要或十二经脉气血不足时，则可由奇经‘溢出’，渗灌和供应于全身组织，予以补充。”</p>
+</blockquote>
+<p>（M；原文与链接见 <code>notes/奇经八脉_三脉七轮_零和调济_文献与推导_20261118.md</code> §1.1。）</p>
+<p><strong>读法</strong>：这不是“奇经自己造气血”，而是<strong>十二经与奇经之间的再分配</strong>：有余蓄、不足溢。用 Zero 的话说：12 经是子系统，8 脉是带容量的边界/水库；气血的“补”与“泻”是边界通量，零和是总量守恒。</p>
+<h3 id="奇经八脉的分工m">1.2 奇经八脉的分工（M）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">脉</th>
+<th style="text-align: left;">传统功能</th>
+<th style="text-align: left;">本文读法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">任脉</td>
+<td style="text-align: left;">总任诸阴，为“阴脉之海”</td>
+<td style="text-align: left;">阴经侧的大水库/汇</td>
+</tr>
+<tr>
+<td style="text-align: left;">督脉</td>
+<td style="text-align: left;">总督诸阳，为“阳脉之海”</td>
+<td style="text-align: left;">阳经侧的大水库/汇</td>
+</tr>
+<tr>
+<td style="text-align: left;">冲脉</td>
+<td style="text-align: left;">十二经之海、血海</td>
+<td style="text-align: left;">最大容量/血海缓冲</td>
+</tr>
+<tr>
+<td style="text-align: left;">带脉</td>
+<td style="text-align: left;">约束诸经，环腰一周</td>
+<td style="text-align: left;">横向约束/耦合</td>
+</tr>
+<tr>
+<td style="text-align: left;">阴维/阳维</td>
+<td style="text-align: left;">维系阴阳</td>
+<td style="text-align: left;">阴/阳两侧的耦合边</td>
+</tr>
+<tr>
+<td style="text-align: left;">阴跷/阳跷</td>
+<td style="text-align: left;">调节运动/睡眠，主一身左右之阴阳</td>
+<td style="text-align: left;">左右/内外侧的耦合边</td>
+</tr>
+</tbody>
+</table>
+<p>（M；计数 8 是传统计数，Zc012 §7 已说明它不是拓扑不变量。）</p>
+<h3 id="藏传三脉七轮左右中与脉结m">1.3 藏传三脉七轮：左/右/中与脉结（M）</h3>
+<p>藏传细身的常见结构：</p>
+<ul>
+<li><strong>中脉（uma）</strong>：中轴，平衡/中道；</li>
+<li><strong>左脉（roma）/右脉（kyangma）</strong>：中脉两侧的通道，常与<strong>月/日、白/红、精/血、方便/智慧</strong>成对；</li>
+<li><strong>七轮</strong>：中脉上的七个中心/结，是左右脉与中脉的交汇/控制点；</li>
+<li><strong>气（隆，lung）</strong> 在脉中流动，<strong>明点（thigle）</strong> 被气携带；气乱→脉结被激发→明点流动受阻。</li>
+</ul>
+<p>措尼仁波切《微細身簡要修持》：</p>
+<blockquote>
+<p>“當體內的氣快速運行，也擾亂了脈，在脈中有許多的印記……當氣不正常運行時會干擾脈，激發脈中所有的脈結；當氣與脈失衡的時候，就會阻障明點的流動。”</p>
+</blockquote>
+<p>（M；原文与项目对照见 <code>notes/藏传佛教经络穴位_参考_20261115.md</code> §1.1；不同传承的左右/白红细节有差异，本文只取“三通道＋七轮桥＋脉结”的结构。）</p>
+<p><strong>读法</strong>：左/右是两条可交换的侧通道；七轮是桥/结；中脉是共模/平衡轴。<strong>“气血互补”在结构上就是左右两条侧通道通过轮桥交换，中脉承担共模；脉结是桥电导的收缩。</strong></p>
+<h3 id="术语边界">1.4 术语边界</h3>
+<ul>
+<li>中医“气/血”、藏医“隆/明点”、Zero“<span class="math inline">\(\phi\)</span>（场）、<span class="math inline">\(Q\)</span>（守恒荷）、<span class="math inline">\(R\)</span>（记录）”不是同一物；本文只做<strong>结构对照</strong>（I）。</li>
+<li>12/8/3/7 是各自传统的计数（M），不是本文从拓扑推出的数；Zc011 C6、Zc012 §15、Zc015 §5 已说明计数是粗粒化/经验。</li>
+<li>本文的“气血＝守恒荷 <span class="math inline">\(Q\)</span>”是读法（I）：Zero 的 <span class="math inline">\(Q\)</span> 是场的总量；把它读成气血，是功能对应，不是本体同一。</li>
+</ul>
+<hr />
+<h2 id="零和互补定理">§2 零和—互补定理</h2>
+<h3 id="设置">2.1 设置</h3>
+<p>设网络有容度 <span class="math inline">\(C=\operatorname{diag}(c_i)&gt;0\)</span>、加权 Laplacian <span class="math inline">\(L\)</span>（Zc016 §1），场 <span class="math inline">\(u(t)\)</span> 满足</p>
+<p><span class="math display">\[
+C\dot u+L u=s(t).
+\]</span></p>
+<p><span class="math inline">\(s(t)\)</span> 是源汇（外部注入/抽走）。本文只处理<strong>闭合子系统</strong>（12 经＋8 脉，或三脉七轮）内部的再分配；皮肤端口/呼吸/饮食是外部边界，另计。Zc018 的潮汐律（气位是净流入的积分）是同一守恒方程在 12 时辰相位上的特例；本文把它推广到多个水库/通道。总荷</p>
+<p><span class="math display">\[
+Q(t):=\mathbf 1^{\mathsf T}C u(t).
+\]</span></p>
+<h3 id="零和定理零模">2.2 零和定理（零模）</h3>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（零和）.</strong> 对任意历史， <span class="math display">\[
+Q(t)-Q(0)=\int_0^t \mathbf 1^{\mathsf T}s(\tau)\,d\tau.
+\]</span> 特别地，若 <span class="math inline">\(\mathbf 1^{\mathsf T}s=0\)</span>（零和源汇），则 <span class="math inline">\(Q\)</span> 守恒；稳态满足 <span class="math inline">\(\mathbf 1^{\mathsf T}C u=0\)</span>（零总荷规范）。</p>
+</blockquote>
+<p><em>证明.</em> 左乘 <span class="math inline">\(\mathbf 1^{\mathsf T}\)</span>：<span class="math inline">\(\mathbf 1^{\mathsf T}C\dot u+\mathbf 1^{\mathsf T}L u=\mathbf 1^{\mathsf T}s\)</span>；<span class="math inline">\(\mathbf 1^{\mathsf T}L=0\)</span>（Zb054 定理 1.2 的 <span class="math inline">\(L\mathbf 1=0\)</span>），积分即得。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：零和是<strong>零模</strong>（Zb054 的均匀方向）；它只约束总量，不约束分布。局部“这边多、那边少”必须满足 <span class="math inline">\(\sum_i c_i\Delta u_i=0\)</span>，但满足这条的分布有无限多个。</p>
+<h3 id="互补定理非零模">2.3 互补定理（非零模）</h3>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（互补＝格林函数）.</strong> 在零总荷规范下，稳态解为 <span class="math display">\[
+u=L^+s+\alpha\mathbf 1,\qquad
+\alpha=-\frac{\mathbf 1^{\mathsf T}C L^+s}{\mathbf 1^{\mathsf T}C\mathbf 1},
+\]</span> 其中 <span class="math inline">\(L^+\)</span> 是 Moore–Penrose 伪逆（Zc016 的 <span class="math inline">\(G\)</span>）。若 <span class="math inline">\(C=cI\)</span>，则 <span class="math inline">\(\alpha=0\)</span>、<span class="math inline">\(u=L^+s\)</span>。若 <span class="math inline">\(s\)</span> 零和，<span class="math inline">\(u\)</span> 的非常数部分是纯非零模；局部响应由 <span class="math inline">\(G\)</span> 决定。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(Lu=s\)</span> 的通解是 <span class="math inline">\(L^+s+\alpha\mathbf 1\)</span>；选 <span class="math inline">\(\alpha\)</span> 使 <span class="math inline">\(\mathbf 1^{\mathsf T}C u=0\)</span>，即零总荷规范。<span class="math inline">\(\mathbf 1^{\mathsf T}C\mathbf 1&gt;0\)</span>，故 <span class="math inline">\(\alpha\)</span> 唯一。<span class="math inline">\(\blacksquare\)</span></p>
+<p id="cor-2-3"><strong>推论 2.3（零和不决定互补）.</strong> 两个网络可以有同样的总荷与同样的零和源汇，但不同的 <span class="math inline">\(L\)</span>（拓扑/电导），因此不同的 <span class="math inline">\(u\)</span>、不同的“谁补谁”。故“零和”是必要条件，不是机制；机制是 <span class="math inline">\(G\)</span>。</p>
+<p><strong>读法</strong>：中医的“蓄溢”、藏传的“左右互补”，在框架里都是<strong>非零模响应</strong>：<span class="math inline">\(u_\perp=G s\)</span>。文献给拓扑（水库/三通道/轮桥），Zero 给 <span class="math inline">\(G\)</span>，计算给分配。</p>
+<h3 id="两个互补指标">2.4 两个互补指标</h3>
+<ul>
+<li><strong>左右差模</strong>：<span class="math inline">\(d_k=(u_{L,k}-u_{R,k})/2\)</span>；</li>
+<li><strong>共模</strong>：<span class="math inline">\(c_k=(u_{L,k}+u_{R,k})/2\)</span>，中脉 <span class="math inline">\(u_{C,k}\)</span> 是共模的参照；</li>
+<li><strong>水库分配</strong>：<span class="math inline">\(q_v=c_v u_v\)</span>，<span class="math inline">\(\sum_v q_v=0\)</span>（零总荷规范）。</li>
+</ul>
+<hr />
+<h2 id="奇经八脉12-经8-水库">§3 奇经八脉：12 经＋8 水库</h2>
+<h3 id="粗粒化网络">3.1 粗粒化网络</h3>
+<ul>
+<li>12 经节点按流注环连接（环边电导 1）；</li>
+<li>8 奇经节点作为水库，按“会穴/功能”连到若干经（粗粒化 M/I）：
+<ul>
+<li>任 CV→LU/SP/HT/KI/PC；督 GV→LI/SI/BL/GB/TE；</li>
+<li>冲 CHONG→ST/KI/PC/LU；带 DAI→GB/LV/SP/KI；</li>
+<li>阴维→KI/SP/LV/PC；阳维→GB/TE/SI/BL；</li>
+<li>阴跷→KI/SP；阳跷→BL/GB。</li>
+</ul></li>
+<li>水库容度（按传统功能排序，I/M）：冲 8、任 6、督 6、带 4、维/跷 3；经容度 1。</li>
+<li>水库间耦合边（任–督、任–冲、带–督、维–跷、冲–阴维、督–阳维）电导 0.3–0.4。</li>
+</ul>
+<p><strong>边界</strong>：会穴与容度是粗粒化输入（M/I）；本文算的是<strong>结构分配</strong>，不是解剖体积。</p>
+<h3 id="扰动stsp-偶极-stsp-阻断">3.2 扰动：ST→SP 偶极 + ST–SP 阻断</h3>
+<p>取源汇 <span class="math inline">\(+1\)</span> 在胃经 ST、<span class="math inline">\(-1\)</span> 在脾经 SP（一对表里/相邻经的“偏盛偏衰”），再令 ST–SP 环边电导从 1 降到 0.1（“沟渠变窄”），比较水库荷变化 <span class="math inline">\(\Delta q=q_{\rm blocked}-q_{\rm baseline}\)</span>。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">水库</th>
+<th style="text-align: right;">容度</th>
+<th style="text-align: right;"><span class="math inline">\(\Delta q\)</span></th>
+<th style="text-align: right;">绝对份额</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">冲 CHONG</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;"><strong>+0.739</strong></td>
+<td style="text-align: right;">38.7%</td>
+</tr>
+<tr>
+<td style="text-align: left;">任 CV</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">−0.221</td>
+<td style="text-align: right;">11.6%</td>
+</tr>
+<tr>
+<td style="text-align: left;">带 DAI</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">−0.241</td>
+<td style="text-align: right;">12.6%</td>
+</tr>
+<tr>
+<td style="text-align: left;">阴跷</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">−0.358</td>
+<td style="text-align: right;">18.8%</td>
+</tr>
+<tr>
+<td style="text-align: left;">阴维</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">−0.171</td>
+<td style="text-align: right;">9.0%</td>
+</tr>
+<tr>
+<td style="text-align: left;">阳维</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">−0.066</td>
+<td style="text-align: right;">3.4%</td>
+</tr>
+<tr>
+<td style="text-align: left;">阳跷</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">−0.063</td>
+<td style="text-align: right;">3.3%</td>
+</tr>
+<tr>
+<td style="text-align: left;">督 GV</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">+0.050</td>
+<td style="text-align: right;">2.6%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>校验</strong>：<span class="math inline">\(\sum_v\Delta q=2.4\times10^{-16}\)</span>；源汇和 <span class="math inline">\(0\)</span>。<strong>冲脉是最大正项，任/带/阴跷是主要供方</strong>。这给出“湖泽/血海”的一个可算版本：容量最大、端口最密的冲脉吸收最多；其余水库按容度/耦合分担。</p>
+<p><strong>边界</strong>：会穴与容度换一套，数字会变；但“最大水库吸收最多、总和为零”是结构性的。</p>
+<hr />
+<h2 id="三脉七轮左中右-7-轮桥">§4 三脉七轮：左/中/右 × 7 轮桥</h2>
+<h3 id="粗粒化网络-1">4.1 粗粒化网络</h3>
+<ul>
+<li>7 个轮位（顶、眉间、喉、心、脐、密、海底），高度取 <code>data/atlas2/vessels_channels.json</code>；</li>
+<li>三个通道 L/C/R；相邻轮之间沿通道连边，电导 <span class="math inline">\(1/\Delta h\)</span>（归一化）；</li>
+<li>每个轮上 L–C、C–R 两条桥，电导 1（轮桥）；桥收缩＝“脉结”。</li>
+</ul>
+<h3 id="三种扰动">4.2 三种扰动</h3>
+<p><strong>(a) 纯左右偶极（心轮）</strong>：<span class="math inline">\(+1\)</span> 在 L 心轮，<span class="math inline">\(-1\)</span> 在 R 心轮。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: right;">心轮值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(u_L\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+0.493\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(u_C\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(u_R\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.493\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\sum u\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.6\times10^{-16}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：这是<strong>差模</strong>——左右反相关，中脉为零。左右互补不需要中脉“搬运”；中脉是共模轴，不是差模载体。<strong>边界</strong>：中脉为零是左右桥对称时的结果；若左右桥不对称（个体差异/单侧脉结），中脉会有响应。</p>
+<p><strong>(b) 左→中偶极（心轮）</strong>：<span class="math inline">\(+1\)</span> 在 L 心轮，<span class="math inline">\(-1\)</span> 在 C 心轮。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: right;">心轮值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(u_L\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+0.364\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(u_C\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.235\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(u_R\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.129\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\sum u\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.0\times10^{-17}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：这是<strong>共模/不对称</strong>——中脉和右脉一起补偿左脉；右脉不是被“命令”的，而是通过轮桥/中脉的 <span class="math inline">\(G\)</span> 被动分到一份。这正是“中脉调济左右”的可算版本。</p>
+<p><strong>(c) 心轮桥阻断（脉结）下的左右偶极</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: right;">心轮值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(u_L\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+0.885\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(u_C\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(u_R\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.885\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\sum u\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.7\times10^{-17}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：桥电导从 1 降到 0.1，左右差从 <span class="math inline">\(0.493\)</span> 升到 <span class="math inline">\(0.885\)</span>——<strong>脉结使左右交换被阻断，差模被放大</strong>；中脉仍为零（纯差模、左右桥对称时中脉不参与）。若只阻断单侧（L–C）：左 <span class="math inline">\(+0.842\)</span>、中 <span class="math inline">\(-0.226\)</span>、右 <span class="math inline">\(-0.616\)</span>——中脉参与，左右差仍大。这给“脉结→气机不畅→左右失衡”一个结构判据。</p>
+<h3 id="七轮的角色">4.3 七轮的角色</h3>
+<ul>
+<li>七轮是 L/C/R 的桥接点；桥电导越大，左右越容易拉平，差模越小；</li>
+<li>纯差模下中脉为零（左右桥对称时）；不对称/共模下中脉才响应——<strong>中脉是共模轴，不是差模的“搬运工”</strong>；</li>
+<li>脉结（桥收缩）放大差模；这与藏传“气乱→脉结→明点受阻”的结构读法一致（M/I）。</li>
+</ul>
+<p><strong>边界</strong>：3/7 计数、轮高、桥电导都是 M/I；本文算的是线性响应，不是修炼/临床。</p>
+<hr />
+<h2 id="计算与图">§5 计算与图</h2>
+<ul>
+<li>脚本：<code>src/zc020/complementarity.py</code></li>
+<li>数据：<code>data/zc020/complementarity.json</code></li>
+<li>图：<code>data/zc020/complementarity.png</code></li>
+</ul>
+<p><strong>零和校验</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">模型</th>
+<th style="text-align: right;">源汇和</th>
+<th style="text-align: right;">零和误差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">3×7 左右偶极</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><span class="math inline">\(2.6\times10^{-16}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">3×7 左→中</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><span class="math inline">\(1.0\times10^{-17}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">3×7 心轮阻断（双侧）</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><span class="math inline">\(9.7\times10^{-17}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">3×7 心轮阻断（单侧）</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><span class="math inline">\(2.8\times10^{-17}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">8 水库 baseline</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><span class="math inline">\(2.6\times10^{-16}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">8 水库 blocked</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><span class="math inline">\(1.4\times10^{-16}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：零和是精确的（机器精度）；分配是模型相关的。图中 (a) 是 8 水库的 <span class="math inline">\(\Delta q\)</span>（冲脉最大正项，任/带/阴跷为供方）；(b) 是 3×7 的左→中响应（左正、中/右负，心轮峰）。</p>
+<hr />
+<h2 id="可检验">§6 可检验</h2>
+<ol type="1">
+<li><strong>零和</strong>：任何“补泻”若破坏总量守恒，模型直接失败；总通量/总荷的守恒是可测的（在闭合子系统内）。</li>
+<li><strong>左右差模</strong>：左侧扰动应产生<strong>右侧反相关</strong>响应；若左右同号，差模读法不成立。</li>
+<li><strong>中脉共模</strong>：不对称/共模扰动才应让中脉响应；纯左右偶极下中脉为零——这是可区分的。</li>
+<li><strong>脉结</strong>：轮桥（脉结）收缩应放大左右差；若阻断后左右差变小，模型失败。</li>
+<li><strong>水库</strong>：12 经偏盛时，容量最大/端口最密的奇经（冲/任/督）应吸收最多；若最小水库吸收最多，模型失败。</li>
+<li><strong>测量</strong>：双侧皮肤电导/温度/超声/HRV 可作左右差模的代理；奇经/轮桥的解剖对应未定，本文只到模型层。</li>
+</ol>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<ol type="1">
+<li><strong>计数/会穴/轮位是 M/I</strong>：12/8/3/7 是传统计数；会穴、轮高、电容、电导都是输入；换一套，数字变，零和不变。</li>
+<li><strong>气血＝Q 是读法（I）</strong>：Zero 的 <span class="math inline">\(Q\)</span> 是场总量；把它读成气血是功能对应，不是本体同一。</li>
+<li><strong>线性网络（I）</strong>：非线性、主动收缩、神经/免疫/体液、修炼/体验不进入。</li>
+<li><strong>藏/中医术语不混用</strong>：中医“气/血”、藏医“隆/明点”、Zero“<span class="math inline">\(\phi/Q/R\)</span>”分开；只做结构对照。</li>
+<li><strong>不是临床</strong>：不给诊断/治疗/修炼建议；个体差异、疾病、药物不进入。</li>
+<li><strong>零和不是机制</strong>：零和只是约束；互补/调济的机制是 <span class="math inline">\(G=L^+\)</span> 与拓扑。把“零和”当解释会漏掉分配。</li>
+</ol>
+<hr />
+<h2 id="一句话">§8 一句话</h2>
+<p><strong>零和是零模：总气血守恒；互补是非零模：谁补谁由 <span class="math inline">\(G=L^+\)</span> 和拓扑算。奇经八脉是 12 经＋8 水库的蓄溢（冲脉最大缓冲，任/带/阴跷供方，总和零）；三脉七轮是左/中/右＋7 轮桥的差模/共模（纯左右偶极中脉为零，左→中时中/右补偿，脉结放大左右差）——两种拓扑，同一守恒律；文献给结构，Zero 给格林函数，计算给分配。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc020,
+  title  = {奇经八脉与三脉七轮：零和调济的零模与非零模},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc020},
+  url    = {https://sdoygb.github.io/Zero/Zc020/}
+}</pre></div><div class="nav"><a href="../Zc019/">← Zc019</a><a href="../Zc021/">Zc021 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

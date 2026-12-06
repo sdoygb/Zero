@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zd028 · 超晶格几何：层厚、$\xi$ 与界面密度的三角约束</title>
+<meta name="description" content="超晶格几何：层厚、$\xi$ 与界面密度的三角约束">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zd028 · 超晶格几何：层厚、$\xi$ 与界面密度的三角约束</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zd018（slab 与层间设计）、Zd023（全谱 $T_c$）、Zd013（界面局域模）、Zd016（候选类与界面化学）、Zd019（叠层与子带）、Zb037（能隙方程）、Zb072 §11（$T_c$）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`src/superlattice_geometry.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`data/superlattice_geometry.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-22</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>把 A（轻网络）／B（重金属）做成 A/B/A/B 超晶格，层厚 <span class="math inline">\(d\)</span>。三个几何量互相拉扯：</p>
+<p><span class="math display">\[
+\xi=\frac{\hbar v_F}{\pi\Delta},\qquad
+f=\min\Bigl(1,\frac{2\xi}{d}\Bigr),\qquad
+n_{\rm int}=\frac{2}{d}.
+\tag{0.1}
+\]</span></p>
+<p><span class="math inline">\(\xi\)</span> 是凝聚体的厚度；<span class="math inline">\(f\)</span> 是被界面增强覆盖的体积分数；<span class="math inline">\(n_{\rm int}\)</span> 是单位长度的界面数（每层两个界面）。</p>
+<p><strong>三条结论</strong>：</p>
+<ol type="1">
+<li><strong><span class="math inline">\(\xi\)</span> 在常温下只有几 nm</strong>：<span class="math inline">\(\Delta=1.76k_BT_c\)</span>，<span class="math inline">\(T_c=300\ \mathrm K\)</span> 给 <span class="math inline">\(\xi=2.1\)</span>–<span class="math inline">\(6.1\ \mathrm nm\)</span>（<span class="math inline">\(v_F=4.6\times10^5\)</span>–<span class="math inline">\(1.3\times10^6\ \mathrm{m/s}\)</span>）；<span class="math inline">\(10\ \mathrm K\)</span> 给 <span class="math inline">\(63\)</span>–<span class="math inline">\(184\ \mathrm{nm}\)</span>。</li>
+<li><strong><span class="math inline">\(f=1\)</span> 的层厚上界是 <span class="math inline">\(2\xi=4.2\)</span>–<span class="math inline">\(12.2\ \mathrm{nm}\)</span></strong>：<span class="math inline">\(d\le2\xi\)</span> 时每个电子都在某个界面的 <span class="math inline">\(\xi\)</span> 内；<span class="math inline">\(d=20\ \mathrm{nm}\)</span> 时 <span class="math inline">\(f=0.61\)</span>、<span class="math inline">\(d=50\ \mathrm{nm}\)</span> 时 <span class="math inline">\(0.24\)</span>。</li>
+<li><strong>三角约束</strong>：体超导要 <span class="math inline">\(f\approx1\)</span>（<span class="math inline">\(d\lesssim2\xi\)</span>），化学要 <span class="math inline">\(d\ge d_{\rm chem}\)</span>（层不被界面吃掉）；<strong>设计窗口存在 <span class="math inline">\(\iff d_{\rm chem}&lt;2\xi\)</span></strong>。</li>
+</ol>
+<p><strong>一条判定</strong>：C–W 的 <span class="math inline">\(d_{\rm chem}\)</span> 没有实测；<span class="math inline">\(2\xi\)</span> 给的上界是 <span class="math inline">\(4.2\)</span>–<span class="math inline">\(12.2\ \mathrm{nm}\)</span>。Zd018 的 slab（<span class="math inline">\(8+8\)</span> 层，约 <span class="math inline">\(3\)</span>–<span class="math inline">\(5\ \mathrm{nm}\)</span>）落在窗口内——故它的 <span class="math inline">\(T_c^{\rm full}=278\)</span>–<span class="math inline">\(314\ \mathrm K\)</span> 是”全增强”的数，不是块体的数。</p>
+<p>另有一条<strong>可证伪的中间关</strong>：<span class="math inline">\(T_c\)</span> 落在 <span class="math inline">\(20\)</span>–<span class="math inline">\(50\ \mathrm K\)</span> 且四条界面判据齐（§5）——它比 300 K 现实，且能做真/假判定。</p>
+<hr />
+<h2 id="三个量">§1 三个量</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（相干长度）.</strong> <span class="math inline">\(\xi=\hbar v_F/(\pi\Delta)\)</span>，<span class="math inline">\(\Delta=1.76\,k_BT_c\)</span>（BCS 的干净极限）。</p>
+</blockquote>
+<blockquote>
+<p id="def-1-2"><strong>定义 1.2（体积分数）.</strong> 每层两侧各有一层厚 <span class="math inline">\(\xi\)</span> 的增强区；<span class="math inline">\(d\ge2\xi\)</span> 时 <span class="math inline">\(f=2\xi/d\)</span>，<span class="math inline">\(d&lt;2\xi\)</span> 时 <span class="math inline">\(f=1\)</span>。</p>
+</blockquote>
+<blockquote>
+<p id="def-1-3"><strong>定义 1.3（界面密度）.</strong> 每层两个界面，<span class="math inline">\(n_{\rm int}=2/d\)</span>；每个界面的化学”责任区”约 <span class="math inline">\(1\)</span>–<span class="math inline">\(2\)</span> 个原子层。</p>
+</blockquote>
+<p><strong>读法.</strong> 三个量不是独立的：<span class="math inline">\(d\)</span> 减小让 <span class="math inline">\(f\to1\)</span>（好），同时让 <span class="math inline">\(n_{\rm int}\)</span> 上升（化学负担重）。这就是”三角”。</p>
+<figure>
+<img src="data/fig_geometry.png" alt="超晶格的几何与两种测量" />
+<figcaption aria-hidden="true">超晶格的几何与两种测量</figcaption>
+</figure>
+<p>（左：电流沿面内、配对跨界面、界面模偏振沿 <span class="math inline">\(z\)</span>；右：面内四端测 <span class="math inline">\(R=0\)</span>／<span class="math inline">\(I_c\)</span>，跨面四端测 Josephson <span class="math inline">\(I_cR_n\)</span>。脚本 <code>src/fig_geometry.py</code>。）</p>
+<hr />
+<h2 id="判据">§2 判据</h2>
+<blockquote>
+<p id="crit-2-1"><strong>判据 2.1（体超导）.</strong> 面内 <span class="math inline">\(R=0\)</span> 要求电流截面的<strong>整个</strong>厚度都在凝聚体内：<span class="math inline">\(f\approx1\)</span>，即 <span class="math inline">\(d\lesssim2\xi\)</span>。若 <span class="math inline">\(f&lt;1\)</span>，未覆盖的那部分是正常层，并联电阻主导。</p>
+</blockquote>
+<blockquote>
+<p id="crit-2-2"><strong>判据 2.2（化学）.</strong> 轻网络层要保住网络（Zd016 的”网络保留”），要求 <span class="math inline">\(d\ge d_{\rm chem}\)</span>；<span class="math inline">\(d_{\rm chem}\)</span> 由界面重构能定（Zd016 §4 的四件界面量之一），未测。</p>
+</blockquote>
+<blockquote>
+<p id="crit-2-3"><strong>判据 2.3（窗口）.</strong> 两个判据同时满足 <span class="math inline">\(\iff d_{\rm chem}&lt;2\xi\)</span>。否则只有”薄到化学不保”或”厚到增强被稀释”两种选择。</p>
+</blockquote>
+<blockquote>
+<p id="crit-2-4"><strong>判据 2.4（S-I-S 退路）.</strong> 若轻网络层是绝缘体（金刚石、C<span class="math inline">\(_3\)</span>N<span class="math inline">\(_4\)</span> 的宽带隙），A/B/A/B 是 S-I-S 约瑟夫森堆：面内 <span class="math inline">\(R=0\)</span> 只由 B 层的连通性给，跨面只有 <span class="math inline">\(I_cR_n\)</span>；它不是一块体超导，但 <span class="math inline">\(T_c\)</span> 增强仍可能在金属层内发生。</p>
+</blockquote>
+<hr />
+<h2 id="数">§3 数</h2>
+<p><strong><span class="math inline">\(\xi\)</span>（nm）</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(T_c\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(v_F=4.6\times10^5\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(v_F=1.33\times10^6\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(10\ \mathrm K\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(63.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(183.7\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(50\ \mathrm K\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12.7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(36.7\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(100\ \mathrm K\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6.4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(18.4\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(300\ \mathrm K\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6.1\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong><span class="math inline">\(f\)</span> 与 <span class="math inline">\(n_{\rm int}\)</span>（取 <span class="math inline">\(\xi=6.1\ \mathrm{nm}\)</span>）</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(d\)</span> (nm)</th>
+<th style="text-align: right;">层数（<span class="math inline">\(\sim\)</span>）</th>
+<th style="text-align: right;"><span class="math inline">\(f\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(n_{\rm int}\)</span> (nm<span class="math inline">\(^{-1}\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.00\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.00\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.00\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.67\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(17\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.00\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.40\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(27\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.00\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.25\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(40\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.00\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.17\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(67\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.61\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.10\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(50\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(167\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.24\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.04\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>窗口</strong>：<span class="math inline">\(d_{\rm max}=2\xi=12.2\ \mathrm{nm}\)</span>（<span class="math inline">\(T_c=300\ \mathrm K\)</span>、<span class="math inline">\(v_F=1.33\times10^6\)</span>）；<span class="math inline">\(d_{\rm chem}=2\)</span>／<span class="math inline">\(5\)</span>／<span class="math inline">\(10\)</span>／<span class="math inline">\(12\ \mathrm{nm}\)</span> 时窗口非空，<span class="math inline">\(15\ \mathrm{nm}\)</span> 时为空。</p>
+<hr />
+<h2 id="对-cw-的读数">§4 对 C–W 的读数</h2>
+<ol type="1">
+<li><strong>slab 在窗口内</strong>：Zd018 的 <span class="math inline">\(8+8\)</span> 层约 <span class="math inline">\(3\)</span>–<span class="math inline">\(5\ \mathrm{nm}\)</span>，<span class="math inline">\(f=1\)</span>；故 Zd023 的 <span class="math inline">\(T_c^{\rm full}=278\)</span>–<span class="math inline">\(314\ \mathrm K\)</span> 是”全部体积都被界面增强”的数——<strong>不能当块体 C 或块体 W 的 <span class="math inline">\(T_c\)</span></strong>。</li>
+<li><strong><span class="math inline">\(d_{\rm chem}\)</span> 是唯一的未知</strong>：C 层被两个 C–W 界面夹住时，每个 C 原子离界面只有 <span class="math inline">\(1\)</span>–<span class="math inline">\(2\)</span> 个键长；碳化物形成（Zd012 的 <span class="math inline">\(307\)</span>–<span class="math inline">\(713\ \mathrm K\)</span>）会把 C 层吃掉。<span class="math inline">\(d_{\rm chem}\)</span> 若 <span class="math inline">\(&gt;12\ \mathrm{nm}\)</span>，这条路线无解。</li>
+<li><strong>两个未计的修正</strong>：① 双界面模杂化（薄层里两侧界面模分裂，<span class="math inline">\(\omega_{\log}\)</span> 变）；② 微带隙（周期 <span class="math inline">\(\sim3\ \mathrm{nm}\)</span> 打开，<span class="math inline">\(N(0)\)</span> 与 <span class="math inline">\(\lambda\)</span> 变）。</li>
+</ol>
+<hr />
+<h2 id="第一关一个可证伪的中间目标">§5 第一关：一个可证伪的中间目标</h2>
+<p>300 K 是一步到位的目标；在它之前有一个更现实的关：<strong><span class="math inline">\(T_c\)</span> 在 <span class="math inline">\(20\)</span>–<span class="math inline">\(50\ \mathrm K\)</span>、且能归因到界面</strong>。判据是四条同时成立（缺一不算）：</p>
+<blockquote>
+<p id="crit-5-1"><strong>判据 5.1（第一关）.</strong> 一个 C–M（或 C–N–M）超晶格算”过第一关”，当且仅当： 1. <strong><span class="math inline">\(T_c\ge20\ \mathrm K\)</span></strong>——高于已知碳化物的天花板（WC 约 <span class="math inline">\(10\ \mathrm K\)</span> 量级、W<span class="math inline">\(_2\)</span>C 约 <span class="math inline">\(2\)</span>–<span class="math inline">\(4\ \mathrm K\)</span>），故正信号不能由碳化物解释； 2. <strong><span class="math inline">\(T_c(d)\)</span> 随层厚 <span class="math inline">\(d\)</span> 减小而升高</strong>，并在 <span class="math inline">\(d\lesssim2\xi\)</span> 饱和（判据 2.1）——界面来源的判据； 3. <strong>界面模在 <span class="math inline">\(1300\)</span>–<span class="math inline">\(1700\ \mathrm K\)</span></strong>（Raman／非弹性散射），且体相里没有； 4. <strong>C 同位素替换移动 <span class="math inline">\(T_c\)</span></strong>（<span class="math inline">\(\alpha_{\rm C}\ne0\)</span>）——声子来源的判据。</p>
+</blockquote>
+<p><strong>判读表</strong>：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">观察</th>
+<th style="text-align: left;">读法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1–4 全过</td>
+<td style="text-align: left;">第一关过：界面声子机制在 C–M 体系里成立</td>
+</tr>
+<tr>
+<td style="text-align: left;">只过 1，2–4 缺</td>
+<td style="text-align: left;">存疑：可能是碳化物或其他机制，不算</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(T_c\le11\ \mathrm K\)</span></td>
+<td style="text-align: left;">碳化物解释站得住，界面增强没发生</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(T_c&gt;65\ \mathrm K\)</span></td>
+<td style="text-align: left;">超出已知界面系统的上限（FeSe/STO 的 <span class="math inline">\(65\ \mathrm K\)</span>），要求更强的证据（1–4 三件齐）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>为什么是 20–50 K</strong>：下界 <span class="math inline">\(20\ \mathrm K\)</span> 是”高于碳化物天花板”；上界 <span class="math inline">\(50\ \mathrm K\)</span> 是”与最好的界面系统同量级”（FeSe/STO 的 <span class="math inline">\(65\ \mathrm K\)</span> 之下）。在这个带里成功，机制与材料都可信；一步跳到 <span class="math inline">\(300\ \mathrm K\)</span> 而没有中间关的证据，不可信。</p>
+<p><strong>读法的边界.</strong> 判据 5.1 的四条是<strong>必要条件的合取</strong>，不是充分条件：过了第一关不等于 300 K 可达（还要 Zd025 的 <span class="math inline">\(N_B\)</span>、界面稳定性、Zd023 的强耦合外推）。碳化物天花板是量级（WC 的 <span class="math inline">\(T_c\)</span> 各家报道 <span class="math inline">\(9\)</span>–<span class="math inline">\(15\ \mathrm K\)</span>），阈值的精确值要按实际样品的 XRD／Raman 定。</p>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(f=2\xi/d\)</span> 是上界</strong>：均匀增强的假设；界面粗糙度（<span class="math inline">\(1\)</span>–<span class="math inline">\(2\)</span> 个原子层）在 <span class="math inline">\(d=3\ \mathrm{nm}\)</span> 时占 <span class="math inline">\(10\%\)</span>–<span class="math inline">\(20\%\)</span>，会稀释 <span class="math inline">\(f\)</span>。</li>
+<li><strong><span class="math inline">\(\xi\)</span> 用干净极限</strong>：若平均自由程 <span class="math inline">\(\ell&lt;\xi\)</span>（脏极限），<span class="math inline">\(\xi\to\sqrt{\xi_0\ell}\)</span> 变小，<span class="math inline">\(f\)</span> 的窗口更窄。</li>
+<li><strong><span class="math inline">\(d_{\rm chem}\)</span> 未测</strong>：本篇给的是判据与上界，不是”C–W 能成”的结论。</li>
+<li><strong>S-I-S 退路</strong>：判据 2.4 的定位不同（约瑟夫森堆），不能拿体超导的判据去套。</li>
+</ol>
+<hr />
+<h2 id="复跑">复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero261117</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/superlattice_geometry.py</span></code></pre></div>
+<p><strong>核对数</strong>：<span class="math inline">\(\xi(300\ \mathrm K)=2.1/6.1\ \mathrm{nm}\)</span>；<span class="math inline">\(f(d=3)=1.00\)</span>、<span class="math inline">\(f(20)=0.61\)</span>；<span class="math inline">\(d_{\max}=12.2\ \mathrm{nm}\)</span>。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 1.1</td>
+<td style="text-align: left;"><span class="math inline">\(\xi=\hbar v_F/\pi\Delta\)</span></td>
+<td style="text-align: left;">定理（BCS 干净极限）</td>
+<td style="text-align: left;">Zb037</td>
+</tr>
+<tr>
+<td style="text-align: left;">定义 1.2</td>
+<td style="text-align: left;"><span class="math inline">\(f=\min(1,2\xi/d)\)</span></td>
+<td style="text-align: left;">定义（几何）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">判据 2.1</td>
+<td style="text-align: left;">体超导要 <span class="math inline">\(f\approx1\)</span></td>
+<td style="text-align: left;">判据</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">判据 2.2</td>
+<td style="text-align: left;">化学要 <span class="math inline">\(d\ge d_{\rm chem}\)</span></td>
+<td style="text-align: left;">判据（C）</td>
+<td style="text-align: left;">Zd016</td>
+</tr>
+<tr>
+<td style="text-align: left;">判据 2.3</td>
+<td style="text-align: left;">窗口 <span class="math inline">\(\iff d_{\rm chem}&lt;2\xi\)</span></td>
+<td style="text-align: left;">判据</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">判据 2.4</td>
+<td style="text-align: left;">S-I-S 退路</td>
+<td style="text-align: left;">判据</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3 表</td>
+<td style="text-align: left;"><span class="math inline">\(\xi\)</span>、<span class="math inline">\(f\)</span>、<span class="math inline">\(n_{\rm int}\)</span></td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5 判据 5.1</td>
+<td style="text-align: left;">第一关（20–50 K 与四条界面判据）</td>
+<td style="text-align: left;">判据</td>
+<td style="text-align: left;">§5</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zd028,
+  title  = {超晶格几何：层厚、$\xi$ 与界面密度的三角约束},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zd028},
+  url    = {https://sdoygb.github.io/Zero/Zd028/}
+}</pre></div><div class="nav"><a href="../Zd027/">← Zd027</a><a href="../Zd029/">Zd029 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

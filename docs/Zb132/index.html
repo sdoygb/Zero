@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb132 · 共扼缺陷：反扭结、指标反号与手征翻转</title>
+<meta name="description" content="共扼缺陷：反扭结、指标反号与手征翻转">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb132 · 共扼缺陷：反扭结、指标反号与手征翻转</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb024（旋量与手征投影）、Zb075（结构共扼三档与零模指标）、Zb083（局部档扇形）、Zb118（质量缺陷的零模、指标与整谱）、Zb131（对偶档的共扼定理）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb132_conj_defect.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb132_conj_defect.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-05</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zb075 的局部档把共扼缺陷与零模指标放在一起；Zb118 给出质量缺陷的零模、指标与整谱。本篇给出<strong>缺陷共扼</strong>的定理：把质量场取反 <span class="math inline">\(m\mapsto-m\)</span>（反扭结），用 <span class="math inline">\(C=\tau_z\)</span> 实现，字典是</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;C\,H(m)\,C^{-1}=H(-m),\qquad \operatorname{spec}H(-m)=\operatorname{spec}H(m);\\
+&amp;\psi_0^\#=\tau_z\psi_0,\qquad
+\chi(\psi_0^\#)=-\chi(\psi_0),\qquad
+\operatorname{ind}H(-m)=-\operatorname{ind}H(m);\\
+&amp;|m_0|\mapsto|m_0|\ \text{（质量偶）},\qquad
+\operatorname{ind}\mapsto-\operatorname{ind},\quad \chi\mapsto-\chi\ \text{（指标与手征奇）}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>三条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>幺正等价（定理 2.1）</strong>：<span class="math inline">\(C=\tau_z\)</span> 是幺正对合，<span class="math inline">\(C H(m)C^{-1}=H(-m)\)</span>；故反扭结与原扭结的谱逐项相同。</li>
+<li><strong>零模字典（定理 2.2）</strong>：扭结的零模 <span class="math inline">\(\psi_0\)</span> 经 <span class="math inline">\(\tau_z\)</span> 送到反扭结的零模；手征算符 <span class="math inline">\(\tau_y\)</span> 的本征值反号，指标 <span class="math inline">\(\frac12(\sgn m_+-\sgn m_-)\)</span> 反号；两个零模正交。</li>
+<li><strong>整谱不变（定理 2.3）</strong>：反扭结的束缚谱与原扭结相同，<span class="math inline">\(E_n=|m_0|\sqrt{1-(1-n/\lambda)^2}\)</span>、<span class="math inline">\(\lambda=|m_0|\xi/v\)</span>；能级数 <span class="math inline">\(\lceil\lambda\rceil\)</span> 不变，零模仍在 <span class="math inline">\(0\)</span>，但它的手征反号。</li>
+</ol>
+<p><strong>对照</strong>：单键 <span class="math inline">\(\pi\)</span> 通量没有零模（Zb118 定理 4.1），指标为 <span class="math inline">\(0\)</span>；它在相位层是自共扼的（<span class="math inline">\(e^{i\pi}=e^{-i\pi}\)</span>），属稳定子例，不是质量符号共扼的局部例。</p>
+<p><strong>边界</strong>：两带、单通道、稳态、无相互作用；物理上的反粒子/CPT 认定按外部框架记 <strong>C</strong>，本篇证的是缺陷结构上的字典。</p>
+<hr />
+<h2 id="对象与两种矩阵">§1 对象与两种矩阵</h2>
+<p><strong>设定.</strong> 一维舞台上的两带 Dirac 算符</p>
+<p><span class="math display">\[
+H(m)=-iv\,\tau_z\partial_x+m(x)\,\tau_x,\qquad
+\tau_z=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix},\quad
+\tau_x=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix},\quad
+\tau_y=\begin{pmatrix}0&amp;-i\\i&amp;0\end{pmatrix}.
+\tag{1.1}
+\]</span></p>
+<p><span class="math inline">\(\tau_i\)</span> 是 Zb075 §4 的两带模型的 Clifford 矩阵（Clifford 关系承 Zb024）；<span class="math inline">\(\{\tau_i,\tau_j\}=2\delta_{ij}\)</span>。<span class="math inline">\(v\)</span> 是锚（Zb005 推论 4.7），<span class="math inline">\(m(x)\)</span> 是 Zb118 定义 1.1 的质量缺陷。</p>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（质量缺陷与反扭结）.</strong> 称 <span class="math inline">\(m(x)\)</span> 是质量缺陷，若 <span class="math inline">\(m\)</span> 分段常数、两端 <span class="math inline">\(m_\pm\ne0\)</span>、在有限段内变号。<strong>共扼缺陷</strong>（反扭结）是 <span class="math display">\[
+m^\#(x):=-m(x).
+\tag{1.2}
+\]</span> <span class="math inline">\(m_0&gt;0\)</span> 的扭结与 <span class="math inline">\(m_0&lt;0\)</span> 的反扭结是一对。</p>
+</blockquote>
+<blockquote>
+<p id="def-1-2"><strong>定义 1.2（缺陷共扼）.</strong> 取 <span class="math display">\[
+C:=\tau_z.
+\tag{1.3}
+\]</span> 它把质量场送到负值： <span class="math display">\[
+C\,H(m)\,C^{-1}=H(-m).
+\tag{1.4}
+\]</span> 结构是缺陷 <span class="math inline">\(m\)</span>，共扼是 <span class="math inline">\(C:m\mapsto-m\)</span>，字典 <span class="math inline">\(D\)</span> 是下面 §2 的三条：谱偶、指标奇、手征奇。</p>
+</blockquote>
+<p><strong>一词一义（两个矩阵，两个对象）.</strong></p>
+<p><strong>术语.</strong> 「共扼缺陷」指反扭结（结构 <span class="math inline">\(m^\#=-m\)</span>）；「缺陷共扼」指映射 <span class="math inline">\(C=\tau_z\)</span>。前者是对象，后者是操作；两者分开写。</p>
+<ul>
+<li><span class="math inline">\(C=\tau_z\)</span> 是<strong>缺陷共扼</strong>：它翻转质量的符号，把扭结送到反扭结；</li>
+<li><span class="math inline">\(\tau_y\)</span> 是<strong>手征算符</strong>：它与 <span class="math inline">\(H(m)\)</span> 反对易（<span class="math inline">\(\{\tau_y,H\}=0\)</span>），用来标记零模的手征；它不改变缺陷 <span class="math inline">\(m(x)\)</span> 本身，也不把 <span class="math inline">\(H(m)\)</span> 送到 <span class="math inline">\(H(-m)\)</span>（后者是 <span class="math inline">\(C=\tau_z\)</span> 的作用）。</li>
+</ul>
+<p>两者都作用在同一个二分量旋量上，但不是同一个对象：<span class="math inline">\(C\)</span> 改变结构，<span class="math inline">\(\tau_y\)</span> 读出结构的零模手征。<span class="math inline">\(C\)</span> 与 <span class="math inline">\(\tau_y\)</span> 反对易（<span class="math inline">\(\{C,\tau_y\}=0\)</span>），这正是下面“手征翻转”的来源。</p>
+<p><strong>读法（局部档）.</strong> 缺陷在墙的两侧取相反符号；<span class="math inline">\(C\)</span> 把两侧的符号互换，墙处的转移函数非平凡。按 Zb075 定义 2.3，这是<strong>局部档</strong>：共扼的物理内容不是一条整体谱映射，而是缺陷的指标。Zb131 处理的是对偶档（补图 Laplacian、因果反转、奇次 Hodge）；本篇的对象是局部档的共扼定理。</p>
+<hr />
+<h2 id="共扼缺陷的三条定理">§2 共扼缺陷的三条定理</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（幺正等价）.</strong> <span class="math inline">\(C=\tau_z\)</span> 是幺正对合，且 <span class="math display">\[
+C\,H(m)\,C^{-1}=H(-m),\qquad
+\operatorname{spec}H(-m)=\operatorname{spec}H(m).
+\tag{2.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\tau_z\)</span> 与 <span class="math inline">\(\partial_x\)</span> 交换、<span class="math inline">\(\tau_z^2=\mathbf 1\)</span>，且 <span class="math inline">\(\tau_z\tau_x\tau_z=-\tau_x\)</span>。于是 <span class="math display">\[
+\tau_z\bigl(-iv\tau_z\partial_x+m\tau_x\bigr)\tau_z
+=-iv\tau_z\partial_x-m\tau_x=H(-m).
+\]</span> 幺正相似变换保谱。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (2.1) 说明反扭结的<strong>整条谱</strong>与原扭结相同；这不是只对零模成立的等式。谱是共扼的偶分量。</p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（零模、手征与指标）.</strong> 取扭结 <span class="math inline">\(m(x)=m_0\operatorname{sgn}x\)</span>、<span class="math inline">\(m_0&gt;0\)</span>、<span class="math inline">\(\kappa=m_0/v\)</span>，零模 <span class="math display">\[
+\psi_0(x)=\sqrt{\frac{\kappa}{2}}\binom{1}{-i}e^{-\kappa|x|}.
+\tag{2.2}
+\]</span> 则：</p>
+</blockquote>
+<ol type="1">
+<li>反扭结的零模是 <span class="math display">\[
+\psi_0^\#=\tau_z\psi_0=\sqrt{\frac{\kappa}{2}}\binom{1}{i}e^{-\kappa|x|};
+\tag{2.3}
+\]</span></li>
+<li>手征算符 <span class="math inline">\(\tau_y\)</span> 满足 <span class="math inline">\(\tau_y\psi_0=-\psi_0\)</span>、<span class="math inline">\(\tau_y\psi_0^\#=+\psi_0^\#\)</span>；</li>
+<li>两个零模正交：<span class="math inline">\(\langle\psi_0,\psi_0^\#\rangle=0\)</span>；</li>
+<li>指标 <span class="math display">\[
+\operatorname{ind}H(m)=\tfrac12(\operatorname{sgn}m_+-\operatorname{sgn}m_-)
+\tag{2.4}
+\]</span> 在 <span class="math inline">\(m\mapsto-m\)</span> 下反号：扭结 <span class="math inline">\(+1\)</span>，反扭结 <span class="math inline">\(-1\)</span>。</li>
+</ol>
+<p><em>证明.</em> (1) 由 (2.1)：<span class="math inline">\(H(-m)\tau_z\psi_0=\tau_z H(m)\psi_0=0\)</span>；归一化由 <span class="math inline">\(\tau_z\)</span> 幺正保持。(2) <span class="math inline">\(\tau_y\)</span> 与 <span class="math inline">\(\tau_z\)</span>、<span class="math inline">\(\tau_x\)</span> 都反对易，故 <span class="math inline">\(\{\tau_y,H(m)\}=0\)</span>：若 <span class="math inline">\(\psi_0\)</span> 是零模，则 <span class="math inline">\(\tau_y\psi_0\)</span> 也是零模；由 Zb118 定理 2.2 的唯一性，<span class="math inline">\(\tau_y\psi_0=\chi\psi_0\)</span>，<span class="math inline">\(\chi^2=1\)</span>。代入 (2.2) 得 <span class="math inline">\(\chi=-1\)</span>；对 <span class="math inline">\(\psi_0^\#=\tau_z\psi_0\)</span>，用 <span class="math inline">\(\tau_y\tau_z=-\tau_z\tau_y\)</span> 得 <span class="math inline">\(\chi=+1\)</span>。(3) 直接算： <span class="math display">\[
+\langle\psi_0,\tau_z\psi_0\rangle
+=\frac{\kappa}{2}\int e^{-2\kappa|x|}dx\ (1,-i)^\dagger\binom{1}{i}
+=\frac12\bigl(1+(-i)^*i\bigr)=0.
+\]</span> (4) 是 Zb075 定理 4.2 的公式；把 <span class="math inline">\(m_\pm\)</span> 换成 <span class="math inline">\(-m_\pm\)</span> 即反号。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（存在不变、符号翻转）.</strong> 扭结与反扭结各有<strong>一个</strong>零模；存在性不变。变的是零模的<strong>手征</strong>和缺陷的<strong>指标</strong>：<span class="math inline">\(\tau_y\)</span> 本征值从 <span class="math inline">\(-1\)</span> 到 <span class="math inline">\(+1\)</span>，指标从 <span class="math inline">\(+1\)</span> 到 <span class="math inline">\(-1\)</span>。两者是同一共扼的两个读数；在本篇的 <span class="math inline">\(\tau_y\)</span> 与指标符号约定下，单模满足 <span class="math inline">\(\operatorname{ind}=-\chi\)</span>。两条各自反号是物理内容，符号对应是约定。</p>
+<blockquote>
+<p id="thm-2-3"><strong>定理 2.3（整谱与质量偶）.</strong> 取 <span class="math inline">\(m(x)=m_0\tanh(x/\xi)\)</span>，<span class="math inline">\(\lambda=|m_0|\xi/v\)</span>。反扭结 <span class="math inline">\(-m\)</span> 的束缚谱与原扭结相同： <span class="math display">\[
+E_n=|m_0|\sqrt{1-\Bigl(1-\frac{n}{\lambda}\Bigr)^2},\qquad 0\le n&lt;\lambda,
+\tag{2.5}
+\]</span> 外加零模 <span class="math inline">\(E=0\)</span>；谱关于 <span class="math inline">\(0\)</span> 对称，正能级由 (2.5) 给出，每个非零能级二重简并（Zb118 定理 3.2）；不同正能级数 <span class="math inline">\(\lceil\lambda\rceil\)</span> 不变。质量标度 <span class="math inline">\(|m_0|\)</span> 与谱是共扼的偶分量；指标与零模手征是奇分量。</p>
+</blockquote>
+<p><em>证明.</em> 由定理 2.1，<span class="math inline">\(H(-m)\)</span> 与 <span class="math inline">\(H(m)\)</span> 谱相同。Zb118 定理 3.2 给 <span class="math inline">\(m_0&gt;0\)</span> 的束缚谱 (3.2)；把 <span class="math inline">\(m_0\)</span> 换成 <span class="math inline">\(|m_0|\)</span> 即得 (2.5)，它对 <span class="math inline">\(m_0\)</span> 与 <span class="math inline">\(-m_0\)</span> 是同一个式子。零模由定理 2.2 给出；零模手征反号。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（质量偶、荷奇）.</strong> (2.1)–(2.5) 合起来是一张字典：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: left;">共扼 <span class="math inline">\(m\mapsto-m\)</span></th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">质量标度 <span class="math inline">\(|m_0|\)</span></td>
+<td style="text-align: left;">不变（偶）</td>
+<td style="text-align: left;">(2.1)、(2.5)</td>
+</tr>
+<tr>
+<td style="text-align: left;">整条谱 <span class="math inline">\(\operatorname{spec}H\)</span></td>
+<td style="text-align: left;">不变（偶）</td>
+<td style="text-align: left;">(2.1)</td>
+</tr>
+<tr>
+<td style="text-align: left;">零模存在性</td>
+<td style="text-align: left;">不变（偶）</td>
+<td style="text-align: left;">定理 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">指标 <span class="math inline">\(\operatorname{ind}H\)</span></td>
+<td style="text-align: left;">反号（奇）</td>
+<td style="text-align: left;">(2.4)</td>
+</tr>
+<tr>
+<td style="text-align: left;">零模手征 <span class="math inline">\(\chi\)</span></td>
+<td style="text-align: left;">反号（奇）</td>
+<td style="text-align: left;">定理 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">零模宽度 <span class="math inline">\(v/|m_0|\)</span></td>
+<td style="text-align: left;">不变（偶）</td>
+<td style="text-align: left;">(2.2)</td>
+</tr>
+</tbody>
+</table>
+<p>这就是“反粒子”的结构骨架：<strong>质量相同，指标（拓扑荷）与手征相反</strong>。物理上的反粒子/CPT 认定按外部框架记 <strong>C</strong>；本篇证的是缺陷结构上的字典，不把“反扭结=反粒子”写成框架定理。</p>
+<p id="cor-2-4"><strong>推论 2.4（共扼缺陷的指标反号）.</strong> 对任意分段常数、两端非零的缺陷 <span class="math inline">\(m\)</span>，按两端符号定义的受保护指标满足 <span class="math display">\[
+\operatorname{ind}H(-m)=-\operatorname{ind}H(m).
+\tag{2.6}
+\]</span> 特别地，扭结与反扭结的零模存在性相同，指标相反。</p>
+<p><em>证明.</em> 由 (2.4) 与 <span class="math inline">\(\operatorname{sgn}(-x)=-\operatorname{sgn}x\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="三类缺陷的档位">§3 三类缺陷的档位</h2>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（质量扭结、均匀质量、π 通量的档位）.</strong> 三类缺陷在各自的共扼下的档位不同：</p>
+</blockquote>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">缺陷</th>
+<th style="text-align: left;">共扼 <span class="math inline">\(C\)</span></th>
+<th style="text-align: left;">档</th>
+<th style="text-align: right;">指标</th>
+<th style="text-align: left;">零模</th>
+<th style="text-align: left;">手征</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">质量扭结 <span class="math inline">\(m_0\operatorname{sgn}x\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\tau_z\)</span></td>
+<td style="text-align: left;">局部</td>
+<td style="text-align: right;"><span class="math inline">\(\pm1\)</span></td>
+<td style="text-align: left;">每通道 <span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mp1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">均匀质量 <span class="math inline">\(m\equiv m_0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\tau_z\)</span></td>
+<td style="text-align: left;">稳定子</td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;">无</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">单键 <span class="math inline">\(\pi\)</span> 通量</td>
+<td style="text-align: left;">相位共扼 <span class="math inline">\(K\)</span></td>
+<td style="text-align: left;">稳定子（相位层）</td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;">无</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<p><em>论证.</em> 质量扭结：定理 2.1–2.2。均匀质量：<span class="math inline">\(H(-m)=\tau_zH(m)\tau_z\)</span>，谱不变，无零模，指标 <span class="math inline">\(0\)</span>。π 通量：Zb118 定理 4.1 给 <span class="math inline">\(\min|E|=\sqrt{m_0^2+v^2\sin^2(\pi/N)}&gt;m_0\)</span>，无零模，故按零模计数指标为 <span class="math inline">\(0\)</span>；相位 <span class="math inline">\(\pi\)</span> 满足 <span class="math inline">\(e^{i\pi}=e^{-i\pi}\)</span>，在相位层是自共扼的。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（局部档的读数是什么）.</strong> 质量扭结的共扼给出<strong>指标反号</strong>，这是局部档的可观测内容；均匀质量的共扼只给谱不变，是稳定子档；π 通量的相位在相位层自共扼，也是稳定子档，但它没有零模，指标为 <span class="math inline">\(0\)</span>。档位的判据在“共扼后留下什么读数”：局部档留下指标，稳定子档只留下不变性。</p>
+<p><strong>边界（π 通量）.</strong> π 通量是<strong>全局</strong>相位缺陷，不是质量的局域变号；它的“自共扼”只指相位层（<span class="math inline">\(e^{i\pi}=e^{-i\pi}\)</span>），不指整个哈密顿量在 <span class="math inline">\(K\)</span> 下不变。质量项在 <span class="math inline">\(K\)</span> 下另有符号；π 通量属于相位层的稳定子例，质量扭结属于质量符号的局部例。</p>
+<hr />
+<h2 id="机器检查">§4 机器检查</h2>
+<p><strong>脚本与数据.</strong> <code>ZeroGPU/src/zb132_conj_defect.py</code>；结果 <code>ZeroGPU/results/zb132_conj_defect.json</code>。脚本执行 <span class="math inline">\(24\)</span> 项检查，全部通过：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">组</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">读数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">幺正等价</td>
+<td style="text-align: left;"><span class="math inline">\(C H(m)C^{-1}=H(-m)\)</span>；<span class="math inline">\(C^2=\mathbf 1\)</span>；<span class="math inline">\(C\)</span> 幺正；<span class="math inline">\(\{C,\tau_x\}=0\)</span>；<span class="math inline">\(\{\tau_y,\tau_x\}=\{\tau_y,\tau_z\}=0\)</span></td>
+<td style="text-align: left;">矩阵残差 <span class="math inline">\(0\)</span>；谱最大差 <span class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">连续零模</td>
+<td style="text-align: left;"><span class="math inline">\(\chi(\psi_0)=-1\)</span>、<span class="math inline">\(\chi(\psi_0^\#)=+1\)</span>；<span class="math inline">\(\psi_0^\#=C\psi_0\)</span>；残差在 <span class="math inline">\(C\)</span> 下相等</td>
+<td style="text-align: left;"><span class="math inline">\(-0.9999999999999998\)</span>、<span class="math inline">\(+0.9999999999999998\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">格点零模子空间</td>
+<td style="text-align: left;">最近零的两个态；<span class="math inline">\(\tau_y\)</span> 在子空间上的本征值；<span class="math inline">\(C\)</span> 交换两个手征</td>
+<td style="text-align: left;"><span class="math inline">\(\{-1,+1\}\)</span>；交换</td>
+</tr>
+<tr>
+<td style="text-align: left;">指标</td>
+<td style="text-align: left;">五组 <span class="math inline">\((m_+,m_-)\)</span>；<span class="math inline">\(m\mapsto-m\)</span> 反号；扭结 <span class="math inline">\(+1\)</span>、反扭结 <span class="math inline">\(-1\)</span></td>
+<td style="text-align: left;">逐组通过</td>
+</tr>
+<tr>
+<td style="text-align: left;">π 通量</td>
+<td style="text-align: left;">无零模；<span class="math inline">\(\min|E|&gt;m_0\)</span>；与 Zb118 (4.1) 比对</td>
+<td style="text-align: left;"><span class="math inline">\(0.5002466589764801\)</span> vs <span class="math inline">\(0.5002466589764836\)</span>；零模计数 <span class="math inline">\(0\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>格点口径.</strong> 连续零模不是 naive 中心差分格点的精确本征向量（残差 <span class="math inline">\(0.62\)</span>）；格点核验的是<strong>幺正等价</strong>、<strong>谱相等</strong>与<strong>零模子空间的手征配对</strong>。最近零的两个格点态给出 <span class="math inline">\(\tau_y=\pm1\)</span>（naive doubling；Zb118 §8 明说格点计数不作判据）；连续极限取其中一个，其手征由 (2.2)–(2.3) 的代数给出。这是离散化边界；定理是连续统陈述。</p>
+<p><strong>独立复核.</strong> <code>_staging/zb132_crosscheck.py</code> 用 sympy 精确核验：</p>
+<ol type="1">
+<li><span class="math inline">\(\tau_z^2=\mathbf 1\)</span>、<span class="math inline">\(\tau_z\tau_x\tau_z=-\tau_x\)</span>、<span class="math inline">\(\{\tau_y,\tau_x\}=\{\tau_y,\tau_z\}=0\)</span>；</li>
+<li>扭结零模 <span class="math inline">\((1,-i)\)</span> 的 <span class="math inline">\(\tau_y\)</span> 本征值为 <span class="math inline">\(-1\)</span>，反扭结零模 <span class="math inline">\((1,i)\)</span> 为 <span class="math inline">\(+1\)</span>；</li>
+<li>零模方程在 <span class="math inline">\(x&gt;0\)</span> 与 <span class="math inline">\(x&lt;0\)</span> 两段分别成立（<span class="math inline">\(\kappa=m_0/v\)</span>）；</li>
+<li>指标 <span class="math inline">\(\frac12(\sgn m_+-\sgn m_-)\)</span> 在 <span class="math inline">\(m\mapsto-m\)</span> 下反号（五组）。</li>
+</ol>
+<p>复核全部 PASS。两套实现分别用精确矩阵与格点数值；判据方向（哪一侧是扭结、哪一侧是反扭结）在脚本中写死为 <span class="math inline">\(m_\pm=\pm m_0\)</span>，与正文一致。</p>
+<p><strong>代数核的复核.</strong> <span class="math inline">\(2\times2\)</span> 矩阵恒等式与 <span class="math inline">\(\operatorname{sgn}\)</span> 的奇性由独立复核逐项覆盖；谱的存在性与本征值计数承 Zb118 定理 2.2／3.2，零模的唯一性承 Zb118 定理 2.2。</p>
+<hr />
+<h2 id="输入分类与量纲">§5 输入分类与量纲</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">两带舞台与 <span class="math inline">\(\tau_i\)</span></td>
+<td style="text-align: left;">既有（Zb075 §4；Clifford 关系承 Zb024）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(m_0\)</span></td>
+<td style="text-align: left;">连续输入（C）</td>
+<td style="text-align: left;">Zb118 §5；缺陷深度的连续旋钮</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(v\)</span></td>
+<td style="text-align: left;">锚</td>
+<td style="text-align: left;">Zb005 推论 4.7</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\xi\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb118 定义 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">格距 <span class="math inline">\(a\)</span>、边界</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">手征算符 <span class="math inline">\(\tau_y\)</span></td>
+<td style="text-align: left;">由 <span class="math inline">\(\tau\)</span> 代数给出</td>
+<td style="text-align: left;">§1；手征投影原则见 Zb024 命题 2.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">物理反粒子/CPT 认定</td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">外部成熟框架</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> <span class="math inline">\(m_0\)</span>：能量；<span class="math inline">\(v\)</span>：速度（锚）；<span class="math inline">\(\xi\)</span>：长度；<span class="math inline">\(\kappa=m_0/v\)</span>：长度倒数；<span class="math inline">\(\lambda=|m_0|\xi/v\)</span>：无量纲。零模、指标、手征均无量纲。不引入新的有量纲常数。</p>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<ol type="1">
+<li><strong>对象</strong>：两带、单通道、稳态、无相互作用。三带、多通道、含时缺陷不在本篇。</li>
+<li><strong>共扼的含义</strong>：本篇的“共扼”指缺陷共扼 <span class="math inline">\(C=\tau_z:m\mapsto-m\)</span>；手征算符 <span class="math inline">\(\tau_y\)</span> 是另一个对象（读出零模手征）。两者不混用。</li>
+<li><strong>物理认定</strong>：“反扭结=反粒子”是外部框架（C）的读法；本篇只证质量偶、指标奇、手征奇的结构字典。</li>
+<li><strong>零模计数</strong>：连续极限每通道一个（Zb118 定理 2.2）；naive 格点给出成对零模（doubling），格点计数不作判据（Zb118 §8）。</li>
+<li><strong>π 通量</strong>：全局相位缺陷，不是质量符号的局部缺陷；它的自共扼只在相位层，指标为 <span class="math inline">\(0\)</span>。它与质量扭结的局部档分属不同的结构。</li>
+<li><strong>共扼对的存在性</strong>：质量扭结的反扭结是另一个缺陷（指标相反）；均匀质量与π 通量是共扼的固定点（指标 <span class="math inline">\(0\)</span>），共扼对退化为自身。共扼对的非平凡性由指标是否非零给出：指标 <span class="math inline">\(\pm1\)</span> 给一对，指标 <span class="math inline">\(0\)</span> 给固定点。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 1.1–1.2</td>
+<td style="text-align: left;">质量缺陷、反扭结、缺陷共扼</td>
+<td style="text-align: left;">判定（结构选择）</td>
+<td style="text-align: left;">§1；Zb118 定义 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;"><span class="math inline">\(C H(m)C^{-1}=H(-m)\)</span>；谱相等</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§2；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;">零模映射、手征反号、指标反号、正交</td>
+<td style="text-align: left;">导出＋数值＋独立复核</td>
+<td style="text-align: left;">§2；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.3</td>
+<td style="text-align: left;">整谱不变，<span class="math inline">\(|m_0|\)</span> 缩放，能级数不变</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§2；Zb118 定理 3.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.4</td>
+<td style="text-align: left;">指标反号通式</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.1</td>
+<td style="text-align: left;">三类缺陷的档位（局部/稳定子/相位稳定子）</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§3；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4</td>
+<td style="text-align: left;">24 项脚本检查、独立复核、格点口径</td>
+<td style="text-align: left;">机器检查</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">输入分类</td>
+<td style="text-align: left;">§5</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb132,
+  title  = {共扼缺陷：反扭结、指标反号与手征翻转},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb132},
+  url    = {https://sdoygb.github.io/Zero/Zb132/}
+}</pre></div><div class="nav"><a href="../Zb131/">← Zb131</a><a href="../Zb133/">Zb133 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

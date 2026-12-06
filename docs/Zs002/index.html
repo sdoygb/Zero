@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zs002 · 记录层：计数账、可分辨账与遗忘的读出性</title>
+<meta name="description" content="记录层：计数账、可分辨账与遗忘的读出性">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zs002 · 记录层：计数账、可分辨账与遗忘的读出性</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zs001（三本账、记录只增、正和两本账）、Zb043（毁灭—重播种、容量、截面）、Zb047（账本熵、粗粒化不减）、Zb074（记录层、可分辨等级、存储能）、Zb084（入档、周期不写记录）、Zb085（计数/可分辨分栏）、Zb093（同记录同代表元）、Zb098（新可分辨性出口、身份三档）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`src/zs_core_checks.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`data/zs_core_checks.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-11-15</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把「记录」拆成三个量：<strong>计数</strong> <span class="math inline">\(N_R\)</span>、<strong>记录类</strong> <span class="math inline">\([R]\)</span>、<strong>可分辨等级</strong> <span class="math inline">\(N\)</span>。三个量的行为不同，社会理论里把它们混成一个「信息量」，是「记录可以创造正和」与「遗忘」两类说法的共同错误来源。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{计数}:\quad N_R(t)=\sum_vR_t(v)\ \text{单调不减，无上界};\\
+&amp;\textbf{可分辨}:\quad I_{\rm rec}\le\ln N\le\ln(1+\lambda/\kappa);\\
+&amp;\textbf{遗忘}:\quad R\ \text{只增}\ \Longrightarrow\ \text{没有记录衰减律};\quad \text{表观遗忘＝份额或粗粒化};\\
+&amp;\textbf{共识}:\quad \text{同记录类}\ \Longrightarrow\ \text{同代表元};\quad \text{共识是类层陈述};\\
+&amp;\textbf{化身}:\quad \text{一个记录类对应一条纤维，纤维内的多个代表元是实现层}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>五条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>没有记录衰减律（定理 2.1）</strong>：<span class="math inline">\(R\)</span> 逐点只增，故不存在「记录按指数衰减」的一般动力学；把遗忘写成 <span class="math inline">\(-\gamma I\)</span> 作为定律与记录层纪律冲突。</li>
+<li><strong>计数与可分辨分栏（定理 3.1、3.2）</strong>：计数无上界；可分辨内容按 <span class="math inline">\(\ln(1+\lambda/\kappa)\)</span> 封顶。</li>
+<li><strong>表观遗忘的两种来源（定理 4.1、4.2）</strong>：旧记录的<strong>份额</strong>被新记录稀释，或读出<strong>粗粒化</strong>合并了记录类；两者都不改变旧记录的计数。</li>
+<li><strong>共识是类层陈述（定理 5.2）</strong>：同记录类 ⟹ 同代表元；共识不能分辨纤维内的微观态，故「共识强度」是读出量，不是记录量。</li>
+<li><strong>化身＝纤维内的代表元（命题 6.2）</strong>：一个结构事件写一个记录类；该类对应一条纤维；纤维内的多个代表元就是「多个化身」。一个类、多个实现，不是两种实体。</li>
+</ol>
+<p><strong>一处记账</strong>：把「遗忘」定义为旧记录在总记录中的<strong>份额</strong>是<strong>结构选择（I）</strong>；给定这个读出，半衰期公式是定理。把「共识」定义为记录类的交集也是<strong>结构选择（I）</strong>。</p>
+<hr />
+<h2 id="记录层的三个量">§1 记录层的三个量</h2>
+<p>按 Zb074 定义 1.1，记录递归为</p>
+<p><span class="math display">\[
+R_{t+1}=R_t+g(m_t),\qquad g\ge0,\qquad R_t:V\to\mathbb Z_{\ge0}.
+\tag{1.1}
+\]</span></p>
+<p>一次闭合事件在记录里留下的是「它在哪个顶点上一份计数」，不是它经过的顶点序列（Zb074 定义 1.3）。故记录有三个不同的读法：</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: left;">定义</th>
+<th style="text-align: left;">由什么定</th>
+<th style="text-align: left;">行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>计数</strong> <span class="math inline">\(N_R\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sum_vR_t(v)\)</span></td>
+<td style="text-align: left;">闭合次数与 <span class="math inline">\(g\)</span></td>
+<td style="text-align: left;">只增、无上界</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>记录类</strong> <span class="math inline">\([R]\)</span></td>
+<td style="text-align: left;">读出 <span class="math inline">\(f(R)\)</span> 的等价类</td>
+<td style="text-align: left;">粗粒化映射 <span class="math inline">\(f\)</span></td>
+<td style="text-align: left;">类内不可分辨</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>可分辨等级</strong> <span class="math inline">\(N\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1+\lfloor\lambda/\kappa\rfloor\)</span></td>
+<td style="text-align: left;">记录轴动态范围与噪声底</td>
+<td style="text-align: left;"><span class="math inline">\(\ln\)</span> 封顶</td>
+</tr>
+</tbody>
+</table>
+<p><strong>词表（本篇只此一义）</strong>：<strong>记录</strong>＝逐顶点闭合计数；<strong>内容</strong>＝被记录类保留下来的信息；<strong>可分辨</strong>＝读出面上能分开的等级；<strong>遗忘</strong>＝旧记录在某个读出量中的重要性下降。四者不混。</p>
+<hr />
+<h2 id="没有记录衰减律">§2 没有记录衰减律</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（记录只增，无衰减）.</strong> 设 <span class="math inline">\(g\ge0\)</span>。则对每个 <span class="math inline">\(v\)</span> 与每个 <span class="math inline">\(t\)</span>，<span class="math inline">\(R_{t+1}(v)\ge R_t(v)\)</span>；特别地，不存在 <span class="math inline">\(t\)</span> 使 <span class="math inline">\(R_t(v)&lt;R_{t-1}(v)\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 由 (1.1)，<span class="math inline">\(R_{t+1}(v)-R_t(v)=g(m_t(v))\ge0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-2"><strong>推论 2.2（没有一般的 <span class="math inline">\(-\gamma R\)</span> 项）.</strong> 形如 <span class="math display">\[
+R_{t+1}=R_t-\gamma R_t+\text{写入}
+\tag{2.1}
+\]</span> 的方程（<span class="math inline">\(\gamma&gt;0\)</span>）不能作为记录层的一般动力学，除非额外规定写入项逐点恰好补偿 <span class="math inline">\(-\gamma R_t\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 若 <span class="math inline">\(\gamma&gt;0\)</span> 且 <span class="math inline">\(R_t&gt;0\)</span>，则 <span class="math inline">\(-\gamma R_t&lt;0\)</span>；若写入项不能逐点补偿，<span class="math inline">\(R\)</span> 会下降，与定理 2.1 矛盾。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 记录层与物质层的关键差别：物质可以流出（<span class="math inline">\(\Phi_{\partial S}\ne0\)</span>），记录不能「流出」——它只会增加。任何「遗忘」「折旧」「合法性损耗」的说法，若要放进记录层，必须重新解释成<strong>读出</strong>或<strong>粗粒化</strong>，不能写成记录的减少。</p>
+<hr />
+<h2 id="计数账与可分辨账">§3 计数账与可分辨账</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（计数无上界）.</strong> <span class="math inline">\(N_R(t)=\sum_vR_t(v)\)</span> 单调不减，且没有上界。</p>
+</blockquote>
+<p><em>证明.</em> 见 Zb085 命题 4.1：逐点只增给单调性；计数不设上限。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（可分辨封顶）.</strong> 在噪声底把记录轴分成 <span class="math inline">\(\lambda\)</span> 个增量的分箱模型中，可分辨等级数为 <span class="math inline">\(N=1+\lfloor\lambda/\kappa\rfloor\)</span>，故 <span class="math display">\[
+I_{\rm rec}\le\ln N\le\ln\!\left(1+\frac{\lambda}{\kappa}\right).
+\tag{3.1}
+\]</span> 每步可写入的位数不超过 <span class="math inline">\(\dfrac{\ln(1+\lambda/\kappa)}{2\tau\ln(2+\sqrt3)}\)</span>，且与并行端口数无关。</p>
+</blockquote>
+<p><em>证明.</em> 见 Zb074 命题 7.2 与 Zb085 命题 3.2／推论 3.3。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-3-3"><strong>推论 3.3（翻倍只加 <span class="math inline">\(\ln2\)</span>）.</strong> <span class="math inline">\(\lambda/\kappa\gg1\)</span> 时，把动态范围翻倍只把上界抬高 <span class="math inline">\(\ln2\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\ln(2\lambda/\kappa)-\ln(\lambda/\kappa)=\ln2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 「记录可以创造正和」在计数账上无条件成立（<span class="math inline">\(N_R\)</span> 可以一直涨），在可分辨账上不成立（<span class="math inline">\(I_{\rm rec}\)</span> 被 <span class="math inline">\(\ln\)</span> 封顶）。这与 Zs001 推论 4.5 是同一条分栏；本篇把它落到记录层的三个量上：<strong>份数、类、等级</strong>。</p>
+<hr />
+<h2 id="表观遗忘的两种来源">§4 表观遗忘的两种来源</h2>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（份额稀释）.</strong> 设旧记录的计数 <span class="math inline">\(R_{\rm old}(t)=R_0\)</span> 不变，新记录按 <span class="math inline">\(R_{\rm new}(t)=\nu t\)</span>（<span class="math inline">\(\nu&gt;0\)</span>）线性写入，总记录 <span class="math inline">\(T(t)=R_0+\nu t\)</span>。定义旧记录的份额 <span class="math display">\[
+s(t):=\frac{R_{\rm old}(t)}{T(t)}=\frac{R_0}{R_0+\nu t}.
+\tag{4.1}
+\]</span> 则 <span class="math inline">\(s\)</span> 单调下降，半衰期为 <span class="math inline">\(t_{1/2}=R_0/\nu\)</span>。 若新记录按 <span class="math inline">\(T(t)=R_0e^{gt}\)</span> 指数增长，则 <span class="math inline">\(s(t)=e^{-gt}\)</span>，半衰期为 <span class="math inline">\((\ln2)/g\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 代入求 <span class="math inline">\(s(t_{1/2})=1/2\)</span>：线性情形 <span class="math inline">\(R_0/(R_0+\nu t)=1/2\iff t=R_0/\nu\)</span>；指数情形 <span class="math inline">\(e^{-gt}=1/2\iff t=(\ln2)/g\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-4-2"><strong>定理 4.2（粗粒化损失）.</strong> 若读出把记录类合并（粗粒化），则记录熵减少，减少量等于块内条件熵；被合并掉的区分不可由该读出恢复。</p>
+</blockquote>
+<p><em>证明.</em> 见 Zb047 定理 3.2（<span class="math inline">\(H(p)=H(P)+H_{\rm cond}\)</span>，合并箱使熵减少，减少量为 <span class="math inline">\(H_{\rm cond}\)</span>）与 Zb043 定理 2.1／2.2（粗粒化不增可分辨状态）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-4-3"><strong>推论 4.3（指数遗忘曲线的率不是记录衰减率）.</strong> 在定理 4.1 的份额读出下，若观测到旧结构的权重按 <span class="math inline">\(e^{-\gamma t}\)</span> 衰减，则 <span class="math inline">\(\gamma\)</span> 只能读成「新记录增长率」或「粗粒化损失率」；它不是旧记录的衰减常数。</p>
+</blockquote>
+<p><em>证明.</em> 由定理 2.1，旧记录不衰减；故 <span class="math inline">\(e^{-\gamma t}\)</span> 只能来自份额（定理 4.1）或粗粒化（定理 4.2）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这就把「遗忘」放回了读出层：<strong>记录本身不会忘，忘记的是读出对旧记录的相对权重</strong>。一个社会结构「影响力半衰期 30 年」的说法，若成立，其机制只能是新记录以相应速率写入（份额稀释）或读出合并（粗粒化），而不是旧记录按 <span class="math inline">\(-\gamma\)</span> 消失。后一种写法与记录层纪律冲突。</p>
+<hr />
+<h2 id="共识是类层陈述">§5 共识是类层陈述</h2>
+<blockquote>
+<p id="def-5-1"><strong>定义 5.1（记录类与共识）.</strong> 设读出为 <span class="math inline">\(f:R\mapsto[R]\)</span>。两个子系统 <span class="math inline">\(A,B\)</span> 的<strong>共识内容</strong>定义为它们能共同解码的记录类集合 <span class="math display">\[
+\mathcal C_{AB}:=\operatorname{ran}f_A\cap\operatorname{ran}f_B .
+\tag{5.1}
+\]</span> 这是<strong>结构选择（I）</strong>：也可以把共识定义为记录类的交集、读出值的相等、或更高阶的关联。</p>
+</blockquote>
+<blockquote>
+<p id="thm-5-2"><strong>定理 5.2（同记录类 ⟹ 同代表元）.</strong> 若 <span class="math inline">\(f(R_A)=f(R_B)\)</span>，则任何只依赖记录类的读出给 <span class="math inline">\(A,B\)</span> 相同的值；纤维内的微观差别不被该读出分辨。</p>
+</blockquote>
+<p><em>证明.</em> 这是 Zb093 命题 2.1：<span class="math inline">\(f(x_1)=f(x_2)\Longrightarrow g(f(x_1))=g(f(x_2))\)</span>；读出只依赖 <span class="math inline">\(f\)</span>，故相同。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-5-3"><strong>定理 5.3（共识的容量上界）.</strong> 共识内容至多有 <span class="math inline">\(\min(N_A,N_B)\)</span> 个可分辨等级，其中 <span class="math inline">\(N_A,N_B\)</span> 分别是两个子系统的可分辨等级数；故 <span class="math display">\[
+\lvert\\mathcal C_{AB}\rvert\le\min\{1+\lfloor\lambda_A/\kappa\rfloor,\ 1+\lfloor\lambda_B/\kappa\rfloor\}.
+\tag{5.2}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\mathcal C_{AB}\)</span> 是两边的记录类集合的交，故其基数不超过任一边的类数；类数不超过可分辨等级数 <span class="math inline">\(N\)</span>（Zb074 命题 7.2）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 「共识」在记录层是一个<strong>类层</strong>概念：两个人、两个国家、两个群体若记录类相同，他们的读出相同；但类内的微观状态（谁先写、写了多少份、经过哪条词）不被记录类保留。故「共识强度」若用高阶关联 <span class="math inline">\(c_2,c_3\)</span> 来量，那些量是<strong>读出统计量</strong>，不是记录本身；它们可以是 F，但不能冒充记录层的守恒量。</p>
+<hr />
+<h2 id="化身一个记录类多个代表元">§6 化身：一个记录类，多个代表元</h2>
+<blockquote>
+<p id="thm-6-1"><strong>定理 6.1（纤维计数）.</strong> 设 <span class="math inline">\(f:X\to Y\)</span> 是满射（粗粒化），<span class="math inline">\(g:Y\to X\)</span> 是截面（<span class="math inline">\(f\circ g=\mathrm{id}_Y\)</span>）。则每个记录类 <span class="math inline">\(y\in Y\)</span> 对应纤维 <span class="math inline">\(f^{-1}(y)\)</span>；若每条纤维大小同为 <span class="math inline">\(k\)</span>，则 <span class="math display">\[
+\lvert X\rvert=k\,\lvert Y\rvert,\qquad \bigl|(g\circ f)(X)\bigr|\le\lvert Y\rvert .
+\tag{6.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 见 Zb043 定理 1.2（截面判据）、命题 2.3（等纤维计数）、定理 2.2（一轮循环的容量）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-6-2"><strong>命题 6.2（一结构、多实现的读法）.</strong> 把记录类 <span class="math inline">\(y\)</span> 读作<strong>结构事件的类</strong>、把纤维 <span class="math inline">\(f^{-1}(y)\)</span> 中的微观态读作<strong>实现（代表元）</strong>，是<strong>结构选择（I）</strong>。给定这个读法，一个记录类对应一个结构事件类，纤维内的多个微观态对应多个实现；读出只看见类，不看见纤维内的多重性。</p>
+</blockquote>
+<p><em>证明.</em> 由定义，<span class="math inline">\(f\)</span> 把每个实现映到同一个类 <span class="math inline">\(y\)</span>；<span class="math inline">\(g\)</span> 从类选一个代表元。类层与实现层的区分由 <span class="math inline">\(f\)</span> 的纤维给出；读出不分辨纤维内（定理 5.2）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-6-3"><strong>推论 6.3（身份三档）.</strong> 子系统的身份在库内分三档：归属（非空事件集，免费；Zb084 定理 2.2）、记录（闭合事件＋含圈舞台，收费；Zb084 命题 4.3）、自记录（闭合词自含其历史；Zb071 命题 10.1–10.3）。「人」不是对象，是对自记录子系统的读法（Zb098 命题 8.2）。</p>
+</blockquote>
+<p><em>证明.</em> 见 Zb098 命题 8.2。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 「圆满者是一个人还是一批人」在记录层不是二选一：<strong>类层是一个</strong>（一个记录类、一个结构事件），<strong>实现层是多个</strong>（纤维内的多个代表元）。把「一个人」与「一批人」当成两种实体，是把类层与实现层混在一起。可检验的差别不在「人数」，而在<strong>记录类是否相同</strong>：若多个实现解码出同一个类，则它们是同一结构的化身；若记录类不同，则是多个结构。</p>
+<hr />
+<h2 id="边界与记账">§7 边界与记账</h2>
+<ol type="1">
+<li><strong>具名条件（C）</strong>：记录轴参数 <span class="math inline">\(\lambda,\kappa\)</span>；分箱模型；纤维等大（<span class="math inline">\(k\)</span> 常数）；份额定义。</li>
+<li><strong>结构选择（I）</strong>：粗粒化 <span class="math inline">\(f\)</span>；截面 <span class="math inline">\(g\)</span>；共识定义 <span class="math inline">\(\mathcal C_{AB}\)</span>；读出。</li>
+<li><strong>观测（F）</strong>：记录计数、容量、份额曲线、共识的实测值。</li>
+<li><strong>退役（R）</strong>：把遗忘写成 <span class="math inline">\(-\gamma R\)</span> 的方程；把共识当成记录层的守恒量；把「化身人数」当成结构层的判据。</li>
+<li><strong>开放（背靠 Zb074 命题 7.2）</strong>：具体社会过程中「哪些事件是闭合、哪些顶点被计数」的映射。容量上界是定理；映射本身是结构选择。</li>
+</ol>
+<hr />
+<h2 id="参考文献">参考文献</h2>
+<ul>
+<li>Zs001：三本账、记录只增（定理 3.1）、正和两本账（定理 4.2–4.4）</li>
+<li>Zb043：截面判据（定理 1.2）、容量（定理 2.2）、等纤维计数（命题 2.3）</li>
+<li>Zb047：账本熵、粗粒化（定理 3.2）</li>
+<li>Zb074：记录定义（定义 1.1）、只增（命题 1.2）、内容与计数（定义 1.3）、可分辨等级（命题 7.2）</li>
+<li>Zb084：入档（命题 4.3）、周期不写（命题 5.1）、归属（定理 2.2）</li>
+<li>Zb085：计数/可分辨分栏（命题 4.1–4.2）、写入上界（命题 3.2）</li>
+<li>Zb093：同记录同代表元（命题 2.1）</li>
+<li>Zb098：新可分辨性出口（定理 4.1）、身份三档（命题 8.2）</li>
+<li>Zb071：自记录（命题 10.1–10.3）</li>
+</ul>
+<h2 id="机器核验">机器核验</h2>
+<p><code>src/zs_core_checks.py</code> → <code>data/zs_core_checks.json</code>：<strong>PASS 8/8</strong>。与本篇直接相关的三项：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">检查</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>record_monotone</code></td>
+<td style="text-align: left;"><span class="math inline">\(g\ge0\)</span> 时 <span class="math inline">\(R\)</span> 与 <span class="math inline">\(N_R\)</span> 单调不减</td>
+<td style="text-align: left;">通过</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>share_half_life</code></td>
+<td style="text-align: left;">线性 <span class="math inline">\(t_{1/2}=R_0/\nu\)</span>；指数 <span class="math inline">\(t_{1/2}=\ln2/g\)</span></td>
+<td style="text-align: left;">两组份额在半点均为 <span class="math inline">\(0.5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>fiber_count</code></td>
+<td style="text-align: left;">等纤维 <span class="math inline">\(\lvert X\rvert=k\lvert Y\rvert\)</span>；容量 <span class="math inline">\(\le\lvert Y\rvert\)</span></td>
+<td style="text-align: left;">通过</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zs002,
+  title  = {记录层：计数账、可分辨账与遗忘的读出性},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zs002},
+  url    = {https://sdoygb.github.io/Zero/Zs002/}
+}</pre></div><div class="nav"><a href="../Zs001/">← Zs001</a><a href="../Zs003/">Zs003 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

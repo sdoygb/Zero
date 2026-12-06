@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb120 · 词频计数的熵展开：权重从计数来，传播子从舞台来</title>
+<meta name="description" content="词频计数的熵展开：权重从计数来，传播子从舞台来">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb120 · 词频计数的熵展开：权重从计数来，传播子从舞台来</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb001（计数测度）、Zb003（词层）、Zb018（推前）、Zb047（账本熵）、Zb006（舞台是输入）、Zb050（锚）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb120_counting_entropy.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb120_counting_entropy.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-03</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把”连续极限”里<strong>测度那一栏</strong>的权重来源算出来。三条正面结果：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{熵}:\ \log|W(n)|=M\,H(p)-\frac{q-1}{2}\log(2\pi M)-\tfrac12\textstyle\sum_i\log p_i+O(1/M);\\
+&amp;\textbf{高斯}:\ p=\tfrac{\mathbf 1}{q}+\delta,\ \|\delta\|=O(M^{-1/2})\ \Longrightarrow\ \text{协方差}=\frac{1}{qM}\Bigl(I-\frac{J}{q}\Bigr);\\
+&amp;\textbf{只认完备图}:\ \delta^{\mathsf T}L\delta=c\,q\|\delta\|^2\ (\forall\delta\perp\mathbf 1)\ \Longrightarrow\ L=c\,(qI-J).
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p>三条合起来是一句话：<strong>权重的形（指数、广延 <span class="math inline">\(M\)</span>）由计数定；权重的核（二次型、传播子）由舞台定。</strong> 计数测度给出的高斯，二次型恰是完备图 <span class="math inline">\(K_q\)</span> 的 Dirichlet 型——它看不见邻接。故”测度”这一栏要两笔：公理②（计数测度，Zb001 命题 1.2）＋ 舞台邻接（结构选择 I，Zb006 命题 4.0）。</p>
+<p><strong>一处记账</strong>：本篇的协方差是<strong>无量纲频率</strong>的；把它换成有量纲的场振幅要另一笔锚（Zb050 定理 2.1），本篇不含。</p>
+<hr />
+<h2 id="对象符号词计数计数测度">§1 对象：符号词、计数、计数测度</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（符号词与计数）.</strong> 取符号表 <span class="math inline">\([q]=\{1,\dots,q\}\)</span>、词长 <span class="math inline">\(M\ge1\)</span>。词 <span class="math inline">\(w=(w_1,\dots,w_M)\in[q]^M\)</span>。<span class="math inline">\(w\)</span> 的<strong>计数</strong>与<strong>频率</strong>为 <span class="math display">\[
+n_i(w):=\#\{t:w_t=i\},\qquad p_i(w):=\frac{n_i(w)}{M},\qquad i=1,\dots,q .
+\tag{1.1}
+\]</span> 计数向量 <span class="math inline">\(n=(n_1,\dots,n_q)\)</span> 取值于 <span class="math inline">\(\mathbb N^q\)</span> 中满足 <span class="math inline">\(\sum_i n_i=M\)</span> 的格点。同一计数的词构成<strong>纤维</strong> <span class="math display">\[
+W(n):=\{w\in[q]^M:\ n(w)=n\}.
+\tag{1.2}
+\]</span></p>
+</blockquote>
+<blockquote>
+<p id="def-1-2"><strong>定义 1.2（计数测度）.</strong> <span class="math inline">\(\mu_M\)</span> 为 <span class="math inline">\([q]^M\)</span> 上的均匀计数测度：<span class="math inline">\(\mu_M(w)=q^{-M}\)</span>。这是 Zb001 命题 1.2（不含选择规则 ⟹ 测度只能是均匀计数）在符号表舞台上的形式。</p>
+</blockquote>
+<blockquote>
+<p id="lem-1-3"><strong>引理 1.3（纤维大小）.</strong> <span class="math inline">\(|W(n)|=\dfrac{M!}{\prod_i n_i!}\)</span>，且 <span class="math inline">\(\sum_{n}|W(n)|=q^M\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 第一个等号是多重排列计数：<span class="math inline">\(M\)</span> 个位置分成 <span class="math inline">\(q\)</span> 组，第 <span class="math inline">\(i\)</span> 组 <span class="math inline">\(n_i\)</span> 个，组内无序。第二个等号是二项式定理的 <span class="math inline">\(q\)</span> 元形式。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 定义 1.2 给的是<strong>测度</strong>（归一），引理 1.3 给的是<strong>纤维大小</strong>（权重）。Zb018 定理 3.1 说明前者在粗粒化下推前是概率测度；本篇算的是后者的对数——两者是不同的量。</p>
+<hr />
+<h2 id="计数密度的熵形式">§2 计数密度的熵形式</h2>
+<blockquote>
+<p id="lem-2-1"><strong>引理 2.1（Stirling 带余项）.</strong> 对整数 <span class="math inline">\(m\ge1\)</span>， <span class="math display">\[
+\log m!=m\log m-m+\tfrac12\log(2\pi m)+\frac{1}{12m}+O(m^{-3}).
+\tag{2.1}
+\]</span></p>
+</blockquote>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（熵形式）.</strong> 设 <span class="math inline">\(n_i\ge1\)</span> 对一切 <span class="math inline">\(i\)</span>。则 <span class="math display">\[
+\log|W(n)|=M\,H(p)-\frac{q-1}{2}\log(2\pi M)-\frac12\sum_i\log p_i+\frac{1}{12M}-\sum_i\frac{1}{12n_i}+O\Bigl(\sum_i n_i^{-3}\Bigr),
+\tag{2.2}
+\]</span> 其中 <span class="math inline">\(H(p)=-\sum_i p_i\log p_i\)</span> 是 Zb047 定义 1.1 的账本熵。</p>
+</blockquote>
+<p><em>证明.</em> 把 (2.1) 代入 <span class="math inline">\(\log|W(n)|=\log M!-\sum_i\log n_i!\)</span>。线性项相消：<span class="math inline">\(-M+\sum_i n_i=0\)</span>。对数项： <span class="math display">\[
+\tfrac12\log(2\pi M)-\tfrac12\sum_i\log(2\pi n_i)
+=\tfrac12\log(2\pi M)-\tfrac q2\log(2\pi M)-\tfrac12\sum_i\log p_i
+=-\frac{q-1}{2}\log(2\pi M)-\tfrac12\sum_i\log p_i .
+\]</span> 余项 <span class="math inline">\(\frac{1}{12M}-\sum_i\frac{1}{12n_i}\)</span> 与 <span class="math inline">\(O(\sum n_i^{-3})\)</span> 直接搬过来。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（这条买回了什么）.</strong> (2.2) 说：纤维数<strong>就是</strong>熵的指数，<span class="math inline">\(|W(n)|\asymp e^{MH(p)}\)</span>。<span class="math inline">\(H\le\log q\)</span>（Zb047 定理 2.2）给出 <span class="math inline">\(|W(n)|\le q^M\)</span>，与引理 1.3 的总数一致。<strong>权重不需要外加</strong>：它是计数在词频这一读出上的密度。</p>
+<p><strong>记账.</strong> 取自然对数与”熵”这个函数形式是记账约定（同 Zb047 摘要末尾一笔）；给定它，(2.2) 是定理。</p>
+<hr />
+<h2 id="均匀邻域高斯与协方差">§3 均匀邻域：高斯与协方差</h2>
+<blockquote>
+<p id="lem-3-1"><strong>引理 3.1（熵的二次展开）.</strong> 设 <span class="math inline">\(p=\frac{\mathbf 1}{q}+\delta\)</span>，<span class="math inline">\(\sum_i\delta_i=0\)</span>，<span class="math inline">\(\|\delta\|_\infty\le\frac{1}{2q}\)</span>。则 <span class="math display">\[
+H(p)=\log q-\frac q2\|\delta\|^2+R,\qquad |R|\le\frac{2q^2}{3}\|\delta\|^3 .
+\tag{3.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(H\)</span> 在 <span class="math inline">\(\frac{\mathbf 1}{q}\)</span> 处的一、二阶导：<span class="math inline">\(\partial_iH=-\log p_i-1\)</span>，在均匀处为 <span class="math inline">\(-\log q-1\)</span>，乘以 <span class="math inline">\(\sum\delta_i=0\)</span> 得零；<span class="math inline">\(\partial_i\partial_jH=-\delta_{ij}/p_i\)</span>，在均匀处为 <span class="math inline">\(-q\delta_{ij}\)</span>，故二次项 <span class="math inline">\(-\frac q2\|\delta\|^2\)</span>。三阶导为 <span class="math inline">\(\delta_{ij}\delta_{ik}/p_i^2\)</span>，在 <span class="math inline">\(\xi_i\in[\frac1q-\frac1{2q},\frac1q+\frac1{2q}]\)</span> 上被 <span class="math inline">\(4q^2\)</span> 控制，余项 <span class="math inline">\(\le\frac16\cdot4q^2\sum_i|\delta_i|^3\le\frac{2q^2}{3}\|\delta\|^3\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（计数密度的高斯形式）.</strong> 在引理 3.1 的条件下， <span class="math display">\[
+\log|W(n)|=M\log q-\frac M2\,\delta^{\mathsf T}L_{K_q}\delta-\frac{q-1}{2}\log(2\pi M)-\frac12\sum_i\log p_i+O\bigl(M\|\delta\|^3\bigr)+O\Bigl(\frac qM\Bigr),
+\tag{3.2}
+\]</span> 其中 <span class="math inline">\(L_{K_q}:=qI-J\)</span> 是完备图的耦合（Zb006 命题 3.1 在 <span class="math inline">\(q=4\)</span> 的情形）。</p>
+</blockquote>
+<p><em>证明.</em> 把 (3.1) 代入 (2.2)，并用 <span class="math inline">\(\delta^{\mathsf T}L_{K_q}\delta=q\|\delta\|^2\)</span>（因 <span class="math inline">\(\delta\perp\mathbf 1\)</span> 使 <span class="math inline">\(J\delta=0\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-3-3"><strong>推论 3.3（协方差）.</strong> 取窗口 <span class="math inline">\(\|\delta\|=O(M^{-1/2})\)</span>。则 (3.2) 的余项为 <span class="math inline">\(O(M^{-1/2})\)</span>，计数测度在频率坐标下的密度为 <span class="math display">\[
+\varrho(\delta)\ \propto\ \exp\Bigl(-\frac M2\,\delta^{\mathsf T}L_{K_q}\delta\Bigr)\bigl(1+o(1)\bigr),
+\tag{3.3}
+\]</span> 即中心在 <span class="math inline">\(\frac{\mathbf 1}{q}\)</span>、协方差为 <span class="math display">\[
+\Sigma=\frac{1}{qM}\Bigl(I-\frac{J}{q}\Bigr)
+\tag{3.4}
+\]</span> 的高斯。等价地：<strong>精度矩阵是 <span class="math inline">\(M\,L_{K_q}\)</span>。</strong></p>
+</blockquote>
+<p><em>证明.</em> 由 (3.2)：指数部分是 <span class="math inline">\(-\frac M2\delta^{\mathsf T}L_{K_q}\delta\)</span>；<span class="math inline">\(M\|\delta\|^3=O(M^{-1/2})\)</span> 与 <span class="math inline">\(q/M\)</span> 都是 <span class="math inline">\(o(1)\)</span>；<span class="math inline">\(\sum_i\log p_i\)</span> 在窗口内与 <span class="math inline">\(\delta\)</span> 无关到 <span class="math inline">\(O(\|\delta\|)\)</span>。<span class="math inline">\(L_{K_q}\)</span> 在 <span class="math inline">\(\mathbf 1^\perp\)</span> 上的特征值是 <span class="math inline">\(q\)</span>（重数 <span class="math inline">\(q-1\)</span>），故 <span class="math inline">\(\Sigma=(qM)^{-1}I\)</span> 限制在 <span class="math inline">\(\mathbf 1^\perp\)</span> 上，写成全空间即 (3.4)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-3-4"><strong>推论 3.4（协方差恒等式，精确）.</strong> 在<strong>整个</strong>单纯形上（不限窗口），计数测度下 <span class="math inline">\(\delta\)</span> 的协方差精确等于 (3.4)。</p>
+</blockquote>
+<p><em>证明.</em> 多项分布的协方差：<span class="math inline">\(\operatorname{Var}(n_i)=M\frac1q(1-\frac1q)\)</span>，<span class="math inline">\(\operatorname{Cov}(n_i,n_j)=-M\frac{1}{q^2}\)</span>（<span class="math inline">\(i\ne j\)</span>）。除以 <span class="math inline">\(M^2\)</span> 即得。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (3.3) 的形状 <span class="math inline">\(e^{-\frac M2\delta^{\mathsf T}L\delta}\)</span> 与 Euclidean 场论的 Boltzmann 权重 <span class="math inline">\(e^{-S}\)</span> 同形：<span class="math inline">\(M\)</span> 扮演逆温度，<span class="math inline">\(\frac12\delta^{\mathsf T}L\delta\)</span> 扮演作用量。<strong>所以”权重”不是公设</strong>——它是计数密度的指数。这句话是 Zb001 公理②（不设权重）与场论测度之间的桥：公理②禁止的是<strong>外加</strong>权重，不禁止<strong>算出来</strong>的权重。</p>
+<hr />
+<h2 id="二次型只认完备图">§4 二次型只认完备图</h2>
+<blockquote>
+<p id="prop-4-1"><strong>命题 4.1（代数形式）.</strong> 设 <span class="math inline">\(L\)</span> 是 <span class="math inline">\(q\times q\)</span> 实对称矩阵，<span class="math inline">\(L\mathbf 1=0\)</span>。若存在常数 <span class="math inline">\(c\)</span> 使 <span class="math display">\[
+\delta^{\mathsf T}L\delta=c\,q\|\delta\|^2\qquad\text{对一切 }\delta\perp\mathbf 1,
+\tag{4.1}
+\]</span> 则 <span class="math inline">\(L=c\,(qI-J)\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 令 <span class="math inline">\(A:=L-cqI\)</span>。由 (4.1)，<span class="math inline">\(\delta^{\mathsf T}A\delta=0\)</span> 对一切 <span class="math inline">\(\delta\perp\mathbf 1\)</span>；<span class="math inline">\(A\)</span> 对称，故 <span class="math inline">\(A\)</span> 在 <span class="math inline">\(\mathbf 1^\perp\)</span> 上为零算子，即 <span class="math inline">\(A=aJ\)</span>（在 <span class="math inline">\(\mathbf 1^\perp\)</span> 上为零的对称矩阵必是 <span class="math inline">\(J\)</span> 的倍数）。又 <span class="math inline">\(L\mathbf 1=0\)</span> 给出 <span class="math inline">\(cq\,\mathbf 1+aJ\mathbf 1=(cq+aq)\mathbf 1=0\)</span>，故 <span class="math inline">\(a=-c\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-4-2"><strong>命题 4.2（图论形式）.</strong> 设 <span class="math inline">\(\Gamma\)</span> 是 <span class="math inline">\(q\)</span> 个顶点上的简单连通图，<span class="math inline">\(L_\Gamma\)</span> 为其图 Laplacian（边权 <span class="math inline">\(1\)</span>）。若 (4.1) 成立，则 <span class="math inline">\(c=1\)</span> 且 <span class="math inline">\(\Gamma=K_q\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 由命题 4.1，<span class="math inline">\(L_\Gamma=c(qI-J)\)</span>。非对角元：<span class="math inline">\(L_\Gamma\)</span> 在边上是 <span class="math inline">\(-1\)</span>、在非边上 <span class="math inline">\(0\)</span>；而 <span class="math inline">\(c(qI-J)\)</span> 在每对顶点上都是 <span class="math inline">\(-c\)</span>。故每条边存在、且 <span class="math inline">\(c=1\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（这条买回了什么）.</strong> 定义 1.1 里出现的只有计数 <span class="math inline">\(n_i\)</span>，舞台的邻接不在其中；推论 3.3 的二次型因此只有 <span class="math inline">\(qI-J\)</span> 这一个形状，而命题 4.2 说满足 (4.1) 的图 Laplacian 恰是 <span class="math inline">\(K_q\)</span> 的。一般舞台上的自由场写成两项之积：权重取推论 3.3，二次型取 <span class="math inline">\(L_\Gamma\)</span>——前一项来自计数（定理 2.2），后一项来自舞台（Zb006 命题 4.0）。</p>
+<p><strong>注意 (3.4) 不含距离.</strong> 它在 <span class="math inline">\(\mathbf 1^\perp\)</span> 上就是 <span class="math inline">\(\frac{1}{qM}I\)</span>：协方差不带 <span class="math inline">\(\Gamma\)</span> 的任何信息，没有”随距离衰减”这一说。关联随距离衰减要 <span class="math inline">\(L_\Gamma^{-1}\)</span> 的非对角元——这一项只能由舞台给。</p>
+<p><strong>对照库内.</strong> Zb006 命题 3.1 给出 <span class="math inline">\(K_4\)</span> 的谱 <span class="math inline">\(\{0,4\}\)</span>，命题 4.1 给出同一舞台上”保谱双射不存在”（<span class="math inline">\(K_4\)</span> 与周期方格的谱不同）。本篇把这两条接起来：<strong>计数给出的正是 <span class="math inline">\(K_q\)</span> 这一个舞台</strong>；方格舞台（或任何非完备舞台）的传播子必须由 <span class="math inline">\(L_\Gamma\)</span> 另给。</p>
+<hr />
+<h2 id="数值核验">§5 数值核验</h2>
+<p>脚本 <code>zb120_counting_entropy.py</code>，数据 <code>zb120_counting_entropy.json</code>。四条判据对应 §2–§4：</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(M\)</span></th>
+<th style="text-align: right;">① 残差 <span class="math inline">\(\times M\)</span></th>
+<th style="text-align: right;">② 残差 <span class="math inline">\(\times\sqrt M\)</span>（<span class="math inline">\(c=0.5\)</span>）</th>
+<th style="text-align: right;">② 残差 <span class="math inline">\(\times\sqrt M\)</span>（<span class="math inline">\(c=1.5\)</span>）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;"><span class="math inline">\(-1.298\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.005\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.813\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;"><span class="math inline">\(-1.262\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.143\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.448\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">1600</td>
+<td style="text-align: right;"><span class="math inline">\(-1.253\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.146\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.807\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">6400</td>
+<td style="text-align: right;"><span class="math inline">\(-1.251\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.180\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.001\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">25600</td>
+<td style="text-align: right;"><span class="math inline">\(-1.250\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.181\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.103\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>① 是定理 2.2 的下一阶 <span class="math inline">\((\frac1{12M}-\sum_i\frac1{12n_i})\)</span>，在 <span class="math inline">\(n_i\approx M/q\)</span> 处等于 <span class="math inline">\(\frac{1-q^2}{12M}=-\frac{15}{12M}\)</span>；表中 <span class="math inline">\(\times M\)</span> 收敛到 <span class="math inline">\(-1.25\)</span>，与 <span class="math inline">\((1-q^2)/12\)</span> 一致。</p>
+<p>② 是命题 3.2 的余项 <span class="math inline">\(O(M\|\delta\|^3)\)</span> 在 <span class="math inline">\(\delta=c\,v/\sqrt M\)</span> 处：乘 <span class="math inline">\(\sqrt M\)</span> 后应为常数。表中两列分别稳定在 <span class="math inline">\(0.18\)</span> 与 <span class="math inline">\(5.1\)</span> 附近——<strong>常数依赖方向与 <span class="math inline">\(c\)</span></strong>（三次型的方向依赖），但都<strong>有界</strong>，与 <span class="math inline">\(O(M^{-1/2})\)</span> 一致。</p>
+<p>③ 协方差恒等式（推论 3.4）：<span class="math inline">\(M=24,48\)</span> 上枚举全单纯形，<span class="math inline">\(\max|\Sigma_{\rm 实测}-\Sigma_{\rm 理论}|=5.2\times10^{-18},\ 8.7\times10^{-19}\)</span>。</p>
+<p>④ 谱不成比例：<span class="math inline">\(L_{K_4}\)</span> 谱 <span class="math inline">\(\{0,4,4,4\}\)</span>，<span class="math inline">\(L_{P_4}\)</span> 谱 <span class="math inline">\(\{0,\,0.586,\,2,\,3.414\}\)</span>，正谱比 <span class="math inline">\(\{6.83,\,2.00,\,1.17\}\)</span> 非常数——故不存在常数 <span class="math inline">\(c\)</span> 使 (4.1) 对 <span class="math inline">\(\Gamma=P_4\)</span> 成立（对照命题 4.2）。</p>
+<p><strong>判据说明</strong>：脚本头写死了每一条的 FAIL 语义。数值误差里有两处是前两轮判据设计的问题（退化态 <span class="math inline">\(n_i=0\)</span> 处 Stirling 前提不成立；<span class="math inline">\(M\)</span> 小时”窗口”已盖住整个单纯形），已按 §5 的口径排除——这些不改变定理，只改变<strong>在哪里</strong>比较。</p>
+<hr />
+<h2 id="记账">§6 记账</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">结论</th>
+<th style="text-align: left;">类别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">权重的<strong>形</strong>（<span class="math inline">\(e^{-MH}\)</span>、广延 <span class="math inline">\(M\)</span>）</td>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;">导出</td>
+</tr>
+<tr>
+<td style="text-align: left;">权重的<strong>核</strong>（二次型、<span class="math inline">\(\Sigma\)</span>）</td>
+<td style="text-align: left;">推论 3.3、精确值推论 3.4</td>
+<td style="text-align: left;">导出</td>
+</tr>
+<tr>
+<td style="text-align: left;">核的<strong>形状</strong>（<span class="math inline">\(L_{K_q}\)</span> 而非 <span class="math inline">\(L_\Gamma\)</span>）</td>
+<td style="text-align: left;">命题 4.1／4.2</td>
+<td style="text-align: left;">导出（给定舞台）</td>
+</tr>
+<tr>
+<td style="text-align: left;">舞台邻接 <span class="math inline">\(\Gamma\)</span></td>
+<td style="text-align: left;">不在计数里</td>
+<td style="text-align: left;"><strong>结构选择（I）</strong>（Zb006 命题 4.0）</td>
+</tr>
+<tr>
+<td style="text-align: left;">从频率到有量纲振幅</td>
+<td style="text-align: left;">需锚</td>
+<td style="text-align: left;">开放（背靠 Zb050 定理 2.1）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>与 Zb018 定理 3.1 的分工.</strong> 那条给”推前是概率测度”（归一、非负、可加）；本篇给”推前的<strong>密度</strong>是什么”（熵／高斯）。归一不蕴含形状，形状不蕴含归一。</p>
+<p><strong>与 Zb010 定理 1.2 的分工.</strong> 连续极限的算子一侧（<span class="math inline">\(O(a^2)\)</span> 收敛）由 Zb010 定理 1.2 给出；本篇是测度一侧的权重来源。两侧的判据不同：算子收敛是逐点／范数陈述，测度的密度是计数陈述。</p>
+<hr />
+<h2 id="开放">§7 开放</h2>
+<ol type="1">
+<li><strong>闭词上的纤维计数</strong>：本篇取无闭合约束的符号词。把 <span class="math inline">\(\sum_v d_w(v)=0\)</span>（Zb001 §1.2 (1.3)）加回去后，纤维大小变成整数流可达性问题——<strong>开放（背靠 Zb004 定理 2.2、定理 3.1）</strong>。</li>
+<li><strong>带转移核的词</strong>：若每一步按转移核 <span class="math inline">\(P\)</span> 选符号（而不是均匀），速率函数换成 Donsker–Varadhan 型，其在均匀处的二次型是否等于 <span class="math inline">\(L_\Gamma\)</span> 的 Dirichlet 型——<strong>开放（背靠 Zb049 定理 1.2）</strong>。</li>
+<li><strong>反射正性</strong>：本篇的测度是频率上的高斯，没有反射结构。Zb018 定理 3.1 给的是推前，不是反射正性——<strong>开放（背靠 Zb018 定理 3.1）</strong>。</li>
+<li><strong>无穷体积极限的唯一性</strong>：本篇固定 <span class="math inline">\(M\)</span>，不谈 <span class="math inline">\(M\to\infty\)</span> 的极限是否唯一——<strong>开放（背靠 Zb054 定理 3.1）</strong>。</li>
+</ol>
+<p><strong>边界.</strong> 本篇不涉及质量间隙、不涉及场振幅的量纲值、不涉及任何具体舞台上的传播子数值。它只给”权重从哪来”。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb120,
+  title  = {词频计数的熵展开：权重从计数来，传播子从舞台来},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb120},
+  url    = {https://sdoygb.github.io/Zero/Zb120/}
+}</pre></div><div class="nav"><a href="../Zb119/">← Zb119</a><a href="../Zb121/">Zb121 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

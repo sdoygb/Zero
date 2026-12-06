@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb007 · 稳态与内禀频率：模流、比值到频率、三频率槽</title>
+<meta name="description" content="稳态与内禀频率：模流、比值到频率、三频率槽">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb007 · 稳态与内禀频率：模流、比值到频率、三频率槽</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（构造篇）</td></tr><tr><th>前置</th><td>Zb001（公理与不终止）、Zb003（层与词层）、Zb006（舞台与谱）</td></tr><tr><th>登记日期</th><td>2026-10-30</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇给出由<strong>一个态</strong>直接得到的频率，并说明”频率槽”就是”比值槽”：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{模流}:\ \sigma_t(A)=\rho^{it}A\,\rho^{-it}\ \text{是保态的}\ *\text{-自同构单参数群};\\
+&amp;\textbf{内禀频率}:\ \text{2 级块}\ \rho=\operatorname{diag}(p,q)\ \Longrightarrow\ \omega=\log\frac pq;\\
+&amp;\textbf{一一对应}:\ \log\ \text{是正比值的单射}\ \Longrightarrow\ \text{频率槽}=\text{比值槽};\\
+&amp;\textbf{三槽}:\ \text{seed}\ [8,4,\tfrac32,1]\ \Longrightarrow\ \omega\in\{\log\tfrac32,\ \log2,\ \log\tfrac83\}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>五条正面结果</strong>：</p>
+<ol type="1">
+<li><p><strong>模流定理（定理 1.2）</strong>：对任何正定态，<span class="math inline">\(\sigma_t\)</span> 是保态的 <span class="math inline">\(*\)</span>-自同构单参数群。</p></li>
+<li><p><strong>内禀频率（定理 2.1）</strong>：<span class="math inline">\(2\)</span> 级块上非对角元的模流频率恰为 <span class="math inline">\(\log(p/q)\)</span>；<span class="math inline">\(p/q=2\)</span> 时给 <span class="math inline">\(\log2\)</span>。</p></li>
+<li><p><strong>结构比值族（定理 4.1、推论 4.2）</strong>：圈图的谱恰是 <span class="math inline">\(2\cos(2\pi m/n)\)</span>；三槽中只有 <span class="math inline">\(2\)</span> 在族内，<span class="math inline">\(\frac83\)</span> 与 <span class="math inline">\(\frac32\)</span> 是初值给的。</p></li>
+<li><p><strong>三频率槽（命题 3.2）</strong>：<span class="math inline">\(K_4\)</span> 上取 seed <span class="math inline">\([8,4,\tfrac32,1]\)</span>，相邻比 <span class="math inline">\(2,\frac83,\frac32\)</span> 一一给出三个频率。</p></li>
+<li><p><strong><span class="math inline">\(5/9\)</span> 不是指纹（命题 4.6）</strong>：同一个数至少能从四种不同的划分得到（<span class="math inline">\(L=4\)</span> 的 <span class="math inline">\(6\)</span> 条平衡词按 <span class="math inline">\(4+2\)</span> 分即给 <span class="math inline">\((\tfrac23,\tfrac13)\)</span>），故它不能反推”用的是哪一种划分”。而 <span class="math inline">\(L=4\)</span> 上”最大层高”与”最长同号段”给出<strong>同一个 <span class="math inline">\(K\)</span> 集合</strong>（都是 <span class="math inline">\(\{4,2\}\)</span> 的块），故这两种划分在 <span class="math inline">\(L=4\)</span> 上<strong>物理不可区分</strong>——<span class="math inline">\(L\ge6\)</span> 的情况不是这样。</p></li>
+</ol>
+<p><strong>记账</strong>：seed 属<strong>初值</strong>类，不是由公理导出的数；本篇给的是”给了 seed 之后频率是什么”，不是”seed 必须是什么”。</p>
+<hr />
+<h2 id="模流">§1 模流</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（态与模流）.</strong> 设 <span class="math inline">\(\mathcal H=\mathbb C^n\)</span>，<span class="math inline">\(\rho\)</span> 是正定密度矩阵（<span class="math inline">\(\operatorname{tr}\rho=1\)</span>，<span class="math inline">\(\rho&gt;0\)</span>）。定义</p>
+</blockquote>
+<p><span class="math display">\[
+\sigma_t(A):=\rho^{it}A\,\rho^{-it},\qquad t\in\mathbb R .
+\tag{1.1}
+\]</span></p>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（模流是保态 <span class="math inline">\(\ast\)</span>-自同构单参数群）.</strong> 对任意 <span class="math inline">\(A,B\in M_n(\mathbb C)\)</span>：</p>
+</blockquote>
+<p><span class="math display">\[
+\sigma_t(AB)=\sigma_t(A)\sigma_t(B),\qquad
+\sigma_t(A^\ast)=\sigma_t(A)^\ast,\qquad
+\sigma_{t+s}=\sigma_t\circ\sigma_s,\qquad
+\sigma_t(\rho)=\rho .
+\tag{1.2}
+\]</span></p>
+<p><em>证明.</em> 第一式：<span class="math inline">\(\rho^{it}AB\rho^{-it}=(\rho^{it}A\rho^{-it})(\rho^{it}B\rho^{-it})\)</span>。第二式：<span class="math inline">\((\rho^{it}A\rho^{-it})^\ast=\rho^{-it}A^\ast\rho^{it}=\sigma_t(A^\ast)\)</span>（<span class="math inline">\(\rho^{it}\)</span> 酉，且 <span class="math inline">\((\rho^{it})^\ast=\rho^{-it}\)</span>）。第三式：<span class="math inline">\(\rho^{i(t+s)}=\rho^{it}\rho^{is}\)</span>。第四式：<span class="math inline">\(\rho^{it}\rho\rho^{-it}=\rho\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-1-3"><strong>命题 1.3（不动点）.</strong> <span class="math inline">\(\sigma_t(A)=A\)</span> 对一切 <span class="math inline">\(t\)</span> 成立，当且仅当 <span class="math inline">\(A\)</span> 与 <span class="math inline">\(\rho\)</span> 交换。</p>
+</blockquote>
+<p><em>证明.</em> 若 <span class="math inline">\(A\rho=\rho A\)</span>，则 <span class="math inline">\(A\rho^{-it}=\rho^{-it}A\)</span>，故 <span class="math inline">\(\rho^{it}A\rho^{-it}=A\)</span>。反之设 <span class="math inline">\(\sigma_t(A)=A\)</span> 对一切 <span class="math inline">\(t\)</span>，则 <span class="math inline">\(\rho^{it}A=A\rho^{it}\)</span>；对 <span class="math inline">\(t\)</span> 求导（在 <span class="math inline">\(t=0\)</span>）得 <span class="math inline">\(\log\rho\cdot A=A\cdot\log\rho\)</span>，即 <span class="math inline">\(\log\rho\)</span> 与 <span class="math inline">\(A\)</span> 交换；而 <span class="math inline">\(\rho=e^{\log\rho}\)</span> 是它的多项式极限，故 <span class="math inline">\(\rho\)</span> 与 <span class="math inline">\(A\)</span> 交换。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 模流只由态 <span class="math inline">\(\rho\)</span> 决定。对角部分（概率）不动；非对角部分（相位）以由比值决定的频率转。</p>
+<hr />
+<h2 id="内禀频率">§2 内禀频率</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（内禀频率）.</strong> 取 <span class="math inline">\(2\)</span> 级块 <span class="math inline">\(\rho=\operatorname{diag}(p,q)\)</span>，<span class="math inline">\(p,q&gt;0\)</span>，<span class="math inline">\(p+q=1\)</span>，并记 <span class="math inline">\(E=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}\)</span>。则</p>
+</blockquote>
+<p><span class="math display">\[
+\sigma_t(E)=e^{\,i\,t\,\log(p/q)}\,E .
+\tag{2.1}
+\]</span></p>
+<p><em>证明.</em> <span class="math inline">\(\rho^{it}=\operatorname{diag}(p^{it},q^{it})\)</span>、<span class="math inline">\(\rho^{-it}=\operatorname{diag}(p^{-it},q^{-it})\)</span>。于是</p>
+<p><span class="math display">\[
+\sigma_t(E)=\begin{pmatrix}p^{it}&amp;0\\0&amp;q^{it}\end{pmatrix}
+\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}
+\begin{pmatrix}p^{-it}&amp;0\\0&amp;q^{-it}\end{pmatrix}
+=\begin{pmatrix}0&amp;p^{it}q^{-it}\\0&amp;0\end{pmatrix}=e^{it\log(p/q)}E . \;\blacksquare
+\]</span></p>
+<p><strong>矩阵形式（<code>Zero/Zb007_ModularFlow.lean</code>）.</strong> 把 <span class="math inline">\(p^{it}\)</span> 写成 <span class="math inline">\(e^{it\log p}\)</span>，取 <span class="math inline">\(U(t)=\operatorname{diag}(e^{it\log p},e^{it\log q})\)</span>、<span class="math inline">\(E=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}\)</span>，则 <span class="math display">\[
+U(t)\,E\,U(t)^{-1}=e^{\,i\,t\,\log(p/q)}\,E .
+\tag{2.1a}
+\]</span> 这是 (2.1) 的 <span class="math inline">\(2\times2\)</span> 矩阵恒等式；它不需要一般矩阵的 <span class="math inline">\(\rho^{it}\)</span> 函数演算。</p>
+<p><strong>一般 <span class="math inline">\(n\)</span> 对角情形（<code>Zero/Zb007_Diag.lean</code>）</strong>：对 <span class="math inline">\(\rho=\operatorname{diag}(\lambda_1,\dots,\lambda_n)\)</span> 与矩阵单位 <span class="math inline">\(E_{ab}\)</span>， <span class="math display">\[
+\bigl(D(t)E_{ab}D(-t)\bigr)_{ab}=e^{\,i\,t\,\log(\lambda_a/\lambda_b)}
+\tag{2.1b}
+\]</span> （<code>zb007_diag_modular_flow_entry</code>）。这把 (2.1) 的频率逐元推广到任意有限维对角 <span class="math inline">\(\rho\)</span>。</p>
+<p><strong><span class="math inline">\(2\times2\)</span> Hermitian 的特征多项式（<code>Zero/Zb007_Hermitian2.lean</code>）</strong>：任意 <span class="math inline">\(2\times2\)</span> Hermitian 矩阵写成 <span class="math inline">\(A=\begin{pmatrix}a&amp;c\\\bar c&amp;b\end{pmatrix}\)</span>（<span class="math inline">\(a,b\in\mathbb R\)</span>），则 <span class="math display">\[
+\operatorname{tr}A=a+b,\qquad \det A=ab-|c|^2,\qquad
+\det(A-zI)=z^2-(a+b)z+(ab-|c|^2).
+\tag{2.1c}
+\]</span> 进一步，两个实特征值为 <span class="math display">\[
+\lambda_\pm=\frac{a+b}{2}\pm\sqrt{\left(\frac{a-b}{2}\right)^2+|c|^2},
+\qquad
+\det(A-\lambda_\pm I)=0
+\tag{2.1d}
+\]</span> （<code>zb007EigPlus_charpoly_real</code>、<code>zb007Herm2_det_eigPlus</code>）。对应的特征向量为 <span class="math display">\[
+v_\pm=\bigl(c,\ \lambda_\pm-a\bigr),
+\qquad
+A v_\pm=\lambda_\pm v_\pm
+\tag{2.1e}
+\]</span> （<code>zb007Herm2_eigenvector_plus</code>、<code>zb007Herm2_eigenvector_minus</code>），且 <span class="math inline">\(\langle v_+,v_-\rangle=0\)</span>（<code>zb007Herm2_eigenvectors_orthogonal</code>）。归一化后 <span class="math inline">\(u_\pm=v_\pm/\|v_\pm\|\)</span> 仍是特征向量且 <span class="math inline">\(\|u_\pm\|=1\)</span>（<code>zb007Herm2_normalized_eigenvector_plus</code>、<code>zb007_normalized_norm_plus</code>），为标准正交列。酉矩阵的组装与完整对角化尚未进 kernel。</p>
+<p><strong>共扼闭包（参数复共扼 <span class="math inline">\(c\mapsto\bar c\)</span>）.</strong> 特征值只依赖 <span class="math inline">\(|c|^2\)</span>，故在 <span class="math inline">\(c\mapsto\bar c\)</span> 下不变；特征向量逐分量共扼：<span class="math inline">\(v_\pm(\bar c)=\overline{v_\pm(c)}\)</span>。机器检查：<code>zb007EigPlus_conj</code>、<code>zb007EigMinus_conj</code>、<code>zb007Herm2_eigenvector_plus_conj</code>、<code>zb007Herm2_eigenvector_minus_conj</code>（<code>Zero/Zb007_Hermitian2.lean</code>）；档位：共扼闭包（A/B），判据见 Zb070 §2。</p>
+<blockquote>
+<p id="cor-2-2"><strong>推论 2.2（<span class="math inline">\(\log2\)</span>）.</strong> 两支比 <span class="math inline">\(p:q=2:1\)</span> 时，内禀频率为 <span class="math inline">\(\omega=\log2\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(p/q=2\)</span>，代入 (2.1) 得 <span class="math inline">\(\omega=\log2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-2-3"><strong>命题 2.3（频率槽＝比值槽）.</strong> 记 <span class="math inline">\(\omega_{ij}:=\log(p_i/p_j)\)</span>。则 <span class="math inline">\(\log\)</span> 在 <span class="math inline">\((0,\infty)\)</span> 上严格递增且为单射，故</p>
+</blockquote>
+<p><span class="math display">\[
+\omega_{ij}=\omega_{kl}\iff \frac{p_i}{p_j}=\frac{p_k}{p_l}.
+\tag{2.2}
+\]</span></p>
+<p><em>证明.</em> <span class="math inline">\(\log\)</span> 的导数 <span class="math inline">\(1/x&gt;0\)</span>，故严格递增；严格单调函数是单射，其逆为 <span class="math inline">\(\exp\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 「频率槽」与「比值槽」是同一组对象的两种坐标；用比值记账与用频率记账等价。</p>
+<p><strong>术语.</strong> 本篇的「槽」专指频率／比值槽（相邻比的对数）；场的可填计数单位记作「格」（Zb031），六项式的六个系数记作「项」（Zb069）。</p>
+<hr />
+<h2 id="k_4-上的三频率槽">§3 <span class="math inline">\(K_4\)</span> 上的三频率槽</h2>
+<blockquote>
+<p id="def-3-1"><strong>定义 3.1（seed 与相邻比）.</strong> 舞台 <span class="math inline">\(K_4\)</span>（Zb006 定理 3.2）上的一个<strong>seed</strong> 是正数列 <span class="math inline">\(w=(w_0,w_1,w_2,w_3)\)</span>，按顶点排列。它的<strong>相邻比</strong>为</p>
+</blockquote>
+<p><span class="math display">\[
+r_k:=\frac{w_k}{w_{k+1}}\ (k=0,1,2),\qquad
+\omega_k:=\log r_k .
+\tag{3.1}
+\]</span></p>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（三槽）.</strong> 取 <span class="math inline">\(w=(8,4,\tfrac32,1)\)</span>，则</p>
+</blockquote>
+<p><span class="math display">\[
+(r_0,r_1,r_2)=\Big(2,\ \frac83,\ \frac32\Big),\qquad
+(\omega_0,\omega_1,\omega_2)=\Big(\log2,\ \log\frac83,\ \log\frac32\Big)
+\approx(0.6931,\ 0.9808,\ 0.4055).
+\tag{3.2}
+\]</span></p>
+<p><em>证明.</em> <span class="math inline">\(8/4=2\)</span>；<span class="math inline">\(4/(3/2)=8/3\)</span>；<span class="math inline">\((3/2)/1=3/2\)</span>。取对数即得 (3.2)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 三个槽作为一个<strong>集合</strong>是 <span class="math inline">\(\{\log\frac32,\ \log2,\ \log\frac83\}\)</span>；式 (3.2) 按 <span class="math inline">\(k=0,1,2\)</span> 的次序列出，与集合写法只是排列不同。<span class="math inline">\(K_4\)</span> 的顶点传递性使”哪个槽落在哪个顶点”只是一次排列；本节只用到集合。</p>
+<blockquote>
+<p id="prop-3-3"><strong>命题 3.3（槽的个数）.</strong> <span class="math inline">\(4\)</span> 个顶点的 seed 给出 <span class="math inline">\(3\)</span> 个相邻比，故恰好三个频率槽；与整体标度无关（<span class="math inline">\(w\mapsto\lambda w\)</span> 不改变任何 <span class="math inline">\(r_k\)</span>）。</p>
+</blockquote>
+<p><em>证明.</em> 相邻比有 <span class="math inline">\(4-1=3\)</span> 个；<span class="math inline">\((\lambda w_k)/(\lambda w_{k+1})=w_k/w_{k+1}\)</span>，故 <span class="math inline">\(r_k\)</span> 与 <span class="math inline">\(\lambda\)</span> 无关。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>记账.</strong> <span class="math inline">\(w=(8,4,\tfrac32,1)\)</span> 是<strong>初值</strong>（seed），属初值类；本篇只给”由此得到的频率”，不给”seed 为何如此”。槽的个数（3）由顶点数决定，是结构事实。</p>
+<hr />
+<h2 id="seed-里哪一部分是初值一条守恒律">§3.5 seed 里哪一部分是初值：一条守恒律</h2>
+<p>§3 的 seed 被记作初值。本节说明<strong>为什么</strong>它只能是初值——不是”还没算出来”，而是一条守恒律让它<strong>无法</strong>被演化改变。</p>
+<blockquote>
+<p id="prop-3-5"><strong>命题 3.5（同等速率 ⟹ 比值守恒）.</strong> 设两条模按同一线性规律演化，增长率分别为 <span class="math inline">\(g_k,g_{k&#39;}\)</span>，则</p>
+</blockquote>
+<p><span class="math display">\[
+\frac{x_k(t)}{x_{k&#39;}(t)}=\frac{x_k(0)}{x_{k&#39;}(0)}\cdot e^{(g_k-g_{k&#39;})t}.
+\tag{3.3}
+\]</span></p>
+<p>故 <strong><span class="math inline">\(g_k=g_{k&#39;}\)</span> 时该比值是运动不变量</strong>（与 <span class="math inline">\(t\)</span>、与其他模都无关）。</p>
+<p><em>证明.</em> 线性演化给 <span class="math inline">\(x_k(t)=e^{g_kt}x_k(0)\)</span>；两式相除即 (3.3)。指数为零时比值为常数。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-3-6"><strong>推论 3.6（简并子空间内的比值必须由初值给）.</strong> 若舞台的谱在某个 <span class="math inline">\(\lambda\)</span> 上<strong>简并</strong>（<span class="math inline">\(\lambda_k=\lambda_{k&#39;}\)</span>），而演化速率是 <span class="math inline">\(\lambda\)</span> 的函数 <span class="math inline">\(g=g(\lambda)\)</span>，则简并子空间<strong>内部</strong>的比值是守恒量：它由初值定，且<strong>任何演化都不会改变它</strong>。</p>
+</blockquote>
+<p><em>证明.</em> 由命题 3.5，<span class="math inline">\(g_k=g(\lambda_k)=g(\lambda_{k&#39;})=g_{k&#39;}\)</span>，故比值为常数。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（自算）.</strong> 取 <span class="math inline">\(g_k=g_{k&#39;}=0.3\)</span>、初始比 <span class="math inline">\(2.5\)</span>：<span class="math inline">\(t=1,10,100\)</span> 时比值都是 <span class="math inline">\(2.500000\)</span>；改 <span class="math inline">\(g_{k&#39;}=0.25\)</span>，则比值随时变（<span class="math inline">\(t=100\)</span> 时 <span class="math inline">\(2.5e^{5}=371.0\)</span>）。</p>
+<p><strong>读法（这一条把”初值”说清楚了）.</strong> 推论 3.6 说的是：在<strong>简并</strong>的地方，初值那部分<strong>永远留在初值里</strong>——不是本库懒得推，是<strong>推不动</strong>（它是守恒量）。反过来，<strong>非简并</strong>处的比值会被演化改变，那里才有”结构给出比值”的余地（§4 的 <span class="math inline">\(2\cos\)</span> 族）。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">情形</th>
+<th style="text-align: left;">比值由谁定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">谱在 <span class="math inline">\(\lambda\)</span> 上简并</td>
+<td style="text-align: left;"><strong>初值</strong>（守恒量）</td>
+</tr>
+<tr>
+<td style="text-align: left;">谱非简并</td>
+<td style="text-align: left;">演化可改变，故可能由<strong>结构</strong>定</td>
+</tr>
+</tbody>
+</table>
+<p><strong>边界</strong>：这条只说”简并处比值守恒”，<strong>不说</strong>”<span class="math inline">\(K_4\)</span> 上哪几对是简并的”——那要看具体舞台的谱（定义 3.1 的 <span class="math inline">\(r_k\)</span> 用的是相邻槽，属于不同 <span class="math inline">\(\lambda\)</span>）。</p>
+<hr />
+<h2 id="哪些比值是结构给的闭合圆的-2cos-族">§4 哪些比值是结构给的：闭合圆的 <span class="math inline">\(2\cos\)</span> 族</h2>
+<p>§3 的 seed 是初值（记账已写明）。本节回答一个不同的问题：<strong>哪些比值本身有结构来源</strong>？</p>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（圈图的谱 <span class="math inline">\(=\)</span> 闭合圆的 <span class="math inline">\(n\)</span> 分划）.</strong> 设 <span class="math inline">\(\Gamma=C_n\)</span> 是 <span class="math inline">\(n\)</span> 个顶点的圈图（每个顶点度 <span class="math inline">\(2\)</span>），其邻接矩阵 <span class="math inline">\(A\)</span> 的本征值恰为</p>
+</blockquote>
+<p><span class="math display">\[
+\mu_m=2\cos\frac{2\pi m}{n},\qquad m=0,1,\dots,n-1 .
+\tag{4.1}
+\]</span></p>
+<p><em>证明.</em> 取 Bloch 向量 <span class="math inline">\(v^{(m)}_j=e^{2\pi imj/n}\)</span>。则 <span class="math inline">\((Av)_j=v_{j+1}+v_{j-1}=e^{2\pi imj/n}\bigl(e^{2\pi im/n}+e^{-2\pi im/n}\bigr)=2\cos\frac{2\pi m}{n}\,v_j\)</span>。故每个 <span class="math inline">\(m\)</span> 给一个本征向量与本征值 <span class="math inline">\(2\cos(2\pi m/n)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验.</strong> <span class="math inline">\(n=3,4,5,6,8,12\)</span>：数值谱与 <span class="math inline">\(2\cos(2\pi m/n)\)</span> 的最大偏差 <span class="math inline">\(\le10^{-14}\)</span>（双精度舍入量级）。<span class="math inline">\(n=5\)</span> 给出 <span class="math inline">\(\{2,\ 0.618034\times2,\ -1.618034\times2\}\)</span>，其中 <span class="math inline">\(0.618034=1/\varphi\)</span>、<span class="math inline">\(1.618034=\varphi\)</span>——黄金比成对出现。</p>
+<blockquote>
+<p id="cor-4-2"><strong>推论 4.2（结构比值族）.</strong> 由定理 4.1 与定理 2.1，若两路之比取圈图的本征值，则频率为</p>
+</blockquote>
+<p><span class="math display">\[
+\omega=\log\bigl|2\cos\tfrac{2\pi m}{n}\bigr| .
+\tag{4.2}
+\]</span></p>
+<p>故<strong>结构给的比值集合</strong>是</p>
+<p><span class="math display">\[
+\mathcal R:=\Bigl\{\bigl|2\cos\tfrac{2\pi m}{n}\bigr|\Bigr\}_{n\ge2,\ 0\le m\le n/2}\subseteq[0,2] .
+\tag{4.3}
+\]</span></p>
+<p><em>证明.</em> 由定理 2.1（<span class="math inline">\(\omega=\log(p/q)\)</span>）代入 <span class="math inline">\(\mu_m\)</span> 即得；绝对值因频率只依赖比的大小。<span class="math inline">\(n=2\)</span> 时 <span class="math inline">\(C_2\)</span> 按两条平行边理解（每个顶点度 <span class="math inline">\(2\)</span>），谱为 <span class="math inline">\(\{2,-2\}\)</span>，代入 (4.1) 得同一个值。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>判定：§3 的三槽有几个在族内.</strong></p>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 30%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">槽</th>
+<th style="text-align: right;">比值</th>
+<th style="text-align: center;">在 <span class="math inline">\(\mathcal R\)</span> 内</th>
+<th style="text-align: left;">理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: center;"><strong>是</strong></td>
+<td style="text-align: left;"><span class="math inline">\(m=0\)</span>（或 <span class="math inline">\(n\)</span> 任意）</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: right;"><span class="math inline">\(\frac83=2.667\)</span></td>
+<td style="text-align: center;"><strong>否</strong></td>
+<td style="text-align: left;">超出族的值域 <span class="math inline">\([0,2]\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: right;"><span class="math inline">\(\frac32=1.5\)</span></td>
+<td style="text-align: center;"><strong>否</strong></td>
+<td style="text-align: left;">需 <span class="math inline">\(\cos\theta=\frac34\)</span>，<span class="math inline">\(\theta=\arccos\frac34=0.7227\)</span>，<span class="math inline">\(\frac{n}{m}=\frac{2\pi}\theta=8.6936\)</span> 非有理</td>
+</tr>
+</tbody>
+</table>
+<p>故 <span class="math inline">\(\mathcal R\)</span> 只解释三槽中的<strong>一个</strong>（<span class="math inline">\(\log2\)</span>）；另两个是<strong>初值</strong>给的，不是闭合几何给的。</p>
+<p><span class="math display">\[
+\boxed{\;\text{三槽}\ \{2,\ \tfrac83,\ \tfrac32\}\ \text{中只有}\ 2\ \text{属}\ 2\cos\ \text{族};\ \text{其余两个是初值}.\;}
+\tag{4.4}
+\]</span></p>
+<blockquote>
+<p id="prop-4-3"><strong>命题 4.3（稳态两支的纯度）.</strong> 若稳态的权重集中在一对分支上、比例 <span class="math inline">\(2:1\)</span>，则归一化后为 <span class="math inline">\((\tfrac23,\tfrac13)\)</span>，且</p>
+</blockquote>
+<p><span class="math display">\[
+\kappa_1:=\sum_hw_h^2=\frac49+\frac19=\frac59 .
+\tag{4.5}
+\]</span></p>
+<p><em>证明.</em> 直接代入：<span class="math inline">\((2/3)^2+(1/3)^2=5/9\)</span>。数值 <span class="math inline">\(0.5555555556\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>记账（<span class="math inline">\(2:1\)</span> 的地位，必须写清）.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">来源</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">比例 <span class="math inline">\(2:1\)</span> 本身</td>
+<td style="text-align: left;">seed 的相邻比</td>
+<td style="text-align: left;"><strong>初值</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">“哪两支存活、其余归零”</td>
+<td style="text-align: left;">稳态的自发结构</td>
+<td style="text-align: left;">导出（动力学选择）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\kappa_1=5/9\)</span></td>
+<td style="text-align: left;">给定比例后的代数事实</td>
+<td style="text-align: left;">导出（命题 4.3）</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[
+\boxed{\;\text{自发的是\textbf{选择}（哪两支），不是\textbf{比例}（}2{:}1\text{）}.\;}
+\tag{4.6}
+\]</span></p>
+<blockquote>
+<p id="prop-4-4"><strong>命题 4.4（三代的”3”不从频率库来）.</strong> 三代的槽数是 <span class="math inline">\(3\)</span>，理由是群论而非频率计数：</p>
+</blockquote>
+<p><span class="math display">\[
+S_3\ \text{的子群共 }6\ \text{个，其中 }3\ \text{阶循环子群恰有 }1\ \text{个}\ (A_3).
+\tag{4.7}
+\]</span></p>
+<p>故”代结构 <span class="math inline">\(=\mathbb Z_3\)</span>“是唯一的三角结构；频率库有多少个成员与”几代”无关。</p>
+<p><em>证明（枚举）.</em> 穷举 <span class="math inline">\(S_3\)</span> 的全部子集并检验封闭性：得到 <span class="math inline">\(6\)</span> 个子群（平凡、<span class="math inline">\(3\)</span> 个 <span class="math inline">\(\mathbb Z_2\)</span>、<span class="math inline">\(A_3\)</span>、<span class="math inline">\(S_3\)</span>），其中阶为 <span class="math inline">\(3\)</span> 的仅 <span class="math inline">\(A_3=\{\mathrm{id},\ (012),\ (021)\}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-4-5"><strong>命题 4.5（族里被激活的两个成员）.</strong> 在 (4.3) 的族 <span class="math inline">\(\mathcal R\)</span> 中，取 <span class="math inline">\(n=2\)</span> 与 <span class="math inline">\(n=8\)</span>：</p>
+</blockquote>
+<p><span class="math display">\[
+\bigl|2\cos\tfrac{2\pi\cdot1}{2}\bigr|=2\ \Rightarrow\ \omega=\log2=0.693147,
+\qquad
+\bigl|2\cos\tfrac{2\pi\cdot1}{8}\bigr|=\sqrt2\ \Rightarrow\ \omega=\log\sqrt2=0.346574 .
+\tag{4.8}
+\]</span></p>
+<p><em>证明.</em> 直接代入：<span class="math inline">\(2\cos\pi=-2\)</span>、<span class="math inline">\(2\cos(\pi/4)=\sqrt2\)</span>；取绝对值后取对数。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>记账（seed 与结构激活集不是同一个集合——这一点必须写清）.</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">集合</th>
+<th style="text-align: left;">比值</th>
+<th style="text-align: left;">来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">seed 三槽（§3）</td>
+<td style="text-align: left;"><span class="math inline">\(\{2,\ \frac83,\ \frac32\}\)</span></td>
+<td style="text-align: left;">初值</td>
+</tr>
+<tr>
+<td style="text-align: left;">结构激活（(4.8)）</td>
+<td style="text-align: left;"><span class="math inline">\(\{2,\ \sqrt2\}\)</span></td>
+<td style="text-align: left;">导出（族里与承载结构必需量对应的两个成员）</td>
+</tr>
+<tr>
+<td style="text-align: left;">两者交集</td>
+<td style="text-align: left;"><span class="math inline">\(\{2\}\)</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[\boxed{\;\text{seed 三槽与结构激活集\ \textbf{不同}：后者含}\sqrt2\text{，前者不含}.\;}\]</span></p>
+<p><strong>读法.</strong> (4.8) 与 (4.7) 合起来把两件事分开：<strong>代数是群给的（3），频率内容是分划给的</strong>（<span class="math inline">\(n=2\)</span> 与 <span class="math inline">\(n=8\)</span> 两支）。这也解释了为什么”频率库的成员数”与”几代”不矛盾——两者根本不是同一个计数。</p>
+<p><strong>读法.</strong> (4.10) 是一条<strong>负责任的记账</strong>：它把”哪些频率是结构给的”与”哪些是 seed 给的”分开。<span class="math inline">\(\mathcal R\)</span> 是一个真实的、可算的集合（圈图谱），但本库的三槽<strong>不落在</strong>它里面（除 <span class="math inline">\(m=0\)</span> 那一个）。</p>
+<hr />
+<blockquote>
+<p id="prop-4-6"><strong>命题 4.6（<span class="math inline">\(5/9\)</span> 不是指纹）.</strong> 同一个数 <span class="math inline">\(5/9\)</span> 至少能从<strong>四种不同的划分</strong>得到：</p>
+</blockquote>
+<p><span class="math display">\[
+q(\pi)=\sum_b\omega_b^2,\qquad
+q=\frac59\ \Longleftrightarrow\ (\text{两块权重})=\Bigl(\frac23,\frac13\Bigr).
+\tag{4.9}
+\]</span></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">划分 <span class="math inline">\(\pi\)</span></th>
+<th style="text-align: left;">出处</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">稳态的两支（哪两支存活）</td>
+<td style="text-align: left;">命题 4.3</td>
+<td style="text-align: right;"><span class="math inline">\(5/9\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">旋转类</td>
+<td style="text-align: left;">换一个划分</td>
+<td style="text-align: right;"><span class="math inline">\(5/9\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">层高</td>
+<td style="text-align: left;">换一个划分</td>
+<td style="text-align: right;"><span class="math inline">\(5/9\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">长度 <span class="math inline">\(L=4\)</span> 上的三种组合划分（最大层高／最长同号段／首个翻转）</td>
+<td style="text-align: left;">各自</td>
+<td style="text-align: right;">全为 <span class="math inline">\(5/9\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><em>证明.</em> 这是数值论证。取 <span class="math inline">\(L=4\)</span> 的平衡词（共 <span class="math inline">\(\binom42=6\)</span> 条），把它们按 <span class="math inline">\(4+2\)</span> 分成两块：权重 <span class="math inline">\((4/6,2/6)=(\tfrac23,\tfrac13)\)</span>，故 <span class="math inline">\(q=\tfrac49+\tfrac19=\tfrac59\)</span>。同一组 <span class="math inline">\(6\)</span> 条词若按 <span class="math inline">\(3+3\)</span> 分，得 <span class="math inline">\(q=1/2\)</span>；按 <span class="math inline">\(5+1\)</span> 分得 <span class="math inline">\(q=0.722\)</span>；按 <span class="math inline">\(6+0\)</span> 分得 <span class="math inline">\(q=1\)</span>。<strong>四种划分里有三种都把 <span class="math inline">\(6\)</span> 条分成 <span class="math inline">\(4+2\)</span></strong>，故它们给同一个数。<span class="math inline">\(\blacksquare\)</span></p>
+<p><span class="math display">\[
+\boxed{\;5/9\ \text{是一个\textbf{多来源的巧合值}，不能当&quot;结构指纹&quot;用}.\;}
+\tag{4.10}
+\]</span></p>
+<p><strong>为什么三种划分给同一个数（<span class="math inline">\(L=4\)</span> 上的精确理由）.</strong></p>
+<p>在 <span class="math inline">\(L=4\)</span> 上，“最大层高”与”最长同号段”这两个划分给出<strong>同一个块大小多重集</strong> <span class="math inline">\(\{4,2\}\)</span>：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">划分</th>
+<th style="text-align: left;">块大小</th>
+<th style="text-align: left;">权重</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">最大层高 <span class="math inline">\(h(w)=\max_k\lvert s_k\rvert\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{1{:}4,\ 2{:}2\}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((\tfrac46,\tfrac26)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">最长同号段</td>
+<td style="text-align: left;"><span class="math inline">\(\{1{:}2,\ 2{:}4\}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((\tfrac46,\tfrac26)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（六条平衡词 <span class="math inline">\(6\)</span> 条；两个划分把<strong>同一组</strong>词切成 <span class="math inline">\(4+2\)</span>，只是”哪一块是哪一块”相反。）故</p>
+<p><span class="math display">\[
+\text{两种划分在 }L=4\text{ 上给出}\ \textbf{同一个}\ K\ \text{集合}\ \Longrightarrow\ \textbf{物理上不可区分}.
+\tag{4.11}
+\]</span></p>
+<p>故 <span class="math inline">\(L=4\)</span> 上的结论<strong>不依赖</strong>选取哪个划分——这不是”两种划分碰巧同值”，而是<strong>它们给出同一个谱</strong>。</p>
+<p><strong>这条的适用范围要写明</strong>：不可区分是 <span class="math inline">\(L=4\)</span> 的现象。原库对 <span class="math inline">\(L\ge6\)</span> 的判定是”两者<strong>交替</strong>通过可用性判据、无一致赢家”——那与 <span class="math inline">\(L=4\)</span> 的”同谱”是两件不同的事，不能混。</p>
+<p><strong>这条挡住什么</strong>. - <strong>不许</strong>写”因为 <span class="math inline">\(\kappa_1=5/9\)</span>，所以……“。<span class="math inline">\(5/9\)</span> 不唯一，它不能反推”We 得到的是哪一种划分”。 - <strong>可以</strong>写”给定某个划分 <span class="math inline">\(\pi\)</span>，<span class="math inline">\(q(\pi)=5/9\)</span>“——但必须<strong>同时指明划分是什么</strong>。 - 命题 4.3 的措辞是<strong>条件句</strong>（”若稳态……则 <span class="math inline">\(\kappa_1=5/9\)</span>“），它只断言”给定 <span class="math inline">\(2:1\)</span> 就有 <span class="math inline">\(5/9\)</span>“，<strong>没有</strong>声称唯一。这一点是对的，保留。</p>
+<p><strong>这条记账挡住一种误读.</strong> 看到 <span class="math inline">\(\kappa_1=5/9\)</span> 精确、<span class="math inline">\(\log2\)</span> 跨尺度普适，容易把 <span class="math inline">\(2:1\)</span> 当作”结构必然”。但比例是 seed 给的；<strong>跨尺度普适的是”选出一对”这件事，不是”选出 <span class="math inline">\(2:1\)</span>“</strong>。</p>
+<h2 id="量纲">§5 量纲</h2>
+<ul>
+<li><span class="math inline">\(p,q\)</span> 无量纲；<span class="math inline">\(\omega\)</span> 的量纲是”每步”，与 Zb005 的 <span class="math inline">\(\omega\)</span> 相同（<span class="math inline">\(c\)</span> 为每步位移）。</li>
+<li><span class="math inline">\(\log\)</span> 的宗量是比值，故 <span class="math inline">\(\omega\)</span> 与”每步”的量纲一致，无需另设常数。</li>
+</ul>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.2</td>
+<td style="text-align: left;">模流是保态 <span class="math inline">\(\ast\)</span>-自同构单参数群</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 1.3</td>
+<td style="text-align: left;">不动点＝与 <span class="math inline">\(\rho\)</span> 交换者</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">内禀频率 <span class="math inline">\(\log(p/q)\)</span></td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.2</td>
+<td style="text-align: left;"><span class="math inline">\(2:1\)</span> ⟹ <span class="math inline">\(\log2\)</span></td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">共扼闭包（<span class="math inline">\(c\mapsto\bar c\)</span>）</td>
+<td style="text-align: left;">特征值/特征向量共扼不变</td>
+<td style="text-align: left;">§2；Zb070 §2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.3</td>
+<td style="text-align: left;">频率槽＝比值槽</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.2</td>
+<td style="text-align: left;">seed 给三槽</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.3</td>
+<td style="text-align: left;">槽数＝顶点数−1，与标度无关</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.1／推论 4.2</td>
+<td style="text-align: left;">圈图谱 <span class="math inline">\(2\cos(2\pi m/n)\)</span>；结构比值族 <span class="math inline">\(\mathcal R\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.3</td>
+<td style="text-align: left;">两支稳态的纯度 <span class="math inline">\(\kappa_1=5/9\)</span>；<span class="math inline">\(2{:}1\)</span> 属初值</td>
+<td style="text-align: left;">导出＋记账</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.6</td>
+<td style="text-align: left;"><span class="math inline">\(5/9\)</span> 不是指纹（四种划分都给同一个数）</td>
+<td style="text-align: left;">数值</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.4／4.5</td>
+<td style="text-align: left;">三代的 <span class="math inline">\(3\)</span> 由 <span class="math inline">\(S_3\)</span> 唯一 <span class="math inline">\(\mathbb Z_3\)</span> 给；激活族成员 <span class="math inline">\(n=2,8\)</span></td>
+<td style="text-align: left;">导出＋枚举</td>
+</tr>
+<tr>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;">seed 属初值类</td>
+<td style="text-align: left;">§3</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb007,
+  title  = {稳态与内禀频率：模流、比值到频率、三频率槽},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb007},
+  url    = {https://sdoygb.github.io/Zero/Zb007/}
+}</pre></div><div class="nav"><a href="../Zb006/">← Zb006</a><a href="../Zb008/">Zb008 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

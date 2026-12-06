@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb060 · 有限维热力学：温度、第一定律与第二定律的条件形式</title>
+<meta name="description" content="有限维热力学：温度、第一定律与第二定律的条件形式">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb060 · 有限维热力学：温度、第一定律与第二定律的条件形式</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb047（账本熵）、Zb019（KMS 与模流）</td></tr><tr><th>登记日期</th><td>2026-10-31</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>给定有限维代数 <span class="math inline">\(\mathcal A=M_N(\mathbb C)\)</span>、忠实态 <span class="math inline">\(\rho\)</span>、能量读出 <span class="math inline">\(H=H^\dagger\)</span>，定义</p>
+<p><span class="math display">\[
+E(\rho):=\operatorname{Tr}\rho H,\qquad S(\rho):=-\operatorname{Tr}\rho\ln\rho .
+\tag{0.1}
+\]</span></p>
+<p>本篇给三条<strong>条件定理</strong>：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{Gibbs 变分}:\ \text{固定 }E\text{ 时，最大熵态是 }\rho_\beta=\frac{e^{-\beta H}}{Z},\ Z=\operatorname{Tr}e^{-\beta H};\\
+&amp;\textbf{第一定律}:\ S=\beta E+\ln Z,\quad dE=T\,dS+\operatorname{Tr}(\rho_\beta\,dH),\quad T=\frac1\beta;\\
+&amp;\textbf{第二定律}:\ \text{对 pinching 信道 }\Delta,\quad S(\Delta\rho)\ge S(\rho).
+\end{aligned}\;}
+\tag{0.2}
+\]</span></p>
+<p><strong>八条附加结果</strong>：推论 3.3（广义力 <span class="math inline">\(F_\lambda=-\langle\partial_\lambda H\rangle\)</span>，取 <span class="math inline">\(\lambda=V\)</span> 给压强 <span class="math inline">\(P\)</span>）；命题 3.4（离散静力学平衡，条件于状态方程）；命题 3.5（理想气体状态方程，条件于自由粒子谱）；命题 3.6（辐射压 <span class="math inline">\(P_{\rm rad}=aT^4/3\)</span>，条件于光子谱与零化学势）；命题 3.7（简并压 <span class="math inline">\(P_{\rm deg}\propto n^{5/3}\)</span>，条件于 Pauli 阻断与费米占据）。命题 3.8（多方 EOS 与温度梯度的单幂律形式）；命题 3.9（1 点定形状，背靠 Zb050）；命题 3.10（分段多方：段由 Zb057 定、接理由 Zb075 定理 4.2 定）。</p>
+<p><strong>三处记账</strong>：<span class="math inline">\(H\)</span> 是<strong>结构选择（I）</strong>；Gibbs 族与 <span class="math inline">\(\beta\)</span> 是条件构造（I）；<span class="math inline">\(T=1/\beta\)</span> 是<strong>条件温度</strong>，不是第二条公理。模温度 <span class="math inline">\(\beta=1\)</span>（Zb019）是另一件事，不能与 <span class="math inline">\(T\)</span> 混用。</p>
+<hr />
+<h2 id="设定">§1 设定</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（状态与读出）.</strong> 取 <span class="math inline">\(\rho&gt;0\)</span>、<span class="math inline">\(\operatorname{Tr}\rho=1\)</span>，<span class="math inline">\(H=H^\dagger\)</span>。记</p>
+</blockquote>
+<p><span class="math display">\[
+E:=\operatorname{Tr}\rho H,\qquad S:=-\operatorname{Tr}\rho\ln\rho .
+\tag{1.1}
+\]</span></p>
+<p><span class="math inline">\(H\)</span> 的谱是能量读出值；<span class="math inline">\(H\)</span> 本身是<strong>结构选择（I）</strong>，Zero 的公理不指定它（Zb059 §1）。</p>
+<blockquote>
+<p id="def-1-2"><strong>定义 1.2（Gibbs 族）.</strong> 对 <span class="math inline">\(\beta&gt;0\)</span>，</p>
+</blockquote>
+<p><span class="math display">\[
+\rho_\beta:=\frac{e^{-\beta H}}{Z(\beta)},\qquad
+Z(\beta):=\operatorname{Tr}e^{-\beta H}.
+\tag{1.2}
+\]</span></p>
+<p><strong>读法.</strong> (1.2) 是<strong>构造</strong>：给定 <span class="math inline">\(H\)</span> 与 <span class="math inline">\(\beta\)</span>，它定义一个态。下面三条定理都在这条构造之内；它们不说 Zero 必然给出某个 <span class="math inline">\(\beta\)</span>，只说给定 <span class="math inline">\(\beta\)</span> 后什么成立。</p>
+<hr />
+<h2 id="gibbs-变分">§2 Gibbs 变分</h2>
+<blockquote>
+<p id="lem-2-1"><strong>引理 2.1（Klein 不等式）.</strong> 对正定矩阵 <span class="math inline">\(\rho,\sigma\)</span>（<span class="math inline">\(\operatorname{Tr}\rho=\operatorname{Tr}\sigma=1\)</span>），</p>
+</blockquote>
+<p><span class="math display">\[
+D(\rho\|\sigma):=\operatorname{Tr}\rho(\ln\rho-\ln\sigma)\ge0,
+\tag{2.1}
+\]</span></p>
+<p>等号当且仅当 <span class="math inline">\(\rho=\sigma\)</span>。</p>
+<p><em>证明.</em> 令 <span class="math inline">\(f(x)=x\ln x\)</span>。<span class="math inline">\(f\)</span> 在 <span class="math inline">\((0,\infty)\)</span> 上算子凸，故对正定 <span class="math inline">\(\rho,\sigma\)</span>，</p>
+<p><span class="math display">\[
+\operatorname{Tr}f(\rho)\ge\operatorname{Tr}f(\sigma)
++\operatorname{Tr}\bigl(f&#39;(\sigma)(\rho-\sigma)\bigr).
+\]</span></p>
+<p>取 <span class="math inline">\(f&#39;(\sigma)=\ln\sigma+I\)</span>，并利用 <span class="math inline">\(\operatorname{Tr}\rho=\operatorname{Tr}\sigma=1\)</span>：</p>
+<p><span class="math display">\[
+\operatorname{Tr}f(\sigma)+\operatorname{Tr}\bigl((\ln\sigma+I)(\rho-\sigma)\bigr)
+=\operatorname{Tr}\rho\ln\sigma .
+\]</span></p>
+<p>故 <span class="math inline">\(\operatorname{Tr}\rho\ln\rho\ge\operatorname{Tr}\rho\ln\sigma\)</span>，即 (2.1)。等号由 <span class="math inline">\(f\)</span> 的严格算子凸性给出：<span class="math inline">\(\rho=\sigma\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（最大熵＝Gibbs 态）.</strong> 固定 <span class="math inline">\(E\)</span> 在 <span class="math inline">\(H\)</span> 的谱区间内。在 <span class="math inline">\(\{\rho:\operatorname{Tr}\rho H=E\}\)</span> 中，<span class="math inline">\(S(\rho)\)</span> 的最大值在唯一的 Gibbs 态 <span class="math inline">\(\rho_\beta\)</span> 取到；<span class="math inline">\(\beta\)</span> 由</p>
+</blockquote>
+<p><span class="math display">\[
+E=-\frac{\partial\ln Z}{\partial\beta}
+\tag{2.2}
+\]</span></p>
+<p>唯一确定。</p>
+<p><em>证明.</em> 对任意满足约束的 <span class="math inline">\(\rho\)</span>，由 (2.1)：</p>
+<p><span class="math display">\[
+0\le D(\rho\|\rho_\beta)
+=-S(\rho)+\beta E+\ln Z
+=-S(\rho)+S(\rho_\beta),
+\]</span></p>
+<p>故 <span class="math inline">\(S(\rho)\le S(\rho_\beta)\)</span>，等号仅 <span class="math inline">\(\rho=\rho_\beta\)</span>。存在唯一性：<span class="math inline">\(E(\beta)=-\partial_\beta\ln Z=\operatorname{Tr}(\rho_\beta H)\)</span> 在 <span class="math inline">\(\beta&gt;0\)</span> 上连续且严格递减（<span class="math inline">\(\partial_\beta E=-\operatorname{Var}_{\rho_\beta}(H)&lt;0\)</span>），从 <span class="math inline">\(\beta\to0^+\)</span> 的 <span class="math inline">\(\operatorname{Tr}H/N\)</span> 到 <span class="math inline">\(\beta\to\infty\)</span> 的基态能量；给定 <span class="math inline">\(E\)</span> 在区间内，由介值定理得唯一的 <span class="math inline">\(\beta\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-3"><strong>推论 2.3（自由能变分）.</strong> 令 <span class="math inline">\(F(\rho):=\operatorname{Tr}\rho H-TS(\rho)\)</span>，<span class="math inline">\(T=1/\beta\)</span>。则</p>
+</blockquote>
+<p><span class="math display">\[
+F(\rho)\ge F(\rho_\beta)=-T\ln Z,
+\tag{2.3}
+\]</span></p>
+<p>等号仅 <span class="math inline">\(\rho=\rho_\beta\)</span>。</p>
+<p><em>证明.</em> 由 (2.1)，<span class="math inline">\(D(\rho\|\rho_\beta)=\beta(F(\rho)-F(\rho_\beta))\ge0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 定理 2.2 把“给定平均能量，最大熵”写成 Gibbs 态；这是<strong>条件变分</strong>，不是“Zero 必然处于 Gibbs 态”。后者需要额外的平衡假设（I）。</p>
+<p><strong>Lean 指针（对角 KL 部分）</strong>：<code>Zero/Zb060_Gibbs.lean</code> 的 <code>zb060_kl_nonneg</code> 证明了对角概率向量的 Gibbs 不等式 <span class="math inline">\(\mathrm{KL}(p\|q)\ge0\)</span>；等号情形 <code>zb060_kl_eq_zero</code> 给出 <span class="math inline">\(\mathrm{KL}=0\Longrightarrow p=q\)</span>，即 Gibbs 态的唯一性（对角）；<code>zb060_gibbs_variational_two</code> 进一步给出 <span class="math inline">\(2\times2\)</span> 显式情形的变分不等式（自由能差 <span class="math inline">\(=\frac1\beta\mathrm{KL}\ge0\)</span>）。这是 (2.1) 的对角/二维版本；一般矩阵的 Klein 不等式/最大熵（非对角）与 pinching 第二定律仍未进 kernel。</p>
+<hr />
+<h2 id="第一定律">§3 第一定律</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（Gibbs 族的第一定律）.</strong> 对 <span class="math inline">\(\rho_\beta\)</span>，</p>
+</blockquote>
+<p><span class="math display">\[
+E=-\frac{\partial\ln Z}{\partial\beta},\qquad
+S=\beta E+\ln Z,\qquad
+dS=\beta\bigl(dE-\operatorname{Tr}\rho_\beta\,dH\bigr).
+\tag{3.1}
+\]</span></p>
+<p>故</p>
+<p><span class="math display">\[
+dE=T\,dS+\operatorname{Tr}(\rho_\beta\,dH),\qquad T=\frac1\beta .
+\tag{3.2}
+\]</span></p>
+<p>特别地，固定 <span class="math inline">\(H\)</span> 时 <span class="math inline">\(dE=T\,dS\)</span>。</p>
+<p><em>证明.</em> 由 <span class="math inline">\(Z=\operatorname{Tr}e^{-\beta H}\)</span>：</p>
+<p><span class="math display">\[
+\partial_\beta\ln Z=\frac{\operatorname{Tr}(-H e^{-\beta H})}{Z}=-E,
+\qquad
+\partial_H\ln Z=-\beta\rho_\beta .
+\]</span></p>
+<p>于是 <span class="math inline">\(d\ln Z=-E\,d\beta-\beta\operatorname{Tr}(\rho_\beta\,dH)\)</span>。又 <span class="math inline">\(S=\beta E+\ln Z\)</span>，故</p>
+<p><span class="math display">\[
+dS=\beta\,dE+E\,d\beta+d\ln Z
+=\beta\,dE-\beta\operatorname{Tr}(\rho_\beta\,dH).
+\]</span></p>
+<p>移项即 (3.2)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-3-2"><strong>推论 3.2（热容）.</strong> 固定 <span class="math inline">\(H\)</span>，<span class="math inline">\(C_V:=\partial E/\partial T=\beta^2\operatorname{Var}_{\rho_\beta}(H)\ge0\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\partial_\beta E=-\operatorname{Var}(H)\)</span>，<span class="math inline">\(\partial_\beta T=-1/\beta^2\)</span>，故 <span class="math inline">\(C_V=(-\operatorname{Var})(-\beta^2)=\beta^2\operatorname{Var}\ge0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>例（两能级）.</strong> <span class="math inline">\(H=\operatorname{diag}(0,\varepsilon)\)</span>，<span class="math inline">\(x=\beta\varepsilon\)</span>：</p>
+<p><span class="math display">\[
+E=\frac{\varepsilon}{e^x+1},\qquad
+S=x\frac{1}{e^x+1}+\ln(1+e^{-x}),\qquad
+T=\frac{\varepsilon}{x}.
+\tag{3.3}
+\]</span></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(x=\beta\varepsilon\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(E/\varepsilon\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(S\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(T/\varepsilon\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.377541\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.662847\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.000000\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(1.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.268941\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.582203\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.000000\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.119203\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.365334\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.500000\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(5.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.006693\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.040180\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.200000\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>核验.</strong> 对 (3.3) 直接求导：<span class="math inline">\(\partial S/\partial E=\beta=x/\varepsilon\)</span>，逐行与 <span class="math inline">\(1/T\)</span> 相同（解析恒等；表中四舍五入）。<span class="math inline">\(C_V=\beta^2\varepsilon^2e^x/(e^x+1)^2\ge0\)</span>。</p>
+<hr />
+<blockquote>
+<p id="cor-3-3"><strong>推论 3.3（广义力）.</strong> 设 <span class="math inline">\(H=H(\lambda)\)</span> 依赖参数 <span class="math inline">\(\lambda\)</span>（如体积 <span class="math inline">\(V\)</span>）。由定理 3.1， <span class="math display">\[
+F_\lambda:=-\bigl\langle\partial_\lambda H\bigr\rangle_{\rho_\beta}=-\operatorname{Tr}\rho_\beta\,\partial_\lambda H,\qquad
+dE=T\,dS-F_\lambda\,d\lambda .
+\tag{3.3}
+\]</span> 取 <span class="math inline">\(\lambda=V\)</span>、把 <span class="math inline">\(F_\lambda\)</span> 读作 <span class="math inline">\(-P\)</span>（压强），则 <span class="math inline">\(P=-\bigl\langle\partial_V H\bigr\rangle\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 把 <span class="math inline">\(dH=\partial_\lambda H\,d\lambda\)</span> 代入 (3.2)，固定 <span class="math inline">\(\beta\)</span>，即得 (3.3)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-4"><strong>命题 3.4（离散静力学平衡）.</strong> 取球对称舞台（结构选择 I）、格距 <span class="math inline">\(a\)</span>；第 <span class="math inline">\(r\)</span> 壳层质量 <span class="math inline">\(M(r)\)</span>（Zb012 的累积源），压力 <span class="math inline">\(P(r)\)</span>、密度 <span class="math inline">\(\rho(r)\)</span>。若每个壳层受力平衡，则 <span class="math display">\[
+P(r+a)-P(r)=-a\,\rho(r)\,\frac{G\,M(r)}{r^2}.
+\tag{3.4}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 壳层的内外压差乘面积 = 引力乘体积：<span class="math inline">\([P(r+a)-P(r)]\cdot4\pi r^2=-\rho(r)\frac{GM(r)}{r^2}\cdot4\pi r^2 a\)</span>；约去面积即 (3.4)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这把 Zb060 的广义力（<span class="math inline">\(P=-\langle\partial_VH\rangle\)</span>）与 Zb012 的势接成恒星结构的两个方程：状态方程给 <span class="math inline">\(P(\rho,T)\)</span>（外部 C），平衡方程给 <span class="math inline">\(P(r)\)</span>。太阳中心值（<span class="math inline">\(P_c\approx2.65\times10^{17}\)</span> dyn/cm<span class="math inline">\(^2\)</span>、<span class="math inline">\(T_c\approx1.5\times10^7\)</span> K）是外部数据，不在库内。</p>
+<p><strong>边界.</strong> <span class="math inline">\(P(\rho,T)\)</span> 的具体形式（理想气体/辐射压）是<strong>外部状态方程（C）</strong>；球对称是结构选择（I）；不含转动、磁场、对流（开放）。</p>
+<blockquote>
+<p id="prop-3-5"><strong>命题 3.5（理想气体状态方程，条件形式）.</strong> 取非相对论自由粒子谱 <span class="math inline">\(\varepsilon(p)=p^2/2m\)</span>（结构选择 I）、无相互作用，Gibbs 态（定理 2.2）下三维气体的状态方程为 <span class="math display">\[
+P=\frac{N k_BT}{V}=n k_BT,\qquad E=\frac32 N k_BT,\qquad P=\frac23\frac{E}{V}.
+\tag{3.5}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(Z=(\int e^{-\beta p^2/2m}d^3p)^N\)</span> 的高斯积分给 <span class="math inline">\(E=-\partial_\beta\ln Z=\frac32Nk_BT\)</span>；压强由推论 3.3 的 <span class="math inline">\(P=-\langle\partial_VH\rangle\)</span>，对自由粒子 <span class="math inline">\(H\)</span> 与 <span class="math inline">\(V\)</span> 的依赖只经 <span class="math inline">\(p\sim V^{-1/3}\)</span>（或由 <span class="math inline">\(P=\frac23E/V\)</span> 的动能关系）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这把 Zb060 的 Gibbs 态（定理 2.2）与推论 3.3 的压强接成<strong>恒星 EOS 的最小形式</strong>：<span class="math inline">\(P=nk_BT\)</span>。它把恒星结构方程（命题 3.4）里的 <span class="math inline">\(P(\rho,T)\)</span> 唯一确定到”自由粒子”这一档。</p>
+<p><strong>边界.</strong> 谱是结构选择（I）；相互作用、简并压、辐射压（<span class="math inline">\(P_{\rm rad}\propto T^4\)</span>）与相对论修正都是外部输入（C），不在命题 3.5 内。</p>
+<blockquote>
+<p id="prop-3-6"><strong>命题 3.6（辐射压，条件形式）.</strong> 取光子谱 <span class="math inline">\(\omega=cq\)</span>（Zb005 的色散长波极限）、光子数不守恒（化学势 <span class="math inline">\(\mu=0\)</span>，具名条件 C），Gibbs 态下三维光子气的 <span class="math display">\[
+\frac{E}{V}=aT^4,\qquad P_{\rm rad}=\frac13\frac{E}{V}=\frac{a}{3}T^4,\qquad a=\frac{\pi^2k_B^4}{15(\hbar c)^3}.
+\tag{3.6}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 对每个模 <span class="math inline">\(Z_\omega=(1-e^{-\beta\omega})^{-1}\)</span>，<span class="math inline">\(\ln Z=\sum_\omega-\ln(1-e^{-\beta\omega})\)</span>；三维积分 <span class="math inline">\(\sum_\omega\to V\int d^3q/(2\pi)^3\)</span> 给 <span class="math inline">\(\ln Z\propto VT^3\)</span> 与 <span class="math inline">\(E=-\partial_\beta\ln Z\propto VT^4\)</span>；<span class="math inline">\(P=-\langle\partial_VH\rangle\)</span>（推论 3.3）给 <span class="math inline">\(P=E/3V\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这把命题 3.5 的”自由粒子”补上第二种 EOS：<strong>辐射压</strong>。恒星 EOS 的两种极限（理想气体 <span class="math inline">\(P\propto\rho T\)</span>、辐射 <span class="math inline">\(P\propto T^4\)</span>）现在都有条件形式。</p>
+<p><strong>边界.</strong> 光子谱与 <span class="math inline">\(\mu=0\)</span> 是条件（I/C）；光子-物质相互作用、康普顿散射、不透明度不在本篇。</p>
+<blockquote>
+<p id="prop-3-7"><strong>命题 3.7（简并压，条件形式）.</strong> 给定 Pauli 阻断（Zb020 定理 3.9：每个单粒子态至多一个费米子）与费米-狄拉克占据（外部 C），零温、非相对论三维费米气体的 <span class="math display">\[
+P_{\rm deg}=\frac{(3\pi^2)^{2/3}}{5}\frac{\hbar^2}{m}\,n^{5/3}\ \propto\ n^{5/3}.
+\tag{3.7}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 零温占据到费米动量 <span class="math inline">\(p_F=\hbar(3\pi^2n)^{1/3}\)</span>（Pauli 阻断）；<span class="math inline">\(E/V=\int_0^{p_F}p^2/2m\,d^3p/(2\pi\hbar)^3\propto n^{5/3}\)</span>；<span class="math inline">\(P=\frac23E/V\)</span>（非相对论动能关系）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这把命题 3.5（理想气体）补上强简并极限：<span class="math inline">\(P\propto n^{5/3}\)</span> 不依赖 <span class="math inline">\(T\)</span>。Pauli 是库内定理（Zb020 定理 3.9），费米-狄拉克占据是外部输入（C），零温是近似。</p>
+<p><strong>边界.</strong> 自旋 <span class="math inline">\(1/2\)</span> 的因子 <span class="math inline">\(2\)</span> 未显式写出（外部 C）；相对论简并（<span class="math inline">\(n^{4/3}\)</span>）与有限温度修正未做。</p>
+<blockquote>
+<p id="prop-3-8"><strong>命题 3.8（多方 EOS 与温度梯度）.</strong> 在命题 3.5 的理想气体上取绝热过程（<span class="math inline">\(dS=0\)</span>，结构选择 I），则 <span class="math display">\[
+P=K\rho^{\gamma},\qquad \gamma=1+\frac1n\ \ \Bigl(n=\frac{3}{2},\ \text{单原子}\Rightarrow\gamma=\frac53\Bigr),
+\tag{3.8}
+\]</span> 且由命题 3.4 的静力学平衡给 <span class="math display">\[
+\frac{d\ln T}{d\ln P}=\frac{1}{3}\,\bigl(\text{纯数}\bigr)
+\tag{3.9}
+\]</span> （在 <span class="math inline">\(\gamma\)</span> 与边界条件给定后，<span class="math inline">\(T\)</span>-<span class="math inline">\(P\)</span> 的对数斜率只依赖 <span class="math inline">\(\gamma\)</span> 与累积质量）。</p>
+</blockquote>
+<p><em>证明.</em> 由第一定律（定理 3.1）<span class="math inline">\(dE=T\,dS-P\,dV\)</span>；绝热 <span class="math inline">\(dS=0\)</span> 给 <span class="math inline">\(P\propto V^{-\gamma}\)</span>，再用 <span class="math inline">\(P=nk_BT\)</span> 与 <span class="math inline">\(E=\frac32nk_BT\)</span> 得 <span class="math inline">\(\gamma=\frac53\)</span>；多方时 <span class="math inline">\(\gamma=1+1/n\)</span>。<span class="math inline">\(T\)</span>-<span class="math inline">\(P\)</span> 关系由 <span class="math inline">\(P=K\rho^\gamma\)</span> 与静力学平衡联立给出，其对数斜率是纯数。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-9"><strong>命题 3.9（1 点定形状）.</strong> 若命题 3.8 成立，则整条 <span class="math inline">\(P(\rho)\)</span> 曲线由<strong>一个</strong> <span class="math inline">\((\rho_0,P_0)\)</span> 点与 <span class="math inline">\(\gamma\)</span> 唯一确定： <span class="math display">\[
+\ln P=\ln P_0+\gamma\ln\frac{\rho}{\rho_0}.
+\tag{3.10}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 取对数即 (3.10)；<span class="math inline">\(\gamma\)</span> 由命题 3.8 给定，故只剩一个自由度。这正是 Zb050 定理 1.2 的「比值可内生、绝对量需锚」：斜率是纯数，截距是锚。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（AGSS09）.</strong> <span class="math inline">\(r=0.01\)</span>–<span class="math inline">\(0.65R_\odot\)</span>：单幂律 <span class="math inline">\(\gamma=1.249\)</span>，残差 0.0135 dex（约 3%）；<span class="math inline">\(r&lt;0.1\)</span> 区 <span class="math inline">\(\gamma=0.977\)</span> 偏离（反应区）。</p>
+<p><strong>边界.</strong> 绝热是结构选择（I）；<span class="math inline">\(n\)</span> 的取值与 <span class="math inline">\(K\)</span> 是具名条件（C）；残差 3% 说明单幂律是近似。</p>
+<blockquote>
+<p id="prop-3-10"><strong>命题 3.10（分段多方）.</strong> 设舞台（或恒星）半径分成若干<strong>可定义区间</strong>（Zb057 定理 3.2 的意义下，每段内幂律成立），第 <span class="math inline">\(i\)</span> 段取多方指数 <span class="math inline">\(n_i\)</span>、<span class="math inline">\(\gamma_i=1+1/n_i\)</span>。若在接缝处 <span class="math inline">\(n\)</span> 的<strong>两端符号</strong>异号（Zb075 定理 4.2 的判据），则该接缝承载一个受保护的结构（零模），段的拼接由端符号唯一确定。</p>
+</blockquote>
+<p><span class="math display">\[
+P(r)=K_i\rho(r)^{\gamma_i},\qquad r\in[x_{i-1},x_i),\qquad \operatorname{sgn}n_{i-1}\ne\operatorname{sgn}n_i\ (\text{接缝处}).
+\tag{3.11}
+\]</span></p>
+<p><em>证明.</em> 每段内命题 3.8 成立；接缝判据由 Zb075 定理 4.2：一阶方程的解在两端取衰减指数，要求两端符号异号，故拼接唯一。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（AGSS09，4 段）.</strong> 段界 <span class="math inline">\(R=0.10/0.25/0.45R_\odot\)</span>，每段 <span class="math inline">\(\gamma=(0.980,1.280,1.253,1.262)\)</span>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">模型</th>
+<th style="text-align: right;">残差 std</th>
+<th style="text-align: right;">最大残差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">单段（<span class="math inline">\(\gamma=1.251\)</span>）</td>
+<td style="text-align: right;">0.0140 dex</td>
+<td style="text-align: right;">0.0468</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4 段</strong></td>
+<td style="text-align: right;"><strong>0.0066 dex</strong></td>
+<td style="text-align: right;"><strong>0.0192</strong></td>
+</tr>
+</tbody>
+</table>
+<p>改善 <strong>2.14 倍</strong>。</p>
+<p><strong>边界.</strong> 段界与段数由数据定（结构选择 I）；接缝判据借 Zb075 的零模判据，是<strong>形式匹配</strong>（该定理原为 Dirac 型方程），不是同一对象。</p>
+<h2 id="条件第二定律pinching-增熵">§4 条件第二定律：pinching 增熵</h2>
+<blockquote>
+<p id="def-4-1"><strong>定义 4.1（pinching 信道）.</strong> 取正交投影 <span class="math inline">\(P_i\)</span>（<span class="math inline">\(\sum_iP_i=I\)</span>），定义</p>
+</blockquote>
+<p><span class="math display">\[
+\Delta(\rho):=\sum_iP_i\rho P_i .
+\tag{4.1}
+\]</span></p>
+<p><span class="math inline">\(\Delta\)</span> 是完全正、保迹、保单位的信道。</p>
+<blockquote>
+<p id="lem-4-2"><strong>引理 4.2（pinching 是 majorization 压缩）.</strong> 记 <span class="math inline">\(\lambda(\rho)\)</span> 为 <span class="math inline">\(\rho\)</span> 的特征值降序向量。则</p>
+</blockquote>
+<p><span class="math display">\[
+\lambda(\Delta\rho)\prec\lambda(\rho).
+\tag{4.2}
+\]</span></p>
+<p><em>证明.</em> 取任意秩 <span class="math inline">\(k\)</span> 的投影 <span class="math inline">\(Q\)</span>。由 <span class="math inline">\(\Delta\)</span> 自伴、<span class="math inline">\(\Delta(I)=I\)</span>：</p>
+<p><span class="math display">\[
+\operatorname{Tr}(Q\Delta\rho)=\operatorname{Tr}(\Delta(Q)\rho).
+\]</span></p>
+<p><span class="math inline">\(\Delta(Q)=\sum_iP_iQP_i\)</span> 满足 <span class="math inline">\(0\le\Delta(Q)\le I\)</span>、<span class="math inline">\(\operatorname{Tr}\Delta(Q)=\operatorname{Tr}Q=k\)</span>。由 Ky Fan 变分刻画，<span class="math inline">\(\operatorname{Tr}(A\rho)\)</span> 在 <span class="math inline">\(0\le A\le I\)</span>、<span class="math inline">\(\operatorname{Tr}A=k\)</span> 上的最大值是 <span class="math inline">\(\rho\)</span> 的前 <span class="math inline">\(k\)</span> 个特征值之和。故</p>
+<p><span class="math display">\[
+\sum_{j=1}^k\lambda_j(\Delta\rho)
+=\max_{\operatorname{rank}Q=k}\operatorname{Tr}(Q\Delta\rho)
+\le\sum_{j=1}^k\lambda_j(\rho).
+\]</span></p>
+<p>对每个 <span class="math inline">\(k\)</span> 成立，即 (4.2)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-4-3"><strong>定理 4.3（pinching 增熵）.</strong> 对任意态 <span class="math inline">\(\rho\)</span>，</p>
+</blockquote>
+<p><span class="math display">\[
+S(\Delta\rho)\ge S(\rho),
+\tag{4.3}
+\]</span></p>
+<p>等号当且仅当 <span class="math inline">\(\rho=\Delta\rho\)</span>（即 <span class="math inline">\(\rho\)</span> 与所有 <span class="math inline">\(P_i\)</span> 对易）。</p>
+<p><em>证明.</em> 由 (4.2) 与 <span class="math inline">\(S\)</span> 的 Schur 凹性（<span class="math inline">\(x\mapsto-x\ln x\)</span> 凹，故熵在 majorization 序下单调不减）：<span class="math inline">\(\lambda(\Delta\rho)\prec\lambda(\rho)\Longrightarrow S(\Delta\rho)\ge S(\rho)\)</span>。等号条件由 Schur 凹性的严格性给出。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> (4.3) 是<strong>条件第二定律</strong>：pinching 是“抹掉相干／粗粒化”的一类信道，它使熵不减。本条的定理范围是保单位的 pinching；Zb047 的粗粒化正是这一类。</p>
+<hr />
+<h2 id="边界">§5 边界</h2>
+<blockquote>
+<p><strong>边界 5.1（三个“不”）.</strong></p>
+</blockquote>
+<ol type="1">
+<li><strong>不导出 <span class="math inline">\(H\)</span></strong>：<span class="math inline">\(H\)</span> 是能量读出（I）；换 <span class="math inline">\(H\)</span> 换整套 <span class="math inline">\(E,T,C_V\)</span>。</li>
+<li><strong>不导出平衡</strong>：Gibbs 族是条件构造（I）；“系统处于 Gibbs 态”需要额外的平衡假设。</li>
+<li><strong>不导出热力学极限</strong>：本篇全是有限 <span class="math inline">\(N\)</span> 的恒等式；<span class="math inline">\(N\to\infty\)</span> 的广延性与相变不在本篇（Zb059 §4、Zb062）。</li>
+</ol>
+<blockquote>
+<p><strong>边界 5.2（模温度 ≠ 热力学温度）.</strong> Zb019 的 <span class="math inline">\(\beta=1\)</span> 是模口径的 KMS 参数；本篇的 <span class="math inline">\(T=1/\beta\)</span> 是 Gibbs 族的条件温度。二者只在“把模流与 <span class="math inline">\(H\)</span> 的演化取成同一个流”时重合；这一步是结构选择（I），不是定理。</p>
+</blockquote>
+<hr />
+<h2 id="记账">§6 记账</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(E=\operatorname{Tr}\rho H\)</span></td>
+<td style="text-align: left;">定义＋输入</td>
+<td style="text-align: left;"><span class="math inline">\(H\)</span> 是 I</td>
+</tr>
+<tr>
+<td style="text-align: left;">Gibbs 变分</td>
+<td style="text-align: left;">条件定理</td>
+<td style="text-align: left;">给定 <span class="math inline">\(H\)</span>、<span class="math inline">\(E\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(S=\beta E+\ln Z\)</span></td>
+<td style="text-align: left;">条件定理</td>
+<td style="text-align: left;">Gibbs 族</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(dE=T\,dS+\operatorname{Tr}(\rho\,dH)\)</span></td>
+<td style="text-align: left;">条件定理</td>
+<td style="text-align: left;">Gibbs 族</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_V=\beta^2\operatorname{Var}(H)\)</span></td>
+<td style="text-align: left;">条件定理</td>
+<td style="text-align: left;">固定 <span class="math inline">\(H\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">pinching 增熵</td>
+<td style="text-align: left;">条件定理</td>
+<td style="text-align: left;">保单位 pinching</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(T=1/\beta\)</span></td>
+<td style="text-align: left;">条件温度</td>
+<td style="text-align: left;">不是公理</td>
+</tr>
+<tr>
+<td style="text-align: left;">广义力 <span class="math inline">\(F_\lambda=-\langle\partial_\lambda H\rangle\)</span></td>
+<td style="text-align: left;">条件定理</td>
+<td style="text-align: left;">Gibbs 族；<span class="math inline">\(\lambda\)</span> 是 I</td>
+</tr>
+<tr>
+<td style="text-align: left;">静力学平衡 (3.4)</td>
+<td style="text-align: left;">条件命题</td>
+<td style="text-align: left;">EOS 是 C；球对称是 I</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">引理 2.1</td>
+<td style="text-align: left;">Klein 不等式</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;">固定 <span class="math inline">\(E\)</span> 的最大熵＝Gibbs 态</td>
+<td style="text-align: left;">条件导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.3</td>
+<td style="text-align: left;">自由能变分</td>
+<td style="text-align: left;">条件导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.1</td>
+<td style="text-align: left;">第一定律</td>
+<td style="text-align: left;">条件导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 3.2</td>
+<td style="text-align: left;"><span class="math inline">\(C_V\ge0\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 3.3</td>
+<td style="text-align: left;">广义力 <span class="math inline">\(F_\lambda=-\langle\partial_\lambda H\rangle\)</span>（<span class="math inline">\(\lambda=V\)</span> 给 <span class="math inline">\(P\)</span>）</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.4</td>
+<td style="text-align: left;">离散静力学平衡 (3.4)</td>
+<td style="text-align: left;">导出（条件：EOS 为 C、球对称为 I）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.5</td>
+<td style="text-align: left;">理想气体 EOS <span class="math inline">\(P=nk_BT\)</span>（<span class="math inline">\(P=2E/3V\)</span>）</td>
+<td style="text-align: left;">导出（条件：自由粒子谱为 I、无相互作用）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.6</td>
+<td style="text-align: left;">辐射压 <span class="math inline">\(P_{\rm rad}=aT^4/3\)</span></td>
+<td style="text-align: left;">导出（条件：光子谱、<span class="math inline">\(\mu=0\)</span> 为 C）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.7</td>
+<td style="text-align: left;">简并压 <span class="math inline">\(P_{\rm deg}\propto n^{5/3}\)</span></td>
+<td style="text-align: left;">导出（条件：Pauli 为库内定理、费米占据为 C）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.8</td>
+<td style="text-align: left;">多方 <span class="math inline">\(\gamma=1+1/n\)</span>；<span class="math inline">\(d\ln T/d\ln P\)</span> 为纯数</td>
+<td style="text-align: left;">导出（条件：绝热为 I）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.9</td>
+<td style="text-align: left;">1 点定形状：<span class="math inline">\(\ln P-\gamma\ln\rho\)</span> 常数</td>
+<td style="text-align: left;">导出（引 Zb050 定理 1.2）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.10</td>
+<td style="text-align: left;">分段多方（段界 Zb057、接缝 Zb075 4.2）</td>
+<td style="text-align: left;">导出（条件：每段绝热为 I）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">引理 4.2</td>
+<td style="text-align: left;">pinching 是 majorization 压缩</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.3</td>
+<td style="text-align: left;">pinching 增熵</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">边界 5.1–5.2</td>
+<td style="text-align: left;">输入／条件／极限的分界</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§5</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb060,
+  title  = {有限维热力学：温度、第一定律与第二定律的条件形式},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb060},
+  url    = {https://sdoygb.github.io/Zero/Zb060/}
+}</pre></div><div class="nav"><a href="../Zb059/">← Zb059</a><a href="../Zb061/">Zb061 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

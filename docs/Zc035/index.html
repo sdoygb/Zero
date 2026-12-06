@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc035 · 超导的 Zero 计算框架：从舞台谱到 $T_c$</title>
+<meta name="description" content="超导的 Zero 计算框架：从舞台谱到 $T_c$">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc035 · 超导的 Zero 计算框架：从舞台谱到 $T_c$</h1><hr />
+<h2 id="结论六条">§0 结论（六条）</h2>
+<ol type="1">
+<li><strong>谱是起点</strong>：舞台格点的色散 <span class="math inline">\(\varepsilon_k=t\lambda_k-2dt\)</span>、<span class="math inline">\(\lambda_k=4\sum_i\sin^2(k_i/2)\)</span>（Zb005 定理 1.2）；超导的一切谱量都从它来，不是自由电子气。</li>
+<li><strong>态密度是同一谱的密度</strong>：<span class="math inline">\(N(\varepsilon)\)</span> 由 <span class="math inline">\(\lambda_k\)</span> 的谱密度平移缩放得到；三维立方格在带心（<span class="math inline">\(\lambda=2d\)</span>）有 van Hove 对数奇点（Zb072 命题 11.2）。</li>
+<li><strong>能隙是闭式</strong>：<span class="math inline">\(1/\lambda=\int_0^{\omega_D}d\xi/\sqrt{\xi^2+\Delta^2}\)</span> ⟹ <span class="math inline">\(\Delta=\omega_D/\sinh(1/\lambda)\)</span>；弱耦合 <span class="math inline">\(\Delta\approx2\omega_D e^{-1/\lambda}\)</span>——<strong>所有阶的幂级数为零</strong>，配对是非微扰现象（Zb037 定理 2.2／推论 2.3）。</li>
+<li><strong><span class="math inline">\(T_c\)</span> 是可算量</strong>：<span class="math inline">\(1=V\int d\varepsilon\,N(\varepsilon)\tanh\bigl(\lvert\varepsilon-\varepsilon_F\rvert/2T_c\bigr)/\lvert\varepsilon-\varepsilon_F\rvert\)</span>（Zb072 式 (11.1)）；<span class="math inline">\(\omega_D\ll\)</span> 带宽时 <span class="math inline">\(T_c=\omega_D F(\lambda,\text{填充})\)</span>（命题 11.3），弱耦合极限回到 <span class="math inline">\(T_c=\frac{2e^\gamma}{\pi}\omega_D e^{-1/\lambda}\)</span>（命题 11.3′，前因子 <span class="math inline">\(1.1339\)</span> 是积分常数 <span class="math inline">\(e^C/2\)</span>，<span class="math inline">\(C=\ln(4e^\gamma/\pi)\)</span>）。</li>
+<li><strong>边界</strong>：有限谱上配对有阈值 <span class="math inline">\(V&gt;V_c=2/\sum_k1/\lvert\varepsilon_k\rvert\)</span>（Zb063 定理 2.2）——“任意弱吸引”只在连续极限成立；<span class="math inline">\(\lambda\)</span> 与 <span class="math inline">\(\omega_D\)</span> 是 C（声子机制），<span class="math inline">\(T_c\)</span> 的<strong>形状</strong>（填充依赖、van Hove 峰）由谱导出。</li>
+<li><strong>材料方向的四条</strong>（§5.3–§5.6）：强耦合要 Allen–Dynes 与 <span class="math inline">\(\mu^*\)</span>（<span class="math inline">\(\mu^*\)</span> 由几何复合，不是第四个独立数）；多带把 <span class="math inline">\(\lambda\)</span> 换成矩阵，判决量是<strong>净带间耦合</strong> <span class="math inline">\(\lambda_{12}-\mu^*_{12}\)</span>；<span class="math inline">\(\lambda\)</span> 的结构起源是 <span class="math inline">\(C(D/t)^2\)</span>（带宽/格距/质量约去）；二维的候选（预成对 BEC/BKT）是另一条路线，其温度由对质量与密度定。</li>
+</ol>
+<hr />
+<h2 id="舞台谱">§1 舞台谱</h2>
+<p>舞台是格点图（Zb005 §1 的色散）：</p>
+<p><span class="math display">\[
+\varepsilon_k=t\,\lambda_k-2dt,\qquad
+\lambda_k=4\sum_{i=1}^{d}\sin^2\frac{k_i}{2},
+\tag{1.1}
+\]</span></p>
+<p><span class="math inline">\(t\)</span> 是跳跃，<span class="math inline">\(d\)</span> 是维数。一维半满时 <span class="math inline">\(\varepsilon_k=-2t\cos k\)</span>；三维立方格的带心在 <span class="math inline">\(\lambda=2d\)</span>（<span class="math inline">\(k_i=\pi/2\)</span>）。</p>
+<p><strong>读法</strong>：超导的”电子气”在这里不是连续的自由电子，而是<strong>舞台上的一条谱</strong>。后面的态密度、能隙、<span class="math inline">\(T_c\)</span> 都从 <span class="math inline">\(\varepsilon_k\)</span> 来。</p>
+<hr />
+<h2 id="态密度同一谱的密度">§2 态密度：同一谱的密度</h2>
+<p><span class="math display">\[
+N(\varepsilon)=\frac1t\,\rho_\lambda\Bigl(\frac{\varepsilon+2dt}{t}\Bigr),
+\tag{2.1}
+\]</span></p>
+<p><span class="math inline">\(\rho_\lambda\)</span> 是 <span class="math inline">\(\lambda_k\)</span> 的谱密度（Zb072 命题 11.2）。三维立方格的 <span class="math inline">\(\rho_\lambda\)</span> 是三个一维谱密度的卷积；带心 <span class="math inline">\(\lambda=2d\)</span> 处一维谱的端点奇点给出<strong>对数发散</strong>。</p>
+<p><strong>核验</strong>（<span class="math inline">\(100^3\)</span> 网格、高斯平滑）：<span class="math inline">\(N(0)=0.164055\)</span>、带边 <span class="math inline">\(N(-5.996)=0.002243\)</span>，比值 <span class="math inline">\(73\)</span>——带心的态密度被 van Hove 奇点抬高。</p>
+<p><strong>读法</strong>：<span class="math inline">\(N(\varepsilon_F)\)</span> 决定配对强度 <span class="math inline">\(\lambda=2VN(\varepsilon_F)\)</span> 与 <span class="math inline">\(T_c\)</span> 的填充依赖。带心填充时 <span class="math inline">\(N\)</span> 最大，<span class="math inline">\(T_c\)</span> 最高——这是下一节数值表里”峰在半满”的来源。</p>
+<hr />
+<h2 id="能隙从-bcs-方程到闭式">§3 能隙：从 BCS 方程到闭式</h2>
+<h3 id="有限谱的能隙方程">§3.1 有限谱的能隙方程</h3>
+<p>平均场下，<span class="math inline">\(\Delta\)</span> 由</p>
+<p><span class="math display">\[
+1=V\sum_{k=1}^{K}\frac{1}{2\sqrt{\varepsilon_k^2+\Delta^2}}
+\tag{3.1}
+\]</span></p>
+<p>定（Zb063 式 (2.2)）。<strong>阈值（Zb063 定理 2.2）</strong>：令 <span class="math inline">\(V_c=2/\sum_k1/\lvert\varepsilon_k\rvert\)</span>，则 (3.1) 有正解 <span class="math inline">\(\Delta&gt;0\)</span> 当且仅当 <span class="math inline">\(V&gt;V_c\)</span>。</p>
+<p><em>证明思路</em>：<span class="math inline">\(F(\Delta)=V\sum_k1/(2\sqrt{\varepsilon_k^2+\Delta^2})\)</span> 在 <span class="math inline">\(\Delta\ge0\)</span> 上连续、严格递减，<span class="math inline">\(F(0)=V/V_c\)</span>、<span class="math inline">\(F(\infty)=0\)</span>；<span class="math inline">\(V\le V_c\)</span> 时 <span class="math inline">\(F(\Delta)\le F(0)\le1\)</span> 无正解；<span class="math inline">\(V&gt;V_c\)</span> 时介值定理给正解且唯一。</p>
+<p><strong>例</strong>（<span class="math inline">\(K=3\)</span>、<span class="math inline">\(\varepsilon=(1,2,3)\)</span>）：<span class="math inline">\(V_c=12/11=1.0909\)</span>；<span class="math inline">\(V=1.1\)</span> 给 <span class="math inline">\(\Delta=0.1629\)</span>、<span class="math inline">\(V=1.2\)</span> 给 <span class="math inline">\(\Delta=0.5927\)</span>。</p>
+<h3 id="连续极限的闭式">§3.2 连续极限的闭式</h3>
+<p>常数态密度、尖锐 cutoff、<span class="math inline">\(K\to\infty\)</span>（三条件是 C／I）下，(3.1) 化为</p>
+<p><span class="math display">\[
+\frac1\lambda=\int_0^{\omega_D}\frac{d\xi}{\sqrt{\xi^2+\Delta^2}} .
+\tag{3.2}
+\]</span></p>
+<p>令 <span class="math inline">\(\xi=\Delta\sinh u\)</span>：积分 <span class="math inline">\(=\operatorname{arsinh}(\omega_D/\Delta)\)</span>，故</p>
+<p><span class="math display">\[
+\Delta=\frac{\omega_D}{\sinh(1/\lambda)}
+\approx2\omega_D\,e^{-1/\lambda}\quad(\lambda\ll1).
+\tag{3.3}
+\]</span></p>
+<p><strong>读法</strong>：<span class="math inline">\(e^{-1/\lambda}\)</span> 的泰勒级数在 <span class="math inline">\(\lambda=0\)</span> 处全为零——<strong>没有哪一阶微扰给出能隙</strong>；配对是非微扰现象（Zb037 推论 2.3）。</p>
+<hr />
+<h2 id="t_c定义形状前因子">§4 <span class="math inline">\(T_c\)</span>：定义、形状、前因子</h2>
+<h3 id="定义">§4.1 定义</h3>
+<p><span class="math inline">\(T_c\)</span> 是 <span class="math inline">\(\Delta(T)\to0\)</span> 的温度（Zb063 命题 4.1）。连续极限下</p>
+<p><span class="math display">\[
+1=V\int d\varepsilon\,N(\varepsilon)\,
+\frac{\tanh\bigl(\lvert\varepsilon-\varepsilon_F\rvert/2T_c\bigr)}{\lvert\varepsilon-\varepsilon_F\rvert}
+\tag{4.1}
+\]</span></p>
+<p>（Zb072 定义 11.1）。</p>
+<h3 id="形状">§4.2 形状</h3>
+<p>当 <span class="math inline">\(\omega_D\ll\)</span> 带宽时，作代换 <span class="math inline">\(x=(\varepsilon-\varepsilon_F)/\omega_D\)</span>、<span class="math inline">\(\tau=T_c/\omega_D\)</span>，(4.1) 化为</p>
+<p><span class="math display">\[
+1=2VN(\varepsilon_F)\int_0^1 dx\,\tilde N(x)\frac{\tanh(x/2\tau)}{x},
+\tag{4.2}
+\]</span></p>
+<p><span class="math inline">\(\tilde N\)</span> 只依赖 <span class="math inline">\(\lambda_k\)</span> 的谱形状，故 <span class="math inline">\(\tau\)</span> 只依赖 <span class="math inline">\(\lambda=2VN(\varepsilon_F)\)</span> 与填充，<span class="math inline">\(T_c=\omega_D F(\lambda,\text{填充})\)</span>（Zb072 命题 11.3）。</p>
+<h3 id="前因子">§4.3 前因子</h3>
+<p>常数态密度、<span class="math inline">\(\omega_D\ll\)</span> 带宽时，(4.1) 的弱耦合解是</p>
+<p><span class="math display">\[
+T_c=\frac{2e^\gamma}{\pi}\,\omega_D\,e^{-1/\lambda},\qquad
+\frac{2e^\gamma}{\pi}=1.1338659\ldots
+\tag{4.3}
+\]</span></p>
+<p>（Zb072 命题 11.3′）。<span class="math inline">\(1.134\)</span> 不是外部数：它来自积分常数 <span class="math inline">\(C=\ln(4e^\gamma/\pi)=0.81878\)</span>，<span class="math inline">\(e^C/2=1.13387\)</span>。</p>
+<p><strong>核验</strong>（常数态密度、<span class="math inline">\(W=1\)</span>）：<span class="math inline">\(V=0.5\)</span>（<span class="math inline">\(\lambda=0.5\)</span>）时数值 <span class="math inline">\(T_c=0.153513\)</span>、BCS 式 <span class="math inline">\(0.153470\)</span>，比值 <span class="math inline">\(1.0003\)</span>；<span class="math inline">\(V=1.0\)</span> 给 <span class="math inline">\(1.068\)</span>、<span class="math inline">\(V=2.0\)</span> 给 <span class="math inline">\(1.414\)</span>——后者是弱耦合公式的域外偏离。</p>
+<hr />
+<h2 id="晶格上的-t_cvan-hove-峰">§5 晶格上的 <span class="math inline">\(T_c\)</span>：van Hove 峰</h2>
+<h3 id="填充依赖">§5.1 填充依赖</h3>
+<p>用舞台谱的 DOS 解 (4.1)（<span class="math inline">\(\omega_D=0.5\)</span>），<span class="math inline">\(T_c/t\)</span> 随填充变化（Zb072 的数值表）：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">填充</th>
+<th style="text-align: right;"><span class="math inline">\(0.2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0.4\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0.6\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0.8\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1.0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1.2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1.4\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1.6\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1.8\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(V=0.6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7\times10^{-6}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7.8\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.69\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.45\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.07\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.54\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.56\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7.6\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6\times10^{-6}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(V=0.8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.4\times10^{-5}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.81\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7.30\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6.87\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7.57\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7.05\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7.15\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.69\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.4\times10^{-5}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(V=1.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.4\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.96\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.744\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.703\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.726\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.713\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.741\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.71\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.0\times10^{-4}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>三处读数</strong>（Zb072 §11.4）：峰在半满（van Hove 抬高 <span class="math inline">\(N(\varepsilon_F)\)</span>）；两端趋零（<span class="math inline">\(N\to0\)</span>）；强耦合变平（<span class="math inline">\(T_c\)</span> 对填充不敏感）。</p>
+<h3 id="与门槛的同一性">§5.2 与门槛的同一性</h3>
+<p><span class="math inline">\(T_c\)</span> 不是另起的一个数：它就是零电阻门槛 <span class="math inline">\(2\Delta(T_*)=\omega_{\min}\)</span> 关闭的温度（Zb072 命题 11.4）——能隙降到与浴的最小可交换能量同量级时，保护失效。</p>
+<hr />
+<h3 id="强耦合与库仑赝势-mu">§5.3 强耦合与库仑赝势 <span class="math inline">\(\mu^*\)</span></h3>
+<p>弱耦合公式 (4.3) 在 <span class="math inline">\(\lambda&gt;1.5\)</span> 失效（Zb072 §11.12 的系统偏差）。材料方向的强耦合形式是 Allen–Dynes（Zb072 命题 11.5，式 (11.4)）：</p>
+<p><span class="math display">\[
+T_c=\frac{\omega_{\log}}{1.2}
+\exp\Bigl[-\frac{1.04(1+\lambda)}{\lambda-\mu^*(1+0.62\lambda)}\Bigr].
+\tag{5.1}
+\]</span></p>
+<p><span class="math inline">\(\mu^*\)</span> 不是第四个独立材料数——它由几何复合（Zb072 命题 11.8–11.13）：Thomas–Fermi 恒等式给 <span class="math inline">\(N(0)V_C(q\to0)=1\)</span>；<span class="math inline">\(\mu=N(0)\langle V_C\rangle_{\rm FS}\)</span> 只依赖无量纲组合</p>
+<p><span class="math display">\[
+\hat e^2=\frac{2(a/a_B)}{(ak_F)^2},\qquad
+L=(ak_F)\sqrt{\frac{M}{2m_e}},
+\tag{5.2}
+\]</span></p>
+<p><span class="math display">\[\mu^*=\frac{\mu}{1+\mu\ln L}.
+\tag{5.3}
+\]</span></p>
+<p><strong>数值</strong>：<span class="math inline">\(M=m_p\)</span>、<span class="math inline">\(a=3\)</span> Å 给 <span class="math inline">\(\mu^*=0.112\)</span>；<span class="math inline">\(M=50\)</span>–<span class="math inline">\(100\,m_p\)</span> 给 <span class="math inline">\(0.092\)</span>–<span class="math inline">\(0.089\)</span>。</p>
+<p><strong>读法</strong>：<span class="math inline">\(\mu^*\)</span> 的”几何来源”把输入从五个降到四个（<span class="math inline">\(\lambda,\omega_{\log},a,M\)</span>）；但 (5.1) 在 <span class="math inline">\(\lambda&gt;1.5\)</span> 仍是外推（强耦合端要 Eliashberg 修正——C）。</p>
+<p><strong>(5.1) 的来源（Eliashberg）</strong>：电声哈密顿量 <span class="math inline">\(H_{\rm ep}=\sum g_{\mathbf q}(a_{\mathbf q}+a_{-\mathbf q}^\dagger)c^\dagger c\)</span>；Migdal 定理（<span class="math inline">\(\omega_D/\varepsilon_F\ll1\)</span>）把顶点压到 <span class="math inline">\(O(\omega_D/\varepsilon_F)\)</span>，自能单圈闭合；线性化方程</p>
+<p><span class="math display">\[
+Z_n=1+\frac{\pi T}{\omega_n}\sum_m\lambda(m-n)\,{\rm sgn}\omega_m,\qquad
+\Delta_nZ_n=\pi T\sum_m\bigl[\lambda(m-n)-\mu^*\bigr]\frac{\Delta_m}{|\omega_m|},
+\tag{5.11}
+\]</span></p>
+<p><span class="math inline">\(\lambda(m-n)=\int 2\omega\alpha^2F(\omega)/[\omega^2+(\omega_m-\omega_n)^2]d\omega\)</span>。<strong>(5.1) 是 (5.11) 的拟合</strong>（三系数 <span class="math inline">\(1.04/0.62/1.2\)</span> 是拟合，不是推导）。</p>
+<p><strong>核验（Pb）</strong>：<span class="math inline">\(\lambda=1.55\)</span>、<span class="math inline">\(\omega_{\log}=56\)</span> K、<span class="math inline">\(\mu^*=0.1\)</span>——(5.1) 给 <span class="math inline">\(6.58\)</span> K（实测 <span class="math inline">\(7.2\)</span> K）；纯 BCS <span class="math inline">\(1.134\omega_{\log}e^{-1/\lambda}\)</span> 给 <span class="math inline">\(33.3\)</span> K——<span class="math inline">\(\mu^*\)</span> 与 <span class="math inline">\(Z\)</span> 的重正化都不可省。</p>
+<p><strong>边界</strong>：<span class="math inline">\(\alpha^2F\)</span> 是输入（C）；Migdal 失效于 <span class="math inline">\(\omega_D\sim\varepsilon_F\)</span>（轻元素/窄带）；Allen–Dynes 与 Eliashberg 的 <span class="math inline">\(\mu^*\)</span> 口径不同，不能直接互换——强耦合端的对表要先定截断。</p>
+<p><strong>Migdal 的失效区（<span class="math inline">\(\Gamma=\omega_D/\varepsilon_F\)</span>）</strong>：<span class="math inline">\(\Gamma\ll1\)</span> 才单圈；候选材料——金刚石 <span class="math inline">\(0.017\)</span>、H<span class="math inline">\(_3\)</span>S <span class="math inline">\(0.021\)</span>、MgB<span class="math inline">\(_2\)</span> <span class="math inline">\(0.053\)</span>（单圈够）；平带材料 <span class="math inline">\(0.20\)</span>、分子晶体 <span class="math inline">\(0.27\)</span>（顶点修正显著）。<strong>轻网络本身不失效</strong>（高 <span class="math inline">\(\omega\)</span> 伴随宽带）；失效区是<strong>窄带/平带</strong>。轻网络的真代价是 <span class="math inline">\(\lambda=C(D/t)^2\)</span> 与 <span class="math inline">\(N(0)=c_N/t\)</span> 的双重压制：高 <span class="math inline">\(\omega\)</span>（大 <span class="math inline">\(t\)</span>）同时压低 <span class="math inline">\(\lambda\)</span> 与 <span class="math inline">\(N(0)\)</span>——高 <span class="math inline">\(\omega\)</span> 与高 <span class="math inline">\(\lambda\)</span> 在同一个谱里竞争。</p>
+<h3 id="多带与界面判决量是净带间耦合">§5.4 多带与界面：判决量是净带间耦合</h3>
+<p>两个带（两种金属）的线性化能隙方程写成矩阵（模型，I）：</p>
+<p><span class="math display">\[
+\Delta_a=\sum_b(\lambda_{ab}-\mu^*_{ab})\,L_{ab}(T)\,\Delta_b .
+\tag{5.4}
+\]</span></p>
+<p><span class="math inline">\(N\)</span> 个简并带、带内 <span class="math inline">\(\lambda_0\)</span>、带间 <span class="math inline">\(\lambda_{12}\)</span> 时，最大本征值</p>
+<p><span class="math display">\[
+\lambda_{\max}=\lambda_0+(N-1)\lambda_{12}
+\tag{5.5}
+\]</span></p>
+<p>——带间耦合<strong>建设性相加</strong>；库仑端对应地给 <span class="math inline">\(\lambda_{\rm eff}=\lambda_0-\mu^*_0+(N-1)(\lambda_{12}-\mu^*_{12})\)</span>。<strong>判决量是 <span class="math inline">\(\lambda_{12}-\mu^*_{12}\)</span></strong>，不是 <span class="math inline">\(\lambda_{12}\)</span> 本身。带边错开 <span class="math inline">\(\delta\)</span> 时核变成 <span class="math inline">\(L_{12}(T,\delta)\)</span>，<span class="math inline">\(\delta\to0\)</span> 回到 (5.5)，<span class="math inline">\(\delta\)</span> 大回到单带。</p>
+<p><strong>边界</strong>：多带的矩阵形式是模型（I）；<span class="math inline">\(\lambda_{12},\mu^*_{12}\)</span> 是具名条件（C）——这是分层设计路线唯一的判决量。</p>
+<p><strong>净耦合的判据（对称两带）</strong>：<span class="math inline">\(\lambda_{\rm eff}=(\lambda_0-\mu^*_0)+(\lambda_1-\mu^*_1)\)</span>；反对称模为 <span class="math inline">\((\lambda_0-\mu^*_0)-(\lambda_1-\mu^*_1)\)</span>。界面共享声子给</p>
+<p><span class="math display">\[
+\lambda_{12}=N(0)\frac{g_1g_2}{M\omega_I^2},\qquad
+\mu^*_{12}=\frac{\mu_{12}}{1+\mu_{12}\ln L},
+\tag{5.12}
+\]</span></p>
+<p><span class="math inline">\(T_c\)</span> 的增强条件是 <span class="math inline">\(\lambda_{12}&gt;\mu^*_{12}\)</span>（净带间为正）；两者同量级时增强消失、只剩带内。<strong>杠杆</strong>：<span class="math inline">\(\lambda_{\rm eff}\)</span> 从 <span class="math inline">\(0.40\)</span> 到 <span class="math inline">\(0.55\)</span>，<span class="math inline">\(T_c\)</span>（AD，<span class="math inline">\(\omega_{\log}=1000\)</span> K）从 <span class="math inline">\(4.2\)</span> 到 <span class="math inline">\(17.3\)</span> K。</p>
+<h3 id="lambda-的结构起源cdt2">§5.5 <span class="math inline">\(\lambda\)</span> 的结构起源：<span class="math inline">\(C(D/t)^2\)</span></h3>
+<p><span class="math inline">\(\lambda\)</span> 不是自由参数。取 <span class="math inline">\(N(0)=c_N/t\)</span>（每带）、<span class="math inline">\(D=\alpha t\)</span>（形变势）、<span class="math inline">\(k_F=\kappa/a\)</span>、<span class="math inline">\(M\omega^2=K=t/a^2\)</span>，代入电声 <span class="math inline">\(\lambda=N(0)\langle I^2\rangle/(M\langle\omega^2\rangle)\)</span>：</p>
+<p><span class="math display">\[
+\lambda=c_N\kappa^2\alpha^2=C\Bigl(\frac{D}{t}\Bigr)^2,
+\tag{5.6}
+\]</span></p>
+<p><span class="math inline">\(t,a,M\)</span> <strong>全部约去</strong>——<span class="math inline">\(\lambda\)</span> 只依赖无量纲比 <span class="math inline">\(D/t\)</span> 与填充。<strong>自然大小</strong>：<span class="math inline">\(D\sim t\)</span> 给 <span class="math inline">\(\lambda\sim C\)</span>，<span class="math inline">\(C\sim1\)</span>–<span class="math inline">\(10\)</span>；故”<span class="math inline">\(\lambda\sim O(1)\)</span>“是结构使然，常温窗口要的 <span class="math inline">\(\lambda\sim2\)</span>–<span class="math inline">\(5\)</span> 是分布尾端（材料数据的 <span class="math inline">\(\lambda\)</span> 中位 <span class="math inline">\(0.465\)</span>、<span class="math inline">\(&gt;2\)</span> 占 <span class="math inline">\(12.4\%\)</span>——数据在 Zb072 的材料表外，是 C）。</p>
+<p><strong>读法</strong>：找常温材料等价于找 <strong><span class="math inline">\(D/t\gtrsim1\)</span> 的舞台</strong>——形变势与带宽同量级、且谱在带边（van Hove 抬高 <span class="math inline">\(N(0)\)</span>）。这是比”找强耦合”更具体的判据。</p>
+<h3 id="二维预成对-bec-与-bkt">§5.6 二维：预成对 BEC 与 BKT</h3>
+<p>另一条路线不走 BCS 的弱耦合：强 Fröhlich 耦合（<span class="math inline">\(\alpha\sim3\)</span>–<span class="math inline">\(5\)</span>）下两个电子预成对（双极化子），对气的 BEC 温度</p>
+<p><span class="math display">\[
+k_BT_{\rm BEC}=3.31\,\frac{\hbar^2n^{2/3}}{m^{**}},
+\tag{5.7}
+\]</span></p>
+<p><span class="math inline">\(n\sim10^{21}\,{\rm cm}^{-3}\)</span>、<span class="math inline">\(m^{**}\sim2m_e\)</span> 给 <span class="math inline">\(\sim650\)</span> K（量级）。二维层状体系里对应的是 BKT：<span class="math inline">\(T_{\rm BKT}=\frac{\pi}{2}\rho_s\)</span>（相位刚度 <span class="math inline">\(\rho_s\)</span>）。</p>
+<p><strong>边界</strong>：双极化子的稳定性要 Fröhlich 吸引压过库仑排斥（介电屏蔽足够强）；(5.7) 是对质量与密度的函数，<span class="math inline">\(m^{**}\)</span> 是 C；BKT 是二维的对应物（I）。这条路线与 BCS 路线<strong>不互相加强</strong>：一条要弱耦合的谱边，一条要强耦合的局域对。</p>
+<p><strong>完整色散（§5.7 的晶格和）</strong>：两支都进 <span class="math inline">\(\omega_{\log}\)</span>——声学支（<span class="math inline">\(\omega\to0\)</span> 当 <span class="math inline">\(\mathbf q\to0\)</span>）拉低 <span class="math inline">\(\omega_{\log}\)</span>，这是”轻元素高 <span class="math inline">\(\omega\)</span>“的另一半代价。1D 双原子链核验（<span class="math inline">\(m_1=1,m_2=2,k=1\)</span>）：声学 <span class="math inline">\(0\)</span>–<span class="math inline">\(1.0\)</span>、光学 <span class="math inline">\(1.414\)</span>–<span class="math inline">\(1.732\)</span>、带隙 <span class="math inline">\(1.732\)</span>、<span class="math inline">\(\omega_{\log}=0.844\)</span>。</p>
+<p><strong>BKT 的相位刚度</strong>：<span class="math inline">\(k_BT_{\rm BKT}=\frac{\pi}{2}\rho_s\)</span>——二维候选的 <span class="math inline">\(T_c\)</span> 是超流密度 <span class="math inline">\(\rho_s\)</span> 的<strong>线性</strong>函数（不是 <span class="math inline">\(\Delta\)</span> 的指数函数）；<span class="math inline">\(\rho_s\)</span> 由层间耦合与膜厚定（C）；BKT 假设膜厚 <span class="math inline">\(\ll\)</span> 穿透深度，三维/层状要 crossover。</p>
+<p><strong>双极化子的质量灵敏度</strong>：<span class="math inline">\(m^{**}=2/3/4.5/6\,m_e\)</span> 在 <span class="math inline">\(n=10^{21}\ \mathrm{cm^{-3}}\)</span> 下给 <span class="math inline">\(1463/976/650/488\)</span> K——质量从 <span class="math inline">\(2\)</span> 到 <span class="math inline">\(6\,m_e\)</span> 掉 <span class="math inline">\(3\)</span> 倍，轻双极化子（<span class="math inline">\(2\)</span>–<span class="math inline">\(3\,m_e\)</span>）才在千 K 量级。<strong>稳定性</strong>：Fröhlich 吸引压过库仑（<span class="math inline">\(\varepsilon_\infty/\varepsilon_0\)</span> 大、<span class="math inline">\(\alpha\gtrsim3\)</span>–<span class="math inline">\(5\)</span>）；两支不稳定必须写明——无序局域化与高浓度相分离。</p>
+<h3 id="从结构到-lambda声子谱与电声矩阵元材料学的桥">§5.7 从结构到 <span class="math inline">\(\lambda\)</span>：声子谱与电声矩阵元（材料学的桥）</h3>
+<p>前六节把 <span class="math inline">\(T_c\)</span> 写成 <span class="math inline">\((\lambda,\omega_{\log})\)</span> 的函数；这两个量<strong>从材料结构来</strong>。桥分三件：</p>
+<p><strong>(a) 声子谱</strong>：图的动力学矩阵</p>
+<p><span class="math display">\[
+D_{ij}(\mathbf q)=\frac{1}{\sqrt{m_i m_j}}\sum_{\rm cell}\Phi_{ij}e^{i\mathbf q\cdot\mathbf R},
+\tag{5.8}
+\]</span></p>
+<p>力常数 <span class="math inline">\(\Phi_{ij}\)</span> 是键能对键长的二阶导。对角化给声学支与光学支；<span class="math inline">\(\omega_{\log}=\exp\langle\ln\omega\rangle\)</span> 由谱形定。<strong>化学接口</strong>：键强（Zc034 的边权）→ <span class="math inline">\(\Phi\)</span>；sp<span class="math inline">\(^3\)</span> 碳／C–N 的高 <span class="math inline">\(\omega\)</span> 来自高回复力。</p>
+<p><strong>(b) 电子结构（多带/轨道）</strong>：每个顶点带一组轨道 <span class="math inline">\(\alpha\)</span>，</p>
+<p><span class="math display">\[
+H_{\alpha\beta}(\mathbf k)=\varepsilon_\alpha\delta_{\alpha\beta}
++\sum_{\boldsymbol\delta}t_{\alpha\beta}e^{i\mathbf k\cdot\boldsymbol\delta},
+\tag{5.10}
+\]</span></p>
+<p>对角化给各带；填充给 <span class="math inline">\(k_F\)</span> 与费米面；<span class="math inline">\(N(0)\)</span> 按轨道权重分解（partial DOS）。单带 <span class="math inline">\(E=\varepsilon-t\mu(\mathbf k)\)</span>（Zc034 的 (2.2)）是 <span class="math inline">\(1\times1\)</span> 特例。<strong>轨道取舍</strong>：轻网络的 sp 带边（高 <span class="math inline">\(\omega\)</span>、低 DOS）、过渡金属的 d 带心（高 DOS、低 <span class="math inline">\(\omega\)</span>）、界面把两者分区靠 <span class="math inline">\(\lambda_{12}\)</span>（§5.4）。</p>
+<p><strong>(c) 电声矩阵元（形变势的结构）</strong>：</p>
+<p><span class="math display">\[
+g_{ij}(\mathbf q)=\langle i|\,\partial V/\partial Q_{\mathbf q}\,|j\rangle,\qquad
+D=\frac{\partial E}{\partial(\delta R/R_0)}\sim\beta R_0t,\qquad
+\lambda=N(0)\frac{\langle g^2\rangle}{M\langle\omega^2\rangle}
+=C\Bigl(\frac{D}{t}\Bigr)^2
+\tag{5.9}
+\]</span></p>
+<p><span class="math inline">\(\beta=-\partial\ln t/\partial R\)</span> 是跳跃的衰减率；<span class="math inline">\(g=D/\sqrt{2M\omega}\)</span>。<strong>同一根键的两个面</strong>：力常数 <span class="math inline">\(\Phi=E_b&#39;&#39;(R_0)\)</span>（声子）与衰减率 <span class="math inline">\(\beta\)</span>（形变势）粗关系 <span class="math inline">\(\Phi\sim\beta^2D_b\)</span>——强键同时给高 <span class="math inline">\(\omega\)</span> 与大 <span class="math inline">\(D\)</span>。量级：<span class="math inline">\(D\approx5.8\)</span> eV（C–C）、<span class="math inline">\(\approx5\)</span> eV（d 带）。</p>
+<p><strong>材料类的取舍</strong>（用 (5.8)–(5.9) 读）：</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;"><span class="math inline">\(\omega\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(N(0)\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(\lambda\)</span> 的瓶颈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">轻网络（金刚石、碳氮化物）</td>
+<td style="text-align: left;">高</td>
+<td style="text-align: left;">低</td>
+<td style="text-align: left;">高 <span class="math inline">\(\omega\)</span> 但 <span class="math inline">\(N(0)\)</span> 小</td>
+</tr>
+<tr>
+<td style="text-align: left;">重金属（W、Mo）</td>
+<td style="text-align: left;">低</td>
+<td style="text-align: left;">高</td>
+<td style="text-align: left;">高 <span class="math inline">\(N(0)\)</span> 但软（<span class="math inline">\(\lambda\)</span> 上界低）</td>
+</tr>
+<tr>
+<td style="text-align: left;">界面（轻网络＋重金属）</td>
+<td style="text-align: left;">局域模 <span class="math inline">\(K_I&gt;2K\)</span></td>
+<td style="text-align: left;">共享</td>
+<td style="text-align: left;">高 <span class="math inline">\(\omega\)</span> 与高 <span class="math inline">\(N(0)\)</span> 分区，靠 <span class="math inline">\(\lambda_{12}\)</span> 相加</td>
+</tr>
+</tbody>
+</table>
+<p><strong>边界</strong>：<span class="math inline">\(\Phi_{ij}\)</span>、<span class="math inline">\(g_{ij}\)</span>、<span class="math inline">\(D\)</span> 的具体值是 C（键能数据/第一性）；本库推的是<strong>结构–耦合的标度与形式</strong>（(5.8)–(5.9)），不是具体材料的数值。<span class="math inline">\(\lambda_{12}-\mu^*_{12}\)</span> 仍是判决量（§5.4）。</p>
+<p><strong>界面电荷转移</strong>：两位点混合（<span class="math inline">\(\varepsilon_A\)</span>、<span class="math inline">\(\varepsilon_B\)</span>、<span class="math inline">\(t\)</span>）给 <span class="math inline">\(\delta n\approx2(t/\Delta)^2\)</span>（<span class="math inline">\(\Delta=|\varepsilon_A-\varepsilon_B|\)</span>），电子向更深的带转移；<span class="math inline">\(D\)</span> 的符号由填充定（成键支与体材料同号、反键/带顶反号）。<strong>化学判据</strong>：<span class="math inline">\(\varepsilon\)</span> 差（电负性/功函数的代理）定方向，<span class="math inline">\(t\)</span>（<span class="math inline">\(s\)</span>–<span class="math inline">\(d\)</span> 杂化）定放大；<span class="math inline">\(\lambda=C(D/t)^2\)</span> 随有效 <span class="math inline">\(D\)</span> 改。模型核验：<span class="math inline">\(\Delta=3\)</span>、<span class="math inline">\(t=1\)</span> 给 <span class="math inline">\(\delta n=0.168\)</span>；<span class="math inline">\(t=2\)</span> 给 <span class="math inline">\(0.400\)</span>。</p>
+<h2 id="有限图阈值与-d-wave">§6 有限图阈值与 d-wave</h2>
+<p><strong>有限图</strong>：连续极限的三条件（常数 DOS、尖锐 cutoff、<span class="math inline">\(K\to\infty\)</span>）都是 C／I；有限谱没有连续费米面，“任意弱吸引”不成立，只有 <span class="math inline">\(V&gt;V_c\)</span>（§3.1）。</p>
+<p><strong>d-wave</strong>：把 Zb063 的阈值公式接到方格环面的 d-wave 通道：</p>
+<p><span class="math display">\[
+\lambda_d(\mu)=\frac1{N_k}\sum_k\frac{g_k^2}{2\lvert\varepsilon_k-\mu\rvert},\qquad
+g_k=\cos k_x-\cos k_y,\qquad V_c=\frac1{\lambda_d}.
+\tag{6.1}
+\]</span></p>
+<p><span class="math inline">\(4\times4\)</span> 与 <span class="math inline">\(6\times6\)</span> 环面的 <span class="math inline">\(\lambda_d\)</span> 与 OSC 数据集的 <span class="math inline">\(4\times4\)</span> 精确对角化 d-wave 关联的秩相关为 <span class="math inline">\(-0.80\)</span>（Zb073 (0.2)）——<strong>形状对上</strong>，强度仍是输入。</p>
+<hr />
+<h2 id="热力学位置zb059">§6.5 热力学位置（Zb059）</h2>
+<p><span class="math inline">\(T_c\)</span> 是<strong>条件层</strong>的量：给定 <span class="math inline">\(H\)</span> 与状态族，有限维定理给出 <span class="math inline">\(\Delta(T)\)</span> 与 <span class="math inline">\(T_c\)</span>（Zb059 条件层）。<strong>构造层</strong>（真正的相变、热力学极限）在库内不成立——账本熵只按 <span class="math inline">\(O(\ln L)\)</span> 增长、有限维配分函数是有限个指数之和（Zb059 §4）。故 <span class="math inline">\(T_c\)</span> 的方程是<strong>条件构造（I）</strong>，不是相变定理；它与”热力学极限下的相变”是两层对象。</p>
+<h2 id="记账">§7 记账</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">舞台谱 <span class="math inline">\(\varepsilon_k\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb005 定理 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">DOS 与 van Hove</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb072 命题 11.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">能隙闭式 <span class="math inline">\(\omega_D/\sinh(1/\lambda)\)</span></td>
+<td style="text-align: left;">导出（给定 <span class="math inline">\(\lambda,\omega_D\)</span>）</td>
+<td style="text-align: left;">Zb037 定理 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(T_c\)</span> 方程与形状</td>
+<td style="text-align: left;">导出（给定 <span class="math inline">\(V\)</span>）</td>
+<td style="text-align: left;">Zb072 §11</td>
+</tr>
+<tr>
+<td style="text-align: left;">前因子 <span class="math inline">\(1.1339\)</span></td>
+<td style="text-align: left;">导出（积分常数）</td>
+<td style="text-align: left;">Zb072 命题 11.3′</td>
+</tr>
+<tr>
+<td style="text-align: left;">有限图阈值 <span class="math inline">\(V_c\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb063 定理 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">d-wave <span class="math inline">\(V_c=1/\lambda_d\)</span></td>
+<td style="text-align: left;">导出（形状）；强度 C</td>
+<td style="text-align: left;">Zb073</td>
+</tr>
+<tr>
+<td style="text-align: left;">Allen–Dynes 强耦合 (5.1)</td>
+<td style="text-align: left;">导出（给定 <span class="math inline">\(\lambda,\omega_{\log},\mu^*\)</span>）</td>
+<td style="text-align: left;">Zb072 命题 11.5</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mu^*\)</span> 的几何复合 (5.2)–(5.3)</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb072 命题 11.8–11.13</td>
+</tr>
+<tr>
+<td style="text-align: left;">多带 <span class="math inline">\(\lambda\)</span> 矩阵与净耦合 (5.4)–(5.5)</td>
+<td style="text-align: left;">模型（I）；<span class="math inline">\(\lambda_{12},\mu^*_{12}\)</span>＝C</td>
+<td style="text-align: left;">§5.4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\lambda=C(D/t)^2\)</span> (5.6)</td>
+<td style="text-align: left;">导出（标度）</td>
+<td style="text-align: left;">§5.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">二维 BEC/BKT (5.7)</td>
+<td style="text-align: left;">量级（<span class="math inline">\(m^{**}\)</span>＝C）</td>
+<td style="text-align: left;">§5.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">声子谱 <span class="math inline">\(D_{ij}(\mathbf q)\)</span> (5.8)</td>
+<td style="text-align: left;">形式（<span class="math inline">\(\Phi\)</span>＝C）</td>
+<td style="text-align: left;">§5.7</td>
+</tr>
+<tr>
+<td style="text-align: left;">电声矩阵元与 <span class="math inline">\(\lambda\)</span> (5.9)</td>
+<td style="text-align: left;">标度（<span class="math inline">\(g\)</span>＝C）</td>
+<td style="text-align: left;">§5.7</td>
+</tr>
+<tr>
+<td style="text-align: left;">配对强度 <span class="math inline">\(\lambda\)</span>、<span class="math inline">\(\omega_D\)</span></td>
+<td style="text-align: left;"><strong>C（声子机制）</strong></td>
+<td style="text-align: left;">表外</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="复跑">§8 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero261114</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 舞台谱与 DOS（一维/三维立方格）</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-</span> <span class="op">&lt;&lt;&#39;PY&#39;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="st">import numpy as np</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="st"># 3D 立方格 k 网格的 DOS（高斯平滑）</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="st">n=60; ks=np.linspace(-np.pi,np.pi,n); K=np.stack(np.meshgrid(ks,ks,ks,indexing=&#39;ij&#39;),-1).reshape(-1,3)</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="st">lam=4*(np.sin(K[...,0]/2)**2+np.sin(K[...,1]/2)**2+np.sin(K[...,2]/2)**2)</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="st">print(&quot;lambda range&quot;,lam.min(),lam.max())</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="op">PY</span></span></code></pre></div>
+<p><strong>核对数</strong>：<span class="math inline">\(N(0)=0.164055\)</span>、带边 <span class="math inline">\(N(-5.996)=0.002243\)</span>（Zb072）；<span class="math inline">\(T_c\)</span> 弱耦合比值 <span class="math inline">\(1.0003\)</span>；<span class="math inline">\(V_c=12/11\)</span>（<span class="math inline">\(K=3\)</span>）；<span class="math inline">\(1.1339=2e^\gamma/\pi\)</span>。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc035,
+  title  = {超导的 Zero 计算框架：从舞台谱到 $T_c$},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc035},
+  url    = {https://sdoygb.github.io/Zero/Zc035/}
+}</pre></div><div class="nav"><a href="../Zc034/">← Zc034</a><a href="../Zc036/">Zc036 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

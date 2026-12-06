@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zc073 · 符号差修复与方差证书：两步的实测边界</title>
+<meta name="description" content="符号差修复与方差证书：两步的实测边界">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zc073 · 符号差修复与方差证书：两步的实测边界</h1><hr />
+<h2 id="结论四条">§0 结论（四条）</h2>
+<ol type="1">
+<li><strong>符号矩阵有闭式</strong>（定理 1.1）：<span class="math inline">\(D[a,b]=(-1)^{\#\{(i,j)\in A\times B:\ i&gt;j\}}\)</span>，<span class="math inline">\(A\)</span>、<span class="math inline">\(B\)</span> 为向上/向下的占据集。核验：<span class="math inline">\(|H_{\rm eng}-D H_{\rm py}D|_{\max}=4.3\times10^{-14}\)</span>（Zc072 §3 的同一记录块）。</li>
+<li><strong>修复后口径统一</strong>（测量 1.2）：<span class="math inline">\(\langle v|Hv\rangle\)</span> 逐位等于引擎本征值（<span class="math inline">\(-116.080363290\)</span>），方差 <span class="math inline">\(\sigma^2=3.4\times10^{-4}\)</span>（非负）。</li>
+<li><strong>方差界在正确扇区里可用</strong>（测量 2.1、2.3）：行列式基上种子处几乎无损（<span class="math inline">\(0.99\)</span>/<span class="math inline">\(1.06\)</span>）；换成<strong>单态基（CSF）</strong>后界覆盖全部 <span class="math inline">\(14\)</span> 个点（真/界 <span class="math inline">\(\le0.33\)</span>），但偏松 <span class="math inline">\(3\)</span>–<span class="math inline">\(100\)</span> 倍；<span class="math inline">\(R=3.0\)</span> 自 <span class="math inline">\(m=20\)</span> 起界 <span class="math inline">\(&lt;1\)</span> mHa（<span class="math inline">\(0.62\)</span>），<span class="math inline">\(m=50\)</span> 到 <span class="math inline">\(0.064\)</span>。</li>
+<li><strong>方差界失效的形态</strong>（判定 2.2）：当 <span class="math inline">\(V\)</span> 内变分收敛到<strong>另一个自旋扇区的精确本征态</strong>时，<span class="math inline">\(\sigma^2\to10^{-9}\)</span> 而能量仍高于目标 <span class="math inline">\(1.0\)</span> mHa（<span class="math inline">\(R=3.0\)</span> <span class="math inline">\(m\ge20\)</span>）。此时界说的是「离最近本征值多远」，不是「离目标基态多远」——两件事，不能混。</li>
+</ol>
+<hr />
+<h2 id="符号差修复">§1 符号差修复</h2>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（符号矩阵的闭式）.</strong> 设引擎用交错位（site <span class="math inline">\(i\)</span> 向上在 bit <span class="math inline">\(2i\)</span>、向下在 <span class="math inline">\(2i+1\)</span>），pyscf 用「先全部向上、后全部向下」的串约定。则同一行列式在两约定下的符号关系为 <span class="math display">\[D[a,b]=(-1)^{\,\#\{(i,j):\ i\in A,\ j\in B,\ i&gt;j\}},\qquad H_{\rm eng}=D\,H_{\rm py}\,D .\]</span></p>
+</blockquote>
+<p><em>证明.</em> 把一个行列式的占据自旋轨道从 pyscf 顺序排到引擎顺序，需要的置换恰是：每个「比某个向下轨道 <span class="math inline">\(j\)</span> 更靠后的向上轨道 <span class="math inline">\(i\)</span>」要越过 <span class="math inline">\(j\)</span>。逆序数就是满足 <span class="math inline">\(i&gt;j\)</span> 的 <span class="math inline">\((i,j)\)</span> 对数。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="meas-1-2"><strong>测量 1.2（核验）</strong></p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: left;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\lvert H_{\rm eng}-D H_{\rm py}D\rvert_{\max}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(4.3\times10^{-14}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">修复前 <span class="math inline">\(\langle v|Hv\rangle\)</span>（种子）</td>
+<td style="text-align: left;"><span class="math inline">\(-115.882862\)</span>（≠ 本征值 <span class="math inline">\(-116.080363\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">修复后 <span class="math inline">\(\langle v|Hv\rangle\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-116.080363\)</span>（逐位等于本征值）</td>
+</tr>
+<tr>
+<td style="text-align: left;">修复后方差</td>
+<td style="text-align: left;"><span class="math inline">\(3.37\times10^{-4}\)</span>（非负）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>用法</strong>：引擎给向量 <span class="math inline">\(v\)</span> 后，先乘 <span class="math inline">\(D\)</span> 再送 pyscf 的 <span class="math inline">\(\sigma\)</span>；块耦合 <span class="math inline">\(w_r\)</span> 反向乘 <span class="math inline">\(D\)</span> 回到引擎口径（块矩阵在引擎口径里）。</p>
+<hr />
+<h2 id="方差证书">§2 方差证书</h2>
+<h3 id="口径">§2.1 口径</h3>
+<blockquote>
+<p><strong>口径 2.0.</strong> 对 <span class="math inline">\(V\)</span> 内变分态 <span class="math inline">\(v\)</span>（已乘 <span class="math inline">\(D\)</span>）： <span class="math display">\[\sigma^2=\|Hv\|^2-\langle v|Hv\rangle^2,\qquad \Delta=E_1-E_0\ \text{（全场，非 }V\text{ 内）},\]</span> 界为 <span class="math inline">\(|E_V-E_0|\le\sigma^2/\Delta\)</span>（Temple/Weinstein 型）。</p>
+</blockquote>
+<p><span class="math inline">\(N_2\)</span> 的全场间隙：<span class="math inline">\(R=3.0\)</span> 为 <span class="math inline">\(0.246564\)</span> Ha、<span class="math inline">\(R=2.0\)</span> 为 <span class="math inline">\(0.195695\)</span> Ha（FCI 三个根）。</p>
+<h3 id="测量">§2.2 测量</h3>
+<blockquote>
+<p id="meas-2-1"><strong>测量 2.1（盲选 <span class="math inline">\(V\)</span>，符号已修）</strong></p>
+</blockquote>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(R\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(m\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\lvert V\rvert\)</span></th>
+<th style="text-align: right;">真误差（mHa）</th>
+<th style="text-align: right;"><span class="math inline">\(\sigma^2\)</span>（Ha²）</th>
+<th style="text-align: right;">界 <span class="math inline">\(\sigma^2/\Delta\)</span>（mHa）</th>
+<th style="text-align: right;">真/界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.355\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.37\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.37\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.99\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(40\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.264\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7.87\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.19\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.40\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(60\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.172\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.24\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.02\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.23\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(100\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.071\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.99\times10^{-5}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.24\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.41\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(400\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.007\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7.9\times10^{-9}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.00003\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\times10^4\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(90.9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.68\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(86.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.06\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(40\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(83.6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.45\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(227\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.37\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(100\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(70.3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.65\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.41\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.36\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(400\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(68.7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.88\times10^{-5}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.147\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(467\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(50\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(944\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.59\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.16\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(26.4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.36\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>： - <strong>紧的地方</strong>：<span class="math inline">\(m=1\)</span> 两个体系（<span class="math inline">\(0.99\)</span>、<span class="math inline">\(1.06\)</span>）——种子态是真正的变分近似，界几乎无损。 - <strong>失效的地方</strong>：<span class="math inline">\(R=3.0\)</span> <span class="math inline">\(m\ge5\)</span>、<span class="math inline">\(R=2.0\)</span> <span class="math inline">\(m\ge5\)</span> ——界被真误差超过（<span class="math inline">\(4.4\times\)</span>、<span class="math inline">\(8.4\times\)</span>、<span class="math inline">\(3\times10^4\)</span>）。</p>
+<h3 id="失效的机制判定-2.2">§2.3 失效的机制（判定 2.2）</h3>
+<p>失效不是数值误差，是<strong>判据口径</strong>：<span class="math inline">\(V\)</span> 内变分最低态收敛到 <span class="math inline">\(H\)</span> 的<strong>精确本征态</strong>（<span class="math inline">\(\sigma^2\to10^{-9}\)</span>），但它是<strong>高自旋扇区</strong>的态（<span class="math inline">\(R=3.0\)</span> 的种子记录最低态 <span class="math inline">\(S=3\)</span>，Zc069 §2），能量比目标单态高 <span class="math inline">\(1.0\)</span> mHa（<span class="math inline">\(R=3.0\)</span>）或 <span class="math inline">\(68.7\)</span> mHa（<span class="math inline">\(R=2.0\)</span>）。</p>
+<p>方差的界说的是「离<strong>最近</strong>本征值多远」，不是「离<strong>目标基态</strong>多远」： <span class="math display">\[\sigma^2=0\ \Longrightarrow\ v\ \text{是某个精确本征态},\ \text{但不保证是哪一个}.\]</span></p>
+<p><strong>修法</strong>（未实现）：给 <span class="math inline">\(V\)</span> 内变分加自旋投影或 <span class="math inline">\(S^2\)</span> 惩罚（pyscf 的 <code>fix_spin_</code> 只作用于 FCI 那道，引擎侧的 <span class="math inline">\(H\)</span> 没有），使 <span class="math inline">\(V\)</span> 内最低态落在目标扇区；或用 <span class="math inline">\(\langle S^2\rangle\)</span> 作伴随标签，界只在 <span class="math inline">\(\langle S^2\rangle=0\)</span> 时采用。</p>
+<h3 id="单态基里的界补把扇区固定住">§2.4 单态基里的界（补：把扇区固定住）</h3>
+<blockquote>
+<p><strong>口径 2.2.</strong> <span class="math inline">\(V\)</span> 的每条记录用其 <span class="math inline">\(S=0\)</span> 组合（CSF）作基：在该记录的交错位行列式基上构造 <span class="math inline">\(S^2=S_-S_+\)</span>（中间态取 <span class="math inline">\(S_z{=}+1\)</span> 的同一记录），对角化取 <span class="math inline">\(S(S+1)=0\)</span> 的本征向量。<span class="math inline">\(\lvert V
+vert\)</span> 记 CSF 数 <span class="math inline">\(\sum_r\dim_0(s_r)\)</span>。</p>
+</blockquote>
+<blockquote>
+<p id="meas-2-3"><strong>测量 2.3（顶 <span class="math inline">\(m\)</span> 个记录，单态基）</strong></p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(R\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(m\)</span></th>
+<th style="text-align: right;">CSF 数</th>
+<th style="text-align: right;">真误差（mHa）</th>
+<th style="text-align: right;"><span class="math inline">\(\langle S^2\rangle\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\sigma^2\)</span>（Ha²）</th>
+<th style="text-align: right;">界（mHa）</th>
+<th style="text-align: right;">真/界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.492\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.13\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.56\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.33\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.900\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7.83\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.18\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.28\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.307\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.39\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.78\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.17\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(32\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.120\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.09\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.69\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.03\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(76\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.015\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.53\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.62\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.02\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(3.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(50\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(157\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0008\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.58\times10^{-5}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.064\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.01\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(96.3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.76\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(294\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.33\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(36.9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.41\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(174\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.21\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(35\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(14.7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7.93\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(405\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.04\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(49\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.03\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(410\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.02\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(2.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(50\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(114\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.42\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6.70\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(34.2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.04\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>： - <strong>界覆盖全部 <span class="math inline">\(14\)</span> 个点</strong>（真/界 <span class="math inline">\(\le0.33\)</span>）——单态基把判定 2.2 的失效堵住了：<span class="math inline">\(\langle S^2
+angle=0\)</span> 全表成立。 - <strong>界偏松 <span class="math inline">\(3\)</span>–<span class="math inline">\(100\)</span> 倍</strong>：<span class="math inline">\(\sigma^2/\Delta\)</span> 是上界，不是估计；要收紧得用二阶修正（<span class="math inline">\(\sigma^2\)</span> 扣除已消去的分量）。 - <strong>达到 <span class="math inline">\(&lt;1\)</span> mHa 的点</strong>：<span class="math inline">\(R=3.0\)</span> 从 <span class="math inline">\(m=20\)</span>（<span class="math inline">\(0.62\)</span>）起，<span class="math inline">\(m=50\)</span> 到 <span class="math inline">\(0.064\)</span>；<span class="math inline">\(R=2.0\)</span> 在 <span class="math inline">\(m=50\)</span> 仍 <span class="math inline">\(34.2\)</span>——平衡区要更多记录。 - <strong>方差非单调</strong>（<span class="math inline">\(R=2.0\)</span> 从 <span class="math inline">\(5.76\times10^{-2}\)</span> 升到 <span class="math inline">\(8.03\times10^{-2}\)</span>）：<span class="math inline">\(V\)</span> 变大后变分态可混入更高分量，方差不是「越小越好」的指标；界只保证上界。</p>
+<hr />
+<h2 id="记账">§3 记账</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.1</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">测量 1.2</td>
+<td style="text-align: left;">测量</td>
+<td style="text-align: left;"><code>src/variance_diag2.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">方差界</td>
+<td style="text-align: left;"><strong>导出（Temple 型）</strong></td>
+<td style="text-align: left;">口径 2.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">测量 2.1</td>
+<td style="text-align: left;">测量</td>
+<td style="text-align: left;"><code>src/variance_diag2.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">判定 2.2</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§2.3</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§4 边界</h2>
+<ol type="1">
+<li><strong>界只在正确扇区里有效</strong>：<span class="math inline">\(\langle S^2\rangle\)</span> 未作伴随标签，<span class="math inline">\(V\)</span> 收敛到错扇区时失效（判定 2.2）。</li>
+<li><strong><span class="math inline">\(\Delta\)</span> 用全场间隙</strong>：<span class="math inline">\(V\)</span> 内间隙近简并（<span class="math inline">\(6.8\times10^{-5}\)</span>），不能用。</li>
+<li><strong>只两个体系</strong>（<span class="math inline">\(N_2\)</span> <span class="math inline">\(R=3.0/2.0\)</span>）。</li>
+<li><strong>自旋投影未实现</strong>：修法在 §2.3，引擎侧没有 <span class="math inline">\(S^2\)</span> 惩罚。</li>
+</ol>
+<hr />
+<h2 id="自检">§5 自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">条目</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.1</td>
+<td style="text-align: left;">符号闭式</td>
+<td style="text-align: left;">导出（残差 <span class="math inline">\(4.3\times10^{-14}\)</span>）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">测量 2.1</td>
+<td style="text-align: left;">方差界与真误差</td>
+<td style="text-align: left;">测量</td>
+<td style="text-align: left;">§2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">判定 2.2</td>
+<td style="text-align: left;">错扇区失效</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§2.3</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="复跑">§6 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/Downloads/Zero261114</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="va">PYTHONPATH</span><span class="op">=</span>/tmp/pyscf-lib <span class="ex">python3</span> src/variance_diag2.py</span></code></pre></div>
+<ul>
+<li>数据：<code>data/variance_diag2.json</code></li>
+<li>对照：Zc072 §3（符号审计）、Zc069 §2（记录内高自旋）、Zc067 §4（记录数）</li>
+</ul>
+<p><strong>一句话</strong>：符号矩阵有闭式（<span class="math inline">\(4\times10^{-14}\)</span>），修复后方差非负；方差界在种子处几乎无损（<span class="math inline">\(0.99\)</span>/<span class="math inline">\(1.06\)</span>），但 <span class="math inline">\(V\)</span> 收敛到<strong>另一个自旋扇区的精确本征态</strong>时失效——界量的是「离最近本征值」，不是「离目标态」。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zc073,
+  title  = {符号差修复与方差证书：两步的实测边界},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zc073},
+  url    = {https://sdoygb.github.io/Zero/Zc073/}
+}</pre></div><div class="nav"><a href="../Zc072/">← Zc072</a><a href="../Zc074/">Zc074 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

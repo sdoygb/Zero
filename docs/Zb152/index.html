@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb152 · Koszul 代数结构的物理读数：量子平面、Hilbert 级数与二次对偶</title>
+<meta name="description" content="Koszul 代数结构的物理读数：量子平面、Hilbert 级数与二次对偶">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb152 · Koszul 代数结构的物理读数：量子平面、Hilbert 级数与二次对偶</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb147（C33 Koszul 对偶）、Zb146（C32 非交换 Fourier）、Zb141（C27 Potts）、Zb077（C23 Fourier 对偶）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb152_quantum_plane.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb152_quantum_plane.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-06</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>C33 给了二次代数的 Koszul 对偶与 Hilbert 级数。本篇把<strong>量子平面</strong> <span class="math inline">\(A_q=k\langle x,y\rangle/(yx-qxy)\)</span> 立成它的最小物理读数：单项式基 <span class="math inline">\(x^ay^b\)</span> 给 <span class="math inline">\(\dim A_n=n+1\)</span>，Hilbert 级数 <span class="math inline">\(1/(1-t)^2\)</span>；<span class="math inline">\(q\to1\)</span> 回到交换平面，<span class="math inline">\(q\to-1\)</span> 是外代数型；二次对偶把 <span class="math inline">\(A_q\)</span> 送到同型的量子平面。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{量子平面}:\quad A_q=k\langle x,y\rangle/(yx-qxy),\qquad q\ne0;\\
+&amp;\textbf{单项式基}:\quad x^ay^b,\qquad \dim A_n=n+1;\\
+&amp;\textbf{Hilbert}:\quad h_{A_q}(t)=\frac1{(1-t)^2};\\
+&amp;\textbf{二次对偶}:\quad A_q^!\ \text{仍是同型二次代数},\qquad h_{A_q^!}(t)=\frac1{(1-t)^2}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>三条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>Hilbert 级数（定理 2.1）</strong>：<span class="math inline">\(\dim A_n=n+1\)</span>，<span class="math inline">\(h=1/(1-t)^2\)</span>；与 <span class="math inline">\(q\)</span> 无关（<span class="math inline">\(q\ne0\)</span>）。</li>
+<li><strong>极限（定理 2.2）</strong>：<span class="math inline">\(q=1\)</span> 是交换平面，<span class="math inline">\(q=-1\)</span> 是外代数型；两者 Hilbert 级数相同。</li>
+<li><strong>二次对偶（定理 2.3）</strong>：<span class="math inline">\(A_q^!\)</span> 与 <span class="math inline">\(A_q\)</span> 同型（量子平面的 Koszul 对偶仍是量子平面），Hilbert 级数相同。</li>
+</ol>
+<p><strong>数值</strong>（脚本 <code>zb152_quantum_plane.py</code>，6/6；独立复核 <code>zb152_crosscheck.py</code> 用独立单项式计数，PASS）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(q\)</span></th>
+<th style="text-align: left;">代数</th>
+<th style="text-align: left;"><span class="math inline">\(\dim A_0,\dim A_1,\dim A_2,\dots\)</span></th>
+<th style="text-align: left;">Hilbert 级数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(q\ne0\)</span></td>
+<td style="text-align: left;">量子平面</td>
+<td style="text-align: left;"><span class="math inline">\(1,2,3,4,\dots\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1/(1-t)^2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(q=1\)</span></td>
+<td style="text-align: left;">交换平面</td>
+<td style="text-align: left;"><span class="math inline">\(1,2,3,4,\dots\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1/(1-t)^2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(q=-1\)</span></td>
+<td style="text-align: left;">外代数型</td>
+<td style="text-align: left;"><span class="math inline">\(1,2,3,4,\dots\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1/(1-t)^2\)</span></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="定义">§1 定义</h2>
+<p id="def-1-1"><strong>定义 1.1（量子平面）.</strong> <span class="math inline">\(A_q=k\langle x,y\rangle/(yx-qxy)\)</span>，<span class="math inline">\(q\in k^\times\)</span>；分次由 <span class="math inline">\(\deg x=\deg y=1\)</span> 给出。</p>
+<p id="def-1-2"><strong>定义 1.2（单项式基）.</strong> <span class="math inline">\(A_q\)</span> 的基是 <span class="math inline">\(x^ay^b\)</span>（<span class="math inline">\(a,b\ge0\)</span>）；<span class="math inline">\(\dim A_n=n+1\)</span>。</p>
+<p id="def-1-3"><strong>定义 1.3（Hilbert 级数）.</strong> <span class="math inline">\(h_A(t)=\sum_{n\ge0}\dim A_n\,t^n\)</span>。</p>
+<p id="def-1-4"><strong>定义 1.4（二次对偶）.</strong> <span class="math inline">\(A^!=T(V^*)/(R^\perp)\)</span>；量子平面的二次对偶仍是同型量子平面（Koszul 自对偶类）。</p>
+<hr />
+<h2 id="定理与证明">§2 定理与证明</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（Hilbert 级数）.</strong> <span class="math inline">\(h_{A_q}(t)=1/(1-t)^2\)</span>（<span class="math inline">\(q\ne0\)</span>）。</p>
+</blockquote>
+<p><em>证明</em>. 单项式基 <span class="math inline">\(x^ay^b\)</span> 在次数 <span class="math inline">\(n\)</span> 有 <span class="math inline">\(n+1\)</span> 个（<span class="math inline">\(a+b=n\)</span>），故 <span class="math inline">\(\dim A_n=n+1\)</span>；<span class="math inline">\(\sum(n+1)t^n=1/(1-t)^2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（极限）.</strong> <span class="math inline">\(q=1\)</span> 时 <span class="math inline">\(A_q\)</span> 是交换平面 <span class="math inline">\(k[x,y]\)</span>；<span class="math inline">\(q=-1\)</span> 时 <span class="math inline">\(yx=-xy\)</span>，是外代数型；两者 Hilbert 级数都是 <span class="math inline">\(1/(1-t)^2\)</span>。</p>
+</blockquote>
+<p><em>证明</em>. <span class="math inline">\(q=1\)</span>：<span class="math inline">\(yx=xy\)</span>，即交换平面。<span class="math inline">\(q=-1\)</span>：<span class="math inline">\(yx=-xy\)</span>，关系是外代数型；单项式基仍是 <span class="math inline">\(x^ay^b\)</span>（<span class="math inline">\(a,b\ge0\)</span> 且无更多关系），故 Hilbert 级数不变。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-3"><strong>定理 2.3（二次对偶）.</strong> <span class="math inline">\(A_q^!\)</span> 与 <span class="math inline">\(A_q\)</span> 同型，<span class="math inline">\(h_{A_q^!}=1/(1-t)^2\)</span>。</p>
+</blockquote>
+<p><em>证明</em>. 量子平面的关系空间是一维（<span class="math inline">\(yx-qxy\)</span>）；其零化子给同型关系，二次对偶仍是量子平面（参数 <span class="math inline">\(q^{-1}\)</span>）。Hilbert 级数由定理 2.1。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="数值">§3 数值</h2>
+<p><strong>单项式维数.</strong> <span class="math inline">\(1,2,3,4,5,6,7,8,9\)</span>（<span class="math inline">\(n=0..8\)</span>）。</p>
+<p><strong>Hilbert.</strong> <span class="math inline">\(h=1/(1-t)^2\)</span>。</p>
+<p><strong>极限.</strong> <span class="math inline">\(q=1\)</span> 与 <span class="math inline">\(q=-1\)</span> 的 Hilbert 级数与 <span class="math inline">\(q\ne0\)</span> 相同。</p>
+<p><strong>q=0.</strong> 退化（<span class="math inline">\(yx=0\)</span>），不属量子平面；Hilbert 级数不同（读数，见 §7）。</p>
+<hr />
+<h2 id="与已有共扼的位置">§4 与已有共扼的位置</h2>
+<ul>
+<li><strong>C33 Koszul</strong>（Zb147）：二次对偶与 Hilbert 级数；本篇是它在量子平面上的最小读数。</li>
+<li><strong>C32 非交换 Fourier</strong>（Zb146）：有限群表示；C33 是二次代数，层不同。</li>
+<li><strong>C27 Potts</strong>（Zb141）：<span class="math inline">\(q\)</span> 是态数，与量子平面的 <span class="math inline">\(q\)</span> 不是同一对象；一词一义，本篇的 <span class="math inline">\(q\)</span> 是形变参数。</li>
+<li><strong>C23 Fourier</strong>（Zb077）：交换群对偶；C33 是代数对偶。</li>
+</ul>
+<p><strong>实际收益.</strong> 量子平面把 C33 的 Hilbert 级数写成 <span class="math inline">\(1/(1-t)^2\)</span>：单项式基 <span class="math inline">\(x^ay^b\)</span> 是”非交换平面”的格子，<span class="math inline">\(q\to1\)</span> 回到交换、<span class="math inline">\(q\to-1\)</span> 到外代数型；二次对偶在量子平面内自封闭。</p>
+<hr />
+<h2 id="机器核验">§5 机器核验</h2>
+<p><strong>主脚本.</strong> <code>ZeroGPU/src/zb152_quantum_plane.py</code>：</p>
+<ul>
+<li>量子平面的单项式维数；</li>
+<li>Hilbert 级数；</li>
+<li><span class="math inline">\(q=1\)</span>、<span class="math inline">\(q=-1\)</span> 的极限；</li>
+<li>二次对偶的 Hilbert 级数。</li>
+</ul>
+<p><strong>6/6 项检查全过</strong>：<span class="math inline">\(\dim A_n=n+1\)</span>；Hilbert <span class="math inline">\(1/(1-t)^2\)</span>；<span class="math inline">\(q=1\)</span> 与 <span class="math inline">\(q=-1\)</span> 的级数；二次对偶同型。</p>
+<p><strong>独立复核.</strong> <code>_staging/zb152_crosscheck.py</code> 用<strong>独立单项式计数</strong>重算维数，与主脚本逐项比较；全部一致，<strong>PASS</strong>。</p>
+<p><strong>数据.</strong> <code>ZeroGPU/results/zb152_quantum_plane.json</code>。</p>
+<hr />
+<h2 id="输入分类与量纲">§6 输入分类与量纲</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(q\ne0\)</span>；<span class="math inline">\(q=1,-1\)</span></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">§1、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">量子平面、单项式基</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1 定义 1.1–1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hilbert 级数</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1 定义 1.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">二次对偶</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1 定义 1.4、C33</td>
+</tr>
+<tr>
+<td style="text-align: left;">具体材料／物理映射</td>
+<td style="text-align: left;">观测／文献（F）</td>
+<td style="text-align: left;">不在本篇</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲.</strong> <span class="math inline">\(q\)</span>、<span class="math inline">\(t\)</span>、<span class="math inline">\(h\)</span> 无量纲。不引入新的有量纲常数。</p>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<ol type="1">
+<li><strong>对象</strong>：量子平面 <span class="math inline">\(A_q\)</span>（<span class="math inline">\(q\ne0\)</span>）；<span class="math inline">\(q=1,-1\)</span> 的极限。<span class="math inline">\(q=0\)</span> 退化，不属量子平面。</li>
+<li><strong><span class="math inline">\(q\)</span> 的歧义</strong>：本篇的 <span class="math inline">\(q\)</span> 是量子平面的形变参数，不是 C27 Potts 的态数；一词一义，引用时要带上下文。</li>
+<li><strong>Koszul 性</strong>：量子平面是 Koszul 代数；其 Koszul 复形正合性未逐例计算，本篇只给 Hilbert 级数侧。</li>
+<li><strong>二次对偶</strong>：<span class="math inline">\(A_q^!\)</span> 的参数是 <span class="math inline">\(q^{-1}\)</span>；本篇用”同型”表述，未展开 <span class="math inline">\(q^{-1}\)</span> 的显式构造。</li>
+<li><strong>C33/C32/C27/C23 的边界</strong>：C33 是 Koszul 对偶，C32 是非交换 Fourier，C27 是 Potts，C23 是 Fourier；C36 是 mirror；四者不互相替换。</li>
+<li><strong>材料</strong>：本篇是分次代数读数，不涉及具体材料参数。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定义 1.1–1.4</td>
+<td style="text-align: left;">量子平面、单项式基、Hilbert 级数、二次对偶</td>
+<td style="text-align: left;">定义</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;"><span class="math inline">\(\dim A_n=n+1\)</span>、<span class="math inline">\(h=1/(1-t)^2\)</span></td>
+<td style="text-align: left;">导出（证明＋数值）</td>
+<td style="text-align: left;">§2、§3、JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;"><span class="math inline">\(q=1\)</span>、<span class="math inline">\(q=-1\)</span> 的极限</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.3</td>
+<td style="text-align: left;">二次对偶同型</td>
+<td style="text-align: left;">导出（C33）</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3</td>
+<td style="text-align: left;">单项式维数与极限</td>
+<td style="text-align: left;">模型内数值</td>
+<td style="text-align: left;">§3；JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">6/6、独立复核 PASS</td>
+<td style="text-align: left;">机器检查</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">输入分类与量纲</td>
+<td style="text-align: left;">输入分类</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7</td>
+<td style="text-align: left;"><span class="math inline">\(q=0\)</span> 退化、<span class="math inline">\(q\)</span> 的歧义、Koszul 复形未算、C33/C32/C27/C23/C36 边界</td>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">§7</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb152,
+  title  = {Koszul 代数结构的物理读数：量子平面、Hilbert 级数与二次对偶},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb152},
+  url    = {https://sdoygb.github.io/Zero/Zb152/}
+}</pre></div><div class="nav"><a href="../Zb151/">← Zb151</a><a href="../Zb153/">Zb153 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>
