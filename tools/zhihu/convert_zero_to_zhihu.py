@@ -74,6 +74,9 @@ def main():
                 payload["title"] = re.sub(rf"^{re.escape(code)}\s*[·:：]\s*", f"{code} ", title)
             else:
                 payload["title"] = f"{code} {title}"
+            # 标题单独给了，正文开头那个 H2 是重复的，去掉
+            payload["body"] = re.sub(r"^\s*<h2[^>]*>.*?</h2>\s*", "",
+                                     payload["body"], count=1, flags=re.S)
             payload.setdefault("_src", base)
             with open(os.path.join(OUT_DIR, f"{code}.json"), "w", encoding="utf-8") as fh:
                 json.dump(payload, fh, ensure_ascii=False)
