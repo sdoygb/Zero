@@ -92,7 +92,7 @@ TEMPLATE = """<!doctype html>
 </head>
 <body>
 <header class="site"><a href="{root}index.html">Zero</a>
-<nav><a href="{root}index.html#Zb">Zb 理论</a><a href="{root}index.html#Zc">Zc 分子</a><a href="{root}index.html#Zd">Zd 超导</a><a href="{root}index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<nav><a href="{root}method/index.html">方法</a><a href="{root}index.html#Zb">Zb 理论</a><a href="{root}index.html#Zc">Zc 分子</a><a href="{root}index.html#Zd">Zd 超导</a><a href="{root}index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
 <main>{body}</main>
 <script>
 document.addEventListener("DOMContentLoaded",function(){{
@@ -267,7 +267,7 @@ def build(limit: int | None, out_dir: str) -> None:
         groups.setdefault(a["prefix"], []).append(a)
     parts = ['<h1>Zero</h1>',
              f'<p class="hero">一个可核验的中文推导库：<strong>{len(arts)}</strong> 篇，'
-             '按篇号组织；每个命题/定理有独立锚点，可直接引用。'
+             '按篇号组织；每个命题/定理有独立锚点，可直接引用。<a href="method/index.html">这个库怎么维护</a>。'
              '数据集与工具见 <a href="https://github.com/sdoygb/Zero">GitHub</a>。</p>',
              '<input id="q" placeholder="搜索：篇号、标题、正文片段…" autocomplete="off">',
              '<ul id="hits"></ul>']
@@ -287,6 +287,16 @@ def build(limit: int | None, out_dir: str) -> None:
         TEMPLATE.format(title="Zero · 推导库", desc="Zero：可核验的中文推导库",
                         root="", body="\n".join(parts)))
 
+    # 方法学文章（METHOD.md → /method/）
+    method_src = os.path.join(ROOT, "METHOD.md")
+    if os.path.exists(method_src):
+        mdir = os.path.join(out_dir, "method")
+        os.makedirs(mdir, exist_ok=True)
+        mbody = add_anchors(md_to_html(method_src))
+        open(os.path.join(mdir, "index.html"), "w", encoding="utf-8").write(
+            TEMPLATE.format(title="Zero · 方法：293 篇推导库怎么维护",
+                            desc="How the library is kept checkable", root="../", body=mbody))
+
     # 搜索索引
     idx = []
     for a in arts:
@@ -301,7 +311,7 @@ def build(limit: int | None, out_dir: str) -> None:
     open(os.path.join(out_dir, "sitemap.xml"), "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>'
         f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-        f"<url><loc>{SITE_URL}/</loc></url>{urls}</urlset>")
+        f"<url><loc>{SITE_URL}/</loc></url><url><loc>{SITE_URL}/method/</loc></url>{urls}</urlset>")
     lines = ["# Zero", "",
              "> 可核验的中文推导库；每篇一个 URL，命题/定理有锚点。", ""]
     for a in arts:

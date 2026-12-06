@@ -3,6 +3,7 @@
 > 从两条公理出发的离散推导库。当前 **293 篇**正式稿：`Zb001`–`Zb155`（理论主库，无缺号；下一篇 `Zb156`）、`Zc001`–`Zc078`（75 篇，缺 `Zc068`／`Zc070`／`Zc071`）、`Zd001`–`Zd052`（52 篇）、`Zs001`–`Zs012`（11 篇，缺 `Zs007`）。
 > `ZeroLean` 机器检查：**554 条定理，守则全过**（无 `sorryAx`；公理仅 `propext`／`Classical.choice`／`Quot.sound`）。
 > 在线站点：**<https://sdoygb.github.io/Zero/>**——每篇一个 URL，命题/定理可直接锚点引用（如 `/Zb072/#prop-11-5`）。
+> 另外：**方法**（<https://sdoygb.github.io/Zero/method/>）；**检索 Space**（<https://huggingface.co/spaces/sdoygb/zero-vault>）；**Tc 评分 Space**（<https://huggingface.co/spaces/sdoygb/zero-tc-bench>）。
 > 四个前缀同住库根，共用一套检索（`tools/zfind.py` 或插件的 `zero_*` 工具）；`Zc`／`Zd`／`Zs` 的脚本与数据仍住原兄弟目录。
 
 ---
