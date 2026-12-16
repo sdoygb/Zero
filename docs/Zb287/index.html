@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb287 · 原链随机比较与梯度临界深度</title>
+<meta name="description" content="原链随机比较与梯度临界深度">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb287 · 原链随机比较与梯度临界深度</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb281、Zb282、Zb283、Zb285、Zb286</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb286_gradient_verify.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb286_gradient_verify.txt`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-16</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p><strong>判定</strong>：对 Zb282 的等权四正则链族，证明三点：（一）随机共轭字的平均位移给出逐向量比较 <span class="math inline">\(\|(I-R)Y\|^2\le C_0(N^2\Delta^2+Nb^2)\)</span>（<span class="math inline">\(PY=Y\)</span>），从而 <span class="math inline">\(g\ge c/(N^2+N\kappa_N^2)\)</span>，充分临界深度降为 <span class="math inline">\(O(N^2 2^N)\)</span>；（二）所有简单四正则图满足 <span class="math inline">\(H_p\ge\tfrac12(13/28)^{p-1}\)</span>，故首次达到 <span class="math inline">\(H_p\le2^{-\alpha N}\)</span> 至少需 <span class="math inline">\(0.90341156\,\alpha N-O(1)\)</span> 层；（三）持续临界深度可化为实际可见谱分量的判据：若存在 <span class="math inline">\(K\ge1\)</span> 使慢谱系数总绝对权重足够小，则 <span class="math inline">\(p_{\rm stay}\)</span> 有显式有限深度界。该条件在无穷链上仍开放；环族的无条件界见 Zb285、Zb286。</p>
+<h2 id="结论与记号">§1 结论与记号</h2>
+<p>原链 <span class="math inline">\(\Gamma_k\)</span> 取 <span class="math inline">\(k=6r,N=32+12k\)</span>，所有边权严格为 1。沿用 <span class="math inline">\(B=\sum_i X_i,C=\sum_{ij\in E}Z_iZ_j,m=2N\)</span>，从全加态出发，每层先相位后混入，两角独立均匀于 <span class="math inline">\([0,2\pi)\)</span>。每边能量 <span class="math inline">\(u=\langle C\rangle/m\)</span>，<span class="math inline">\(H_p\)</span> 为最大坐标偏导方差。翻转偶扇区维数 <span class="math inline">\(d=2^{N-1}\)</span>，双拷贝共轭记为 <span class="math inline">\(\rho\)</span>。<span class="math inline">\(P,Q\)</span> 是相位与混入平均，<span class="math inline">\(R\)</span> 投到恒等和交换算子张成的空间。范数为 Hilbert–Schmidt 范数或诱导范数。记 <span class="math inline">\(g=1-\|PQP-R\|\)</span>。</p>
+<p>对 <span class="math inline">\(PY=Y\)</span> 记 <span class="math inline">\(\Delta=\|(I-Q)Y\|\)</span>，<span class="math inline">\(b=\|(I-\rho(X_0))Y\|/2\)</span>，<span class="math inline">\(\kappa_N\)</span> 为使 <span class="math inline">\(b\le\kappa_N\Delta\)</span> 成立的最小常数，约定至少取 1。</p>
+<p>本稿证明三个结论。</p>
+<ol type="1">
+<li>原链逐向量比较改进为 <span class="math inline">\(\|(I-R)Y\|^2\le C_0(N^2\Delta^2+Nb^2)\)</span>。因此 <span class="math inline">\(g\ge c/(N^2+N\kappa_N^2)\)</span>。取旧的指数级单点上界，充分深度从 <span class="math inline">\(O(N^3 2^N)\)</span> 改进为 <span class="math inline">\(O(N^2 2^N)\)</span>。这仍未证明多项式单点成本。</li>
+<li>所有简单四正则图都满足 <span class="math inline">\(H_p\ge\tfrac12(13/28)^{p-1}\)</span>。对阈值 <span class="math inline">\(2^{-\alpha N}\)</span>，首次达标至少需 <span class="math inline">\(0.90341156\,\alpha N-O(1)\)</span> 层。</li>
+<li>在两目标图族，证明指数小的充分深度只需比较对称双拷贝内偏迹为零且实际读出可见的谱分量。令极慢部分的总绝对权重足够小，也可完全跳过它们。给出有限深度条件，不假定梯度随深度单调。</li>
+</ol>
+<h2 id="随机字的平均位移">§2 随机字的平均位移</h2>
+<p><strong>引理。</strong> 固定单位向量 <span class="math inline">\(Y\)</span>，依次作用独立随机酉矩阵和确定酉矩阵。随机步的平均矩阵 <span class="math inline">\(A_j\)</span> 满足 <span class="math inline">\(0\preceq A_j\preceq I\)</span>，确定步记为 <span class="math inline">\(U_j\)</span>。令 <span class="math display">\[
+ E=\sum_{\rm random}\langle Y,(I-A_j)Y\rangle,\qquad
+ L=\sum_{\rm fixed}\|U_jY-Y\|.
+\]</span> 对任一前缀的随机乘积 <span class="math inline">\(V\)</span> 有 <span class="math display">\[
+ \sqrt{\mathbb E\|VY-Y\|^2}\le2\sqrt E+3L .
+\]</span></p>
+<p>令 <span class="math inline">\(x_j\)</span> 为第 <span class="math inline">\(j\)</span> 步后的均值，<span class="math inline">\(D_j=2-2\operatorname{Re}\langle Y,x_j\rangle\)</span> 为位移平方均值。<span class="math inline">\(D_j\ge\|x_j-Y\|^2\)</span> 且 <span class="math inline">\(D_j\ge1-\|x_j\|^2\)</span>。独立性使随机步均值更新为 <span class="math inline">\(A_jx_{j-1}\)</span>。由于 <span class="math inline">\(I-A_j\preceq I-A_j^2\)</span>，到任一前缀为止， <span class="math display">\[
+ \sum_{\rm random}\|(I-A_j)^{1/2}x_{j-1}\|^2
+ \le1-\|x_j\|^2
+\]</span> 右边的 <span class="math inline">\(j\)</span> 指前缀末端。设所有前缀的最大 <span class="math inline">\(D_j\)</span> 为 <span class="math inline">\(D\)</span>。在达到最大值的前缀上，对随机步的 <span class="math inline">\(D_j-D_{j-1}\)</span> 求和并用 Cauchy–Schwarz，贡献至多 <span class="math inline">\(2\sqrt{ED}\)</span>。确定步若 <span class="math inline">\(l=\|U_jY-Y\|\)</span>，由均方根三角不等式贡献至多 <span class="math inline">\(2l\sqrt D+l^2\)</span>。故 <span class="math inline">\(D\le2(\sqrt E+L)\sqrt D+L^2\)</span>，解此二次不等式即得引理。</p>
+<p>关键是随机步累计位移的平方只需要逐步平方成本之和，而确定传播步仍按长度累加。该引理并未假定各步对易。</p>
+<h2 id="将引理用于原链的核向量控制">§3 将引理用于原链的核向量控制</h2>
+<p>取 <span class="math inline">\(PY=Y,RY=0,\|Y\|=1\)</span>。全局混入的位移至多 <span class="math inline">\(2\Delta\)</span>，全局相位位移为零，<span class="math inline">\(X_0\)</span> 半转位移为 <span class="math inline">\(2b\)</span>。由 Zb283 §2，头块固定个数的非中心偶 Pauli 旋转均可用位移 <span class="math inline">\(O(\Delta+b)\)</span> 比较，常数不随尾长增长。</p>
+<p>回顾 Zb286 的二元构造。<span class="math inline">\(s=(\mathbf1_S,0)\)</span>，<span class="math inline">\(S=\{0,1,3,4,7,11,12,13,15,17\}\)</span> 支撑于头块。<span class="math inline">\(W=e^{-i\pi B/4}e^{-i\pi C/4}\)</span> 诱导标签变换 <span class="math inline">\(M\)</span> 且 <span class="math inline">\(Ms=s\)</span>。取 <span class="math inline">\(p_h=(e_h,0)\)</span>，<span class="math inline">\(h&lt;20\)</span>。传播空间由 <span class="math inline">\(q=M^tp_h,0\le t&lt;2N\)</span> 张成，未取商时为 <span class="math inline">\(\mathbb F_2^N\oplus\operatorname{im}A\)</span>，<span class="math inline">\(A\)</span> 为二元邻接矩阵。辛配对写作 <span class="math inline">\([v,q]\)</span>，<span class="math inline">\(\tau_q v=v+[v,q]q\)</span>。对 <span class="math inline">\([v,s]=1\)</span>， <span class="math display">\[
+ \tau_{q+s}\tau_q v=v+q+([v,q]+1)s.
+\]</span></p>
+<p><strong>随机化的目标。</strong> 取偶扇区商标签，先将 <span class="math inline">\([v,s]=1\)</span> 的仿射集按传播空间陪集分组。每个陪集都有头块种子，因头块向量模 <span class="math inline">\(\operatorname{im}A\)</span> 张满全商，且代表的 <span class="math inline">\(z\)</span> 可取非零偶重。均匀选一个陪集并固定其种子。传播空间再模 <span class="math inline">\(\langle s\rangle\)</span>，在传播向量中选取该商的一组基，按 <span class="math inline">\(t\)</span> 排序。每个基向量独立以一半概率注入，最后再独立公平决定是否施加 <span class="math inline">\(\tau_s\)</span>。这精确产生均匀的反对易目标。最后一位随机化消去前面留下的任意 <span class="math inline">\(s\)</span> 残差。</p>
+<p><strong>随机步的实现。</strong> 对每个选基位置，头块字 <span class="math inline">\(F_h\)</span> 实现 <span class="math inline">\(\tau_{p_h+s}\tau_{p_h}\)</span>。以概率 <span class="math inline">\(1/2,1/4,1/4\)</span> 分别实施恒等、<span class="math inline">\(F_h\)</span>、<span class="math inline">\(F_h^{-1}\)</span>。因 <span class="math inline">\([p_h,s]=0\)</span>，两个非空选择在二元标签上相同。双拷贝平均为 <span class="math display">\[
+ A_h=I/2+(\rho(F_h)+\rho(F_h)^*)/4,\quad
+ 0\preceq A_h\preceq I,\quad
+ \langle Y,(I-A_h)Y\rangle=\|\rho(F_h)Y-Y\|^2/4 .
+\]</span> 末尾 <span class="math inline">\(\tau_s\)</span> 同法。每个位置形式上均用 <span class="math inline">\(W^t\)</span> 共轭，即使抽中恒等也保留传播安排。相邻幂抵消后，确定字只含 <span class="math inline">\(O(N)\)</span> 次 <span class="math inline">\(W^{\pm1}\)</span>，与随机选择无关。故 <span class="math inline">\(E=O(N(\Delta+b)^2)\)</span>，<span class="math inline">\(L=O(N\Delta)\)</span>。引理给出随机共轭字 <span class="math inline">\(V\)</span> 的位移平方均值 <span class="math inline">\(O(N^2\Delta^2+Nb^2)\)</span>。</p>
+<p><strong>从随机共轭字回到指定角度。</strong> 对任意固定旋转角，构造 <span class="math inline">\(V\)</span>、种子旋转、<span class="math inline">\(V^\dagger\)</span> 的共轭。种子角度按最终 Pauli 符号选择正负，二者在 <span class="math inline">\(Y\)</span> 上的位移上界相同。逆字位移范数与正字相等。用三角不等式后取平方均值，仍得上段同阶界。这里逆字与正字相关，不对这整段套用独立性引理。</p>
+<p>若非零目标 <span class="math inline">\(p\)</span> 与 <span class="math inline">\(s\)</span> 对易，均匀选满足 <span class="math inline">\([a,s]=[a,p]=1\)</span> 的 <span class="math inline">\(a\)</span>，用 <span class="math inline">\(\tau_{a+p}a=p\)</span>。对每个固定 <span class="math inline">\(p\)</span>，<span class="math inline">\(a\)</span> 和 <span class="math inline">\(a+p\)</span> 分布相对反对易均匀分布的密度均至多 2，因 <span class="math inline">\(p=s\)</span> 时没有额外条件，否则切去一半。因此用两类反对易旋转作共轭的平方成本仍为同阶。零标签为恒等。综上，对均匀随机逻辑 Pauli 的任意固定角旋转，位移平方平均为 <span class="math inline">\(O(N^2\Delta^2+Nb^2)\)</span>。</p>
+<p>按 Zb283 §5，独立均匀逻辑 Pauli 半转再接独立均匀四分之一转的平均，在 <span class="math inline">\(R^\perp\)</span> 上范数至多 <span class="math inline">\(3/4\)</span>。这是因为半转平均消去异标签组，四分之一转平均在非零同标签组为 <span class="math inline">\(I/2+A_{\rm anti}/d^2\)</span>，反对易图度数 <span class="math inline">\(d^2/2\)</span>、异点共同邻点数 <span class="math inline">\(d^2/4\)</span>。故平均位移平方至少 <span class="math inline">\(1/2\)</span>。用上界和归一化，减掉不动分量后得 <span class="math display">\[
+ \boxed{\|(I-R)Y\|^2\le C_0(N^2\Delta^2+Nb^2)\quad(PY=Y).}
+\]</span> 因此 <span class="math inline">\(c/(N^2+N\kappa_N^2)\le g\le1/\kappa_N^2\)</span>。特别地，若 <span class="math inline">\(PQP\)</span> 的单位本征向量满足 <span class="math inline">\(1-\lambda\le1/(2C_0N^2)\)</span> 且与 <span class="math inline">\(R\)</span> 正交，则 <span class="math inline">\(b^2\ge1/(2C_0N)\)</span>。这一结论对整个相应慢谱子空间成立。它限定了极慢方向必须含有的单点反对易质量，尚未排除这样的方向。</p>
+<h2 id="保留-yy-项的更强梯度下界">§4 保留 YY 项的更强梯度下界</h2>
+<p>限简单四正则图，取 <span class="math inline">\(T_y=\sum Y_iY_j\)</span> 和 <span class="math inline">\(K=\sum(Y_iZ_j+Z_iY_j)\)</span>，两和均遍历边。第 <span class="math inline">\(j\)</span> 层混入后，三项 <span class="math inline">\(C,T_y,K\)</span> 的期望先除 <span class="math inline">\(m\)</span> 再对 <span class="math inline">\(\gamma_1\)</span> 求导，分别记 <span class="math inline">\(f_j,h_j,r_j\)</span>。设 <span class="math inline">\(a_j=f_j+h_j,\ b_j=f_j-h_j\)</span>，本节 <span class="math inline">\(b_j\)</span> 与第 3 节无关。记 <span class="math inline">\(A_j=\mathbb E a_j^2,D_j=\mathbb E b_j^2\)</span>。混入保留和、均匀旋转差与交叉项，故 <span class="math display">\[
+ \mathbb E a_j b_j=0,\quad \mathbb E r_j^2=D_j,\quad
+ \mathbb E f_j^2=(A_j+D_j)/4.
+\]</span></p>
+<p>第 <span class="math inline">\(j+1\)</span> 层相位后，三项相应导数为 <span class="math inline">\(c=f_j,w(\gamma),k(\gamma)\)</span>。<span class="math inline">\(w(0)=h_j,k(0)=r_j\)</span>。单翻转 <span class="math inline">\(K\)</span> 的零能差矩阵元因邻点和为零而消失，故 <span class="math inline">\(k\)</span> 只有 <span class="math inline">\(\pm4,\pm8\)</span>。相邻双翻转 <span class="math inline">\(T_y\)</span> 只改变六条边的符号，故 <span class="math inline">\(w\)</span> 的频率包含于 <span class="math inline">\(0,\pm4,\pm8,\pm12\)</span>。对既有角的偏导不引入新的末角频率。</p>
+<p>对 <span class="math inline">\(t&gt;0\)</span>，先平均混入角，得到 <span class="math display">\[
+ A_{j+1}+tD_{j+1}=\mathbb E\big[(c+w)^2+\tfrac t2((c-w)^2+k^2)\big].
+\]</span> 将含 <span class="math inline">\(w\)</span> 的部分写成 <span class="math inline">\(4tc^2/(2+t)+(2+t)(w+(2-t)c/(2+t))^2/2\)</span>。对后一平方利用七频率均方至少为零角值平方的 <span class="math inline">\(1/7\)</span>，对 <span class="math inline">\(k\)</span> 利用四频率界。用 <span class="math inline">\(c=(a_j+b_j)/2,h_j=(a_j-b_j)/2\)</span> 及交叉均值零，得 <span class="math display">\[
+ A_{j+1}+tD_{j+1}\ge
+ \frac{t+2/7}{2+t}A_j+
+ \left(\frac{t+t^2/14}{2+t}+\frac t8\right)D_j .
+\]</span> 取 <span class="math inline">\(t=6/5\)</span>，两系数分别恰为 <span class="math inline">\(13/28\)</span> 和 <span class="math inline">\((13/28)t\)</span>。首层相位后 <span class="math inline">\(K/m\)</span> 期望为 <span class="math inline">\((\sin4\gamma_1+\tfrac12\sin8\gamma_1)/2\)</span>，其偏导平方均值为 4，故 <span class="math inline">\(D_1\ge2\)</span>。最终有 <span class="math display">\[
+ \boxed{H_p\ge\mathbb E f_p^2\ge\tfrac12(13/28)^{p-1}}.
+\]</span> 因此对 <span class="math inline">\(0&lt;\alpha&lt;1\)</span>，无论首次或持续进入 <span class="math inline">\(H_p\le2^{-\alpha N}\)</span>，均须 <span class="math display">\[
+ p\ge1+\left\lceil(\alpha N-1)\ln2/\ln(28/13)\right\rceil.
+\]</span> 这是必要深度而非临界点预测。</p>
+<h2 id="把持续深度化为实际可见分量的单点比较">§5 把持续深度化为实际可见分量的单点比较</h2>
+<p>在原链或 Zb285 环族的翻转偶扇区，取 <span class="math inline">\(O=C/m\)</span>，<span class="math inline">\(v=\sigma_0^{\otimes2}\)</span> 为初态双矩，<span class="math inline">\(J=(I+\mathrm{Swap})/2\)</span>。这里 <span class="math inline">\(\operatorname{Tr} O=0,\ \|O\|_\infty\le1,\ \operatorname{Tr} O^2=d/m\)</span>。每个纯态双矩支撑在 <span class="math inline">\(J\)</span> 上。令 <span class="math display">\[
+ f=\frac{\operatorname{Tr}O^2}{d(d+1)},\qquad
+ X=\frac{O^2-I\operatorname{Tr}O^2/d}{d+2},\qquad
+ w_2=J(O\otimes O)J-fJ-J(X\otimes I+I\otimes X)J .
+\]</span> 直接取第二份偏迹，三项依次给 <span class="math inline">\(O^2/2,f(d+1)I/2,(d+2)X/2\)</span>，故 <span class="math inline">\(\operatorname{Tr}_2w_2=0\)</span>。任意纯态 <span class="math inline">\(\sigma\)</span> 满足 <span class="math display">\[
+ (\operatorname{Tr}O\sigma)^2=\langle w_2,\sigma^{\otimes2}\rangle+f+2\operatorname{Tr}(X\sigma),
+ \qquad |f+2\operatorname{Tr}(X\sigma)|\le3/d .
+\]</span> 所以在 <span class="math inline">\(2^{-\alpha N}\)</span>、固定 <span class="math inline">\(\alpha&lt;1\)</span> 的尺度上，标量与单拷贝提升项即使完全没有混合也足够小。空间 <span class="math inline">\(\mathcal H_2=\{Y=JYJ:\operatorname{Tr}_2Y=0\}\)</span> 被所有双拷贝共轭及其逆保持，并与 <span class="math inline">\(R\)</span> 正交。<span class="math inline">\(w_2\)</span> 是正交投影，<span class="math inline">\(\|w_2\|_2\le d/m\)</span>。</p>
+<p><strong>重要限制。</strong> <span class="math inline">\(\dot\sigma\otimes\dot\sigma\)</span> 不一定支撑在对称空间。以上分解用于能量二阶矩，随后通过全角 Fourier 界控制梯度。直接把偏导张量平方也投影到 <span class="math inline">\(J\)</span> 会产生错误。</p>
+<p>令 <span class="math inline">\(E_\lambda\)</span> 为 <span class="math inline">\(PQP\)</span> 在 <span class="math inline">\(\mathcal H_2\)</span> 内的特征投影，<span class="math inline">\(z_\lambda=E_\lambda v\)</span>，<span class="math inline">\(a_\lambda=\langle w_2,QPz_\lambda\rangle\)</span>。由两族的全控制性，无 <span class="math inline">\(\lambda=1\)</span> 分量，<span class="math inline">\(\lambda=0\)</span> 分量被 <span class="math inline">\(QP\)</span> 湮灭。记 <span class="math inline">\(\mathcal V=\{0&lt;\lambda&lt;1:a_\lambda\ne0\}\)</span>。同一特征值要先合并。由 Parseval 与投影乘积公式， <span class="math display">\[
+ H_p\le4m^2\left[3/d+\sum_{\lambda\in\mathcal V}|a_\lambda|\lambda^{p-1}\right],
+ \qquad\sum|a_\lambda|\le\|PQw_2\|\|v\|\le d/m .
+\]</span> 第二式用互相正交的谱分量和 Cauchy–Schwarz。对一般图须另保留 <span class="math inline">\(\lambda=1\)</span> 的贡献。</p>
+<p><strong>原链的带容差判据。</strong> 取 <span class="math inline">\(h=2^{-\alpha N}\)</span>。对每个实际可见特征值，设 <span class="math display">\[
+ K_\lambda=\frac{\|(I-\rho(X_0))z_\lambda\|}{2\sqrt{1-\lambda}\|z_\lambda\|}.
+\]</span> 仅原链用第 3 节结论，代入 <span class="math inline">\(\Delta^2=(1-\lambda)\|z_\lambda\|^2\)</span> 得 <span class="math display">\[
+ 1-\lambda\ge [C_0(N^2+NK_\lambda^2)]^{-1}.
+\]</span> 若存在 <span class="math inline">\(K\ge1\)</span> 使 <span class="math inline">\(\sum_{K_\lambda&gt;K}|a_\lambda|\le h/(12m^2)\)</span>，且 <span class="math inline">\(3/d\le h/(12m^2)\)</span>，则 <span class="math display">\[
+ \boxed{p_{\rm stay}\le1+\left\lceil C_0(N^2+NK^2)\ln(12md/h)\right\rceil .}
+\]</span> 证明只需将好分量的指数衰减乘 <span class="math inline">\(d/m\)</span>，和两份容差相加。这里不要求任意慢方向都满足单点界，甚至不要求同一个重特征空间中的所有向量都满足。若 <span class="math inline">\(K=O(\sqrt N)\)</span>，可得 <span class="math inline">\(O(N^3)\)</span> 的充分深度。这个条件尚未在无穷链上证明。若直接取 <span class="math inline">\(K=\kappa_N=O(2^{N/2})\)</span>，可无条件得到 <span class="math inline">\(O(N^2 2^N)\)</span>。环族仍可用 Zb286 的 <span class="math inline">\(O(N^{411})\)</span>。</p>
+<p><strong>反向限制。</strong> 设 <span class="math inline">\(\lambda_2=\max\mathcal V\)</span>。在两族规模趋于无穷时，<span class="math inline">\(\liminf\lambda_2\ge(13/28)^2\)</span>。事实上第 4 节下界和本节上界要求 <span class="math inline">\(\tfrac12(13/28)^{p-1}\le12m^2/d+4md\lambda_2^{p-1}\)</span>。固定 <span class="math inline">\(0&lt;\epsilon&lt;1\)</span>，取 <span class="math inline">\(p-1=\lfloor(1-\epsilon)\ln d/\ln(28/13)\rfloor\)</span>。第一项相对左边趋零，故充分大规模时可见集非空，取 <span class="math inline">\((p-1)\)</span> 次方根并令 <span class="math inline">\(\epsilon\downarrow0\)</span> 即得结论。它只排除极快衰减，不能推出 <span class="math inline">\(\lambda_2\)</span> 接近 1。</p>
+<h2 id="复算及实际观察">§6 复算及实际观察</h2>
+<p>用 Python 3.10 以上及 NumPy 运行 zb286_gradient_verify.py。程序用有理数检查递推常数，以浮点小矩阵比较直接双拷贝计算和谱重建。每图核对深度 1–12，在四正则算例上另外核对首个相位偏导界。为降低规模，算例使用全加态的循环空间，将 <span class="math inline">\(C/m\)</span> 减去其在该空间的归一化迹。常数平移不影响梯度，二阶矩则按平移后的读数计算。</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th>图</th>
+<th style="text-align: right;">循环维数</th>
+<th style="text-align: right;">对称空间最大非固定特征值</th>
+<th style="text-align: right;">偏迹零部分最大数值可见特征值</th>
+<th style="text-align: right;">负系数组数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>三角形接一叶</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.75860926</td>
+<td style="text-align: right;">0.75860926</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td>五点完全图</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.38289279</td>
+<td style="text-align: right;">0.38289279</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>六点环的平方图</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.68547541</td>
+<td style="text-align: right;">0.67370673</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>七点环的平方图</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0.79510405</td>
+<td style="text-align: right;">0.72288144</td>
+<td style="text-align: right;">83</td>
+</tr>
+</tbody>
+</table>
+<p>这里平方图指环上距离 1 或 2 的两点连边。可见性按合并后绝对系数大于 <span class="math inline">\(10^{-8}\)</span> 判断。小图数值提示存在慢谱不可见或权重很低的情形，也说明不能把带符号系数直接当作概率。不能由浮点小量断言精确为零，更不能把这四个算例外推到目标链。附带 60 组随机矩阵检查混合字不等式，并穷举 2 至 4 个逻辑比特上的条件计数。</p>
+<h2 id="尚缺的步骤">§7 尚缺的步骤</h2>
+<p>全空间谱隙需要从两原始旋转本身控制单点反对易质量。若只研究实际梯度，可改为对 <span class="math inline">\(\mathcal H_2\)</span> 的可见系数尾和作估计。第 5 节给出允许略过的总权重，但尚无证明保证它在多项式 <span class="math inline">\(K\)</span> 下达标。本稿没有宣称求得精确临界阶、最短控制字或多项式训练成功率。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb287,
+  title  = {原链随机比较与梯度临界深度},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb287},
+  url    = {https://sdoygb.github.io/Zero/Zb287/}
+}</pre></div><div class="nav"><a href="../Zb286/">← Zb286</a><a href="../Zb288/">Zb288 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

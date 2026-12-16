@@ -293,3 +293,11 @@
 - 根因：正文末尾有一个 `---` 紧接 `## Data availability`（无空行），pandoc 把它解析成**单列 longtable**（列宽 `p{0.0556\linewidth}`），段落被塞进窄列。
 - 修法：删掉这段重复的 Data availability 节（Declarations 里已有同一段），保留一个 `---` 作分隔；重新生成 `manuscript.tex`、`manuscript_LaTeX.zip`、`manuscript.docx`、`manuscript.pdf`。
 - 现在 pdflatex 32 页；tex 里不再有那个单列 longtable。
+
+## Round 21（题名页补通讯作者邮箱，2026-12-05）
+
+- 要求：投稿件正文须给出通讯作者电子邮箱。
+- 改动：题名页机构行下加一行 `Corresponding author: 625324061@qq.com`（`manuscript.md` 与 `manuscript.tex` 同步）；正文、摘要、Declarations 不动。
+- 重出：`manuscript.pdf`（xelatex 两遍，32 页，无编译错误）、`manuscript.docx`（pandoc，OMML 公式 1009 条、表 6 张与上一版相同）、`manuscript_LaTeX.zip`。
+- 核验：PDF 文本抽取第 5 行为该邮箱；页面渲染正常。
+- 附注：题名页多一行，行号自第 1 页起整体后移 1 行。

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb231 · 典型参数的正测度下界：有界方差与 Paley–Zygmund</title>
+<meta name="description" content="典型参数的正测度下界：有界方差与 Paley–Zygmund">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb231 · 典型参数的正测度下界：有界方差与 Paley–Zygmund</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb230（固定 p 全参数平均下界 $c_{p,D}N^2$）、Zb224（定理 1.1 谱夹逼、$C$ 的范数界）、Zb229（$p=2$ 显式常数）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb231_typical_params.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb231_typical_params.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-14</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把 Zb230 的参数平均下界提升为<strong>典型参数的正测度下界</strong>。对固定 <span class="math inline">\(p,D\)</span> 的任意 <span class="math inline">\(D\)</span>-正则图，记 <span class="math inline">\(\theta\in[0,2\pi)^{2p}\)</span> 为 QAOA 的 <span class="math inline">\(2p\)</span> 个角，<span class="math inline">\(F_j(\theta_{\ne j}):=\operatorname{Var}_{\theta_j}[C]\)</span>。由于 <span class="math inline">\(C=\sum_{(i,j)\in E}Z_iZ_j\)</span> 的谱落在 <span class="math inline">\([-E,E]\)</span>（<span class="math inline">\(E=ND/2\)</span>），有<strong>点态上界</strong> <span class="math display">\[
+0\le F_j\le E^2=\frac{N^2D^2}{4}.
+\tag{0.1}
+\]</span> 结合 Zb230 定理 1.1 的平均下界 <span class="math inline">\(\mathbb E F_j\ge c_{p,D}N^2\)</span>，得到严格二阶矩界 <span class="math display">\[
+\mathbb E F_j^2\le\frac{N^2D^2}{4}\,\mathbb E F_j,
+\qquad
+\frac{\mathbb E F_j^2}{(\mathbb E F_j)^2}\le\frac{D^2}{4c_{p,D}},
+\tag{0.2}
+\]</span> 右端不依赖 <span class="math inline">\(N\)</span>。Paley–Zygmund 不等式于是给出 <span class="math display">\[
+\Pr_{\theta_{\ne j}}\!\left(F_j\ge\frac12\mathbb E F_j\right)
+\ \ge\ \frac{\mathbb E F_j}{N^2D^2}
+\ \ge\ \frac{c_{p,D}}{D^2},
+\tag{0.3}
+\]</span> 从而正测度集 <span class="math inline">\(\{F_j\ge\frac12 c_{p,D}N^2\}\)</span> 的测度至少 <span class="math inline">\(c_{p,D}/D^2\)</span>。对梯度方差 <span class="math inline">\(G_j:=\operatorname{Var}_{\theta_j}[\partial_{\theta_j}C]\ge F_j\)</span>（整数频率，Zb224 定理 1.1），同一事件上也有 <span class="math inline">\(G_j\ge\frac12 c_{p,D}N^2\)</span>。</p>
+<p><strong>数值</strong>（<code>zb231_typical_params.py</code>，四条判据全过；<span class="math inline">\(p=2,3\)</span>、环图与 3-正则、方向共 40 行）：所有采样点满足 <span class="math inline">\(F_j\le N^2D^2/4\)</span> 与 <span class="math inline">\(G_j\ge F_j\)</span>；样本二阶矩比 <span class="math inline">\(\widehat{\mathbb E F_j^2}/(\widehat{\mathbb E F_j})^2=1.4\)</span>–<span class="math inline">\(2.8\)</span>（样本量小，仅示量级）；<span class="math inline">\(F_j\ge\frac12\widehat{\mathbb E F_j}\)</span> 的样本比例 <span class="math inline">\(0.375\)</span>–<span class="math inline">\(0.75\)</span>，均高于理论下界 <span class="math inline">\(\widehat{\mathbb E F_j}/(N^2D^2)\le0.0175\)</span>。</p>
+<p><strong>判定</strong>：典型参数的概率下界成立；对每个参数方向，存在与 <span class="math inline">\(N\)</span> 无关的正比例参数集使方案方差与梯度方差为 <span class="math inline">\(\Omega_{p,D}(N^2)\)</span>。二阶矩上界的常数 <span class="math inline">\(K_{p,D}=D^2/(4c_{p,D})\)</span> 存在且不依赖 <span class="math inline">\(N\)</span>，但依赖 Zb230 的未优化常数。</p>
+<hr />
+<h2 id="设定与主定理">§1 设定与主定理</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（参数方向方差）.</strong> 取 Zb230 定义 1.1 的 <span class="math inline">\(p\)</span> 层 QAOA：<span class="math inline">\(D\)</span>-正则图 <span class="math inline">\(G=(V,E)\)</span>，<span class="math inline">\(C=\sum_{(i,j)\in E}Z_iZ_j\)</span>，<span class="math inline">\(B=\sum_iX_i\)</span>，<span class="math inline">\(|\psi(\beta,\gamma)\rangle=M_pP_p\cdots M_1P_1|+\rangle\)</span>，<span class="math inline">\(\theta=(\beta_1,\dots,\beta_p,\gamma_1,\dots,\gamma_p)\in[0,2\pi)^{2p}\)</span>。对参数 <span class="math inline">\(\theta_j\)</span> 记 <span class="math display">\[
+F_j(\theta_{\ne j}):=\operatorname{Var}_{\theta_j}[C],\qquad
+G_j(\theta_{\ne j}):=\operatorname{Var}_{\theta_j}[\partial_{\theta_j}C].
+\tag{1.1}
+\]</span></p>
+</blockquote>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（典型参数的正测度下界）.</strong> 固定 <span class="math inline">\(p\ge1\)</span>、<span class="math inline">\(D\ge1\)</span>，设 <span class="math inline">\(c_{p,D}&gt;0\)</span> 是 Zb230 定理 1.1 的常数。对每个参数方向 <span class="math inline">\(\theta_j\)</span>，令 <span class="math inline">\(\theta_{\ne j}\)</span> 在 <span class="math inline">\([0,2\pi)^{2p-1}\)</span> 上均匀随机。则： 1. <strong>二阶矩界</strong>：<span class="math inline">\(\mathbb E F_j^2\le\frac{N^2D^2}{4}\mathbb E F_j\)</span>，且 <span class="math inline">\(\frac{\mathbb E F_j^2}{(\mathbb E F_j)^2}\le\frac{D^2}{4c_{p,D}}\)</span>。 2. <strong>Paley–Zygmund 比例</strong>： <span class="math display">\[
+   \Pr\!\left(F_j\ge\frac12\mathbb E F_j\right)
+   \ \ge\ \frac{\mathbb E F_j}{N^2D^2}\ \ge\ \frac{c_{p,D}}{D^2},
+   \qquad
+   \Pr\!\left(F_j\ge\frac{c_{p,D}}{2}N^2\right)\ \ge\ \frac{c_{p,D}}{D^2}.
+   \tag{1.2}
+   \]</span> 3. <strong>梯度版本</strong>：<span class="math inline">\(G_j\ge F_j\)</span> 逐点成立，故 <span class="math display">\[
+   \Pr\!\left(G_j\ge\frac{c_{p,D}}{2}N^2\right)\ \ge\ \frac{c_{p,D}}{D^2},
+   \qquad
+   \mathbb E G_j\ \ge\ \mathbb E F_j\ \ge\ c_{p,D}N^2.
+   \tag{1.3}
+   \]</span></p>
+</blockquote>
+<hr />
+<h2 id="两个支撑事实">§2 两个支撑事实</h2>
+<blockquote>
+<p id="lem-2-1"><strong>引理 2.1（点态方差上界）.</strong> 对任意 <span class="math inline">\(\theta_{\ne j}\)</span>， <span class="math display">\[
+0\le F_j(\theta_{\ne j})\le E^2=\frac{N^2D^2}{4},\qquad E:=\|C\|=\frac{ND}{2}.
+\tag{2.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(C=\sum_{e\in E}Z_e\)</span> 是 <span class="math inline">\(|E|=ND/2\)</span> 个彼此对易的 Pauli 项之和，每个本征值 <span class="math inline">\(\pm1\)</span>，故 <span class="math inline">\(C\)</span> 的本征值都在 <span class="math inline">\([-E,E]\)</span> 内，算子范数 <span class="math inline">\(\|C\|=E=ND/2\)</span>。对固定的 <span class="math inline">\(\theta_{\ne j}\)</span>，随机变量 <span class="math inline">\(X:=C(\theta)\)</span> 作为 <span class="math inline">\(\theta_j\)</span> 的函数取值于 <span class="math inline">\([-E,E]\)</span>。任何取值于区间 <span class="math inline">\([a,b]\)</span> 的实随机变量方差不超过 <span class="math inline">\((b-a)^2/4\)</span>（Popoviciu 界）；取 <span class="math inline">\(a=-E,b=E\)</span> 得 <span class="math inline">\(\operatorname{Var}_{\theta_j}(X)\le E^2=N^2D^2/4\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="lem-2-2"><strong>引理 2.2（有界非负变量的二阶矩界）.</strong> 若 <span class="math inline">\(0\le X\le M\)</span> 且 <span class="math inline">\(\mathbb EX&gt;0\)</span>，则 <span class="math inline">\(\mathbb EX^2\le M\,\mathbb EX\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(X^2\le MX\)</span> 逐点成立，取期望即得。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="paleyzygmund-与定理-1.1-的证明">§3 Paley–Zygmund 与定理 1.1 的证明</h2>
+<blockquote>
+<p id="lem-3-1"><strong>引理 3.1（Paley–Zygmund）.</strong> 若 <span class="math inline">\(X\ge0\)</span> 且 <span class="math inline">\(\mathbb EX&gt;0\)</span>，则对任意 <span class="math inline">\(\tau\in(0,1)\)</span>， <span class="math display">\[
+\Pr(X\ge\tau\mathbb EX)\ \ge\ (1-\tau)^2\frac{(\mathbb EX)^2}{\mathbb EX^2}.
+\tag{3.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 记 <span class="math inline">\(A:=\{X\ge\tau\mathbb EX\}\)</span>。由 Cauchy–Schwarz， <span class="math display">\[
+\mathbb EX=\mathbb E[X\mathbf 1_{A^c}]+\mathbb E[X\mathbf 1_A]
+\le\tau\mathbb EX+\sqrt{\mathbb EX^2\,\Pr(A)} .
+\]</span> 移项得 <span class="math inline">\((1-\tau)\mathbb EX\le\sqrt{\mathbb EX^2\,\Pr(A)}\)</span>，平方即得 (3.1)。<span class="math inline">\(\blacksquare\)</span></p>
+<p id="thm-1-1"><strong>定理 1.1 的证明.</strong> 由 Zb230 定理 1.1，对每个方向 <span class="math inline">\(j\)</span> 有 <span class="math display">\[
+\mathbb E F_j\ge c_{p,D}N^2 .
+\tag{3.2}
+\]</span> 由引理 2.1 与引理 2.2，取 <span class="math inline">\(X=F_j\)</span>、<span class="math inline">\(M=N^2D^2/4\)</span>，得 <span class="math display">\[
+\mathbb E F_j^2\le\frac{N^2D^2}{4}\,\mathbb E F_j
+\ \le\ \frac{D^2}{4c_{p,D}}(\mathbb E F_j)^2,
+\]</span> 其中第二步用了 <span class="math inline">\(\mathbb E F_j\ge c_{p,D}N^2\)</span>。这证明第 1 条。</p>
+<p>对第 2 条，在引理 3.1 中取 <span class="math inline">\(X=F_j\)</span>、<span class="math inline">\(\tau=1/2\)</span>，并用 <span class="math inline">\(\mathbb EF_j^2\le(N^2D^2/4)\mathbb EF_j\)</span>： <span class="math display">\[
+\Pr\!\left(F_j\ge\frac12\mathbb EF_j\right)
+\ge\frac14\frac{(\mathbb EF_j)^2}{\mathbb EF_j^2}
+\ge\frac14\frac{(\mathbb EF_j)^2}{(N^2D^2/4)\mathbb EF_j}
+=\frac{\mathbb EF_j}{N^2D^2}
+\ge\frac{c_{p,D}}{D^2}.
+\]</span> 而 <span class="math inline">\(F_j\ge\frac12\mathbb EF_j\)</span> 蕴含 <span class="math inline">\(F_j\ge\frac12c_{p,D}N^2\)</span>，故第二式成立。</p>
+<p>对第 3 条，固定其余角，<span class="math inline">\(C(\theta_j)\)</span> 是整数频率的有限 Fourier 级数（生成元 <span class="math inline">\(B\)</span> 或 <span class="math inline">\(C\)</span> 的本征值均为整数，见 Zb230 引理 2.1 及 Zb224 定理 1.1）。写 <span class="math inline">\(C(\theta_j)=\sum_{d\in\mathbb Z}c_de^{id\theta_j}\)</span>，则 <span class="math display">\[
+G_j=\sum_{d\ne0}d^2|c_d|^2\ \ge\ \sum_{d\ne0}|c_d|^2=F_j .
+\]</span> 因此 <span class="math inline">\(F_j\ge\frac12c_{p,D}N^2\)</span> 的事件上同时有 <span class="math inline">\(G_j\ge\frac12c_{p,D}N^2\)</span>；概率下界相同。对 <span class="math inline">\(G_j\ge F_j\)</span> 取期望并用 (3.2) 得 <span class="math inline">\(\mathbb E G_j\ge c_{p,D}N^2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这里不需要高阶集中：<span class="math inline">\(F_j\)</span> 的取值上限 <span class="math inline">\(N^2D^2/4\)</span> 与平均值下界 <span class="math inline">\(c_{p,D}N^2\)</span> 同阶，故有界变量的二阶矩界自动给出与 <span class="math inline">\(N\)</span> 无关的相对二阶矩。常数 <span class="math inline">\(K_{p,D}=D^2/(4c_{p,D})\)</span> 很松（Zb230 的 <span class="math inline">\(c_{p,D}\)</span> 未优化），但定性结论“正比例参数点上有 <span class="math inline">\(\Omega(N^2)\)</span> 方差”不依赖 <span class="math inline">\(N\)</span>。</p>
+<hr />
+<h2 id="数值核验">§4 数值核验</h2>
+<p>脚本 <code>zb231_typical_params.py</code> 的判据 4/4 全过，数据 <code>zb231_typical_params.json</code>。测试集：环图 <span class="math inline">\(N=6,8\)</span>（<span class="math inline">\(D=2\)</span>）与随机 3-正则 <span class="math inline">\(N=6,8\)</span>（<span class="math inline">\(D=3\)</span>），<span class="math inline">\(p=2,3\)</span>，共 40 个（图、<span class="math inline">\(p\)</span>、方向）组合；每个组合 <span class="math inline">\(16\)</span>–<span class="math inline">\(24\)</span> 个角度样本。</p>
+<p><strong>核验项：</strong> 1. 点态上界 <span class="math inline">\(F_j\le N^2D^2/4\)</span> 与梯度关系 <span class="math inline">\(G_j\ge F_j\)</span>：所有采样点通过（P1、P3）。 2. 二阶矩界 <span class="math inline">\(\widehat{\mathbb E F_j^2}\le(N^2D^2/4)\widehat{\mathbb E F_j}\)</span>：全部 40 行通过（P2）；样本比最大 <span class="math inline">\(2.793\)</span>，远低于理论常数 <span class="math inline">\(K_{p,D}\)</span>（P5 表）。 3. Paley–Zygmund 比例下界：所有行的样本比例 <span class="math inline">\(0.375\)</span>–<span class="math inline">\(0.75\)</span>，均高于理论下界 <span class="math inline">\(\widehat{\mathbb E F_j}/(N^2D^2)\)</span>；后者最大 <span class="math inline">\(0.0175\)</span>（P4）。 4. 数值表（节选，<span class="math inline">\(p=3,N=8\)</span>；<span class="math inline">\(\mathbb E F_j/N^2\)</span>、样本比、PZ 比例）：</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: left;">方向</th>
+<th style="text-align: right;"><span class="math inline">\(\mathbb E F_j/N^2\)</span></th>
+<th style="text-align: right;">样本比</th>
+<th style="text-align: right;"><span class="math inline">\(\Pr(F_j\ge\frac12\widehat{\mathbb EF_j})\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">cycle</td>
+<td style="text-align: left;"><span class="math inline">\(\beta_1,\beta_2,\beta_3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.034,0.064,0.053\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.34,1.44,1.51\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.50,0.75,0.625\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">cycle</td>
+<td style="text-align: left;"><span class="math inline">\(\gamma_1,\gamma_2,\gamma_3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.069,0.062,0.036\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.53,1.56,2.79\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.56,0.625,0.438\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">regular3</td>
+<td style="text-align: left;"><span class="math inline">\(\beta_1,\beta_2,\beta_3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.064,0.026,0.060\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.69,2.65,1.98\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.625,0.375,0.562\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">regular3</td>
+<td style="text-align: left;"><span class="math inline">\(\gamma_1,\gamma_2,\gamma_3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.054,0.045,0.046\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.59,1.52,1.88\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.688,0.688,0.625\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>样本数较小，比例只作量级核对；定理给出的下界是解析的（(1.2)）。</p>
+<hr />
+<h2 id="判定与指针">§5 判定与指针</h2>
+<ol type="1">
+<li><strong>判定</strong>：对固定 <span class="math inline">\(p,D\)</span> 的任意参数方向 <span class="math inline">\(\theta_j\)</span>，<span class="math inline">\(\mathbb E F_j^2\le\frac{N^2D^2}{4}\mathbb E F_j\)</span>，故相对二阶矩 <span class="math inline">\(\mathbb E F_j^2/(\mathbb EF_j)^2\le D^2/(4c_{p,D})\)</span>（定理 1.1 第 1 条）。指针：§2、§3；P1、P2。</li>
+<li><strong>判定</strong>：<span class="math inline">\(\Pr_{\theta_{\ne j}}(F_j\ge\frac12\mathbb EF_j)\ge\mathbb EF_j/(N^2D^2)\ge c_{p,D}/D^2\)</span>，因此正测度集 <span class="math inline">\(\{F_j\ge\frac12c_{p,D}N^2\}\)</span> 的测度至少 <span class="math inline">\(c_{p,D}/D^2\)</span>（定理 1.1 第 2 条）。指针：§3；P4。</li>
+<li><strong>判定</strong>：同一事件上 <span class="math inline">\(G_j\ge F_j\ge\frac12c_{p,D}N^2\)</span>，且 <span class="math inline">\(\mathbb EG_j\ge c_{p,D}N^2\)</span>（定理 1.1 第 3 条）。指针：§3；P3。</li>
+<li><strong>判定</strong>：<span class="math inline">\(p=2\)</span> 的四个方向可直接用 Zb224/Zb229 的显式平均常数代入 (1.2)；<span class="math inline">\(p\ge1\)</span> 的一般方向用 Zb230 的 <span class="math inline">\(c_{p,D}\)</span>。指针：Zb230 定理 1.1、Zb224 定理 1.1。</li>
+</ol>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">图取任意简单 <span class="math inline">\(D\)</span>-正则图，<span class="math inline">\(p,D\)</span> 固定</td>
+<td style="text-align: left;"><strong>具名条件（C）</strong></td>
+<td style="text-align: left;">定理 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">平均下界常数 <span class="math inline">\(c_{p,D}\)</span></td>
+<td style="text-align: left;">引用 Zb230 定理 1.1；未优化、随 <span class="math inline">\(p,D\)</span> 指数衰减</td>
+<td style="text-align: left;">§1、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">每个方向分别的正测度集</td>
+<td style="text-align: left;">导出；测度下界 <span class="math inline">\(c_{p,D}/D^2\)</span>（可很小）</td>
+<td style="text-align: left;">(1.2)</td>
+</tr>
+<tr>
+<td style="text-align: left;">所有 <span class="math inline">\(2p\)</span> 个方向同时落在各自正测度集</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb230 定理 1.1：只给单方向测度，联合交集需另证）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">高概率集中（如失败概率指数小）</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb224 定理 1.1：二阶矩界只给正比例，不给尾界）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">逐点下界（所有参数点）</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb224 定理 8.1：频域恒等式的退化点仍存在）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">优化质量与近似比</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb224 定理 8.1：方差下界不含景观/优化成功信息）</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lean 形式化</td>
+<td style="text-align: left;"><strong>待形式化</strong></td>
+<td style="text-align: left;">§7</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="自检">§7 自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">引理 2.1</td>
+<td style="text-align: left;"><span class="math inline">\(0\le F_j\le N^2D^2/4\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§2、P1</td>
+</tr>
+<tr>
+<td style="text-align: left;">引理 2.2</td>
+<td style="text-align: left;"><span class="math inline">\(X\le M\implies\mathbb EX^2\le M\mathbb EX\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">引理 3.1</td>
+<td style="text-align: left;">Paley–Zygmund 不等式</td>
+<td style="text-align: left;">导出（Cauchy–Schwarz）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 1.1 第 1 条</td>
+<td style="text-align: left;">二阶矩界与相对二阶矩 <span class="math inline">\(\le D^2/(4c_{p,D})\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§3、P2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 1.1 第 2 条</td>
+<td style="text-align: left;">正测度下界与 <span class="math inline">\(\frac12c_{p,D}N^2\)</span> 阈值</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§3、P4</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 1.1 第 3 条</td>
+<td style="text-align: left;"><span class="math inline">\(G_j\ge F_j\)</span> 与梯度正测度下界</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§3、P3</td>
+</tr>
+<tr>
+<td style="text-align: left;">数值表</td>
+<td style="text-align: left;"><span class="math inline">\(p=2,3\)</span>、40 行的核验</td>
+<td style="text-align: left;">数值（小样本）</td>
+<td style="text-align: left;">§4、P1–P5</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="量纲">§8 量纲</h2>
+<p>全部为计数、相位角与比值；<span class="math inline">\(c_{p,D}\)</span>、<span class="math inline">\(K_{p,D}\)</span> 是无量纲常数。本篇不引入有量纲常数。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb231,
+  title  = {典型参数的正测度下界：有界方差与 Paley–Zygmund},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb231},
+  url    = {https://sdoygb.github.io/Zero/Zb231/}
+}</pre></div><div class="nav"><a href="../Zb230/">← Zb230</a><a href="../Zb232/">Zb232 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb230 · 固定深度全参数：锚点与局域对易子的 Ω(N²) 下界</title>
+<meta name="description" content="固定深度全参数：锚点与局域对易子的 Ω(N²) 下界">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb230 · 固定深度全参数：锚点与局域对易子的 Ω(N²) 下界</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb224（谱夹逼、定理 8.14、推论 8.10）、Zb229（β2 与相位态单翻转锚点）、Zb223（预算口径）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb230_fixed_p_all_params.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb230_fixed_p_all_params.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-14</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇给出固定 <span class="math inline">\(p\)</span>、任意固定 <span class="math inline">\(D\)</span>-正则图上 <span class="math inline">\(p\)</span> 层 QAOA 全部 <span class="math inline">\(2p\)</span> 个参数方向的平均下界。记 <span class="math inline">\(C=\sum_{(i,j)\in E}Z_iZ_j\)</span>，<span class="math inline">\(\theta=(\beta_1,\dots,\beta_p,\gamma_1,\dots,\gamma_p)\)</span>，并对任一参数 <span class="math inline">\(\theta_j\)</span> 记 <span class="math inline">\(\operatorname{Var}_{\theta_j}[C]\)</span> 为固定其余角度时对 <span class="math inline">\(\theta_j\)</span> 的方差。则对每个 <span class="math inline">\(j\)</span> 存在只依赖 <span class="math inline">\(p,D\)</span> 的常数 <span class="math inline">\(c_{p,D}&gt;0\)</span>，使 <span class="math display">\[
+\mathbb E_{\theta_{\ne j}}\operatorname{Var}_{\theta_j}[C]\ \ge\ c_{p,D}N^2,
+\tag{0.1}
+\]</span> 并且由 Zb224 定理 1.1（整数频率）有 <span class="math display">\[
+\mathbb E_{\theta_{\ne j}}\operatorname{Var}_{\theta_j}[\partial_{\theta_j}C]\ \ge\ c_{p,D}N^2.
+\tag{0.2}
+\]</span></p>
+<p>证明分三层：局域生成元给出 <span class="math inline">\(|\partial_{\theta_k}C|\le C_{p,D}N\)</span>，从而 <span class="math inline">\(|\partial_{\theta_k}\operatorname{Var}_{\theta_j}[C]|\le L_{p,D}N^2\)</span>（§2）；锚点分别是 <span class="math inline">\(\beta_j\)</span> 的相位态（Zb229 引理 3.4）、<span class="math inline">\(\gamma_j\)</span>（<span class="math inline">\(j&lt;p\)</span>）的 <span class="math inline">\(p=2\)</span> 约化（Zb224 定理 8.14）、<span class="math inline">\(\gamma_p\)</span> 的固定 <span class="math inline">\(p\)</span> 逐层路线（Zb224 推论 8.10）以及 <span class="math inline">\(p=1\)</span> 的 <span class="math inline">\(\gamma_1\)</span> 嵌入（Zb224 定理 8.14）（§3）；窗口引理把锚点推成全平均（§4）。常数 <span class="math inline">\(c_{p,D}\)</span> 不追求最优，可随 <span class="math inline">\(p,D\)</span> 指数增长。</p>
+<p><strong>数值</strong>（<code>zb230_fixed_p_all_params.py</code>，五条判据全过）：<span class="math inline">\(\beta_j\)</span> 锚点在 <span class="math inline">\(p=2,3\)</span> 与相位态方差一致到 <span class="math inline">\(10^{-7}\)</span>；<span class="math inline">\(\gamma_j\)</span> 锚点在 <span class="math inline">\(p=2,3,4\)</span> 与 <span class="math inline">\(p=2\)</span> 约化线路一致且满足 Zb224 定理 8.14 的界；<span class="math inline">\(p=1\)</span> 的 <span class="math inline">\(\gamma_1\)</span> 锚点满足 <span class="math inline">\(N^2D^2 2^{-2D-1}\)</span>；<span class="math inline">\(p=3\)</span> 的全部六个方向、<span class="math inline">\(p=1\)</span> 的两个方向均满足 <span class="math inline">\(\operatorname{Var}_{\theta}[\partial_\theta C]\ge\operatorname{Var}_\theta[C]\)</span>。<span class="math inline">\(p=3\)</span>、<span class="math inline">\(N=8\)</span> 时各方向 <span class="math inline">\(\mathbb E\operatorname{Var}_{\theta_j}[C]/N^2\)</span> 在 <span class="math inline">\(0.021\)</span>–<span class="math inline">\(0.088\)</span> 之间（环图与 3-正则）；<span class="math inline">\(p=3\)</span>、<span class="math inline">\(N=6\)</span> 的有限差分导数 <span class="math inline">\(\max|\partial F_j/\partial\theta_k|/N^2=0.451\)</span>。</p>
+<p><strong>判定</strong>：固定 <span class="math inline">\(p\)</span> 的全部 <span class="math inline">\(2p\)</span> 个参数方向都有 <span class="math inline">\(\Omega_{p,D}(N^2)\)</span> 的平均方差与梯度方差下界；<span class="math inline">\(p=2\)</span> 的四个方向由 Zb224 定理 8.6、8.9、8.12、8.16 与 Zb229 定理 4.3 给出显式常数，<span class="math inline">\(p\ge3\)</span> 的常数由本篇 (0.1) 给出（存在性，依赖 <span class="math inline">\(p,D\)</span>）。</p>
+<hr />
+<h2 id="设定与主定理">§1 设定与主定理</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（<span class="math inline">\(p\)</span> 层 QAOA 与参数方向）.</strong> 设 <span class="math inline">\(G=(V,E)\)</span> 是 <span class="math inline">\(N\)</span> 顶点的简单 <span class="math inline">\(D\)</span>-正则图（<span class="math inline">\(D\ge1\)</span> 固定），<span class="math inline">\(C=\sum_{(i,j)\in E}Z_iZ_j\)</span>，<span class="math inline">\(B=\sum_{i=1}^NX_i\)</span>，<span class="math inline">\(|+\rangle=2^{-N/2}\sum_s|s\rangle\)</span>。记 <span class="math display">\[
+P_j=e^{-i\gamma_jC},\qquad M_j=e^{-i\beta_jB}\qquad(j=1,\dots,p),
+\tag{1.1}
+\]</span> 以及 <span class="math display">\[
+|\psi(\beta,\gamma)\rangle=M_pP_p\,M_{p-1}P_{p-1}\cdots M_1P_1|+\rangle,\qquad
+C(\theta)=\langle\psi|C|\psi\rangle.
+\tag{1.2}
+\]</span> 记 <span class="math inline">\(\theta=(\beta_1,\dots,\beta_p,\gamma_1,\dots,\gamma_p)\in[0,2\pi)^{2p}\)</span>，并取 <span class="math display">\[
+F_j(\theta_{\ne j}):=\operatorname{Var}_{\theta_j}[C]
+:=\mathbb E_{\theta_j}\bigl(C-\mathbb E_{\theta_j}C\bigr)^2 .
+\tag{1.3}
+\]</span> 以下的均匀平均 <span class="math inline">\(\mathbb E_{\theta_{\ne j}}\)</span> 对除 <span class="math inline">\(\theta_j\)</span> 外的 <span class="math inline">\(2p-1\)</span> 个角各自在 <span class="math inline">\([0,2\pi)\)</span> 上取 Haar 平均。</p>
+</blockquote>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（固定 <span class="math inline">\(p\)</span> 全参数下界）.</strong> 对固定 <span class="math inline">\(p\ge1\)</span>、<span class="math inline">\(D\ge1\)</span> 与任意 <span class="math inline">\(D\)</span>-正则图，存在只依赖 <span class="math inline">\(p,D\)</span> 的常数 <span class="math inline">\(c_{p,D}&gt;0\)</span>，使对每个参数方向 <span class="math inline">\(\theta_j\in\{\beta_1,\dots,\beta_p,\gamma_1,\dots,\gamma_p\}\)</span> 都有 (0.1) 与 (0.2) 成立。</p>
+</blockquote>
+<hr />
+<h2 id="局域生成元与方差导数界">§2 局域生成元与方差导数界</h2>
+<blockquote>
+<p id="lem-2-1"><strong>引理 2.1（生成元局部性与梯度界）.</strong> 对每个参数 <span class="math inline">\(\theta_k\)</span>， <span class="math display">\[
+\partial_{\theta_k}|\psi\rangle=-iG_k|\psi\rangle,
+\tag{2.1}
+\]</span> 其中 <span class="math inline">\(G_k\)</span> 是某个含 <span class="math inline">\(\theta_k\)</span> 之外层算符的幺正共轭：<span class="math inline">\(G_k=L_kBL_k^\dagger\)</span>（<span class="math inline">\(\theta_k=\beta_k\)</span>）或 <span class="math inline">\(G_k=L_kCL_k^\dagger\)</span>（<span class="math inline">\(\theta_k=\gamma_k\)</span>）。对固定 <span class="math inline">\(p,D\)</span>，存在只依赖 <span class="math inline">\(p,D\)</span> 的常数 <span class="math inline">\(C_{p,D}\)</span>，使 <span class="math display">\[
+|\partial_{\theta_k}C|\;=\;\bigl|\langle\psi|[G_k,C]|\psi\rangle\bigr|\;\le\;\|[G_k,C]\|\;\le\;C_{p,D}N .
+\tag{2.2}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 把 <span class="math inline">\(|\psi\rangle\)</span> 写成 <span class="math inline">\(L_kM_kR_k|+\rangle\)</span>（对 <span class="math inline">\(\beta_k\)</span>）或 <span class="math inline">\(L&#39;_kP_kR&#39;_k|+\rangle\)</span>（对 <span class="math inline">\(\gamma_k\)</span>），求导移去最内层算符即得 (2.1)，其中 <span class="math inline">\(L_k,L&#39;_k\)</span> 只含层 <span class="math inline">\(k\)</span> 之外的算符，<span class="math inline">\(G_k\)</span> 厄米。</p>
+<p>局部性：<span class="math inline">\(M_\ell=e^{-i\beta_\ell B}\)</span> 是单格点门的乘积，不放大 Pauli 串的支撑；<span class="math inline">\(P_\ell=e^{-i\gamma_\ell C}=\prod_{e\in E}e^{-i\gamma_\ell Z_iZ_j}\)</span> 是两格点门的乘积，把支撑扩张到与支撑相邻至多一圈。每层至多扩张一圈，<span class="math inline">\(p\)</span> 固定且图最大度为 <span class="math inline">\(D\)</span>，所以 <span class="math inline">\(p\)</span> 层共轭后每个 Pauli 项仍支撑在至多 <span class="math inline">\((D+1)^p\)</span> 个顶点上，并展开成只依赖 <span class="math inline">\(p,D\)</span> 的项数。于是 <span class="math inline">\(G_k\)</span> 是 <span class="math inline">\(O_{p,D}(N)\)</span> 个有界局部项之和。<span class="math inline">\(C\)</span> 是 <span class="math inline">\(|E|=ND/2\)</span> 个两格点项之和，与 <span class="math inline">\(G_k\)</span> 中一个给定局部项只当其支撑与那些边相交时才对易子有贡献，相交边数 <span class="math inline">\(\le(D+1)^pD\)</span>。逐项用 <span class="math inline">\(\|[P,Q]\|\le2\|P\|\|Q\|\)</span> 求和即得 <span class="math inline">\(\|[G_k,C]\|\le C_{p,D}N\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="lem-2-2"><strong>引理 2.2（方差 Lipschitz 界）.</strong> 对任意 <span class="math inline">\(j\)</span> 与 <span class="math inline">\(k\ne j\)</span>， <span class="math display">\[
+|\partial_{\theta_k}F_j|\ \le\ L_{p,D}N^2,\qquad L_{p,D}:=D\,C_{p,D}.
+\tag{2.3}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 由 (1.3)， <span class="math display">\[
+\partial_{\theta_k}F_j
+=2\,\mathbb E_{\theta_j}\bigl[(C-\mathbb E_{\theta_j}C)\,\partial_{\theta_k}C\bigr].
+\]</span> 用 Cauchy–Schwarz、<span class="math inline">\(\operatorname{Var}_{\theta_j}[C]\le\|C\|^2\le(ND/2)^2\)</span>（<span class="math inline">\(C\)</span> 是 <span class="math inline">\(ND/2\)</span> 个 <span class="math inline">\(\pm1\)</span> 之和）与 (2.2)： <span class="math display">\[
+|\partial_{\theta_k}F_j|
+\le2\,\|C\|\,\|\partial_{\theta_k}C\|
+\le2\cdot\frac{ND}{2}\cdot C_{p,D}N=D\,C_{p,D}N^2 .\ \blacksquare
+\]</span></p>
+<hr />
+<h2 id="四类锚点">§3 四类锚点</h2>
+<blockquote>
+<p id="lem-3-1"><strong>引理 3.1（<span class="math inline">\(\beta_j\)</span> 锚点）.</strong> 固定 <span class="math inline">\(j\in\{1,\dots,p\}\)</span>，把其余混入子置为 <span class="math inline">\(\beta_k=\pi/2\)</span>（<span class="math inline">\(k\ne j\)</span>）。由于 <span class="math inline">\(X^{\otimes N}\)</span> 与 <span class="math inline">\(C,B\)</span> 对易且 <span class="math inline">\(|+\rangle\)</span> 是它的 <span class="math inline">\(+1\)</span> 本征态， <span class="math display">\[
+M_k(\pi/2)=(-i)^NX^{\otimes N}\quad(k\ne j)
+\tag{3.1}
+\]</span> 在整条线路的状态上只贡献全局相位 <span class="math inline">\((-i)^N\)</span>。因此对任意 <span class="math inline">\(\gamma\)</span>， <span class="math display">\[
+C(\beta_j)=\langle\phi_j|M_j(\beta_j)^\dagger CM_j(\beta_j)|\phi_j\rangle,\qquad
+|\phi_j\rangle=e^{-i(\gamma_1+\cdots+\gamma_j)C}|+\rangle .
+\tag{3.2}
+\]</span> 对 <span class="math inline">\(\gamma\)</span> 平均后，由 Zb229 引理 3.4（相位态单翻转的 <span class="math inline">\(\gamma\)</span> 平均）得 <span class="math display">\[
+\mathbb E_\gamma\operatorname{Var}_{\beta_j}[C]\Big|_{\beta_{k\ne j}=\pi/2}
+\ \ge\ b_DN^2,\qquad
+b_D=\frac{D^2}{2D-1}\frac{\binom{2D}{D}}{2^{2D+3}} .
+\tag{3.3}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 在 <span class="math inline">\(\beta_k=\pi/2\)</span> 处，<span class="math inline">\(M_k(\pi/2)=(-i)^NX^{\otimes N}\)</span>。<span class="math inline">\(X^{\otimes N}\)</span> 与所有 <span class="math inline">\(P_\ell,M_\ell\)</span> 对易，且 <span class="math inline">\(X^{\otimes N}|+\rangle=|+\rangle\)</span>，故 <span class="math inline">\(M_k(\pi/2)\)</span> 作用在任意中间态上都等于乘 <span class="math inline">\((-i)^N\)</span>。去掉这些因子后状态为 <span class="math inline">\(P_p\cdots P_{j+1}M_jP_j\cdots P_1|+\rangle\)</span>；左端的 <span class="math inline">\(P_p\cdots P_{j+1}=e^{-i(\sum_{k&gt;j}\gamma_k)C}\)</span> 与测量算符 <span class="math inline">\(C\)</span> 对易，在 <span class="math inline">\(\langle\psi|C|\psi\rangle\)</span> 中抵消，得 (3.2)。对 <span class="math inline">\(\gamma\)</span> 平均后正是 Zb229 引理 3.4 的相位态设置（其中同一相位态的混入子方差为 <span class="math inline">\(2|\langle\phi|A_4|\phi\rangle|^2\)</span>），故得 (3.3)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="lem-3-2"><strong>引理 3.2（<span class="math inline">\(\gamma_j\)</span> 锚点，<span class="math inline">\(j&lt;p\)</span>）.</strong> 固定 <span class="math inline">\(j\in\{1,\dots,p-1\}\)</span>，令 <span class="math display">\[
+\beta_k=\pi/2\ (k\notin\{j,j+1\}),\quad
+\beta_j=1.2,\quad \beta_{j+1}=0.9,\quad
+\gamma_{j+1}=0 .
+\tag{3.4}
+\]</span> 则 <span class="math display">\[
+\operatorname{Var}_{\gamma_j}[C]\ \ge\ 2N^2D^2K_0^2\,2^{-2D},\qquad
+K_0:=K(1.2,0.9)=0.427299\ldots,\quad K_0^2=0.182585\ldots .
+\tag{3.5}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 由 (3.1)，所有 <span class="math inline">\(k\notin\{j,j+1\}\)</span> 的混入子只乘全局相位；<span class="math inline">\(P_p\cdots P_{j+2}\)</span> 与 <span class="math inline">\(C\)</span> 对易而抵消。又 <span class="math inline">\(\gamma_{j+1}=0\)</span> 给出 <span class="math inline">\(P_{j+1}=I\)</span>，剩下的线路正是 <span class="math inline">\(p=2\)</span> 线路 <span class="math display">\[
+|\psi\rangle\sim M_{j+1}M_j\,e^{-i(\sum_{k\le j}\gamma_k)C}|+\rangle
+=M_2(\beta_{j+1})M_1(\beta_j)\,e^{-i(\sum_{k\le j}\gamma_k)C}|+\rangle,
+\]</span> 与 p=2 的 <span class="math inline">\(M_2(\beta_2)P_2(\gamma_2)M_1(\beta_1)P_1(\gamma_1)|+\rangle\)</span> 在 <span class="math inline">\(\beta_1=1.2\)</span>、<span class="math inline">\(\beta_2=0.9\)</span>、<span class="math inline">\(\gamma_2=0\)</span> 时相同，其中有效 <span class="math inline">\(\gamma_1=\sum_{k\le j}\gamma_k\)</span>。固定其余 <span class="math inline">\(\gamma\)</span> 时，对 <span class="math inline">\(\gamma_j\)</span> 的均匀平均与对有效 <span class="math inline">\(\gamma_1\)</span> 的均匀平均只差一个常数平移，方差不变。由 Zb224 定理 8.14 得 (3.5)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="lem-3-3"><strong>引理 3.3（<span class="math inline">\(\gamma_p\)</span>，<span class="math inline">\(p\ge2\)</span>）.</strong> 对固定 <span class="math inline">\(p\ge2\)</span>，Zb224 推论 8.10(a) 直接给出全平均下界 <span class="math display">\[
+\mathbb E_{\theta_{\ne\gamma_p}}\operatorname{Var}_{\gamma_p}[C]\ \ge\ c^{\gamma_p}_{p,D}N^2
+\tag{3.6}
+\]</span> 对某个常数 <span class="math inline">\(c^{\gamma_p}_{p,D}&gt;0\)</span> 成立。</p>
+</blockquote>
+<blockquote>
+<p id="lem-3-4"><strong>引理 3.4（<span class="math inline">\(p=1\)</span> 的 <span class="math inline">\(\gamma_1\)</span>）.</strong> 对 <span class="math inline">\(p=1\)</span>，取 <span class="math inline">\(\beta_1=\pi/8\)</span>，把 <span class="math inline">\(p=1\)</span> 线路嵌入 <span class="math inline">\(p=2\)</span> 线路并置 <span class="math inline">\(\beta_2=0,\gamma_2=0\)</span>（二者为恒等）。此时 <span class="math inline">\(K(\pi/8,0)=1/2\)</span>，Zb224 定理 8.14 给出 <span class="math display">\[
+\operatorname{Var}_{\gamma_1}[C]\big|_{\beta_1=\pi/8}\ \ge\ N^2D^2\,2^{-2D-1}.
+\tag{3.7}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(M_2(0)=P_2(0)=I\)</span> 使 <span class="math inline">\(p=2\)</span> 线路与 <span class="math inline">\(p=1\)</span> 线路恒等。按 Zb224 定理 8.14 的定义 <span class="math inline">\(K(\beta_1,\beta_2)=c_1s_1\cos4\beta_2+c_2s_2\cos4\beta_1\)</span>，在 <span class="math inline">\((\pi/8,0)\)</span> 处 <span class="math inline">\(K=\cos(\pi/4)\sin(\pi/4)=1/2\)</span>，代回下界 <span class="math inline">\(2N^2D^2K^22^{-2D}\)</span> 得 (3.7)。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="窗口引理与定理-1.1-的证明">§4 窗口引理与定理 1.1 的证明</h2>
+<blockquote>
+<p id="lem-4-1"><strong>引理 4.1（窗口）.</strong> 设 <span class="math inline">\(F\ge0\)</span> 是 <span class="math inline">\([0,2\pi)^d\)</span> 上的可微函数，在点 <span class="math inline">\(\theta^*\)</span> 满足 <span class="math inline">\(F(\theta^*)\ge aN^2\)</span>，且对所有坐标 <span class="math inline">\(|\partial_kF|\le LN^2\)</span>。令 <span class="math inline">\(\delta:=\min\{1,a/(2dL)\}&gt;0\)</span>（<span class="math inline">\(L&gt;0\)</span>）。则 <span class="math display">\[
+\frac{1}{(2\pi)^d}\int_{[0,2\pi)^d}F(\theta)\,d\theta
+\ \ge\ \frac{a}{2}\Bigl(\frac{\delta}{\pi}\Bigr)^dN^2 .
+\tag{4.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 在方盒 <span class="math inline">\(|\theta_k-\theta_k^*|\le\delta\)</span> 内，<span class="math inline">\(|F-F(\theta^*)|\le dLN^2\delta\le aN^2/2\)</span>，故 <span class="math inline">\(F\ge aN^2/2\)</span>。方盒测度占全空间的比例为 <span class="math inline">\((2\delta/2\pi)^d=(\delta/\pi)^d\)</span>，对非负函数积分得 (4.1)。<span class="math inline">\(\blacksquare\)</span></p>
+<p id="thm-1-1"><strong>定理 1.1 的证明.</strong> 分四种情形，所有常数都只依赖 <span class="math inline">\(p,D\)</span>。</p>
+<ol type="1">
+<li><p><strong><span class="math inline">\(\theta_j=\beta_j\)</span></strong>：记 <span class="math inline">\(G_j(\beta_{\ne j}):=\mathbb E_\gamma F_j\)</span>。在锚点 <span class="math inline">\(\beta_k=\pi/2\)</span>（<span class="math inline">\(k\ne j\)</span>）处由引理 3.1 得 <span class="math inline">\(G_j\ge b_DN^2\)</span>；由引理 2.2 与平均，<span class="math inline">\(|\partial_{\beta_k}G_j|\le L_{p,D}N^2\)</span>（<span class="math inline">\(k\ne j\)</span>）。若 <span class="math inline">\(p=1\)</span>，无其余 <span class="math inline">\(\beta\)</span>，直接有 <span class="math inline">\(\mathbb E_{\theta_{\ne\beta_1}}F_{\beta_1}=\mathbb E_\gamma F_{\beta_1}\ge b_DN^2\)</span>。若 <span class="math inline">\(p\ge2\)</span>，对 <span class="math inline">\(G_j\)</span> 用引理 4.1（<span class="math inline">\(d=p-1\)</span>，<span class="math inline">\(a=b_D\)</span>）得 <span class="math display">\[
+\mathbb E_{\beta_{\ne j}}G_j\ \ge\ \frac{b_D}{2}\Bigl(\frac{\delta_B}{\pi}\Bigr)^{p-1}N^2,\qquad
+\delta_B=\min\{1,\,b_D/(2(p-1)L_{p,D})\}.
+\]</span> 由定义 <span class="math inline">\(\mathbb E_{\theta_{\ne j}}F_j=\mathbb E_{\beta_{\ne j}}G_j\)</span>，得 (0.1)。</p></li>
+<li><p><strong><span class="math inline">\(\theta_j=\gamma_j\)</span>，<span class="math inline">\(j&lt;p\)</span></strong>：其余 <span class="math inline">\(2p-1\)</span> 个角取锚点 (3.4)（其余 <span class="math inline">\(\gamma\)</span> 任取，例如 <span class="math inline">\(0\)</span>）。由引理 3.2，<span class="math inline">\(F_j\ge a_{\gamma,D}N^2\)</span>，其中 <span class="math inline">\(a_{\gamma,D}:=2D^2K_0^22^{-2D}\)</span>。由引理 2.2，对所有 <span class="math inline">\(k\ne j\)</span> 有 <span class="math inline">\(|\partial_{\theta_k}F_j|\le L_{p,D}N^2\)</span>。用引理 4.1（<span class="math inline">\(d=2p-1\)</span>，<span class="math inline">\(a=a_{\gamma,D}\)</span>）得 <span class="math display">\[
+\mathbb E_{\theta_{\ne j}}F_j\ \ge\ \frac{a_{\gamma,D}}{2}\Bigl(\frac{\delta_\gamma}{\pi}\Bigr)^{2p-1}N^2,\qquad
+\delta_\gamma:=\min\{1,\,a_{\gamma,D}/(2(2p-1)L_{p,D})\}.
+\]</span></p></li>
+<li><p><strong><span class="math inline">\(\theta_j=\gamma_p\)</span>，<span class="math inline">\(p\ge2\)</span></strong>：由引理 3.3（Zb224 推论 8.10(a)）直接得 (0.1)。</p></li>
+<li><p><strong><span class="math inline">\(p=1\)</span> 的 <span class="math inline">\(\theta_j=\gamma_1\)</span></strong>：其余唯一变量 <span class="math inline">\(\beta_1\)</span> 取锚点 <span class="math inline">\(\pi/8\)</span>，由引理 3.4，<span class="math inline">\(F_j\ge a_{1,D}N^2\)</span>，<span class="math inline">\(a_{1,D}:=D^22^{-2D-1}\)</span>；由引理 2.2（<span class="math inline">\(k=\beta_1\)</span>）用引理 4.1（<span class="math inline">\(d=1\)</span>）得 <span class="math display">\[
+\mathbb E_{\beta_1}\operatorname{Var}_{\gamma_1}[C]\ \ge\ \frac{a_{1,D}}{2}\Bigl(\frac{\delta_1}{\pi}\Bigr)N^2,\qquad
+\delta_1:=\min\{1,\,a_{1,D}/(2L_{1,D})\}.
+\]</span></p></li>
+</ol>
+<p>取以上（以及 (3.6) 的）常数的最小值即得 <span class="math inline">\(c_{p,D}&gt;0\)</span>，(0.1) 成立。</p>
+<p>最后证明 (0.2)。固定其余角度，<span class="math inline">\(C(\theta_j)\)</span> 是整数频率的三角多项式：对 <span class="math inline">\(\theta_j=\beta_j\)</span>，生成元 <span class="math inline">\(B\)</span> 的本征值为整数；对 <span class="math inline">\(\theta_j=\gamma_j\)</span>，生成元 <span class="math inline">\(C\)</span> 的本征值为整数。写 <span class="math inline">\(C=\sum_{d\in\mathbb Z}c_de^{id\theta_j}\)</span>，则 <span class="math display">\[
+\operatorname{Var}_{\theta_j}[\partial_{\theta_j}C]=\sum_{d\ne0}d^2|c_d|^2
+\ \ge\ \sum_{d\ne0}|c_d|^2=\operatorname{Var}_{\theta_j}[C] .
+\]</span> 于是 (0.2) 由 (0.1) 取平均即得。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="数值核验">§5 数值核验</h2>
+<p>脚本 <code>zb230_fixed_p_all_params.py</code> 的判据 5/5 全过，数据 <code>zb230_fixed_p_all_params.json</code>。</p>
+<p><strong>锚点核对（P1–P3b）：</strong> - <span class="math inline">\(\beta_j\)</span> 锚点：<span class="math inline">\(p=2,3\)</span>、各测试图、各 <span class="math inline">\(j\)</span> 的线路方差与相位态方差一致到 <span class="math inline">\(10^{-7}\)</span>；相位态 <span class="math inline">\(\gamma\)</span> 平均 <span class="math inline">\(H\ge b_DN^2\)</span>（全部图）。 - <span class="math inline">\(\gamma_j\)</span> 锚点：<span class="math inline">\(p=2,3,4\)</span>、<span class="math inline">\(j&lt;p\)</span> 的方差与 <span class="math inline">\(p=2\)</span> 约化线路一致到 <span class="math inline">\(10^{-7}\)</span>，并满足 Zb224 定理 8.14 的界。 - <span class="math inline">\(p=1\)</span> 的 <span class="math inline">\(\gamma_1\)</span>：嵌入 <span class="math inline">\(p=2\)</span> 后满足 <span class="math inline">\(N^2D^2 2^{-2D-1}\)</span>。</p>
+<p><strong><span class="math inline">\(p=3\)</span> 全参数平均（P4；<span class="math inline">\(\mathbb E\operatorname{Var}_{\theta_j}[C]/N^2\)</span>，<span class="math inline">\(N=8\)</span>，<span class="math inline">\(M=12\)</span> 个角度样本）：</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: right;"><span class="math inline">\(\beta_1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\beta_2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\beta_3\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\gamma_1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\gamma_2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\gamma_3\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">cycle (<span class="math inline">\(D=2\)</span>)</td>
+<td style="text-align: right;">0.046</td>
+<td style="text-align: right;">0.048</td>
+<td style="text-align: right;">0.066</td>
+<td style="text-align: right;">0.084</td>
+<td style="text-align: right;">0.054</td>
+<td style="text-align: right;">0.049</td>
+</tr>
+<tr>
+<td style="text-align: left;">regular3 (<span class="math inline">\(D=3\)</span>)</td>
+<td style="text-align: right;">0.036</td>
+<td style="text-align: right;">0.041</td>
+<td style="text-align: right;">0.021</td>
+<td style="text-align: right;">0.088</td>
+<td style="text-align: right;">0.059</td>
+<td style="text-align: right;">0.044</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(p=1\)</span>、<span class="math inline">\(N=8\)</span> 的两方向：cycle 的 <span class="math inline">\(\beta_1,\gamma_1\)</span> 为 <span class="math inline">\(0.052,0.078\)</span>；regular3 为 <span class="math inline">\(0.054,0.062\)</span>。各方向比值在 <span class="math inline">\(N=4,6,8\)</span> 上保持 <span class="math inline">\(O(1)\)</span> 正数，未见随 <span class="math inline">\(N\)</span> 衰减。</p>
+<p><strong>梯度下界（P5）：</strong> <span class="math inline">\(p=1\)</span> 与 <span class="math inline">\(p=3\)</span> 的全部方向，FFT 谱给出的 <span class="math inline">\(\operatorname{Var}_{\theta}[\partial_{\theta}C]\)</span> 均不小于 <span class="math inline">\(\operatorname{Var}_{\theta}[C]\)</span>（逐一检查 <span class="math inline">\(30\)</span> 组样本）。</p>
+<p><strong>Lipschitz 标定（P6）：</strong> <span class="math inline">\(p=3\)</span>、<span class="math inline">\(N=6\)</span>、随机基准点的有限差分 <span class="math inline">\(\max_{j,k\ne j}|\partial F_j/\partial\theta_k|/N^2=0.451\)</span>，与 <span class="math inline">\(\Omega(N^2)\)</span> 标度一致。</p>
+<hr />
+<h2 id="判定与指针">§6 判定与指针</h2>
+<ol type="1">
+<li><strong>判定</strong>：固定 <span class="math inline">\(p,D\)</span> 时，QAOA 的全部 <span class="math inline">\(2p\)</span> 个参数方向 <span class="math inline">\(\beta_1,\dots,\beta_p,\gamma_1,\dots,\gamma_p\)</span> 都有 <span class="math inline">\(\mathbb E_{\theta_{\ne j}}\operatorname{Var}_{\theta_j}[C]\ge c_{p,D}N^2\)</span>，且梯度方差 <span class="math inline">\(\ge c_{p,D}N^2\)</span>（定理 1.1）。指针：§1–§4；脚本 P1–P5。</li>
+<li><strong>判定</strong>：<span class="math inline">\(\beta_j\)</span> 的锚点是相位态方差 <span class="math inline">\(b_DN^2\)</span>（引理 3.1）；<span class="math inline">\(\gamma_j\)</span>（<span class="math inline">\(j&lt;p\)</span>）的锚点是 <span class="math inline">\(p=2\)</span> 约化 <span class="math inline">\(2N^2D^2K_0^22^{-2D}\)</span>（引理 3.2）；<span class="math inline">\(\gamma_p\)</span>（<span class="math inline">\(p\ge2\)</span>）由 Zb224 推论 8.10(a) 给出（引理 3.3）；<span class="math inline">\(p=1\)</span> 的 <span class="math inline">\(\gamma_1\)</span> 锚点为 <span class="math inline">\(N^2D^2 2^{-2D-1}\)</span>（引理 3.4）。指针：§3；P1–P3b。</li>
+<li><strong>判定</strong>：局域生成元给出 <span class="math inline">\(|\partial_{\theta_k}\operatorname{Var}_{\theta_j}[C]|\le L_{p,D}N^2\)</span>（引理 2.2），窗口引理把它转成 (0.1)（引理 4.1、§4）。指针：§2、§4。</li>
+<li><strong>判定</strong>：<span class="math inline">\(p=2\)</span> 的四个方向由 Zb224 定理 8.6、8.9、8.12、8.16 与 Zb229 定理 4.3 给出；本篇定理 1.1 覆盖任意固定 <span class="math inline">\(p\)</span> 的 2p 个方向。指针：§4、§6。</li>
+</ol>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">图取任意简单 <span class="math inline">\(D\)</span>-正则图（<span class="math inline">\(D\ge1\)</span> 固定）</td>
+<td style="text-align: left;"><strong>具名条件（C）</strong></td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">深度 <span class="math inline">\(p\ge1\)</span> 固定</td>
+<td style="text-align: left;"><strong>具名条件（C）</strong>；常数 <span class="math inline">\(c_{p,D}\)</span> 随 <span class="math inline">\(p,D\)</span> 可能指数增长</td>
+<td style="text-align: left;">定理 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\gamma_p\)</span>（<span class="math inline">\(p\ge2\)</span>）的固定 <span class="math inline">\(p\)</span> 下界</td>
+<td style="text-align: left;">引用 Zb224 推论 8.10(a)</td>
+<td style="text-align: left;">引理 3.3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(p=1\)</span> 的 <span class="math inline">\(\gamma_1\)</span> 锚点</td>
+<td style="text-align: left;">引用 Zb224 定理 8.14（嵌入 <span class="math inline">\(p=2\)</span>）</td>
+<td style="text-align: left;">引理 3.4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(p\)</span> 或 <span class="math inline">\(D\)</span> 随 <span class="math inline">\(N\)</span> 增长</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb224 定理 8.6：<span class="math inline">\(5^{-(p-1)}\)</span> 的深度损耗）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">逐点（非平均）下界</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb224 定理 8.1：频率恒等式给出的是平均量）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">典型参数概率下界</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb224 定理 8.1 的二阶矩路线）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">优化质量与近似比</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb224 定理 8.1：梯度方差界不含景观/优化信息）</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lean 形式化</td>
+<td style="text-align: left;"><strong>待形式化</strong></td>
+<td style="text-align: left;">§8</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="自检">§8 自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">引理 2.1</td>
+<td style="text-align: left;">生成元局部、<span class="math inline">\(|\partial_{\theta_k}C|\le C_{p,D}N\)</span></td>
+<td style="text-align: left;">导出＋数值（导数标定）</td>
+<td style="text-align: left;">§2、P6</td>
+</tr>
+<tr>
+<td style="text-align: left;">引理 2.2</td>
+<td style="text-align: left;"><span class="math inline">\(|\partial_{\theta_k}F_j|\le L_{p,D}N^2\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">引理 3.1</td>
+<td style="text-align: left;"><span class="math inline">\(\beta_j\)</span> 锚点 = 相位态方差，<span class="math inline">\(\ge b_DN^2\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§3、P1／P2</td>
+</tr>
+<tr>
+<td style="text-align: left;">引理 3.2</td>
+<td style="text-align: left;"><span class="math inline">\(\gamma_j\)</span>（<span class="math inline">\(j&lt;p\)</span>）锚点 = p=2 约化且 <span class="math inline">\(\ge2N^2D^2K_0^22^{-2D}\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§3、P3</td>
+</tr>
+<tr>
+<td style="text-align: left;">引理 3.3</td>
+<td style="text-align: left;"><span class="math inline">\(\gamma_p\)</span>（<span class="math inline">\(p\ge2\)</span>）全平均下界</td>
+<td style="text-align: left;">引用 Zb224 推论 8.10(a)</td>
+<td style="text-align: left;">§3、P3</td>
+</tr>
+<tr>
+<td style="text-align: left;">引理 3.4</td>
+<td style="text-align: left;"><span class="math inline">\(p=1\)</span> 的 <span class="math inline">\(\gamma_1\)</span> 锚点 <span class="math inline">\(\ge N^2D^2 2^{-2D-1}\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§3、P3b</td>
+</tr>
+<tr>
+<td style="text-align: left;">引理 4.1</td>
+<td style="text-align: left;">锚点窗口 <span class="math inline">\(\to\)</span> 全平均</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 1.1</td>
+<td style="text-align: left;">固定 <span class="math inline">\(p\)</span> 全 <span class="math inline">\(2p\)</span> 方向 <span class="math inline">\(\Omega_{p,D}(N^2)\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§4、P4／P5</td>
+</tr>
+<tr>
+<td style="text-align: left;">梯度版本</td>
+<td style="text-align: left;"><span class="math inline">\(\mathbb E\operatorname{Var}_{\theta_j}[\partial_{\theta_j}C]\ge c_{p,D}N^2\)</span></td>
+<td style="text-align: left;">导出（Zb224 定理 1.1）＋数值</td>
+<td style="text-align: left;">§4、P5</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="量纲">§9 量纲</h2>
+<p>全部为计数、相位角与比值；<span class="math inline">\(b_D\)</span>、<span class="math inline">\(K_0\)</span>、<span class="math inline">\(c_{p,D}\)</span> 是无量纲常数。本篇不引入有量纲常数。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb230,
+  title  = {固定深度全参数：锚点与局域对易子的 Ω(N²) 下界},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb230},
+  url    = {https://sdoygb.github.io/Zero/Zb230/}
+}</pre></div><div class="nav"><a href="../Zb229/">← Zb229</a><a href="../Zb231/">Zb231 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb158 · QED 的 Zero 化：格点顶点、顶点修正与 a_e 的差</title>
+<meta name="description" content="QED 的 Zero 化：格点顶点、顶点修正与 a_e 的差">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb158 · QED 的 Zero 化：格点顶点、顶点修正与 a_e 的差</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb024（γ 矩阵与旋量）、Zb029（协变导数、边相位、荷守恒）、Zb095（光子＝零质量模）、Zb005（色散）、Zb010（支撑锥）、Zb012（泊松核）、Zb025（CPTP 与 GKSL）、Zb157 判定 23.12／23.13（a_e 的 0.247% 差与 A/B 记账）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb158_qed_vertex.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb158_qed_vertex.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-07</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把 QED 的元件逐个放到 Zoo 的舞台上，并指出哪里接不上。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{元件}:\ \text{光子＝零质量模、电子＝有质量模、耦合＝边相位、传播＝支撑锥};\\
+&amp;\textbf{顶点}:\ V=e\sum_x\bar\psi(x)\gamma^\mu\psi(x)A_\mu(x)\ \longleftrightarrow\ U_{x\to x+\hat\mu}\approx1+ieA_\mu;\\
+&amp;\textbf{矩阵元}:\ \langle k&#39;|V|k\rangle=e\,\bar u(k&#39;)\gamma^\mu u(k);\\
+&amp;\textbf{差的位置}:\ a_e\ \text{的 }0.247\%\ \text{落在顶点修正};\\
+&amp;\textbf{空缺}:\ \text{顶点修正与光子自能的圈积分在库内没有计算。}
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>五条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>对照表（§1）</strong>：QED 七元件里六件在库内有对应，只有「重整化／跑动」缺。</li>
+<li><strong>格点顶点（定理 2.2）</strong>：<span class="math inline">\(V\)</span> 在模基下的矩阵元是 <span class="math inline">\(e\,\bar u\gamma^\mu u\)</span>；位移不变性保证它只依赖 <span class="math inline">\(q=k&#39;-k\)</span>。</li>
+<li><strong>顶点强度的位置（判定 2.3）</strong>：<span class="math inline">\(e\)</span> 是边相位系数（Zb029），不是顶点的输出；<strong>顶点的强度由输入定，不由图算定</strong>。</li>
+<li><strong>顶点修正的结构（定理 3.2）</strong>：一阶修正是 <span class="math inline">\(\alpha\)</span> 乘一个紫外由格距截断的圈积分；<strong>格点自动给出截断</strong>。</li>
+<li><strong>差的位置（判定 4.2）</strong>：Zb157 判定 23.12 的 <span class="math inline">\(0.247\%\)</span> 差落在顶点修正，不是 <span class="math inline">\(\alpha\)</span> 的定义（A/B 记账等价，判定 23.13）。</li>
+</ol>
+<p><strong>一处判定</strong>：QED 的「跑动」在库内没有对应物——因为 <span class="math inline">\(\alpha\)</span> 是六项式的值，不随能标变。<strong>这一条是 Zero 化 QED 的真实终点。</strong></p>
+<hr />
+<h2 id="一七元件对照表">一、七元件对照表</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">QED 元件</th>
+<th style="text-align: left;">Zero 对应</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">光子场 <span class="math inline">\(A_\mu\)</span></td>
+<td style="text-align: left;">零质量模（<span class="math inline">\(\omega^2=c^2\lambda(q)\)</span>、<span class="math inline">\(m=0\)</span>）</td>
+<td style="text-align: left;">Zb095 定义 2.1</td>
+<td style="text-align: left;">有</td>
+</tr>
+<tr>
+<td style="text-align: left;">费米子 <span class="math inline">\(\psi\)</span></td>
+<td style="text-align: left;">有质量模 × <span class="math inline">\(\mathbb C^4\)</span> 纤维</td>
+<td style="text-align: left;">Zb157 定义 1.1</td>
+<td style="text-align: left;">有</td>
+</tr>
+<tr>
+<td style="text-align: left;">最小耦合 <span class="math inline">\(D_\mu\)</span></td>
+<td style="text-align: left;">边相位 <span class="math inline">\(U_{x\to x+\hat\mu}\)</span>、协变导数</td>
+<td style="text-align: left;">Zb029 命题 1.5</td>
+<td style="text-align: left;">有</td>
+</tr>
+<tr>
+<td style="text-align: left;">传播子</td>
+<td style="text-align: left;">支撑锥 ＋ 色散</td>
+<td style="text-align: left;">Zb010 定理 2.2、Zb005 定理 2.2</td>
+<td style="text-align: left;">有</td>
+</tr>
+<tr>
+<td style="text-align: left;">顶点</td>
+<td style="text-align: left;">模转换（CPTP）</td>
+<td style="text-align: left;">Zb157 定义 20.1</td>
+<td style="text-align: left;">有</td>
+</tr>
+<tr>
+<td style="text-align: left;">圈图</td>
+<td style="text-align: left;">二阶 Born（势散射）</td>
+<td style="text-align: left;">Zb157 定理 20.16、20.20</td>
+<td style="text-align: left;">部分</td>
+</tr>
+<tr>
+<td style="text-align: left;">重整化／跑动</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><strong>缺</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 「缺一格」听起来轻松，但那一格是 QED 的骨架：没有跑动，就没有「耦合随能标变」这一整层；而 <span class="math inline">\(\alpha\)</span> 在 Zero 里是六项式的<strong>值</strong>（Zb036 定理 5.3），不随任何东西变。</p>
+<hr />
+<h2 id="二格点顶点">二、格点顶点</h2>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（格点顶点）.</strong> 舞台上，电子模与光子模的耦合写成 <span class="math display">\[
+V=e\sum_{x}\bar\psi(x)\gamma^\mu\psi(x)A_\mu(x),
+\tag{2.1}
+\]</span> 它与边相位的展开对应： <span class="math display">\[
+U_{x\to x+\hat\mu}\approx1+ieA_\mu(x).
+\tag{2.2}
+\]</span></p>
+</blockquote>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（顶点矩阵元）.</strong> 在 Bloch 基下， <span class="math display">\[
+\langle k&#39;|V|k\rangle=e\,\bar u(k&#39;)\gamma^\mu u(k)\equiv e\,\Gamma^\mu(k&#39;,k),
+\tag{2.3}
+\]</span> 且只依赖 <span class="math inline">\(q=k&#39;-k\)</span>（平移不变）。</p>
+</blockquote>
+<p><em>证明.</em> 平移不变性给 <span class="math inline">\(V(x,y)=V(x-y)\)</span>；Bloch 基下矩阵元是 Fourier 变换，即 <span class="math inline">\(\bar u\gamma^\mu u\)</span> 乘 <span class="math inline">\(e\)</span>（Zb029 命题 1.5 的边相位与 Zb024 §1 的 <span class="math inline">\(\gamma\)</span> 代数）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验</strong>（脚本组 1）：Clifford 关系、<span class="math inline">\(\mathrm{tr}[\gamma^\mu\gamma^\nu]=4g^{\mu\nu}\)</span>、<span class="math inline">\(\mathrm{tr}[(\not k+m)(\not k&#39;+m)]=4(k\cdot k&#39;+m^2)\)</span> 逐项通过；完整自旋和 (2.4) 引用 QED 的标准结果，脚本只验它的 <span class="math inline">\(\mu\leftrightarrow\nu\)</span> 对称性。 <span class="math display">\[
+\sum_{\rm spins}\bar u(k&#39;)\gamma^\mu u(k)\,\bar u(k)\gamma^\nu u(k&#39;)=4\bigl(k&#39;^\mu k^\nu+k^\mu k&#39;^\nu-g^{\mu\nu}(k\cdot k&#39;-m^2)\bigr),
+\tag{2.4}
+\]</span> 与 QED 的标准结果逐项一致。</p>
+<blockquote>
+<p><strong>判定 2.3（顶点强度的位置）.</strong> <span class="math inline">\(e\)</span> 是<strong>边相位的系数</strong>（Zb029 的输入），不是顶点的输出。顶点只确定「树图顶点的形状」<span class="math inline">\(\Gamma^\mu\)</span>；强度由 <span class="math inline">\(e\)</span> 给。</p>
+</blockquote>
+<p><strong>读法.</strong> 这一条决定了后面的一切：<strong>Zero 里没有「从图算耦合」这条路</strong>。QED 的 <span class="math inline">\(e\)</span> 是拉氏量的参数；Zero 的 <span class="math inline">\(e\)</span> 是边相位的系数；两者都是输入，只是名字不同。</p>
+<hr />
+<h2 id="三顶点修正的一阶结构">三、顶点修正的一阶结构</h2>
+<blockquote>
+<p id="def-3-1"><strong>定义 3.1（顶点修正）.</strong> 一阶修正是 <span class="math display">\[
+\delta\Gamma^\mu(p&#39;,p)=\int_{\rm BZ}\frac{d^4q}{(2\pi)^4}\,\gamma^\alpha\,S(p&#39;+q)\,\gamma^\mu\,S(p+q)\,\gamma^\beta\,D_{\alpha\beta}(q),
+\tag{3.1}
+\]</span> 其中 <span class="math inline">\(S\)</span> 是电子传播子（有质量模）、<span class="math inline">\(D\)</span> 是光子传播子（零质量模）。</p>
+</blockquote>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（紫外由格距截断）.</strong> 在格点上，(3.1) 的积分域是有界的 Brillouin 区，(3.1) 的紫外端被格距 <span class="math inline">\(a\)</span> 截断： <span class="math display">\[
+|q|\le\frac{\pi}{a}.
+\tag{3.2}
+\]</span> 故顶点修正是有限的，不需要额外的紫外正则化。</p>
+</blockquote>
+<p><em>证明.</em> 格点上的动量取值在 BZ 内，<span class="math inline">\(|q|\le\pi/a\)</span>（Zb005 命题 4.2′ 的格距与色散）；(3.1) 的积分域因此有界，紫外发散被截断。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>判定 3.3（顶点修正的量级）.</strong> 由 (3.1)，一阶修正正比于 <span class="math inline">\(e^2\)</span>，即正比于 <span class="math inline">\(\alpha\)</span>；具体系数由 <span class="math inline">\(S,D\)</span> 的谱形定，需要数值圈积分。</p>
+</blockquote>
+<p><strong>读法.</strong> 格点在这里又一次充当正则化：<strong>紫外截断来自舞台，不来自重整化程序</strong>。这与 Zb157 推论 20.17（零模投影去掉红外对数）是同一件事的两端。</p>
+<hr />
+<h3 id="圈积分的数值实部与虚部">3.1 圈积分的数值：实部与虚部</h3>
+<blockquote>
+<p id="thm-3-4"><strong>定理 3.4（数值的两条依赖）.</strong> 在 3D 格点上直接求和 (3.1)（静止电子、<span class="math inline">\(q=(0,\vec q)\)</span>、跳过 <span class="math inline">\(q=0\)</span>）： - 实部有限，但随 <span class="math inline">\(N\)</span>（紫外）增长：<span class="math inline">\(N=8,12,16\)</span> 给 <span class="math inline">\(\operatorname{tr}\delta\Gamma^0=-5.49,-18.54,-43.97\)</span>； - 虚部正比于 <span class="math inline">\(\epsilon\)</span>（<span class="math inline">\(i\epsilon\)</span> 的一阶）：<span class="math inline">\(\epsilon=10^{-2},10^{-3},10^{-4}\)</span> 给 <span class="math inline">\(0.222,0.0223,0.00223\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 数值（脚本 <code>zb158_vertex_loop.py</code>，5/5 PASS）：<span class="math inline">\(S(k)=(\not k+m)/(k^2-m^2+i\epsilon)\)</span>，<span class="math inline">\(D=-1/q^2\)</span>，BZ 求和除以 <span class="math inline">\(N^3\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>判定 3.5（为什么它不能当预言）.</strong> 实部依赖格距 <span class="math inline">\(a\)</span>（<span class="math inline">\(N\)</span> 是紫外截断），虚部依赖 <span class="math inline">\(\epsilon\)</span>；要消掉这两条依赖需要<strong>重整化</strong>——把 <span class="math inline">\(a\)</span> 与 <span class="math inline">\(\epsilon\)</span> 的依赖吸收进参数。库内没有重整化。<strong>这与「跑动缺一格」是同一件事的两面</strong>：没有重整化，就没有能标依赖，也就没有 <span class="math inline">\(\alpha(q)\)</span>。</p>
+</blockquote>
+<p><strong>读法.</strong> 格点给的是<strong>有限的数</strong>（定理 3.4 的实部），但它的值是 <span class="math inline">\(N\)</span> 的函数；<strong>「有限」不等于「可预言」</strong>。这一条把 §1 的「缺一格」落到了具体的数上。</p>
+<hr />
+<h2 id="四0.247-的差落在哪">四、0.247% 的差落在哪</h2>
+<blockquote>
+<p><strong>判定 4.1（A/B 记账等价）.</strong> Zb157 判定 23.13 已给：把几何因子记在 <span class="math inline">\(a_e\)</span> 里（A）或记在 <span class="math inline">\(\alpha\)</span> 的定义里（B）数值等价，两路不消除与实验的 <span class="math inline">\(0.247\%\)</span> 差。</p>
+</blockquote>
+<blockquote>
+<p><strong>判定 4.2（差落在顶点修正）.</strong> 实验要求几何因子 <span class="math inline">\(0.998487\)</span>，公式给 <span class="math inline">\(1.000951\)</span>，相对差 <span class="math inline">\(2.47\times10^{-3}\)</span>。QED 的二阶项 <span class="math inline">\(-0.328(\alpha/\pi)^2\)</span> 给 <span class="math inline">\(-1.5\times10^{-3}\)</span>（相对 <span class="math inline">\(\alpha/(2\pi)\)</span>）——<strong>与这个差同量级</strong>。故差的位置是顶点修正（定义 3.1），不是 <span class="math inline">\(\alpha\)</span> 的定义。</p>
+</blockquote>
+<p><strong>读法（这件事的完整链条）.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">环节</th>
+<th style="text-align: left;">库内状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">树图顶点</td>
+<td style="text-align: left;">✅ 定理 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">顶点强度 <span class="math inline">\(e\)</span></td>
+<td style="text-align: left;">✅ 输入（判定 2.3）</td>
+</tr>
+<tr>
+<td style="text-align: left;">顶点修正的积分形式</td>
+<td style="text-align: left;">✅ 公式 (3.1)</td>
+</tr>
+<tr>
+<td style="text-align: left;">顶点修正的<strong>数值</strong></td>
+<td style="text-align: left;">❌ 未算</td>
+</tr>
+<tr>
+<td style="text-align: left;">与实验的 <span class="math inline">\(0.247\%\)</span> 对账</td>
+<td style="text-align: left;">❌ 待数值</td>
+</tr>
+</tbody>
+</table>
+<p><strong>所以「QED 全 Zero 化」的现状是：公式齐了，数值没算。</strong> 差不在结构，在计算。</p>
+<hr />
+<h2 id="五边界">五、边界</h2>
+<ol type="1">
+<li><strong>跑动缺失</strong>：<span class="math inline">\(\alpha\)</span> 是六项式的值（Zb036 定理 5.3），不随能标变；QED 的 <span class="math inline">\(\alpha(q)\)</span> 在库内没有对应物（对照表最后一行）。</li>
+<li><strong>顶点强度是输入</strong>：<span class="math inline">\(e\)</span> 是边相位系数（判定 2.3）；「从图算 <span class="math inline">\(e\)</span>」这条路在库内不存在。</li>
+<li><strong>圈积分未算</strong>：定义 3.1 只给积分形式；数值需要格点上的 <span class="math inline">\(S,D\)</span> 与 BZ 求和，本篇不做。</li>
+<li><strong>格点截断的物理地位</strong>：<span class="math inline">\(|q|\le\pi/a\)</span> 是舞台的截断（定理 3.2）；把它与 QED 的重整化对应起来是结构选择（<strong>I</strong>），不是定理。</li>
+<li><strong>与 Zb157 的分工</strong>：<span class="math inline">\(a_e\)</span> 的几何式（定理 23.9）与 0.247% 差（判定 23.12）在 Zb157；本篇只定位差落在顶点修正，不给数值。</li>
+<li><strong>开放</strong>：顶点修正的数值与 <span class="math inline">\(a_e\)</span> 的对账——开放（背靠 Zb157 判定 23.12 与本篇定义 3.1）。</li>
+</ol>
+<hr />
+<h2 id="六记账">六、记账</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">光子＝零质量模</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb095 定义 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">电子＝有质量模 × <span class="math inline">\(\mathbb C^4\)</span></td>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;">Zb157 定义 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">边相位 <span class="math inline">\(U\)</span> 与协变导数</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb029 命题 1.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">格点顶点 <span class="math inline">\(V\)</span></td>
+<td style="text-align: left;">定义（与边相位对应）</td>
+<td style="text-align: left;">定义 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">顶点强度 <span class="math inline">\(e\)</span></td>
+<td style="text-align: left;">输入</td>
+<td style="text-align: left;">判定 2.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">圈积分的形式</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">定义 3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">紫外截断 <span class="math inline">\(|q|\le\pi/a\)</span></td>
+<td style="text-align: left;">定理</td>
+<td style="text-align: left;">定理 3.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">与重整化的对应</td>
+<td style="text-align: left;">结构选择（<strong>I</strong>）</td>
+<td style="text-align: left;">边界 4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量纲</strong>：<span class="math inline">\(e\)</span> 是无量纲比（<span class="math inline">\(\alpha=e^2/(4\pi)\)</span>）；<span class="math inline">\(a\)</span> 是锚；本篇不引入新的有量纲常数。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb158,
+  title  = {QED 的 Zero 化：格点顶点、顶点修正与 a_e 的差},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb158},
+  url    = {https://sdoygb.github.io/Zero/Zb158/}
+}</pre></div><div class="nav"><a href="../Zb157/">← Zb157</a><a href="../Zb159/">Zb159 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

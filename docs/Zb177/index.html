@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb177 · SOL 与中性粒子的接口：两点模型的靶板温度与脱靶缺口</title>
+<meta name="description" content="SOL 与中性粒子的接口：两点模型的靶板温度与脱靶缺口">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb177 · SOL 与中性粒子的接口：两点模型的靶板温度与脱靶缺口</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb064（流体只到 Navier–Stokes）、Zb174（0D 设计点）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb177_sol_two_point.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb177_sol_two_point.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-10</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>库内没有 SOL 与中性粒子输运。外部两点模型（F）给 ITER 靶板 <span class="math inline">\(T_t=48\)</span>–<span class="math inline">\(390\ \mathrm{eV}\)</span>（上游 <span class="math inline">\(T_u=200\)</span>–<span class="math inline">\(400\ \mathrm{eV}\)</span>），远高于脱靶判据 <span class="math inline">\(5\ \mathrm{eV}\)</span>；靶板热流 <span class="math inline">\(q_t=q_\parallel\sin\theta\)</span> 在 <span class="math inline">\(0.5^\circ\)</span>–<span class="math inline">\(3^\circ\)</span> 给 <span class="math inline">\(11\)</span>–<span class="math inline">\(67\ \mathrm{MW/m^2}\)</span>。<strong>脱靶必须靠辐射与中性粒子，而这一层库内没有。</strong></p>
+<hr />
+<h2 id="对象">§1 对象</h2>
+<p>SOL 的四个量：上游温度 <span class="math inline">\(T_u\)</span>、靶板温度 <span class="math inline">\(T_t\)</span>、靶板密度 <span class="math inline">\(n_t\)</span>、平行热流 <span class="math inline">\(q_\parallel\)</span>；靶板热流 <span class="math inline">\(q_t=q_\parallel\sin\theta\)</span>。判据：<span class="math inline">\(T_t&lt;5\ \mathrm{eV}\)</span>（脱靶）、<span class="math inline">\(q_t&lt;10\ \mathrm{MW/m^2}\)</span>（稳态）。</p>
+<hr />
+<h2 id="库内依据">§2 库内依据</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Zb064</td>
+<td style="text-align: left;">流体只到 Navier–Stokes 型；<span class="math inline">\(R_{ij}\)</span> 是 C</td>
+</tr>
+<tr>
+<td style="text-align: left;">库内无</td>
+<td style="text-align: left;">鞘层（Bohm 判据）、中性粒子输运、辐射（轫致＋线辐射）在 SOL 的耦合</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定.</strong> 库内能写的只有”热流在磁面上的几何”（<span class="math inline">\(q_t=q_\parallel\sin\theta\)</span>）；两点模型的传导系数与鞘层系数都是外部输入。</p>
+<hr />
+<h2 id="两点模型f">§3 两点模型（F）</h2>
+<p>传导限制： <span class="math display">\[
+T_u^{7/2}-T_t^{7/2}=\frac{7}{2}\frac{q_\parallel L}{\kappa_0},
+\qquad \kappa_0\approx2000\ \mathrm{W/(m\cdot K^{7/2})}.
+\tag{3.1}
+\]</span></p>
+<p>取 ITER：<span class="math inline">\(q_\parallel=1.284\ \mathrm{GW/m^2}\)</span>（<span class="math inline">\(P_{SOL}=100\ \mathrm{MW}\)</span>、<span class="math inline">\(R=6.2\ \mathrm{m}\)</span>、<span class="math inline">\(\lambda_q=2\ \mathrm{mm}\)</span>）、<span class="math inline">\(L=50\ \mathrm{m}\)</span>。常数 <span class="math inline">\(C=(7/2)q_\parallel L/\kappa_0=1.124\times10^8\ \mathrm{K^{7/2}}\)</span>。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(T_u\)</span> / eV</th>
+<th style="text-align: right;">150</th>
+<th style="text-align: right;">200</th>
+<th style="text-align: right;">250</th>
+<th style="text-align: right;">300</th>
+<th style="text-align: right;">400</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(T_t\)</span> / eV</td>
+<td style="text-align: right;">无解</td>
+<td style="text-align: right;">48.4</td>
+<td style="text-align: right;">210</td>
+<td style="text-align: right;">277</td>
+<td style="text-align: right;">390</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(T_u=150\ \mathrm{eV}\)</span> 时传导项已超过 <span class="math inline">\(T_u^{7/2}\)</span>，方程无解——进入鞘层限制/脱靶分支。</p>
+<hr />
+<h2 id="靶板热流">§4 靶板热流</h2>
+<p><span class="math display">\[
+q_t=q_\parallel\sin\theta .
+\tag{4.1}
+\]</span></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(\theta\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0.5^\circ\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1^\circ\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(2^\circ\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(3^\circ\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(q_t\)</span> / <span class="math inline">\(\mathrm{MW/m^2}\)</span></td>
+<td style="text-align: right;">11.2</td>
+<td style="text-align: right;">22.4</td>
+<td style="text-align: right;">44.8</td>
+<td style="text-align: right;">67.2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 要在稳态上限 <span class="math inline">\(10\ \mathrm{MW/m^2}\)</span> 以下，需要 <span class="math inline">\(\theta&lt;0.5^\circ\)</span> 或把 <span class="math inline">\(q_\parallel\)</span> 降一个量级——后者靠辐射/脱靶，正是 §2 的缺口。</p>
+<hr />
+<h2 id="判定表">§5 判定表</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">命题</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;"><span class="math inline">\(q_t=q_\parallel\sin\theta\)</span></td>
+<td style="text-align: left;">导出（几何）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">两点模型 (3.1)</td>
+<td style="text-align: left;">F（<span class="math inline">\(\kappa_0\)</span>、<span class="math inline">\(L\)</span>、<span class="math inline">\(q_\parallel\)</span> 外部）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">表中 <span class="math inline">\(T_t\)</span></td>
+<td style="text-align: left;">数值（代入外部参数）</td>
+<td style="text-align: left;">§3；脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">脱靶判据 <span class="math inline">\(T_t&lt;5\ \mathrm{eV}\)</span>、<span class="math inline">\(q_t&lt;10\ \mathrm{MW/m^2}\)</span></td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">脱靶预测</td>
+<td style="text-align: left;">需要辐射/中性粒子，库内无</td>
+<td style="text-align: left;">§2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话.</strong> 两点模型给的是”未脱靶”的靶板温度；它与 ITER 设计（<span class="math inline">\(5\)</span>–<span class="math inline">\(10\ \mathrm{eV}\)</span>）的差，就是辐射与中性粒子那一层的贡献。</p>
+<hr />
+<h2 id="边界本篇不覆盖的">§6 边界（本篇不覆盖的）</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(\kappa_0\)</span>、<span class="math inline">\(L\)</span>、<span class="math inline">\(\gamma\)</span>、<span class="math inline">\(\lambda_q\)</span> 都是 F</strong>：<span class="math inline">\(\lambda_q\)</span> 本身是经验标定，<span class="math inline">\(L\)</span> 依赖平衡。</li>
+<li><strong>两点模型不含辐射与中性粒子</strong>：所以表里的 <span class="math inline">\(T_t\)</span> 偏高是模型缺口，不是物理结论。</li>
+<li><strong>不覆盖</strong> 脱靶阈值、SOL 电流、ELM 的热脉冲。</li>
+</ol>
+<hr />
+<h2 id="附复跑">附：复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zb177_sol_two_point.py</span></code></pre></div>
+<p>输出 <code>ZeroGPU/results/zb177_sol_two_point.json</code>。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb177,
+  title  = {SOL 与中性粒子的接口：两点模型的靶板温度与脱靶缺口},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb177},
+  url    = {https://sdoygb.github.io/Zero/Zb177/}
+}</pre></div><div class="nav"><a href="../Zb176/">← Zb176</a><a href="../Zb178/">Zb178 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

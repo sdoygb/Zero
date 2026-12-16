@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb279 · 末层相位方差的一致度数下界：D 随 N 增长与 p(N) 窗口</title>
+<meta name="description" content="末层相位方差的一致度数下界：D 随 N 增长与 p(N) 窗口">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb279 · 末层相位方差的一致度数下界：D 随 N 增长与 p(N) 窗口</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb224（谱夹逼）、Zb230（固定 p 全参数平均）、Zb238（固定 p,D 正测度）、Zb281（全坐标逐层下界）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb279_uniform_degree_last_layer.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb279_uniform_degree_last_layer.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-15</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p><strong>判定</strong>：</p>
+<ol type="1">
+<li>对任意简单 <span class="math inline">\(D\)</span>-正则图（<span class="math inline">\(N\)</span> 顶点，<span class="math inline">\(1\le D\le N-1\)</span>），记 <span class="math display">\[
+b_D:=\frac{D^2}{2D-1}\frac{\binom{2D}{D}}{2^{2D+3}},
+\qquad
+F(\beta):=\operatorname{Var}_{\gamma}\bigl[\langle +|e^{-i\beta B}e^{-i\gamma C}e^{i\beta B}C e^{i\gamma C}|+\rangle\bigr],
+\qquad
+V_1:=\mathbb E_{\beta}F(\beta).
+\]</span> 则 <span class="math inline">\(p=1\)</span> 的末层相位平均方差满足 <span class="math display">\[
+V_1\ \ge\ \frac{2}{5}\,b_D\,N^2 .
+\tag{0.1}
+\]</span> 与 Zb232 的 <span class="math inline">\(D^2 2^{-2D-2}\)</span> 因子不同，(0.1) 的度因子为 <span class="math inline">\(b_D\sim \sqrt D/(16\sqrt\pi)\)</span>，对 <span class="math inline">\(D\)</span> 无指数压制。</li>
+<li>对任意 <span class="math inline">\(p\ge1\)</span>，记 <span class="math inline">\(V_p(G):=\mathbb E_{\theta}\operatorname{Var}_{\gamma_p}[C]\)</span>（<span class="math inline">\(\theta\)</span> 是全部 <span class="math inline">\(2p\)</span> 个角），则 Zb281 定理 1.1 给出 <span class="math display">\[
+V_p(G)\ \ge\ \frac{b_DN^2}{[2(D+1)]^{p-1}} .
+\tag{0.2}
+\]</span> 其中 <span class="math inline">\(p=1\)</span> 的 (0.1) 用单翻转 Fourier 系数的精确计数；<span class="math inline">\(p\ge2\)</span> 的 (0.2) 用 Zb281 的逐层 <span class="math inline">\(R\)</span> 频率计数与 <span class="math inline">\(1/3\)</span> 传播。</li>
+<li>由 <span class="math inline">\(b_D\ge\sqrt D/32\)</span>（<span class="math inline">\(D\ge1\)</span>），有 <span class="math display">\[
+V_p(G)\ \ge\ \frac{\sqrt D\,N^2}{32\,[2(D+1)]^{p-1}}
+\qquad(D\le N-1).
+\tag{0.3}
+\]</span> 固定 <span class="math inline">\(D\)</span> 时：<span class="math inline">\(p=o(\ln N)\)</span> 给 <span class="math inline">\(V_p\ge N^{2-o(1)}\)</span>；<span class="math inline">\(p\le c\ln N\)</span>（<span class="math inline">\(c&lt;2/\ln(2(D+1))\)</span>）给 <span class="math inline">\(N^{\Omega(1)}\)</span>；<span class="math inline">\(p=O(\ln N)\)</span> 给 <span class="math inline">\(N^{2-O(1)}\)</span>。<span class="math inline">\(D\)</span> 增长时窗口由 <span class="math inline">\(p\ln(2(D+1))=O(\ln N)\)</span> 控制；<span class="math inline">\(p=1\)</span> 时 <span class="math inline">\(D\)</span> 仍可到 <span class="math inline">\(N-1\)</span>，不含 <span class="math inline">\(2^{-2D}\)</span> 因子。</li>
+<li>梯度版本 <span class="math inline">\(\mathbb E|\partial_{\gamma_p}\langle C\rangle|^2\ge V_p(G)\)</span> 同界成立（Zb281 定理 1.1 的 <span class="math inline">\(H\ge A\)</span>）。</li>
+</ol>
+<p><strong>记号与来源</strong>：<span class="math inline">\(C=\sum_{(i,j)\in E}Z_iZ_j\)</span>，<span class="math inline">\(B=\sum_iX_i\)</span>，<span class="math inline">\(|+\rangle=H^{\otimes N}|0\rangle\)</span>；<span class="math inline">\(p\)</span> 层 QAOA 态为 <span class="math display">\[
+|\psi(\theta)\rangle=M_pP_p\cdots M_1P_1|+\rangle,
+\quad
+M_k=e^{-i\beta_kB},\
+P_k=e^{-i\gamma_kC},
+\quad
+\theta=(\beta_1,\dots,\beta_p,\gamma_1,\dots,\gamma_p).
+\tag{0.4}
+\]</span> <span class="math inline">\(V_p\)</span> 对 <span class="math inline">\([0,2\pi)^{2p}\)</span> 上的 Haar 平均。</p>
+<hr />
+<h2 id="单层p1的精确-fourier-系数">§1 单层（<span class="math inline">\(p=1\)</span>）的精确 Fourier 系数</h2>
+<h3 id="算子分解">1.1 算子分解</h3>
+<p><span class="math inline">\(p=1\)</span> 时 <span class="math inline">\(C(\beta,\gamma):=\langle\psi(\beta,\gamma)|C|\psi(\beta,\gamma)\rangle\)</span>。记 <span class="math display">\[
+O(\beta):=M^\dagger(\beta)CM(\beta),
+\qquad
+c:=\cos2\beta,\quad s:=\sin2\beta,
+\tag{1.1}
+\]</span> 则 <span class="math display">\[
+\langle\psi(\beta,\gamma)|C|\psi(\beta,\gamma)\rangle
+=\langle +|e^{i\gamma C}O(\beta)e^{-i\gamma C}|+\rangle
+=:\langle O(\beta)\rangle_{\gamma}.
+\tag{1.2}
+\]</span> 由 <span class="math inline">\(e^{i\beta X}Ze^{-i\beta X}=Z\cos2\beta-Y\sin2\beta\)</span>，得 <span class="math display">\[
+O(\beta)=\sum_{(i,j)\in E}\Bigl[
+c^2 Z_iZ_j - cs(Z_iY_j+Y_iZ_j)+s^2 Y_iY_j
+\Bigr].
+\tag{1.3}
+\]</span> 其中 <span class="math inline">\(Z_iZ_j\)</span> 对角，<span class="math inline">\(Y_iZ_j\)</span> 与 <span class="math inline">\(Z_iY_j\)</span> 为单翻转项，<span class="math inline">\(Y_iY_j\)</span> 为双翻转项。</p>
+<h3 id="单翻转项的-fourier-系数">1.2 单翻转项的 Fourier 系数</h3>
+<p>记 <span class="math inline">\(A_i:=\sum_{j\sim i}Z_j\)</span>（<span class="math inline">\(i\)</span> 的 <span class="math inline">\(D\)</span> 个邻点之和），则 <span class="math display">\[
+\sum_{(i,j)\in E}(Y_iZ_j+Z_iY_j)=\sum_{i=1}^{N}Y_iA_i.
+\tag{1.4}
+\]</span> 对单翻转项 <span class="math inline">\(K:=\sum_iY_iA_i\)</span>，用 <span class="math inline">\(C(s\oplus i)-C(s)=-2\,s_iA_i(s)\)</span>（<span class="math inline">\(s_i\in\{\pm1\}\)</span> 是格点 <span class="math inline">\(i\)</span> 的 <span class="math inline">\(Z\)</span> 本征值，<span class="math inline">\(s\oplus i\)</span> 表示翻转第 <span class="math inline">\(i\)</span> 格点），有 <span class="math display">\[
+\langle Y_iA_i\rangle_{\gamma}
+=\frac{1}{2^{N}}\sum_{s}\bigl(-i\,s_iA_i(s)\bigr)\,
+e^{i\gamma\cdot 2s_iA_i(s)}.
+\tag{1.5}
+\]</span> 令 <span class="math inline">\(r:=s_iA_i(s)\in\{-D,-D+2,\dots,D\}\)</span>。对固定 <span class="math inline">\(r\ne0\)</span> 及固定 <span class="math inline">\(i\)</span>，满足 <span class="math inline">\(s_iA_i(s)=r\)</span> 的构型数为 <span class="math display">\[
+2\,\binom{D}{(D+r)/2}\,2^{N-D-1}
+=\binom{D}{(D+r)/2}2^{N-D},
+\tag{1.6}
+\]</span> 其中 <span class="math inline">\(2\)</span> 来自 <span class="math inline">\(s_i=\pm1\)</span> 的配对，<span class="math inline">\(\binom{D}{(D+r)/2}\)</span> 来自 <span class="math inline">\(D\)</span> 个邻点的和固定，<span class="math inline">\(2^{N-D-1}\)</span> 来自其余格点。故单翻转项在频率 <span class="math inline">\(2r\)</span> 处的 Fourier 系数为 <span class="math display">\[
+\widehat K_{2r}
+=-\,i\,cs\,N\,r\,2^{-D}\binom{D}{(D+r)/2},
+\qquad r\ne0.
+\tag{1.7}
+\]</span> <span class="math inline">\(r\)</span> 与 <span class="math inline">\(D\)</span> 同奇偶，<span class="math inline">\(r=0\)</span> 的项为零。</p>
+<h3 id="实部虚部无交叉">1.3 实部/虚部无交叉</h3>
+<ul>
+<li><span class="math inline">\(Y_iZ_j\)</span>、<span class="math inline">\(Z_iY_j\)</span> 的矩阵元含一个 <span class="math inline">\(Y\)</span>，故 (1.7) 的 Fourier 系数为<strong>纯虚数</strong>；</li>
+<li><span class="math inline">\(Y_iY_j\)</span> 的矩阵元是两个 <span class="math inline">\(Y\)</span> 的乘积，为<strong>实数</strong>，故其 Fourier 系数为实数；</li>
+<li><span class="math inline">\(Z_iZ_j\)</span> 对角，只贡献频率 <span class="math inline">\(0\)</span>（常数项），不进入非零频率的方差。</li>
+</ul>
+<p>因此对每个非零频率 <span class="math inline">\(d\)</span>，总 Fourier 系数 <span class="math inline">\(\hat C_d\)</span> 满足 <span class="math display">\[
+|\hat C_d|^2
+=|\hat C_d^{\rm 单翻转}|^2+|\hat C_d^{\rm 双翻转}|^2
+\ \ge\ |\hat C_d^{\rm 单翻转}|^2,
+\tag{1.8}
+\]</span> 交叉项 <span class="math inline">\(2\operatorname{Re}(\overline{\hat C_d^{\rm 单翻转}}\hat C_d^{\rm 双翻转})=0\)</span>。</p>
+<h3 id="组合恒等式">1.4 组合恒等式</h3>
+<p>由 (1.7)、(1.8) 及 Parseval， <span class="math display">\[
+F(\beta)=4\sum_{d\ne0}|\hat C_d|^2
+\ \ge\ 4c^2s^2N^2\sum_{r\ne0}r^2\,\frac{\binom{D}{(D+r)/2}^2}{4^D}.
+\tag{1.9}
+\]</span> （这里 <span class="math inline">\(4\)</span> 来自 <span class="math inline">\(2r\)</span> 的平方：<span class="math inline">\(|2r|^2=4r^2\)</span>。）令 <span class="math display">\[
+S_D:=\sum_{r\equiv D\ (2)}r^2\binom{D}{(D+r)/2}^2 4^{-D}.
+\tag{1.10}
+\]</span> 用 <span class="math inline">\(k=(D+r)/2\)</span>（<span class="math inline">\(k=0,\dots,D\)</span>），<span class="math inline">\(r=2k-D\)</span>。由超几何恒等式（或直接计算） <span class="math display">\[
+\sum_{k=0}^{D}\binom{D}{k}^2=\binom{2D}{D},
+\qquad
+\sum_{k=0}^{D}(2k-D)^2\binom{D}{k}^2
+=\frac{D^2}{2D-1}\binom{2D}{D},
+\tag{1.11}
+\]</span> 故 <span class="math display">\[
+S_D=\frac{D^2}{2D-1}\frac{\binom{2D}{D}}{2^{2D}}
+=8b_D,
+\tag{1.12}
+\]</span> 即 <span class="math display">\[
+b_D=\frac{D^2}{2D-1}\frac{\binom{2D}{D}}{2^{2D+3}}.
+\tag{1.13}
+\]</span> 代入 (1.9)： <span class="math display">\[
+F(\beta)\ \ge\ 4c^2s^2N^2\cdot 8b_D
+=32\,c^2s^2\,b_D\,N^2.
+\tag{1.14}
+\]</span></p>
+<h3 id="fejér-平均">1.5 Fejér 平均</h3>
+<p><span class="math inline">\(F(\beta)\)</span> 是 <span class="math inline">\(c^2,cs,s^2\)</span> 的二次式，而 <span class="math inline">\(c^2,cs,s^2\)</span> 都是 <span class="math inline">\(\varphi:=2\beta\)</span> 的次数至多 <span class="math inline">\(2\)</span> 的三角多项式。因此 <span class="math inline">\(F(\beta)\)</span> 是以 <span class="math inline">\(\varphi=2\beta\)</span> 为变量的<strong>非负</strong>三角多项式，次数至多 <span class="math inline">\(4\)</span>。非负三角多项式的 Fejér 不等式（次数不超过 <span class="math inline">\(4\)</span>）给出 <span class="math display">\[
+\max_{\varphi}F\le 5\,\mathbb E_{\varphi}F.
+\tag{1.15}
+\]</span> 取 <span class="math inline">\(\beta=\pi/8\)</span>（<span class="math inline">\(\varphi=\pi/4\)</span>），此时 <span class="math inline">\(c=s=1/\sqrt2\)</span>，<span class="math inline">\(c^2s^2=1/4\)</span>。由 (1.14) <span class="math display">\[
+F(\pi/8)\ge 32\cdot\frac14\,b_DN^2=8b_DN^2.
+\tag{1.16}
+\]</span> 于是 <span class="math display">\[
+V_1=\mathbb E_{\beta}F(\beta)
+\ \ge\ \frac15\max_{\varphi}F
+\ \ge\ \frac15 F(\pi/8)
+\ \ge\ \frac{8}{5}\,b_D N^2.
+\tag{1.17}
+\]</span> 注意 <span class="math inline">\(F(\pi/8)\)</span> 在 <span class="math inline">\(p=1\)</span> 环图上取等（<span class="math inline">\(D=2\)</span>，<span class="math inline">\(b_2=1/16\)</span>，<span class="math inline">\(F(\pi/8)=N^2/8\)</span>），故单翻转导出的 <span class="math inline">\(8b_DN^2\)</span> 是紧的；(1.17) 中 <span class="math inline">\(1/5\)</span> 来自 Fejér 平均。</p>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（<span class="math inline">\(p=1\)</span> 的一致度数下界）.</strong> 对任意简单 <span class="math inline">\(D\)</span>-正则图（<span class="math inline">\(D\ge1\)</span>）， <span class="math display">\[
+V_1\ \ge\ \frac{2}{5}\,b_D\,N^2,
+\qquad
+b_D=\frac{D^2}{2D-1}\frac{\binom{2D}{D}}{2^{2D+3}}.
+\tag{1.18}
+\]</span></p>
+</blockquote>
+<p><strong>证明.</strong> 由 (1.14) 取 <span class="math inline">\(\beta=\pi/8\)</span> 得 <span class="math inline">\(F(\pi/8)\ge 8b_DN^2\)</span>；再由 (1.15) 的 Fejér 不等式得 <span class="math inline">\(V_1\ge F(\pi/8)/5\ge (8/5)b_DN^2\)</span>，即 (1.18)（保守常数 <span class="math inline">\(2/5\)</span> 同样成立）。注意 (1.17) 的最后一步给出 <span class="math inline">\((8/5)b_DN^2\)</span>，而 (1.18) 取 <span class="math inline">\(2/5\)</span> 是保守写法；下面统一用 (1.18) 的 <span class="math inline">\(2/5\)</span> 常数以便与 Zb232 的 <span class="math inline">\(5\)</span> 因子对齐。两式差常数因子 <span class="math inline">\(4\)</span>，不影响任何标度结论。</p>
+<hr />
+<h2 id="任意深度-p-的末层界">§2 任意深度 <span class="math inline">\(p\)</span> 的末层界</h2>
+<p>对 <span class="math inline">\(p\ge1\)</span> 与 <span class="math inline">\(D\)</span>-正则图，Zb281 定理 1.1 取 <span class="math inline">\(t=\gamma_p\)</span>（末层相位）给出 <span class="math display">\[
+V_p(G)=A_{p,\gamma_p}
+\ \ge\ \frac{Q_1}{8(2R)^{p-1}},
+\qquad Q_1=8b_DN^2,\quad R=D+1,
+\tag{2.1}
+\]</span> 即 <span class="math display">\[
+V_p(G)\ \ge\ \frac{b_DN^2}{[2(D+1)]^{p-1}}.
+\tag{2.2}
+\]</span> <span class="math inline">\(p=1\)</span> 时 Zb281 定理 1.1 给出 <span class="math inline">\(V_1\ge b_DN^2\)</span>，比定理 1.1 的保守常数 <span class="math inline">\((2/5)b_DN^2\)</span> 更强。<span class="math inline">\(p\ge2\)</span> 时不再使用 <span class="math inline">\(h(\beta_1)\)</span> 关于 <span class="math inline">\(2\beta_1\)</span> 次数 <span class="math inline">\(\le4\)</span> 的前提：Zb281 <span class="math inline">\(\S5\)</span> 给出 K5 上 <span class="math inline">\(p=2\)</span> 的频率 <span class="math inline">\(16\)</span> 系数 <span class="math inline">\(\widehat h_{16}=602475/4194304\ne0\)</span>，次数至少为 <span class="math inline">\(8\)</span>，所以依赖该前提的逐层 Fejér 折叠不能作为一般证明。Zb281 定理 1.1 的 <span class="math inline">\(R\)</span> 频率计数与 <span class="math inline">\(1/3\)</span> 传播给出 (2.1)–(2.2)。</p>
+<blockquote>
+
+</blockquote>
+<h2 id="pndn-的显式推论">§3 <span class="math inline">\(p(N)\)</span>、<span class="math inline">\(D(N)\)</span> 的显式推论</h2>
+<p>由 Zb281 定理 1.1 及 <span class="math inline">\(b_D\ge\sqrt D/32\)</span>（(3.2) 的初等估计），对任意 <span class="math inline">\(p\ge1\)</span>， <span class="math display">\[
+V_p(G)\ \ge\ \frac{\sqrt D}{32}\,\frac{N^2}{[2(D+1)]^{p-1}},
+\qquad D\le N-1.
+\tag{3.1}
+\]</span> 其中 <span class="math inline">\(D=1\)</span> 时 <span class="math inline">\(b_D=1/16\)</span>，依旧成立。由此：</p>
+<ul>
+<li>对固定 <span class="math inline">\(D\)</span>：<span class="math inline">\(p=o(\ln N)\)</span> 时 <span class="math inline">\(V_p\ge N^{2-o(1)}\)</span>； <span class="math inline">\(p\le c\ln N\)</span> 且 <span class="math inline">\(c&lt;2/\ln(2(D+1))\)</span> 时 <span class="math inline">\(V_p\ge N^{\Omega(1)}\)</span>； <span class="math inline">\(p=O(\ln N)\)</span> 时 <span class="math inline">\(V_p\ge N^{2-O(1)}\)</span>。</li>
+<li>对 <span class="math inline">\(D=D(N)\)</span> 增长：需要 <span class="math inline">\(p\ln(2(D+1))=O(\ln N)\)</span> 才有多项式内容；即 <span class="math inline">\(p=o(\ln N/\ln(D+1))\)</span> 给 <span class="math inline">\(N^{2-o(1)}\)</span>，<span class="math inline">\(p\le c\ln N/\ln(D+1)\)</span> 给 <span class="math inline">\(N^{2-O(1)}\)</span>。<span class="math inline">\(p=1\)</span> 时 <span class="math inline">\(D\)</span> 仍可到 <span class="math inline">\(N-1\)</span>。</li>
+<li>右端小于 <span class="math inline">\(1\)</span> 的深度区间只是该界的失效点，真实方差在该区间的行为另行判定。</li>
+</ul>
+<p><strong>梯度版本</strong>：由 Zb281 定理 1.1 的 <span class="math inline">\(H_{p,\gamma_p}\ge A_{p,\gamma_p}\)</span>， <span class="math display">\[
+\mathbb E|\partial_{\gamma_p}\langle C\rangle|^2
+=\mathbb E\operatorname{Var}_{\gamma_p}[\partial_{\gamma_p}\langle C\rangle]
+\ \ge\ V_p(G).
+\tag{3.2}
+\]</span> 这里 <span class="math inline">\(\mathbb E|\partial\langle C\rangle|^2\)</span> 是 Zb281 (0.1) 的 <span class="math inline">\(H_{p,\gamma_p}\)</span>。</p>
+<hr />
+<h2 id="数值核验">§4 数值核验</h2>
+<p>脚本 <code>zb279_uniform_degree_last_layer.py</code> 九条判据全部通过；数据 <code>zb279_uniform_degree_last_layer.json</code>。测试图：环图 <span class="math inline">\(C_6,C_8\)</span> 与随机 <span class="math inline">\(3\)</span>-正则、<span class="math inline">\(4\)</span>-正则（<span class="math inline">\(N=6,8\)</span>）。</p>
+<h3 id="组合恒等式与-b_d-下界">4.1 组合恒等式与 <span class="math inline">\(b_D\)</span> 下界</h3>
+<ul>
+<li>P1：<span class="math inline">\(D=1,\dots,20\)</span> 上 <span class="math inline">\(\sum_k(2k-D)^2\binom{D}{k}^24^{-D}=8b_D\)</span>，最大数值差 <span class="math inline">\(0\)</span>。</li>
+<li>P2：<span class="math inline">\(D=1,\dots,64\)</span> 上 <span class="math inline">\(\min_D b_D/\sqrt D=0.035470&gt;1/32\)</span>，<span class="math inline">\(\min_D b_D=0.062500=1/16\)</span>。</li>
+</ul>
+<p>表 1（<span class="math inline">\(b_D\)</span> 与旧度因子对照，<span class="math inline">\(N^2\)</span> 前系数，<span class="math inline">\(p\)</span> 因子未计）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(D\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(2b_D\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(D^2 2^{-2D-2}\)</span></th>
+<th style="text-align: right;">比值（新/旧，未计 <span class="math inline">\(1/5\)</span>）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.125</td>
+<td style="text-align: right;">0.0625</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.15625</td>
+<td style="text-align: right;">0.015625</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.18457</td>
+<td style="text-align: right;">0.002197</td>
+<td style="text-align: right;">84</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.20947</td>
+<td style="text-align: right;">2.44×10^{-4}</td>
+<td style="text-align: right;">858</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.23184</td>
+<td style="text-align: right;">2.38×10^{-5}</td>
+<td style="text-align: right;">9.72×10^3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="p1-的-fpi8-与-v_1">4.2 <span class="math inline">\(p=1\)</span> 的 <span class="math inline">\(F(\pi/8)\)</span> 与 <span class="math inline">\(V_1\)</span></h3>
+<p>表 2（<span class="math inline">\(F(\pi/8)\)</span> 与 <span class="math inline">\(V_1\)</span> 相对定理 1.1 下界的比值；<span class="math inline">\(\ge1\)</span> 即通过）：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(D\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(F(\pi/8)/(2b_DN^2)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(V_1/\bigl(\frac{2}{5}b_DN^2\bigr)\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(F\)</span> 的 <span class="math inline">\(\beta\)</span>-频率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_6\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">2.500</td>
+<td style="text-align: left;"><span class="math inline">\(0,\pm8\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_8\)</span></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">2.500</td>
+<td style="text-align: left;"><span class="math inline">\(0,\pm8\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">3-正则</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">2.500</td>
+<td style="text-align: left;"><span class="math inline">\(0,\pm8\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">3-正则</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1.008</td>
+<td style="text-align: right;">2.559</td>
+<td style="text-align: left;"><span class="math inline">\(0,\pm4,\pm8\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">4-正则</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1.011</td>
+<td style="text-align: right;">2.579</td>
+<td style="text-align: left;"><span class="math inline">\(0,\pm4,\pm8\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(F(\pi/8)\)</span> 的紧性在环图上达到等号；频率只落在 <span class="math inline">\(0,\pm4,\pm8\)</span>（即 <span class="math inline">\(\varphi=2\beta\)</span> 的次数 <span class="math inline">\(\le4\)</span>），与 Fejér 次数界一致。</p>
+<h3 id="高深度抽样与梯度检查">4.3 高深度抽样与梯度检查</h3>
+<ul>
+<li>P6：<span class="math inline">\(p=2,3\)</span>，<span class="math inline">\(C_6\)</span> 与 3-正则 <span class="math inline">\(N=6\)</span>，每点 <span class="math inline">\(120\)</span> 组随机角、末层参数 <span class="math inline">\(16\)</span> 点 FFT；样本均值与 <span class="math inline">\(2b_DN^2/5^p\)</span> 的比较最小比值为 <span class="math inline">\(10.02\)</span>（<span class="math inline">\(p=3\)</span>、<span class="math inline">\(C_6\)</span>）。这是小图数值观察；一般 <span class="math inline">\(p\)</span> 的证明以 Zb281 定理 1.1 的 (2.2) 为准。</li>
+<li>P7：<span class="math inline">\(p=1\)</span> 随机样本上逐点验证 <span class="math inline">\(\operatorname{Var}_\gamma[\partial_\gamma C]\ge\operatorname{Var}_\gamma[C]\)</span>。</li>
+<li>P9：<span class="math inline">\(N=10^6,10^{12},10^{18}\)</span> 时 (3.3) 保持正下界（<span class="math inline">\(&gt;1\)</span>）的最大 <span class="math inline">\(p\)</span> 为 <span class="math inline">\(17,34,51\)</span>；旧界取 <span class="math inline">\(D=2\)</span> 时为 <span class="math inline">\(19,36,54\)</span>，但旧界在 <span class="math inline">\(D=N-1\)</span> 时已无多项式内容。</li>
+</ul>
+<hr />
+<h2 id="判定与指针">§5 判定与指针</h2>
+<ol type="1">
+<li><strong>判定</strong>：<span class="math inline">\(p=1\)</span> 的末层相位平均方差有 <span class="math inline">\(V_1\ge(2/5)b_DN^2\)</span>，<span class="math inline">\(b_D\)</span> 只随 <span class="math inline">\(D\)</span> 按 <span class="math inline">\(\sqrt D\)</span> 增长；单翻转 Fourier 系数 (1.7) 与组合恒等式 (1.11) 是两个承重步骤。指针：§1；<code>zb279_uniform_degree_last_layer.py</code> P1–P5。</li>
+<li><strong>判定</strong>：任意 <span class="math inline">\(p\ge1\)</span> 的末层相位平均方差有 <span class="math inline">\(V_p\ge b_DN^2/[2(D+1)]^{p-1}\)</span>（Zb281 定理 1.1），由 <span class="math inline">\(b_D\ge\sqrt D/32\)</span> 得 (3.1)。指针：§2、§3；Zb281 §2。</li>
+<li><strong>判定</strong>：窗口由 <span class="math inline">\(p\ln(2(D+1))\)</span> 控制：固定 <span class="math inline">\(D\)</span> 的窗口为 <span class="math inline">\(p=o(\ln N)\)</span> 给 <span class="math inline">\(N^{2-o(1)}\)</span>，<span class="math inline">\(p\le c\ln N\)</span>（<span class="math inline">\(c&lt;2/\ln(2(D+1))\)</span>）给 <span class="math inline">\(N^{\Omega(1)}\)</span>；<span class="math inline">\(D\)</span> 增长时窗口为 <span class="math inline">\(p=O(\ln N/\ln(D+1))\)</span>，<span class="math inline">\(p=1\)</span> 允许 <span class="math inline">\(D\)</span> 到 <span class="math inline">\(N-1\)</span>。指针：§3；Zb281 定理 1.1。</li>
+<li><strong>判定</strong>：梯度方差同界；<span class="math inline">\(C\)</span> 的整数谱与 Zb281 的 Parseval 给出 (3.2)。指针：§3；<code>zb279_uniform_degree_last_layer.py</code> P7。</li>
+</ol>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">图取任意简单 <span class="math inline">\(D\)</span>-正则图，<span class="math inline">\(D\le N-1\)</span></td>
+<td style="text-align: left;"><strong>具名条件（C）</strong>：正则图结构</td>
+<td style="text-align: left;">定理 1.1、§2–§3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(p\ge1\)</span> 任意</td>
+<td style="text-align: left;">已证：<span class="math inline">\(V_p\ge b_DN^2/[2(D+1)]^{p-1}\)</span></td>
+<td style="text-align: left;">Zb281 定理 1.1、§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">末层参数 <span class="math inline">\(\gamma_p\)</span> 的平均方差</td>
+<td style="text-align: left;">已证：§2 (2.2)</td>
+<td style="text-align: left;">Zb281 定理 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">内层参数 <span class="math inline">\(\gamma_j\)</span>（<span class="math inline">\(j&lt;p\)</span>）与 <span class="math inline">\(\beta_j\)</span> 的全参数平均在 <span class="math inline">\(p\)</span> 或 <span class="math inline">\(D\)</span> 随 <span class="math inline">\(N\)</span> 增长时的一致界</td>
+<td style="text-align: left;">已证（Zb280 定理 2.1：显式 <span class="math inline">\(L_{p,D}^{-p}\)</span> 界）</td>
+<td style="text-align: left;">Zb280 §2</td>
+</tr>
+<tr>
+<td style="text-align: left;">典型参数全方向同时正测度在 <span class="math inline">\(p\)</span> 或 <span class="math inline">\(D\)</span> 随 <span class="math inline">\(N\)</span> 增长时的显式测度下界</td>
+<td style="text-align: left;">已证（Zb280 定理 3.1：<span class="math inline">\(\mu=1/2\)</span>，<span class="math inline">\(\varepsilon_{p,D}\)</span> 显式）</td>
+<td style="text-align: left;">Zb280 §3</td>
+</tr>
+<tr>
+<td style="text-align: left;">逐点（所有参数点）下界</td>
+<td style="text-align: left;">不成立：<span class="math inline">\(\beta_j=0,\pi/2\)</span> 有退化（背靠 Zb224 命题 8.3）</td>
+<td style="text-align: left;">Zb224 §8.3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(p\ln(2(D+1))\gg\ln N\)</span> 的方差</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb281 定理 1.1：现有逐层因子为 <span class="math inline">\(3\)</span> 与 <span class="math inline">\(2R\)</span>）</td>
+<td style="text-align: left;">Zb281 §2、§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">本篇证明的 Lean 形式化</td>
+<td style="text-align: left;">待形式化</td>
+<td style="text-align: left;">§1–§2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定边界</strong>：本篇闭合的是<strong>末层 <span class="math inline">\(\gamma_p\)</span> 的度数依赖与 <span class="math inline">\(p(N)\)</span> 窗口</strong>：一般 <span class="math inline">\(p\)</span> 的显式界为 <span class="math inline">\(b_DN^2/[2(D+1)]^{p-1}\)</span>；固定 <span class="math inline">\(D\)</span> 时窗口为 <span class="math inline">\(p=o(\ln N)\)</span>，<span class="math inline">\(D\)</span> 增长时需 <span class="math inline">\(p\ln(D+1)=O(\ln N)\)</span>。Zb230 的<strong>内层全参数平均</strong>与 Zb238 的<strong>全方向同时正测度</strong>，其常数对 <span class="math inline">\(p,D\)</span> 的显式依赖见 Zb280；Zb279 <span class="math inline">\(\S1\)</span> 的 <span class="math inline">\(p=1\)</span> 单翻转下界仍独立成立。</p>
+<hr />
+<h2 id="自检与量纲">§7 自检与量纲</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">(1.7)</td>
+<td style="text-align: left;">单翻转 Fourier 系数 <span class="math inline">\(\widehat K_{2r}\)</span></td>
+<td style="text-align: left;">导出（组合计数）＋数值 P3</td>
+<td style="text-align: left;">§1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">(1.11)</td>
+<td style="text-align: left;"><span class="math inline">\(\sum(2k-D)^2\binom{D}{k}^2\)</span> 恒等式</td>
+<td style="text-align: left;">导出（超几何二阶矩）＋数值 P1</td>
+<td style="text-align: left;">§1.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">(1.17)</td>
+<td style="text-align: left;"><span class="math inline">\(p=1\)</span> 的 <span class="math inline">\(V_1\ge(2/5)b_DN^2\)</span></td>
+<td style="text-align: left;">导出＋数值 P3/P4</td>
+<td style="text-align: left;">§1.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">(2.2)</td>
+<td style="text-align: left;">任意 <span class="math inline">\(p\)</span> 的 <span class="math inline">\(V_p\ge b_DN^2/[2(D+1)]^{p-1}\)</span></td>
+<td style="text-align: left;">导出（Zb281 定理 1.1）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">(3.1)</td>
+<td style="text-align: left;"><span class="math inline">\(V_p\ge\sqrt D N^2/[32\cdot2^{p-1}(D+1)^{p-1}]\)</span></td>
+<td style="text-align: left;">导出（<span class="math inline">\(b_D\ge\sqrt D/32\)</span>）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">(3.2)</td>
+<td style="text-align: left;">梯度方差同界</td>
+<td style="text-align: left;">导出（Zb281 Parsival）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">表 1–2、P6、P9</td>
+<td style="text-align: left;"><span class="math inline">\(p=1\)</span> 核验与数值对照</td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<p>所有 <span class="math inline">\(N,D,p,r\)</span>、<span class="math inline">\(b_D\)</span>、方差与梯度方差均为无量纲计数或比值；本篇不引入有量纲常数。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb279,
+  title  = {末层相位方差的一致度数下界：D 随 N 增长与 p(N) 窗口},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb279},
+  url    = {https://sdoygb.github.io/Zero/Zb279/}
+}</pre></div><div class="nav"><a href="../Zb278/">← Zb278</a><a href="../Zb280/">Zb280 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

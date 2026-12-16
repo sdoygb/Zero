@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>质量三圆 · 交互式 3D — Zero</title>
+<style>
+  :root {
+    --panel: rgba(8, 14, 30, 0.78);
+    --line: rgba(120, 160, 230, 0.24);
+    --dim: #a3b6d8;
+    --cyan: #70cdff;
+    --violet: #cf80ff;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    background: #01030a; color: #eef4ff;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Arial Unicode MS", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #app {
+    position: fixed; inset: 0;
+    background: radial-gradient(1200px 820px at 48% 46%, #0a1732 0%, #050c1c 44%, #01030a 100%);
+  }
+  #scene {
+    position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+    touch-action: none; outline: none; cursor: grab;
+  }
+  #scene:active { cursor: grabbing; }
+  #labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .lbl {
+    position: absolute; left: 0; top: 0; transform: translate(-50%, -50%);
+    white-space: nowrap; padding: 3px 8px; border-radius: 999px;
+    font-size: 11px; line-height: 1.3; letter-spacing: .02em;
+    background: rgba(5, 11, 25, 0.78);
+    border: 1px solid rgba(120, 170, 240, 0.32);
+    color: #dfeaff; backdrop-filter: blur(6px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .35);
+    opacity: 0; transition: opacity .16s;
+  }
+  .lbl.show { opacity: 1; }
+  .lbl .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 5px; vertical-align: 1px; }
+  .lbl.zero { border-color: rgba(255, 214, 128, .42); color: #ffe8b8; font-size: 11.5px; }
+  .lbl.nu { border-color: rgba(207, 128, 255, .45); color: #e4cbff; }
+
+  .panel {
+    position: absolute; z-index: 5;
+    background: linear-gradient(180deg, rgba(10, 18, 38, 0.82), rgba(6, 11, 24, 0.76));
+    border: 1px solid var(--line); border-radius: 16px;
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.38);
+  }
+  #title { top: 18px; left: 18px; width: 322px; padding: 14px 17px 13px; }
+  .kicker { font-size: 10.5px; letter-spacing: .14em; color: var(--cyan); text-transform: uppercase; }
+  h1 {
+    margin: 4px 0 1px; font-size: 38px; line-height: 1.06; font-weight: 800; letter-spacing: .06em;
+    background: linear-gradient(90deg, #ffffff, #b6d8ff 70%, #9cc4ff);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .subtitle { font-size: 14.5px; color: #c8d9ff; margin: 2px 0 10px; letter-spacing: .02em; }
+  .rule { height: 1px; background: linear-gradient(90deg, rgba(112,205,255,.55), rgba(112,205,255,0)); margin: 8px 0 10px; }
+  .formula { font-size: 12px; line-height: 1.72; color: #aebfe0; }
+  .formula b { color: #f0f6ff; font-weight: 600; }
+  .formula .hl { color: #9be3ff; }
+  .nu-mini {
+    margin-top: 9px; padding-top: 8px; border-top: 1px solid rgba(120,150,210,.18);
+    font-size: 11px; line-height: 1.62; color: #d5b8ff;
+  }
+
+  #controls { top: 18px; right: 18px; width: 238px; padding: 11px 12px 10px; max-height: calc(100vh - 36px); overflow-y: auto; scrollbar-width: thin; }
+  .ctrl-group { margin-bottom: 9px; }
+  .ctrl-group:last-child { margin-bottom: 0; }
+  .ctrl-label { font-size: 10px; letter-spacing: .12em; color: #7f96be; margin: 0 0 6px 2px; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
+  .ctrl-label .val { color: #9fe0ff; letter-spacing: 0; text-transform: none; font-size: 10.5px; font-variant-numeric: tabular-nums; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  button.btn {
+    appearance: none; -webkit-appearance: none; border: 1px solid rgba(110, 150, 220, .28);
+    background: rgba(16, 28, 54, .64); color: #d9e5fb; font-size: 11.5px; line-height: 1.2;
+    padding: 6px 9px; border-radius: 9px; cursor: pointer; transition: all .15s; font-family: inherit;
+    white-space: nowrap;
+  }
+  button.btn:hover { background: rgba(34, 58, 104, .82); border-color: rgba(130, 190, 255, .55); }
+  button.btn.active {
+    background: linear-gradient(180deg, rgba(54, 112, 212, .80), rgba(34, 76, 160, .80));
+    border-color: rgba(145, 205, 255, .82); color: #fff;
+    box-shadow: 0 0 14px rgba(80, 150, 255, .25);
+  }
+  button.btn.warm.active {
+    background: linear-gradient(180deg, rgba(132, 86, 220, .82), rgba(90, 55, 160, .82));
+    border-color: rgba(215, 170, 255, .8);
+  }
+  .size-row { display: flex; align-items: center; gap: 8px; }
+  .size-val { font-size: 10.5px; color: #9fe0ff; min-width: 42px; text-align: right; font-variant-numeric: tabular-nums; }
+  input[type="range"].slider {
+    -webkit-appearance: none; appearance: none; flex: 1; height: 18px; background: transparent; cursor: pointer;
+    accent-color: #70cdff;
+  }
+  input[type="range"].slider::-webkit-slider-runnable-track {
+    height: 4px; border-radius: 999px;
+    background: linear-gradient(90deg, rgba(112,205,255,.65), rgba(120,140,220,.35));
+  }
+  input[type="range"].slider::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 13px; height: 13px; margin-top: -4.5px;
+    border-radius: 50%; background: #eaf7ff; border: 1px solid rgba(112,205,255,.9);
+    box-shadow: 0 0 10px rgba(112,205,255,.65);
+  }
+  input[type="range"].slider::-moz-range-track { height: 4px; border-radius: 999px; background: rgba(120,140,220,.4); }
+  input[type="range"].slider::-moz-range-thumb { width: 13px; height: 13px; border-radius: 50%; background: #eaf7ff; border: 1px solid #70cdff; }
+
+  #legend { left: 18px; bottom: 18px; width: 322px; padding: 11px 15px 10px; }
+  #legend.hidden, #controls.hidden, #title.hidden { display: none; }
+  .legend-head { font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #dfeaff; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center; }
+  .legend-head span { font-size: 10px; color: #7f96be; font-weight: 400; letter-spacing: 0; }
+  .legend-row { display: flex; align-items: center; gap: 8px; font-size: 11.3px; color: #bfd0ec; line-height: 1.55; margin: 3px 0; }
+  .icon { width: 20px; flex: 0 0 20px; display: inline-flex; align-items: center; justify-content: center; height: 12px; }
+  .ico-dot { width: 9px; height: 9px; border-radius: 50%; background: #7bc2ff; box-shadow: 0 0 8px #7bc2ff; }
+  .ico-ring { width: 9px; height: 9px; border-radius: 50%; border: 2px solid #7bc2ff; }
+  .ico-dim { width: 8px; height: 8px; border-radius: 50%; background: #5f6f8f; box-shadow: 0 0 5px rgba(130, 150, 190, .45); }
+  .legend-note { font-size: 10.8px; line-height: 1.55; color: #9fb2d3; margin: 6px 0 0; }
+  .ico-tri { width: 14px; height: 12px; position: relative; }
+  .ico-tri i { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #ff8040; box-shadow: 0 0 6px #ff8040; }
+  .ico-tri i:nth-child(1) { left: 4px; top: 0; }
+  .ico-tri i:nth-child(2) { left: 0; top: 7px; }
+  .ico-tri i:nth-child(3) { left: 8px; top: 7px; }
+  .ico-gold { width: 9px; height: 9px; border-radius: 50%; background: #ffd680; box-shadow: 0 0 9px #ffd680; }
+  .ico-nu { width: 9px; height: 9px; border-radius: 50%; background: #cf80ff; box-shadow: 0 0 9px #cf80ff; }
+  .legend-sep { height: 1px; background: rgba(120, 150, 210, .18); margin: 8px 0 7px; }
+  .nu-note { font-size: 10.8px; line-height: 1.62; color: #cdb8ee; }
+  .nu-note b { color: #eadcff; font-weight: 600; }
+  .nu-note .eq { color: #eaf4ff; font-size: 11.2px; }
+
+  #hint {
+    position: absolute; z-index: 5; left: 50%; bottom: 18px; transform: translateX(-50%);
+    font-size: 10.8px; color: #8ea5c9; background: rgba(4, 8, 18, .62);
+    border: 1px solid rgba(100, 140, 210, .18); padding: 6px 13px; border-radius: 999px;
+    pointer-events: none; white-space: nowrap; backdrop-filter: blur(6px);
+  }
+  #tooltip {
+    position: absolute; z-index: 20; pointer-events: none; display: none;
+    min-width: 190px; max-width: 280px; padding: 10px 12px 9px; border-radius: 12px;
+    background: rgba(6, 12, 26, .95); border: 1px solid rgba(130, 180, 255, .42);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, .55); font-size: 11.5px; line-height: 1.5;
+  }
+  #tooltip .tt-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 2px; }
+  #tooltip .tt-sym { font-size: 17px; font-weight: 700; letter-spacing: .02em; }
+  #tooltip .tt-mass { font-size: 13px; color: #fff; }
+  #tooltip .tt-row { color: #b4c5e0; }
+  #tooltip .tt-row b { color: #e8f1ff; font-weight: 500; }
+  #tooltip .tt-note {
+    margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(120, 150, 210, .2);
+    color: #d9c6ff; font-size: 10.8px; line-height: 1.55;
+  }
+  #tooltip .tt-note.gray { color: #a9bcdb; }
+  #debug-status { position: absolute; left: -9999px; }
+
+  @media (max-width: 960px) {
+    #title { width: 270px; padding: 11px 13px; }
+    h1 { font-size: 30px; }
+    .subtitle { font-size: 12.5px; }
+    .formula { font-size: 11px; }
+    #controls { width: 208px; padding: 9px 10px; }
+    #legend { width: 270px; }
+    #hint { display: none; }
+  }
+  @media (max-width: 700px) {
+    #title { width: calc(100% - 24px); left: 12px; top: 12px; }
+    #controls { top: auto; bottom: 12px; right: 12px; width: 214px; }
+    #legend { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="scene"></canvas>
+  <div id="labels"></div>
+
+  <header class="panel" id="title">
+    <div class="kicker">ZERO · Zb040 §4 · 交互式 3D</div>
+    <h1>质量三圆</h1>
+    <div class="subtitle">三个圆上的全部费米子 · 旋转 / 缩放 / 平移</div>
+    <div class="rule"></div>
+    <div class="formula">
+      公共弦 ℓ 过 (0, 0, ±c)；R<sub>k</sub> = c · sec θ<sub>k</sub>*（θ* = 57.93° / 26.16° / 5.91°）<br>
+      m<sub>s</sub> = κ<sub>s</sub> d² <span class="hl">→ d ∝ √m</span>；<b>±z 两位 = 左右手 L / R</b>（+z 记 L，−z 记 R）<br>
+      远侧 +d 粒子，近侧 −d 反粒子（Zb040 推论 4.3）<br>
+      <b>全部粒子 = 实心小球</b>：亮 = 粒子 · 暗 = 反粒子；夸克 ×3 = 三颗
+    </div>
+    <div class="nu-mini">
+      <span style="white-space:nowrap">ν<sub>L</sub></span> 在左手二重态 L=(ν<sub>L</sub>,e<sub>L</sub>) 内；<span style="white-space:nowrap">ν<sub>R</sub></span> 是第 16 格补位（色单态、T<sub>3</sub>=0、Q=0，无菌；Zb031 定理 1.2/推论 1.3）。
+      <span style="white-space:nowrap">ν<sub>L</sub>–ν<sub>R</sub></span> 相邻（Dirac 边），15 步相干相消 → <span style="white-space:nowrap">m<sub>ν</sub></span> = (0, 8.57, 49.95) meV。
+    </div>
+  </header>
+
+  <aside class="panel" id="controls">
+    <div class="ctrl-group">
+      <div class="ctrl-label">视角</div>
+      <div class="btn-row">
+        <button class="btn" id="btn-reset" title="重置视角（R）">重置视角</button>
+        <button class="btn" id="btn-chord" title="沿公共弦看：三条 120° 投影线">沿弦投影</button>
+        <button class="btn" id="btn-auto" title="自动旋转">自动旋转</button>
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <div class="ctrl-label">放大级数 <span class="val" id="zoom-val">1.0×</span></div>
+      <div class="size-row">
+        <button class="btn" id="zoom-out" title="缩小一级">−</button>
+        <input type="range" class="slider" id="zoom-slider" min="0" max="10" step="1" value="0" aria-label="放大级数">
+        <button class="btn" id="zoom-in" title="放大一级">＋</button>
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <div class="ctrl-label">手征筛选</div>
+      <div class="btn-row">
+        <button class="btn active" data-mode="all">全部</button>
+        <button class="btn" data-mode="L">L 手</button>
+        <button class="btn" data-mode="R">R 手</button>
+        <button class="btn warm" data-mode="nu">中微子</button>
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <div class="ctrl-label">平移窗口</div>
+      <div class="btn-row">
+        <button class="btn" id="pan-left" title="向左平移（← 键）">←</button>
+        <button class="btn" id="pan-up" title="向上平移（↑ 键）">↑</button>
+        <button class="btn" id="pan-down" title="向下平移（↓ 键）">↓</button>
+        <button class="btn" id="pan-right" title="向右平移（→ 键）">→</button>
+        <button class="btn" id="btn-panmode" title="开启后：左键拖动 = 平移（右键拖动 = 旋转）">平移模式</button>
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <div class="ctrl-label">粒子大小 <span class="val" id="size-val">×1.00</span></div>
+      <div class="size-row">
+        <button class="btn" id="size-down" title="缩小一级">−</button>
+        <input type="range" class="slider" id="size-slider" min="0" max="100" step="1" value="76" aria-label="粒子大小">
+        <button class="btn" id="size-up" title="放大一级">＋</button>
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <div class="ctrl-label">三个圆的线宽 <span class="val" id="line-val">×1.00</span></div>
+      <div class="size-row">
+        <button class="btn" id="line-down" title="变细一级">−</button>
+        <input type="range" class="slider" id="line-slider" min="0" max="100" step="1" value="56" aria-label="三个圆的线宽">
+        <button class="btn" id="line-up" title="变粗一级">＋</button>
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <div class="ctrl-label">显示</div>
+      <div class="btn-row">
+        <button class="btn active" id="btn-labels">标签</button>
+        <button class="btn active" id="btn-legend">图例</button>
+        <button class="btn" id="btn-shot">保存 PNG</button>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="panel" id="legend">
+    <div class="legend-head">图例与读法 <span>悬停粒子看详情</span></div>
+    <div class="legend-row"><span class="icon"><span class="ico-dot"></span></span>粒子：亮实心小球（远侧 +d；L / R 手同形）</div>
+    <div class="legend-row"><span class="icon"><span class="ico-dim"></span></span>反粒子：暗实心小球（近侧 −d；需 d ≤ R_k−D_k）</div>
+    <div class="legend-row"><span class="icon"><span class="ico-tri"><i></i><i></i><i></i></span></span>夸克 ×3 色重数：三颗实心小球</div>
+    <div class="legend-row"><span class="icon"><span class="ico-gold"></span></span>零点 γ / g：公共弦两端（+z L 侧 / −z R 侧）</div>
+    <div class="legend-row"><span class="icon"><span class="ico-nu"></span></span>中微子 ν_L / ν_R 贴零点（d ~ 10⁻⁵ c，放大示意）</div>
+    <div class="legend-note">左右手看 ±z 位：+z = L 手，−z = R 手；用上方「L 手 / R 手 / 中微子」筛选。右上「粒子大小」（0.03×–2.6×）与「三个圆的线宽」（0.10×–6.00×）滑块均为对数刻度并配 −/＋ 按钮。</div>
+    <div class="legend-sep"></div>
+    <div class="nu-note">
+      <b>中微子左右手：</b>ν_R = 第 16 格无菌补位；ν_L–ν_R 绕十六格环 15 步、每步 2/9 的相干相消：<br>
+      <span class="eq">m_ν = A²(2/9)¹⁵(0, 3−2√2, 1) = (0, 8.57, 49.95) meV</span>
+    </div>
+  </aside>
+
+  <div id="hint">左键旋转 · 滚轮缩放 · 右键 / 双指拖动平移（或方向键 / ←↑↓→ 按钮 / 平移模式）· 悬停看详情</div>
+  <div id="tooltip"></div>
+  <div id="debug-status"></div>
+</div>
+
+<script>
+/*__THREE_JS__*/
+</script>
+<script>
+/*__ORBIT_JS__*/
+</script>
+<script>
+const DATA = /*__DATA__*/;
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var DEG = Math.PI / 180;
+  var C = DATA.c;
+  var PHI = DATA.phi;
+  var CIRCLES = DATA.circles;
+  var STATES = DATA.states;
+
+  var GEN_COL = { 1: '#5ca8ff', 2: '#c46cff', 3: '#34e8cc' };
+  var LAYER_COL = { nu: '#cf80ff', e: '#7bc2ff', u: '#ff8040', d: '#4fe87a' };
+  var LAYER_NAME = { nu: '中微子层', e: '轻子层', u: '上型层', d: '下型层' };
+  var LAYER_TAG = { nu: '导', e: '导', u: '拟 F', d: '拟 F' };
+  var LAYER_NOTE = {
+    nu: '中微子层：导（Zb031 定理 2.4）；μ 子链等见 Zb040 页脚笔记。',
+    e: '轻子层：导（Zb039 命题 5.1 / Zb157 (0.1)）；质量比 1 : 206.7703 : 3477.473。',
+    u: '上型层：拟 F（Zb160；3 参数对 3 质量的拟合）。',
+    d: '下型层：拟 F（Zb160；3 参数对 3 质量的拟合）。'
+  };
+  var SYM_P = { nu: ['ν₁','ν₂','ν₃'], e: ['e','μ','τ'], u: ['u','c','t'], d: ['d','s','b'] };
+  var SYM_A = { nu: ['ν̄₁','ν̄₂','ν̄₃'], e: ['e⁺','μ⁺','τ⁺'], u: ['ū','c̄','t̄'], d: ['d̄','s̄','b̄'] };
+
+  // ── 场景 / 渲染器 ────────────────────────────────
+  var app = document.getElementById('app');
+  var canvas = document.getElementById('scene');
+  var labelsDiv = document.getElementById('labels');
+  var tooltip = document.getElementById('tooltip');
+  var statusEl = document.getElementById('debug-status');
+
+  var renderer = new THREE.WebGLRenderer({
+    canvas: canvas, antialias: true, alpha: true,
+    preserveDrawingBuffer: true, powerPreference: 'high-performance'
+  });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight, false);
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.NoToneMapping;
+
+  function col(hex) { return new THREE.Color(hex).convertSRGBToLinear(); }
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.05, 400);
+  camera.up.set(0, 0, 1);
+
+  var INIT = {
+    fov: 34,
+    target: new THREE.Vector3(1.2, 0, -0.2),
+    pos: new THREE.Vector3()
+  };
+  (function () {
+    var az = 30 * DEG, el = 15 * DEG, d = 16.5;
+    INIT.pos.set(
+      INIT.target.x + d * Math.cos(el) * Math.cos(az),
+      INIT.target.y + d * Math.cos(el) * Math.sin(az),
+      INIT.target.z + d * Math.sin(el)
+    );
+  })();
+
+  function applyInitView() {
+    controls.autoRotate = false;
+    document.getElementById('btn-auto').classList.remove('active');
+    controls.target.copy(INIT.target);
+    camera.up.set(0, 0, 1);
+    camera.position.copy(INIT.pos);
+    camera.fov = INIT.fov;
+    camera.updateProjectionMatrix();
+    camera.lookAt(controls.target);
+    controls.update();
+    if (typeof updateZoomUI === 'function') updateZoomUI();
+  }
+
+  function applyChordView() {
+    controls.autoRotate = false;
+    document.getElementById('btn-auto').classList.remove('active');
+    controls.target.set(0, 0, 0);
+    camera.up.set(0, 1, 0);
+    camera.position.set(0, 0, 15.5);
+    camera.fov = 40;
+    camera.updateProjectionMatrix();
+    camera.lookAt(controls.target);
+    controls.update();
+  }
+
+  camera.position.copy(INIT.pos);
+  camera.lookAt(INIT.target);
+
+  // ── 灯光 / 星空 ─────────────────────────────────
+  scene.add(new THREE.AmbientLight(0x93a4c8, 0.85));
+  var dl1 = new THREE.DirectionalLight(0xffffff, 0.95); dl1.position.set(12, -10, 14); scene.add(dl1);
+  var dl2 = new THREE.DirectionalLight(0x6fa8ff, 0.55); dl2.position.set(-10, 8, -6); scene.add(dl2);
+  var dl3 = new THREE.DirectionalLight(0xc080ff, 0.35); dl3.position.set(0, 14, 2); scene.add(dl3);
+
+  (function stars() {
+    var N = 520, pos = new Float32Array(N * 3);
+    var seed = 40120;
+    function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+    for (var i = 0; i < N; i++) {
+      var u = rnd(), v = rnd();
+      var th = 2 * Math.PI * u, ph = Math.acos(2 * v - 1);
+      var r = 46 + 46 * rnd();
+      pos[i * 3] = r * Math.sin(ph) * Math.cos(th);
+      pos[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th);
+      pos[i * 3 + 2] = r * Math.cos(ph);
+    }
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    var mat = new THREE.PointsMaterial({ color: col('#b8c9ff'), size: 0.38, sizeAttenuation: true, transparent: true, opacity: 0.62, depthWrite: false });
+    scene.add(new THREE.Points(geo, mat));
+  })();
+
+  // ── 辉光贴图 ────────────────────────────────────
+  function makeGlowTexture() {
+    var c = document.createElement('canvas'); c.width = c.height = 128;
+    var ctx = c.getContext('2d');
+    var g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+    g.addColorStop(0.0, 'rgba(255,255,255,1)');
+    g.addColorStop(0.22, 'rgba(255,255,255,0.72)');
+    g.addColorStop(0.5, 'rgba(255,255,255,0.22)');
+    g.addColorStop(1.0, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 128, 128);
+    return new THREE.CanvasTexture(c);
+  }
+  var GLOW_TEX = makeGlowTexture();
+
+  function glowSprite(color, scale, opacity) {
+    var mat = new THREE.SpriteMaterial({
+      map: GLOW_TEX, color: col(color), blending: THREE.AdditiveBlending,
+      transparent: true, depthWrite: false, opacity: opacity == null ? 0.5 : opacity
+    });
+    var sp = new THREE.Sprite(mat);
+    sp.scale.set(scale, scale, 1);
+    sp.userData.isGlow = true;
+    return sp;
+  }
+
+  // ── 几何缓存 / 材质 ─────────────────────────────
+  var geoCache = {};
+  function sphereGeo(r) { var k = 's' + r; return geoCache[k] || (geoCache[k] = new THREE.SphereGeometry(r, 22, 14)); }
+  function torusGeo(R, t, radial, tubular) {
+    var k = 't' + R + '_' + t + '_' + radial + '_' + tubular;
+    return geoCache[k] || (geoCache[k] = new THREE.TorusGeometry(R, t, radial, tubular));
+  }
+  var matCache = {};
+  function ballMat(layer, hand, anti) {
+    // 全部粒子 = 实心小球：粒子亮、反粒子暗；L / R 手同形（用 ±z 位、标签与筛选区分）
+    var k = 'ball_' + layer + '_' + hand + '_' + (anti ? 'a' : 'p');
+    if (!matCache[k]) {
+      var c0 = col(LAYER_COL[layer]);
+      if (anti) {
+        c0.multiplyScalar(0.48);
+        matCache[k] = new THREE.MeshStandardMaterial({
+          color: c0.clone().multiplyScalar(0.42), emissive: c0, emissiveIntensity: 0.52,
+          roughness: 0.36, metalness: 0.12
+        });
+      } else {
+        if (hand === 'R') c0.lerp(new THREE.Color(1, 1, 1), 0.10);
+        matCache[k] = new THREE.MeshStandardMaterial({
+          color: c0.clone().multiplyScalar(0.44), emissive: c0,
+          emissiveIntensity: hand === 'R' ? 0.96 : 0.86,
+          roughness: 0.27, metalness: 0.18
+        });
+      }
+    }
+    return matCache[k];
+  }
+
+  // ── 三圆 + 公共弦 + 零点 ─────────────────────────
+  var root = new THREE.Group();
+  scene.add(root);
+  var staticGroup = new THREE.Group();
+  root.add(staticGroup);
+
+  function circlePoints(k) {
+    var c = CIRCLES[k], a = PHI[k] * DEG;
+    var ux = Math.cos(a), uy = Math.sin(a), pts = [];
+    for (var i = 0; i < 360; i++) {
+      var psi = i / 360 * Math.PI * 2;
+      var x = c.D + c.R * Math.cos(psi), z = c.R * Math.sin(psi);
+      pts.push(new THREE.Vector3(x * ux, x * uy, z));
+    }
+    return pts;
+  }
+
+  var CIRCLE_BASE_R = 0.013;
+  var CIRCLE_BASE_GLOW = 0.040;
+  var circleCurves = [], circleTubes = [], circleGlows = [];
+  for (var k = 0; k < 3; k++) {
+    var pts = circlePoints(k);
+    var curve = new THREE.CatmullRomCurve3(pts, true, 'centripetal');
+    var mat = new THREE.MeshBasicMaterial({ color: col(GEN_COL[k + 1]) });
+    var tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 320, CIRCLE_BASE_R, 6, true), mat);
+    staticGroup.add(tube);
+    var glowMat = new THREE.MeshBasicMaterial({
+      color: col(GEN_COL[k + 1]), transparent: true, opacity: 0.18,
+      blending: THREE.AdditiveBlending, depthWrite: false
+    });
+    var glowTube = new THREE.Mesh(new THREE.TubeGeometry(curve, 160, CIRCLE_BASE_GLOW, 6, true), glowMat);
+    staticGroup.add(glowTube);
+    circleCurves.push(curve);
+    circleTubes.push(tube);
+    circleGlows.push(glowTube);
+  }
+  var circleLineScale = 1.0;
+  function setCircleLineWidth(factor) {
+    circleLineScale = Math.max(0.10, Math.min(6.0, parseFloat(factor)));
+    var r = CIRCLE_BASE_R * circleLineScale;
+    var gr = CIRCLE_BASE_GLOW * circleLineScale;
+    for (var i = 0; i < 3; i++) {
+      var oldG = circleTubes[i].geometry;
+      circleTubes[i].geometry = new THREE.TubeGeometry(circleCurves[i], 320, r, 6, true);
+      if (oldG && oldG.dispose) oldG.dispose();
+      var oldGl = circleGlows[i].geometry;
+      circleGlows[i].geometry = new THREE.TubeGeometry(circleCurves[i], 160, gr, 6, true);
+      if (oldGl && oldGl.dispose) oldGl.dispose();
+    }
+    var lv = document.getElementById('line-val');
+    if (lv) lv.textContent = '×' + circleLineScale.toFixed(2);
+  }
+
+  // 公共弦
+  (function chord() {
+    var geo = new THREE.CylinderGeometry(0.015, 0.015, 2 * C, 12, 1, false);
+    var mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: col('#ffe3ad') }));
+    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1));
+    staticGroup.add(mesh);
+    var gGeo = new THREE.CylinderGeometry(0.052, 0.052, 2 * C, 10, 1, false);
+    var gMesh = new THREE.Mesh(gGeo, new THREE.MeshBasicMaterial({
+      color: col('#ffc86a'), transparent: true, opacity: 0.12,
+      blending: THREE.AdditiveBlending, depthWrite: false
+    }));
+    gMesh.quaternion.copy(mesh.quaternion);
+    staticGroup.add(gMesh);
+  })();
+
+  // 零点（缩小并与粒子大小联动，避免与旁边的粒子重叠）
+  var ZERO_RADIUS = 0.028;
+  var zeroGroups = [];
+  [-C, C].forEach(function (z) {
+    var zg = new THREE.Group();
+    zg.position.set(0, 0, z);
+    var sp = new THREE.Mesh(sphereGeo(ZERO_RADIUS), new THREE.MeshBasicMaterial({ color: col('#ffd680') }));
+    zg.add(sp);
+    var gl = glowSprite('#ffd680', 0.18, 0.34);
+    zg.add(gl);
+    staticGroup.add(zg);
+    zeroGroups.push(zg);
+  });
+
+  // ── 粒子标记 ────────────────────────────────────
+  var markers = [];
+  var pickables = [];
+
+  function triadOffsets(k) {
+    var a = PHI[k] * DEG;
+    var u = new THREE.Vector3(Math.cos(a), Math.sin(a), 0);
+    var z = new THREE.Vector3(0, 0, 1);
+    var r = 0.055;
+    return [90, 210, 330].map(function (deg) {
+      var t = deg * DEG;
+      return u.clone().multiplyScalar(r * Math.cos(t)).add(z.clone().multiplyScalar(r * Math.sin(t)));
+    });
+  }
+
+  function nuDisplayPositions() {
+    var out = [];
+    STATES.forEach(function (st) {
+      if (st.layer !== 'nu') return;
+      var k = st.gen - 1;
+      var Dk = CIRCLES[k].D, a = PHI[k] * DEG;
+      var ux = Math.cos(a), uy = Math.sin(a), d = 0.16;
+      var zf = Math.sqrt(Math.max(0, C * C + 2 * Dk * d - d * d));
+      var zn = Math.sqrt(Math.max(0, C * C - 2 * Dk * d - d * d));
+      [
+        { kind: 'particle', hand: 'L', x: +d, z: +zf },
+        { kind: 'particle', hand: 'R', x: +d, z: -zf },
+        { kind: 'antiparticle', hand: 'L', x: -d, z: +zn },
+        { kind: 'antiparticle', hand: 'R', x: -d, z: -zn }
+      ].forEach(function (p) {
+        out.push({ state: st, gen: st.gen, layer: 'nu', kind: p.kind, hand: p.hand,
+                   xyz: new THREE.Vector3(p.x * ux, p.x * uy, p.z) });
+      });
+    });
+    return out;
+  }
+
+  function addMarker(st, rec, pos, baseScale) {
+    var layer = st.layer;
+    var isQuark = st.multiplicity === 3;
+    var isNu = layer === 'nu';
+    var hand = rec.hand;
+    var kind = rec.kind;
+    var anti = kind === 'antiparticle';
+    var color = LAYER_COL[layer];
+    var k = st.gen - 1;
+
+    var grp = new THREE.Group();
+    grp.position.copy(pos);
+    root.add(grp);
+    var offs = isQuark ? triadOffsets(k) : [new THREE.Vector3(0, 0, 0)];
+    var meshes = [];
+
+    // 所有粒子与反粒子一律实心小球（L / R 手同形）
+    var baseR = isNu ? 0.040 : (isQuark ? 0.036 : 0.068);
+    var geo = sphereGeo(baseR);
+    var mat = ballMat(layer, hand, anti);
+    offs.forEach(function (off) {
+      var m = new THREE.Mesh(geo, mat);
+      m.position.copy(off);
+      grp.add(m); meshes.push(m);
+    });
+
+    // 很轻的辉光（不改变实心小球形态）
+    var glowScale = isNu ? 0.32 : (isQuark ? 0.21 : 0.32);
+    var glowOp = anti ? 0.045 : 0.16;
+    var gl = glowSprite(color, glowScale, glowOp);
+    gl.position.set(0, 0, 0);
+    grp.add(gl);
+
+    var marker = {
+      group: grp, meshes: meshes, state: st, rec: rec, layer: layer,
+      hand: hand, kind: kind, gen: st.gen, baseScale: baseScale || 1,
+      currentScale: baseScale || 1
+    };
+    meshes.forEach(function (m) { m.userData.marker = marker; });
+    markers.push(marker);
+    return marker;
+  }
+
+  // 非中微子粒子（4 个位置，含反粒子）
+  STATES.forEach(function (st) {
+    if (st.layer === 'nu' || st.mass_MeV === 0) return;
+    Object.keys(st.positions).forEach(function (pk) {
+      var rec = st.positions[pk];
+      if (!rec.xyz || rec.exists === false) return;
+      addMarker(st, rec, new THREE.Vector3(rec.xyz[0], rec.xyz[1], rec.xyz[2]), 1.35);
+    });
+  });
+
+  // 中微子（贴零点放大示意，4 个位置）
+  nuDisplayPositions().forEach(function (rec) {
+    addMarker(rec.state, rec, rec.xyz, 1.35);
+  });
+
+  function updatePickables() {
+    pickables = [];
+    markers.forEach(function (m) {
+      if (m.group.visible) m.meshes.forEach(function (mesh) { pickables.push(mesh); });
+    });
+  }
+  updatePickables();
+
+  // ── 标签（DOM 覆盖层） ───────────────────────────
+  var labelDefs = [
+    { cls: 'zero', html: '<span class="dot" style="background:#ffd680"></span>γ · +z（L 手侧）· ν<sub>L</sub> 贴零点', pos: new THREE.Vector3(0, 0, C), dx: 0, dy: -32 },
+    { cls: 'zero', html: '<span class="dot" style="background:#ffd680"></span>g · −z（R 手侧）· ν<sub>R</sub> 贴零点', pos: new THREE.Vector3(0, 0, -C), dx: 0, dy: 34 }
+  ];
+  // 三圆标签锚点（局部 ψ 角度）
+  [{ k: 0, psi: 90, dx: 0, dy: 24 }, { k: 1, psi: 60, dx: 56, dy: -6 }, { k: 2, psi: 300, dx: 36, dy: 16 }].forEach(function (o) {
+    var c = CIRCLES[o.k], a = PHI[o.k] * DEG;
+    var ux = Math.cos(a), uy = Math.sin(a), psi = o.psi * DEG;
+    var x = c.D + c.R * Math.cos(psi), z = c.R * Math.sin(psi);
+    labelDefs.push({
+      cls: '', html: '<span class="dot" style="background:' + GEN_COL[o.k + 1] + '"></span>第 ' + (o.k + 1) + ' 代圆 · R/c=' + c.R_over_c.toFixed(3),
+      pos: new THREE.Vector3(x * ux, x * uy, z), dx: o.dx, dy: o.dy
+    });
+  });
+
+  var labelsOn = true;
+  labelDefs.forEach(function (d) {
+    var el = document.createElement('div');
+    el.className = 'lbl ' + d.cls;
+    el.innerHTML = d.html;
+    labelsDiv.appendChild(el);
+    d.el = el;
+  });
+
+  function projectToScreen(v) {
+    var p = v.clone().project(camera);
+    return {
+      x: (p.x * 0.5 + 0.5) * window.innerWidth,
+      y: (-p.y * 0.5 + 0.5) * window.innerHeight,
+      behind: p.z > 1 || p.z < -1
+    };
+  }
+
+  function updateLabels() {
+    labelDefs.forEach(function (d) {
+      if (!labelsOn) { d.el.classList.remove('show'); return; }
+      var s = projectToScreen(d.pos);
+      if (s.behind || s.x < -80 || s.x > window.innerWidth + 80 || s.y < -60 || s.y > window.innerHeight + 60) {
+        d.el.classList.remove('show');
+        return;
+      }
+      d.el.style.left = (s.x + d.dx) + 'px';
+      d.el.style.top = (s.y + d.dy) + 'px';
+      d.el.classList.add('show');
+    });
+    // 更新 circle 标签的 dx/dy? (固定)
+  }
+
+  // ── OrbitControls ────────────────────────────────
+  var controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.target.copy(INIT.target);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.085;
+  controls.rotateSpeed = 0.85;
+  controls.zoomSpeed = 0.95;
+  controls.panSpeed = 2.2;
+  controls.screenSpacePanning = true;
+  controls.minDistance = 0.18;
+  controls.maxDistance = 60;
+  controls.zoomSpeed = 2.0;
+  controls.keyPanSpeed = 35;
+  controls.autoRotateSpeed = 0.9;
+  controls.enablePan = true;
+  controls.screenSpacePanning = true;
+  controls.listenToKeyEvents(window);
+  controls.update();
+  canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+  // 放大后自动加快平移：增益 = sqrt(当前放大倍数)，上限 8
+  function currentPanGain() {
+    var z = INIT.pos.distanceTo(INIT.target) / Math.max(0.001, camera.position.distanceTo(controls.target));
+    return Math.min(8, Math.max(1, Math.sqrt(z)));
+  }
+  // 上下左右平移（屏幕空间）：按钮可按住连续移动；方向键由 OrbitControls 处理
+  function panView(dx, dy) {
+    var dist = camera.position.distanceTo(controls.target);
+    var worldPerPx = 2 * dist * Math.tan(camera.fov * DEG / 2) / window.innerHeight;
+    var right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
+    var up = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
+    var step = worldPerPx * 120 * currentPanGain();
+    var delta = right.multiplyScalar(dx * step).add(up.multiplyScalar(dy * step));
+    camera.position.add(delta);
+    controls.target.add(delta);
+    controls.update();
+  }
+  function bindHold(id, dx, dy) {
+    var btn = document.getElementById(id);
+    var timer = null;
+    function step() { panView(dx, dy); }
+    btn.addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      step();
+      timer = setInterval(step, 45);
+      try { btn.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    ['pointerup', 'pointercancel', 'lostpointercapture', 'pointerleave'].forEach(function (ev) {
+      btn.addEventListener(ev, function () { if (timer) { clearInterval(timer); timer = null; } });
+    });
+  }
+  bindHold('pan-left', -1, 0);
+  bindHold('pan-right', 1, 0);
+  bindHold('pan-up', 0, 1);
+  bindHold('pan-down', 0, -1);
+
+  // ── 放大级数（预设级 + 连续滚轮） ────────────────
+  var ZOOM_LEVELS = [1, 1.5, 2, 3, 4, 6, 8, 12, 16, 24, 32];
+  var BASE_DIST = INIT.pos.distanceTo(INIT.target);
+  var zoomSlider = document.getElementById('zoom-slider');
+  var zoomVal = document.getElementById('zoom-val');
+
+  function zoomToDistance(dist) {
+    dist = Math.max(controls.minDistance, Math.min(controls.maxDistance, dist));
+    var dir = camera.position.clone().sub(controls.target).normalize();
+    camera.position.copy(controls.target).add(dir.multiplyScalar(dist));
+    controls.update();
+    updateZoomUI();
+  }
+  function currentZoom() {
+    return BASE_DIST / Math.max(0.001, camera.position.distanceTo(controls.target));
+  }
+  function updateZoomUI() {
+    var z = currentZoom();
+    zoomVal.textContent = (z < 10 ? z.toFixed(1) : z.toFixed(0)) + '×';
+    var best = 0, bestErr = Infinity;
+    for (var i = 0; i < ZOOM_LEVELS.length; i++) {
+      var err = Math.abs(ZOOM_LEVELS[i] - z);
+      if (err < bestErr) { bestErr = err; best = i; }
+    }
+    zoomSlider.value = best;
+    var gain = currentPanGain();
+    controls.panSpeed = 2.2 * gain;
+    controls.keyPanSpeed = 35 * gain;
+  }
+  zoomSlider.addEventListener('input', function () {
+    zoomToDistance(BASE_DIST / ZOOM_LEVELS[parseInt(this.value, 10)]);
+  });
+  document.getElementById('zoom-in').addEventListener('click', function () {
+    zoomToDistance(camera.position.distanceTo(controls.target) / 1.5);
+  });
+  document.getElementById('zoom-out').addEventListener('click', function () {
+    zoomToDistance(camera.position.distanceTo(controls.target) * 1.5);
+  });
+  controls.addEventListener('change', updateZoomUI);
+
+  // 平移模式：左键拖动 = 平移（右键拖动 = 旋转）
+  var panMode = false;
+  var panModeBtn = document.getElementById('btn-panmode');
+  panModeBtn.addEventListener('click', function () {
+    panMode = !panMode;
+    panModeBtn.classList.toggle('active', panMode);
+    controls.mouseButtons.LEFT = panMode ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE;
+    controls.mouseButtons.RIGHT = panMode ? THREE.MOUSE.ROTATE : THREE.MOUSE.PAN;
+    controls.touches.ONE = panMode ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE;
+  });
+
+  // ── 筛选（全部 / L 手 / R 手 / 中微子） + 粒子大小 ───────────
+  var filterMode = 'all';
+  var userScale = 1.0;
+  function applyScale() {
+    markers.forEach(function (m) {
+      var vis = true;
+      if (filterMode === 'L') vis = (m.hand === 'L');
+      else if (filterMode === 'R') vis = (m.hand === 'R');
+      else if (filterMode === 'nu') vis = (m.layer === 'nu');
+      m.group.visible = vis;
+      var nuFactor = (filterMode === 'nu' && m.layer === 'nu') ? 1.2 : 1.0;
+      var sc = m.baseScale * userScale * nuFactor;
+      m.currentScale = sc;
+      m.group.scale.setScalar(sc);
+    });
+    zeroGroups.forEach(function (zg) { zg.scale.setScalar(userScale); });
+    updatePickables();
+  }
+  function applyFilter(mode) {
+    filterMode = mode;
+    applyScale();
+    document.querySelectorAll('[data-mode]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-mode') === mode);
+    });
+    if (mode === 'nu') {
+      var off = camera.position.clone().sub(controls.target);
+      if (off.length() > 9.5) {
+        var dir = off.clone().normalize();
+        controls.target.set(0, 0, 0);
+        camera.position.copy(dir.multiplyScalar(8.8));
+        controls.update();
+      }
+    }
+    if (hovered) setHover(null);
+    tooltip.style.display = 'none';
+  }
+  var sizeSlider = document.getElementById('size-slider');
+  var sizeVal = document.getElementById('size-val');
+  var SIZE_MIN = 0.03, SIZE_MAX = 2.6;
+  function sizeFromSlider(v) {
+    return SIZE_MIN * Math.pow(SIZE_MAX / SIZE_MIN, parseFloat(v) / 100);
+  }
+  function sliderFromSize(sv) {
+    return 100 * Math.log(sv / SIZE_MIN) / Math.log(SIZE_MAX / SIZE_MIN);
+  }
+  function setParticleSize(v, fromSlider) {
+    userScale = Math.max(SIZE_MIN, Math.min(SIZE_MAX, parseFloat(v)));
+    if (!fromSlider) sizeSlider.value = Math.round(sliderFromSize(userScale));
+    sizeVal.textContent = '×' + userScale.toFixed(2);
+    if (hovered) setHover(null);
+    applyScale();
+  }
+  sizeSlider.addEventListener('input', function () { setParticleSize(sizeFromSlider(this.value), true); });
+  document.getElementById('size-down').addEventListener('click', function () {
+    setParticleSize(userScale / 1.35);
+  });
+  document.getElementById('size-up').addEventListener('click', function () {
+    setParticleSize(userScale * 1.35);
+  });
+  setParticleSize(1.0);
+
+  // 三个圆的线宽（对数 100 级：0.10×–6.00×）
+  var lineSlider = document.getElementById('line-slider');
+  var lineVal = document.getElementById('line-val');
+  var LINE_MIN = 0.10, LINE_MAX = 6.0;
+  function lineFromSlider(v) { return LINE_MIN * Math.pow(LINE_MAX / LINE_MIN, parseFloat(v) / 100); }
+  function sliderFromLine(sv) { return 100 * Math.log(sv / LINE_MIN) / Math.log(LINE_MAX / LINE_MIN); }
+  function setCircleLineWidthUI(v, fromSlider) {
+    var f = Math.max(LINE_MIN, Math.min(LINE_MAX, parseFloat(v)));
+    if (!fromSlider) lineSlider.value = Math.round(sliderFromLine(f));
+    lineVal.textContent = '×' + f.toFixed(2);
+    setCircleLineWidth(f);
+  }
+  lineSlider.addEventListener('input', function () { setCircleLineWidthUI(lineFromSlider(this.value), true); });
+  document.getElementById('line-down').addEventListener('click', function () {
+    setCircleLineWidthUI(circleLineScale / 1.35);
+  });
+  document.getElementById('line-up').addEventListener('click', function () {
+    setCircleLineWidthUI(circleLineScale * 1.35);
+  });
+  lineSlider.value = Math.round(sliderFromLine(1.0));
+  lineVal.textContent = '×1.00';
+  setCircleLineWidth(1.0);
+  document.querySelectorAll('[data-mode]').forEach(function (b) {
+    b.addEventListener('click', function () { applyFilter(b.getAttribute('data-mode')); });
+  });
+
+  // ── 悬停提示 ────────────────────────────────────
+  var raycaster = new THREE.Raycaster();
+  var pointer = new THREE.Vector2();
+  var pointerInside = false;
+  var lastPointer = { x: 0, y: 0 };
+  var hovered = null;
+  var dragging = false;
+
+  function symbolFor(st, hand, anti) {
+    var base = (anti ? SYM_A : SYM_P)[st.layer][st.gen - 1];
+    var s = base + '_' + hand;
+    if (st.layer === 'u' || st.layer === 'd') s += '×3';
+    return s;
+  }
+
+  function tooltipHTML(m) {
+    var st = m.state, rec = m.rec;
+    var anti = rec.kind === 'antiparticle';
+    var col = LAYER_COL[m.layer];
+    var sym = symbolFor(st, rec.hand, anti);
+    var handTxt = rec.hand === 'L' ? 'L 手（+z 位）' : 'R 手（−z 位）';
+    var posTxt = anti ? '反粒子（近侧 −d）' : '粒子（远侧 +d）';
+    var massTxt = st.mass_text;
+    if (m.layer === 'nu') massTxt += '（贴零点，放大示意）';
+    var rows = '';
+    rows += '<div class="tt-row">层：<b>' + LAYER_NAME[m.layer] + '</b> · ' + LAYER_TAG[m.layer] + '</div>';
+    rows += '<div class="tt-row">手：<b>' + handTxt + '</b> · ' + posTxt + '</div>';
+    if (m.layer === 'nu') {
+      rows += '<div class="tt-row">d/c：真实 ~10⁻⁵ c，显示放大 d≈0.16</div>';
+    } else {
+      rows += '<div class="tt-row">d/cap：<b>' + (st.d_over_cap * 100).toFixed(1) + '%</b>' +
+              (st.multiplicity === 3 ? ' · 色重数 ×3' : '') + '</div>';
+    }
+    var note;
+    if (m.layer === 'nu') {
+      if (rec.hand === 'R') {
+        note = 'ν_R 是第 16 格补位：色单态、T₃=0、Q=0，无菌（Zb031 定理 1.2 / 推论 1.3）。ν_L–ν_R 相邻 Dirac 边经 15 步相干相消（每步 2/9）给 m_ν = (0, 8.57, 49.95) meV（定理 2.4）。';
+      } else {
+        note = 'ν_L 在左手二重态 L=(ν_L,e_L) 内；ν_L–ν_R 相邻 Dirac 边绕十六格环 15 步、每步 2/9 的相干相消给出 meV 质量（Zb031 §2）。三支的区分来自左右震荡平台，不是 120° 相位旋转。';
+      }
+      if (anti) note += ' 反粒子位按 Zb040 推论 4.3 同列；Majorana / Dirac 属结构选择 (I)。';
+    } else if (m.layer === 'e') {
+      note = '轻子层：三代比 1 : 206.7703 : 3477.473 由 A_s=√2、θ₀=2π/3+2/9 导出（Zb039 命题 5.1）。';
+    } else if (m.layer === 'u' || m.layer === 'd') {
+      note = '该质量层三代为拟合（F）：3 参数对 3 质量，零自由度，无预言（Zb160）。';
+    } else {
+      note = '';
+    }
+    return '<div class="tt-head"><span class="tt-sym" style="color:' + col + '">' + sym + '</span>' +
+           '<span class="tt-mass">' + massTxt + '</span></div>' + rows +
+           (note ? '<div class="tt-note' + (m.layer === 'nu' ? '' : ' gray') + '">' + note + '</div>' : '');
+  }
+
+  function positionTooltip(x, y) {
+    tooltip.style.display = 'block';
+    var tw = tooltip.offsetWidth || 230, th = tooltip.offsetHeight || 140;
+    var px = Math.min(window.innerWidth - tw - 12, x + 18);
+    var py = Math.min(window.innerHeight - th - 12, y + 18);
+    if (px < 8) px = 8;
+    if (py < 8) py = 8;
+    tooltip.style.left = px + 'px';
+    tooltip.style.top = py + 'px';
+  }
+
+  function setHover(m) {
+    if (hovered === m) return;
+    if (hovered && hovered.group) hovered.group.scale.setScalar(hovered.currentScale);
+    hovered = m;
+    if (hovered) {
+      hovered.group.scale.setScalar(hovered.currentScale * 1.28);
+      tooltip.innerHTML = tooltipHTML(hovered);
+    }
+  }
+
+  function clearHover() {
+    if (hovered) {
+      hovered.group.scale.setScalar(hovered.currentScale);
+      hovered = null;
+    }
+    tooltip.style.display = 'none';
+  }
+
+  function doRaycast() {
+    if (!pointerInside || dragging) return;
+    raycaster.setFromCamera(pointer, camera);
+    var hits = raycaster.intersectObjects(pickables, false);
+    if (hits.length) {
+      var mk = hits[0].object.userData.marker;
+      setHover(mk);
+      positionTooltip(lastPointer.x, lastPointer.y);
+    } else {
+      clearHover();
+    }
+  }
+
+  canvas.addEventListener('pointermove', function (e) {
+    var r = canvas.getBoundingClientRect();
+    lastPointer.x = e.clientX; lastPointer.y = e.clientY;
+    pointer.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+    pointer.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+    pointerInside = true;
+  });
+  canvas.addEventListener('pointerleave', function () { pointerInside = false; clearHover(); });
+  controls.addEventListener('start', function () { dragging = true; clearHover(); });
+  controls.addEventListener('end', function () { dragging = false; });
+
+  // ── 按钮绑定 ────────────────────────────────────
+  document.getElementById('btn-reset').addEventListener('click', applyInitView);
+  document.getElementById('btn-chord').addEventListener('click', applyChordView);
+  document.getElementById('btn-auto').addEventListener('click', function () {
+    controls.autoRotate = !controls.autoRotate;
+    this.classList.toggle('active', controls.autoRotate);
+  });
+  var labelsBtn = document.getElementById('btn-labels');
+  labelsBtn.addEventListener('click', function () {
+    labelsOn = !labelsOn;
+    labelsBtn.classList.toggle('active', labelsOn);
+    if (!labelsOn) labelDefs.forEach(function (d) { d.el.classList.remove('show'); });
+  });
+  var legendBtn = document.getElementById('btn-legend');
+  legendBtn.addEventListener('click', function () {
+    var el = document.getElementById('legend');
+    el.classList.toggle('hidden');
+    legendBtn.classList.toggle('active', !el.classList.contains('hidden'));
+  });
+  document.getElementById('btn-shot').addEventListener('click', function () {
+    renderer.render(scene, camera);
+    var a = document.createElement('a');
+    a.download = 'zb040_mass_circle_3d.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  });
+
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'r' || e.key === 'R') applyInitView();
+    if (e.key === '1') applyFilter('all');
+    if (e.key === '2') applyFilter('L');
+    if (e.key === '3') applyFilter('R');
+    if (e.key === '4') applyFilter('nu');
+  });
+
+  window.addEventListener('resize', function () {
+    var w = window.innerWidth, h = window.innerHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false);
+  });
+
+  // ── 主循环 ──────────────────────────────────────
+  var clock = 0;
+  function animate() {
+    requestAnimationFrame(animate);
+    controls.update();
+    if (!labelsOn) {
+      labelDefs.forEach(function (d) { d.el.classList.remove('show'); });
+    } else {
+      updateLabels();
+    }
+    doRaycast();
+    renderer.render(scene, camera);
+  }
+
+  // 初始状态
+  applyFilter('all');
+  if (window.innerWidth < 900) {
+    document.getElementById('legend').classList.add('hidden');
+    document.getElementById('btn-legend').classList.remove('active');
+  }
+  animate();
+  statusEl.textContent = 'READY:' + markers.length + ' markers';
+  window.__viewerReady = true;
+  window.__viewer = {
+    camera: camera, controls: controls, markers: markers, renderer: renderer, scene: scene,
+    applyFilter: applyFilter, applyInitView: applyInitView, applyChordView: applyChordView,
+    panView: panView, setParticleSize: setParticleSize,
+    zoomToDistance: zoomToDistance, currentZoom: currentZoom, ZOOM_LEVELS: ZOOM_LEVELS,
+    currentPanGain: currentPanGain, SIZE_MIN: SIZE_MIN, SIZE_MAX: SIZE_MAX,
+    setCircleLineWidth: setCircleLineWidthUI, get circleLineScale() { return circleLineScale; },
+    get circleRadius() { return circleTubes[0].geometry.parameters.radius; },
+    get zeroRadius() { return ZERO_RADIUS; },
+    LINE_MIN: LINE_MIN, LINE_MAX: LINE_MAX,
+    get hovered() { return hovered; }, get filterMode() { return filterMode; },
+    get userScale() { return userScale; },
+    get panMode() { return panMode; }
+  };
+})();
+</script>
+</body>
+</html>

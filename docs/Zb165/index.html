@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb165 · 导纳依赖势：本构那一笔、非线性化与叠加失效的签名</title>
+<meta name="description" content="导纳依赖势：本构那一笔、非线性化与叠加失效的签名">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb165 · 导纳依赖势：本构那一笔、非线性化与叠加失效的签名</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb004（交换导纳与流）、Zb008（差分能量、边可迁 ⟹ 均匀、度规反解）、Zb009（边权＝闭环计数）、Zb012（泊松、定理 3.8 叠加精确成立）、Zb046（二阶小量的阶）、Zb164（位移的宇宙账）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb165_constitutive.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb165_constitutive.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-09</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zb164 §4.3 指出：度规的输入链 <span class="math inline">\(h\leftarrow Q\leftarrow K\leftarrow\)</span> 图里，「导纳 <span class="math inline">\(K\)</span> 从哪来」是唯一还空着的一环；把 <span class="math inline">\(K\)</span> 写成势的函数，位移就接到度规上。本篇把这一笔正式化，并算出它的全部后果。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{形式}:\quad K_{ij}=f\bigl((\varphi_i-\varphi_j)^2\bigr),\ f\ge0\quad(\text{对称＋平移不变导出偶函数});\\
+&amp;\textbf{有下界}:\quad \lambda\ge0\iff E[\varphi]\ \text{有下界};\\
+&amp;\textbf{方程}:\quad N(\varphi)=L\varphi+2\lambda\,Q(\varphi),\qquad Q_i=\sum_{j\sim i}(\varphi_i-\varphi_j)^3;\\
+&amp;\textbf{守恒}:\quad \mathbf 1^{\mathsf T}N(\varphi)\equiv0\quad\Longrightarrow\quad \text{零和仍必要};\\
+&amp;\textbf{叠加}:\quad R(\lambda)=\lambda R_1+O(\lambda^2),\qquad R_1\propto s^{3};\\
+&amp;\textbf{度规}:\quad \Delta Q^{ij}=\lambda\sum_e d_e^{2}e^{i}e^{j},\quad \Delta h\propto\lambda .
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p>三条正面结果：本构的形式被对称性与有下界<strong>定到只剩一个偶函数</strong>（§1）；非线性化的可观测签名是<strong>叠加失效</strong>，其一阶系数可解析算出并在某个配置上是精确整数 <span class="math inline">\(27\)</span>（§3）；度规的修正是<strong>一阶且携带荷的方向信息</strong>（§5）。</p>
+<p><strong>一处记账</strong>：<span class="math inline">\(K=f(d^2)\)</span> 这一笔是<strong>具名条件（C）</strong>。框架对它不作全称判断——它只约束 <span class="math inline">\(f\)</span> 的奇偶性与符号（§1），不约束 <span class="math inline">\(f\)</span> 的形状。</p>
+<hr />
+<h2 id="结论表">§0 结论表</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">问题</th>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">导纳可以是势的函数吗</td>
+<td style="text-align: left;">可以，但形式被两条约束钉死：对称＋平移不变 ⟹ 偶函数；有下界 ⟺ <span class="math inline">\(\lambda\ge0\)</span></td>
+<td style="text-align: left;">§1，定理 1.2／1.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">它和「边可迁 ⟹ 均匀」冲突吗</td>
+<td style="text-align: left;">不冲突，但后者退化：只给「所有边共用一个 <span class="math inline">\(f\)</span>」，不再给 <span class="math inline">\(K_e\equiv\kappa\)</span></td>
+<td style="text-align: left;">§1，判定 1.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">方程变成什么</td>
+<td style="text-align: left;"><span class="math inline">\(L\varphi+2\lambda Q(\varphi)=-x\)</span>，<span class="math inline">\(Q\)</span> 是逐边差的三次和</td>
+<td style="text-align: left;">§2，定理 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">守恒还在吗</td>
+<td style="text-align: left;">在：<span class="math inline">\(\mathbf 1^{\mathsf T}N\equiv0\)</span>，零和仍必要</td>
+<td style="text-align: left;">§2，定理 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">什么被打破了</td>
+<td style="text-align: left;">叠加：<span class="math inline">\(R(\lambda)=\lambda R_1+O(\lambda^2)\)</span>，<span class="math inline">\(R_1\propto s^3\)</span></td>
+<td style="text-align: left;">§3，定理 3.2／命题 3.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">解存在吗</td>
+<td style="text-align: left;">小 <span class="math inline">\(\lambda\)</span> 唯一；大 <span class="math inline">\(\lambda\)</span> 时 Picard 不收敛但解仍在</td>
+<td style="text-align: left;">§4，判定 4.2／4.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">度规怎么变</td>
+<td style="text-align: left;"><span class="math inline">\(\Delta Q=C\)</span>，各向异性；<span class="math inline">\(\Delta h\propto\lambda\)</span></td>
+<td style="text-align: left;">§5，定理 5.1／判定 5.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">这一笔是哪一档</td>
+<td style="text-align: left;">具名条件（C）</td>
+<td style="text-align: left;">§6</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="本构形式被什么钉死">§1 本构：形式被什么钉死</h2>
+<h3 id="定义">1.1 定义</h3>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（本构）.</strong> 设势 <span class="math inline">\(\varphi\in\mathbb R^{V}\)</span>。称 <span class="math display">\[
+K_{ij}=f\bigl((\varphi_i-\varphi_j)^2\bigr),\qquad f:\mathbb R_{\ge0}\to\mathbb R_{\ge0}
+\tag{1.1}
+\]</span> 为<strong>导纳本构</strong>；<span class="math inline">\(\lambda:=f&#39;(0)\)</span> 是它在 <span class="math inline">\(d=0\)</span> 处的一阶系数。取 <span class="math inline">\(f(u)=1+\lambda u\)</span> 时称<strong>二次本构</strong>。</p>
+</blockquote>
+<p>框架里 <span class="math inline">\(K\)</span> 的身份是给定输入：交换导纳在定义处就是已给的对称非负矩阵（Zb004 定义 7.1），差分能量也取给定的 <span class="math inline">\(K\)</span>（Zb008 定理 4.1）。本构 (1.1) 把「给定」换成「由势给出」，这是<strong>输入形式的更换</strong>，其形状仍是输入。</p>
+<h3 id="两条约束">1.2 两条约束</h3>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（对称＋平移不变 ⟹ 偶函数）.</strong> 若 <span class="math inline">\(K_{ij}=K_{ji}\)</span> 且 <span class="math inline">\(K_{ij}\)</span> 在整体平移 <span class="math inline">\(\varphi\mapsto\varphi+c\mathbf 1\)</span> 下不变，则 <span class="math inline">\(K_{ij}\)</span> 只依赖 <span class="math inline">\((\varphi_i-\varphi_j)^2\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 由 <span class="math inline">\(K_{ij}=K_{ji}\)</span>，<span class="math inline">\(K_{ij}\)</span> 是 <span class="math inline">\(d_{ij}\)</span> 的偶函数；由平移不变，<span class="math inline">\(K_{ij}\)</span> 只含差 <span class="math inline">\(d_{ij}\)</span> 而不含 <span class="math inline">\(\varphi_i+\varphi_j\)</span> 的组合。偶函数在 <span class="math inline">\(d\)</span> 上的展开只含偶次幂 <span class="math inline">\(d^{2k}\)</span>，故 <span class="math inline">\(K_{ij}\)</span> 是 <span class="math inline">\((\varphi_i-\varphi_j)^2\)</span> 的函数。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>推论.</strong> <span class="math inline">\(f\)</span> 的展开 <span class="math inline">\(f(u)=f_0+f_1u+f_2u^2+\cdots\)</span> 中<strong>最低的非平凡项是 <span class="math inline">\(u=d^2\)</span></strong>——即导纳对势的依赖<strong>一阶必为二次</strong>。这不是选择，是对称性的后果。</p>
+<blockquote>
+<p id="thm-1-3"><strong>定理 1.3（有下界 <span class="math inline">\(\iff\lambda\ge0\)</span>）.</strong> 取二次本构。能量 <span class="math display">\[
+E[\varphi]=\frac12\sum_{i\sim j}\bigl(1+\lambda d_{ij}^2\bigr)d_{ij}^2
+\tag{1.2}
+\]</span> 在 <span class="math inline">\(\varphi\)</span> 上一致有下界当且仅当 <span class="math inline">\(\lambda\ge0\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 令 <span class="math inline">\(u=d^2\ge0\)</span>，单边被加项为 <span class="math inline">\(\frac12(u+\lambda u^2)\)</span>。<span class="math inline">\(\lambda\ge0\)</span> 时它是 <span class="math inline">\(u\)</span> 的凸二次型且 <span class="math inline">\(\ge0\)</span>，故 <span class="math inline">\(E\ge0\)</span>。<span class="math inline">\(\lambda&lt;0\)</span> 时取 <span class="math inline">\(u&gt;-1/\lambda\)</span>，则 <span class="math inline">\(u+\lambda u^2&lt;0\)</span> 且随 <span class="math inline">\(u\to\infty\)</span> 按 <span class="math inline">\(-\lambda u^2\)</span> 发散到 <span class="math inline">\(-\infty\)</span>，故无下界。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 A2）.</strong> <span class="math inline">\(\lambda=-0.5\)</span> 时 <span class="math inline">\(d=1.4199\)</span> 处 <span class="math inline">\(K=-0.0100\)</span>；<span class="math inline">\(\lambda=-0.01\)</span> 时 <span class="math inline">\(d=10.04\)</span> 处 <span class="math inline">\(K=-0.0100\)</span>——临界距离 <span class="math inline">\(d_\ast=(-1/\lambda)^{1/2}\)</span>，越过即变负。</p>
+<blockquote>
+<p><strong>判定 1.4（与「边可迁 ⟹ 均匀」的关系）.</strong> Zb008 命题 5.1 的前提是「导纳在自同构下不变」。在本构 (1.1) 下，自同构同时搬动 <span class="math inline">\(\varphi\)</span>，故该前提要求 <span class="math inline">\(\varphi\)</span> 也在舞台的平移下不变——这只有在 <span class="math inline">\(\varphi\)</span> 为常数时成立。因此在 <span class="math inline">\(\lambda\ne0\)</span> 的一般情形，命题 5.1 的结论退化为<strong>所有边共用一个 <span class="math inline">\(f\)</span></strong>，不再给出 <span class="math inline">\(K_e\equiv\kappa\)</span>。</p>
+</blockquote>
+<p><strong>读法.</strong> 均匀导纳不是被推翻，是被<strong>收回到 <span class="math inline">\(\lambda=0\)</span> 那一支</strong>。这一点与 Zb164 判定 4.2 是同一条结构的两面：<span class="math inline">\(\lambda=0\)</span> 时度规不随荷动，<span class="math inline">\(\lambda\ne0\)</span> 时动。</p>
+<hr />
+<h2 id="非线性方程">§2 非线性方程</h2>
+<h3 id="方程">2.1 方程</h3>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（欧拉–拉格朗日）.</strong> 取二次本构与能量 (1.2)，平衡方程 <span class="math inline">\(\partial E/\partial\varphi=-x\)</span> 为 <span class="math display">\[
+N(\varphi):=L\varphi+2\lambda\,Q(\varphi)=-x,\qquad
+Q_i(\varphi):=\sum_{j\sim i}(\varphi_i-\varphi_j)^3 .
+\tag{2.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 单边贡献 <span class="math inline">\(\frac12(u+\lambda u^2)\)</span>，<span class="math inline">\(u=d^2\)</span>，<span class="math inline">\(\partial u/\partial\varphi_i=2d\)</span>。故 <span class="math inline">\(\partial E/\partial\varphi_i=\sum_{j\sim i}\bigl[\tfrac12(1+2\lambda u)\cdot 2d\bigr]=\sum_j d(1+2\lambda d^2)\)</span>。 拆开：<span class="math inline">\(\sum_j d=(L\varphi)_i\)</span>，<span class="math inline">\(2\lambda\sum_j d^3=2\lambda Q_i\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>线性极限（判据 B1、B1′）.</strong> <span class="math inline">\(\lambda=0\)</span> 时 (2.1) 化为 <span class="math inline">\(L\varphi=-x\)</span>，与 Zb012 定义 1.1 逐字一致；解的残差 <span class="math inline">\(9.8\times10^{-15}\)</span>。</p>
+<h3 id="守恒还在">2.2 守恒还在</h3>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（守恒不因非线性而失）.</strong> <span class="math inline">\(\mathbf 1^{\mathsf T}N(\varphi)\equiv0\)</span> 对一切 <span class="math inline">\(\varphi\)</span> 与一切 <span class="math inline">\(\lambda\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(Q_i\)</span> 的每一项 <span class="math inline">\(d^3\)</span> 在边的两端等量反号，求和抵消；<span class="math inline">\(L\mathbf 1=0\)</span>（Zb008 定理 4.1）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>推论（零和仍必要）.</strong> 由定理 2.2，<span class="math inline">\(N(\varphi)=-x\)</span> 可解 <span class="math inline">\(\Longrightarrow\mathbf 1^{\mathsf T}x=0\)</span>。这与 Zb012 定理 1.2 的必要方向同一条。</p>
+<p><strong>机器核验（判据 A3、F1）.</strong> 随机 <span class="math inline">\(\varphi\)</span> 上 <span class="math inline">\(\mathbf 1^{\mathsf T}N=0.0\)</span>；非零和源 <span class="math inline">\(\delta=e_0\)</span> 的残差 <span class="math inline">\(0.04167=1/24\)</span>，与 <span class="math inline">\(|Q|/n\)</span> 相等——与 Zb164 判据 A 同值。</p>
+<blockquote>
+<p><strong>判定 2.3（充分性）.</strong> <span class="math inline">\(\lambda\ne0\)</span> 时「零和 ⟹ 可解」的充分方向在库内<strong>开放</strong>（背靠 Zb012 定理 1.2 的线性情形与 §4 的数值求根）。线性情形的可解性是定理；非线性情形只核到「有零和源时求根收敛、无零和源时残差恒为 <span class="math inline">\(|Q|/n\)</span>」。</p>
+</blockquote>
+<hr />
+<h2 id="叠加失效唯一的可观测签名">§3 叠加失效：唯一的可观测签名</h2>
+<h3 id="定义与定理">3.1 定义与定理</h3>
+<blockquote>
+<p id="def-3-1"><strong>定义 3.1（叠加残差）.</strong> 取两个源 <span class="math inline">\(x_1,x_2\in H_Q\)</span>，令 <span class="math inline">\(\varphi_j\)</span> 解 <span class="math inline">\(N(\varphi_j)=-x_j\)</span>、<span class="math inline">\(\varphi_{12}\)</span> 解 <span class="math inline">\(N(\varphi_{12})=-(x_1+x_2)\)</span>。称 <span class="math display">\[
+R:=\bigl\|\varphi_{12}-\varphi_1-\varphi_2\bigr\|_\infty
+\tag{3.1}
+\]</span> 为<strong>叠加残差</strong>。</p>
+</blockquote>
+<p><span class="math inline">\(\lambda=0\)</span> 时 <span class="math inline">\(R=0\)</span> 是 Zb012 定理 3.8；本构 (1.1) 把这个前提换掉，于是：</p>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（一阶系数）.</strong> 设 <span class="math inline">\(\varphi_0^{\delta}:=-L^{+}\delta\)</span> 是线性解。则 <span class="math display">\[
+R(\lambda)=\lambda R_1+O(\lambda^2),\qquad
+R_1=2\Bigl\|L^{+}\bigl[Q(\varphi_0^{\delta_1+\delta_2})-Q(\varphi_0^{\delta_1})-Q(\varphi_0^{\delta_2})\bigr]\Bigr\|_\infty .
+\tag{3.2}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 展开 <span class="math inline">\(\varphi=\varphi_0+\lambda\varphi_1+O(\lambda^2)\)</span>，代入 (2.1) 得 <span class="math inline">\(\lambda\)</span> 阶方程 <span class="math inline">\(L\varphi_1=-2Q(\varphi_0)\)</span>，即 <span class="math inline">\(\varphi_1=-2L^{+}Q(\varphi_0)\)</span>。三支解相减，零阶项抵消（线性叠加），一阶项即 (3.2)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-3"><strong>命题 3.3（强度标度）.</strong> 若源按 <span class="math inline">\(x\mapsto sx\)</span> 放大，则 <span class="math inline">\(R_1\mapsto s^3R_1\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\varphi_0\)</span> 与 <span class="math inline">\(x\)</span> 线性，<span class="math inline">\(Q\)</span> 是 <span class="math inline">\(\varphi\)</span> 的三次齐次，<span class="math inline">\(L^{+}\)</span> 线性。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="数值">3.2 数值</h3>
+<p><strong>机器核验（判据 C）.</strong> 链 <span class="math inline">\(P_{24}\)</span>，位移对 <span class="math inline">\(\delta_1=e_{12}-e_3\)</span>、<span class="math inline">\(\delta_2=e_{20}-e_8\)</span>：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: left;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">解析 <span class="math inline">\(R_1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(27.000000000000\)</span>（精确整数）</td>
+</tr>
+<tr>
+<td style="text-align: left;">数值 <span class="math inline">\(R(\lambda)/\lambda\)</span>，<span class="math inline">\(\lambda=10^{-6}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(26.9992\)</span>（相对差 <span class="math inline">\(3\times10^{-5}\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(R_1(s=1,2,3,4)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(27,\ 216,\ 729,\ 1728\)</span>（<span class="math inline">\(R_1/s^3=27.0\)</span> 全同）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(R/(\lambda R_1)\)</span>，<span class="math inline">\(\lambda=10^{-4},10^{-3},10^{-2},5\times10^{-2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.997,\ 0.971,\ 0.774,\ 0.415\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> <span class="math inline">\(R_1=27\)</span> 是该配置（链长、位移对）的数，不是普适常数；可搬动的是三条结构：<strong>残差 <span class="math inline">\(\propto\lambda\)</span></strong>（定理 3.2）、<strong>残差 <span class="math inline">\(\propto s^3\)</span></strong>（命题 3.3）、<strong>大 <span class="math inline">\(\lambda\)</span> 时偏离一阶并饱和</strong>（末行四数）。</p>
+<blockquote>
+<p><strong>判定 3.4（可证伪签名）.</strong> 若导纳依赖势，则把两件东西分别挪动与一起挪动，得到的势<strong>不相等</strong>；差值在弱场下 <span class="math inline">\(\propto\lambda\cdot(\text{荷})^3\)</span>。线性泊松给的是零差值（Zb012 定理 3.8），故这差值是一个干净的判别量。</p>
+</blockquote>
+<hr />
+<h2 id="自洽解与它的边界">§4 自洽解与它的边界</h2>
+<p>本构把方程变成隐式：<span class="math inline">\(K\)</span> 依赖 <span class="math inline">\(\varphi\)</span>，<span class="math inline">\(\varphi\)</span> 又依赖 <span class="math inline">\(K\)</span>。解它的最简迭代是</p>
+<p><span class="math display">\[
+\varphi^{(k+1)}=-L^{+}\bigl[x+2\lambda Q(\varphi^{(k)})\bigr],
+\tag{4.1}
+\]</span></p>
+<p>其零阶步就是线性解。</p>
+<blockquote>
+<p><strong>判定 4.1（小 <span class="math inline">\(\lambda\)</span> 收敛）.</strong> <span class="math inline">\(P_{24}\)</span> 上 <span class="math inline">\(\lambda=0.01\)</span> 用 <span class="math inline">\(11\)</span> 步、<span class="math inline">\(\lambda=0.05\)</span> 用 <span class="math inline">\(23\)</span> 步收敛到残差 <span class="math inline">\(&lt;10^{-14}\)</span>。</p>
+</blockquote>
+<blockquote>
+<p><strong>判定 4.2（收敛域的边界）.</strong> 同一配置下 <span class="math inline">\(\lambda=0.5\)</span> 时 (4.1) 在 <span class="math inline">\(4000\)</span> 步内不收敛。这是<strong>迭代的</strong>边界，不是方程的性质边界。</p>
+</blockquote>
+<p><strong>机器核验（判据 D3）.</strong> 不用 (4.1)，改用直接求根：<span class="math inline">\(\lambda=0.5\)</span> 时求得的解残差 <span class="math inline">\(1.8\times10^{-11}\)</span>。<strong>解存在，迭代不收敛。</strong></p>
+<blockquote>
+<p><strong>判定 4.3（非线性压缩）.</strong> <span class="math inline">\(|V|=24\)</span> 的链上，<span class="math inline">\(\varphi\)</span> 的最大幅值随 <span class="math inline">\(\lambda\)</span> 单调下降：线性 <span class="math inline">\(7.042\)</span>；<span class="math inline">\(\lambda=0.001\)</span> 为 <span class="math inline">\(7.028\)</span>、<span class="math inline">\(0.01\)</span> 为 <span class="math inline">\(6.915\)</span>、<span class="math inline">\(0.1\)</span> 为 <span class="math inline">\(6.159\)</span>、<span class="math inline">\(0.3\)</span> 为 <span class="math inline">\(5.342\)</span>、<span class="math inline">\(1.0\)</span> 为 <span class="math inline">\(4.294\)</span>。</p>
+</blockquote>
+<p><strong>读法.</strong> 二次本构是「梯度大则导纳大」——高梯度区被<strong>摊平</strong>，所以势的对比度下降。这与 Zb046 的 Schur 补方向相反：那里消去快模会<strong>修正</strong>慢模，这里导纳自己随场变，表现为<strong>压缩</strong>。</p>
+<p><strong>记账.</strong> 判定 4.3 是数值事实，不是定理：它没有闭式证明，只在这一个舞台与这一族 <span class="math inline">\(f\)</span> 上核过。</p>
+<hr />
+<h2 id="度规">§5 度规</h2>
+<h3 id="修正的公式">5.1 修正的公式</h3>
+<blockquote>
+<p id="thm-5-1"><strong>定理 5.1（导纳修正传递到度规）.</strong> 由 <span class="math inline">\(Q^{ij}=\sum_e K_e e^{i}e^{j}\)</span> 与 (1.1)， <span class="math display">\[
+\Delta Q^{ij}=\lambda\sum_e d_e^{2}\,e^{i}e^{j}+O(\lambda^2).
+\tag{5.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 代入 <span class="math inline">\(K_e=1+\lambda d_e^2\)</span>，与 <span class="math inline">\(\lambda=0\)</span> 的 <span class="math inline">\(Q_0^{ij}=\sum_e e^ie^j\)</span> 相减。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 E1）.</strong> 周期方格 <span class="math inline">\(12\times12\)</span>、<span class="math inline">\(\lambda=0.1\)</span>、源为 <span class="math inline">\((0,0)\to(1,0)\)</span> 的单位位移：</p>
+<p><span class="math display">\[
+\Delta Q=\begin{pmatrix}0.032313&amp;0\\0&amp;0.014901\end{pmatrix},
+\]</span></p>
+<p>两个对角元之比 <span class="math inline">\(2.17\)</span>，交叉项为零。同一舞台上把源换成对角位移 <span class="math inline">\((0,0)\to(4,4)\)</span> 时，<span class="math inline">\(\Delta Q=\mathrm{diag}(0.047784,0.047784)\)</span>。</p>
+<blockquote>
+<p><strong>判定 5.2（各向异性来自源的形状）.</strong> <span class="math inline">\(\Delta Q\)</span> 一般各向异性；各向异性度由<strong>荷分布的方向结构</strong>给定，不由 <span class="math inline">\(\lambda\)</span> 给定（<span class="math inline">\(\lambda\)</span> 只给整体幅度）。沿对角对称的源给各向同性的 <span class="math inline">\(\Delta Q\)</span>，局域源给各向异性的 <span class="math inline">\(\Delta Q\)</span>。</p>
+</blockquote>
+<h3 id="度规改变的量级">5.2 度规改变的量级</h3>
+<p><strong>机器核验（判据 E2）.</strong> 三维方格 <span class="math inline">\(8^3\)</span>、源为单位位移，<span class="math inline">\(\Delta h\)</span> 的相对量级：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(\lambda\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(\max|\Delta h|/\max|h|\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.0\)</span>（Zb164 判定 4.2）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(0.01\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(4.85\times10^{-6}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(0.05\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2.41\times10^{-5}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>比值 <span class="math inline">\(4.96\)</span> 与 <span class="math inline">\(\lambda\)</span> 比值 <span class="math inline">\(5\)</span> 一致，即 <span class="math inline">\(\Delta h/h\propto\lambda\)</span>。</p>
+<blockquote>
+<p><strong>判定 5.3（把 Zb164 的缺口补上）.</strong> Zb164 §4.3 的链 <span class="math inline">\(\delta\to\Delta\varphi\to\Delta K\to\Delta Q\to\Delta h\)</span> 在本构 (1.1) 下接通：每一环都有显式式（定理 2.1、定理 5.1），<span class="math inline">\(\lambda=0\)</span> 时整条链归零（回到 Zb164 判定 4.2）。</p>
+</blockquote>
+<blockquote>
+<p><strong>判定 5.4（<span class="math inline">\(\lambda\)</span> 的观测上界）.</strong> 由 <span class="math inline">\(\Delta h/h\approx 4.8\times10^{-4}\,\lambda\)</span>，度规的相对改变被压在 <span class="math inline">\(\varepsilon\)</span> 以下要求 <span class="math inline">\(\lambda&lt;\varepsilon/4.8\times10^{-4}\)</span>。<span class="math inline">\(\varepsilon=10^{-5}\)</span> 给 <span class="math inline">\(\lambda&lt;0.021\)</span>。</p>
+</blockquote>
+<hr />
+<h2 id="这一笔是哪一档">§6 这一笔是哪一档</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">要素</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathbf 1^{\mathsf T}x=0\)</span></td>
+<td style="text-align: left;">零和</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">定理 2.2，Zb012 定理 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(f\)</span> 为偶函数</td>
+<td style="text-align: left;">对称＋平移不变</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">定理 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\lambda\ge0\)</span></td>
+<td style="text-align: left;">能量有下界</td>
+<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;">定理 1.3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(f\)</span> 的形状（<span class="math inline">\(f_2,f_3,\dots\)</span>）</td>
+<td style="text-align: left;">高于二次的项</td>
+<td style="text-align: left;"><strong>具名条件（C）</strong></td>
+<td style="text-align: left;">无额外约束；本篇只算 <span class="math inline">\(f=1+\lambda u\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\lambda\)</span> 的值</td>
+<td style="text-align: left;">一阶系数</td>
+<td style="text-align: left;"><strong>具名条件（C）</strong></td>
+<td style="text-align: left;">同上</td>
+</tr>
+<tr>
+<td style="text-align: left;">舞台 <span class="math inline">\(\Gamma\)</span>、截断 <span class="math inline">\(k\)</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb006 定义 1.1、Zb009</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>判定 6.1（本构的档位）.</strong> 框架对本构的<strong>形状</strong>只给两条约束（偶、非负），不给 <span class="math inline">\(f\)</span> 的其余自由度；因此 <span class="math inline">\(f\)</span> 是具名条件（C），<span class="math inline">\(\lambda\)</span> 是它的一个参数。可搬动的结论是「若 <span class="math inline">\(f\ne\)</span> 常数，则三条后果成立」（定理 2.1、3.2、5.1），不是「<span class="math inline">\(f\)</span> 必不为常数」。</p>
+</blockquote>
+<p><strong>与两条既有取值并列.</strong> 导纳在库内已有两个来源：边可迁下的均匀化（Zb008 命题 5.1）与闭环计数（Zb009 定理 1.2）。本构 (1.1) 是第三个入口。三者的关系是<strong>分档</strong>而非冲突：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">入口</th>
+<th style="text-align: left;">给出</th>
+<th style="text-align: center;">依赖 <span class="math inline">\(\varphi\)</span></th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">边可迁 ⟹ 均匀</td>
+<td style="text-align: left;"><span class="math inline">\(K_e\equiv\kappa\)</span></td>
+<td style="text-align: center;">否</td>
+<td style="text-align: left;">导出（条件定理）</td>
+</tr>
+<tr>
+<td style="text-align: left;">闭环计数</td>
+<td style="text-align: left;"><span class="math inline">\(w^{(k)}_{ij}=k(A^{k-1})_{ij}\)</span></td>
+<td style="text-align: center;">否</td>
+<td style="text-align: left;">导出</td>
+</tr>
+<tr>
+<td style="text-align: left;">本构 (1.1)</td>
+<td style="text-align: left;"><span class="math inline">\(K=f(d^2)\)</span></td>
+<td style="text-align: center;">是</td>
+<td style="text-align: left;"><strong>具名条件（C）</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="记账表">§7 记账表</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">账</th>
+<th style="text-align: left;"><span class="math inline">\(\lambda=0\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(\lambda\ne0\)</span></th>
+<th style="text-align: left;">指针</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">方程</td>
+<td style="text-align: left;"><span class="math inline">\(L\varphi=-x\)</span>（线性）</td>
+<td style="text-align: left;"><span class="math inline">\(L\varphi+2\lambda Q(\varphi)=-x\)</span></td>
+<td style="text-align: left;">定理 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">叠加</td>
+<td style="text-align: left;">精确</td>
+<td style="text-align: left;"><span class="math inline">\(R=\lambda R_1+O(\lambda^2)\)</span></td>
+<td style="text-align: left;">定理 3.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">强度标度</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><span class="math inline">\(R_1\propto s^3\)</span></td>
+<td style="text-align: left;">命题 3.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">守恒</td>
+<td style="text-align: left;">零和必要</td>
+<td style="text-align: left;">零和仍必要</td>
+<td style="text-align: left;">定理 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">可解性</td>
+<td style="text-align: left;">零和充要</td>
+<td style="text-align: left;">零和必要；充分性开放（背靠 Zb012 定理 1.2）</td>
+<td style="text-align: left;">判定 2.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">度规</td>
+<td style="text-align: left;">不随荷动</td>
+<td style="text-align: left;"><span class="math inline">\(\Delta h\propto\lambda\)</span>，各向异性</td>
+<td style="text-align: left;">定理 5.1、判定 5.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">均匀导纳</td>
+<td style="text-align: left;"><span class="math inline">\(K_e\equiv\kappa\)</span></td>
+<td style="text-align: left;">只给「共用 <span class="math inline">\(f\)</span>」</td>
+<td style="text-align: left;">判定 1.4</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§8 边界</h2>
+<ul>
+<li><strong>开放（背靠 Zb012 定理 1.2）</strong>：非线性方程的<strong>可解性判据</strong>。线性情形零和是充要条件；非线性情形只核到必要方向与数值求根，充分性没有闭式判据。</li>
+<li><strong>开放（背靠 Zb015 命题 3.6）</strong>：<span class="math inline">\(K^{\rm TT}\)</span> 的演化律。本篇只动静态扇区的度规代数，不涉及动态自由数据。</li>
+<li><strong>具名条件（C）</strong>：<span class="math inline">\(f\)</span> 在二次以上的形状、<span class="math inline">\(\lambda\)</span> 的取值、<span class="math inline">\(\lambda\)</span> 的符号上界之外的一切选择。</li>
+<li><strong>结构选择（I）</strong>：把「物体」读成顶点上的荷；把「支撑」读成舞台的边；截断尺度 <span class="math inline">\(k\)</span>。</li>
+<li><strong>数值事实（非定理）</strong>：判定 4.3 的单调压缩只在该舞台与该族 <span class="math inline">\(f\)</span> 上核过。</li>
+</ul>
+<hr />
+<h2 id="附机器核验索引">附：机器核验索引</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判据</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A1</td>
+<td style="text-align: left;">对称＋平移不变 ⟹ 偶函数</td>
+<td style="text-align: left;">不对称度 <span class="math inline">\(0.0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">A2</td>
+<td style="text-align: left;"><span class="math inline">\(\lambda&lt;0\)</span> 时 <span class="math inline">\(K\)</span> 变负</td>
+<td style="text-align: left;">距 <span class="math inline">\(d_\ast=(-1/\lambda)^{1/2}\)</span> 即负</td>
+</tr>
+<tr>
+<td style="text-align: left;">A3</td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf 1^{\mathsf T}N\equiv0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">B1／B1′</td>
+<td style="text-align: left;"><span class="math inline">\(\lambda=0\)</span> 退回 <span class="math inline">\(L\varphi=-x\)</span></td>
+<td style="text-align: left;">最大偏差 <span class="math inline">\(0.0\)</span>／<span class="math inline">\(9.8\times10^{-15}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">B2</td>
+<td style="text-align: left;"><span class="math inline">\(K-1\propto d^2\)</span></td>
+<td style="text-align: left;">比值恒为 <span class="math inline">\(\lambda=0.2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">C1</td>
+<td style="text-align: left;"><span class="math inline">\(\lambda=0\)</span> 叠加残差</td>
+<td style="text-align: left;"><span class="math inline">\(8.9\times10^{-16}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">C2</td>
+<td style="text-align: left;">解析一阶系数</td>
+<td style="text-align: left;"><span class="math inline">\(R_1=27.000\)</span>（整数）</td>
+</tr>
+<tr>
+<td style="text-align: left;">C3</td>
+<td style="text-align: left;">数值 <span class="math inline">\(R(\lambda)/\lambda\to R_1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(26.9992\)</span>（相对差 <span class="math inline">\(3\times10^{-5}\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">C4</td>
+<td style="text-align: left;"><span class="math inline">\(R_1\propto s^3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(27,216,729,1728\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">C5</td>
+<td style="text-align: left;">高阶饱和</td>
+<td style="text-align: left;"><span class="math inline">\(0.997\to0.415\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">D1</td>
+<td style="text-align: left;">小 <span class="math inline">\(\lambda\)</span> Picard 收敛</td>
+<td style="text-align: left;"><span class="math inline">\(11\)</span>／<span class="math inline">\(23\)</span> 步</td>
+</tr>
+<tr>
+<td style="text-align: left;">D2</td>
+<td style="text-align: left;">大 <span class="math inline">\(\lambda\)</span> 不收敛</td>
+<td style="text-align: left;"><span class="math inline">\(4000\)</span> 步未收敛</td>
+</tr>
+<tr>
+<td style="text-align: left;">D3</td>
+<td style="text-align: left;">独立求根仍有解</td>
+<td style="text-align: left;">残差 <span class="math inline">\(1.8\times10^{-11}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">D4</td>
+<td style="text-align: left;">非线性压缩</td>
+<td style="text-align: left;"><span class="math inline">\(7.042\to4.294\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">E1</td>
+<td style="text-align: left;"><span class="math inline">\(\Delta Q\)</span> 各向异性</td>
+<td style="text-align: left;"><span class="math inline">\(0.0323/0.0149\)</span>；对角源 <span class="math inline">\(0.0478/0.0478\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">E2</td>
+<td style="text-align: left;"><span class="math inline">\(\Delta h\propto\lambda\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(4.85\times10^{-6}\)</span>／<span class="math inline">\(2.41\times10^{-5}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">F1</td>
+<td style="text-align: left;">非零和仍无解</td>
+<td style="text-align: left;"><span class="math inline">\(0.04167=1/24\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>脚本 <code>ZeroGPU/src/zb165_constitutive.py</code>，数据 <code>ZeroGPU/results/zb165_constitutive.json</code>，<span class="math inline">\(22/22\)</span> 判据 PASS。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb165,
+  title  = {导纳依赖势：本构那一笔、非线性化与叠加失效的签名},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb165},
+  url    = {https://sdoygb.github.io/Zero/Zb165/}
+}</pre></div><div class="nav"><a href="../Zb164/">← Zb164</a><a href="../Zb166/">Zb166 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

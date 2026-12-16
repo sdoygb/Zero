@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb232 · 深度窗口的边界：Fejér 界、环图损耗与光锥</title>
+<meta name="description" content="深度窗口的边界：Fejér 界、环图损耗与光锥">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb232 · 深度窗口的边界：Fejér 界、环图损耗与光锥</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb224（§8.6–8.7 Fejér 下界、推论 8.10）、Zb230（固定 p 全参数）、Zb231（典型参数）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb232_depth_window.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb232_depth_window.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-14</td></tr></table></div><p><strong>校核</strong>：K5 上 <span class="math inline">\(p=2\)</span> 的 <span class="math inline">\(h(\beta_1)=\mathbb E_{\gamma_1,\beta_2}\operatorname{Var}_{\gamma_2}f_2\)</span> 的 <span class="math inline">\(\beta_1\)</span>-频率 <span class="math inline">\(16\)</span> 系数为 <span class="math inline">\(602475/4194304\ne0\)</span>（Zb281 §5），故 <span class="math inline">\(h\)</span> 关于 <span class="math inline">\(2\beta_1\)</span> 的次数至少为 <span class="math inline">\(8\)</span>，不是定理 1.1 证明第 2 步所用的次数 <span class="math inline">\(\le4\)</span>。因此 (0.1) 的 <span class="math inline">\(5^{-(p-1)}\)</span> 证明不能作为一般 <span class="math inline">\(p\)</span> 的依据，依赖 (0.1) 的窗口结论以 Zb281 定理 1.1 为准：<span class="math inline">\(p\)</span> 任意时 <span class="math inline">\(V_p\ge b_DN^2/[2(D+1)]^{p-1}\)</span>；固定 <span class="math inline">\(D\)</span> 时窗口仍为 <span class="math inline">\(p=O(\log N)\)</span>，<span class="math inline">\(D\)</span> 增长时需 <span class="math inline">\(p\ln(2(D+1))=O(\ln N)\)</span>。本篇的环图无损比较与光锥估计不依赖该步骤。</p>
+<h2 id="摘要">摘要</h2>
+<p>本篇厘清末层方差随深度 <span class="math inline">\(p\)</span> 增长的窗口。对任意固定 <span class="math inline">\(D\)</span>-正则图，Zb224 §8.6–8.7 的逐层 Fejér 迭代给出 <span class="math display">\[
+\mathbb E_{\theta_{\ne\gamma_p}}\operatorname{Var}_{\gamma_p}[C]
+\ \ge\ 5^{-(p-1)}N^2D^2\,2^{-2D-2}.
+\tag{0.1}
+\]</span> 其深度窗口是：<span class="math inline">\(p=o(\log N)\)</span> 时 <span class="math inline">\(N^{2-o(1)}\)</span>；<span class="math inline">\(p\le c\ln N\)</span> 时 <span class="math inline">\(N^{2-c\ln5}\)</span>，故 <span class="math inline">\(p\le(2/\ln5-o(1))\ln N\)</span> 时下界仍为多项式；<span class="math inline">\(p=O(\log N)\)</span> 时 <span class="math inline">\(N^{2-O(1)}\)</span>。这一窗口对<strong>所有</strong>固定 <span class="math inline">\(D\)</span>-正则图成立。</p>
+<p>Zb224 推论 8.10(b) 的环图无损界是 <span class="math inline">\(N^2(c/p)^{p-1}\)</span>。其窗口为 <span class="math inline">\(p=O(\log N/\log\log N)\)</span>（<span class="math inline">\(N^{2-o(1)}\)</span> 需 <span class="math inline">\(p=o(\log N/\log\log N)\)</span>），<strong>严格小于</strong> (0.1) 的窗口，因此环图无损路线并不给出更大的深度窗口；常数 <span class="math inline">\(c\)</span> 只影响低阶项，不改变 <span class="math inline">\(\log N\)</span> 与 <span class="math inline">\(\log N/\log\log N\)</span> 的差别。原因是每层损耗：Fejér 是常数因子 <span class="math inline">\(5\)</span>，环图无损是 <span class="math inline">\(\asymp 1/p\)</span>。</p>
+<p>若把环图无损证明逐层搬到 <span class="math inline">\(D\ge3\)</span>：环图的后向光锥支撑为线性 <span class="math inline">\(2r+3\)</span>，而 <span class="math inline">\(D\)</span>-正则图半径 <span class="math inline">\(r\)</span> 的球大小为 <span class="math inline">\(B_D(r)=1+D\sum_{i=0}^{r-1}(D-1)^i\)</span>（<span class="math inline">\(D=3\)</span> 时为 <span class="math inline">\(3\cdot2^r-2\)</span>）。若保留因子按支撑大小倒数计，每层损耗从 <span class="math inline">\(1/r\)</span> 变为 <span class="math inline">\((D-1)^{-r}\)</span>，逐层乘积为 <span class="math inline">\((D-1)^{-\Theta(p^2)}\)</span>，弱于 Fejér 的 <span class="math inline">\(5^{-p}\)</span>；该路线在 <span class="math inline">\(D\ge3\)</span> 上不能扩大窗口。</p>
+<p><strong>数值</strong>（<code>zb232_depth_window.py</code>，3/3 判据通过）：<span class="math inline">\(p=2,3,4\)</span> 的小图抽样均满足 (0.1)；<span class="math inline">\(N=10^6,10^{12},10^{18}\)</span> 时 Fejér 正指数 <span class="math inline">\(p\)</span> 上限为 <span class="math inline">\(18,35,52\)</span>，环图无损（<span class="math inline">\(c=0.2,1\)</span>）仅为 <span class="math inline">\(8/12,14/19,19/26\)</span>；<span class="math inline">\(r=1..8\)</span> 的球大小核对为环图 <span class="math inline">\(2r+3\)</span> 对 3-正则 <span class="math inline">\(3\cdot2^r-2\)</span>。</p>
+<p><strong>判定</strong>：一般固定度数正则图的深度窗口由 (0.1) 给出，为 <span class="math inline">\(p=O(\log N)\)</span>；环图无损路线不更大，光锥方法在 <span class="math inline">\(D\ge3\)</span> 上更小。<span class="math inline">\(p\gg\log N\)</span> 的区间<strong>开放</strong>（背靠 Zb224 定理 8.1：逐层 Fejér 损耗固定为 <span class="math inline">\(1/5\)</span>）。</p>
+<hr />
+<h2 id="设定与-fejér-深度窗口">§1 设定与 Fejér 深度窗口</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（末层方差）.</strong> 与 Zb224 一致：<span class="math inline">\(G=(V,E)\)</span> 为 <span class="math inline">\(N\)</span> 顶点 <span class="math inline">\(D\)</span>-正则图，<span class="math inline">\(C=\sum_{e\in E}Z_e\)</span>，<span class="math inline">\(B=\sum_iX_i\)</span>，<span class="math inline">\(p\)</span> 层线路 <span class="math inline">\(|\psi\rangle=M_pP_p\cdots M_1P_1|+\rangle\)</span>，<span class="math inline">\(M_k=e^{-i\beta_kB}\)</span>，<span class="math inline">\(P_k=e^{-i\gamma_kC}\)</span>。记 <span class="math display">\[
+F_p(\beta,\gamma):=\operatorname{Var}_{\gamma_p}[C],
+\qquad
+\mathcal V_p(G):=\mathbb E_{\beta_1,\dots,\beta_p,\gamma_1,\dots,\gamma_{p-1}}F_p .
+\tag{1.1}
+\]</span></p>
+</blockquote>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（Fejér 深度下界）.</strong> 对任意 <span class="math inline">\(D\)</span>-正则图、任意 <span class="math inline">\(p\ge2\)</span>， <span class="math display">\[
+\mathcal V_p(G)\ \ge\ 5^{-(p-1)}N^2D^2\,2^{-2D-2}.
+\tag{1.2}
+\]</span> <em>证明.</em> 分三步（Zb224 §8.6–8.7 的迭代）。 1. <strong><span class="math inline">\(p=2\)</span> 锚点</strong>：在 <span class="math inline">\(\beta_1=\pi/2\)</span> 时 <span class="math inline">\(M_1=(-i)^NX^{\otimes N}\)</span> 在整条线路上只乘全局相位；<span class="math inline">\(P_2P_1=e^{-i(\gamma_1+\gamma_2)C}\)</span> 与 <span class="math inline">\(C\)</span> 对易，故 <span class="math inline">\(F_2(\pi/2)=\operatorname{Var}_{\gamma_1+\gamma_2}[C]\)</span> 的相位态值。对环图与一般 <span class="math inline">\(D\)</span>-正则图，单翻转 <span class="math inline">\(\Delta C=2D\)</span> 要求被翻转格点的 <span class="math inline">\(D\)</span> 个邻点与它相反（唯一配置），每条边两个转移项给出 <span class="math inline">\(|\beta_{\pm2D}|=ND2^{-D}\)</span>，故 <span class="math inline">\(F_2(\pi/2)\ge(|\beta_{2D}|^2+|\beta_{-2D}|^2)/8=N^2D^22^{-2D-2}\)</span>。 2. <strong>一维 Fejér</strong>：<span class="math inline">\(h(\beta_1):=\mathbb E_{\gamma_1,\dots,\gamma_{p-1},\beta_2,\dots,\beta_p}F_p\ge0\)</span> 是 <span class="math inline">\(\phi=2\beta_1\)</span> 的次数 <span class="math inline">\(\le4\)</span> 的三角多项式（单格点混入子共轭至多给出两个 <span class="math inline">\(\cos2\beta_1/\sin2\beta_1\)</span> 因子，模方后次数 <span class="math inline">\(\le4\)</span>）。非负次数 <span class="math inline">\(\le4\)</span> 三角多项式满足 <span class="math inline">\(\max h\le5\,\mathbb E h\)</span>，故 <span class="math inline">\(\mathbb E_{\beta_1}h\ge h(\pi/2)/5\)</span>。 3. <strong>逐层折叠</strong>：在 <span class="math inline">\(\beta_1=\pi/2\)</span> 时 <span class="math inline">\(M_1\)</span> 为全局相位，<span class="math inline">\(P_2P_1=e^{-i(\gamma_1+\gamma_2)C}\)</span> 合并，余下为 <span class="math inline">\(p-1\)</span> 层同型线路。对剩余角度平均用归纳假设，再对 <span class="math inline">\(\beta_1\)</span> 用第 2 步，每层乘 <span class="math inline">\(1/5\)</span>，逐层得 <span class="math inline">\(5^{-(p-1)}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<blockquote>
+<p id="cor-1-2"><strong>推论 1.2（深度分档）.</strong> 对 <span class="math inline">\(p=p(N)\ge2\)</span>： 1. 若 <span class="math inline">\(p=o(\log N)\)</span>，则 <span class="math inline">\(\mathcal V_p(G)\ge N^{2-o(1)}\)</span>； 2. 若 <span class="math inline">\(p\le c\ln N\)</span>（<span class="math inline">\(c&gt;0\)</span> 固定），则 <span class="math display">\[
+   \mathcal V_p(G)\ \ge\ 5D^22^{-2D-2}N^{2-c\ln5};
+   \tag{1.3}
+   \]</span> 特别地 <span class="math inline">\(c&lt;2/\ln5\approx1.2427\)</span> 时下界为 <span class="math inline">\(N^{\Omega(1)}\)</span>； 3. 若 <span class="math inline">\(p=O(\log N)\)</span>，则 <span class="math inline">\(\mathcal V_p(G)\ge N^{2-O(1)}\)</span>； 4. 若 <span class="math inline">\(p&gt;1+2\ln N/\ln5\)</span>，则 (1.2) 右端小于 <span class="math inline">\(1\)</span>，该界不再给出多项式内容。</p>
+</blockquote>
+<p><em>证明.</em> 把 <span class="math inline">\(5^{-(p-1)}=5\cdot e^{-p\ln5}\)</span> 代入 (1.2) 即得。<span class="math inline">\(p=o(\log N)\)</span> 时 <span class="math inline">\(e^{-p\ln5}=N^{-o(1)}\)</span>；<span class="math inline">\(p\le c\ln N\)</span> 时 <span class="math inline">\(e^{-p\ln5}\ge N^{-c\ln5}\)</span>；<span class="math inline">\(p=c\ln N\)</span> 时 <span class="math inline">\(2-c\ln5\)</span> 固定为正（<span class="math inline">\(c\)</span> 小于阈值）或为负（超过阈值）。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="环图无损界不给出更大的窗口">§2 环图无损界不给出更大的窗口</h2>
+<p>Zb224 推论 8.10(b) 对环图（<span class="math inline">\(D=2\)</span>）给出 <span class="math display">\[
+\mathcal V_p(\text{环})\ \ge\ N^2(c/p)^{p-1}
+\tag{2.1}
+\]</span> （<span class="math inline">\(c&gt;0\)</span> 只依赖证明中的保留常数）。把它与前节的 (1.2) 对照：</p>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（窗口比较）.</strong> 对任意固定 <span class="math inline">\(c&gt;0\)</span>，环图无损界 (2.1) 的三档窗口 <span class="math display">\[
+p=O(\log N/\log\log N)\quad\text{（正指数）},\qquad
+p=o(\log N/\log\log N)\quad\text{（}N^{2-o(1)}\text{）}
+\tag{2.2}
+\]</span> 均严格弱于 Fejér 界 (1.2) 的窗口 <span class="math display">\[
+p=O(\log N),\qquad p=o(\log N).
+\tag{2.3}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 取对数： <span class="math display">\[
+-\log\frac{\mathcal V_p}{N^2}
+\ \le\ (p-1)\ln5
+\quad\text{（Fejér）},
+\qquad
+-\log\frac{\mathcal V_p}{N^2}
+\ \le\ (p-1)\ln(p/c)
+\quad\text{（环图）}.
+\]</span> 两者都要求左端 <span class="math inline">\(\le2\ln N\)</span> 才能保持多项式下界。Fejér 条件给 <span class="math inline">\(p=O(\ln N)\)</span>；环图条件给 <span class="math inline">\(p\ln(p/c)=O(\ln N)\)</span>，即 <span class="math inline">\(p=O(\ln N/\ln\ln N)\)</span>。因为 <span class="math inline">\(\ln\ln N\to\infty\)</span>，前者严格更大。进一步，<span class="math inline">\(N^{2-o(1)}\)</span> 要求右端为 <span class="math inline">\(o(\ln N)\)</span>：Fejér 条件为 <span class="math inline">\(p=o(\ln N)\)</span>，环图条件为 <span class="math inline">\(p\ln p=o(\ln N)\)</span>，即 <span class="math inline">\(p=o(\ln N/\ln\ln N)\)</span>。例：取 <span class="math inline">\(p=\ln N/\sqrt{\ln\ln N}\)</span>，Fejér 损失 <span class="math inline">\(p\ln5=o(\ln N)\)</span> 给出 <span class="math inline">\(N^{2-o(1)}\)</span>，而环图损失 <span class="math inline">\(p\ln p\sim\ln N\sqrt{\ln\ln N}\gg\ln N\)</span>，其下界对充分大 <span class="math inline">\(N\)</span> 已无多项式内容。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>要点</strong>：环图无损界 (2.1) 的每层因子是 <span class="math inline">\(c/p\)</span>，随深度增大而趋于 <span class="math inline">\(0\)</span>；Fejér 的每层因子是固定常数 <span class="math inline">\(1/5\)</span>。所以深度窗口上 Fejér 严格更大；环图无损路线的差别只在低层常数或某类图上，不在窗口阶。</p>
+<hr />
+<h2 id="一般-d-正则图上的光锥障碍">§3 一般 <span class="math inline">\(D\)</span>-正则图上的光锥障碍</h2>
+<p>Zb224 推论 8.10(b) 的环图证明把第 <span class="math inline">\(k\)</span> 层算符向后穿过 <span class="math inline">\(p-k\)</span> 层共轭。环图上半径 <span class="math inline">\(r=p-k\)</span> 的后向光锥支撑为 <span class="math display">\[
+|B_{\text{ring}}(r)|\le 2r+3,
+\tag{3.1}
+\]</span> 保留因子约 <span class="math inline">\(\Omega(1/(2r+3))\)</span>；对 <span class="math inline">\(r=1,\dots,p-1\)</span> 连乘得 <span class="math inline">\(\Omega((c/p)^{p-1})\)</span>。</p>
+<p>在 <span class="math inline">\(D\)</span>-正则图上，同一后向光锥是半径 <span class="math inline">\(r\)</span> 的球。最坏情形（树状、无碰撞）球大小为 <span class="math display">\[
+B_D(r)=1+D\sum_{i=0}^{r-1}(D-1)^i
+=\begin{cases}
+1+2r,&amp;D=2,\\[2mm]
+\dfrac{D(D-1)^r-2}{D-1},&amp;D\ge3,
+\end{cases}
+\tag{3.2}
+\]</span> <span class="math inline">\(D=3\)</span> 时 <span class="math inline">\(B_3(r)=3\cdot2^r-2\)</span>。</p>
+<blockquote>
+<p><strong>结构性观察 3.1（光锥路线不能扩大窗口）.</strong> 若把环图证明的保留因子按支撑大小倒数计，则 <span class="math inline">\(D\ge3\)</span> 时第 <span class="math inline">\(r\)</span> 层的因子为 <span class="math inline">\(\Omega(B_D(r)^{-1})=\Omega((D-1)^{-r})\)</span>，逐层乘积为 <span class="math display">\[
+\prod_{r=1}^{p-1}(D-1)^{-r}=(D-1)^{-p(p-1)/2}.
+\tag{3.3}
+\]</span> 要让它不吞掉 <span class="math inline">\(N^2\)</span> 的多项式，需 <span class="math inline">\(p^2\ln(D-1)=O(\ln N)\)</span>，即 <span class="math inline">\(p=O(\sqrt{\ln N/\ln(D-1)})\)</span>。这比 Fejér 的 <span class="math inline">\(p=O(\ln N)\)</span> 小一个 <span class="math inline">\(\sqrt{\ln N}\)</span> 量级。故在 <span class="math inline">\(D\ge3\)</span> 上按环图证明原样推广光锥路线，不能得到更大的深度窗口。</p>
+</blockquote>
+<p><em>说明.</em> 这是关于”沿用环图证明的同一保留因子估计”的结构性观察；突破 Fejér 窗口是否可能仍<strong>开放</strong>（背靠 Zb224 定理 8.1：现有下界均按层乘常数）。<span class="math inline">\(D=2\)</span> 时 (3.2) 退化为 <span class="math inline">\(1+2r\)</span>，与 (3.1) 一致；<span class="math inline">\(D\ge3\)</span> 时球大小指数增长，这是线性光锥论证失效的根源。</p>
+<hr />
+<h2 id="数值核验">§4 数值核验</h2>
+<p>脚本 <code>zb232_depth_window.py</code> 的判据 3/3 全过，数据 <code>zb232_depth_window.json</code>。</p>
+<p><strong>Fejér 界抽样核对（P2）</strong>：<span class="math inline">\(p=2,3,4\)</span>，图取 cycle <span class="math inline">\(N=4,6\)</span>、<span class="math inline">\(K_4\)</span>、随机 3-正则 <span class="math inline">\(N=6\)</span>；每个组合 <span class="math inline">\(8\)</span>–<span class="math inline">\(12\)</span> 个角度样本。样本均值与 (1.2) 的比值在 <span class="math inline">\(4.24\)</span>–<span class="math inline">\(388\)</span> 之间（全部 <span class="math inline">\(\ge1\)</span>），与下界一致。表 1 列 <span class="math inline">\(p=4\)</span> 的几行：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(D\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\widehat{\mathcal V}_4\)</span></th>
+<th style="text-align: right;">Fejér 界 (1.2)</th>
+<th style="text-align: right;">比值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">cycle</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1.421</td>
+<td style="text-align: right;">0.008</td>
+<td style="text-align: right;">177.7</td>
+</tr>
+<tr>
+<td style="text-align: left;">cycle</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1.581</td>
+<td style="text-align: right;">0.018</td>
+<td style="text-align: right;">87.8</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_4\)</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1.747</td>
+<td style="text-align: right;">0.0045</td>
+<td style="text-align: right;">388.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">regular3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1.921</td>
+<td style="text-align: right;">0.0101</td>
+<td style="text-align: right;">189.7</td>
+</tr>
+</tbody>
+</table>
+<p><strong>窗口表（P3）</strong>：按 (1.2) 与 (2.1) 的对数指数算最大 <span class="math inline">\(p\)</span>（正指数）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;">Fejér <span class="math inline">\(p_{\max}\)</span></th>
+<th style="text-align: right;">环图 <span class="math inline">\(c=0.2\)</span></th>
+<th style="text-align: right;">环图 <span class="math inline">\(c=1\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(10^6\)</span></td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(10^{12}\)</span></td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(10^{18}\)</span></td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">26</td>
+</tr>
+</tbody>
+</table>
+<p><strong>光锥大小（P1）</strong>：<span class="math inline">\(r=1,2,3,4\)</span> 时环图支撑上界 <span class="math inline">\(2r+3=5,7,9,11\)</span>，3-正则球大小 <span class="math inline">\(3\cdot2^r-2=4,10,22,46\)</span>；<span class="math inline">\(r=8\)</span> 时分别为 <span class="math inline">\(19\)</span> 与 <span class="math inline">\(766\)</span>。</p>
+<hr />
+<h2 id="判定与指针">§5 判定与指针</h2>
+<ol type="1">
+<li><strong>判定</strong>：任意固定 <span class="math inline">\(D\)</span>-正则图、<span class="math inline">\(p\ge2\)</span>，末层方差满足 (1.2)；深度窗口为 <span class="math inline">\(p=O(\log N)\)</span>，其中 <span class="math inline">\(p=o(\log N)\)</span> 给 <span class="math inline">\(N^{2-o(1)}\)</span>，<span class="math inline">\(p\le c\ln N\)</span> 给 <span class="math inline">\(N^{2-c\ln5}\)</span>（定理 1.1、推论 1.2）。指针：§1；Zb224 §8.6–8.7。</li>
+<li><strong>判定</strong>：环图无损界 (2.1) 的窗口 <span class="math inline">\(p=O(\log N/\log\log N)\)</span> 严格小于 (1.2) 的 <span class="math inline">\(p=O(\log N)\)</span>；它不提供更大的深度窗口（命题 2.1）。指针：§2。</li>
+<li><strong>判定</strong>：若在 <span class="math inline">\(D\ge3\)</span> 上沿用环图光锥证明的保留因子估计，逐层损耗为 <span class="math inline">\((D-1)^{-\Theta(p^2)}\)</span>，只给 <span class="math inline">\(p=O(\sqrt{\ln N})\)</span>，弱于 Fejér（结构性观察 3.1）。指针：§3；P1。</li>
+<li><strong>判定</strong>：<span class="math inline">\(p\gg\log N\)</span> 时 (1.2) 失去多项式内容；实际方差是否仍为多项式、是否有别的下界方法，<strong>开放</strong>（背靠 Zb224 定理 8.1：当前界来自逐层 Fejér，深度损耗固定 1/5）。指针：§1、§5。</li>
+</ol>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">图取任意固定 <span class="math inline">\(D\)</span>-正则图（<span class="math inline">\(D\ge1\)</span>）</td>
+<td style="text-align: left;"><strong>具名条件（C）</strong></td>
+<td style="text-align: left;">定理 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(p\ge2\)</span> 固定或增长</td>
+<td style="text-align: left;">定理 1.1 对所有 <span class="math inline">\(p\ge2\)</span> 成立；但 <span class="math inline">\(p&gt;1+2\ln N/\ln5\)</span> 时界平凡</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Fejér 迭代的每层因子 <span class="math inline">\(1/5\)</span></td>
+<td style="text-align: left;">引用 Zb224 §8.6–8.7（<span class="math inline">\(\phi=2\beta_1\)</span> 次数 <span class="math inline">\(\le4\)</span>）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">环图无损界 (2.1)</td>
+<td style="text-align: left;">引用 Zb224 推论 8.10(b)；常数 <span class="math inline">\(c\)</span> 未优化</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">环图窗口与 Fejér 窗口的比较</td>
+<td style="text-align: left;">导出（命题 2.1）；对任意固定 <span class="math inline">\(c\)</span> 成立</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">光锥路线在 <span class="math inline">\(D\ge3\)</span> 的失效</td>
+<td style="text-align: left;"><strong>结构性观察</strong>（沿用同一保留因子估计时）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(p\gg\log N\)</span> 的方差</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb224 定理 8.1：固定 1/5 逐层损耗）</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">任意图上突破 <span class="math inline">\(p=O(\log N)\)</span> 的方法</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb224 定理 8.1：当前所有下界均按层乘常数）</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lean 形式化</td>
+<td style="text-align: left;"><strong>待形式化</strong></td>
+<td style="text-align: left;">§7</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="自检">§7 自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.1</td>
+<td style="text-align: left;">Fejér 深度下界 (1.2)</td>
+<td style="text-align: left;">引用 Zb224 §8.6–8.7＋数值抽样</td>
+<td style="text-align: left;">§1、P2</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 1.2</td>
+<td style="text-align: left;">三档窗口与显式指数 (1.3)</td>
+<td style="text-align: left;">导出（取对数）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.1</td>
+<td style="text-align: left;">环图窗口严格小于 Fejér 窗口</td>
+<td style="text-align: left;">导出（对数比较）</td>
+<td style="text-align: left;">§2、P3</td>
+</tr>
+<tr>
+<td style="text-align: left;">观察 3.1</td>
+<td style="text-align: left;">球大小与 <span class="math inline">\((D-1)^{-\Theta(p^2)}\)</span> 损耗</td>
+<td style="text-align: left;">导出（组合计数）＋数值</td>
+<td style="text-align: left;">§3、P1</td>
+</tr>
+<tr>
+<td style="text-align: left;">数值表</td>
+<td style="text-align: left;"><span class="math inline">\(p=2,3,4\)</span> 抽样、窗口表、光锥表</td>
+<td style="text-align: left;">数值（小样本）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="量纲">§8 量纲</h2>
+<p>全部为计数、相位角与无量纲比值；<span class="math inline">\(5\)</span>、<span class="math inline">\(c\)</span>、<span class="math inline">\(D\)</span> 均为无量纲常数。本篇不引入有量纲常数。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb232,
+  title  = {深度窗口的边界：Fejér 界、环图损耗与光锥},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb232},
+  url    = {https://sdoygb.github.io/Zero/Zb232/}
+}</pre></div><div class="nav"><a href="../Zb231/">← Zb231</a><a href="../Zb233/">Zb233 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

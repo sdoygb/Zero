@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb243 · 双拷贝固定空间、投影权重、N=6 精确 C_L 证书与 N=4 真谱隙</title>
+<meta name="description" content="双拷贝固定空间、投影权重、N=6 精确 C_L 证书与 N=4 真谱隙">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb243 · 双拷贝固定空间、投影权重、N=6 精确 C_L 证书与 N=4 真谱隙</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导·判定·核查汇编）</td></tr><tr><th>前置</th><td>Zb238、Zb240、Zb241、Zb242（按节引用）</td></tr><tr><th>关联脚本</th><td><details><summary>4 项</summary><div>`ZeroGPU/src/zb243_rep_classification.py`、`ZeroGPU/src/zb244_projection_weights.py`、`ZeroGPU/src/zb245_exact_cl_n6.py`、`ZeroGPU/src/zb246_true_gap_n4.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>4 项</summary><div>`ZeroGPU/results/zb243_rep_classification.json`、`ZeroGPU/results/zb244_projection_weights.json`、`ZeroGPU/results/zb245_exact_cl_n6.json`、`ZeroGPU/results/zb246_true_gap_n4.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-14</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p><strong>判定</strong>：</p>
+<ol type="1">
+<li>双拷贝固定空间可写成对角 Lie 作用 <span class="math inline">\(\operatorname{Fix}(\mathcal T)=\rho_2(U(\mathfrak g))&#39;\)</span>，其维数由张量平方重数给出 <span class="math inline">\(\dim\operatorname{Fix}(\mathcal T)=\sum_\nu(\dim W_\nu)^2\)</span>（§1）；固定空间维数相同不决定 <span class="math inline">\(V_\infty\)</span>：<span class="math inline">\(N=6\)</span> 全部 8 张条件 <span class="math inline">\(C\)</span> 图均有 <span class="math inline">\(\dim\operatorname{Fix}(\mathcal T)=2\)</span>，<span class="math inline">\(V_\infty\)</span> 却在 <span class="math inline">\(0.103693\)</span> 到 <span class="math inline">\(0.149148\)</span> 间变化，spin-1 例中初态权重把 <span class="math inline">\(V_\infty\)</span> 从 <span class="math inline">\(1/6\)</span> 改到 <span class="math inline">\(4/27\)</span>（§2）；<span class="math inline">\(N=6\)</span> 全部 8 张条件 <span class="math inline">\(C\)</span> 图在模 <span class="math inline">\(1009\)</span> 下给出精确秩证书 <span class="math inline">\(\operatorname{Lie}(C_+,B_+)=\mathfrak{sl}_{32}\)</span>（§3）；<span class="math inline">\(N=4\)</span> 全部 6 张连通图的真双拷贝通道谱隙均大于 <span class="math inline">\(0\)</span>、且与单拷贝投影谱隙相差 <span class="math inline">\(&gt;0.06\)</span>（最大 <span class="math inline">\(0.3125\)</span>，<span class="math inline">\(K_4\)</span>），单拷贝投影谱隙不可替代真双拷贝谱隙（§4）。</li>
+</ol>
+<hr />
+<h2 id="收录-1-双拷贝固定空间的表示论分类lie-分解与张量平方重数">收录 1 · 双拷贝固定空间的表示论分类：Lie 分解与张量平方重数</h2>
+<h3 id="摘要-1">摘要</h3>
+<p><strong>判定</strong>：</p>
+<ol type="1">
+<li>设 <span class="math inline">\(V=H_+\)</span>（<span class="math inline">\(\dim V=a\)</span>），<span class="math inline">\(\mathfrak g=\operatorname{Lie}(C_+,B_+)\)</span>（复化），<span class="math inline">\(H_C=C_+\otimes I+I\otimes C_+\)</span>、<span class="math inline">\(H_B=B_+\otimes I+I\otimes B_+\)</span>。双拷贝通道 <span class="math inline">\(\mathcal T=\mathcal D_B\circ\mathcal D_C\)</span> 的固定空间为 <span class="math display">\[
+\operatorname{Fix}(\mathcal T)
+=\{X\in\operatorname{End}(V\otimes V):[X,H_C]=[X,H_B]=0\}
+=\rho_2(U(\mathfrak g))&#39;,
+\tag{0.1}
+\]</span> 即对角 <span class="math inline">\(\mathfrak g\)</span>-作用在 <span class="math inline">\(V\otimes V\)</span> 上的对易子（§1，定理 1.1）。</li>
+<li>将 <span class="math inline">\(V\)</span> 分解为不可约 <span class="math inline">\(\mathfrak g\)</span>-模 <span class="math inline">\(V=\bigoplus_\lambda V_\lambda\otimes M_\lambda\)</span>，并把张量平方分解为 <span class="math display">\[
+V\otimes V\cong\bigoplus_\nu V_\nu\otimes W_\nu,\qquad
+W_\nu=\bigoplus_{\lambda,\mu}N_{\lambda\mu}^\nu\otimes M_\lambda\otimes M_\mu,
+\tag{0.2}
+\]</span> 则 <span class="math display">\[
+\operatorname{Fix}(\mathcal T)\cong\bigoplus_\nu\operatorname{End}(W_\nu),\qquad
+\dim\operatorname{Fix}(\mathcal T)=\sum_\nu(\dim W_\nu)^2
+=\int_G|\chi_V(g)|^4\,dg.
+\tag{0.3}
+\]</span> （§2，定理 2.1。）</li>
+<li>条件 <span class="math inline">\(C_L\)</span>（<span class="math inline">\(\mathfrak g=\mathfrak{sl}_a\)</span> 或 <span class="math inline">\(\mathfrak{gl}_a\)</span>）下 <span class="math inline">\(V\)</span> 为标准不可约模，<span class="math inline">\(V\otimes V=\operatorname{Sym}^2V\oplus\Lambda^2V\)</span>，故 <span class="math inline">\(\dim\operatorname{Fix}(\mathcal T)=2\)</span>，固定空间为 <span class="math inline">\(\operatorname{span}\{I,F\}\)</span>（§3，推论 3.1）。</li>
+<li>spin-1 例子（<span class="math inline">\(\mathfrak g=\mathfrak{sl}_2\)</span>，<span class="math inline">\(V=V_2\)</span>）的 <span class="math inline">\(V_2\otimes V_2=V_4\oplus V_2\oplus V_0\)</span> 给 <span class="math inline">\(\dim\operatorname{Fix}(\mathcal T)=3\)</span>，与 Zb241 定理 1.1 的数值 3 一致（§3，推论 3.2）。</li>
+<li>数值检验：五个抽象表示论例子的直接固定空间维数与公式预测全部一致（<span class="math inline">\(3,2,32,14,19\)</span>）；<span class="math inline">\(N=4\)</span> 的四个图的直接维数为 <span class="math inline">\(K_4:295\)</span>、<span class="math inline">\(C_4:356\)</span>、<span class="math inline">\(P_4:21\)</span>、<span class="math inline">\(K_4-e:55\)</span>（§4）。</li>
+</ol>
+<hr />
+<h3 id="固定空间的对易子刻画">§1 固定空间的对易子刻画</h3>
+<p>记 <span class="math inline">\(V=H_+\)</span>（<span class="math inline">\(a=2^{N-1}\)</span>），<span class="math inline">\(C=C_+\)</span>、<span class="math inline">\(B=B_+\)</span>，<span class="math inline">\(H_C=C\otimes I+I\otimes C\)</span>、<span class="math inline">\(H_B=B\otimes I+I\otimes B\)</span> 为 <span class="math inline">\(V\otimes V\)</span> 上的算子。</p>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（对易子刻画）.</strong> 双拷贝通道 <span class="math inline">\(\mathcal T=\mathcal D_B\circ\mathcal D_C\)</span> 的固定空间满足 (0.1)。其中 <span class="math inline">\(\rho_2\)</span> 是 <span class="math inline">\(\mathfrak g\)</span> 在 <span class="math inline">\(V\otimes V\)</span> 上的对角作用 <span class="math inline">\(X\mapsto X\otimes I+I\otimes X\)</span>。</p>
+</blockquote>
+<p><strong>证明.</strong> <span class="math inline">\(\mathcal D_C\)</span> 是 <span class="math inline">\(V\otimes V\)</span> 算子空间上按 <span class="math inline">\(H_C\)</span> 本征值块的对角化（pinching）正交投影，固定空间为 <span class="math inline">\(\{X:[X,H_C]=0\}\)</span>；<span class="math inline">\(\mathcal D_B\)</span> 类似。对两个正交投影 <span class="math inline">\(P,Q\)</span>，<span class="math inline">\(PQX=X\)</span> 蕴含 <span class="math inline">\(\|X\|=\|PQX\|\le\|QX\|\le\|X\|\)</span>，故 <span class="math inline">\(QX=X\)</span> 且 <span class="math inline">\(PX=X\)</span>；于是 <span class="math inline">\(\operatorname{Fix}(\mathcal T)=\operatorname{Fix}(\mathcal D_C)\cap\operatorname{Fix}(\mathcal D_B)\)</span>。<span class="math inline">\(C,B\)</span> 生成 <span class="math inline">\(\mathfrak g\)</span> 为 Lie 代数，故 <span class="math inline">\(C\otimes I+I\otimes C\)</span> 与 <span class="math inline">\(B\otimes I+I\otimes B\)</span> 生成的对角结合代数正是 <span class="math inline">\(\rho_2(U(\mathfrak g))\)</span>，其公共对易子为 <span class="math inline">\(\rho_2(U(\mathfrak g))&#39;\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>判定</strong>：<span class="math inline">\(\operatorname{Fix}(\mathcal T)\)</span> 只由 <span class="math inline">\(V\)</span> 作为 <span class="math inline">\(\mathfrak g\)</span>-模的结构决定，不由 <span class="math inline">\(C,B\)</span> 的具体矩阵元决定（§1，定理 1.1）。</p>
+<hr />
+<h3 id="完全可约性与重数公式">§2 完全可约性与重数公式</h3>
+<blockquote>
+<p id="lem-2-1"><strong>引理 2.1（完全可约）.</strong> 令 <span class="math inline">\(\mathfrak g_{\mathbb R}\)</span> 为 <span class="math inline">\(iC,iB\)</span> 在 <span class="math inline">\(\mathfrak{gl}(V)\)</span> 中生成的实 Lie 代数。则 <span class="math inline">\(\mathfrak g_{\mathbb R}\)</span> 的每个元素都是斜厄米矩阵，故它是紧 Lie 代数；<span class="math inline">\(V\)</span> 作为 <span class="math inline">\(\mathfrak g\)</span>-模完全可约。</p>
+</blockquote>
+<p><strong>证明.</strong> <span class="math inline">\(iC,iB\)</span> 是斜厄米矩阵；斜厄米矩阵的换位子仍是斜厄米的（<span class="math inline">\((AB-BA)^\dagger=BA-AB=-(AB-BA)\)</span>），故 <span class="math inline">\(\mathfrak g_{\mathbb R}\)</span> 中每个元素斜厄米。实斜厄米矩阵生成的 Lie 代数是紧 Lie 代数，其复化为约化 Lie 代数；有限维复表示在约化 Lie 代数下完全可约（Weyl 完全可约定理）。<span class="math inline">\(\blacksquare\)</span></p>
+<p>于是可写 <span class="math display">\[
+V=\bigoplus_\lambda V_\lambda\otimes M_\lambda,
+\tag{2.1}
+\]</span> 其中 <span class="math inline">\(V_\lambda\)</span> 为互不同构的不可约 <span class="math inline">\(\mathfrak g\)</span>-模，<span class="math inline">\(M_\lambda\)</span> 为多重空间。</p>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（重数公式）.</strong> 设 (2.1) 成立，并令 <span class="math inline">\(V_\lambda\otimes V_\mu\cong\bigoplus_\nu N_{\lambda\mu}^\nu V_\nu\)</span>。则 <span class="math display">\[
+V\otimes V\cong\bigoplus_\nu V_\nu\otimes W_\nu,\qquad
+W_\nu=\bigoplus_{\lambda,\mu}N_{\lambda\mu}^\nu\otimes M_\lambda\otimes M_\mu,
+\tag{2.2}
+\]</span> 且 <span class="math display">\[
+\operatorname{Fix}(\mathcal T)\cong\bigoplus_\nu\operatorname{End}(W_\nu),\qquad
+\dim\operatorname{Fix}(\mathcal T)=\sum_\nu(\dim W_\nu)^2.
+\tag{2.3}
+\]</span> 等价地，对紧群 <span class="math inline">\(G\)</span>（Lie 代数 <span class="math inline">\(\mathfrak g_{\mathbb R}\)</span>）的 <span class="math inline">\(V\)</span> 特征标 <span class="math inline">\(\chi_V\)</span>， <span class="math display">\[
+\dim\operatorname{Fix}(\mathcal T)
+=\langle\chi_V^{\otimes2},\chi_V^{\otimes2}\rangle_G
+=\int_G|\chi_V(g)|^4\,dg.
+\tag{2.4}
+\]</span></p>
+</blockquote>
+<p><strong>证明.</strong> 对角作用 <span class="math inline">\(\rho_2\)</span> 是 <span class="math inline">\(\mathfrak g\)</span> 在张量积 <span class="math inline">\(V\otimes V\)</span> 上的表示；把 (2.1) 代入并按 Clebsch–Gordan 分解 <span class="math inline">\(V_\lambda\otimes V_\mu\)</span> 得 (2.2)。由定理 1.1，<span class="math inline">\(\operatorname{Fix}(\mathcal T)\)</span> 是 <span class="math inline">\(\rho_2(U(\mathfrak g))\)</span> 的对易子；在每个等型分量 <span class="math inline">\(V_\nu\otimes W_\nu\)</span> 上，<span class="math inline">\(\mathfrak g\)</span> 只作用在 <span class="math inline">\(V_\nu\)</span>，故由 Schur 引理对易子为 <span class="math inline">\(I_{V_\nu}\otimes\operatorname{End}(W_\nu)\)</span>，直和即 (2.3)。特征标内积式：对有限维酉表示 <span class="math inline">\(W\)</span>，<span class="math inline">\(\dim\operatorname{End}_G(W)=\langle\chi_W,\chi_W\rangle_G\)</span>；取 <span class="math inline">\(W=V\otimes V\)</span>，<span class="math inline">\(\chi_W(g)=\chi_V(g)^2\)</span>，代入得 (2.4)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>极限的形式</strong>：设 <span class="math inline">\(v_0=\rho_0^{\otimes2}\)</span>，<span class="math inline">\(\mathcal T^p v_0\to X_*\)</span> 为 <span class="math inline">\(v_0\)</span> 到 <span class="math inline">\(\operatorname{Fix}(\mathcal T)\)</span> 的正交投影；在分解 (2.2) 下 <span class="math display">\[
+X_*=\bigoplus_\nu I_{V_\nu}\otimes\rho_\nu,\qquad \rho_\nu\in\operatorname{End}(W_\nu),
+\tag{2.5}
+\]</span> 其中 <span class="math inline">\(\rho_\nu\)</span> 由 <span class="math inline">\(v_0\)</span> 与 <span class="math inline">\(\mathfrak g\)</span>-模结构共同确定。<span class="math inline">\(V_\infty=\operatorname{Tr}[C^{\otimes2}(X_*-\mathcal T_{\rm ind}X_*)]\)</span> 依赖 <span class="math inline">\(\rho_\nu\)</span> 的权重，不只依赖 <span class="math inline">\(\dim\operatorname{Fix}(\mathcal T)\)</span>。</p>
+<hr />
+<h3 id="两个已知特例与一个可约例子">§3 两个已知特例与一个可约例子</h3>
+<blockquote>
+<p id="cor-3-1"><strong>推论 3.1（条件 <span class="math inline">\(C_L\)</span>）.</strong> 若 <span class="math inline">\(\mathfrak g=\mathfrak{sl}_a\)</span> 或 <span class="math inline">\(\mathfrak{gl}_a\)</span>，则 <span class="math inline">\(V\)</span> 是标准不可约模，<span class="math inline">\(V\otimes V=\operatorname{Sym}^2V\oplus\Lambda^2V\)</span>，两分量互不同构；于是 <span class="math display">\[
+\dim\operatorname{Fix}(\mathcal T)=2,\qquad
+\operatorname{Fix}(\mathcal T)=\operatorname{span}\{I,F\}.
+\tag{3.1}
+\]</span></p>
+</blockquote>
+<p><strong>证明.</strong> 对 <span class="math inline">\(a\ge2\)</span>，<span class="math inline">\(\operatorname{Sym}^2V\)</span> 与 <span class="math inline">\(\Lambda^2V\)</span> 是标准模张量平方的两个不可约分量（<span class="math inline">\(a=2\)</span> 时维数 <span class="math inline">\(3\)</span> 与 <span class="math inline">\(1\)</span>）。由定理 2.1，每个分量的多重空间维数 <span class="math inline">\(1\)</span>，故 <span class="math inline">\(\dim\operatorname{Fix}=1^2+1^2=2\)</span>。<span class="math inline">\(I\)</span> 与交换算子 <span class="math inline">\(F\)</span> 都是对易子且线性无关，故它们张成该二维空间。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>判定</strong>：Zb240 定理 2.1 的固定空间 <span class="math inline">\(\operatorname{span}\{I,F\}\)</span> 是推论 3.1 的特例（§3，P1）。</p>
+<blockquote>
+<p id="cor-3-2"><strong>推论 3.2（spin-1）.</strong> 取 <span class="math inline">\(\mathfrak g=\mathfrak{sl}_2\)</span>、<span class="math inline">\(V=V_2\)</span>（自旋-1，维数 3），则 <span class="math inline">\(V_2\otimes V_2=V_4\oplus V_2\oplus V_0\)</span>，故 <span class="math display">\[
+\dim\operatorname{Fix}(\mathcal T)=3.
+\tag{3.2}
+\]</span></p>
+</blockquote>
+<p><strong>证明.</strong> <span class="math inline">\(\mathfrak{sl}_2\)</span> 的 Clebsch–Gordan 分解 <span class="math inline">\(V_2\otimes V_2=V_4\oplus V_2\oplus V_0\)</span> 中每个不可约分量重数为 <span class="math inline">\(1\)</span>，由定理 2.1 得 <span class="math inline">\(\dim\operatorname{Fix}=1+1+1=3\)</span>。与 Zb241 定理 1.1 的 <span class="math inline">\(C=J_z,B=J_x\)</span> 的数值固定维数 <span class="math inline">\(3\)</span> 一致。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>可约例子</strong>：若 <span class="math inline">\(\mathfrak g=\mathfrak{gl}_3\)</span>、<span class="math inline">\(V=W\oplus W\)</span>（<span class="math inline">\(W\)</span> 为标准 3 维模的两份拷贝），则 <span class="math inline">\(V\otimes V\)</span> 中 <span class="math inline">\(\operatorname{Sym}^2W\)</span> 与 <span class="math inline">\(\Lambda^2W\)</span> 各出现于多重空间 <span class="math inline">\(\mathbb C^2\otimes\mathbb C^2\)</span>（维数 4），故 <span class="math display">\[
+\dim\operatorname{Fix}(\mathcal T)=4^2+4^2=32.
+\tag{3.3}
+\]</span> 若 <span class="math inline">\(\mathfrak g=\mathfrak{sl}_2\)</span>、<span class="math inline">\(V=V_2\oplus V_0\)</span>，则 <span class="math inline">\(V\otimes V\)</span> 中 <span class="math inline">\(V_4\)</span> 重数 <span class="math inline">\(1\)</span>、<span class="math inline">\(V_2\)</span> 重数 <span class="math inline">\(3\)</span>、<span class="math inline">\(V_0\)</span> 重数 <span class="math inline">\(2\)</span>，故 <span class="math display">\[
+\dim\operatorname{Fix}(\mathcal T)=1^2+3^2+2^2=14.
+\tag{3.4}
+\]</span></p>
+<hr />
+<h3 id="数值检验">§4 数值检验</h3>
+<p>脚本 <code>zb243_rep_classification.py</code> 在 <span class="math inline">\(Z=H_C+tH_B\)</span> 的本征块内直接解线性方程 <span class="math inline">\([H_C,X]=[H_B,X]=0\)</span>，得到固定空间维数；对每个例子取三个 <span class="math inline">\(t=0.731,1.123,0.377\)</span>，结果一致。</p>
+<p><strong>表 1：抽象表示论例子</strong>（直接维数 vs 公式预测）</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">例子</th>
+<th style="text-align: left;"><span class="math inline">\(V\)</span> 与 <span class="math inline">\(\mathfrak g\)</span></th>
+<th style="text-align: right;">预测</th>
+<th style="text-align: left;">直接维数（三个 <span class="math inline">\(t\)</span>）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">spin1</td>
+<td style="text-align: left;"><span class="math inline">\(V_2\)</span>，<span class="math inline">\(\mathfrak{sl}_2\)</span></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;"><span class="math inline">\(3,3,3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">gl3 标准模</td>
+<td style="text-align: left;"><span class="math inline">\(W\)</span>，<span class="math inline">\(\mathfrak{gl}_3\)</span></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;"><span class="math inline">\(2,2,2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">两份标准模</td>
+<td style="text-align: left;"><span class="math inline">\(W\oplus W\)</span>，<span class="math inline">\(\mathfrak{gl}_3\)</span></td>
+<td style="text-align: right;">32</td>
+<td style="text-align: left;"><span class="math inline">\(32,32,32\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">spin1 ⊕ 平凡</td>
+<td style="text-align: left;"><span class="math inline">\(V_2\oplus V_0\)</span>，<span class="math inline">\(\mathfrak{sl}_2\)</span></td>
+<td style="text-align: right;">14</td>
+<td style="text-align: left;"><span class="math inline">\(14,14,14\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(u(1)\)</span> 权 <span class="math inline">\(0,1,2\)</span></td>
+<td style="text-align: left;">三个 1 维权空间</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: left;"><span class="math inline">\(19,19,19\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>表 2：<span class="math inline">\(N=4\)</span> 图的直接固定空间维数</strong>（<span class="math inline">\(a=8\)</span>，数值记录；三个 <span class="math inline">\(t\)</span> 一致）</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(a\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\dim\operatorname{Fix}(\mathcal T)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_4\)</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">295</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_4\)</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">356</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(P_4\)</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_4-e\)</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">55</td>
+</tr>
+</tbody>
+</table>
+<p><strong><span class="math inline">\(N=6\)</span> 不对称图</strong>（Zb241 的精确条件 <span class="math inline">\(C\)</span> 图）：脚本验证 <span class="math inline">\(I\)</span> 与 <span class="math inline">\(F\)</span> 都在 <span class="math inline">\(\operatorname{Fix}(\mathcal T)\)</span> 中（残差 <span class="math inline">\(0\)</span>）；结合该图 Lie 闭包维数 <span class="math inline">\(1024=a^2\)</span>（Zb241 定理 2.1），推论 3.1 给出 <span class="math inline">\(\dim\operatorname{Fix}(\mathcal T)=2\)</span>（§4，P2）。</p>
+<p><strong>判定</strong>：表 1 的五个公式预测与直接维数全部一致（§4，P1–P5）；表 2 显示固定空间维数在对称图之间也不单调（<span class="math inline">\(C_4\)</span> 的 <span class="math inline">\(356\)</span> 大于 <span class="math inline">\(K_4\)</span> 的 <span class="math inline">\(295\)</span>），固定空间由张量平方的重数结构而非单纯的对称群大小决定（§4，P6）。</p>
+<hr />
+<h3 id="判定与指针">§5 判定与指针</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Fix}(\mathcal T)=\rho_2(U(\mathfrak g))&#39;\)</span></td>
+<td style="text-align: left;">§1 定理 1.1</td>
+<td style="text-align: left;"><code>zb243_rep_classification.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">完全可约与重数公式 (2.2)–(2.4)</td>
+<td style="text-align: left;">§2 引理 2.1、定理 2.1</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_L\)</span> 下 <span class="math inline">\(\dim\operatorname{Fix}=2\)</span>、<span class="math inline">\(\operatorname{span}\{I,F\}\)</span></td>
+<td style="text-align: left;">§3 推论 3.1</td>
+<td style="text-align: left;"><code>zb243_rep_classification.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">spin-1 的维数 <span class="math inline">\(3\)</span></td>
+<td style="text-align: left;">§3 推论 3.2</td>
+<td style="text-align: left;"><code>zb243_rep_classification.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">可约例子 <span class="math inline">\(32,14,19\)</span></td>
+<td style="text-align: left;">§3、§4 表 1</td>
+<td style="text-align: left;"><code>zb243_rep_classification.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=4\)</span> 图的直接维数 <span class="math inline">\(295,356,21,55\)</span></td>
+<td style="text-align: left;">§4 表 2</td>
+<td style="text-align: left;"><code>zb243_rep_classification.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=6\)</span> 不对称图的 <span class="math inline">\(I,F\)</span> 固定</td>
+<td style="text-align: left;">§4</td>
+<td style="text-align: left;"><code>zb243_rep_classification.py</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="边界">§6 边界</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">一般 <span class="math inline">\(\mathfrak g\)</span> 的固定空间重数公式</td>
+<td style="text-align: left;">导出（§2 定理 2.1）</td>
+<td style="text-align: left;">定理 1.1、2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">条件 <span class="math inline">\(C_L\)</span> 与 spin-1 的固定维数</td>
+<td style="text-align: left;">导出（推论 3.1、3.2）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N\le4\)</span> 图的直接固定维数</td>
+<td style="text-align: left;">数值（块线性系统，三个 <span class="math inline">\(t\)</span> 一致）</td>
+<td style="text-align: left;">§4 表 2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=6\)</span> 不对称图的固定维数</td>
+<td style="text-align: left;">数值 + <span class="math inline">\(C_L\)</span>（Lie 维数 1024，Zb241 定理 2.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">图族的 <span class="math inline">\(\mathfrak g\)</span>-分解与重数</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">无限连通 <span class="math inline">\(C_L\)</span> 正则图列</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">二维环面 <span class="math inline">\(n\ge5\)</span>、<span class="math inline">\(p\to\infty\)</span> 标度</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\tau_N\)</span> 的 <span class="math inline">\(N\)</span>-增长（混合速度）</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb242 定理 5.1）</td>
+<td style="text-align: left;">§5</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="自检与量纲">§7 自检与量纲</h3>
+<p>所有 <span class="math inline">\(N,a,\dim V_\lambda,\dim M_\lambda\)</span> 为无量纲整数；<span class="math inline">\(\dim\operatorname{Fix}(\mathcal T)\)</span> 为无量纲整数；<span class="math inline">\(\chi_V\)</span> 为无量纲特征标。<span class="math inline">\(N=4\)</span> 表为数值线性代数结果，容差 <span class="math inline">\(10^{-7}\)</span>（本征块分组）与 <span class="math inline">\(10^{-9}\)</span>（秩判定）；三个 <span class="math inline">\(t\)</span> 给出相同维数。脚本判据 11/11 通过。 ## 收录 2 · 固定空间维数不决定 V∞：投影权重、独立退相干项与同维数反例</p>
+<h3 id="摘要-2">摘要</h3>
+<p><strong>判定</strong>：</p>
+<ol type="1">
+<li>对任意有限图，设 <span class="math inline">\(V=H_+\)</span> 的 <span class="math inline">\(\mathfrak g\)</span>-分解为 <span class="math inline">\(V=\bigoplus_\nu V_\nu\otimes W_\nu\)</span>；令 <span class="math inline">\(P_\nu\)</span> 为 <span class="math inline">\(V\otimes V\)</span> 上到 <span class="math inline">\(V_\nu\otimes W_\nu\)</span> 的正交投影，<span class="math inline">\(v_0=\rho_0^{\otimes2}\)</span>。则固定点 <span class="math inline">\(X_*\)</span> 的投影权重为 <span class="math display">\[
+X_*=\bigoplus_\nu \frac{I_{V_\nu}}{\dim V_\nu}\otimes\rho_\nu,\qquad
+\rho_\nu=\operatorname{Tr}_{V_\nu}(P_\nu v_0 P_\nu),
+\tag{0.1}
+\]</span> 且 <span class="math display">\[
+V_\infty=\operatorname{Tr}\Bigl[C^{\otimes2}\bigl(X_*-\mathcal T_{\rm ind}X_*\bigr)\Bigr],
+\quad
+\mathcal T_{\rm ind}=\mathcal D_B(\mathcal E_C\otimes\mathcal E_C).
+\tag{0.2}
+\]</span> （§1，定理 1.1、1.2。）</li>
+<li><span class="math inline">\(\dim\operatorname{Fix}(\mathcal T)\)</span> 相同不推出 <span class="math inline">\(V_\infty\)</span> 相同：<span class="math inline">\(N=6\)</span> 的全部 8 张条件 <span class="math inline">\(C\)</span> 图均有 <span class="math inline">\(\dim\operatorname{Fix}(\mathcal T)=2\)</span>（<span class="math inline">\(C_L\)</span>），但 <span class="math inline">\(V_\infty\)</span> 从 <span class="math inline">\(0.103693\)</span> 到 <span class="math inline">\(0.149148\)</span>，跨度 <span class="math inline">\(0.045455\)</span>（§2，表 1）。</li>
+<li>spin-1 抽象例子（固定 <span class="math inline">\(C=J_z\)</span>、<span class="math inline">\(B=J_x\)</span>，<span class="math inline">\(\dim\operatorname{Fix}=3\)</span>）中，初态 <span class="math inline">\(\rho_0=|0\rangle\langle0|\)</span> 给 <span class="math inline">\(V_\infty=1/6=0.166667\)</span>，<span class="math inline">\(\rho_0=|+\rangle\langle+|\)</span> 给 <span class="math inline">\(V_\infty=4/27=0.148148\)</span>；同一 Lie 代数、同一固定空间维数，初态投影权重改变 <span class="math inline">\(V_\infty\)</span>（§3，表 2）。</li>
+</ol>
+<hr />
+<h3 id="固定点的投影权重与-v_infty">§1 固定点的投影权重与 <span class="math inline">\(V_\infty\)</span></h3>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（投影权重）.</strong> 设 <span class="math inline">\(V=\bigoplus_\nu V_\nu\otimes W_\nu\)</span> 为 <span class="math inline">\(\mathfrak g=\operatorname{Lie}(C_+,B_+)\)</span> 的不可约分解，<span class="math inline">\(v_0=\rho_0^{\otimes2}\in\operatorname{End}(V\otimes V)\)</span>。若 <span class="math inline">\(X_*\)</span> 是 <span class="math inline">\(v_0\)</span> 到 <span class="math inline">\(\operatorname{Fix}(\mathcal T)\)</span> 的正交投影，则 (0.1) 成立。</p>
+</blockquote>
+<p><strong>证明.</strong> 由 Zb243 定理 2.1，<span class="math inline">\(\operatorname{Fix}(\mathcal T)=\bigoplus_\nu I_{V_\nu}\otimes\operatorname{End}(W_\nu)\)</span>。对任意 <span class="math inline">\(Y\in\operatorname{End}(W_\nu)\)</span>，正交投影条件要求 <span class="math display">\[
+\operatorname{Tr}\bigl((I_{V_\nu}\otimes Y)^\dagger(X_*-v_0)\bigr)=0.
+\]</span> 把 <span class="math inline">\(X_{*,\nu}=\frac{1}{d_\nu}I_{V_\nu}\otimes\rho_\nu\)</span>（<span class="math inline">\(d_\nu=\dim V_\nu\)</span>）代入，左端第一项为 <span class="math display">\[
+\frac{1}{d_\nu}\operatorname{Tr}\bigl((I\otimes Y^\dagger)(I\otimes\rho_\nu)\bigr)=\operatorname{Tr}(Y^\dagger\rho_\nu).
+\]</span> 第二项用 <span class="math inline">\(P_\nu\)</span> 投影并循环迹： <span class="math display">\[
+\operatorname{Tr}\bigl((I\otimes Y^\dagger)v_0\bigr)
+=\operatorname{Tr}\bigl((P_\nu\otimes Y^\dagger)P_\nu v_0 P_\nu\bigr)
+=\operatorname{Tr}\bigl(Y^\dagger\operatorname{Tr}_{V_\nu}(P_\nu v_0 P_\nu)\bigr).
+\]</span> 故 <span class="math inline">\(\rho_\nu=\operatorname{Tr}_{V_\nu}(P_\nu v_0 P_\nu)\)</span>。各 <span class="math inline">\(\nu\)</span> 分量互为正交直和，投影相加得 (0.1)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（<span class="math inline">\(V_\infty\)</span> 的精确表达）.</strong> 记 <span class="math inline">\(\mathcal E_C\)</span> 为单拷贝 <span class="math inline">\(C\)</span>-退相干，<span class="math inline">\(\mathcal D_B\)</span> 为两拷贝 <span class="math inline">\(B\)</span>-本征基退相干，<span class="math inline">\(\mathcal T_{\rm ind}=\mathcal D_B(\mathcal E_C\otimes\mathcal E_C)\)</span>。若 <span class="math inline">\(\mathcal T^p v_0\to X_*\)</span>，则 (0.2) 成立。</p>
+</blockquote>
+<p><strong>证明.</strong> 由 Zb238 §4 的通道差公式，<span class="math inline">\(V_p=\operatorname{Tr}[C^{\otimes2}(\mathcal T^p-\mathcal T_{\rm ind}\mathcal T^{p-1})v_0]\)</span>。取 <span class="math inline">\(p\to\infty\)</span>：<span class="math inline">\(\mathcal T^p v_0\to X_*\)</span>，且 <span class="math inline">\(\mathcal T_{\rm ind}\mathcal T^{p-1}v_0\to\mathcal T_{\rm ind}X_*\)</span>（有限维线性映射连续），得 (0.2)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>判定</strong>：<span class="math inline">\(V_\infty\)</span> 由 <span class="math inline">\(X_*\)</span> 的<strong>权重</strong> <span class="math inline">\(\rho_\nu\)</span> 与独立退相干项 <span class="math inline">\(\mathcal T_{\rm ind}\)</span> 共同决定；<span class="math inline">\(\dim\operatorname{Fix}(\mathcal T)\)</span> 只给出 <span class="math inline">\(I_{V_\nu}\otimes Y\)</span> 的自由度数目，不给出 <span class="math inline">\(\rho_\nu\)</span>（§1）。</p>
+<hr />
+<h3 id="n6-的同维数反例">§2 <span class="math inline">\(N=6\)</span> 的同维数反例</h3>
+<p>Zb241 定理 2.1 给 <span class="math inline">\(N=6\)</span> 全部 8 张条件 <span class="math inline">\(C\)</span> 图的 Lie 闭包维数为 <span class="math inline">\(1024=a^2\)</span>，即满足条件 <span class="math inline">\(C_L\)</span>。由 Zb243 推论 3.1，这 8 张图的固定空间维数全部为 <span class="math display">\[
+\dim\operatorname{Fix}(\mathcal T)=2.
+\]</span> 但数据文件 <code>zb268_lie_all_n6.json</code> 的 <span class="math inline">\(V_\infty\)</span> 数据如下（<span class="math inline">\(a=32\)</span>）：</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">图序号</th>
+<th style="text-align: right;">边数 <span class="math inline">\(m\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\dim\operatorname{Fix}(\mathcal T)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(V_\infty\)</span></th>
+<th style="text-align: right;">上界 <span class="math inline">\(2m/(2^N+2)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.10369318</td>
+<td style="text-align: right;">0.18181818</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.11837121</td>
+<td style="text-align: right;">0.21212121</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.11837121</td>
+<td style="text-align: right;">0.21212121</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.11837121</td>
+<td style="text-align: right;">0.21212121</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.13446970</td>
+<td style="text-align: right;">0.24242424</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.13304924</td>
+<td style="text-align: right;">0.24242424</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.13304924</td>
+<td style="text-align: right;">0.24242424</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.14914773</td>
+<td style="text-align: right;">0.27272727</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定</strong>：固定空间维数全为 2，<span class="math inline">\(V_\infty\)</span> 的跨度仍为 <span class="math display">\[
+0.149148-0.103693=0.045455&gt;0.04.
+\]</span> 差异来自 <span class="math inline">\(\rho_\nu\)</span> 的权重与独立退相干项，不由 <span class="math inline">\(\dim\operatorname{Fix}\)</span> 决定（§2，P1–P2）。</p>
+<hr />
+<h3 id="spin-1-的初态权重实验">§3 spin-1 的初态权重实验</h3>
+<p>取 <span class="math inline">\(V=V_2\)</span>（<span class="math inline">\(\mathfrak g=\mathfrak{sl}_2\)</span>），<span class="math inline">\(C=J_z\)</span>、<span class="math inline">\(B=J_x\)</span>。Zb243 推论 3.2 给 <span class="math inline">\(\dim\operatorname{Fix}(\mathcal T)=3\)</span>，与初态无关。取两个初态 <span class="math inline">\(\rho_0\)</span>：</p>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">初态</th>
+<th style="text-align: right;"><span class="math inline">\(\dim\operatorname{Fix}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(V_\infty\)</span></th>
+<th style="text-align: right;">不动点残差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\rho_0=|0\rangle\langle0|\)</span></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"><span class="math inline">\(1/6=0.166667\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6.66\times10^{-16}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\rho_0=|+\rangle\langle+|\)</span></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"><span class="math inline">\(4/27=0.148148\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6.51\times10^{-16}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（<span class="math inline">\(|+\rangle=(1,1,1)/\sqrt3\)</span>；脚本直接由 (0.2) 计算，§3，P3–P4。）</p>
+<p><strong>判定</strong>：同一 <span class="math inline">\(C,B\)</span>、同一固定空间维数 3，初态投影权重不同则 <span class="math inline">\(V_\infty\)</span> 不同；仅凭 <span class="math inline">\(\dim\operatorname{Fix}(\mathcal T)\)</span> 不能给出 <span class="math inline">\(V_\infty\)</span>。</p>
+<hr />
+<h3 id="条件-c_l-下的特殊化">§4 条件 <span class="math inline">\(C_L\)</span> 下的特殊化</h3>
+<p>若 <span class="math inline">\(V\)</span> 为标准模、<span class="math inline">\(\mathfrak g=\mathfrak{sl}_a\)</span> 或 <span class="math inline">\(\mathfrak{gl}_a\)</span>，则 <span class="math inline">\(V\otimes V=\operatorname{Sym}^2V\oplus\Lambda^2V\)</span>，固定空间为 <span class="math inline">\(\operatorname{span}\{I,F\}\)</span>，投影为 <span class="math inline">\(X_*=(I+F)/[a(a+1)]\)</span>（Zb240 定理 2.1、Zb243 推论 3.1）。代入 (0.2) 得 <span class="math display">\[
+V_\infty=\frac{2m}{2^N+2}-\frac{\text{avg}}{a(a+1)},\qquad
+\text{avg}=\mathbb E_\beta\sum_\lambda\|P_\lambda e^{i\beta B_+}C_+e^{-i\beta B_+}P_\lambda\|_F^2,
+\tag{4.1}
+\]</span> 即 Zb240 定理 5.1。此时 <span class="math inline">\(\dim\operatorname{Fix}=2\)</span> 固定，但 <span class="math inline">\(V_\infty\)</span> 仍随 <span class="math inline">\(m\)</span> 与 avg 变化（§2 表 1 即实例）。</p>
+<hr />
+<h3 id="判定与指针-1">§5 判定与指针</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">固定点权重公式 (0.1)</td>
+<td style="text-align: left;">§1 定理 1.1</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(V_\infty\)</span> 的精确表达 (0.2)</td>
+<td style="text-align: left;">§1 定理 1.2</td>
+<td style="text-align: left;"><code>zb244_projection_weights.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=6\)</span> 八图同维数 2、<span class="math inline">\(V_\infty\)</span> 跨度 0.045455</td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb244_projection_weights.py</code>、<code>zb268_lie_all_n6.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">spin-1 同维数 3、两个初态 <span class="math inline">\(V_\infty\)</span> 不同</td>
+<td style="text-align: left;">§3 表 2</td>
+<td style="text-align: left;"><code>zb244_projection_weights.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_L\)</span> 特殊化 (4.1)</td>
+<td style="text-align: left;">§4</td>
+<td style="text-align: left;">Zb240 定理 5.1</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="边界-1">§6 边界</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">投影权重公式与 <span class="math inline">\(V_\infty\)</span> 精确表达</td>
+<td style="text-align: left;">导出（任意有限图）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">同维数反例（<span class="math inline">\(N=6\)</span> 与 spin-1）</td>
+<td style="text-align: left;">导出（数值/精确公式）</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=6\)</span> 图的具体 <span class="math inline">\(\rho_\nu\)</span> 逐项分解</td>
+<td style="text-align: left;">数值（由块线性系统）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">一般大图的 <span class="math inline">\(\rho_\nu\)</span> 计算</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">有限采样、噪声、局部极小、初始化下的成功率</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">固定 <span class="math inline">\(D\)</span> 的 <span class="math inline">\(p\gg\log N\)</span> 判定</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="自检与量纲-1">§7 自检与量纲</h3>
+<p>所有 <span class="math inline">\(N,a,m\)</span> 为无量纲整数；<span class="math inline">\(V_\infty\)</span>、<span class="math inline">\(V_p\)</span> 为 <span class="math inline">\(C\)</span> 的无量纲平方；<span class="math inline">\(\rho_\nu\)</span> 为无量纲算子。spin-1 计算残差 <span class="math inline">\(&lt;10^{-15}\)</span>；<span class="math inline">\(N=6\)</span> 数据取 <code>zb268_lie_all_n6.json</code> 的精确固定点迭代值（残差 <span class="math inline">\(&lt;10^{-12}\)</span>）。脚本判据 4/4 通过。 ## 收录 3 · N=6 全部八张条件 C 图的精确模 1009 证书：C_L 从数值维数升级为有理数判定</p>
+<h3 id="摘要-3">摘要</h3>
+<p><strong>判定</strong>：<span class="math inline">\(N=6\)</span> 的全部 8 张连通不对称图（即全部条件 <span class="math inline">\(C\)</span> 图）满足精确条件 <span class="math inline">\(C_L\)</span>：</p>
+<ol type="1">
+<li>在 <span class="math inline">\(H_+\)</span> 互补对基下，<span class="math inline">\(C_+\)</span> 为整数对角矩阵、<span class="math inline">\(B_+\)</span> 为 0/1 整数矩阵，且 <span class="math display">\[
+\operatorname{Tr}C_+=\operatorname{Tr}B_+=0.
+\tag{0.1}
+\]</span></li>
+<li>在模 <span class="math inline">\(1009\)</span> 下，由 <span class="math inline">\(I,C_+,B_+\)</span> 出发做 Lie 括号闭包，8 张图都逐次找到 <span class="math inline">\(1024=a^2\)</span> 个线性无关矩阵；每张图用固定种子 1、迭代 <span class="math inline">\(1021\)</span> 次完成（脚本 <code>zb245_exact_cl_n6.py</code>，§2 表 1）。</li>
+<li>每条候选矩阵都是已确认元素的 Lie 括号（线性组合仍在张成空间内），所以是 <span class="math inline">\(\operatorname{Lie}(C_+,B_+)+\)</span> <span class="math inline">\(\mathbb C I\)</span> 中的元素；模 <span class="math inline">\(p\)</span> 的 <span class="math inline">\(1024\)</span> 个线性无关元素在 <span class="math inline">\(\mathbb Q\)</span> 上也线性无关。于是 <span class="math display">\[
+\dim_{\mathbb C}\bigl(\operatorname{Lie}(C_+,B_+)+\mathbb C I\bigr)=a^2=1024.
+\tag{0.2}
+\]</span> 由 (0.1)，<span class="math inline">\(\operatorname{Lie}(C_+,B_+)\subseteq\mathfrak{sl}_{32}\)</span>（维数至多 <span class="math inline">\(1023\)</span>），故 (0.2) 给 <span class="math display">\[
+\operatorname{Lie}(C_+,B_+)=\mathfrak{sl}_{32},
+\tag{0.3}
+\]</span> 即条件 <span class="math inline">\(C_L\)</span> 在 <span class="math inline">\(\mathbb Q\)</span> 上精确成立（§2，定理 2.1）。</li>
+</ol>
+<p>这把 <span class="math inline">\(N=6\)</span> 的 <span class="math inline">\(C_L\)</span> 从 Zb241 的数值 Lie 维数升级为<strong>有限域秩证书</strong>；<span class="math inline">\(N=7\)</span> 及更大图仍开放（§4）。</p>
+<hr />
+<h3 id="整数-h_-表示">§1 整数 <span class="math inline">\(H_+\)</span> 表示</h3>
+<p>取互补对基 <span class="math display">\[
+b_x=\frac{|x\rangle+|\bar x\rangle}{\sqrt2},\qquad x=0,\dots,2^{N-1}-1,
+\tag{1.1}
+\]</span> 其中 <span class="math inline">\(\bar x=x\oplus(2^N-1)\)</span>。</p>
+<ul>
+<li><span class="math inline">\(C_+\)</span> 对角，对角元为 <span class="math inline">\(c_x=\sum_{e=\{u,v\}}(-1)^{x_u+x_v}\)</span>（整数）。</li>
+<li><span class="math inline">\(B_+\)</span> 的矩阵元为 0/1 整数：<span class="math inline">\(B_+|b_x\rangle\)</span> 在第 <span class="math inline">\(i\)</span> 位翻转后落入互补对 <span class="math inline">\(r\)</span>；每个 <span class="math inline">\(i\)</span> 贡献一个 1，行和 <span class="math inline">\(N\)</span>。</li>
+<li>由 <span class="math inline">\(P C P=C\)</span>、<span class="math inline">\(P B P=B\)</span> 得 <span class="math inline">\(\operatorname{Tr}C_+=\operatorname{Tr}B_+=0\)</span>：全空间迹为 0 且两边各占一半，故 <span class="math inline">\(H_+\)</span> 上迹为 0（脚本逐图核对，表中 <code>traceC=traceB=0</code>）。</li>
+</ul>
+<p><strong>判定</strong>：<span class="math inline">\(C_+,B_+\)</span> 可精确取为整数矩阵，不需要浮点本征基；模 <span class="math inline">\(p\)</span> 运算与有理数运算直接对应（§1，P1）。</p>
+<hr />
+<h3 id="模-1009-的精确-lie-证书">§2 模 1009 的精确 Lie 证书</h3>
+<h4 id="算法">2.1 算法</h4>
+<p>从 <span class="math inline">\(I,C_+,B_+\)</span> 开始，维护模 <span class="math inline">\(p=1009\)</span> 下的<strong>约化行阶梯基</strong>（1024 维矩阵空间）；每步取当前基的两个随机线性组合 <span class="math inline">\(X,Y\)</span>，加入新元素 <span class="math display">\[
+Z=[X,Y]\pmod{1009}.
+\]</span> <span class="math inline">\(Z\)</span> 是已有元素的 Lie 括号，故严格属于 <span class="math inline">\(\operatorname{Lie}(C_+,B_+)+\mathbb C I\)</span>。用行阶梯消元判断 <span class="math inline">\(Z\)</span> 是否与已有元素线性无关；只加入独立元素。达到 <span class="math inline">\(1024\)</span> 维即停止。随机性只用于<strong>寻找</strong>候选，不用于判定正确性：找到的独立性是精确的有限域线性代数。</p>
+<h4 id="结果">2.2 结果</h4>
+<p>8 张图均由 <code>nx.graph_atlas_g()</code> 中 <span class="math inline">\(N=6\)</span>、连通、自同构数 1 的图按固定顺序取出；每张图用种子 1，迭代 1021 次，得到 <span class="math inline">\(\dim=1024\)</span>。边数分布为 <span class="math inline">\(6,7,7,7,8,8,8,9\)</span>（与 Zb239 的穷举一致）。</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">图序号</th>
+<th style="text-align: right;">边数 <span class="math inline">\(m\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\operatorname{Tr}C_+\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\operatorname{Tr}B_+\)</span></th>
+<th style="text-align: right;">模 1009 维数</th>
+<th style="text-align: right;">迭代次数</th>
+<th style="text-align: right;">种子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1024</td>
+<td style="text-align: right;">1021</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1024</td>
+<td style="text-align: right;">1021</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1024</td>
+<td style="text-align: right;">1021</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1024</td>
+<td style="text-align: right;">1021</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1024</td>
+<td style="text-align: right;">1021</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1024</td>
+<td style="text-align: right;">1021</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1024</td>
+<td style="text-align: right;">1021</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1024</td>
+<td style="text-align: right;">1021</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>ZeroGPU/src/zb245_exact_cl_n6.py</code>，数据 <code>ZeroGPU/results/zb245_exact_cl_n6.json</code>；总运行约 126 秒。）</p>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（<span class="math inline">\(N=6\)</span> 的精确 <span class="math inline">\(C_L\)</span>）.</strong> 对 <span class="math inline">\(N=6\)</span> 的每张连通不对称图，<span class="math inline">\(\operatorname{Lie}(C_+,B_+)=\mathfrak{sl}_{32}\)</span>。</p>
+</blockquote>
+<p><strong>证明.</strong> 模 <span class="math inline">\(1009\)</span> 下找到 1024 个线性无关矩阵，它们都属于 <span class="math inline">\(\operatorname{Lie}(C_+,B_+)+\mathbb C I\)</span>；由于模素数秩不超过有理数秩，<span class="math inline">\(\dim_{\mathbb C}(\operatorname{Lie}(C_+,B_+)+\mathbb C I)\ge1024\)</span>。而该空间 <span class="math inline">\(\subseteq\mathfrak{gl}_{32}\)</span>（维数 <span class="math inline">\(1024\)</span>），故等号成立。又 <span class="math inline">\(\operatorname{Tr}C_+=\operatorname{Tr}B_+=0\)</span>，<span class="math inline">\(\operatorname{Lie}(C_+,B_+)\subseteq\mathfrak{sl}_{32}\)</span>（维数 <span class="math inline">\(1023\)</span>），所以 <span class="math inline">\(\operatorname{Lie}(C_+,B_+)=\mathfrak{sl}_{32}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h3 id="与既有结果的关系">§3 与既有结果的关系</h3>
+<ul>
+<li>Zb241 定理 2.1 用浮点容差给出这 8 张图的 Lie 闭包维数 <span class="math inline">\(1024\)</span>；本篇把它升级为模 <span class="math inline">\(1009\)</span> 的精确秩证书，并补上“<span class="math inline">\(\operatorname{Lie}=\mathfrak{sl}_{32}\)</span> 而非仅含 <span class="math inline">\(I\)</span> 的 <span class="math inline">\(\mathfrak{gl}_{32}\)</span>”的迹论证（§2）。</li>
+<li>Zb243 推论 3.1 因此在 <span class="math inline">\(N=6\)</span> 的 8 张图上成为无条件结论：<span class="math inline">\(\dim\operatorname{Fix}(\mathcal T)=2\)</span>、<span class="math inline">\(\operatorname{Fix}(\mathcal T)=\operatorname{span}\{I,F\}\)</span>。</li>
+<li>Zb243 的 <span class="math inline">\(N=6\)</span> 同维数反例（8 张图 Fix 维数均为 2、<span class="math inline">\(V_\infty\)</span> 跨度 <span class="math inline">\(0.045455\)</span>）不依赖浮点条件判断，其前提现已被精确证书覆盖。</li>
+</ul>
+<p><strong>判定</strong>：<span class="math inline">\(N=6\)</span> 全部 8 张条件 <span class="math inline">\(C\)</span> 图的 <span class="math inline">\(C_L\)</span> 与 <span class="math inline">\(\dim\operatorname{Fix}=2\)</span> 均为精确结论（§3，P2）。</p>
+<hr />
+<h3 id="边界-2">§4 边界</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=6\)</span> 八图的 <span class="math inline">\(C_L\)</span> 与 <span class="math inline">\(\dim\operatorname{Fix}=2\)</span></td>
+<td style="text-align: left;">导出（模 1009 精确秩）</td>
+<td style="text-align: left;">§2 定理 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=7\)</span> 图的 <span class="math inline">\(C_L\)</span></td>
+<td style="text-align: left;">数值（Lie 维数 4096，容差 1e-9）</td>
+<td style="text-align: left;">Zb241 定理 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N\ge10\)</span> 候选的 <span class="math inline">\(C_L\)</span></td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">一般大图/固定 <span class="math inline">\(D\)</span> 无限 <span class="math inline">\(C_L\)</span> 图族</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">精确证书的规模扩展</td>
+<td style="text-align: left;">开放（<span class="math inline">\(a\)</span> 增大时 1024² 维消元成本增长）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb241 定理 5.1）</strong>：本证书只覆盖 <span class="math inline">\(N=6\)</span>（<span class="math inline">\(a=32\)</span>）；<span class="math inline">\(N=7\)</span>（<span class="math inline">\(a=64\)</span>）的精确证书需要 4096 维矩阵空间，<span class="math inline">\(N\ge10\)</span> 的无穷图族与一般大图判定仍在 Zb241 定理 5.1 的条件反例路线之外。</p>
+<hr />
+<h3 id="自检与量纲-2">§5 自检与量纲</h3>
+<p>所有 <span class="math inline">\(N,a,m\)</span> 为无量纲整数；模 <span class="math inline">\(p\)</span> 维数为无量纲整数。脚本判据 1/1 通过（8/8 图 dim=1024，traceC=traceB=0，seed=1，迭代 1021）；运行时间约 126 秒。无浮点容差参与精确性判定（仅用于图枚举的自同构计数）。 ## 收录 4 · 双拷贝真谱隙的 N=4 全图测量：单拷贝投影谱隙不可替代</p>
+<h3 id="摘要-4">摘要</h3>
+<p><strong>判定</strong>：对 <span class="math inline">\(N=4\)</span> 的全部 6 张连通图，直接测量<strong>真双拷贝通道</strong> <span class="math inline">\(\mathcal T=\mathcal D_B\circ\mathcal D_C\)</span>（作用在 <span class="math inline">\(\operatorname{End}(H_+\otimes H_+)\)</span>，维数 <span class="math inline">\(a^4=4096\)</span>）的谱隙，并与单拷贝投影 <span class="math inline">\(\widetilde{\mathcal T}\)</span>（作用在 <span class="math inline">\(\operatorname{End}(H_+)\)</span>，维数 <span class="math inline">\(a^2=64\)</span>）的谱隙对比：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: right;"><span class="math inline">\(\dim\operatorname{Fix}(\mathcal T)\)</span></th>
+<th style="text-align: right;">真 <span class="math inline">\(\lambda_2\)</span></th>
+<th style="text-align: right;">真 gap</th>
+<th style="text-align: right;">单拷贝 <span class="math inline">\(\lambda_2\)</span></th>
+<th style="text-align: right;">单拷贝 gap</th>
+<th style="text-align: right;">差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_4\)</span></td>
+<td style="text-align: right;">295</td>
+<td style="text-align: right;">0.750000000</td>
+<td style="text-align: right;">0.250000000</td>
+<td style="text-align: right;">0.437500000</td>
+<td style="text-align: right;">0.562500000</td>
+<td style="text-align: right;">0.312500</td>
+</tr>
+<tr>
+<td style="text-align: left;">diamond</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">0.853553391</td>
+<td style="text-align: right;">0.146446609</td>
+<td style="text-align: right;">0.606347632</td>
+<td style="text-align: right;">0.393652368</td>
+<td style="text-align: right;">0.247206</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_4\)</span></td>
+<td style="text-align: right;">356</td>
+<td style="text-align: right;">0.562500000</td>
+<td style="text-align: right;">0.437500000</td>
+<td style="text-align: right;">0.500000000</td>
+<td style="text-align: right;">0.500000000</td>
+<td style="text-align: right;">0.062500</td>
+</tr>
+<tr>
+<td style="text-align: left;">paw</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0.857399454</td>
+<td style="text-align: right;">0.142600546</td>
+<td style="text-align: right;">0.750000000</td>
+<td style="text-align: right;">0.250000000</td>
+<td style="text-align: right;">0.107399</td>
+</tr>
+<tr>
+<td style="text-align: left;">star</td>
+<td style="text-align: right;">147</td>
+<td style="text-align: right;">0.760512216</td>
+<td style="text-align: right;">0.239487784</td>
+<td style="text-align: right;">0.625000000</td>
+<td style="text-align: right;">0.375000000</td>
+<td style="text-align: right;">0.135512</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(P_4\)</span></td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0.853553391</td>
+<td style="text-align: right;">0.146446609</td>
+<td style="text-align: right;">0.750000000</td>
+<td style="text-align: right;">0.250000000</td>
+<td style="text-align: right;">0.103553</td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb246_true_gap_n4.py</code>，数据 <code>zb246_true_gap_n4.json</code>。）</p>
+<ul>
+<li>所有 6 张图的真 gap 都严格大于 0（最小 <span class="math inline">\(0.142601\)</span>，paw）。</li>
+<li>所有 6 张图的真 gap 与单拷贝 gap 相差 <span class="math inline">\(&gt;0.06\)</span>（最大 <span class="math inline">\(0.3125\)</span>，<span class="math inline">\(K_4\)</span>）；例如 <span class="math inline">\(K_4\)</span> 真 gap <span class="math inline">\(1/4\)</span>，单拷贝 gap <span class="math inline">\(9/16\)</span>。</li>
+<li>因此单拷贝投影谱隙不能替代真双拷贝通道的谱隙（对照 Zb240 §6 的 N=6 真 gap <span class="math inline">\(\approx0.083\)</span>）。</li>
+</ul>
+<hr />
+<h3 id="两个通道与谱隙定义">§1 两个通道与谱隙定义</h3>
+<ul>
+<li><strong>真双拷贝通道</strong>：<span class="math inline">\(\mathcal T(X)=\mathcal D_B(\mathcal D_C(X))\)</span>，<span class="math inline">\(X\in\operatorname{End}(H_+\otimes H_+)\)</span>；<span class="math inline">\(\mathcal D_C\)</span> 在 <span class="math inline">\(H_C=C_+\otimes I+I\otimes C_+\)</span> 的本征基下做块对角化，<span class="math inline">\(\mathcal D_B\)</span> 在 <span class="math inline">\(H_B=B_+\otimes I+I\otimes B_+\)</span> 的本征基下做块对角化。</li>
+<li><strong>单拷贝投影</strong>：<span class="math inline">\(\widetilde{\mathcal T}(Y)=\widetilde{\mathcal D}_B(\widetilde{\mathcal D}_C(Y))\)</span>，<span class="math inline">\(Y\in\operatorname{End}(H_+)\)</span>，按 <span class="math inline">\(C_+\)</span>、<span class="math inline">\(B_+\)</span> 的等本征值块做退相干。</li>
+<li>谱隙定义为 <span class="math inline">\(1-\lambda_2\)</span>，其中 <span class="math inline">\(\lambda_2\)</span> 是除固定空间（特征值 <span class="math inline">\(1\)</span>）外的最大特征值。</li>
+</ul>
+<p><strong>判定</strong>：两者作用空间维数分别为 <span class="math inline">\(a^4=4096\)</span> 与 <span class="math inline">\(a^2=64\)</span>（<span class="math inline">\(N=4,a=8\)</span>），不是同一算子（§1，P1）。</p>
+<hr />
+<h3 id="数值方法">§2 数值方法</h3>
+<p><strong>真通道</strong>：直接用 <span class="math inline">\(H_C,H_B\)</span> 的本征分解实现 <span class="math inline">\(\mathcal D_C,\mathcal D_B\)</span>；在固定空间 <span class="math inline">\(\operatorname{Fix}(\mathcal T)\)</span> 的正交补上做幂迭代。每步迭代后重新投影掉 <span class="math inline">\(\operatorname{Fix}(\mathcal T)\)</span> 的正交基（由 Zb243 的块线性系统得到），避免固定分量的数值泄漏；尾 40 步范数比的平均为 <span class="math inline">\(\lambda_2\)</span>。</p>
+<p><strong>单拷贝投影</strong>：在 <span class="math inline">\(a\times a\)</span> 矩阵空间（维数 64）上显式构造 <span class="math inline">\(\widetilde{\mathcal T}\)</span> 的 <span class="math inline">\(64\times64\)</span> 矩阵，取数值本征值中 <span class="math inline">\(&lt;1-10^{-6}\)</span> 的最大者作为 <span class="math inline">\(\lambda_2\)</span>。</p>
+<p><strong>稳定性</strong>：真通道在 <span class="math inline">\(N=4\)</span> 的幂迭代 800 步；<span class="math inline">\(K_4,C_4\)</span> 的真 <span class="math inline">\(\lambda_2\)</span> 为 <span class="math inline">\(3/4,9/16\)</span>，与有限步尾值一致到 <span class="math inline">\(10^{-9}\)</span>。全部 6 图运行约 12 秒。</p>
+<hr />
+<h3 id="判定与指针-2">§3 判定与指针</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">6 图真 gap 均 <span class="math inline">\(&gt;0\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb246_true_gap_n4.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">6 图真 gap 与单拷贝 gap 差 <span class="math inline">\(&gt;0.06\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb246_true_gap_n4.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_4\)</span> 真 gap <span class="math inline">\(=1/4\)</span>、单拷贝 <span class="math inline">\(=9/16\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb246_true_gap_n4.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_4\)</span> 真 gap <span class="math inline">\(=7/16\)</span>、单拷贝 <span class="math inline">\(=1/2\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb246_true_gap_n4.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">真通道与单拷贝不是同一算子</td>
+<td style="text-align: left;">§1</td>
+<td style="text-align: left;">Zb240 §1</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="边界-3">§4 边界</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=4\)</span> 六图的真 gap</td>
+<td style="text-align: left;">数值（幂迭代，固定空间投影）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=4\)</span> 六图的单拷贝 gap</td>
+<td style="text-align: left;">数值（显式 <span class="math inline">\(64\times64\)</span> 矩阵）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">单拷贝 gap 不能替代真 gap</td>
+<td style="text-align: left;">导出（六图对照）</td>
+<td style="text-align: left;">§1、§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">固定 <span class="math inline">\(D\)</span> 图族的 <span class="math inline">\(\tau_N\)</span> 一致上界</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N\)</span> 增大时真 gap 的标度</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">最大图 <span class="math inline">\(N\)</span> 的可行性</td>
+<td style="text-align: left;">开放（<span class="math inline">\(a^4\)</span> 随 <span class="math inline">\(N\)</span> 指数增长）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb241 定理 5.1）</strong>：<span class="math inline">\(N=4\)</span> 的 gap 只给出小图真实谱隙的基准；固定 <span class="math inline">\(D\)</span> 图族的 <span class="math inline">\(\tau_N\)</span> 一致界、<span class="math inline">\(N\)</span> 增大时的收敛速度与最大可计算规模均未闭合。</p>
+<hr />
+<h3 id="自检与量纲-3">§5 自检与量纲</h3>
+<p>所有 <span class="math inline">\(N,a\)</span> 与维数为无量纲整数；<span class="math inline">\(\lambda_2\)</span> 与 gap 无量纲。真通道幂迭代 800 步，尾 40 步平均；单拷贝矩阵本征值截断 <span class="math inline">\(1-10^{-6}\)</span>。脚本判据 12/12 通过，总运行约 12 秒。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb243,
+  title  = {双拷贝固定空间、投影权重、N=6 精确 C_L 证书与 N=4 真谱隙},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb243},
+  url    = {https://sdoygb.github.io/Zero/Zb243/}
+}</pre></div><div class="nav"><a href="../Zb242/">← Zb242</a><a href="../Zb247/">Zb247 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

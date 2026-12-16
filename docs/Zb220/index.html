@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb220 · 分子轨道与两电子积分从舞台谱来：G=L⁺ 的显式形式与尺度账</title>
+<meta name="description" content="分子轨道与两电子积分从舞台谱来：G=L⁺ 的显式形式与尺度账">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb220 · 分子轨道与两电子积分从舞台谱来：G=L⁺ 的显式形式与尺度账</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zc047（FCI 的 Zero 化：h 与 (pq|rs) 记为 C/SCF）、Zb012（离散泊松：G=L⁺）、Zb005（舞台谱）、Zc044（Slater F^k）、Zb128（能带与 N(0)）、Zb219（a_B=ξ/α 的尺度比）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb220_mo_integrals.py`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-12</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zc047 把 FCI 的两件积分记为「C／SCF 导出」（本库不建分子轨道）：单粒子矩阵 <span class="math inline">\(h_{pq}\)</span> 与两体积分 <span class="math inline">\((pq|rs)\)</span>。本篇把这一格写成舞台的显式泛函：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{单粒子}:\ h_{pq}=\langle p|H_0|q\rangle,\quad H_0=\text{跳跃（舞台邻接）}+\sum_A\frac{Z_A}{|\cdot-R_A|};\\
+&amp;\textbf{两电子}:\ (pq|rs)=\sum_{x,y}p(x)q(x)\,G(x,y)\,r(y)s(y),\qquad G=L^{+};\\
+&amp;\textbf{轨道}:\ p,q,r,s\ \text{是舞台模（}L\phi_k=\lambda_k\phi_k\text{，Zb005 定理 1.2）}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>四个判据（脚本 A1–A4，全 PASS）</strong>：A1 一维 <span class="math inline">\(L^+\)</span> 与 Zb012 的一维闭式差 <span class="math inline">\(3.1\times10^{-15}\)</span>；A2 三维开边界格 <span class="math inline">\(L^+\)</span> 对称（<span class="math inline">\(5.6\times10^{-16}\)</span>）、零模后次小特征值 <span class="math inline">\(0.0921&gt;0\)</span>；A3 两电子积分的 8 重对称（<span class="math inline">\(5.9\times10^{-17}\)</span>）；A4 尺度账 <span class="math inline">\(a_B/a=193.5988\)</span>（H2 键长 <span class="math inline">\(1.4a_B=271\)</span> 格）。</p>
+<p><strong>判定</strong>：两件积分从「C／SCF」降为「舞台模 <span class="math inline">\(+\)</span> <span class="math inline">\(G=L^+\)</span> <span class="math inline">\(+\)</span> 核（<span class="math inline">\(Z\)</span>、位置）」的显式泛函；数值上要算到原子精度需要约 <span class="math inline">\(200\)</span> 格/玻尔半径（<span class="math inline">\(8\times10^6\)</span> 点），这是计算成本，不是形式缺口。粗格上「库仑 <span class="math inline">\(&gt;\)</span> 交换」的序不受控（连续极限的序见 Zc047：<span class="math inline">\(0.663711&gt;0.181210\)</span>）。</p>
+<hr />
+<h2 id="缺口">§1 缺口</h2>
+<p>Zc047 的输入分类：组态图的轨道基是<strong>结构选择（I）</strong>；<span class="math inline">\(h_{pq}\)</span> 与 <span class="math inline">\((pq|rs)\)</span> 是<strong>C／SCF 导出</strong>（「本库不建分子轨道，Zc034 的 <span class="math inline">\(\varepsilon_v,t\)</span> 是 C」）。所以 FCI 链的最后一格是「电子谱 <span class="math inline">\(\leftarrow\)</span> 舞台谱」，它由两件组成：</p>
+<ol type="1">
+<li>轨道：舞台模 <span class="math inline">\(\phi_k\)</span>（Zb005 定理 1.2）——<strong>已接</strong>（Zc047 定理 3.1 的 Hückel 极限用的就是它）；</li>
+<li>积分：<span class="math inline">\(h_{pq}\)</span> 与 <span class="math inline">\((pq|rs)\)</span>——本篇把它们写成舞台的泛函。</li>
+</ol>
+<hr />
+<h2 id="两件积分的显式形式">§2 两件积分的显式形式</h2>
+<p><strong>单粒子.</strong> 取舞台的邻接（跳跃项）与核的库仑势：</p>
+<p><span class="math display">\[
+h_{pq}=\langle p|\,\bigl(-t\Delta_\Gamma\bigr)|q\rangle+\sum_A Z_A\int\frac{\bar p(x)\,q(x)}{|x-R_A|}\,dx .
+\tag{2.1}
+\]</span></p>
+<p>第一项是舞台谱（Zb128 命题 2.1 的 <span class="math inline">\(\varepsilon_k=t\lambda_k-2dt\)</span> 的单粒子形式）；第二项里的 <span class="math inline">\(Z_A\)</span>（核电荷）与 <span class="math inline">\(R_A\)</span>（核位置）分别是<strong>具名条件</strong>与<strong>初值·边界</strong>（§四）。</p>
+<p><strong>两电子.</strong> 离散泊松的核是 <span class="math inline">\(G=L^+\)</span>：对零和源 <span class="math inline">\(x\)</span>（<span class="math inline">\(\sum_vx_v=0\)</span>），<span class="math inline">\(L\varphi=-x\)</span> 有唯一解 <span class="math inline">\(\varphi=Gx\)</span>（Zb012 定理 1.2、定理 2.1）。两电子相互作用是这条二次型的双线性化：</p>
+<p><span class="math display">\[
+\boxed{\,(pq|rs)=\sum_{x,y}\rho_{pq}(x)\,G(x,y)\,\rho_{rs}(y)\,},\qquad
+\rho_{pq}=p\,q\ \text{的零和投影}.
+\tag{2.2}
+\]</span></p>
+<p><em>论证.</em> 两电子能量 <span class="math inline">\(\frac12\sum_{x,y}\rho(x)G(x,y)\rho(y)\)</span> 是离散泊松能量（Zb008 定理 4.1 的二次型）；把 <span class="math inline">\(\rho=\sum_{pq}\rho_{pq}\)</span> 按轨道展开、取两个占据对的交叉项，即得 (2.2)。源必须零和（Zb012 定理 1.2 的可解性判据）——这就是 <span class="math inline">\(\rho\to\rho-\overline{\rho}\)</span> 的投影，物理上是中性背景。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>轨道归一化.</strong> <span class="math inline">\(p\)</span> 在格点上的值取舞台模；若取格点 <span class="math inline">\(\delta\)</span>（最简情形），(2.2) 退化为 <span class="math inline">\(G\)</span> 的矩阵元——两电子积分与库仑核是同一个对象。</p>
+<hr />
+<h2 id="关联能由哪一件积分给引用-zc047">§3 关联能由哪一件积分给（引用 Zc047）</h2>
+<p><span class="math inline">\(V=0\)</span> 时 FCI 回到 Hückel 极限（Zc047 定理 3.1）：每个行列式都是 <span class="math inline">\(H_0\)</span> 的本征态，关联能为零。打开 <span class="math inline">\(V\)</span>，组态图上出现 <span class="math inline">\(d=2\)</span> 的边，基态与双激发的耦合是<strong>交换型</strong>积分 <span class="math inline">\((ia|ia)\)</span>（Zc047 命题 4.2）：</p>
+<p><span class="math display">\[
+\langle D_{ii}|V|D_{aa}\rangle=\pm(ia|ia).
+\tag{3.1}
+\]</span></p>
+<p>所以 (2.2) 的用途在 <span class="math inline">\(d=2\)</span> 边上：H2/STO-3G 的 <span class="math inline">\((gu|gu)=0.181210\)</span> 给关联能 <span class="math inline">\(-0.020525\)</span> Ha；库仑型 <span class="math inline">\((gg|uu)=0.663711\)</span> 若误用，给 <span class="math inline">\(-0.241874\)</span> Ha（Zc047 表 4 与 §四 读法）。<strong>两件积分里决定关联能量级的是交换型那一件。</strong></p>
+<hr />
+<h2 id="离散核的核验a1a3">§4 离散核的核验（A1–A3）</h2>
+<p><strong>A1（一维对照）.</strong> 路径图 <span class="math inline">\(n=6\)</span> 的 <span class="math inline">\(L^+\)</span> 与 Zb012 的一维闭式 <span class="math inline">\(\varphi_i=\sum_{j&lt;i}(i-j)x_j\)</span> 比较：差 <span class="math inline">\(3.1\times10^{-15}\)</span>。注意符号：Zb012 的方程是 <span class="math inline">\(L\varphi=-x\)</span>，而 <span class="math inline">\(Gx\)</span> 满足 <span class="math inline">\(L(Gx)=x\)</span>，故两者差一个常数与一个负号（脚本里已按此对齐）。</p>
+<p><strong>A2（三维正定）.</strong> 开边界 <span class="math inline">\(5\times5\times5\)</span> 格（125 点）的 <span class="math inline">\(L=L_{\rm deg}-A\)</span> 伪逆：对称偏差 <span class="math inline">\(5.6\times10^{-16}\)</span>；特征值排序后第一个为零模（<span class="math inline">\(-5.4\times10^{-16}\)</span>），第二个 <span class="math inline">\(0.0921&gt;0\)</span>——<span class="math inline">\(G\)</span> 在零和子空间正定。</p>
+<p><strong>A3（8 重对称）.</strong> (2.2) 的对称性 <span class="math inline">\((pq|rs)=(qp|rs)=(rs|pq)\)</span> 机检偏差 <span class="math inline">\(5.9\times10^{-17}\)</span>。</p>
+<p><strong>边界（粗格）.</strong> 本篇的小格（<span class="math inline">\(n=5\)</span>）给 <span class="math inline">\((gg|uu)=-0.0309\)</span>、<span class="math inline">\((gu|gu)=6.6\times10^{-12}\)</span>——<strong>符号与序都不受控</strong>：粗格上周期/开边界像与中性背景项的量级压过了物理差。连续极限的序（Zc047 的 <span class="math inline">\(0.663711&gt;0.181210\)</span>）是 <span class="math inline">\(a\to0\)</span> 的结论，不能在 <span class="math inline">\(n=5\)</span> 上判。这一句是本篇的边界。</p>
+<hr />
+<h2 id="尺度账a4">§5 尺度账（A4）</h2>
+<p>Zb219 已给 <span class="math inline">\(a_B=\xi/\alpha\)</span>、<span class="math inline">\(a_B/a=193.5988\)</span>。用在两电子积分上：H2 的键长 <span class="math inline">\(1.4\,a_B=271\)</span> 格；1 玻尔半径 <span class="math inline">\(=193.6\)</span> 格。要把 (2.2) 算到原子精度，格至少覆盖 <span class="math inline">\(200\)</span> 格/玻尔半径，三维即 <span class="math inline">\(8\times10^6\)</span> 点——这是<strong>计算成本</strong>，形式映射不依赖格大小（(2.2) 对任意舞台成立）。</p>
+<hr />
+<h2 id="判定">§6 判定</h2>
+<ol type="1">
+<li><strong>单粒子 <span class="math inline">\(h\)</span></strong>：舞台模 <span class="math inline">\(+\)</span> 核势；<span class="math inline">\(Z\)</span> 是具名条件（核结构，Zb042 四段的输入）、<span class="math inline">\(R_A\)</span> 是初值·边界。</li>
+<li><strong>两电子 <span class="math inline">\((pq|rs)\)</span></strong>：<span class="math inline">\(G=L^+\)</span> 的双线性型，<strong>导出</strong>（给定舞台）；零和投影是 Zb012 可解性判据的直接后果。</li>
+<li><strong>关联能</strong>：由交换型 <span class="math inline">\((ia|ia)\)</span> 给（Zc047 命题 4.2）——两件积分里定级的是这一件。</li>
+<li><strong>未接的一段</strong>：轨道基的选取（I）与核的位置/电荷（初值/C）——这是「本库不建 MO」的准确含义：<strong>积分不再缺，缺的是基与核这两笔输入</strong>。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">单粒子</td>
+<td style="text-align: left;"><span class="math inline">\(h_{pq}=\langle p|H_0|q\rangle\)</span></td>
+<td style="text-align: left;">(2.1)；Zb128 命题 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">两电子</td>
+<td style="text-align: left;"><span class="math inline">\((pq|rs)=\sum\rho_{pq}G\rho_{rs}\)</span>，<span class="math inline">\(G=L^+\)</span></td>
+<td style="text-align: left;">(2.2)；Zb012 定理 1.2、2.1；Zb008 定理 4.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">一维对照</td>
+<td style="text-align: left;"><span class="math inline">\(L^+\)</span> vs 闭式差 <span class="math inline">\(3.1\times10^{-15}\)</span></td>
+<td style="text-align: left;">脚本 A1</td>
+</tr>
+<tr>
+<td style="text-align: left;">三维正定</td>
+<td style="text-align: left;">对称 <span class="math inline">\(5.6\times10^{-16}\)</span>、次特征值 <span class="math inline">\(0.0921\)</span></td>
+<td style="text-align: left;">脚本 A2</td>
+</tr>
+<tr>
+<td style="text-align: left;">对称性</td>
+<td style="text-align: left;">8 重偏差 <span class="math inline">\(5.9\times10^{-17}\)</span></td>
+<td style="text-align: left;">脚本 A3</td>
+</tr>
+<tr>
+<td style="text-align: left;">尺度账</td>
+<td style="text-align: left;"><span class="math inline">\(a_B/a=193.5988\)</span>、H2 键长 271 格</td>
+<td style="text-align: left;">Zb219 §四；脚本 A4</td>
+</tr>
+<tr>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">粗格上序不受控</td>
+<td style="text-align: left;">§四末；Zc047 表 4 的连续值</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb220,
+  title  = {分子轨道与两电子积分从舞台谱来：G=L⁺ 的显式形式与尺度账},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb220},
+  url    = {https://sdoygb.github.io/Zero/Zb220/}
+}</pre></div><div class="nav"><a href="../Zb219/">← Zb219</a><a href="../Zb221/">Zb221 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

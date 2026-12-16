@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb223 · 表达性与方差：2-设计标尺、参数预算与制备预算</title>
+<meta name="description" content="表达性与方差：2-设计标尺、参数预算与制备预算">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb223 · 表达性与方差：2-设计标尺、参数预算与制备预算</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb222（标签相干与梯度方差等式）、Zb003（平衡词与闭合计数）、Zb047（层高与取反 $\mathbb Z_2$）、Zb067（面积与标签取值）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb223_budget.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb223_budget.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-12</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zb222 把梯度方差写成标签相干：<span class="math inline">\(\operatorname{Var}_\theta[\partial_\theta C]=4\sum_{\lambda\ne0}\lambda^2|x_\lambda|^2\)</span>，并给出原生面积族的方差随 <span class="math inline">\(L\)</span> 增长。本篇把它的三条边界各自换成一个可算的量。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{2-设计标尺}:\quad
+\operatorname{Var}_{\rm Haar}[\partial_\theta C]=\frac{4}{2^L+1};\\[1mm]
+&amp;\textbf{参数预算}:\quad
+\sum_{k=1}^{P}(\partial_kC)^2\ \le\ 4(1-C^2)\ \le\ 4
+\quad(\text{单位速度、正交归一参数});\\[1mm]
+&amp;\textbf{权衡}:\quad
+R\cdot V_{\rm bin}=1.06\to2.65\ (\text{面积柱族}),\qquad
+N\cdot\frac{2}{N-1}\approx2\ (\text{完备族});\\[1mm]
+&amp;\textbf{景观}:\quad
+\text{驻点}=L^2-2,\quad \max|C&#39;&#39;|=4\langle a^2\rangle,\quad
+\text{GD 成功率}=\text{全局盆地占比};\\[1mm]
+&amp;\textbf{制备}:\quad
+\mathbb P\bigl(|w|=L/2\bigr)=\frac{\binom{L}{L/2}}{2^L}\sim\sqrt{\frac{2}{\pi L}} .
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>数值</strong>（<span class="math inline">\(L=2,\dots,32\)</span>，脚本 10 条判据全过）：原生族与 2-设计标尺之比 <span class="math inline">\(18.9\)</span>（<span class="math inline">\(L=4\)</span>）<span class="math inline">\(\to6.57\times10^{10}\)</span>（<span class="math inline">\(L=32\)</span>）；参数预算下原生相位方向只用掉 <span class="math inline">\(0.54\%\)</span>（<span class="math inline">\(L=32\)</span>），完备族的逐参数平均 <span class="math inline">\(\le3.33\times10^{-9}\)</span>；景观驻点恰 <span class="math inline">\(L^2-2\)</span> 个（极小 <span class="math inline">\(L^2/4\)</span>、极大 <span class="math inline">\(L^2/4-1\)</span>），全局盆地占比 <span class="math inline">\(0.273\)</span>（<span class="math inline">\(L=8\)</span>）<span class="math inline">\(\to0.074\)</span>（<span class="math inline">\(L=20\)</span>），梯度下降实测 <span class="math inline">\(0.255\)</span>（<span class="math inline">\(L=8\)</span>）、<span class="math inline">\(0.125\)</span>（<span class="math inline">\(L=12\)</span>）与之一致；后选择概率 <span class="math inline">\(0.273\)</span>（<span class="math inline">\(L=8\)</span>）<span class="math inline">\(\to0.140\)</span>（<span class="math inline">\(L=32\)</span>）。</p>
+<p><strong>判定</strong>：表达性与贫瘠高原是同一枚硬币——Bessel 预算 <span class="math inline">\(4\)</span> 摊给 <span class="math inline">\(P\)</span> 个方向，完备族 <span class="math inline">\(P=2N-2\)</span> 给逐参数平均 <span class="math inline">\(\le2/(N-1)\)</span>；原生族把一个方向用到 <span class="math inline">\(O(1)\)</span>，所以不吃这个平均。可 BP-free 到达的集合是<strong>标签的函数</strong>（维数与 <span class="math inline">\(R\sim L^2/4\)</span> 同量级）；全空间要 <span class="math inline">\(N\)</span> 个参数，逐参数方差被预算顶回 <span class="math inline">\(2/N\)</span>。</p>
+<hr />
+<h2 id="三条边界">§1 三条边界</h2>
+<p>Zb222 §7 留了三条：①相位族只动相位、不动模长，壳外目标开放；②BP-free 不等于景观光滑；③随机相位族是相位侧对照，不是完整的 2-设计。本篇把它们换成：</p>
+<ol type="1">
+<li><strong>2-设计标尺</strong>：同一代价、同一 <span class="math inline">\(L\)</span> 下，Haar（2-设计）系的梯度方差<strong>精确</strong>是 <span class="math inline">\(4/(2^L+1)\)</span>；原生族与它的差距就是「锁相」的收益。</li>
+<li><strong>参数预算</strong>：任何单位速度、正交归一的参数化，其梯度平方和不超过 <span class="math inline">\(4\)</span>。这条与 Zb222 的精确式一起，把「表达性 vs 可训性」变成一个除法。</li>
+<li><strong>面积柱族</strong>：给每个面积柱一个模长参数，可达集合扩大到「标签的函数」；它的 reach 与方差之积仍是 <span class="math inline">\(O(1)\)</span>。</li>
+<li><strong>景观</strong>：驻点数、曲率上界、梯度下降成功率三个数都算出来。</li>
+<li><strong>制备</strong>：均匀词态用后选择制备，成功概率按 <span class="math inline">\(L^{-1/2}\)</span> 衰减。</li>
+</ol>
+<hr />
+<h2 id="设计标尺">§2 2-设计标尺</h2>
+<p>§2 的对照对象是标准的贫瘠高原设置：<span class="math inline">\(L\)</span> 个二值位、读出 <span class="math inline">\(R=X^{\otimes L}\)</span>、一个单参数旋转，态由 Haar 随机门制备。Haar 是精确的 2-设计，所以方差可以解析算出。</p>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（Haar 标尺）.</strong> 设 <span class="math inline">\(D=2^L\)</span>，<span class="math inline">\(|\varphi\rangle\)</span> 为 <span class="math inline">\(D\)</span> 维空间中的 Haar 随机态， <span class="math display">\[
+C(\theta)=\langle\varphi|e^{i\theta Z_0}\,X^{\otimes L}\,e^{-i\theta Z_0}|\varphi\rangle .
+\tag{2.1}
+\]</span> 则 <span class="math display">\[
+\operatorname{Var}_\varphi\bigl[\partial_\theta C\bigr]=\frac{4}{D+1}=\frac{4}{2^L+1}.
+\tag{2.2}
+\]</span> 该值与 <span class="math inline">\(\theta\)</span> 无关（Haar 测度在 <span class="math inline">\(e^{-i\theta Z_0}\)</span> 下不变）。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\partial_\theta C|_0=\langle\varphi|i[Z_0,X^{\otimes L}]|\varphi\rangle\)</span>。由 <span class="math inline">\([Z_0,X_0]=2iY_0\)</span>， <span class="math display">\[
+i[Z_0,X^{\otimes L}]=i\,(2iY_0)\otimes X^{\otimes(L-1)}=-2\,Y_0\otimes X^{\otimes(L-1)}=:A ,
+\]</span> <span class="math inline">\(A\)</span> 厄米、<span class="math inline">\(\operatorname{tr}A=0\)</span>、<span class="math inline">\(\operatorname{tr}A^2=4D\)</span>。对 Haar 态，<span class="math inline">\(\operatorname{Var}\langle\varphi|A|\varphi\rangle=\bigl(D\operatorname{tr}A^2-(\operatorname{tr}A)^2\bigr)\big/\bigl(D^2(D+1)\bigr)\)</span>（二阶矩标准式），代入得 <span class="math inline">\(4D^2/(D^2(D+1))=4/(D+1)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验</strong>（Haar 抽样，1200 个态）：<span class="math inline">\(L=4\)</span>：<span class="math inline">\(0.2239\)</span> vs <span class="math inline">\(0.2353\)</span>；<span class="math inline">\(L=6\)</span>：<span class="math inline">\(0.0648\)</span> vs <span class="math inline">\(0.0615\)</span>；<span class="math inline">\(L=8\)</span>：<span class="math inline">\(0.01486\)</span> vs <span class="math inline">\(0.01556\)</span>——在 <span class="math inline">\(5\%\)</span> 内。</p>
+<p><strong>表 1（原生族 vs 2-设计标尺）.</strong> 原生族在零磁化扇区（维数 <span class="math inline">\(N\)</span>），标尺在全空间（维数 <span class="math inline">\(2^L\)</span>），读出与 <span class="math inline">\(L\)</span> 相同。</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(L\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\operatorname{Var}_{\rm native}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\operatorname{Var}_{\rm 2design}=4/(2^L+1)\)</span></th>
+<th style="text-align: right;">比值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.444\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.353\times10^{-1}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(18.9\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(70\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.829\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.556\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.7\times10^{2}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(924\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(15.027\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.763\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.5\times10^{4}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12\,870\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(22.500\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6.103\times10^{-5}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.7\times10^{5}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(184\,756\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(30.952\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.815\times10^{-6}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.1\times10^{6}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(24\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\,704\,156\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(40.268\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.384\times10^{-7}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.7\times10^{8}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(28\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(40\,116\,600\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(50.374\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.490\times10^{-8}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.4\times10^{9}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(32\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(601\,080\,390\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(61.210\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.313\times10^{-10}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6.6\times10^{10}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 2-设计标尺就是 Zb222 推论 2.3 的 <strong>②</strong>：<span class="math inline">\(x_\lambda\)</span> 是许多随机相位之和，模长按 <span class="math inline">\(\sqrt{n_\lambda}/N\)</span> 缩小。原生族没有这一步，所以两族的比就是「锁相」的收益，且随 <span class="math inline">\(L\)</span> 按 <span class="math inline">\(2^L\)</span> 增长。</p>
+<hr />
+<h2 id="参数预算">§3 参数预算</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（Bessel 预算）.</strong> 设族 <span class="math inline">\(|\psi(x)\rangle\)</span> 有 <span class="math inline">\(P\)</span> 个实参数，在 <span class="math inline">\(x_0\)</span> 处的切向量 <span class="math inline">\(\partial_k\psi\)</span> 两两正交、单位长、并与 <span class="math inline">\(|\psi\rangle\)</span> 正交。记 <span class="math inline">\(C=\langle\psi|R|\psi\rangle\)</span>。则 <span class="math display">\[
+\sum_{k=1}^{P}(\partial_kC)^2\ \le\ 4\,\bigl(1-C^2\bigr)\ \le\ 4 .
+\tag{3.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\partial_kC=2\operatorname{Re}\langle\partial_k\psi|(R-C)|\psi\rangle\)</span>（用 <span class="math inline">\(\langle\partial_k\psi|\psi\rangle=0\)</span>）。令 <span class="math inline">\(|v\rangle=(R-C)|\psi\rangle\)</span>，则 <span class="math inline">\(\|v\|^2=\langle R^2\rangle-2C\langle R\rangle+C^2=1-C^2\)</span>（用 <span class="math inline">\(R^2=\mathbf 1\)</span>）。由 Bessel 不等式，<span class="math inline">\(\sum_k|\langle\partial_k\psi|v\rangle|^2\le\|v\|^2\)</span>，故 <span class="math inline">\(\sum_k(\partial_kC)^2\le4\|v\|^2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-3-2"><strong>推论 3.2（完备族的逐参数上界）.</strong> 投影希尔伯特空间的实维数是 <span class="math inline">\(2N-2\)</span>。取完备的正交归一切框架（<span class="math inline">\(P=2N-2\)</span>），则 <span class="math display">\[
+\frac1P\sum_{k}(\partial_kC)^2\ \le\ \frac{4}{2N-2}=\frac{2}{N-1}.
+\tag{3.2}
+\]</span> 对 <span class="math inline">\(N=2^L\)</span> 这是 <span class="math inline">\(2^{-L}\)</span> 的量级，与定理 2.1 的标尺同阶。</p>
+</blockquote>
+<p><strong>读法.</strong> (3.2) 说明：<strong>只要参数化是完备的（能到达每个方向），逐参数方差就被预算顶到 <span class="math inline">\(2/N\)</span></strong>。Zb222 的原生族只有一个参数，预算不用摊，所以 <span class="math inline">\(( \partial_\theta C)^2\)</span> 可以到 <span class="math inline">\(O(\langle a^2\rangle)\)</span> 的量级——它不是”违反了预算”，而是”没有摊薄”。原生相位方向的单位速度方差 <span class="math inline">\(\operatorname{Var}/\langle a^2\rangle\)</span>：<span class="math inline">\(L=8\)</span> 时 <span class="math inline">\(0.184\)</span>，<span class="math inline">\(L=32\)</span> 时 <span class="math inline">\(0.0217\)</span>，只用掉预算 <span class="math inline">\(4\)</span> 的 <span class="math inline">\(0.54\%\)</span>。</p>
+<blockquote>
+<p id="thm-3-3"><strong>定理 3.3（面积柱族）.</strong> 记 <span class="math inline">\(|\lambda\rangle:=n_\lambda^{-1/2}\sum_{a(w)=\lambda}|w\rangle\)</span>，取族 <span class="math display">\[
+|\psi(x,\varphi)\rangle=\sum_{\lambda}\sqrt{x_\lambda}\,e^{i\varphi_\lambda}|\lambda\rangle ,
+\qquad \sum_\lambda x_\lambda=1 .
+\tag{3.3}
+\]</span> 则 <span class="math display">\[
+C=2\sum_{\lambda&gt;0}\sqrt{x_\lambda x_{-\lambda}}\cos(\varphi_\lambda-\varphi_{-\lambda}),
+\qquad
+\operatorname{Var}_\varphi\bigl[\partial_{\varphi_\lambda}C\bigr]=2\,x_\lambda x_{-\lambda}.
+\tag{3.4}
+\]</span> 在均匀点 <span class="math inline">\(x_\lambda=n_\lambda/N\)</span> 上，<span class="math inline">\(V_{\rm bin}:=\sum_{\lambda&gt;0}\operatorname{Var}[\partial_{\varphi_\lambda}C]=2\sum_{\lambda&gt;0}(n_\lambda/N)^2\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(R|\lambda\rangle=|-\lambda\rangle\)</span>，故 <span class="math inline">\(C=\sum_{\lambda,\lambda&#39;}\sqrt{x_\lambda x_{\lambda&#39;}}e^{-i\varphi_\lambda+i\varphi_{\lambda&#39;}}\langle\lambda|-\lambda&#39;\rangle=\sum_\lambda\sqrt{x_\lambda x_{-\lambda}}e^{i(\varphi_{-\lambda}-\varphi_\lambda)}\)</span>；按 <span class="math inline">\(\pm\lambda\)</span> 配对成倍角形式 (3.4)。对 <span class="math inline">\(\varphi_\lambda\)</span> 求导得 <span class="math inline">\(-2\sqrt{x_\lambda x_{-\lambda}}\sin(\varphi_\lambda-\varphi_{-\lambda})\)</span>，对独立均匀相位取平均，平方均值 <span class="math inline">\(4x_\lambda x_{-\lambda}\cdot\frac12\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>表 2（表达维数与方差）.</strong> <span class="math inline">\(R\)</span> 是面积柱个数（Zb222 定理 3.3），<span class="math inline">\(V_{\rm bin}\)</span> 是面积柱族在均匀点的总方差，<span class="math inline">\(R\cdot V_{\rm bin}\)</span> 是「reach × variance」。</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(L\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(R\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(V_{\rm bin}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(R\cdot V_{\rm bin}\)</span></th>
+<th style="text-align: right;">完备族 <span class="math inline">\(2/(N-1)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(N\cdot 2/(N-1)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6.65\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.06\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.9\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.03\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(36\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.04\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.45\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.2\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.00\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(64\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.75\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.76\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.6\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.00\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(100\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.02\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.02\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.1\times10^{-5}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.00\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(24\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(144\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.56\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.25\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7.4\times10^{-7}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.00\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(28\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(196\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.25\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.46\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.0\times10^{-8}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.00\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(32\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(256\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.03\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.65\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.3\times10^{-9}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.00\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 两列 <span class="math inline">\(R\cdot V_{\rm bin}\)</span> 与 <span class="math inline">\(N\cdot2/(N-1)\)</span> 都是 <span class="math inline">\(O(1)\)</span>（后者恒为 <span class="math inline">\(2\)</span>）：<strong>reach 与逐参数方差之积由预算 4 顶住</strong>。面积柱族用 <span class="math inline">\(R\)</span> 个方向换到「标签的函数」，方差降到 <span class="math inline">\(1/R\)</span> 量级；完备族用 <span class="math inline">\(N\)</span> 个方向换到全空间，方差降到 <span class="math inline">\(2/N\)</span>。两者在同一张预算表上，只是分摊的入口不同。</p>
+<p><strong>壳外目标的边界.</strong> 面积柱族覆盖的是 <span class="math inline">\(c_w=f(a(w))\)</span> 的态（模长只依赖面积）。模长在柱内不均匀的态需要 <span class="math inline">\(N\)</span> 个模长参数，此时推论 3.2 接管。<span class="math inline">\(f\)</span> 的取法（例如 Boltzmann 权重 <span class="math inline">\(f(\lambda)\propto e^{-\beta\lambda/2}\)</span>）是<strong>结构选择（I）</strong>，不在本篇。</p>
+<hr />
+<h2 id="景观">§4 景观</h2>
+<blockquote>
+<p id="prop-4-1"><strong>命题 4.1（驻点数）.</strong> <span class="math inline">\(C(\theta)\)</span> 是次数 <span class="math inline">\(2a_{\max}=L^2/2\)</span> 的三角多项式，其驻点数不超过 <span class="math inline">\(L^2\)</span>。数值上恰为 <span class="math inline">\(L^2-2\)</span> 个：极小 <span class="math inline">\(L^2/4\)</span> 个、极大 <span class="math inline">\(L^2/4-1\)</span> 个（<span class="math inline">\(L=8,\dots,20\)</span>）。</p>
+</blockquote>
+<p><em>证明.</em> 上界是 Zb222 命题 5.3。计数是数值（零点的二分细化，见脚本 <code>zeros_and_types</code>）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-4-2"><strong>命题 4.2（曲率上界）.</strong> <span class="math inline">\(\max_\theta|C&#39;&#39;(\theta)|=4\langle a^2\rangle\)</span>，在 <span class="math inline">\(\theta=0\)</span> 取到。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(C&#39;&#39;(\theta)=-4N^{-1}\sum_\lambda\lambda^2n_\lambda\cos(2\theta\lambda)\)</span>；每项模不超过 <span class="math inline">\(1\)</span>，<span class="math inline">\(\theta=0\)</span> 时全部取 <span class="math inline">\(+1\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-4-3"><strong>命题 4.3（梯度下降成功率）.</strong> 设步长足够小、迭代收敛到驻点。则从均匀随机初值出发，梯度下降落到全局极小的概率等于全局极小盆地的相对测度。</p>
+</blockquote>
+<p><em>证明.</em> 一维光滑函数在相邻极大之间只有一个极小；梯度流不跨极大，故初值落在哪个盆地就收敛到哪个极小。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>表 3（景观）.</strong> 全局盆地占比由驻点精确算出；梯度下降用 <span class="math inline">\(400\)</span> 个随机初值、步长 <span class="math inline">\(0.15/(4\langle a^2\rangle)\)</span>。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(L\)</span></th>
+<th style="text-align: right;">极小</th>
+<th style="text-align: right;">极大</th>
+<th style="text-align: right;">全局盆地占比</th>
+<th style="text-align: right;"><span class="math inline">\(1/\)</span>极小</th>
+<th style="text-align: right;">GD 成功率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(15\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.273\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0625\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.255\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(25\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(24\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.104\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0400\)</span></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(36\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(35\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.135\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0278\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.125\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(14\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(49\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(48\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.073\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0204\)</span></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(64\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(63\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.079\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0156\)</span></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(18\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(81\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(80\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.057\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0123\)</span></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(100\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(99\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.074\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0100\)</span></td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 全局盆地比平均盆地宽几倍（<span class="math inline">\(L=20\)</span>：<span class="math inline">\(0.074\)</span> vs <span class="math inline">\(1/100\)</span>），占比按 <span class="math inline">\(O(L^{-2})\)</span> 下降；随机重启 <span class="math inline">\(O(L^2)\)</span> 次可把成功率推到 <span class="math inline">\(O(1)\)</span>——这是多项式代价的全局搜索，与「梯度测不到」是两种困难。曲率上界 <span class="math inline">\(4\langle a^2\rangle\)</span> 给出步长尺度 <span class="math inline">\(1/L^3\)</span> 量级。</p>
+<hr />
+<h2 id="制备与测量">§5 制备与测量</h2>
+<blockquote>
+<p id="prop-5-1"><strong>命题 5.1（后选择制备）.</strong> 对 <span class="math inline">\(|+\rangle^{\otimes L}\)</span> 测每个位的 <span class="math inline">\(Z\)</span>、保留「恰 <span class="math inline">\(L/2\)</span> 个 <span class="math inline">\(+\)</span>」的分支，得到的态就是 <span class="math inline">\(|\psi_0\rangle=N^{-1/2}\sum_w|w\rangle\)</span>。成功概率 <span class="math display">\[
+p_L=\frac{\binom{L}{L/2}}{2^L}\ \sim\ \sqrt{\frac{2}{\pi L}} .
+\tag{5.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(|+\rangle^{\otimes L}=2^{-L/2}\sum_w|w\rangle\)</span>，按 Hamming 重量分组，重量 <span class="math inline">\(L/2\)</span> 的分支有 <span class="math inline">\(\binom{L}{L/2}\)</span> 项；Stirling 给渐近式。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>表 4（后选择概率）.</strong></p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(L\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(8\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(12\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(16\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(20\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(24\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(28\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(32\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(p_L\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.273\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.226\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.196\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.176\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.161\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.149\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.140\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>测量.</strong> <span class="math inline">\(X^{\otimes L}\)</span> 是 <span class="math inline">\(L\)</span> 个局域 <span class="math inline">\(X\)</span> 的乘积：一次测量给出 <span class="math inline">\(\prod_ix_i=\pm1\)</span>，期望值用 <span class="math inline">\(O(1/\varepsilon^2)\)</span> 次重复估到 <span class="math inline">\(\varepsilon\)</span>。</p>
+<p><strong>读法.</strong> 制备的代价是 <span class="math inline">\(1/\sqrt L\)</span> 次重复（多项式），测量是乘积型。Zb222 里记为「工程项」的两件事，在这个读法下都不是指数代价。</p>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">2-设计标尺取 Haar 系</td>
+<td style="text-align: left;">标准设置（外部二阶矩公式）；本篇用 MC 核验</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">参数预算要求单位速度、正交归一</td>
+<td style="text-align: left;"><strong>具名条件（C）</strong>；物理参数按各自速度换算</td>
+<td style="text-align: left;">定理 3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">完备族的维数 <span class="math inline">\(2N-2\)</span></td>
+<td style="text-align: left;">投影希尔伯特空间的实维数</td>
+<td style="text-align: left;">推论 3.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">面积柱族的模长函数 <span class="math inline">\(f\)</span></td>
+<td style="text-align: left;"><strong>结构选择（I）</strong></td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">柱内非均匀模长</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb223 推论 3.2：完备参数化被预算顶住）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">驻点的精确计数</td>
+<td style="text-align: left;">数值（<span class="math inline">\(L=8,\dots,20\)</span>）；一般 <span class="math inline">\(L\)</span> 的计数未证</td>
+<td style="text-align: left;">命题 4.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">一维景观的盆地论证</td>
+<td style="text-align: left;"><strong>具名条件（C）</strong>：步长足够小、收敛到驻点</td>
+<td style="text-align: left;">命题 4.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">制备</td>
+<td style="text-align: left;">后选择，多项式重复；不是本篇新对象</td>
+<td style="text-align: left;">命题 5.1</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="自检">§7 自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">Haar 标尺 <span class="math inline">\(4/(2^L+1)\)</span></td>
+<td style="text-align: left;">导出＋数值（MC）</td>
+<td style="text-align: left;">§2、脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">表 1</td>
+<td style="text-align: left;">原生/标尺 <span class="math inline">\(18.9\to6.6\times10^{10}\)</span></td>
+<td style="text-align: left;">数值（精确计数）</td>
+<td style="text-align: left;">§2、脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.1</td>
+<td style="text-align: left;">Bessel 预算 <span class="math inline">\(\sum(\partial_kC)^2\le4(1-C^2)\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 3.2</td>
+<td style="text-align: left;">完备族逐参数平均 <span class="math inline">\(\le2/(N-1)\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.3</td>
+<td style="text-align: left;">面积柱族 <span class="math inline">\(V_{\rm bin}\)</span>、<span class="math inline">\(R\cdot V_{\rm bin}\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§3、脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">表 2</td>
+<td style="text-align: left;">reach × variance <span class="math inline">\(1.06\to2.65\)</span>；完备族 <span class="math inline">\(2\)</span></td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">§3、脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.1</td>
+<td style="text-align: left;">驻点 <span class="math inline">\(\le L^2\)</span>；数值 <span class="math inline">\(L^2-2\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§4、脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.2</td>
+<td style="text-align: left;"><span class="math inline">\(\max\lvert C&#39;&#39;\rvert=4\langle a^2\rangle\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§4、脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.3</td>
+<td style="text-align: left;">GD 成功率 = 全局盆地占比</td>
+<td style="text-align: left;">条件（C）＋数值</td>
+<td style="text-align: left;">§4、脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 5.1</td>
+<td style="text-align: left;">后选择 <span class="math inline">\(p_L\sim\sqrt{2/(\pi L)}\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§5、脚本</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="量纲">§8 量纲</h2>
+<p>全部为计数、比值与无量纲相位。本篇不引入有量纲常数。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb223,
+  title  = {表达性与方差：2-设计标尺、参数预算与制备预算},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb223},
+  url    = {https://sdoygb.github.io/Zero/Zb223/}
+}</pre></div><div class="nav"><a href="../Zb222/">← Zb222</a><a href="../Zb224/">Zb224 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

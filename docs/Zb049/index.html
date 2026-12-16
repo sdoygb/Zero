@@ -30,34 +30,31 @@
 <li><strong>收缩判据（命题 2.3）</strong>：在度量空间上，压缩映射给唯一不动点（Banach），并给出 <span class="math inline">\(O(q^n)\)</span> 的收敛速率。</li>
 <li><strong>线性化（定理 5.1／5.2／5.3）</strong>：<strong>有限阶线性递推</strong>补全状态后成为矩阵推进，故有特征方程；二阶递推 <span class="math inline">\(h_{n+1}=(c+1)h_n-ch_{n-1}\)</span> 在 <span class="math inline">\(c\ne1\)</span> 时的通解是 <span class="math inline">\(\alpha+\beta c^n\)</span>（<span class="math inline">\(c=1\)</span> 时为 <span class="math inline">\(\alpha+\beta n\)</span>）；形如 <span class="math inline">\(\lambda^2=S(\lambda+1)\)</span> 的两根一正一负。</li>
 </ol>
-<p><strong>一处记账</strong>：「引擎是离散映射 <span class="math inline">\(T\)</span>」是<strong>结构选择（I）</strong>——连续时间或带噪声的更新是别的取法</p>
-<p><strong>这一笔为什么只能是结构选择（不能由公理定出）.</strong> 公理②（不设权重）给出的是<strong>计数测度</strong>：它说”体系不含选择规则”，故可用测度只有均匀计数（Zb001 §1.2 的 (iii)）。但”不设权重”本身<strong>不指定</strong>引擎——它只规定”若有引擎，它不能带偏好”。要把引擎<strong>定死</strong>成”每条允许的移动都被实例化”（即补偿图上的均匀游走），需要<strong>另加一句</strong>：</p>
+<p><strong>一处记账</strong>：「引擎是离散映射 <span class="math inline">\(T\)</span>」是<strong>结构选择（I）</strong>——连续时间或带噪声的更新是别的取法。</p>
+<p><strong>引擎的取法.</strong> A2（全分支：每个允许的移动都被实例化、不从中选一个）由 Zb001 的分支集定义（定义 1.4）与等权条（定义 6.3）给出。它把引擎从「任意映射」收成「等权转移」：任何带权重的选择都被 A2 排除，剩下的只能是均匀游走。</p>
 <blockquote>
-<p><strong>（全分支读法）</strong> 每个被允许的运动都被实例化，不从中选一个。</p>
+<p><strong>（全分支）</strong> 每个被允许的运动都被实例化，不从中选一个。</p>
 </blockquote>
-<p>这一句<strong>不在</strong>本库的两条公理里。故：</p>
+<p>故：</p>
 <table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
 <thead>
 <tr>
-<th style="text-align: left;">有公理②</th>
-<th style="text-align: left;">再有”全分支”</th>
+<th style="text-align: left;">A2</th>
 <th style="text-align: left;">引擎</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: left;">✓</td>
-<td style="text-align: left;">✗</td>
-<td style="text-align: left;">结构选择（I）：只要求不带偏好</td>
-</tr>
-<tr>
-<td style="text-align: left;">✓</td>
-<td style="text-align: left;">✓</td>
-<td style="text-align: left;"><strong>唯一</strong>：补偿图上的均匀游走（§4.5 的定理 4.7）</td>
+<td style="text-align: left;"><strong>唯一</strong>：补偿图正则时是均匀游走（§4.5 的定理 4.7）；非正则时 <span class="math inline">\(\pi_*\propto\deg\)</span>（计数测度的 deg 加权读法，属结构选择 I）</td>
 </tr>
 </tbody>
 </table>
-<p>故 §4.5 给出的那个具体引擎，其”唯一性”来自<strong>“全分支”这一条</strong>，而不是来自公理②。本库把”全分支”留作结构选择，引擎的取法因此保持为 (I)。；给定它，三条都是定理。</p>
+<p>故 §4.5 给出的那个具体引擎，其「唯一性」来自 <strong>A2（全分支）</strong>。给定 A2，三条都是定理。</p>
 <hr />
 <h2 id="更新映射与轨道">§1 更新映射与轨道</h2>
 <blockquote>
@@ -209,7 +206,7 @@ d(x_n,x_m)\le\sum_{k=n}^{m-1}d(x_k,x_{k+1})\le\Bigl(\sum_{k\ge n}q^k\Bigr)d(x_0,
 \]</span></p>
 <p><em>证明.</em> 正则无向图上，<span class="math inline">\(P(u\to w)=1/\deg(u)=1/d\)</span> 当 <span class="math inline">\(u\sim w\)</span>。左边 <span class="math inline">\(=\sum_{u\sim w}\frac1{|X|}\cdot\frac1d=\frac{\deg(w)}{|X|d}=\frac{1}{|X|}=\pi(w)\)</span>（用正则性 <span class="math inline">\(\deg(w)=d\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
 <p><strong>核验（自算）.</strong> <span class="math inline">\(L=4,6,8\)</span>：<span class="math inline">\(|\mathcal W_L|=6,20,70\)</span>（<span class="math inline">\(=\binom{L}{L/2}\)</span>）；度的取值集合分别是 <span class="math inline">\(\{4\},\{9\},\{16\}\)</span>（恰为 <span class="math inline">\((L/2)^2\)</span>，全图同度）；BFS 给分量数 <span class="math inline">\(1\)</span>（连通）。</p>
-<p><strong>读法（这条买回什么）.</strong> 它把”引擎”从任意映射变成<strong>由结构定出的</strong>一个：<strong>移动的集合</strong>由 Zb004 给、<strong>状态集</strong>由 Zb003 给，剩下的只是”每条边等权”这一条——而那正是公理②（不设权重）所排除的那种选择。故在这个具体情形里，<span class="math inline">\(T\)</span> 不是自由参数。</p>
+<p><strong>读法（这条买回什么）.</strong> 它把”引擎”从任意映射变成<strong>由结构定出的</strong>一个：<strong>移动的集合</strong>由 Zb004 给、<strong>状态集</strong>由 Zb003 给，剩下的只是”每条边等权”这一条——而那正是 A2（全分支、等权）所要求的。故在这个具体情形里，<span class="math inline">\(T\)</span> 不是自由参数。</p>
 <p><strong>边界</strong>：这条给的是<strong>荷分布的</strong>游走；它与舞台（度规）的演化无关——舞台的 <span class="math inline">\(K^{\rm TT}\)</span> 演化律仍不在本篇范围内。</p>
 <hr />
 <h2 id="l4-补偿图的谱">§4.6 <span class="math inline">\(L=4\)</span> 补偿图的谱</h2>

@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb249 · 端到端成功率的定义与分离：噪声、有限采样、驻点陷阱与一致上界</title>
+<meta name="description" content="端到端成功率的定义与分离：噪声、有限采样、驻点陷阱与一致上界">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb249 · 端到端成功率的定义与分离：噪声、有限采样、驻点陷阱与一致上界</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb238、Zb240、Zb241、Zb242、Zb243（按节引用）</td></tr><tr><th>关联脚本</th><td><details><summary>4 项</summary><div>`ZeroGPU/src/zb248_end_to_end_separation.py`、`ZeroGPU/src/zb249_random_init_separation.py`、`ZeroGPU/src/zb250_noise_upper_bound.py`、`ZeroGPU/src/zb251_joint_upper_bound.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>4 项</summary><div>`ZeroGPU/results/zb248_end_to_end_separation.json`、`ZeroGPU/results/zb249_random_init_separation.json`、`ZeroGPU/results/zb250_noise_upper_bound.json`、`ZeroGPU/results/zb251_joint_upper_bound.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-14</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p><strong>判定</strong>：</p>
+<ol type="1">
+<li>端到端成功率按噪声、有限采样与驻点陷阱三项分解；存在三个精确分离，其中小邻域均匀初值下梯度法成功率恒为零而 <span class="math inline">\(V_p&gt;0\)</span>；噪声下成功率有与 <span class="math inline">\(V_p\)</span> 无关的一致上界 <span class="math inline">\(q^p\)</span>；有限采样、去极化噪声与小邻域初值联合时给出上界（§1–§4）。</li>
+</ol>
+<hr />
+<h2 id="收录-1-端到端成功率的定义与三个精确分离噪声有限采样驻点陷阱">收录 1 · 端到端成功率的定义与三个精确分离：噪声、有限采样、驻点陷阱</h2>
+<h3 id="摘要-1">摘要</h3>
+<p><strong>判定</strong>：把端到端训练成功率写成对参数、初态分布、噪声、有限采样与优化器的联合概率后，<span class="math inline">\(V_p\)</span> 与 <span class="math inline">\(\dim\operatorname{Fix}(\mathcal T)\)</span> 不能决定成功率。本篇给出三个精确分离（§2–§4）：</p>
+<ol type="1">
+<li><strong>噪声分离</strong>（定理 2.1）：若每层之后施加去极化通道 <span class="math inline">\(\mathcal N_q(\rho)=q\rho+(1-q)I/d\)</span>（<span class="math inline">\(q\in[0,1]\)</span>），则 <span class="math inline">\(p\)</span> 层后的态满足 <span class="math display">\[
+\rho_{p,q}=q^p\rho_p+(1-q^p)\frac{I}{d}.
+\tag{0.1}
+\]</span> 当 <span class="math inline">\(q=0\)</span> 时 <span class="math inline">\(\rho_{p,0}=I/d\)</span> 与参数无关；任何非零无噪声 <span class="math inline">\(V_p\)</span> 都不能给出有噪声成功率的下界。C4 数值核对误差 <span class="math inline">\(5.55\times10^{-17}\)</span>（§2）。</li>
+<li><strong>有限采样分离</strong>（引理 3.1）：末态测量 <span class="math inline">\(M\)</span> 次，单次成功概率为 <span class="math inline">\(P_{\rm succ}\)</span> 时，至少一次成功的概率为 <span class="math display">\[
+S_M=1-(1-P_{\rm succ})^M.
+\tag{0.2}
+\]</span> <span class="math inline">\(M&lt;\infty\)</span> 且 <span class="math inline">\(P_{\rm succ}&lt;1\)</span> 时 <span class="math inline">\(S_M&lt;1\)</span>；<span class="math inline">\(M=1,P_{\rm succ}=1/2\)</span> 给 <span class="math inline">\(S_1=1/2\)</span>，<span class="math inline">\(M=10\)</span> 给 <span class="math inline">\(S_{10}=1-2^{-10}\)</span>。<span class="math inline">\(V_p\)</span> 不进入 (0.2)（§3）。</li>
+<li><strong>驻点陷阱</strong>（定理 4.1）：对任意图与任意层数 <span class="math inline">\(p\)</span>，原点 <span class="math inline">\(\theta=0\)</span>（所有 <span class="math inline">\(\beta_j=\gamma_j=0\)</span>）满足 <span class="math inline">\(|\psi\rangle=|+\rangle\)</span>、<span class="math inline">\(\langle C\rangle=0\)</span>，且对全部参数的一阶导数为 <span class="math inline">\(0\)</span>。以该点为初值的梯度法停在 <span class="math inline">\(\langle C\rangle=0\)</span>，不达到连通图的负最优值。C4 参数点 <span class="math inline">\(\theta=0\)</span> 数值验证：<span class="math inline">\(\langle C\rangle=0\)</span>、梯度 <span class="math inline">\(0\)</span>（§4）。</li>
+</ol>
+<p>此外 <span class="math inline">\(V_1&gt;0\)</span> 在 <span class="math inline">\(N=2\)</span> 边上成立（网格值 <span class="math inline">\(V_1\approx0.25\)</span>，§4），说明“<span class="math inline">\(V_p&gt;0\)</span> 存在”与“存在必胜初值”不是同一命题。</p>
+<hr />
+<h3 id="端到端成功率的定义">§1 端到端成功率的定义</h3>
+<p>设图 <span class="math inline">\(G\)</span>，<span class="math inline">\(N\)</span> 个顶点，<span class="math inline">\(C=\sum_{e}Z_e\)</span>，<span class="math inline">\(B=\sum_i X_i\)</span>，初态 <span class="math inline">\(\rho_0=|+\rangle\langle+|^{\otimes N}\)</span>。参数 <span class="math inline">\(\theta=(\beta_1,\gamma_1,\dots,\beta_p,\gamma_p)\)</span>。</p>
+<ul>
+<li><strong>理想成功率</strong>（阈值 <span class="math inline">\(\eta\)</span>）： <span class="math display">\[
+P_{\rm succ}(\theta;\eta)=\sum_{x:\,C(x)\le \eta}\langle x|\rho(\theta)|x\rangle,
+\tag{1.1}
+\]</span> 其中 <span class="math inline">\(\rho(\theta)\)</span> 是理想 <span class="math inline">\(p\)</span> 层输出；阈值取负值以对应 MaxCut 目标。</li>
+<li><strong>有噪声成功率</strong>：每层之后施加 <span class="math inline">\(\mathcal N_q\)</span> 得 <span class="math inline">\(\rho_{p,q}(\theta)\)</span>，同式定义 <span class="math inline">\(P_{\rm succ}^{\rm noisy}\)</span>。</li>
+<li><strong>端到端成功率</strong>： <span class="math display">\[
+P_{\rm e2e}=\mathbb E_{\theta_0\sim\mu}\,\mathbb E_{\rm shots,noise}
+\Bigl[\mathbf 1\bigl(\text{优化器输出参数的最终成功率}\ge\eta&#39;\bigr)\Bigr],
+\tag{1.2}
+\]</span> 其中 <span class="math inline">\(\mu\)</span> 是初始化分布，优化器使用有限 shots 估计目标/梯度，噪声固定为 <span class="math inline">\(\mathcal N_q\)</span>。</li>
+</ul>
+<p><strong>判定</strong>：<span class="math inline">\(P_{\rm e2e}\)</span> 依赖五元组 <span class="math inline">\((\mu,M,q,\text{优化器},\eta&#39;)\)</span>；<span class="math inline">\(V_p\)</span> 只描述<strong>无噪声、精确梯度</strong>在参数空间中的二阶统计，不能单独决定 <span class="math inline">\(P_{\rm e2e}\)</span>（§1，P1）。</p>
+<hr />
+<h3 id="噪声分离">§2 噪声分离</h3>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（去极化分解）.</strong> 设每一层（cost 相位、mixer 旋转后）施加一次 <span class="math inline">\(\mathcal N_q\)</span>。则 <span class="math inline">\(p\)</span> 层后的态为 <span class="math display">\[
+\rho_{p,q}=q^p\rho_p+(1-q^p)\frac{I}{d},\qquad d=2^N.
+\]</span> 特别地 <span class="math inline">\(q=0\)</span> 时 <span class="math inline">\(\rho_{p,0}=I/d\)</span>。</p>
+</blockquote>
+<p><strong>证明.</strong> 对 <span class="math inline">\(p\)</span> 归纳。<span class="math inline">\(p=1\)</span> 直接由 <span class="math inline">\(\mathcal N_q\)</span> 定义。若 <span class="math inline">\(p-1\)</span> 层成立，则下一层幺正 <span class="math inline">\(U\)</span> 满足 <span class="math inline">\(\mathcal N_q(U\rho U^\dagger)=qU\rho U^\dagger+(1-q)I/d\)</span>，故 <span class="math display">\[
+\rho_{p,q}=q\bigl(q^{p-1}\rho_p&#39;+(1-q^{p-1})I/d\bigr)+(1-q)I/d
+=q^p\rho_p+(1-q^p)I/d.
+\]</span> <span class="math inline">\(\blacksquare\)</span></p>
+<p id="cor-2-1"><strong>推论 2.1</strong>：<span class="math inline">\(P_{\rm succ}^{\rm noisy}(\theta)=q^pP_{\rm succ}(\theta)+(1-q^p)P_{\rm unif}\)</span>，其中 <span class="math inline">\(P_{\rm unif}\)</span> 为均匀混合下满足 <span class="math inline">\(C(x)\le\eta\)</span> 的比例。<span class="math inline">\(q\to0\)</span> 时 <span class="math inline">\(P_{\rm succ}^{\rm noisy}\to P_{\rm unif}\)</span>，与 <span class="math inline">\(\theta\)</span> 及图的 <span class="math inline">\(V_p\)</span> 无关。</p>
+<p><strong>判定</strong>：无噪声 <span class="math inline">\(V_p&gt;0\)</span>（Zb238 的正测度下界）不能推出任何 <span class="math inline">\(q&gt;0\)</span> 下的成功率下界（§2，P2；C4 数值验证误差 <span class="math inline">\(5.55\times10^{-17}\)</span>）。</p>
+<hr />
+<h3 id="有限采样分离">§3 有限采样分离</h3>
+<blockquote>
+<p id="lem-3-1"><strong>引理 3.1（末态采样）.</strong> 若末态单次测量落入好集合的概率为 <span class="math inline">\(P_{\rm succ}\)</span>，独立测量 <span class="math inline">\(M\)</span> 次，则至少一次落入好集合的概率为 <span class="math display">\[
+S_M=1-(1-P_{\rm succ})^M.
+\]</span> 当 <span class="math inline">\(0&lt;P_{\rm succ}&lt;1\)</span> 且 <span class="math inline">\(M&lt;\infty\)</span> 时 <span class="math inline">\(S_M&lt;1\)</span>。</p>
+</blockquote>
+<p><strong>证明.</strong> <span class="math inline">\(M\)</span> 次全部失败的概率为 <span class="math inline">\((1-P_{\rm succ})^M\)</span>，取补即得。<span class="math inline">\(\blacksquare\)</span></p>
+<p>数值（C4，取 <span class="math inline">\(P_{\rm succ}=1/2\)</span>）：<span class="math inline">\(S_1=0.5\)</span>，<span class="math inline">\(S_5=0.96875\)</span>，<span class="math inline">\(S_{10}=1-2^{-10}=0.9990234375\)</span>，<span class="math inline">\(S_{20}=0.9999990463\)</span>（§3，表 1）。<span class="math inline">\(S_M\)</span> 只依赖 <span class="math inline">\(P_{\rm succ}\)</span> 与 <span class="math inline">\(M\)</span>，不依赖 <span class="math inline">\(V_p\)</span>。</p>
+<p><strong>判定</strong>：有限采样下 <span class="math inline">\(S_M\)</span> 由 <span class="math inline">\(P_{\rm succ}\)</span> 与 <span class="math inline">\(M\)</span> 决定；<span class="math inline">\(V_p\)</span> 不能替代 <span class="math inline">\(P_{\rm succ}\)</span>，也不能把 <span class="math inline">\(S_M\)</span> 提升到 1（§3，P3）。</p>
+<hr />
+<h3 id="驻点陷阱与-v_p-的正面存在">§4 驻点陷阱与 <span class="math inline">\(V_p\)</span> 的正面存在</h3>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（原点驻点）.</strong> 对任意图、任意 <span class="math inline">\(p\)</span>，令 <span class="math inline">\(\theta=0\)</span>（所有 <span class="math inline">\(\beta_j=\gamma_j=0\)</span>）。则 <span class="math inline">\(|\psi\rangle=|+\rangle\)</span>，且 <span class="math display">\[
+\langle C\rangle=0,\qquad \frac{\partial \langle C\rangle}{\partial \beta_j}=\frac{\partial \langle C\rangle}{\partial \gamma_j}=0\quad(\forall j).
+\]</span></p>
+</blockquote>
+<p><strong>证明.</strong> 在 <span class="math inline">\(\theta=0\)</span> 处，每层幺正 <span class="math inline">\(e^{-i\gamma_j C}\)</span>、<span class="math inline">\(e^{-i\beta_j B}\)</span> 都为恒等算符，故 <span class="math inline">\(|\psi\rangle=|+\rangle\)</span>。<span class="math inline">\(C=\sum_e Z_e\)</span> 的每一项在 <span class="math inline">\(|+\rangle\)</span> 上期望为 0，故 <span class="math inline">\(\langle C\rangle=0\)</span>。对 <span class="math inline">\(\gamma_j\)</span> 的一阶导数：在零参数处插入 <span class="math inline">\(-iC\)</span>，由 <span class="math inline">\(C\)</span> 与自身对易，<span class="math inline">\(\langle +|[C,C]|+\rangle=0\)</span>。对 <span class="math inline">\(\beta_j\)</span> 的一阶导数：插入 <span class="math inline">\(-iB\)</span>，而 <span class="math inline">\(B|+\rangle=N|+\rangle\)</span>，故 <span class="math display">\[
+\left.\frac{\partial\langle C\rangle}{\partial\beta_j}\right|_{\theta=0}
+=i\langle +|[C,B]|+\rangle=iN\bigl(\langle+|C|+\rangle-\langle+|C|+\rangle\bigr)=0.
+\]</span> <span class="math inline">\(\blacksquare\)</span></p>
+<p id="cor-4-1"><strong>推论 4.1</strong>：梯度法从 <span class="math inline">\(\theta=0\)</span> 出发，精确梯度为 0，输出 <span class="math inline">\(\langle C\rangle=0\)</span>；而连通图 <span class="math inline">\(m&gt;0\)</span> 的 MaxCut 目标值为负（如 <span class="math inline">\(N=4\)</span> 的 <span class="math inline">\(C_4\)</span> 有 <span class="math inline">\(m=4\)</span>，最优 <span class="math inline">\(C=-4\)</span>），故该初值对应的成功率低于最优。</p>
+<p>C4 数值（<span class="math inline">\(p=2\)</span>，<span class="math inline">\(\theta=0\)</span>）：<span class="math inline">\(\langle C\rangle=0\)</span>，六个偏导数的最大绝对值 <span class="math inline">\(0\)</span>（§4，表 2）。<span class="math inline">\(N=2\)</span> 边上 <span class="math inline">\(V_1\)</span> 的网格估计为 <span class="math inline">\(0.250000\)</span>（<span class="math inline">\(64\times64\)</span> 网格；§4），说明 <span class="math inline">\(V_1&gt;0\)</span> 与存在零梯度驻点可以同时成立。</p>
+<p><strong>判定</strong>：<span class="math inline">\(V_p&gt;0\)</span> 与“从某初值梯度法必达最优”无推出关系；零梯度驻点给出显式反例初值（§4，P4）。</p>
+<hr />
+<h3 id="判定与指针">§5 判定与指针</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">去极化 <span class="math inline">\(p\)</span> 层分解 (2.1)</td>
+<td style="text-align: left;">§2 定理 2.1</td>
+<td style="text-align: left;"><code>zb248_end_to_end_separation.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">有限采样 (3.1)</td>
+<td style="text-align: left;">§3 引理 3.1</td>
+<td style="text-align: left;"><code>zb248_end_to_end_separation.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">原点 <span class="math inline">\(\theta=0\)</span> 驻点</td>
+<td style="text-align: left;">§4 定理 4.1</td>
+<td style="text-align: left;"><code>zb248_end_to_end_separation.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">C4 噪声误差 <span class="math inline">\(5.55\times10^{-17}\)</span>、驻点梯度 0</td>
+<td style="text-align: left;">§2、§4</td>
+<td style="text-align: left;"><code>zb248_end_to_end_separation.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=2\)</span> 边 <span class="math inline">\(V_1\approx0.25\)</span></td>
+<td style="text-align: left;">§4</td>
+<td style="text-align: left;"><code>zb248_end_to_end_separation.json</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="边界">§6 边界</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">噪声分解、有限采样公式、原点驻点</td>
+<td style="text-align: left;">导出（任意图）</td>
+<td style="text-align: left;">§2–§4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=4\)</span> C4 数值核对</td>
+<td style="text-align: left;">导出（示例）</td>
+<td style="text-align: left;">§2、§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">随机初始化下端到端成功率的严格上下界</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">噪声 + 有限采样 + 局部极小同时作用下的保证</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">连通正则图 <span class="math inline">\(D\ge2\)</span> 的最优参数可达性</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb241 定理 5.1）</strong>：本篇只给三个分离事实，未给随机初始化下端到端成功率的一般上下界；有限采样、噪声、驻点三者同时作用的最优性保证仍开放。</p>
+<hr />
+<h3 id="自检与量纲">§7 自检与量纲</h3>
+<p>所有 <span class="math inline">\(N,p,M,q,\eta\)</span> 无量纲。<span class="math inline">\(C\)</span> 为边数的无量纲线性组合；<span class="math inline">\(V_1\)</span> 为 <span class="math inline">\(C\)</span> 的方差量纲（无量纲）。数值核对：噪声分解最大误差 <span class="math inline">\(5.55\times10^{-17}\)</span>；驻点梯度最大绝对值 <span class="math inline">\(0\)</span>；有限采样公式精确到浮点；脚本判据 8/8 通过。 ## 收录 2 · 随机初始化分离：小邻域均匀初值下梯度法成功率零而 V_p 正</p>
+<h3 id="摘要-2">摘要</h3>
+<p><strong>判定</strong>：随机初始化本身也不足以让 <span class="math inline">\(V_p\)</span> 控制端到端成功率。</p>
+<p>对任意连通图 <span class="math inline">\(G\)</span>（<span class="math inline">\(m&gt;0\)</span>）、任意固定层数 <span class="math inline">\(p\)</span>，设 <span class="math inline">\(F(\theta)=\langle C\rangle_{\rho(\theta)}\)</span>，<span class="math inline">\(\theta\in\mathbb R^{2p}\)</span>。由 Zb249 定理 4.1，<span class="math inline">\(F(0)=0\)</span>、<span class="math inline">\(\nabla F(0)=0\)</span>。取以 <span class="math inline">\(0\)</span> 为中心、半径 <span class="math inline">\(\delta\)</span> 的均匀分布作为初值分布，跑 <span class="math inline">\(T\)</span> 步梯度下降，取步长足够小，则存在 <span class="math inline">\(\delta=\delta(G,p,T)&gt;0\)</span> 使全部 <span class="math inline">\(T\)</span> 步都停在 <span class="math inline">\(F&gt; -m/4\)</span> 的区域；因此以 <span class="math inline">\(-m/4\)</span> 为成功阈值时，随机初始化成功率为 <span class="math inline">\(0\)</span>（§2，定理 2.1）。</p>
+<p>数值实例（<span class="math inline">\(N=2\)</span> 边，<span class="math inline">\(p=1\)</span>）：<span class="math inline">\(\delta=10^{-4}\)</span>、<span class="math inline">\(\eta=10^{-3}\)</span>、<span class="math inline">\(T=50\)</span>、<span class="math inline">\(M=200\)</span>，梯度下降后 <span class="math inline">\(0/200\)</span> 个初值达到 <span class="math inline">\(-m/4=-0.25\)</span>，最大 <span class="math inline">\(|C|=1.708\times10^{-7}\)</span>，最大参数半径 <span class="math inline">\(2.066\times10^{-4}\)</span>；同图 <span class="math inline">\(V_1\approx0.250000\)</span>（§3）。故 <span class="math inline">\(V_1&gt;0\)</span> 与“随机初值下成功率为零”可以同时成立。</p>
+<hr />
+<h3 id="设定">§1 设定</h3>
+<p>设 <span class="math inline">\(G\)</span> 连通，<span class="math inline">\(C=\sum_e Z_e\)</span>，<span class="math inline">\(m=|E|&gt;0\)</span>，<span class="math inline">\(B=\sum_iX_i\)</span>，初态 <span class="math inline">\(|+\rangle^{\otimes N}\)</span>。QAOA <span class="math inline">\(p\)</span> 层输出态为 <span class="math inline">\(\rho(\theta)\)</span>，定义 <span class="math display">\[
+F(\theta)=\operatorname{Tr}\bigl(C\rho(\theta)\bigr),\qquad \theta=(\beta_1,\gamma_1,\dots,\beta_p,\gamma_p).
+\tag{1.1}
+\]</span> 目标为最小化 <span class="math inline">\(C\)</span>；成功阈值记为 <span class="math inline">\(\eta&#39;&lt;0\)</span>（例如 <span class="math inline">\(\eta&#39;=-m/4\)</span>）。<span class="math inline">\(F\)</span> 是有限维参数空间上的实解析函数，故在任一紧球上 <span class="math inline">\(\nabla F\)</span> 与 <span class="math inline">\(\nabla^2F\)</span> 有界。</p>
+<p><strong>判定</strong>：<span class="math inline">\(F\)</span> 在 <span class="math inline">\(\theta=0\)</span> 处的梯度为零（Zb249 定理 4.1）；下面用连续性与有限步预算把“零梯度”延拓为正测度随机初值下的零成功率（§1，P1）。</p>
+<hr />
+<h3 id="小邻域随机初始化分离">§2 小邻域随机初始化分离</h3>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（小邻域初值分离）.</strong> 设 <span class="math inline">\(G\)</span> 连通、<span class="math inline">\(m&gt;0\)</span>、<span class="math inline">\(p\)</span> 固定，<span class="math inline">\(T\)</span> 为梯度下降步数。取 <span class="math inline">\(\theta_t\)</span> 由 <span class="math display">\[
+\theta_{t+1}=\theta_t-\eta\nabla F(\theta_t),\qquad t=0,\dots,T-1,
+\]</span> 初始 <span class="math inline">\(\theta_0\sim\operatorname{Unif}(B_\delta(0))\)</span>。则存在 <span class="math inline">\(\delta&gt;0\)</span> 与 <span class="math inline">\(\eta&gt;0\)</span>，使对每个初值 <span class="math inline">\(\theta_0\in B_\delta(0)\)</span> 与每个 <span class="math inline">\(t\le T\)</span> 都有 <span class="math inline">\(F(\theta_t)&gt;-m/4\)</span>。</p>
+</blockquote>
+<p><strong>证明.</strong> 取 <span class="math inline">\(r_0&gt;0\)</span>，令 <span class="math inline">\(L=\sup_{\|\theta\|\le r_0}\|\nabla^2F(\theta)\|\)</span>（有限）。由 <span class="math inline">\(F(0)=0\)</span>、<span class="math inline">\(\nabla F(0)=0\)</span>，对 <span class="math inline">\(\|\theta\|\le r_0\)</span> 有 Taylor 界 <span class="math display">\[
+|F(\theta)|\le\frac L2\|\theta\|^2.
+\tag{2.1}
+\]</span> 又由梯度 Lipschitz，<span class="math inline">\(\|\nabla F(\theta)\|=\|\nabla F(\theta)-\nabla F(0)\|\le L\|\theta\|\)</span>。于是对步长 <span class="math inline">\(\eta\)</span> 与初值 <span class="math inline">\(\|\theta_0\|\le\delta\)</span>， <span class="math display">\[
+\|\theta_{t+1}\|\le\|\theta_t\|+\eta\|\nabla F(\theta_t)\|
+\le(1+\eta L)\|\theta_t\|
+\le\delta(1+\eta L)^T.
+\tag{2.2}
+\]</span> 取 <span class="math inline">\(\eta&gt;0\)</span> 任意小并取 <span class="math inline">\(\delta&gt;0\)</span> 使 <span class="math inline">\(\delta(1+\eta L)^T&lt;r_0\)</span> 且 <span class="math inline">\(\frac L2\bigl[\delta(1+\eta L)^T\bigr]^2&lt;m/4\)</span>；则全程 <span class="math inline">\(\|\theta_t\|&lt;r_0\)</span>，且由 (2.1) <span class="math display">\[
+F(\theta_t)\ge-\frac L2\|\theta_t\|^2&gt;-\frac m4.
+\tag{2.3}
+\]</span> <span class="math inline">\(\blacksquare\)</span></p>
+<p id="cor-2-1"><strong>推论 2.1</strong>：在定理 2.1 的 <span class="math inline">\(\delta,\eta\)</span> 下，以 <span class="math inline">\(\eta&#39;=-m/4\)</span> 为成功阈值，均匀小邻域随机初值的端到端成功率为 <span class="math inline">\(0\)</span>；同一图的 <span class="math inline">\(V_p\)</span> 仍可严格为正（Zb238 的正测度下界）。</p>
+<p><strong>判定</strong>：<span class="math inline">\(V_p&gt;0\)</span> 不推出任何小邻域随机初始化的成功率下界（§2，P2–P3）。</p>
+<hr />
+<h3 id="数值实例n2-边p1">§3 数值实例（<span class="math inline">\(N=2\)</span> 边，<span class="math inline">\(p=1\)</span>）</h3>
+<p>取 <span class="math inline">\(G=P_2\)</span>，<span class="math inline">\(C=Z_1Z_2\)</span>，<span class="math inline">\(B=X_1+X_2\)</span>，初态 <span class="math inline">\(|++\rangle\)</span>，<span class="math inline">\(V_1\)</span> 按 <span class="math inline">\(64\times64\)</span> 网格估计（定义同 Zb238）。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(V_1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.250000\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">小邻域半径 <span class="math inline">\(\delta\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10^{-4}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">步长 <span class="math inline">\(\eta\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10^{-3}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">步数 <span class="math inline">\(T\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(50\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">初值样本数 <span class="math inline">\(M\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(200\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">成功阈值</td>
+<td style="text-align: right;"><span class="math inline">\(-m/4=-0.25\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">达到阈值的样本数</td>
+<td style="text-align: right;"><span class="math inline">\(0/200\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">终态最大 <span class="math inline">\(|C|\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.708\times10^{-7}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">终态最大参数半径</td>
+<td style="text-align: right;"><span class="math inline">\(2.066\times10^{-4}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（§3，表 1；脚本 <code>zb249_random_init_separation.py</code>，数据 <code>zb249_random_init_separation.json</code>。）</p>
+<p><strong>判定</strong>：<span class="math inline">\(V_1=0.25&gt;0\)</span> 且 <span class="math inline">\(0/200\)</span> 个小邻域随机初值成功；数值实例与定理 2.1 一致（§3，P4）。</p>
+<hr />
+<h3 id="判定与指针-1">§4 判定与指针</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">原点驻点（Zb249）</td>
+<td style="text-align: left;">Zb249 定理 4.1</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">小邻域随机初值成功率 0</td>
+<td style="text-align: left;">§2 定理 2.1</td>
+<td style="text-align: left;"><code>zb249_random_init_separation.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=2,p=1\)</span>：<span class="math inline">\(V_1=0.25\)</span>、成功 <span class="math inline">\(0/200\)</span></td>
+<td style="text-align: left;">§3 表 1</td>
+<td style="text-align: left;"><code>zb249_random_init_separation.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(V_p&gt;0\)</span> 不决定随机初始化成功率</td>
+<td style="text-align: left;">§2 推论 2.1</td>
+<td style="text-align: left;"><code>zb249_random_init_separation.py</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="边界-1">§5 边界</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">小邻域均匀初值 + 有限步梯度下降的零成功率</td>
+<td style="text-align: left;">导出（任意连通图，<span class="math inline">\(m&gt;0\)</span>）</td>
+<td style="text-align: left;">§2 定理 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=2,p=1\)</span> 数值实例</td>
+<td style="text-align: left;">导出（参数实例）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">全参数环面均匀随机初值下的成功率上下界</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">一般随机初始化分布的成功率保证</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">与有限采样、噪声、多个局部极小同时作用的端到端保证</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb241 定理 5.1）</strong>：定理 2.1 只覆盖集中在原点的初值分布；全参数空间上的自然随机初始化、一般优化器与噪声/有限采样组合下的成功率上下界仍未闭合。</p>
+<hr />
+<h3 id="自检与量纲-1">§6 自检与量纲</h3>
+<p>所有 <span class="math inline">\(N,p,m,\delta,\eta,M,T\)</span> 无量纲；<span class="math inline">\(C\)</span> 为边数线性组合的无量纲量；<span class="math inline">\(V_1\)</span> 为 <span class="math inline">\(C\)</span> 的方差量纲（无量纲）。数值核对：最大 <span class="math inline">\(|C|=1.708\times10^{-7}\)</span>，最大参数半径 <span class="math inline">\(2.066\times10^{-4}\)</span>，成功 <span class="math inline">\(0/200\)</span>；脚本判据 3/3 通过。 ## 收录 3 · 噪声下端到端成功率的一致上界：q^p 压制与 V_p 无关</p>
+<h3 id="摘要-3">摘要</h3>
+<p><strong>判定</strong>：在每层施加去极化通道 <span class="math inline">\(\mathcal N_q\)</span> 的模型下，任意参数、任意初始化、任意优化器（甚至无限采样）的端到端成功率有与 <span class="math inline">\(V_p\)</span> 无关的一致上界。</p>
+<p>设 <span class="math inline">\(G\)</span> 有 <span class="math inline">\(m\)</span> 条边，成功阈值 <span class="math inline">\(\eta\)</span>，<span class="math inline">\(P_{\rm unif}\)</span> 为均匀混合态下 <span class="math inline">\(C\le\eta\)</span> 的概率。由 Zb249 定理 2.1，<span class="math inline">\(p\)</span> 层后 <span class="math display">\[
+\rho_{p,q}=q^p\rho_p+(1-q^p)\frac{I}{d}.
+\tag{0.1}
+\]</span> 因此对任意参数 <span class="math inline">\(\theta\)</span>， <span class="math display">\[
+P_{\rm succ}^{\rm noisy}(\theta;\eta)
+=q^pP_{\rm succ}(\theta;\eta)+(1-q^p)P_{\rm unif}
+\le q^p+(1-q^p)P_{\rm unif}.
+\tag{0.2}
+\]</span> 取上确界得： <span class="math display">\[
+\sup_{\theta,\text{优化器,初值}}\;P_{\rm e2e}
+\le q^p+(1-q^p)P_{\rm unif}.
+\tag{0.3}
+\]</span></p>
+<p>在 <span class="math inline">\(N=4\)</span> 的 <span class="math inline">\(C_4\)</span>、阈值 <span class="math inline">\(\eta=-2\)</span> 下，<span class="math inline">\(P_{\rm unif}=2/16=1/8\)</span>，故 <span class="math display">\[
+P_{\rm e2e}\le 0.125+0.875\,q^p.
+\tag{0.4}
+\]</span> 数值：<span class="math inline">\(q=0.9\)</span> 时 <span class="math inline">\(p=1\)</span> 上界 <span class="math inline">\(0.912500\)</span>、<span class="math inline">\(p=5\)</span> 为 <span class="math inline">\(0.641679\)</span>、<span class="math inline">\(p=10\)</span> 为 <span class="math inline">\(0.430094\)</span>、<span class="math inline">\(p=30\)</span> 为 <span class="math inline">\(0.162092\)</span>；<span class="math inline">\(q=0.5\)</span> 时 <span class="math inline">\(p=5\)</span> 为 <span class="math inline">\(0.152344\)</span>（§2，表 1）。</p>
+<hr />
+<h3 id="上界">§1 上界</h3>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（噪声上界）.</strong> 设每层后施加 <span class="math inline">\(\mathcal N_q\)</span>（<span class="math inline">\(q\in[0,1]\)</span>），<span class="math inline">\(P_{\rm succ}^{\rm ideal}(\theta;\eta)\le1\)</span>。则对任意 <span class="math inline">\(\theta\)</span>、任意初值分布 <span class="math inline">\(\mu\)</span>、任意有限或无限采样与优化器， <span class="math display">\[
+P_{\rm e2e}\le q^p+(1-q^p)P_{\rm unif}.
+\]</span></p>
+</blockquote>
+<p><strong>证明.</strong> 由 (0.1)，测量成功率线性于态： <span class="math display">\[
+P_{\rm succ}^{\rm noisy}(\theta;\eta)
+=\operatorname{Tr}\bigl(E_\eta\rho_{p,q}\bigr)
+=q^p\operatorname{Tr}(E_\eta\rho_p)+(1-q^p)\operatorname{Tr}(E_\eta I/d)
+\le q^p+(1-q^p)P_{\rm unif}.
+\]</span> 右边与 <span class="math inline">\(\theta\)</span> 无关，故对任意初值分布、采样与优化器取期望/上确界都成立。<span class="math inline">\(\blacksquare\)</span></p>
+<p id="cor-1-1"><strong>推论 1.1</strong>：固定 <span class="math inline">\(q&lt;1\)</span> 时，<span class="math inline">\(p\to\infty\)</span> 给 <span class="math inline">\(P_{\rm e2e}\le P_{\rm unif}+o(1)\)</span>；噪声把端到端成功率压到均匀混合基线附近，与 <span class="math inline">\(V_p\)</span>、<span class="math inline">\(\dim\operatorname{Fix}(\mathcal T)\)</span> 无关。</p>
+<p><strong>判定</strong>：<span class="math inline">\(V_p&gt;0\)</span> 不能突破 (0.3) 的噪声上界；该上界对所有策略一致成立（§1，P1）。</p>
+<hr />
+<h3 id="c_4-数值表">§2 <span class="math inline">\(C_4\)</span> 数值表</h3>
+<p><span class="math inline">\(N=4\)</span>，<span class="math inline">\(C_4\)</span> 的 <span class="math inline">\(C\)</span> 取值与计数：<span class="math inline">\(C=-4\)</span> 有 2 个、<span class="math inline">\(C=0\)</span> 有 12 个、<span class="math inline">\(C=4\)</span> 有 2 个（<span class="math inline">\(d=16\)</span>）。阈值 <span class="math inline">\(\eta=-2\)</span> 时成功态为 <span class="math inline">\(C=-4\)</span> 的 2 个，<span class="math inline">\(P_{\rm unif}=2/16=0.125\)</span>。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(q\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(q^p\)</span></th>
+<th style="text-align: right;">上界 <span class="math inline">\(q^p+(1-q^p)P_{\rm unif}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.125000</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.562500</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.03125</td>
+<td style="text-align: right;">0.152344</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.0009765625</td>
+<td style="text-align: right;">0.125854</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">0.912500</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.59049</td>
+<td style="text-align: right;">0.641679</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.348678</td>
+<td style="text-align: right;">0.430094</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0.0423912</td>
+<td style="text-align: right;">0.162092</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.904382</td>
+<td style="text-align: right;">0.916334</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0.739700</td>
+<td style="text-align: right;">0.772238</td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb250_noise_upper_bound.py</code>，数据 <code>zb250_noise_upper_bound.json</code>。）</p>
+<p><strong>判定</strong>：<span class="math inline">\(N=4\)</span> 的 <span class="math inline">\(C_4\)</span> 上界随 <span class="math inline">\(q^p\)</span> 线性压低；<span class="math inline">\(q=0.9,p=30\)</span> 时不超过 <span class="math inline">\(0.163\)</span>，而 <span class="math inline">\(N^2=16\)</span> 与梯度方差 <span class="math inline">\(V_p\)</span> 不进入该界（§2，P2）。</p>
+<hr />
+<h3 id="判定与指针-2">§3 判定与指针</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">噪声上界 (0.3)</td>
+<td style="text-align: left;">§1 定理 1.1</td>
+<td style="text-align: left;"><code>zb250_noise_upper_bound.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_4\)</span> 阈值 <span class="math inline">\(-2\)</span> 的 <span class="math inline">\(P_{\rm unif}=1/8\)</span></td>
+<td style="text-align: left;">§2</td>
+<td style="text-align: left;"><code>zb250_noise_upper_bound.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(q=0.9,p=30\)</span> 上界 <span class="math inline">\(0.162092\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb250_noise_upper_bound.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(V_p\)</span> 不进入上界</td>
+<td style="text-align: left;">§1 推论 1.1</td>
+<td style="text-align: left;"><code>zb250_noise_upper_bound.py</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="边界-2">§4 边界</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">去极化噪声下的成功率上界 (0.3)</td>
+<td style="text-align: left;">导出（任意图、任意 <span class="math inline">\(q,p\)</span>）</td>
+<td style="text-align: left;">§1 定理 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=4\)</span> <span class="math inline">\(C_4\)</span> 数值表</td>
+<td style="text-align: left;">导出（<span class="math inline">\(q,p\)</span> 实例）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">噪声下的成功率下界</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">更一般噪声信道（非去极化）的界</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">有限采样、噪声、随机初始化、局部极小的联合上下界</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb241 定理 5.1）</strong>：本篇只给去极化模型的上界；非去极化信道、噪声下正的下界、以及同时包含有限采样与随机初始化的完整端到端成功率仍未闭合。</p>
+<hr />
+<h3 id="自检与量纲-2">§5 自检与量纲</h3>
+<p>所有 <span class="math inline">\(N,p,q,m,\eta\)</span> 无量纲；<span class="math inline">\(C\)</span> 为无量纲线性组合；<span class="math inline">\(P_{\rm e2e}\)</span>、<span class="math inline">\(P_{\rm unif}\)</span> 为概率。数值核对：<span class="math inline">\(P_{\rm unif}=0.125\)</span>；全部表内上界满足 <span class="math inline">\(P_{\rm unif}\le\text{upper}\le1\)</span>；脚本判据 1/1 通过，运行约 2.1 秒。 ## 收录 4 · 有限采样、去极化噪声与小邻域初值的联合成功率上界</p>
+<h3 id="摘要-4">摘要</h3>
+<p><strong>判定</strong>：把 Zb249 的噪声上界与 Zb249 的小邻域初值分离、有限采样合并，得到三个联合上界（§1、§2）：</p>
+<ol type="1">
+<li><strong>有限采样 + 去极化噪声</strong>：设每层后施加 <span class="math inline">\(\mathcal N_q\)</span>，末态测量 <span class="math inline">\(M\)</span> 次，则任意参数、初始化、优化器满足 <span class="math display">\[
+P_{\rm e2e}\le \min\Bigl(1,\;M\bigl[q^p+(1-q^p)P_{\rm unif}\bigr]\Bigr).
+\tag{0.1}
+\]</span></li>
+<li><strong>小邻域随机初值 + 去极化噪声</strong>：在 Zb249 的初值分布（<span class="math inline">\(\operatorname{Unif}(B_\delta(0))\)</span>）与阈值 <span class="math inline">\(-m/4\)</span> 下，理想成功率为 <span class="math inline">\(0\)</span>，故 <span class="math display">\[
+P_{\rm e2e}\le (1-q^p)P_{\rm unif}.
+\tag{0.2}
+\]</span></li>
+<li><strong>三者同时</strong>：在 (2) 的条件下再取 <span class="math inline">\(M\)</span> 次末态测量， <span class="math display">\[
+P_{\rm e2e}\le \min\Bigl(1,\;M(1-q^p)P_{\rm unif}\Bigr).
+\tag{0.3}
+\]</span></li>
+</ol>
+<p>（§1、§2；证明用 Zb249 的噪声分解与有限采样 union bound。）</p>
+<p><span class="math inline">\(C_4\)</span>、阈值 <span class="math inline">\(\eta=-2\)</span>、<span class="math inline">\(P_{\rm unif}=1/8\)</span> 下： - <span class="math inline">\(q=0.9,p=30\)</span>：(0.1) 给 <span class="math inline">\(M=1\)</span> 上界 <span class="math inline">\(0.162092\)</span>、<span class="math inline">\(M=2\)</span> 为 <span class="math inline">\(0.324185\)</span>、<span class="math inline">\(M=5\)</span> 为 <span class="math inline">\(0.810461\)</span>；(0.3) 给 <span class="math inline">\(M=1\)</span> 上界 <span class="math inline">\(0.119701\)</span>、<span class="math inline">\(M=2\)</span> 为 <span class="math inline">\(0.239402\)</span>。 - <span class="math inline">\(q=0.9,p=10\)</span>：小邻域 + 噪声给 <span class="math inline">\(M=1\)</span> 上界 <span class="math inline">\(0.081415\)</span>、<span class="math inline">\(M=2\)</span> 为 <span class="math inline">\(0.162830\)</span>。 （§2，表 1。）</p>
+<hr />
+<h3 id="联合上界">§1 联合上界</h3>
+<h4 id="有限采样与噪声">1.1 有限采样与噪声</h4>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1.</strong> 设每层后施加 <span class="math inline">\(\mathcal N_q\)</span>，末态独立测量 <span class="math inline">\(M\)</span> 次，单次成功概率 <span class="math inline">\(P_{\rm succ}^{\rm noisy}\le b:=q^p+(1-q^p)P_{\rm unif}\)</span>。则 <span class="math inline">\(M\)</span> 次至少一次成功的概率 <span class="math inline">\(S_M\le\min(1,Mb)\)</span>。</p>
+</blockquote>
+<p><strong>证明.</strong> 由 Zb249 定理 1.1，<span class="math inline">\(P_{\rm succ}^{\rm noisy}\le b\)</span>。由引理 3.1（Zb249），<span class="math inline">\(S_M=1-(1-P_{\rm succ}^{\rm noisy})^M\le1-(1-b)^M\le Mb\)</span>；又 <span class="math inline">\(S_M\le1\)</span>，故 <span class="math inline">\(S_M\le\min(1,Mb)\)</span>。对任意参数取上确界、对初值与优化器取期望，得 (0.1)。<span class="math inline">\(\blacksquare\)</span></p>
+<h4 id="小邻域初值与噪声">1.2 小邻域初值与噪声</h4>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2.</strong> 在 Zb249 定理 2.1 的 <span class="math inline">\(\delta,\eta,T\)</span> 与阈值 <span class="math inline">\(-m/4\)</span> 下，若每层后施加 <span class="math inline">\(\mathcal N_q\)</span>，则 <span class="math display">\[
+P_{\rm e2e}\le(1-q^p)P_{\rm unif}.
+\]</span> 再取 <span class="math inline">\(M\)</span> 次末态测量，则 <span class="math inline">\(P_{\rm e2e}\le\min\bigl(1,M(1-q^p)P_{\rm unif}\bigr)\)</span>。</p>
+</blockquote>
+<p><strong>证明.</strong> 由 Zb249 定理 2.1，轨迹上的理想态满足 <span class="math inline">\(F(\theta_t)&gt;-m/4\)</span>，故 <span class="math inline">\(P_{\rm succ}^{\rm ideal}=0\)</span>。由 Zb249 定理 2.1， <span class="math display">\[
+P_{\rm succ}^{\rm noisy}=q^p\cdot0+(1-q^p)P_{\rm unif}.
+\]</span> 再对 <span class="math inline">\(M\)</span> 次测量用 <span class="math inline">\(S_M\le M P_{\rm succ}^{\rm noisy}\)</span> 与 <span class="math inline">\(S_M\le1\)</span>，得 (0.3)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>判定</strong>：有限采样、去极化噪声、小邻域随机初值三者同时存在时，<span class="math inline">\(V_p\)</span> 不进入 (0.1)–(0.3)；成功率由 <span class="math inline">\(q^p\)</span>、<span class="math inline">\(P_{\rm unif}\)</span>、<span class="math inline">\(M\)</span> 与初值邻域直接控制（§1，P1）。</p>
+<hr />
+<h3 id="c_4-数值表-1">§2 <span class="math inline">\(C_4\)</span> 数值表</h3>
+<p><span class="math inline">\(N=4\)</span>，<span class="math inline">\(C_4\)</span>，<span class="math inline">\(C\)</span> 取值计数：<span class="math inline">\(-4\)</span> 两个、<span class="math inline">\(0\)</span> 十二个、<span class="math inline">\(4\)</span> 两个；阈值 <span class="math inline">\(\eta=-2\)</span> 时 <span class="math inline">\(P_{\rm unif}=2/16=0.125\)</span>。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(q\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(M\)</span></th>
+<th style="text-align: right;">噪声上界（<span class="math inline">\(M=1\)</span>）</th>
+<th style="text-align: right;">(0.1) 联合</th>
+<th style="text-align: right;">(0.3) 小邻域联合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.430094</td>
+<td style="text-align: right;">0.430094</td>
+<td style="text-align: right;">0.081415</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.430094</td>
+<td style="text-align: right;">0.860187</td>
+<td style="text-align: right;">0.162830</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.162092</td>
+<td style="text-align: right;">0.162092</td>
+<td style="text-align: right;">0.119701</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.162092</td>
+<td style="text-align: right;">0.324185</td>
+<td style="text-align: right;">0.239402</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.162092</td>
+<td style="text-align: right;">0.810461</td>
+<td style="text-align: right;">0.598506</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.162092</td>
+<td style="text-align: right;">1.000000</td>
+<td style="text-align: right;">1.000000</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.125854</td>
+<td style="text-align: right;">0.125854</td>
+<td style="text-align: right;">0.124878</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.125854</td>
+<td style="text-align: right;">0.251709</td>
+<td style="text-align: right;">0.249756</td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb251_joint_upper_bound.py</code>，数据 <code>zb251_joint_upper_bound.json</code>。）</p>
+<p><strong>判定</strong>：在 <span class="math inline">\(q=0.9,p=30\)</span> 下，小邻域初值 + 噪声 + <span class="math inline">\(M=2\)</span> 次采样给上界 <span class="math inline">\(0.239402\)</span>；<span class="math inline">\(q=0.9,p=10\)</span> 与 <span class="math inline">\(M=2\)</span> 为 <span class="math inline">\(0.162830\)</span>。所有上界不超过 1（§2，P2）。</p>
+<hr />
+<h3 id="判定与指针-3">§3 判定与指针</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">有限采样 + 噪声上界 (0.1)</td>
+<td style="text-align: left;">§1 定理 1.1</td>
+<td style="text-align: left;"><code>zb251_joint_upper_bound.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">小邻域 + 噪声上界 (0.2)</td>
+<td style="text-align: left;">§1 定理 1.2</td>
+<td style="text-align: left;"><code>zb251_joint_upper_bound.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">三者联合上界 (0.3)</td>
+<td style="text-align: left;">§1 定理 1.2</td>
+<td style="text-align: left;"><code>zb251_joint_upper_bound.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_4\)</span> 数值表</td>
+<td style="text-align: left;">§2</td>
+<td style="text-align: left;"><code>zb251_joint_upper_bound.json</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="边界-3">§4 边界</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">有限采样 + 噪声 + 小邻域初值的上界</td>
+<td style="text-align: left;">导出（任意图、任意 <span class="math inline">\(q,p,M\)</span>）</td>
+<td style="text-align: left;">§1 定理 1.1、1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=4\)</span> <span class="math inline">\(C_4\)</span> 数值表</td>
+<td style="text-align: left;">导出（参数实例）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">完整端到端成功率的下界（含局部极小、全参数随机初始化）</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">非去极化噪声信道的联合界</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">有限 shot 优化过程（而非仅末态测量）的界</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb241 定理 5.1）</strong>：本篇只给上界；有限 shot 用于优化过程、非去极化信道、全参数随机初始化与局部极小同时作用下的正下界或完整成功率仍未闭合。</p>
+<hr />
+<h3 id="自检与量纲-3">§5 自检与量纲</h3>
+<p>所有 <span class="math inline">\(N,p,q,M,m,\eta\)</span> 无量纲；<span class="math inline">\(P\)</span> 为概率。数值核对：<span class="math inline">\(P_{\rm unif}=0.125\)</span>；表中全部上界在 <span class="math inline">\([0,1]\)</span> 且联合界不小于对应噪声界；脚本判据 1/1 通过，运行约 2.1 秒。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb249,
+  title  = {端到端成功率的定义与分离：噪声、有限采样、驻点陷阱与一致上界},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb249},
+  url    = {https://sdoygb.github.io/Zero/Zb249/}
+}</pre></div><div class="nav"><a href="../Zb248/">← Zb248</a><a href="../Zb250/">Zb250 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

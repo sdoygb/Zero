@@ -1,0 +1,1556 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb248 · 双拷贝通道混合时间 τ_fix：N=4 到 N=6 的精确值与单拷贝对照</title>
+<meta name="description" content="双拷贝通道混合时间 τ_fix：N=4 到 N=6 的精确值与单拷贝对照">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb248 · 双拷贝通道混合时间 τ_fix：N=4 到 N=6 的精确值与单拷贝对照</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb238、Zb240、Zb241、Zb242、Zb243（按节引用）</td></tr><tr><th>关联脚本</th><td><details><summary>7 项</summary><div>`ZeroGPU/src/zb262_tau_n4.py`、`ZeroGPU/src/zb263_tau_exact_n4.py`、`ZeroGPU/src/zb267_tau_n5_n6.py`、`ZeroGPU/src/zb268_tau_n6_graphs.py`、`ZeroGPU/src/zb269_tau_n6_all.py`、`ZeroGPU/src/zb270_single_gap_n5_n6.py`、`ZeroGPU/src/zb273_tau_regular_small.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>7 项</summary><div>`ZeroGPU/results/zb262_tau_n4.json`、`ZeroGPU/results/zb263_tau_exact_n4.json`、`ZeroGPU/results/zb267_tau_n5_n6.json`、`ZeroGPU/results/zb268_tau_n6_graphs.json`、`ZeroGPU/results/zb269_tau_n6_all.json`、`ZeroGPU/results/zb270_single_gap_n5_n6.json`、`ZeroGPU/results/zb273_tau_regular_small.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-14</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p><strong>判定</strong>：</p>
+<ol type="1">
+<li><span class="math inline">\(N=4\)</span> 单拷贝谱隙时间尺度低估真通道混合时间至多 <span class="math inline">\(2.4\)</span> 倍；<span class="math inline">\(N=4\)</span> 真通道到固定空间的精确 <span class="math inline">\(\tau_{\rm fix}\)</span> 为 <span class="math inline">\(4\)</span> 到 <span class="math inline">\(11\)</span> 步；<span class="math inline">\(N=5,6\)</span> 上 <span class="math inline">\(C_5=9\)</span>、<span class="math inline">\(K_5=4\)</span>、<span class="math inline">\(C_6=16\)</span>；<span class="math inline">\(N=6\)</span> 同 <span class="math inline">\(D=3\)</span> 的棱柱为 <span class="math inline">\(14\)</span>、<span class="math inline">\(K_{3,3}\)</span> 为 <span class="math inline">\(6\)</span>；<span class="math inline">\(N=2..6\)</span> 全部 <span class="math inline">\(11\)</span> 张连通正则图的精确 <span class="math inline">\(\tau_{\rm fix}\)</span> 全表见 §5–§7（§1–§7）。</li>
+</ol>
+<hr />
+<h2 id="收录-1-n4-混合时间尺度-τ_n-对照单拷贝谱隙低估至多-2.4-倍">收录 1 · N=4 混合时间尺度 τ_N 对照：单拷贝谱隙低估至多 2.4 倍</h2>
+<h3 id="摘要-1">摘要</h3>
+<p><strong>判定</strong>：以容忍度 <span class="math inline">\(2^{-N}\)</span> 定义的谱隙时间尺度 <span class="math display">\[
+\tau_{\rm gap}(g)=\left\lceil\frac{N\ln2}{g}\right\rceil
+\tag{0.1}
+\]</span> 对 <span class="math inline">\(N=4\)</span> 六张图的真通道与单拷贝投影分别计算后，单拷贝投影在全部六图上都低估真通道的时间尺度（至多 <span class="math inline">\(2.4\)</span> 倍，<span class="math inline">\(K_4\)</span>）：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: right;">真 gap</th>
+<th style="text-align: right;">单拷贝 gap</th>
+<th style="text-align: right;"><span class="math inline">\(\tau_{\rm gap}\)</span>（真）</th>
+<th style="text-align: right;"><span class="math inline">\(\tau_{\rm gap}\)</span>（单拷贝）</th>
+<th style="text-align: right;">比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_4\)</span></td>
+<td style="text-align: right;">0.250000</td>
+<td style="text-align: right;">0.562500</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2.400</td>
+</tr>
+<tr>
+<td style="text-align: left;">diamond</td>
+<td style="text-align: right;">0.146447</td>
+<td style="text-align: right;">0.393652</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2.375</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_4\)</span></td>
+<td style="text-align: right;">0.437500</td>
+<td style="text-align: right;">0.500000</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1.167</td>
+</tr>
+<tr>
+<td style="text-align: left;">paw</td>
+<td style="text-align: right;">0.142601</td>
+<td style="text-align: right;">0.250000</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">1.667</td>
+</tr>
+<tr>
+<td style="text-align: left;">star</td>
+<td style="text-align: right;">0.239488</td>
+<td style="text-align: right;">0.375000</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1.500</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(P_4\)</span></td>
+<td style="text-align: right;">0.146447</td>
+<td style="text-align: right;">0.250000</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">1.583</td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb262_tau_n4.py</code>，数据 <code>zb262_tau_n4.json</code>。）</p>
+<hr />
+<h3 id="定义与计算式">§1 定义与计算式</h3>
+<p>真通道 <span class="math inline">\(\mathcal T=\mathcal D_B\circ\mathcal D_C\)</span> 的谱隙 <span class="math inline">\(g_{\rm true}=1-\lambda_2^{\rm true}\)</span>，单拷贝投影谱隙 <span class="math inline">\(g_{\rm single}=1-\lambda_2^{\rm single}\)</span>（Zb243）。按 Zb242 定理 5.1 的容忍度 <span class="math inline">\(2^{-N}\)</span> 定义谱隙时间尺度 (0.1)。对 <span class="math inline">\(N=4\)</span>， <span class="math display">\[
+\tau_{\rm gap}=\left\lceil\frac{4\ln2}{g}\right\rceil.
+\tag{1.1}
+\]</span></p>
+<p><strong>判定</strong>：<span class="math inline">\(\tau_{\rm gap}\)</span> 只由对应谱隙 <span class="math inline">\(g\)</span> 与 <span class="math inline">\(N\)</span> 决定（§1，P1）。</p>
+<hr />
+<h3 id="数值">§2 数值</h3>
+<p>按 <span class="math inline">\(N=4\)</span>、<span class="math inline">\(4\ln2=2.772588722\)</span>：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: right;"><span class="math inline">\(g_{\rm true}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(g_{\rm single}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\((4\ln2)/g_{\rm true}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\((4\ln2)/g_{\rm single}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\tau_{\rm gap}\)</span> 真</th>
+<th style="text-align: right;"><span class="math inline">\(\tau_{\rm gap}\)</span> 单拷贝</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_4\)</span></td>
+<td style="text-align: right;">0.250000000</td>
+<td style="text-align: right;">0.562500000</td>
+<td style="text-align: right;">11.09</td>
+<td style="text-align: right;">4.93</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td style="text-align: left;">diamond</td>
+<td style="text-align: right;">0.146446609</td>
+<td style="text-align: right;">0.393652368</td>
+<td style="text-align: right;">18.93</td>
+<td style="text-align: right;">7.04</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_4\)</span></td>
+<td style="text-align: right;">0.437500000</td>
+<td style="text-align: right;">0.500000000</td>
+<td style="text-align: right;">6.34</td>
+<td style="text-align: right;">5.55</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td style="text-align: left;">paw</td>
+<td style="text-align: right;">0.142600546</td>
+<td style="text-align: right;">0.250000000</td>
+<td style="text-align: right;">19.44</td>
+<td style="text-align: right;">11.09</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td style="text-align: left;">star</td>
+<td style="text-align: right;">0.239487784</td>
+<td style="text-align: right;">0.375000000</td>
+<td style="text-align: right;">11.58</td>
+<td style="text-align: right;">7.39</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(P_4\)</span></td>
+<td style="text-align: right;">0.146446609</td>
+<td style="text-align: right;">0.250000000</td>
+<td style="text-align: right;">18.93</td>
+<td style="text-align: right;">11.09</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">12</td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb262_tau_n4.py</code>。）</p>
+<p><strong>判定</strong>：六图中 <span class="math inline">\(\tau_{\rm gap}\)</span>（真）均大于 <span class="math inline">\(\tau_{\rm gap}\)</span>（单拷贝）；最大比 <span class="math inline">\(2.400\)</span>（<span class="math inline">\(K_4\)</span>：12 对 5）（§2，P2）。</p>
+<hr />
+<h3 id="判定与指针">§3 判定与指针</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\tau_{\rm gap}\)</span> 由 gap 与 <span class="math inline">\(N\)</span> 决定</td>
+<td style="text-align: left;">§1</td>
+<td style="text-align: left;"><code>zb262_tau_n4.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">六图单拷贝 <span class="math inline">\(\tau_{\rm gap}\)</span> 均小于真通道</td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb262_tau_n4.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">最大低估比 <span class="math inline">\(2.4\)</span>（<span class="math inline">\(K_4\)</span>）</td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb262_tau_n4.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">单拷贝谱隙不能替代真 gap</td>
+<td style="text-align: left;">Zb243</td>
+<td style="text-align: left;">Zb243 §2</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="边界">§4 边界</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=4\)</span> 六图的 <span class="math inline">\(\tau_{\rm gap}\)</span> 对照</td>
+<td style="text-align: left;">数值（由 Zb243 的 gap 算得）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">直接迭代真通道得到的精确 <span class="math inline">\(\tau_N\)</span></td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb242 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">固定 <span class="math inline">\(D\)</span> 图族的 <span class="math inline">\(\tau_N\)</span> 一致上界</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb242 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N\)</span> 增大时 <span class="math inline">\(\tau_N\)</span> 的标度</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb242 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb242 定理 5.1）</strong>：本篇给出 <span class="math inline">\(N=4\)</span> 六图的谱隙时间尺度对照；直接迭代真通道的精确 <span class="math inline">\(\tau_N\)</span>、固定 <span class="math inline">\(D\)</span> 图族一致界与 <span class="math inline">\(N\)</span> 标度仍开放。</p>
+<hr />
+<h3 id="自检与量纲">§5 自检与量纲</h3>
+<p><span class="math inline">\(N\)</span>、<span class="math inline">\(g\)</span>、<span class="math inline">\(\tau_{\rm gap}\)</span> 均为无量纲量。数值核对：<span class="math inline">\(K_4\)</span> 真 12 / 单 5；diamond 19 / 8；<span class="math inline">\(C_4\)</span> 7 / 6；paw 20 / 12；star 12 / 8；<span class="math inline">\(P_4\)</span> 19 / 12；最大比 <span class="math inline">\(2.400\)</span>；脚本判据 1/1 通过，运行 0.0 秒。 ## 收录 2 · N=4 真通道到固定空间的精确混合时间 τ_fix：4 到 11 步</p>
+<h3 id="摘要-2">摘要</h3>
+<p><strong>判定</strong>：对 <span class="math inline">\(N=4\)</span> 六张图，直接迭代真通道 <span class="math inline">\(\mathcal T\)</span> 到固定空间，得到精确混合时间（容忍度 <span class="math inline">\(2^{-4}=1/16\)</span>，迹范数） <span class="math display">\[
+\tau_{\rm fix}=\min\bigl\{p:\ \|\mathcal T^p v_0-P_{\rm Fix}v_0\|_1\le 2^{-4}\bigr\}
+\]</span> 的数值为 <span class="math inline">\(4\)</span> 到 <span class="math inline">\(11\)</span> 步：</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: right;"><span class="math inline">\(\dim\operatorname{Fix}(\mathcal T)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\tau_{\rm fix}\)</span></th>
+<th style="text-align: right;">首步残差</th>
+<th style="text-align: right;">gap 尺度 <span class="math inline">\(\tau_{\rm gap}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_4\)</span></td>
+<td style="text-align: right;">295</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.355733</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td style="text-align: left;">diamond</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.758172</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_4\)</span></td>
+<td style="text-align: right;">356</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.788087</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td style="text-align: left;">paw</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">1.097619</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td style="text-align: left;">star</td>
+<td style="text-align: right;">147</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.605469</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(P_4\)</span></td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">1.172945</td>
+<td style="text-align: right;">19</td>
+</tr>
+</tbody>
+</table>
+<p>全部六图满足 <span class="math inline">\(\tau_{\rm fix}\le\tau_{\rm gap}\)</span>（§2，表 1）；gap 尺度是保守上估。</p>
+<hr />
+<h3 id="定义">§1 定义</h3>
+<p><span class="math inline">\(N=4\)</span> 图不满足 <span class="math inline">\(C_L\)</span>，故 Zb242 中的 <span class="math inline">\(X_*\)</span> 换成固定空间投影 <span class="math inline">\(P_{\rm Fix}v_0\)</span>；对满足 <span class="math inline">\(C_L\)</span> 的图二者相同（Zb240 定理 2.1）。<span class="math inline">\(\tau_{\rm gap}=\lceil4\ln2/g_{\rm true}\rceil\)</span> 取 Zb248 的值。</p>
+<p><strong>判定</strong>：<span class="math inline">\(\tau_{\rm fix}\)</span> 的定义在 <span class="math inline">\(C_L\)</span> 情形与 Zb242 的 <span class="math inline">\(\tau_N\)</span> 一致（§1，P1）。</p>
+<hr />
+<h3 id="数值-1">§2 数值</h3>
+<p>直接迭代 <span class="math inline">\(\mathcal T^p v_0\)</span>（<span class="math inline">\(p=0,\dots,300\)</span>），逐 <span class="math inline">\(p\)</span> 计算迹范数，取首个 <span class="math inline">\(\le2^{-4}\)</span> 的 <span class="math inline">\(p\)</span>：</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: right;"><span class="math inline">\(\tau_{\rm fix}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\|\mathcal T v_0-P_{\rm Fix}v_0\|_1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\|\mathcal T^{\tau}v_0-P_{\rm Fix}v_0\|_1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\tau_{\rm gap}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_4\)</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.355733</td>
+<td style="text-align: right;">0.028910</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td style="text-align: left;">diamond</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.758172</td>
+<td style="text-align: right;">0.050804</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_4\)</span></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.788087</td>
+<td style="text-align: right;">0.048313</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td style="text-align: left;">paw</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">1.097619</td>
+<td style="text-align: right;">0.050136</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td style="text-align: left;">star</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.605469</td>
+<td style="text-align: right;">0.043235</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(P_4\)</span></td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">1.172945</td>
+<td style="text-align: right;">0.053564</td>
+<td style="text-align: right;">19</td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb263_tau_exact_n4.py</code>，数据 <code>zb263_tau_exact_n4.json</code>。）</p>
+<p><strong>判定</strong>：六图的 <span class="math inline">\(\tau_{\rm fix}\)</span> 为 <span class="math inline">\(4,6,5,11,8,11\)</span>；全部不超过对应 <span class="math inline">\(\tau_{\rm gap}\)</span>（§2，P2）。</p>
+<hr />
+<h3 id="判定与指针-1">§3 判定与指针</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\tau_{\rm fix}\le2^{-4}\)</span> 的定义</td>
+<td style="text-align: left;">§1</td>
+<td style="text-align: left;"><code>zb263_tau_exact_n4.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">六图 <span class="math inline">\(\tau_{\rm fix}=4,6,5,11,8,11\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb263_tau_exact_n4.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">六图 <span class="math inline">\(\tau_{\rm fix}\le\tau_{\rm gap}\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb263_tau_exact_n4.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">最大 <span class="math inline">\(\tau_{\rm fix}=11\)</span>（paw、<span class="math inline">\(P_4\)</span>）</td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb263_tau_exact_n4.json</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="边界-1">§4 边界</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=4\)</span> 六图的 <span class="math inline">\(\tau_{\rm fix}\)</span></td>
+<td style="text-align: left;">数值（直接迭代，迹范数阈值 <span class="math inline">\(2^{-4}\)</span>）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">gap 尺度 <span class="math inline">\(\tau_{\rm gap}\)</span> 为保守上估</td>
+<td style="text-align: left;">数值（六图对照）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">固定 <span class="math inline">\(D\)</span> 图族的 <span class="math inline">\(\tau_N\)</span> 一致上界</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb242 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N\)</span> 增大时 <span class="math inline">\(\tau_N\)</span> 的标度</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb242 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb242 定理 5.1）</strong>：本篇给出 <span class="math inline">\(N=4\)</span> 六图的精确 <span class="math inline">\(\tau_{\rm fix}\)</span>；固定 <span class="math inline">\(D\)</span> 图族一致界与 <span class="math inline">\(N\)</span> 增长标度仍开放。</p>
+<hr />
+<h3 id="自检与量纲-1">§5 自检与量纲</h3>
+<p><span class="math inline">\(N\)</span>、<span class="math inline">\(\tau\)</span>、维数与迹范数均为无量纲量。数值核对：六图 <span class="math inline">\(\tau_{\rm fix}\)</span> 分别为 <span class="math inline">\(4,6,5,11,8,11\)</span>，<span class="math inline">\(\tau_{\rm gap}\)</span> 分别为 <span class="math inline">\(12,19,7,20,12,19\)</span>；全部满足 <span class="math inline">\(\tau_{\rm fix}\le\tau_{\rm gap}\)</span>；脚本判据 1/1 通过，运行 6.3 秒。 ## 收录 3 · N=5,6 真通道到固定空间的精确混合时间：C5=9、K5=4、C6=16</p>
+<h3 id="摘要-3">摘要</h3>
+<p><strong>判定</strong>：对 <span class="math inline">\(N=5\)</span> 的 <span class="math inline">\(C_5\)</span>、<span class="math inline">\(K_5\)</span> 与 <span class="math inline">\(N=6\)</span> 的 <span class="math inline">\(C_6\)</span>，直接迭代真通道到固定空间，得到精确混合时间（迹范数容忍度 <span class="math inline">\(2^{-N}\)</span>）：</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(D\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(a\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\operatorname{tol}=2^{-N}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\tau_{\rm fix}\)</span></th>
+<th style="text-align: right;">首步残差</th>
+<th style="text-align: right;"><span class="math inline">\(\|\mathcal T^\tau v_0-P_{\rm Fix}v_0\|_1\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_5\)</span></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0.03125</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0.787450</td>
+<td style="text-align: right;">0.022287</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_5\)</span></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0.03125</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.377599</td>
+<td style="text-align: right;">0.011492</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_6\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">0.015625</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">1.355610</td>
+<td style="text-align: right;">0.013608</td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb267_tau_n5_n6.py</code>，数据 <code>zb267_tau_n5_n6.json</code>。）</p>
+<p>环图序列 <span class="math inline">\(D=2\)</span> 上 <span class="math inline">\(\tau_{\rm fix}\)</span> 随 <span class="math inline">\(N\)</span> 增大：<span class="math inline">\(C_4:5\)</span>（Zb248）、<span class="math inline">\(C_5:9\)</span>、<span class="math inline">\(C_6:16\)</span>；完全图 <span class="math inline">\(K_4:4\)</span>、<span class="math inline">\(K_5:4\)</span>（§3）。</p>
+<hr />
+<h3 id="定义-1">§1 定义</h3>
+<p>固定空间投影 <span class="math inline">\(P_{\rm Fix}v_0\)</span> 由迭代 <span class="math inline">\(\mathcal T^P v_0\)</span>（<span class="math inline">\(P=200\)</span>）给出；<span class="math inline">\(\tau_{\rm fix}\)</span> 为 <span class="math inline">\(\|\mathcal T^p v_0-P_{\rm Fix}v_0\|_1\le2^{-N}\)</span> 的最小 <span class="math inline">\(p\)</span>。对 <span class="math inline">\(C_L\)</span> 图，<span class="math inline">\(P_{\rm Fix}v_0=X_*\)</span>，与 Zb242 的 <span class="math inline">\(\tau_N\)</span> 一致。</p>
+<p><strong>判定</strong>：<span class="math inline">\(\tau_{\rm fix}\)</span> 的定义与 Zb248 相同，<span class="math inline">\(C_5\)</span>、<span class="math inline">\(K_5\)</span>、<span class="math inline">\(C_6\)</span> 均按 <span class="math inline">\(2^{-N}\)</span> 容忍度计算（§1，P1）。</p>
+<hr />
+<h3 id="数值-2">§2 数值</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: right;"><span class="math inline">\(\tau_{\rm fix}\)</span></th>
+<th style="text-align: right;">首步残差</th>
+<th style="text-align: right;">末步残差</th>
+<th style="text-align: right;">运行时间（秒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_5\)</span></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0.787450</td>
+<td style="text-align: right;">0.022287</td>
+<td style="text-align: right;">0.68</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_5\)</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.377599</td>
+<td style="text-align: right;">0.011492</td>
+<td style="text-align: right;">0.58</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_6\)</span></td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">1.355610</td>
+<td style="text-align: right;">0.013608</td>
+<td style="text-align: right;">32.25</td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb267_tau_n5_n6.py</code>。）</p>
+<p><strong>判定</strong>：<span class="math inline">\(C_5\)</span> 的 <span class="math inline">\(\tau_{\rm fix}=9\)</span>、<span class="math inline">\(K_5\)</span> 为 <span class="math inline">\(4\)</span>、<span class="math inline">\(C_6\)</span> 为 <span class="math inline">\(16\)</span>；三图末步残差均低于各自容忍度（<span class="math inline">\(0.03125\)</span> 或 <span class="math inline">\(0.015625\)</span>）（§2，P2）。</p>
+<hr />
+<h3 id="判定与指针-2">§3 判定与指针</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_5\)</span>：<span class="math inline">\(\tau_{\rm fix}=9\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb267_tau_n5_n6.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_5\)</span>：<span class="math inline">\(\tau_{\rm fix}=4\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb267_tau_n5_n6.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_6\)</span>：<span class="math inline">\(\tau_{\rm fix}=16\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb267_tau_n5_n6.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">环图 <span class="math inline">\(D=2\)</span>：<span class="math inline">\(C_4,C_5,C_6\)</span> 的 <span class="math inline">\(\tau_{\rm fix}=5,9,16\)</span></td>
+<td style="text-align: left;">Zb248 + §2</td>
+<td style="text-align: left;"><code>zb267_tau_n5_n6.json</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="边界-2">§4 边界</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_5,K_5,C_6\)</span> 的 <span class="math inline">\(\tau_{\rm fix}\)</span></td>
+<td style="text-align: left;">数值（直接迭代，<span class="math inline">\(P=200\)</span> 固定空间参考）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">固定 <span class="math inline">\(D\)</span> 图族的 <span class="math inline">\(\tau_N\)</span> 一致界</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb242 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">环图 <span class="math inline">\(D=2\)</span> 的 <span class="math inline">\(\tau_N\)</span> 标度律</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb242 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb242 定理 5.1）</strong>：本篇给出 <span class="math inline">\(N=5,6\)</span> 三图的 <span class="math inline">\(\tau_{\rm fix}\)</span>；固定 <span class="math inline">\(D\)</span> 图族一致界与 <span class="math inline">\(N\)</span> 增大时的标度律仍开放。</p>
+<hr />
+<h3 id="自检与量纲-2">§5 自检与量纲</h3>
+<p><span class="math inline">\(N,p,\tau\)</span> 与迹范数均为无量纲量。数值核对：<span class="math inline">\(C_5\)</span> 9、<span class="math inline">\(K_5\)</span> 4、<span class="math inline">\(C_6\)</span> 16；末步残差 <span class="math inline">\(0.022287,0.011492,0.013608\)</span>；脚本判据 1/1 通过，运行 34.4 秒。 ## 收录 4 · N=6 同 D=3 的 τ_fix 分离：棱柱 14 对 K3,3 的 6</p>
+<h3 id="摘要-4">摘要</h3>
+<p><strong>判定</strong>：在 <span class="math inline">\(N=6,D=3\)</span> 的两张连通正则图上，真通道到固定空间的精确混合时间不同：棱柱图 <span class="math inline">\(\tau_{\rm fix}=14\)</span>、<span class="math inline">\(K_{3,3}\)</span> 为 <span class="math inline">\(6\)</span>，相差 <span class="math inline">\(2.33\)</span> 倍（同为 <span class="math inline">\(2^{-6}=0.015625\)</span> 容忍度）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(D\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\tau_{\rm fix}\)</span></th>
+<th style="text-align: right;">首步残差</th>
+<th style="text-align: right;">末步残差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">棱柱 <span class="math inline">\(C_3\square K_2\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1.015000</td>
+<td style="text-align: right;">0.013441</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_{3,3}\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.640027</td>
+<td style="text-align: right;">0.010144</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_6\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.459135</td>
+<td style="text-align: right;">0.013653</td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb268_tau_n6_graphs.py</code>，数据 <code>zb268_tau_n6_graphs.json</code>。）</p>
+<p>因此 <span class="math inline">\(N,D\)</span> 相同不足以决定 <span class="math inline">\(\tau_{\rm fix}\)</span>；固定 <span class="math inline">\(D\)</span> 图族内需要按图族分别控制混合时间（§3）。</p>
+<hr />
+<h3 id="定义-2">§1 定义</h3>
+<p>与 Zb248 相同：<span class="math inline">\(\tau_{\rm fix}\)</span> 为 <span class="math inline">\(\|\mathcal T^p v_0-P_{\rm Fix}v_0\|_1\le2^{-N}\)</span> 的最小 <span class="math inline">\(p\)</span>，固定空间投影由迭代 <span class="math inline">\(P=200\)</span> 逼近。三图均为 <span class="math inline">\(N=6\)</span>，<span class="math inline">\(a=32\)</span>、<span class="math inline">\(m=1024\)</span>。</p>
+<p><strong>判定</strong>：三图均在相同迭代参考 <span class="math inline">\(P=200\)</span> 下按 <span class="math inline">\(2^{-6}\)</span> 容忍度测得 <span class="math inline">\(\tau_{\rm fix}\)</span>（§1，P1）。</p>
+<hr />
+<h3 id="数值-3">§2 数值</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: right;"><span class="math inline">\(\tau_{\rm fix}\)</span></th>
+<th style="text-align: right;">首步残差</th>
+<th style="text-align: right;">末步残差</th>
+<th style="text-align: right;">运行时间（秒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">棱柱</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1.015000</td>
+<td style="text-align: right;">0.013441</td>
+<td style="text-align: right;">31.92</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_{3,3}\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.640027</td>
+<td style="text-align: right;">0.010144</td>
+<td style="text-align: right;">29.62</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_6\)</span></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.459135</td>
+<td style="text-align: right;">0.013653</td>
+<td style="text-align: right;">29.16</td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb268_tau_n6_graphs.py</code>。）</p>
+<p><strong>判定</strong>：<span class="math inline">\(N=6,D=3\)</span> 的棱柱与 <span class="math inline">\(K_{3,3}\)</span> 的 <span class="math inline">\(\tau_{\rm fix}\)</span> 分别为 <span class="math inline">\(14\)</span> 与 <span class="math inline">\(6\)</span>；<span class="math inline">\(K_6\)</span>（<span class="math inline">\(D=5\)</span>）为 <span class="math inline">\(5\)</span>（§2，P2）。</p>
+<hr />
+<h3 id="判定与指针-3">§3 判定与指针</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">棱柱：<span class="math inline">\(\tau_{\rm fix}=14\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb268_tau_n6_graphs.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_{3,3}\)</span>：<span class="math inline">\(\tau_{\rm fix}=6\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb268_tau_n6_graphs.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">同 <span class="math inline">\(N,D\)</span> 的 <span class="math inline">\(\tau_{\rm fix}\)</span> 可不同（14 对 6）</td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb268_tau_n6_graphs.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_6\)</span>：<span class="math inline">\(\tau_{\rm fix}=5\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb268_tau_n6_graphs.json</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="边界-3">§4 边界</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">棱柱、<span class="math inline">\(K_{3,3}\)</span>、<span class="math inline">\(K_6\)</span> 的 <span class="math inline">\(\tau_{\rm fix}\)</span></td>
+<td style="text-align: left;">数值（直接迭代，<span class="math inline">\(P=200\)</span> 参考）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">固定 <span class="math inline">\(D\)</span> 图族的 <span class="math inline">\(\tau_N\)</span> 一致上界</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb242 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">同 <span class="math inline">\(D\)</span> 不同图族的慢/快混合分类</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb242 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb242 定理 5.1）</strong>：本篇给出 <span class="math inline">\(N=6\)</span> 三图的 <span class="math inline">\(\tau_{\rm fix}\)</span> 与同 <span class="math inline">\(N,D\)</span> 分离；固定 <span class="math inline">\(D\)</span> 一致界与慢/快混合图族分类仍开放。</p>
+<hr />
+<h3 id="自检与量纲-3">§5 自检与量纲</h3>
+<p><span class="math inline">\(N,D,\tau\)</span> 与迹范数均为无量纲量。数值核对：棱柱 14、<span class="math inline">\(K_{3,3}\)</span> 6、<span class="math inline">\(K_6\)</span> 5；最大/最小比 <span class="math inline">\(14/6=2.333\)</span>；脚本判据 1/1 通过，运行 91.6 秒。 ## 收录 5 · N=6 全部连通正则图的 τ_fix：D=2 到 5 的 5 张图</p>
+<h3 id="摘要-5">摘要</h3>
+<p><strong>判定</strong>：<span class="math inline">\(N=6\)</span> 的连通正则简单图共有 <span class="math inline">\(5\)</span> 张，全部按同一口径测得精确混合时间（<span class="math inline">\(2^{-6}=0.015625\)</span>）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: right;"><span class="math inline">\(D\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\tau_{\rm fix}\)</span></th>
+<th style="text-align: right;">首步残差</th>
+<th style="text-align: right;">末步残差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_6\)</span></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">1.355610</td>
+<td style="text-align: right;">0.013608</td>
+</tr>
+<tr>
+<td style="text-align: left;">棱柱 <span class="math inline">\(C_3\square K_2\)</span></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1.015000</td>
+<td style="text-align: right;">0.013441</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_{3,3}\)</span></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.640027</td>
+<td style="text-align: right;">0.010144</td>
+</tr>
+<tr>
+<td style="text-align: left;">八面体 <span class="math inline">\(K_{2,2,2}\)</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">1.013610</td>
+<td style="text-align: right;">0.011994</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_6\)</span></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.459135</td>
+<td style="text-align: right;">0.013653</td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb269_tau_n6_all.py</code>，数据 <code>zb269_tau_n6_all.json</code>。）</p>
+<p>五图的 <span class="math inline">\(\tau_{\rm fix}\)</span> 覆盖 <span class="math inline">\(5\)</span> 到 <span class="math inline">\(16\)</span>；同为 <span class="math inline">\(D=3\)</span> 的棱柱与 <span class="math inline">\(K_{3,3}\)</span> 分别为 <span class="math inline">\(14\)</span> 与 <span class="math inline">\(6\)</span>；<span class="math inline">\(\tau_{\rm fix}\)</span> 不随 <span class="math inline">\(D\)</span> 单调（<span class="math inline">\(D=2\)</span> 的 <span class="math inline">\(C_6\)</span> 为 <span class="math inline">\(16\)</span>，<span class="math inline">\(D=5\)</span> 的 <span class="math inline">\(K_6\)</span> 为 <span class="math inline">\(5\)</span>）。</p>
+<hr />
+<h3 id="定义与图的完备性">§1 定义与图的完备性</h3>
+<p><span class="math inline">\(\tau_{\rm fix}\)</span> 为 <span class="math inline">\(\|\mathcal T^p v_0-P_{\rm Fix}v_0\|_1\le2^{-N}\)</span> 的最小 <span class="math inline">\(p\)</span>，固定空间投影由 <span class="math inline">\(\mathcal T^P v_0\)</span>（<span class="math inline">\(P=200\)</span>）逼近（同 Zb248）。</p>
+<p><span class="math inline">\(N=6\)</span> 连通正则简单图按度数分类：<span class="math inline">\(D=2\)</span> 只有 <span class="math inline">\(C_6\)</span>；<span class="math inline">\(D=3\)</span> 只有棱柱与 <span class="math inline">\(K_{3,3}\)</span>；<span class="math inline">\(D=4\)</span> 的补图是 <span class="math inline">\(1\)</span>-正则图（完美匹配），只有八面体 <span class="math inline">\(K_{2,2,2}\)</span>；<span class="math inline">\(D=5\)</span> 只有 <span class="math inline">\(K_6\)</span>。<span class="math inline">\(D=0,1\)</span> 不连通。</p>
+<p><strong>判定</strong>：<span class="math inline">\(N=6\)</span> 连通正则简单图共 <span class="math inline">\(5\)</span> 张：<span class="math inline">\(C_6\)</span>、棱柱、<span class="math inline">\(K_{3,3}\)</span>、<span class="math inline">\(K_{2,2,2}\)</span>、<span class="math inline">\(K_6\)</span>（§1，P1）。</p>
+<hr />
+<h3 id="数值-4">§2 数值</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(D\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(a\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(m\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\tau_{\rm fix}\)</span></th>
+<th style="text-align: right;">首步残差</th>
+<th style="text-align: right;">末步残差</th>
+<th style="text-align: right;">运行时间（秒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_6\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">1024</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">1.355610</td>
+<td style="text-align: right;">0.013608</td>
+<td style="text-align: right;">32.25</td>
+</tr>
+<tr>
+<td style="text-align: left;">棱柱</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">1024</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1.015000</td>
+<td style="text-align: right;">0.013441</td>
+<td style="text-align: right;">31.92</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_{3,3}\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">1024</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.640027</td>
+<td style="text-align: right;">0.010144</td>
+<td style="text-align: right;">29.62</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_{2,2,2}\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">1024</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">1.013610</td>
+<td style="text-align: right;">0.011994</td>
+<td style="text-align: right;">31.14</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_6\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">1024</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.459135</td>
+<td style="text-align: right;">0.013653</td>
+<td style="text-align: right;">29.16</td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb269_tau_n6_all.py</code>，数据 <code>zb269_tau_n6_all.json</code>。）</p>
+<p><strong>判定</strong>：五图的 <span class="math inline">\(\tau_{\rm fix}\)</span> 分别为 <span class="math inline">\(16,14,6,12,5\)</span>；最小为 <span class="math inline">\(K_6\)</span> 的 <span class="math inline">\(5\)</span>，最大为 <span class="math inline">\(C_6\)</span> 的 <span class="math inline">\(16\)</span>（§2，P2）。</p>
+<hr />
+<h3 id="判定与指针-4">§3 判定与指针</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=6\)</span> 连通正则简单图共 5 张</td>
+<td style="text-align: left;">§1</td>
+<td style="text-align: left;"><code>zb269_tau_n6_all.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">五图 <span class="math inline">\(\tau_{\rm fix}=16,14,6,12,5\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb269_tau_n6_all.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">同 <span class="math inline">\(D=3\)</span>：棱柱 14 对 <span class="math inline">\(K_{3,3}\)</span> 6</td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb269_tau_n6_all.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_{2,2,2}\)</span> 的 <span class="math inline">\(\tau_{\rm fix}=12\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb269_tau_n6_all.json</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="边界-4">§4 边界</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=6\)</span> 五图的 <span class="math inline">\(\tau_{\rm fix}\)</span></td>
+<td style="text-align: left;">数值（直接迭代，<span class="math inline">\(P=200\)</span> 参考）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">固定 <span class="math inline">\(D\)</span> 图族的 <span class="math inline">\(\tau_N\)</span> 一致上界</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb242 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N\)</span> 增大时 <span class="math inline">\(\tau_N\)</span> 的标度律</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb242 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">同 <span class="math inline">\(D\)</span> 慢/快混合图族分类</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb242 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb242 定理 5.1）</strong>：本篇给出 <span class="math inline">\(N=6\)</span> 全部连通正则图的 <span class="math inline">\(\tau_{\rm fix}\)</span>；固定 <span class="math inline">\(D\)</span> 一致界、<span class="math inline">\(N\)</span> 标度与慢/快混合分类仍开放。</p>
+<hr />
+<h3 id="自检与量纲-4">§5 自检与量纲</h3>
+<p><span class="math inline">\(N,D,\tau\)</span> 与迹范数均为无量纲量。数值核对：<span class="math inline">\(C_6\)</span> 16、棱柱 14、<span class="math inline">\(K_{3,3}\)</span> 6、<span class="math inline">\(K_{2,2,2}\)</span> 12、<span class="math inline">\(K_6\)</span> 5；全部末步残差 <span class="math inline">\(\le0.013653&lt;0.015625\)</span>；脚本判据 1/1 通过，运行 32.5 秒（含读取既有数据与新增八面体图）。 ## 收录 6 · N=5,6 单拷贝 gap 时间尺度与精确 τ_fix 对照：棱柱 63 对 14</p>
+<h3 id="摘要-6">摘要</h3>
+<p><strong>判定</strong>：对 <span class="math inline">\(N=5,6\)</span> 的七张连通正则图，单拷贝投影谱隙给出的时间尺度 <span class="math display">\[
+\tau_{\rm single}=\left\lceil\frac{N\ln2}{1-\lambda_2^{\rm single}}\right\rceil
+\tag{0.1}
+\]</span> 全部大于直接迭代真通道所得的精确 <span class="math inline">\(\tau_{\rm fix}\)</span>；最大比为 <span class="math inline">\(4.5\)</span>（<span class="math inline">\(N=6\)</span> 棱柱图：<span class="math inline">\(63\)</span> 对 <span class="math inline">\(14\)</span>）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;">单拷贝 gap</th>
+<th style="text-align: right;"><span class="math inline">\(\tau_{\rm single}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\tau_{\rm fix}\)</span></th>
+<th style="text-align: right;">比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_5\)</span></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.345492</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">1.222</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_5\)</span></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.750000</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1.250</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_6\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.250000</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">1.063</td>
+</tr>
+<tr>
+<td style="text-align: left;">棱柱</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.066987</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">4.500</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_{3,3}\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.250000</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2.833</td>
+</tr>
+<tr>
+<td style="text-align: left;">八面体 <span class="math inline">\(K_{2,2,2}\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.146447</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">2.417</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_6\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.500000</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1.800</td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb270_single_gap_n5_n6.py</code>，数据 <code>zb270_single_gap_n5_n6.json</code>。）</p>
+<hr />
+<h3 id="口径">§1 口径</h3>
+<p>单拷贝投影谱隙 <span class="math inline">\(1-\lambda_2^{\rm single}\)</span> 按 Zb243 的单拷贝通道 <span class="math inline">\(\widetilde{\mathcal T}\)</span>（<span class="math inline">\(a^2\)</span> 维）计算；<span class="math inline">\(\tau_{\rm single}\)</span> 按 (0.1) 取 <span class="math inline">\(N\ln2\)</span> 容忍度。精确 <span class="math inline">\(\tau_{\rm fix}\)</span> 取 Zb248、Zb248 的直接迭代值（到固定空间投影，迹范数 <span class="math inline">\(\le2^{-N}\)</span>）。</p>
+<p><strong>判定</strong>：<span class="math inline">\(\tau_{\rm single}\)</span> 是单拷贝谱隙的时间尺度量，不是真通道的混合时间；两者在 §2 对照（§1，P1）。</p>
+<hr />
+<h3 id="数值-5">§2 数值</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;">单拷贝 gap</th>
+<th style="text-align: right;"><span class="math inline">\(\tau_{\rm single}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\tau_{\rm fix}\)</span></th>
+<th style="text-align: right;">比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_5\)</span></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.345492</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">1.222</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_5\)</span></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.750000</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1.250</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_6\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.250000</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">1.063</td>
+</tr>
+<tr>
+<td style="text-align: left;">棱柱</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.066987</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">4.500</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_{3,3}\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.250000</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2.833</td>
+</tr>
+<tr>
+<td style="text-align: left;">八面体</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.146447</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">2.417</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_6\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.500000</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1.800</td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb270_single_gap_n5_n6.py</code>，数据 <code>zb270_single_gap_n5_n6.json</code>。）</p>
+<p><strong>判定</strong>：七图 <span class="math inline">\(\tau_{\rm single}\)</span> 均大于 <span class="math inline">\(\tau_{\rm fix}\)</span>；最大比 <span class="math inline">\(4.500\)</span>（棱柱：<span class="math inline">\(63\)</span> 对 <span class="math inline">\(14\)</span>），最小比 <span class="math inline">\(1.063\)</span>（<span class="math inline">\(C_6\)</span>）（§2，P2）。</p>
+<hr />
+<h3 id="判定与指针-5">§3 判定与指针</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">七图的 <span class="math inline">\(\tau_{\rm single}\)</span> 与 <span class="math inline">\(\tau_{\rm fix}\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb270_single_gap_n5_n6.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">单拷贝谱隙时间尺度均大于精确 <span class="math inline">\(\tau_{\rm fix}\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb270_single_gap_n5_n6.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">最大比 <span class="math inline">\(4.5\)</span>（棱柱）</td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb270_single_gap_n5_n6.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">单拷贝 gap 不能替代真 gap</td>
+<td style="text-align: left;">Zb243</td>
+<td style="text-align: left;">Zb243 §2</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="边界-5">§4 边界</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=5,6\)</span> 七图的单拷贝 gap</td>
+<td style="text-align: left;">数值（<span class="math inline">\(a^2\)</span> 维显式通道）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">单拷贝时间尺度与精确 <span class="math inline">\(\tau_{\rm fix}\)</span> 的对照</td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">固定 <span class="math inline">\(D\)</span> 图族的 <span class="math inline">\(\tau_N\)</span> 一致上界</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb242 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">单拷贝 gap 与真 gap 的一般不等式</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb242 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb242 定理 5.1）</strong>：本篇给出 <span class="math inline">\(N=5,6\)</span> 七图的时间尺度对照；固定 <span class="math inline">\(D\)</span> 一致界与单拷贝/真 gap 的一般关系仍开放。</p>
+<hr />
+<h3 id="自检与量纲-5">§5 自检与量纲</h3>
+<p><span class="math inline">\(N,\tau\)</span>、gap 均为无量纲量。数值核对：<span class="math inline">\(C_5\)</span> 11 对 9、<span class="math inline">\(K_5\)</span> 5 对 4、<span class="math inline">\(C_6\)</span> 17 对 16、棱柱 63 对 14、<span class="math inline">\(K_{3,3}\)</span> 17 对 6、八面体 29 对 12、<span class="math inline">\(K_6\)</span> 9 对 5；最大比 <span class="math inline">\(4.500\)</span>；脚本判据 1/1 通过，运行 1.6 秒。 ## 收录 7 · N=2..6 全部连通正则图的精确 τ_fix：11 张图</p>
+<h3 id="摘要-7">摘要</h3>
+<p><strong>判定</strong>：<span class="math inline">\(N=2\)</span> 到 <span class="math inline">\(6\)</span> 的连通正则简单图共有 <span class="math inline">\(11\)</span> 张，其精确混合时间（到固定空间投影，迹范数容忍度 <span class="math inline">\(2^{-N}\)</span>）为：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(D\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\tau_{\rm fix}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_2\)</span></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_3\)</span></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_4\)</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_4\)</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_5\)</span></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_5\)</span></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_6\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_{3,3}\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td style="text-align: left;">棱柱 <span class="math inline">\(C_3\square K_2\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td style="text-align: left;">八面体 <span class="math inline">\(K_{2,2,2}\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_6\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb273_tau_regular_small.py</code>，数据 <code>zb273_tau_regular_small.json</code>。）</p>
+<p>计数按 <span class="math inline">\(N\)</span>：<span class="math inline">\(2:1\)</span>、<span class="math inline">\(3:1\)</span>、<span class="math inline">\(4:2\)</span>、<span class="math inline">\(5:2\)</span>、<span class="math inline">\(6:5\)</span>，合计 <span class="math inline">\(11\)</span> 张。表内 <span class="math inline">\(\tau_{\rm fix}\)</span> 覆盖 <span class="math inline">\(1\)</span> 到 <span class="math inline">\(16\)</span>；同 <span class="math inline">\(N,D\)</span> 的 <span class="math inline">\(K_{3,3}\)</span> 与棱柱为 <span class="math inline">\(6\)</span> 对 <span class="math inline">\(14\)</span>（§3）。</p>
+<hr />
+<h3 id="完备性">§1 完备性</h3>
+<p><span class="math inline">\(N=2\)</span>：只有 <span class="math inline">\(K_2\)</span>（<span class="math inline">\(D=1\)</span>）。<span class="math inline">\(N=3\)</span>：只有 <span class="math inline">\(K_3\)</span>（<span class="math inline">\(D=2\)</span>）。<span class="math inline">\(N=4\)</span>：<span class="math inline">\(D=2\)</span> 为 <span class="math inline">\(C_4\)</span>，<span class="math inline">\(D=3\)</span> 为 <span class="math inline">\(K_4\)</span>。<span class="math inline">\(N=5\)</span>：正则度数须使 <span class="math inline">\(5D\)</span> 为偶数，故 <span class="math inline">\(D\in\{2,4\}\)</span>：<span class="math inline">\(D=2\)</span> 为 <span class="math inline">\(C_5\)</span>，<span class="math inline">\(D=4\)</span> 为 <span class="math inline">\(K_5\)</span>。<span class="math inline">\(N=6\)</span>：<span class="math inline">\(D=2\)</span> 为 <span class="math inline">\(C_6\)</span>；<span class="math inline">\(D=3\)</span> 为棱柱与 <span class="math inline">\(K_{3,3}\)</span>；<span class="math inline">\(D=4\)</span> 的补图是完美匹配，唯一为八面体 <span class="math inline">\(K_{2,2,2}\)</span>；<span class="math inline">\(D=5\)</span> 为 <span class="math inline">\(K_6\)</span>。</p>
+<p><strong>判定</strong>：<span class="math inline">\(N=2..6\)</span> 连通正则简单图共 <span class="math inline">\(11\)</span> 张（§1，P1）。</p>
+<hr />
+<h3 id="数值-6">§2 数值</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(D\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\tau_{\rm fix}\)</span></th>
+<th style="text-align: left;">来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_2\)</span></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;"><code>zb273_tau_regular_small.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_3\)</span></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;"><code>zb273_tau_regular_small.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_4\)</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">Zb248</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_4\)</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">Zb248</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_5\)</span></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: left;">Zb248</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_5\)</span></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">Zb248</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_6\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: left;">Zb248</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_{3,3}\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">Zb248</td>
+</tr>
+<tr>
+<td style="text-align: left;">棱柱</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: left;">Zb248</td>
+</tr>
+<tr>
+<td style="text-align: left;">八面体</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: left;">Zb248</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_6\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">Zb248</td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb273_tau_regular_small.py</code>，数据 <code>zb273_tau_regular_small.json</code>。）</p>
+<p><strong>判定</strong>：11 张图的 <span class="math inline">\(\tau_{\rm fix}\)</span> 分别为 <span class="math inline">\(1,2,5,4,9,4,16,6,14,12,5\)</span>；最小为 <span class="math inline">\(K_2\)</span> 的 <span class="math inline">\(1\)</span>，最大为 <span class="math inline">\(C_6\)</span> 的 <span class="math inline">\(16\)</span>（§2，P2）。</p>
+<hr />
+<h3 id="判定与指针-6">§3 判定与指针</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=2..6\)</span> 连通正则简单图共 11 张</td>
+<td style="text-align: left;">§1</td>
+<td style="text-align: left;"><code>zb273_tau_regular_small.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">11 张图的 <span class="math inline">\(\tau_{\rm fix}=1,2,5,4,9,4,16,6,14,12,5\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb273_tau_regular_small.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">同 <span class="math inline">\(D=3\)</span>：<span class="math inline">\(K_{3,3}=6\)</span>、棱柱 <span class="math inline">\(=14\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;">Zb248</td>
+</tr>
+<tr>
+<td style="text-align: left;">环图 <span class="math inline">\(D=2\)</span>：<span class="math inline">\(C_4,C_5,C_6=5,9,16\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;">Zb248、Zb248</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="边界-6">§4 边界</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=2..6\)</span> 全部连通正则图的 <span class="math inline">\(\tau_{\rm fix}\)</span></td>
+<td style="text-align: left;">数值（直接迭代，各图按其 <span class="math inline">\(2^{-N}\)</span> 容忍度）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">固定 <span class="math inline">\(D\)</span> 图族的 <span class="math inline">\(\tau_N\)</span> 一致上界</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb242 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N\)</span> 增大时 <span class="math inline">\(\tau_N\)</span> 的标度律</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb242 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">慢/快混合图族分类</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb242 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb242 定理 5.1）</strong>：本篇汇总 <span class="math inline">\(N=2..6\)</span> 的精确 <span class="math inline">\(\tau_{\rm fix}\)</span>；固定 <span class="math inline">\(D\)</span> 一致界、<span class="math inline">\(N\)</span> 标度与慢/快混合分类仍开放。</p>
+<hr />
+<h3 id="自检与量纲-6">§5 自检与量纲</h3>
+<p><span class="math inline">\(N,D,\tau\)</span> 均为无量纲量。数值核对：11 张图 <span class="math inline">\(\tau_{\rm fix}=\{1,2,5,4,9,4,16,6,14,12,5\}\)</span>；最小 <span class="math inline">\(1\)</span>（<span class="math inline">\(K_2\)</span>），最大 <span class="math inline">\(16\)</span>（<span class="math inline">\(C_6\)</span>）；脚本判据 1/1 通过，运行 0.9 秒。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb248,
+  title  = {双拷贝通道混合时间 τ_fix：N=4 到 N=6 的精确值与单拷贝对照},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb248},
+  url    = {https://sdoygb.github.io/Zero/Zb248/}
+}</pre></div><div class="nav"><a href="../Zb247/">← Zb247</a><a href="../Zb249/">Zb249 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

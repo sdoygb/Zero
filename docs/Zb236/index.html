@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb236 · PL 条件失效：环图 p=1 的解析反例与 3-正则小图的局部极大</title>
+<meta name="description" content="PL 条件失效：环图 p=1 的解析反例与 3-正则小图的局部极大">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb236 · PL 条件失效：环图 p=1 的解析反例与 3-正则小图的局部极大</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb233（PL 条件与优化判据）、Zb224（定理 8.1）、Zb234（深度反例）、Zb235（同时大梯度集）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb236_pl_counterexample.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb236_pl_counterexample.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-14</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zb233 的条件收敛定理（引理 4.2）以 Polyak–Łojasiewicz（PL）不等式 <span class="math display">\[
+\|\nabla J(\theta)\|^2\ \ge\ 2\mu\bigl(J_*-J(\theta)\bigr)\qquad(\mu&gt;0)
+\tag{0.1}
+\]</span> 为额外假设。本篇给出两类 PL 失效的判定：</p>
+<ol type="1">
+<li><strong>环图 <span class="math inline">\(p=1\)</span> 的解析反例</strong>：<span class="math inline">\(J=-C=-(N/2)\sin4\beta\sin4\gamma\)</span>，在 <span class="math inline">\((\beta,\gamma)=(0,0)\)</span> 有 <span class="math inline">\(\nabla J=0\)</span>、<span class="math inline">\(J=0&lt;J_*=N/2\)</span>。故 (0.1) 对任何 <span class="math inline">\(\mu&gt;0\)</span> 都不成立。</li>
+<li><strong>3-正则小图的严格局部极大（数值）</strong>：<span class="math inline">\((N,p)=(6,2),(6,3),(8,2)\)</span> 找到非全局局部极大，梯度残差 <span class="math inline">\(\le1.8\times10^{-8}\)</span>、<span class="math inline">\(C\)</span> 的 Hessian 最小特征值 <span class="math inline">\(2.95\)</span>–<span class="math inline">\(8.08\)</span>（故 <span class="math inline">\(J=-C\)</span> 的 Hessian 负定）；同时 BFGS 盆地成功率 <span class="math inline">\(0.14\)</span>–<span class="math inline">\(0.38\)</span>、终值不唯一。</li>
+</ol>
+<p><strong>判定</strong>：PL 不是 QAOA 的普遍性质；Zb233 的 PL 条件收敛定理只作为条件性结论保留，不能作为一般 QAOA 的优化成功率或近似比证明。一般图／一般 <span class="math inline">\(p\)</span> 的“何时成立较弱 PL”仍开放。</p>
+<hr />
+<h2 id="pl-与驻点">§1 PL 与驻点</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（PL 不等式）.</strong> 设 <span class="math inline">\(J\)</span> 是参数域上的光滑目标，<span class="math inline">\(J_*=\max J\)</span>。称 <span class="math inline">\(J\)</span> 在参数域上满足 PL（常数 <span class="math inline">\(\mu&gt;0\)</span>）若 <span class="math display">\[
+\|\nabla J(\theta)\|^2\ \ge\ 2\mu\bigl(J_*-J(\theta)\bigr)
+\qquad\text{对所有 }\theta .
+\tag{1.1}
+\]</span> 本篇取 MaxCut 的优化目标 <span class="math inline">\(J=-C\)</span>（<span class="math inline">\(C=\sum_eZ_e\)</span>）。</p>
+</blockquote>
+<blockquote>
+<p id="lem-1-1"><strong>引理 1.1（非全局驻点即 PL 失效）.</strong> 若存在 <span class="math inline">\(\theta_0\)</span> 使 <span class="math inline">\(\nabla J(\theta_0)=0\)</span> 且 <span class="math inline">\(J(\theta_0)&lt;J_*\)</span>，则不存在 <span class="math inline">\(\mu&gt;0\)</span> 使 (1.1) 成立。</p>
+</blockquote>
+<p><em>证明.</em> 在 <span class="math inline">\(\theta_0\)</span> 处左边为 <span class="math inline">\(0\)</span>，右边为 <span class="math inline">\(2\mu(J_*-J(\theta_0))&gt;0\)</span>，矛盾。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="环图-p1-的解析反例">§2 环图 <span class="math inline">\(p=1\)</span> 的解析反例</h2>
+<p>Zb233 引理 2.1 给出环图 <span class="math inline">\(p=1\)</span> 的代价函数 <span class="math display">\[
+C(\beta,\gamma)=\frac N2\sin4\beta\sin4\gamma
+\qquad(N\ge6\text{ 偶环}).
+\tag{2.1}
+\]</span> 于是 <span class="math inline">\(J=-C=-(N/2)\sin4\beta\sin4\gamma\)</span>。</p>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（环图 <span class="math inline">\(p=1\)</span> 的 PL 失效）.</strong> 对任意偶数 <span class="math inline">\(N\ge6\)</span>，环图 <span class="math inline">\(p=1\)</span> 的 <span class="math inline">\(J\)</span> 在 <span class="math inline">\((\beta,\gamma)=(0,0)\)</span> 处满足 <span class="math inline">\(\nabla J=0\)</span>、<span class="math inline">\(J=0\)</span>，而 <span class="math inline">\(J_*=N/2\)</span>。因此 PL 不等式 (1.1) 对任何 <span class="math inline">\(\mu&gt;0\)</span> 都不成立。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\partial_\beta J=-2N\cos4\beta\sin4\gamma\)</span>，<span class="math inline">\(\partial_\gamma J=-2N\sin4\beta\cos4\gamma\)</span>；在 <span class="math inline">\((0,0)\)</span> 处两者均为 <span class="math inline">\(0\)</span>。<span class="math inline">\(J(0,0)=0\)</span>，而 <span class="math inline">\(\max J=N/2\)</span>（在 <span class="math inline">\(\sin4\beta\sin4\gamma=-1\)</span> 处取得）。由引理 1.1 得结论。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>注.</strong> 该驻点是鞍点（Hessian 有正有负），但 PL 不等式只要求梯度与函数值，不区分鞍点与极大点；因此一个非全局驻点已经足以使全局 PL 失效。</p>
+<hr />
+<h2 id="正则小图非全局严格局部极大">§3 3-正则小图：非全局严格局部极大</h2>
+<p>脚本 <code>zb236_pl_counterexample.py</code> 的判据 2/2 通过，数据 <code>zb236_pl_counterexample.json</code>。对 3-正则图（<code>nx.random_regular_graph(3,N,seed=5)</code>），<span class="math inline">\(80\)</span> 个随机起点 BFGS，自写伴随梯度；在每个 <span class="math inline">\((N,p)\)</span> 中找到一对不同的极小值：<span class="math inline">\(E_{\rm best}\)</span>（最好找到的最小 <span class="math inline">\(C\)</span>）与 <span class="math inline">\(E_{\rm sub}&gt;E_{\rm best}+0.05\)</span>，并在 <span class="math inline">\(x_{\rm sub}\)</span> 处计算梯度范数与 <span class="math inline">\(C\)</span> 的 Hessian。</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(E_{\rm best}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(E_{\rm sub}\)</span></th>
+<th style="text-align: right;">间隙</th>
+<th style="text-align: right;"><span class="math inline">\(\|\nabla C\|\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\lambda_{\min}(\mathrm{Hess}_C)\)</span></th>
+<th style="text-align: right;">BFGS 成功率</th>
+<th style="text-align: right;">不同终值</th>
+<th style="text-align: right;">梯度方差均值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"><span class="math inline">\(-4.2059\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3.8215\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.3844\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.82\times10^{-8}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.124\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.38\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(41.54\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"><span class="math inline">\(-4.7560\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-4.6803\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0757\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.68\times10^{-13}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.945\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.14\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(13\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(43.53\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"><span class="math inline">\(-5.5685\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-5.2599\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.3086\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.83\times10^{-9}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.084\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.31\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(72.36\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>： - <span class="math inline">\(E_{\rm best}\)</span> 是已找到的有点，不是假定的全局最优；只要 <span class="math inline">\(E_{\rm sub}&gt;E_{\rm best}\)</span>，<span class="math inline">\(E_{\rm sub}\)</span> 就<strong>不是</strong> <span class="math inline">\(C\)</span> 的全局最小（因而已不是 <span class="math inline">\(J\)</span> 的全局最大）。 - <span class="math inline">\(\lambda_{\min}(\mathrm{Hess}_C)&gt;0\)</span> 表示 <span class="math inline">\(x_{\rm sub}\)</span> 是 <span class="math inline">\(C\)</span> 的严格局部极小，即 <span class="math inline">\(J\)</span> 的严格局部极大；梯度残差 <span class="math inline">\(&lt;10^{-8}\)</span>（数值）。 - 因此这些实例有非全局局部极大，由引理 1.1 PL 失效；且 BFGS 成功率 <span class="math inline">\(&lt;1\)</span>、终值不唯一，与 Zb233 的“平均梯度大但优化成功率可低”一致。</p>
+<p><strong>边界声明</strong>：<span class="math inline">\(x_{\rm sub}\)</span> 处的驻点性是数值判定（梯度残差 <span class="math inline">\(&lt;10^{-8}\)</span>、Hessian 最小特征值有正间隙）；把这些点严格化为精确驻点的符号证明、以及“所有 <span class="math inline">\(N,p\)</span> 是否都有非全局驻点”的完整分类，均开放（背靠 Zb224 定理 8.1：目标函数是多变量三角多项式）。</p>
+<hr />
+<h2 id="与-zb233-的关系">§4 与 Zb233 的关系</h2>
+<p>Zb233 的结果分为两层：</p>
+<ol type="1">
+<li><strong>无条件部分</strong>：平均梯度方差下界（Zb230、Zb231）与引理 4.1（<span class="math inline">\(L\)</span>-光滑下，一步梯度上升至少增加 <span class="math inline">\(\frac{\eta}{2}\|\nabla J\|^2\)</span>）不依赖 PL。</li>
+<li><strong>条件部分</strong>：引理 4.2（PL ⇒ 线性收敛）需要 (1.1)。定理 2.1 与 §3 的局部极大说明 (1.1) 在 QAOA 中不是普遍成立，故引理 4.2 只能作为“若额外假设 PL”的条件性结论。</li>
+</ol>
+<p>这并不改变 Zb233 的分离判定：平均梯度下界只管局部非平坦性；优化成功率由景观的驻点／盆地结构决定；近似比由可达全局值决定。PL 失效进一步说明“平均梯度下界 + 光滑性”不足以推出优化成功。</p>
+<hr />
+<h2 id="判定与指针">§5 判定与指针</h2>
+<ol type="1">
+<li><strong>判定</strong>：环图 <span class="math inline">\(p=1\)</span>（<span class="math inline">\(N\ge6\)</span> 偶）在 <span class="math inline">\((0,0)\)</span> 有非全局驻点，故 PL 全局失效（定理 2.1）。指针：§2。</li>
+<li><strong>判定（数值）</strong>：3-正则图 <span class="math inline">\(N=6,p=2,3\)</span> 与 <span class="math inline">\(N=8,p=2\)</span> 存在非全局严格局部极大（梯度残差 <span class="math inline">\(&lt;10^{-8}\)</span>、<span class="math inline">\(H_C\)</span> 正定、间隙 <span class="math inline">\(0.076\)</span>–<span class="math inline">\(0.384\)</span>）。指针：§3；P1。</li>
+<li><strong>判定</strong>：PL 不是 QAOA 的普遍性质；Zb233 引理 4.2 只能作为具名条件（C）使用。指针：§4。</li>
+<li><strong>判定</strong>：一般图／一般 <span class="math inline">\(p\)</span> 的驻点结构、盆地成功率与较弱 PL 的完整分类仍开放（背靠 Zb224 定理 8.1：这是多变量三角多项式的全局结构问题）。指针：§6。</li>
+</ol>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">环图 <span class="math inline">\(p=1\)</span> 的 PL 失效</td>
+<td style="text-align: left;">导出（显式驻点）</td>
+<td style="text-align: left;">定理 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">3-正则 <span class="math inline">\((6,2),(6,3),(8,2)\)</span> 的非全局局部极大</td>
+<td style="text-align: left;"><strong>数值</strong>（梯度残差 <span class="math inline">\(&lt;10^{-8}\)</span>、Hessian 正定）</td>
+<td style="text-align: left;">§3；P1</td>
+</tr>
+<tr>
+<td style="text-align: left;">上述驻点的精确符号证明</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb224 定理 8.1）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">所有 <span class="math inline">\(N,p\)</span> 是否存在非全局驻点</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb224 定理 8.1）</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">PL 在特殊图／特殊 <span class="math inline">\(p\)</span> 上是否成立</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb233 引理 4.2：需逐例判定）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">£Zb233 引理 4.2 的使用范围</td>
+<td style="text-align: left;"><strong>具名条件（C）</strong></td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lean 形式化</td>
+<td style="text-align: left;"><strong>部分形式化</strong>：<code>zb236_pl_fail_1d</code>（非全局驻点 ⇒ PL 失效的一维逻辑）；环图显式驻点与 3-正则证书待形式化</td>
+<td style="text-align: left;"><code>ZeroLean/Zero/Zb236_PL.lean</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="自检">§7 自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">引理 1.1</td>
+<td style="text-align: left;">非全局驻点 ⇒ PL 失效</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">环图 <span class="math inline">\(p=1\)</span> 解析反例</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3 表</td>
+<td style="text-align: left;">3-正则局部极大与盆地数据</td>
+<td style="text-align: left;">数值（小样本）</td>
+<td style="text-align: left;">§3、P1/P2</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4</td>
+<td style="text-align: left;">与 Zb233 无条件／条件部分的区分</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="量纲">§8 量纲</h2>
+<p>全部为计数、相位角、无量纲方差与参数步长；<span class="math inline">\(N,p,\mu,J\)</span> 均为无量纲。本篇不引入有量纲常数。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb236,
+  title  = {PL 条件失效：环图 p=1 的解析反例与 3-正则小图的局部极大},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb236},
+  url    = {https://sdoygb.github.io/Zero/Zb236/}
+}</pre></div><div class="nav"><a href="../Zb235/">← Zb235</a><a href="../Zb237/">Zb237 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

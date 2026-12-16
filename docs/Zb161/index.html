@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb161 · 空间与质量的反比：谱隙给出的精确形式、无质量模的压缩效应、以及 Nyquist 边界</title>
+<meta name="description" content="空间与质量的反比：谱隙给出的精确形式、无质量模的压缩效应、以及 Nyquist 边界">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb161 · 空间与质量的反比：谱隙给出的精确形式、无质量模的压缩效应、以及 Nyquist 边界</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb005（格距锚）、Zb006（舞台与谱）、Zb065（质量-空间-能量）、Zb121（Green 协方差与谱隙）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb161_space_mass.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb161_space_mass.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-08</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>空间与质量的关系在库内有两条路径，本篇把它们写成可核对的形式。第一条是<strong>恒等关系</strong>：Zb121 §5 把质量间隙记在转移核的谱隙 <span class="math inline">\(\lambda_1\)</span> 上，关联长度 <span class="math inline">\(\xi\propto1/\sqrt{\lambda_1}\)</span>，两者相乘给 <span class="math inline">\(\xi\,m_{\rm gap}=\hbar c\)</span>——「空间小则质量大」在这个记账里是<strong>一个量的两种读法</strong>，不依赖 <span class="math inline">\(\lambda_1\)</span> 的值。第二条是<strong>色散关系</strong>：把一个模式限制在尺度 <span class="math inline">\(L\)</span> 的盒子里，最低动量 <span class="math inline">\(q=\pi/L\)</span>，有效质量 <span class="math inline">\(m_{\rm eff}(L)=\sqrt{\hbar^2c^2\lambda(\pi/L)+m^2c^4}\)</span>——对无质量模它随 <span class="math inline">\(L\)</span> 严格递减，对重模效应可忽略。两条路径的边界是同一个：<span class="math inline">\(L\)</span> 必须大于格距 <span class="math inline">\(a\)</span>，否则色散进入 Nyquist 以下，单调性反转。强子尺度（<span class="math inline">\(1\)</span> fm）比舞台格距（<span class="math inline">\(273.34\)</span> fm）小五个量级，所以第二条路径<strong>不能</strong>用在核子尺度上。</p>
+<h2 id="一两条路径与它们的区别">一、两条路径与它们的区别</h2>
+<p>「空间缩小、质量增加」在 Zero 里可以指两件不同的事，必须先分开：</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">路径</th>
+<th style="text-align: left;">说什么</th>
+<th style="text-align: left;">依赖什么</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>恒等</strong></td>
+<td style="text-align: left;"><span class="math inline">\(\xi\,m_{\rm gap}=\hbar c\)</span></td>
+<td style="text-align: left;">Zb121 的记账（谱隙 <span class="math inline">\(\lambda_1\)</span>）</td>
+<td style="text-align: left;">恒等式，不给出数值</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>色散</strong></td>
+<td style="text-align: left;"><span class="math inline">\(m_{\rm eff}(L)=\sqrt{\hbar^2c^2\lambda(\pi/L)+m^2c^4}\)</span></td>
+<td style="text-align: left;">格点色散（Zb006 定理 3.2）</td>
+<td style="text-align: left;">单调性可证，数值要看 <span class="math inline">\(L\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>两条都成立，但<strong>它们不是同一件事</strong>：第一条是「两个量的读法」，第二条是「限制改变能量」。混用会得出错误的结论（例如拿恒等式去预言质量间隙的数值）。</p>
+<h2 id="二恒等关系谱隙记账">二、恒等关系：谱隙记账</h2>
+<p>Zb121 §5 的记账是：</p>
+<p><span class="math display">\[
+\xi\ \propto\ \frac{1}{\sqrt{\lambda_1}},\qquad \lambda_1=\text{舞台的谱隙（纯数，以格距为单位）}.
+\tag{2.1}
+\]</span></p>
+<p>把长度换成 <span class="math inline">\(\xi=\kappa_\xi a/\sqrt{\lambda_1}\)</span>、质量间隙换成 <span class="math inline">\(m_{\rm gap}=\kappa_m\hbar c\sqrt{\lambda_1}/a\)</span>（<span class="math inline">\(\kappa_\xi,\kappa_m\)</span> 是两条锚关系的比例数），两者相乘：</p>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（关联长度与质量间隙的反比）.</strong> 在 Zb121 的记账下，<span class="math inline">\(\xi\,m_{\rm gap}=\kappa_\xi\kappa_m\,\hbar c\)</span>。取 <span class="math inline">\(\kappa_\xi=\kappa_m=1\)</span>（即 <span class="math inline">\(\xi=a/\sqrt{\lambda_1}\)</span>、<span class="math inline">\(m_{\rm gap}=\hbar c\sqrt{\lambda_1}/a\)</span>）时，<span class="math inline">\(\xi\,m_{\rm gap}=\hbar c\)</span>。</p>
+</blockquote>
+<p><em>论证.</em> 代入定义直接相乘。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>这条命题买到什么、没买到什么</strong>：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">买到</th>
+<th style="text-align: left;">没买到</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">「空间小、质量大」的精确形式（乘积为常数）</td>
+<td style="text-align: left;">常数<strong>是多少</strong>（<span class="math inline">\(1\)</span> 或 <span class="math inline">\(\kappa_\xi\kappa_m\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">舞台变「紧」（<span class="math inline">\(\lambda_1\)</span> 增大）时两者的移动方向</td>
+<td style="text-align: left;"><span class="math inline">\(\lambda_1\)</span> 的<strong>数值</strong>（Zb121 §5 记为输入 I）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>所以这条关系是恒等式，不是动力学</strong>：<span class="math inline">\(\lambda_1\)</span> 一变，两个量同时朝相反方向移动，但乘积不动。它不预言任何质量间隙的数值——要数值，需要具体舞台的谱。</p>
+<h2 id="三色散关系限制改变有效质量">三、色散关系：限制改变有效质量</h2>
+<p>把模式限制在尺度 <span class="math inline">\(L\)</span> 的盒子里，最低动量是 <span class="math inline">\(q=\pi/L\)</span>。由 Zb006 定理 3.2 的色散：</p>
+<p><span class="math display">\[
+m_{\rm eff}(L)=\frac{\hbar}{c^2}\sqrt{c^2\lambda(\pi/L)+\frac{m^2c^4}{\hbar^2}}
+=\sqrt{\hbar^2c^2\lambda(\pi/L)+m^2c^4},
+\tag{3.1}
+\]</span></p>
+<p>其中 <span class="math inline">\(\lambda(q)=\frac{2}{a^2}\sum_i(1-\cos aq_i)\)</span> 是格点 Laplacian 的本征值。</p>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（<span class="math inline">\(L&gt;a\)</span> 时严格单调）.</strong> 在 <span class="math inline">\(L&gt;a\)</span> 上，<span class="math inline">\(\partial m_{\rm eff}/\partial L&lt;0\)</span>：盒子越小，有效质量越大。</p>
+</blockquote>
+<p><em>论证.</em> <span class="math inline">\(\partial m_{\rm eff}/\partial L=(\hbar^2c^2/2m_{\rm eff})\,\partial\lambda/\partial L\)</span>。<span class="math inline">\(\partial\lambda/\partial L=\sum_i(2q_i/a)\sin(aq_i)\cdot(-q_i/L)\)</span>；在 <span class="math inline">\(aq_i&lt;\pi\)</span>（即 <span class="math inline">\(L&gt;a\)</span>）上 <span class="math inline">\(\sin(aq_i)&gt;0\)</span>，故 <span class="math inline">\(\partial\lambda/\partial L&lt;0\)</span>，从而 <span class="math inline">\(\partial m_{\rm eff}/\partial L&lt;0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>两个数量级的对照</strong>（脚本判据组 2）：</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">模</th>
+<th style="text-align: right;"><span class="math inline">\(L=10a\)</span> 时</th>
+<th style="text-align: right;"><span class="math inline">\(L=a\)</span> 时</th>
+<th style="text-align: left;">变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">无质量（<span class="math inline">\(m=0\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(\hbar c\sqrt{\lambda}\approx0.39\)</span> MeV</td>
+<td style="text-align: right;"><span class="math inline">\(\approx2.5\)</span> MeV</td>
+<td style="text-align: left;"><strong><span class="math inline">\(6\)</span> 倍</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">重模（<span class="math inline">\(m=m_p\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(938.27\)</span> MeV</td>
+<td style="text-align: right;"><span class="math inline">\(938.28\)</span> MeV</td>
+<td style="text-align: left;"><span class="math inline">\(10^{-5}\)</span> 相对</td>
+</tr>
+</tbody>
+</table>
+<p><strong>结论</strong>：空间压缩的质量效应<strong>只对无质量模显著</strong>；对重模，<span class="math inline">\(\lambda\ll m^2\)</span>，效应可忽略。这与「禁闭能隙」的图像一致——胶子无质量，被限制在强子尺度时获得有效质量；而一个本来就有质量的模，限制对它的质量几乎没有影响。</p>
+<h2 id="四nyquist-边界单调性在-la-反转">四、Nyquist 边界：单调性在 <span class="math inline">\(L&lt;a\)</span> 反转</h2>
+<blockquote>
+<p><strong>判定 4.1（<span class="math inline">\(L&lt;a\)</span> 时单调性反转）.</strong> 对 <span class="math inline">\(L&lt;a\)</span>，<span class="math inline">\(aq&gt;\pi\)</span>，<span class="math inline">\(\sin(aq)&lt;0\)</span>，故 <span class="math inline">\(\partial\lambda/\partial L&gt;0\)</span>，<span class="math inline">\(\partial m_{\rm eff}/\partial L&gt;0\)</span>——盒子继续变小，有效质量反而<strong>下降</strong>，在 <span class="math inline">\(L=a\)</span> 处回到最小。</p>
+</blockquote>
+<p><em>论证.</em> 与命题 3.1 同一求导，符号翻转。数值上 <span class="math inline">\(L/a=1.05\to1.00\to0.95\)</span> 时 <span class="math inline">\(\lambda\)</span> 给 <span class="math inline">\(6.22\to6.25\to6.21\)</span>（脚本判据组 3）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>这条边界不是技术细节</strong>：它说明「空间缩小→质量增加」只在比格距大的尺度上成立，而强子（<span class="math inline">\(r\sim1\)</span> fm）比舞台格距（<span class="math inline">\(273.34\)</span> fm）小五个量级——<strong>落在反转区</strong>。</p>
+<h2 id="五为什么不能把这两条用到核子上">五、为什么不能把这两条用到核子上</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: right;">值</th>
+<th style="text-align: right;">与格距 <span class="math inline">\(a=273.34\)</span> fm 之比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">质子电荷半径</td>
+<td style="text-align: right;"><span class="math inline">\(0.8414\)</span> fm</td>
+<td style="text-align: right;"><span class="math inline">\(3.1\times10^{-3}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">核子康普顿波长</td>
+<td style="text-align: right;"><span class="math inline">\(0.2103\)</span> fm</td>
+<td style="text-align: right;"><span class="math inline">\(7.7\times10^{-4}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">强子尺度</td>
+<td style="text-align: right;"><span class="math inline">\(\sim1\)</span> fm</td>
+<td style="text-align: right;"><span class="math inline">\(3.7\times10^{-3}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>三者都远小于 <span class="math inline">\(a\)</span>。所以：</p>
+<blockquote>
+<p><strong>判定 5.1（色散路径不能用于核子尺度）.</strong> 命题 3.1 的单调区间是 <span class="math inline">\(L&gt;a\)</span>；核子的空间尺度比 <span class="math inline">\(a\)</span> 小三个量级，落在判定 4.1 的反转区内。色散路径<strong>不能</strong>给出「压缩核子→质量增加」的结论。</p>
+</blockquote>
+<p><strong>这不是说「压缩核子不增重」</strong>——那是实验问题；它说的是<strong>这条推导路径不适用于那个尺度</strong>。</p>
+<h2 id="六可用的部分">六、可用的部分</h2>
+<p>两条路径里，能用于核子尺度的是<strong>恒等关系</strong>（命题 2.1）：</p>
+<ul>
+<li>若某舞台的谱隙 <span class="math inline">\(\lambda_1\)</span> 已知，则关联长度与质量间隙由 <span class="math inline">\(\xi m=\hbar c\)</span> 联系——<strong>没有尺度限制</strong>（它是记账，不是色散）。</li>
+<li>但 <span class="math inline">\(\lambda_1\)</span> 本身是输入（Zb121 §5），库内没有给出核子尺度上 <span class="math inline">\(\lambda_1\)</span> 的值。</li>
+</ul>
+<p><strong>读法</strong>：「空间小、质量大」在 Zero 里<strong>有精确形式</strong>，但那个形式是<strong>反比记账</strong>，不是「压缩产生质量」的动力学。要动力学，需要色散路径；色散路径在核子尺度失效。</p>
+<h2 id="七汇总">七、汇总</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">结论</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">反比关系 <span class="math inline">\(\xi m=\hbar c\)</span></td>
+<td style="text-align: left;">成立（命题 2.1）</td>
+<td style="text-align: left;">恒等式（依赖 Zb121 记账）</td>
+</tr>
+<tr>
+<td style="text-align: left;">色散单调性 <span class="math inline">\(L&gt;a\)</span></td>
+<td style="text-align: left;">成立（命题 3.1）</td>
+<td style="text-align: left;">命题</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(L&lt;a\)</span> 反转</td>
+<td style="text-align: left;">成立（判定 4.1）</td>
+<td style="text-align: left;">判定</td>
+</tr>
+<tr>
+<td style="text-align: left;">核子尺度的适用性</td>
+<td style="text-align: left;">不适用（判定 5.1）</td>
+<td style="text-align: left;">判定</td>
+</tr>
+</tbody>
+</table>
+<h2 id="边界">边界</h2>
+<ul>
+<li>命题 2.1 的比例数 <span class="math inline">\(\kappa_\xi\kappa_m\)</span> 未定；取 <span class="math inline">\(1\)</span> 只是约定。</li>
+<li>命题 3.1 的单调性对<strong>任意</strong> <span class="math inline">\(L&gt;a\)</span> 成立，故它不区分具体的模——要数值仍需要 <span class="math inline">\(\lambda\)</span> 的具体形式与 <span class="math inline">\(L\)</span>。</li>
+<li>判定 5.1 排的是<strong>这条路径</strong>，不排除核子尺度上存在别的机制。</li>
+</ul>
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">命题 2.1</td>
+<td style="text-align: left;"><span class="math inline">\(\xi m=\hbar c\)</span></td>
+<td style="text-align: left;">命题（恒等）</td>
+<td style="text-align: left;">Zb121 §5 的记账</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.1</td>
+<td style="text-align: left;"><span class="math inline">\(L&gt;a\)</span> 单调</td>
+<td style="text-align: left;">命题</td>
+<td style="text-align: left;">求导符号</td>
+</tr>
+<tr>
+<td style="text-align: left;">判定 4.1</td>
+<td style="text-align: left;"><span class="math inline">\(L&lt;a\)</span> 反转</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">同上，符号翻转＋数值</td>
+</tr>
+<tr>
+<td style="text-align: left;">判定 5.1</td>
+<td style="text-align: left;">核子尺度不适用</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">尺度比 <span class="math inline">\(3\times10^{-3}\)</span></td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb161,
+  title  = {空间与质量的反比：谱隙给出的精确形式、无质量模的压缩效应、以及 Nyquist 边界},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb161},
+  url    = {https://sdoygb.github.io/Zero/Zb161/}
+}</pre></div><div class="nav"><a href="../Zb160/">← Zb160</a><a href="../Zb162/">Zb162 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

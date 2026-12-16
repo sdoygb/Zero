@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb174 · 能量约束时间的几何因子：磁面谱隙给 a² 与输运饱和</title>
+<meta name="description" content="能量约束时间的几何因子：磁面谱隙给 a² 与输运饱和">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb174 · 能量约束时间的几何因子：磁面谱隙给 a² 与输运饱和</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb004（交换流守恒与梯度流）、Zb010（离散 Laplacian 的连续极限）、Zb017（一阶通量给热方程）、Zb087（弱连接谱隙与弛豫时间）、Zb161（谱隙与关联长度）、Zb064（湍流闭合是具名条件 C）</td></tr><tr><th>关联脚本</th><td><details><summary>3 项</summary><div>`ZeroGPU/src/zb174_tauE_geometry.py`、`ZeroGPU/src/zb174_sigma_rho.py`、`ZeroGPU/src/zb174_sigma_qr.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>3 项</summary><div>`ZeroGPU/results/zb174_tauE_geometry.json`、`ZeroGPU/results/zb174_sigma_rho.json`、`ZeroGPU/results/zb174_sigma_qr.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-10</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>托卡马克的能量约束时间 <span class="math inline">\(\tau_E\)</span> 的第一性推导分成两半。<strong>几何因子可证</strong>：磁面嵌套写成路径图，交换输运（Zb004 命题 7.2／7.3）给热方程（Zb017 命题 6.6），连续极限（Zb010 定理 1.2）给 Laplacian；路径图的谱隙 <span class="math inline">\(\lambda_1N^2\to\pi^2\)</span>，故 <span class="math inline">\(\tau_E=a^2/(\pi^2\chi)\)</span>。相似扫描（固定 <span class="math inline">\(\rho_*\)</span>）给 <span class="math inline">\(\tau_E\propto a^3\)</span>（JET 的 <span class="math inline">\(\rho_*^{-3}\)</span>）；几何的 <span class="math inline">\(a^2\)</span> 只在固定 <span class="math inline">\(\chi\)</span> 时成立，不能单独观测。<strong>输运系数不可证</strong>：<span class="math inline">\(\chi=\sigma\chi_{gB}\)</span>，<span class="math inline">\(\chi_{gB}=\rho_i^2c_s/a\)</span>；从三个设计点反解 <span class="math inline">\(\sigma=0.013\)</span>–<span class="math inline">\(0.059\)</span>，回旋玻姆高估 <span class="math inline">\(17\)</span>–<span class="math inline">\(77\)</span> 倍。<span class="math inline">\(\sigma\)</span> 的闭式是漂移波湍流饱和问题，库内没有：Zb064 已把湍流闭合列为具名条件（C）。</p>
+<hr />
+<h2 id="对象与链条">§1 对象与链条</h2>
+<p><strong>对象.</strong> 能量约束时间 <span class="math display">\[
+\tau_E:=\frac{W}{P_{\rm loss}},\qquad W=3nTV,
+\tag{1.1}
+\]</span> 其中 <span class="math inline">\(P_{\rm loss}\)</span> 是穿过最外磁面的净能流。Zb086 定理 1.3 把子系统的改变量写成割边净流，故 (1.1) 的分母是边界通量，不是体积内的源。</p>
+<p><strong>链条.</strong> 四步，全部库内：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">步</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Zb004 命题 7.2／7.3</td>
+<td style="text-align: left;">交换流 <span class="math inline">\(J_{ij}=K(\varphi_i-\varphi_j)\)</span> 守恒，且是梯度流</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Zb017 命题 6.6</td>
+<td style="text-align: left;">一阶通量代入离散连续性方程给热方程 <span class="math inline">\(\partial_t\varphi=-L\varphi\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Zb010 定理 1.2</td>
+<td style="text-align: left;">离散 Laplacian 以 <span class="math inline">\(O(a^2)\)</span> 收敛到连续二阶导</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">Zb087 定理 2.3</td>
+<td style="text-align: left;">同一算子的谱隙定弛豫时间：弱连接端 <span class="math inline">\(\lambda_1\propto\epsilon\)</span>，均匀端由路径图谱隙给</td>
+</tr>
+</tbody>
+</table>
+<p><strong>磁面图（结构选择 I）.</strong> 把嵌套磁面编号 <span class="math inline">\(i=1,\dots,N\)</span>，相邻磁面之间交换能量，边权 <span class="math display">\[
+K=\frac{\chi}{\Delta^2},\qquad \Delta=\frac{a}{N},
+\tag{1.2}
+\]</span> <span class="math inline">\(\chi\)</span> 是能量扩散系数。磁面等间距、边权均匀、端点零通量——这三条都是模型选择，不是定理。</p>
+<hr />
+<h2 id="几何因子">§2 几何因子</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（路径图的谱隙与弛豫时间）.</strong> 设磁面图是 <span class="math inline">\(N\)</span> 节点路径图 <span class="math inline">\(P_N\)</span>，Laplacian 取 Neumann 端点（边界度 <span class="math inline">\(1\)</span>、内部度 <span class="math inline">\(2\)</span>），边权由 (1.2) 给。则 <span class="math display">\[
+\lambda_1N^2\;\longrightarrow\;\pi^2,
+\qquad
+\tau_E=\frac{1}{K\lambda_1}=\frac{a^2}{\pi^2\chi}.
+\tag{2.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 路径图 Laplacian 的特征值是 <span class="math display">\[
+\lambda_k=2-2\cos\frac{k\pi}{N},\qquad k=0,1,\dots,N-1 .
+\tag{2.2}
+\]</span> <span class="math inline">\(k=0\)</span> 给零模（常数），<span class="math inline">\(k=1\)</span> 是最小非零本征值： <span class="math display">\[
+\lambda_1=2-2\cos\frac{\pi}{N}
+=\frac{\pi^2}{N^2}+O(N^{-4}),
+\tag{2.3}
+\]</span> 故 <span class="math inline">\(\lambda_1N^2\to\pi^2\)</span>。由 Zb004 命题 7.2／7.3 与 Zb017 命题 6.6，交换输运的慢模以 <span class="math inline">\(e^{-K\lambda_1t}\)</span> 衰减，弛豫时间是 <span class="math inline">\(1/(K\lambda_1)\)</span>。代入 (1.2)： <span class="math display">\[
+\tau_E=\frac{\Delta^2}{\chi\lambda_1}
+=\frac{a^2}{N^2\chi}\cdot\frac{N^2}{\pi^2}
+=\frac{a^2}{\pi^2\chi}.
+\qquad\blacksquare
+\]</span></p>
+<p><strong>与 (1.1) 的对接.</strong> 对基模 <span class="math inline">\(T\propto e^{-t/\tau}\)</span>，<span class="math inline">\(P_{\rm loss}=-dW/dt=W/\tau\)</span>，故 (1.1) 定义的 <span class="math inline">\(\tau_E\)</span> 与 <span class="math inline">\(1/(K\lambda_1)\)</span> 相等。</p>
+<p><strong>数值核验.</strong> 直接对角化 <span class="math inline">\(P_N\)</span> 的 Laplacian（脚本 <code>ZeroGPU/src/zb174_tauE_geometry.py</code>）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\lambda_1N^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;"><span class="math inline">\(9.864532\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;"><span class="math inline">\(9.868336\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">160</td>
+<td style="text-align: right;"><span class="math inline">\(9.869287\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">320</td>
+<td style="text-align: right;"><span class="math inline">\(9.869525\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(\pi^2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9.869604\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(N=320\)</span> 的相对差 <span class="math inline">\(8\times10^{-6}\)</span>。</p>
+<p><strong>Lean 指针.</strong> <code>ZeroLean/Zero/Zb174_PathLaplacian.lean</code> 把行和为零、二次型非负、零模唯一写成 kernel 定理；谱隙 <span class="math inline">\(\lambda_1N^2\to\pi^2\)</span> 未形式化，数值由本节的表给。</p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（圆柱基模的几何因子）.</strong> 零通量边界下，方程 <span class="math display">\[
+\partial_tT=\chi\,\frac1r\partial_r\!\left(r\partial_rT\right)
+\tag{2.4}
+\]</span> 的基模是 <span class="math inline">\(J_0(j_{0,1}r/a)\)</span>，<span class="math inline">\(j_{0,1}=2.4048256\)</span>，故 <span class="math display">\[
+\tau_E=\frac{a^2}{j_{0,1}^2\,\chi},\qquad j_{0,1}^2=5.7832 .
+\tag{2.5}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 代入 <span class="math inline">\(T=J_0(jr/a)e^{-\lambda t}\)</span>，Bessel 方程给 <span class="math inline">\(\lambda=\chi j^2/a^2\)</span>；零通量边界 <span class="math inline">\(\partial_rJ_0(j_{0,1})=0\)</span> 选 <span class="math inline">\(j=j_{0,1}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 平板（路径图极限）给 <span class="math inline">\(\mathcal G=\pi^2=9.870\)</span>，圆柱给 <span class="math inline">\(\mathcal G=j_{0,1}^2=5.783\)</span>，两者差 <span class="math inline">\(1.71\)</span> 倍。这是几何形状的选择（I），不是定理；本文的数值用平板值，故 <span class="math inline">\(\chi_{\rm eff}\)</span> 是保守估计（<span class="math inline">\(\mathcal G\)</span> 大则 <span class="math inline">\(\chi\)</span> 小）。</p>
+<hr />
+<h2 id="三种-a-标度的口径">§3 三种 <span class="math inline">\(a\)</span> 标度的口径</h2>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（三种标度不可混比）.</strong> 定理 2.1 的 <span class="math inline">\(a^2\)</span> 是固定 <span class="math inline">\(\chi\)</span> 的标度；相似扫描（固定 <span class="math inline">\(\rho_*,\beta,\nu_*,q,\epsilon\)</span>）给 <span class="math inline">\(\tau_E\propto a^3\)</span>（若 <span class="math inline">\(\chi=\chi_{gB}\)</span>）；IPB98 的 <span class="math inline">\(a^{1.97}\)</span> 是工程扫描。三者不是同一件事。</p>
+</blockquote>
+<p><em>证明.</em> 第二行：相似扫描固定 <span class="math inline">\(\rho_*\)</span>；固定 <span class="math inline">\(B,T\)</span> 时 <span class="math inline">\(\rho_*\propto1/a\)</span>。<span class="math inline">\(\chi_{gB}=\rho_i^2c_s/a\propto1/a\)</span>（固定 <span class="math inline">\(B,T\)</span>）。代入定理 2.1：<span class="math inline">\(\tau_E=a^2/(\pi^2\chi)\propto a^2/(1/a)=a^3\)</span>。第一、三行分别是定理 2.1 与 IPB98 的定义，不需要额外证明。<span class="math inline">\(\blacksquare\)</span></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">扫描</th>
+<th style="text-align: left;">固定什么</th>
+<th style="text-align: left;"><span class="math inline">\(\tau_E\)</span> 的 <span class="math inline">\(a\)</span> 指数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">固定 <span class="math inline">\(\chi\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(a^2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">相似扫描（JET/Petty）</td>
+<td style="text-align: left;">固定 <span class="math inline">\(\rho_*,\beta,\nu_*,q,\epsilon\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(a^3\)</span>（gyroBohm）</td>
+</tr>
+<tr>
+<td style="text-align: left;">IPB98(y,2)</td>
+<td style="text-align: left;">固定 <span class="math inline">\(\epsilon\)</span>，其余按数据库变</td>
+<td style="text-align: left;"><span class="math inline">\(a^{1.97}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>实验值（外部，F）.</strong> JET core（ELMy H-mode）给 <span class="math inline">\(\tau_E\propto(m/B)\rho_*^{-3}\)</span>；Petty 的综述给 <span class="math inline">\(\Omega_i\tau_E\propto\rho_*^{-2-\alpha_\rho}\)</span>，H 模 <span class="math inline">\(\alpha_\rho=0.8\)</span>–<span class="math inline">\(1.2\)</span>，即 <span class="math inline">\(-2.8\)</span> 到 <span class="math inline">\(-3.2\)</span>；JET 拟合给 <span class="math inline">\(B\tau_E\propto M\rho_*^{-2.83}\beta^{-0.5}\nu_*^{-0.1}\)</span>。取 <span class="math inline">\(-3\)</span> 与第二行一致。</p>
+<p><strong>读法.</strong> 几何的 <span class="math inline">\(a^2\)</span> 是恒等式的一半，<strong>不能单独观测</strong>；可观测的是 <span class="math inline">\(a^3\)</span>（相似扫描）。相似扫描支持 <span class="math inline">\(\chi\propto1/a\)</span>（即 <span class="math inline">\(\sigma\)</span> 与 <span class="math inline">\(a\)</span> 无关），这与 <span class="math inline">\(\chi=\sigma\chi_{gB}\)</span> 一致。IPB98 的 <span class="math inline">\(a^{1.97}\)</span> 是工程扫描（<span class="math inline">\(\rho_*\)</span> 同时变），<strong>不能当几何的支持</strong>。</p>
+<hr />
+<h2 id="输运系数的归约">§4 输运系数的归约</h2>
+<blockquote>
+<p><strong>判定 4.1（<span class="math inline">\(\chi\)</span> 与回旋玻姆的比）.</strong> 定义 <span class="math inline">\(\chi_{gB}:=\rho_i^2c_s/a\)</span>（<span class="math inline">\(\rho_i\)</span> 为离子回旋半径，<span class="math inline">\(c_s\)</span> 为离子声速，用 <span class="math inline">\(a\)</span> 作梯度长度）。则 <span class="math display">\[
+\chi=\sigma\,\chi_{gB},\qquad \sigma=0.013\text{–}0.059,
+\tag{4.1}
+\]</span> 其中 <span class="math inline">\(\sigma\)</span> 由 (2.1) 从 IPB98 的 <span class="math inline">\(\tau_E\)</span> 反解。<span class="math inline">\(\sigma=1\)</span> 不在 (4.1) 的区间内。</p>
+</blockquote>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">装置</th>
+<th style="text-align: right;"><span class="math inline">\(a\)</span> / m</th>
+<th style="text-align: right;"><span class="math inline">\(B\)</span> / T</th>
+<th style="text-align: right;"><span class="math inline">\(T\)</span> / keV</th>
+<th style="text-align: right;"><span class="math inline">\(\tau_E\)</span> / s</th>
+<th style="text-align: right;"><span class="math inline">\(\chi_{\rm eff}\)</span> / m²s⁻¹</th>
+<th style="text-align: right;"><span class="math inline">\(\rho_i\)</span> / mm</th>
+<th style="text-align: right;"><span class="math inline">\(\rho_*\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\chi_{gB}\)</span> / m²s⁻¹</th>
+<th style="text-align: right;"><span class="math inline">\(\sigma\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">ITER</td>
+<td style="text-align: right;">2.00</td>
+<td style="text-align: right;">5.3</td>
+<td style="text-align: right;">8.8</td>
+<td style="text-align: right;">2.47</td>
+<td style="text-align: right;">0.164</td>
+<td style="text-align: right;">4.03</td>
+<td style="text-align: right;">0.0020</td>
+<td style="text-align: right;">6.69</td>
+<td style="text-align: right;">0.025</td>
+</tr>
+<tr>
+<td style="text-align: left;">SPARC</td>
+<td style="text-align: right;">0.57</td>
+<td style="text-align: right;">12.2</td>
+<td style="text-align: right;">10.0</td>
+<td style="text-align: right;">0.47</td>
+<td style="text-align: right;">0.070</td>
+<td style="text-align: right;">1.87</td>
+<td style="text-align: right;">0.0033</td>
+<td style="text-align: right;">5.37</td>
+<td style="text-align: right;">0.013</td>
+</tr>
+<tr>
+<td style="text-align: left;">DEMO</td>
+<td style="text-align: right;">2.90</td>
+<td style="text-align: right;">6.0</td>
+<td style="text-align: right;">12.0</td>
+<td style="text-align: right;">2.50</td>
+<td style="text-align: right;">0.341</td>
+<td style="text-align: right;">4.16</td>
+<td style="text-align: right;">0.0014</td>
+<td style="text-align: right;">5.73</td>
+<td style="text-align: right;">0.059</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(\tau_E\)</span>、<span class="math inline">\(B\)</span>、<span class="math inline">\(T\)</span> 是外部设计参数（F）；<span class="math inline">\(\chi_{\rm eff}=a^2/(\pi^2\tau_E)\)</span> 由 (2.1) 反解；<span class="math inline">\(\chi_{gB}\)</span> 由 <span class="math inline">\(\rho_i\)</span>、<span class="math inline">\(c_s\)</span> 算。</p>
+<p><strong>读法.</strong> <span class="math inline">\(\chi_{\rm eff}\)</span> 在 <span class="math inline">\(0.07\)</span>–<span class="math inline">\(0.34\ \mathrm{m^2/s}\)</span>，与托卡马克实验的 <span class="math inline">\(\chi_i\sim0.1\)</span>–<span class="math inline">\(1\ \mathrm{m^2/s}\)</span> 同量级；<span class="math inline">\(\chi_{gB}\)</span> 给 <span class="math inline">\(5\)</span>–<span class="math inline">\(7\ \mathrm{m^2/s}\)</span>，高估 <span class="math inline">\(17\)</span>–<span class="math inline">\(77\)</span> 倍。真实输运是回旋玻姆乘一个 <span class="math inline">\(1\%\)</span>–<span class="math inline">\(6\%\)</span> 的饱和效率。<span class="math inline">\(\sigma\)</span> 随 <span class="math inline">\(\rho_*\)</span> 变小而变大（DEMO 的 <span class="math inline">\(\rho_*\)</span> 最小、<span class="math inline">\(\sigma\)</span> 最大），方向与 gyroBohm 修正一致；但三个点的单变量回归被 <span class="math inline">\(\beta,\nu_*\)</span> 混杂（§7.2），不能定指数。控制变量拟合给 <span class="math inline">\(\sigma\propto\rho_*^{0.17}\)</span>，范围 <span class="math inline">\([-0.2,0.2]\)</span>。</p>
+<blockquote>
+<p><strong>判定 4.2（<span class="math inline">\(\sigma\)</span> 的档位）.</strong> <span class="math inline">\(\sigma\)</span> 的闭式属于 Zb064 边界 5.2 的 Reynolds 应力输入：<span class="math inline">\(R_{ij}\)</span> 是具名条件（C），Zero 不导出它、也不给闭合模型；库内没有漂移波动力学。故 <span class="math inline">\(\sigma\)</span> 的闭式档位是 <strong>C/F</strong>（给定它 <span class="math inline">\(\chi\)</span> 成立，值由外部给），不是本库的待办。可用的唯象形式是临界梯度式 <span class="math inline">\(\sigma=\sigma_0+c\,(\nabla T/\nabla T_c-1)_+\)</span>（形式 C、参数 F），本篇不采用。</p>
+</blockquote>
+<hr />
+<h2 id="判定总表">§5 判定总表</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">命题</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;"><span class="math inline">\(\lambda_1N^2\to\pi^2\)</span>，<span class="math inline">\(\tau_E=a^2/(\pi^2\chi)\)</span></td>
+<td style="text-align: left;">定理（路径图谱隙＋连续极限）</td>
+<td style="text-align: left;">§2；Zb004、Zb010、Zb017、Zb087</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">圆柱几何 <span class="math inline">\(\tau_E=a^2/(j_{0,1}^2\chi)\)</span></td>
+<td style="text-align: left;">定理（基模）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">相似扫描 <span class="math inline">\(\tau_E\propto a^3\)</span>；几何 <span class="math inline">\(a^2\)</span> 只在固定 <span class="math inline">\(\chi\)</span> 时成立</td>
+<td style="text-align: left;">定理＋外部数据（JET 的 <span class="math inline">\(\rho_*^{-3}\)</span>）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;"><span class="math inline">\(\chi=\sigma\chi_{gB}\)</span>，<span class="math inline">\(\sigma=0.013\)</span>–<span class="math inline">\(0.059\)</span></td>
+<td style="text-align: left;">数值（从 IPB98 反解）</td>
+<td style="text-align: left;">§4；脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;"><span class="math inline">\(\sigma=1\)</span></td>
+<td style="text-align: left;">与表 4.1 不符（<span class="math inline">\(\sigma\le0.059\)</span>）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;"><span class="math inline">\(\sigma\)</span> 的闭式</td>
+<td style="text-align: left;">不在库内：C/F（背靠 Zb064 边界 5.2）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">7</td>
+<td style="text-align: left;"><span class="math inline">\(\sigma\)</span> 的 <span class="math inline">\(\rho_*\)</span> 指数</td>
+<td style="text-align: left;">有界：<span class="math inline">\(p=0.17\)</span>，<span class="math inline">\(p\in[-0.2,0.2]\)</span></td>
+<td style="text-align: left;">§7.2；JET/Petty</td>
+</tr>
+<tr>
+<td style="text-align: left;">8</td>
+<td style="text-align: left;"><span class="math inline">\(\sigma\)</span> 的绝对值</td>
+<td style="text-align: left;">量级：<span class="math inline">\(\beta\)</span> 依赖 <span class="math inline">\(\sim20\%\)</span>（<span class="math inline">\(q=0.05\)</span> 扫描值）；独立定标误差 <span class="math inline">\(\sim50\%\)</span></td>
+<td style="text-align: left;">§7.3–7.4；脚本</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话.</strong> <span class="math inline">\(\tau_E\)</span> 的第一性推导给出 <span class="math inline">\(a^2/(\pi^2\chi)\)</span>：几何因子是定理，<span class="math inline">\(\chi\)</span> 被归约为一个无量纲饱和度 <span class="math inline">\(\sigma\)</span>；<span class="math inline">\(\sigma\)</span> 的第一性是漂移波问题，不在本库。</p>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<ol type="1">
+<li><strong>磁面图是结构选择（I）</strong>：等间距、均匀边权、Neumann 端点。换几何（平板／圆柱／球）只改 <span class="math inline">\(\mathcal G\)</span>，不改 <span class="math inline">\(a^2\)</span> 标度。</li>
+<li><strong><span class="math inline">\(\mathcal G\)</span> 的两值差 <span class="math inline">\(1.71\)</span> 倍</strong>：平板 <span class="math inline">\(\pi^2\)</span>、圆柱 <span class="math inline">\(5.783\)</span>；本文数值用平板值，<span class="math inline">\(\chi_{\rm eff}\)</span> 因此偏小 <span class="math inline">\(1.71\)</span> 倍、<span class="math inline">\(\sigma\)</span> 偏小同样的倍数。</li>
+<li><strong><span class="math inline">\(\sigma\)</span> 的绝对值不是独立测量</strong>：它从 IPB98 的 <span class="math inline">\(\tau_E\)</span> 反解；但<strong>指数</strong> <span class="math inline">\(p\)</span> 由 JET 的独立 <span class="math inline">\(\rho_*\)</span> 扫描给（不经过 IPB98）。绝对值的独立定标需要单装置 <span class="math inline">\(\tau_E\)</span> 的绝对测量，本篇未做。</li>
+<li><strong>三个点不足</strong>：<span class="math inline">\(\sigma(\rho_*,\beta,\nu_*)\)</span> 的指数不能由三个设计点定。</li>
+<li><strong><span class="math inline">\(\chi_{gB}\)</span> 用 <span class="math inline">\(a\)</span> 作梯度长度</strong>：标准写法用 <span class="math inline">\(L_T\)</span>，<span class="math inline">\(\chi_{gB}\)</span> 会大 <span class="math inline">\(1\)</span>–<span class="math inline">\(2\)</span> 倍，<span class="math inline">\(\sigma\)</span> 相应变小。</li>
+<li><strong><span class="math inline">\(a^2\)</span> 不是可观测标度</strong>：它是固定 <span class="math inline">\(\chi\)</span> 的恒等式读数；相似扫描给 <span class="math inline">\(a^3\)</span>，IPB98 的 <span class="math inline">\(a^{1.97}\)</span> 是工程扫描。</li>
+</ol>
+<hr />
+<h2 id="开放与有界">§7 开放与有界</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(\sigma\)</span> 的闭式</strong>：属于 Zb064 边界 5.2 的 Reynolds 应力输入（C）；库内无漂移波（ITG/TEM/ETG）动力学。替代是唯象式 <span class="math inline">\(\sigma=\sigma_0+c(\nabla T/\nabla T_c-1)_+\)</span>（形式 C、参数 F），本篇不采用。</li>
+<li><strong><span class="math inline">\(\sigma\)</span> 的 <span class="math inline">\(\rho_*\)</span> 指数（有界）</strong>：JET 的控制变量拟合给 <span class="math inline">\(\tau_E\propto\rho_*^{-2.83}\beta^{-0.5}\nu_*^{-0.1}\)</span>，换算 <span class="math inline">\(\sigma\propto\rho_*^{0.17}\beta^{0.5}\nu_*^{0.1}\)</span>；Petty 的 <span class="math inline">\(\alpha_\rho=0.8\)</span>–<span class="math inline">\(1.2\)</span> 给 <span class="math inline">\(p\in[-0.2,0.2]\)</span>。故 <span class="math inline">\(p=0.17\)</span>、与 <span class="math inline">\(0\)</span> 相容，<span class="math inline">\(|p|\le0.2\)</span>。三个设计点的单变量回归给 <span class="math inline">\(p=-1.80\pm0.34\)</span>（统计），符号与 JET 相反——三点没有控制 <span class="math inline">\(\beta,\nu_*\)</span>，回归被混杂；这不是精度问题，是设计点之间的 <span class="math inline">\(\beta,\nu_*\)</span> 不同。</li>
+<li><strong><span class="math inline">\(q,r\)</span> 的指数</strong>：JET 的回归拟合给 <span class="math inline">\(\tau\propto\beta^{-0.5}\)</span>，但这是<strong>回归偏导</strong>（与其他参数相关）；JET/DIII-D 的专用 <span class="math inline">\(\beta\)</span> 扫描给 <span class="math inline">\(\beta^{-0.05}\)</span>／<span class="math inline">\(\beta^{+0.03}\)</span>。换算 <span class="math inline">\(\sigma\propto\beta^{q}\)</span>：<span class="math inline">\(q=0.05\)</span>（JET）或 <span class="math inline">\(-0.03\)</span>（DIII-D），在三个设计点的 <span class="math inline">\(\beta=0.016\)</span>–<span class="math inline">\(0.027\)</span> 上给 <span class="math inline">\(\sigma\)</span> 的最大偏离 <span class="math inline">\(17\%\)</span>–<span class="math inline">\(19\%\)</span>。若误用回归值 <span class="math inline">\(q=0.5\)</span>，同一 <span class="math inline">\(\beta\)</span> 范围会给出 <span class="math inline">\(6\)</span>–<span class="math inline">\(8\)</span> 倍（甚至 <span class="math inline">\(37\)</span>–<span class="math inline">\(62\)</span> 倍）的假散布——这是口径错误，不是物理。<span class="math inline">\(r=0.1\)</span> 仍未定（<span class="math inline">\(\nu_*\)</span> 翻倍给 <span class="math inline">\(1.07\)</span>–<span class="math inline">\(1.23\)</span>）。</li>
+<li><strong><span class="math inline">\(\sigma\)</span> 绝对值的独立定标（协议）</strong>：需要同一 shot 的 <span class="math inline">\((a,B,T,\tau_E)\)</span> 四量；JETR99014 的 reference 点只给 <span class="math inline">\((a,B,\tau_E)\)</span>，缺 <span class="math inline">\(T\)</span>，本篇未算。误差预算 <span class="math inline">\(\delta\sigma/\sigma=\delta\tau/\tau+3\delta a/a+1.5\delta T/T-2\delta B/B\)</span>；典型值 <span class="math inline">\((20\%,5\%,10\%,2\%)\)</span> 给 <span class="math inline">\(\sim50\%\)</span>；再加 <span class="math inline">\(q\)</span> 的 <span class="math inline">\(17\%\)</span>–<span class="math inline">\(19\%\)</span>，合成 <span class="math inline">\(\sim55\%\)</span>。</li>
+</ol>
+<hr />
+<h2 id="附复跑">附：复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zb174_tauE_geometry.py</span></code></pre></div>
+<p>输出 <code>ZeroGPU/results/zb174_tauE_geometry.json</code>。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb174,
+  title  = {能量约束时间的几何因子：磁面谱隙给 a² 与输运饱和},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb174},
+  url    = {https://sdoygb.github.io/Zero/Zb174/}
+}</pre></div><div class="nav"><a href="../Zb173/">← Zb173</a><a href="../Zb175/">Zb175 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

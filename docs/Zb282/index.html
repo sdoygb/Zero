@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb282 · 四正则无穷图族的单点生成：Clifford 符号、匹配多项式与满李代数</title>
+<meta name="description" content="四正则无穷图族的单点生成：Clifford 符号、匹配多项式与满李代数">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb282 · 四正则无穷图族的单点生成：Clifford 符号、匹配多项式与满李代数</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb224（谱夹逼）、Zb230（平均下界）、Zb238（双拷贝通道）、Zb281（全坐标梯度下界）</td></tr><tr><th>关联脚本</th><td><details><summary>2 项</summary><div>`ZeroGPU/src/zb282_four_regular_family.py`、`ZeroGPU/src/zb282_lie_generation_lemma.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>2 项</summary><div>`ZeroGPU/results/zb282_four_regular_family.json`、`ZeroGPU/results/zb282_lie_generation_lemma.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-15</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p><strong>判定</strong>：存在一族显式连通、简单、无权的非二部四正则图 <span class="math inline">\(\Gamma_k\)</span>（<span class="math inline">\(k=6r\)</span>，<span class="math inline">\(r\ge0\)</span>），顶点数 <span class="math display">\[
+N=32+12k=32+72r,
+\tag{0.1}
+\]</span> 使标准 QAOA 的两个全局生成元 <span class="math display">\[
+B=\sum_{v\in V}X_v,\qquad C=\sum_{uv\in E}Z_uZ_v
+\]</span> 所生成的实李代数 <span class="math inline">\(\mathfrak g=\operatorname{Lie}_{\mathbb R}(iB,iC)\)</span> 满足：</p>
+<ol type="1">
+<li><strong>单点提取（无条件）</strong>： <span class="math display">\[
+iX_0\in\mathfrak g,\qquad iX_v\in\mathfrak g\ (v\in V),\qquad iZ_uZ_v\in\mathfrak g\ (uv\in E).
+\tag{0.2}
+\]</span> 证明给出 <span class="math inline">\(iX_0\)</span> 的显式提取过程（符号向量、一次诱导块共轭、五次奇偶测试），并对任意 <span class="math inline">\(k\)</span> 证明可逐块拆出全部单点。</li>
+<li><strong>满李代数</strong>：由 (0.2) 的 <span class="math inline">\(iX_v\)</span> 与 <span class="math inline">\(iZ_uZ_v\)</span>，再用下文的 Pauli 标签闭包引理（本族含三角形），两个全局翻转扇区上的李代数分别为 <span class="math inline">\(\mathfrak{su}(2^{N-1})\)</span>，即 <span class="math display">\[
+\mathfrak g\cong\mathfrak{su}(2^{N-1})\oplus\mathfrak{su}(2^{N-1}).
+\tag{0.3}
+\]</span></li>
+<li><strong>双拷贝固定空间与深层贫瘠高原</strong>：在偶扇区（维数 <span class="math inline">\(a=2^{N-1}\)</span>），双拷贝平均通道 <span class="math inline">\(P,Q\)</span> 的公共像空间为 <span class="math display">\[
+\operatorname{im}R=\operatorname{span}\{I,\mathrm{Swap}\},\qquad R=\frac{I+\mathrm{Swap}}{a(a+1)}.
+\tag{0.4}
+\]</span> 因此对每个固定 <span class="math inline">\(k\)</span> 存在深度 <span class="math inline">\(p_N\)</span> 使双拷贝迹距离 <span class="math inline">\(\le2^{-N}\)</span>；由 Zb281 的谱宽界，此时全部 <span class="math inline">\(2p\)</span> 个坐标的每边能量偏导方差为 <span class="math inline">\(O(N^2 2^{-N})\)</span>。显式深度上界由 Zb283 定理 2.2 给出。</li>
+</ol>
+<p><strong>构造</strong>：图由头块 H（20 点）、<span class="math inline">\(k\)</span> 个中块 G（12 点）与末块 C（12 点）串联而成；块间按接口边替换连接。核心证明分四步：二元邻接矩阵上的 Clifford 符号引理 <span class="math inline">\(\to\)</span> 从符号向量 <span class="math inline">\(S\)</span> 与五次奇偶测试提取 <span class="math inline">\(X_0\)</span> <span class="math inline">\(\to\)</span> 匹配多项式传递矩阵证明 <span class="math inline">\(F_k\)</span> 在 <span class="math inline">\(k=6r\)</span> 时平方自由且核维数 4 <span class="math inline">\(\to\)</span> 用邻点奇偶细分从头部逐块拆出所有单点，再取割边得全部 <span class="math inline">\(Z_uZ_v\)</span>。</p>
+<hr />
+<h2 id="图族与图论性质">§1 图族与图论性质</h2>
+<h3 id="三个块">1.1 三个块</h3>
+<p>顶点按块顺序连续编号；每块内部从 <span class="math inline">\(0\)</span> 起局部编号。以下每条是无向边。</p>
+<p><strong>头块 H（20 点）</strong></p>
+<pre class="text"><code>0-3 0-10 0-17 0-19 1-4 1-5 1-10 1-17
+2-3 2-10 2-11 2-16 3-7 3-8 4-7 4-13
+4-17 5-10 5-12 5-19 6-9 6-11 6-13 6-14
+7-8 7-16 8-18 8-19 9-11 9-13 9-18 11-14
+12-16 12-18 12-19 13-15 14-15 14-16 15-17 15-18</code></pre>
+<p><strong>中块 G（12 点）</strong></p>
+<pre class="text"><code>0-2 0-5 0-7 0-10 1-2 1-4 1-6 1-9
+2-3 2-8 3-5 3-8 3-10 4-7 4-8 4-11
+5-6 5-11 6-7 6-8 7-9 9-10 9-11 10-11</code></pre>
+<p><strong>末块 C（12 点）</strong></p>
+<pre class="text"><code>0-1 0-2 0-6 0-9 1-3 1-4 1-11 2-3
+2-5 2-6 3-8 3-11 4-5 4-9 4-10 5-8
+5-11 6-7 6-11 7-8 7-9 7-10 8-10 9-10</code></pre>
+<h3 id="接口拼接">1.2 接口拼接</h3>
+<ul>
+<li>头块右接口为 <span class="math inline">\((8,18)\)</span>；</li>
+<li>中块左、右接口分别为 <span class="math inline">\((2,8)\)</span> 与 <span class="math inline">\((1,6)\)</span>；</li>
+<li>末块左接口为 <span class="math inline">\((1,11)\)</span>。</li>
+</ul>
+<p>连接相邻两块时：删掉前块右接口边 <span class="math inline">\((a,b)\)</span> 和后块左接口边 <span class="math inline">\((c,d)\)</span>，加入跨块边 <span class="math inline">\((a,c)\)</span> 与 <span class="math inline">\((b,d)\)</span>。<span class="math inline">\(k=0\)</span> 时直接连接头块与末块。</p>
+<p>各块删去接口边后仍连通；每个接口点失一边得一边，故全图每个顶点度仍为 <span class="math inline">\(4\)</span>。头块含三角形 <span class="math inline">\(\{1,4,17\}\)</span>，故全图非二部；块链连接使全图连通。于是 <span class="math inline">\(\Gamma_k\)</span> 是连通、简单、非二部、非环的四正则图，顶点数 <span class="math inline">\(N=20+12k+12=32+12k\)</span>。</p>
+<h3 id="图的局部标记">1.3 图的局部标记</h3>
+<p>头块三角形数为前九点依次 <span class="math display">\[
+1,2,2,1,1,1,1,2,2,
+\]</span> 点 <span class="math inline">\(9\)</span> 到 <span class="math inline">\(N-2\)</span> 均为 <span class="math inline">\(3\)</span>，末点为 <span class="math inline">\(2\)</span>。点 <span class="math inline">\(0\)</span> 是唯一满足“自身三角形数为 <span class="math inline">\(1\)</span>、邻点三角形数排序为 <span class="math inline">\((1,1,2,3)\)</span>”的顶点，故任何图自同构固定点 <span class="math inline">\(0\)</span>。这一标记用于第 3 节的五次测试定位。</p>
+<hr />
+<h2 id="奇次-clifford-共轭的符号引理">§2 奇次 Clifford 共轭的符号引理</h2>
+<h3 id="二元标签的线性表示">2.1 二元标签的线性表示</h3>
+<p>把 Pauli 算子标签写成 <span class="math inline">\((x,z)\in\mathbb F_2^N\times\mathbb F_2^N\)</span>，略去相位；<span class="math inline">\(X_v\)</span> 标签为 <span class="math inline">\((e_v,0)\)</span>，<span class="math inline">\(Z_uZ_v\)</span> 标签为 <span class="math inline">\((0,e_u+e_v)\)</span>。记 <span class="math inline">\(A\)</span> 为图在 <span class="math inline">\(\mathbb F_2\)</span> 上的邻接矩阵（对称、零对角）。对 <span class="math inline">\(D\)</span> 正则图（<span class="math inline">\(D=4\)</span>），</p>
+<p><span class="math display">\[
+W=e^{-i\pi B/4}e^{-i\pi C/4}.
+\tag{2.1}
+\]</span> 记 <span class="math display">\[
+M=\begin{pmatrix}I+A&amp;I\\ A&amp;I\end{pmatrix}.
+\tag{2.2}
+\]</span> 在 <span class="math inline">\(\mathbb F_2\)</span> 上直接相乘得 <span class="math inline">\(M^{-1}=\begin{pmatrix}I&amp;I\\A&amp;I+A\end{pmatrix}\)</span>，故 <span class="math display">\[
+M+M^{-1}=\begin{pmatrix}A&amp;0\\0&amp;A\end{pmatrix}
+\quad(\text{在 }\mathbb F_2\text{ 上}) .
+\tag{2.3}
+\]</span></p>
+<h3 id="半单性与核">2.2 半单性与核</h3>
+<p>若 <span class="math inline">\(A\)</span> 在 <span class="math inline">\(\overline{\mathbb F}_2\)</span> 上可对角化，则 <span class="math inline">\(M\)</span> 在非零谱部分的作用逐本征值 <span class="math inline">\(\lambda\)</span> 化为二阶矩阵 <span class="math display">\[
+\begin{pmatrix}1+\lambda&amp;1\\ \lambda&amp;1\end{pmatrix},
+\tag{2.4}
+\]</span> 其特征多项式为 <span class="math inline">\(y^2+\lambda y+1\)</span>；两根 <span class="math inline">\(y,y^{-1}\)</span> 非零、不同且不为 <span class="math inline">\(1\)</span>。有限域非零元阶为奇数，取各阶最小公倍数作为 <span class="math inline">\(t\)</span>，则 <span class="math inline">\(M^t\)</span> 在 <span class="math inline">\(\operatorname{im}A\oplus\operatorname{im}A\)</span> 上为恒等。有限域上无隐藏负号：若乘积产生符号线性泛函 <span class="math inline">\(\ell\)</span>，由 <span class="math inline">\(W^t\)</span> 与 <span class="math inline">\(W\)</span> 对易得 <span class="math inline">\(\ell M=\ell\)</span>；在 <span class="math inline">\(\operatorname{im}A\oplus\operatorname{im}A\)</span> 上 <span class="math inline">\(M-I\)</span> 可逆（因为两根不为 <span class="math inline">\(1\)</span>），故 <span class="math inline">\(\ell=0\)</span>。</p>
+<p>于是存在奇数 <span class="math inline">\(t\)</span> 使对每个顶点 <span class="math display">\[
+W^t X_v W^{-t}=(-1)^{s_v}X_v.
+\tag{2.5}
+\]</span> 符号向量 <span class="math inline">\(s\)</span> 由核 <span class="math inline">\(K=\ker A\)</span> 上的线性方程确定。对 <span class="math inline">\(A\)</span> 的核向量 <span class="math inline">\(x\)</span>，<span class="math inline">\(q(x)\)</span> 限制在 <span class="math inline">\(K\)</span> 上为线性函数： <span class="math display">\[
+q(x)=\sum_v(d_v/2)x_v+\sum_{uv\in E}x_ux_v\pmod2,
+\tag{2.6}
+\]</span> <span class="math inline">\(K^\perp=\operatorname{im}A\)</span>，且 <span class="math inline">\(K\cap K^\perp=0\)</span>，故存在唯一 <span class="math inline">\(s\in K\)</span> 满足 <span class="math display">\[
+s\cdot x=q(x)\qquad(x\in K).
+\tag{2.7}
+\]</span> 于是 <span class="math inline">\(X_{\operatorname{supp}(s)}=(B-W^tBW^{-t})/2\)</span>。<span class="math inline">\(D=4\)</span> 时 <span class="math inline">\(d_v/2=2\equiv0\)</span>，故 <span class="math inline">\(q\)</span> 只剩二次项；但对一般偶度诱导子图必须保留一次项。</p>
+<h3 id="第-45-节的核与半单性">2.3 第 4–5 节的核与半单性</h3>
+<p>第 4 节证明：对 <span class="math inline">\(\Gamma_k\)</span>（<span class="math inline">\(k=6r\)</span>）邻接矩阵在 <span class="math inline">\(\mathbb F_2\)</span> 上零空间维数为 <span class="math inline">\(4\)</span>，且由四个显式向量张成；第 4 节还证明非零谱半单。核向量 <span class="math inline">\(v_2\)</span> 即 <span class="math inline">\(S\)</span> 的示性向量，其中 <span class="math display">\[
+S=\operatorname{supp}(s)=\{0,1,3,4,7,11,12,13,15,17\}.
+\tag{2.8}
+\]</span> 直接带符号 Clifford 检查在 <span class="math inline">\(N=32,104,176\)</span> 上验证了 <span class="math inline">\(W^t\)</span> 对所有 <span class="math inline">\(X_v\)</span> 的翻号集恰为 <span class="math inline">\(S\)</span>；有限证书与一般证明见 §4–§5。</p>
+<hr />
+<h2 id="从-x_s-到-x_0">§3 从 <span class="math inline">\(X_S\)</span> 到 <span class="math inline">\(X_0\)</span></h2>
+<h3 id="第一次共轭与诱导块">3.1 第一次共轭与诱导块</h3>
+<p>由 (2.5) 得 <span class="math inline">\(X_S\)</span>。用 <span class="math inline">\(e^{-i\pi X_S/2}\)</span> 共轭 <span class="math inline">\(C\)</span> 并取半差，得 <span class="math display">\[
+C_{\rm in}=C[S]+C[V\setminus S].
+\tag{3.1}
+\]</span> 在 <span class="math inline">\(X_S\)</span> 上应用 <span class="math inline">\(e^{-i\pi X_S/4}e^{-i\pi C_{\rm in}/4}\)</span> 的伴随作用；补集项完全抵消，于是可在诱导图 <span class="math inline">\(G[S]\)</span> 上再次应用符号引理。</p>
+<p><span class="math inline">\(S\)</span> 中 <span class="math inline">\(11,12\)</span> 孤立。其余八点的诱导边为 <span class="math display">\[
+0-3,\ 0-17,\ 1-4,\ 1-17,\ 3-7,\ 4-7,\ 4-13,\ 4-17,\ 13-15,\ 15-17.
+\tag{3.2}
+\]</span> 直接带符号共轭 <span class="math inline">\(63\)</span> 次，恰在 <span class="math inline">\(U=S\setminus\{11,12\}\)</span> 上翻号。记 <span class="math inline">\(I=\{11,12\}\)</span>，得 <span class="math inline">\(X_U\)</span> 与 <span class="math inline">\(X_I\)</span>。</p>
+<h3 id="奇偶测试">3.2 奇偶测试</h3>
+<p>对不交且已得的 <span class="math inline">\(P,Q\)</span>，令 <span class="math display">\[
+O(P,Q):=\{v\in P:\ |N(v)\cap Q|\text{ 为奇数}\}.
+\tag{3.3}
+\]</span> 先用 <span class="math inline">\(X_P\)</span> 的半转共轭 <span class="math inline">\(C\)</span> 取半差得跨越 <span class="math inline">\(P\)</span> 的割边和，再用 <span class="math inline">\(X_Q\)</span> 对割边和取半差得 <span class="math inline">\(C_{PQ}\)</span>；以 <span class="math inline">\(e^{-i\pi C_{PQ}/2}\)</span> 共轭 <span class="math inline">\(X_P\)</span> 再与原项取半差，即得 <span class="math inline">\(X_{O(P,Q)}\)</span>。这说明分块细分可反复执行；旧块之和仍可由奇偶测试得到。</p>
+<h3 id="五次测试">3.3 五次测试</h3>
+<p>令 <span class="math inline">\(R_0=V\setminus S\)</span>。代入头块边表，逐行得</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">步骤</th>
+<th style="text-align: left;">测试</th>
+<th style="text-align: left;">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><span class="math inline">\(D_0=O(R_0,I)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{2,5,6,9,14,16,18,19\}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><span class="math inline">\(F=O(U,D_0)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{0,1,3,7\}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><span class="math inline">\(J_0=O(D_0,R_0\setminus D_0)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{2,5,18,19\}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><span class="math inline">\(P=O(F,U\setminus F)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{0,7\}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;"><span class="math inline">\(O(P,J_0)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{0\}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>第五行中 <span class="math inline">\(0\)</span> 与 <span class="math inline">\(19\)</span> 相邻，而 <span class="math inline">\(7\)</span> 在 <span class="math inline">\(J_0\)</span> 内无邻点。删去原边 <span class="math inline">\(8\)</span>–<span class="math inline">\(18\)</span> 后，<span class="math inline">\(18\)</span> 新接入的点仍在 <span class="math inline">\(R_0\setminus D_0\)</span>，不改变第三行。故 <span class="math inline">\(iX_0\in\mathfrak g\)</span> 由有限 Pauli 算术直接给出。</p>
+<hr />
+<h2 id="二元邻接矩阵核半单性与匹配多项式">§4 二元邻接矩阵：核、半单性与匹配多项式</h2>
+<h3 id="匹配多项式与传递矩阵">4.1 匹配多项式与传递矩阵</h3>
+<p>对图 <span class="math inline">\(D\)</span> 记 <span class="math inline">\(f(D)\)</span> 为匹配数多项式（按边数计）。在特征 <span class="math inline">\(2\)</span> 下，行列式展开中长度至少 <span class="math inline">\(3\)</span> 的置换环与反向环抵消，故 <span class="math display">\[
+\det(xI-A)=x^N F_k(x^{-2}),\qquad F_k:=f(\Gamma_k)\in\mathbb F_2[z].
+\tag{4.1}
+\]</span> 用 <span class="math inline">\([b]=\sum_i b_i z^i\)</span> 表示非负整数 <span class="math inline">\(b\)</span> 的二进制位多项式编码。对 H、G、C 与接口删点递推直接算出传递矩阵 <span class="math display">\[
+T=\begin{pmatrix}[79]&amp;[34]\\ {[33]}&amp;[118]\end{pmatrix},
+\qquad
+F_k=\begin{pmatrix}[119]&amp;[50]\end{pmatrix}T^k
+\begin{pmatrix}[361]\\ [59]\end{pmatrix}.
+\tag{4.2}
+\]</span> 由 Cayley–Hamilton， <span class="math display">\[
+F_0=[25417],\quad F_1=[1853857],\quad
+F_{k+2}=uF_{k+1}+vF_k,\quad
+u=[57],\ v=[6928].
+\tag{4.3}
+\]</span> <span class="math inline">\(\deg F_0=14\)</span>，<span class="math inline">\(\deg F_1=20\)</span>，<span class="math inline">\(\deg u=5\)</span>，<span class="math inline">\(\deg v=12\)</span>，故 <span class="math display">\[
+\deg F_k=14+6k=\frac{N-4}{2}.
+\tag{4.4}
+\]</span></p>
+<h3 id="无重因子k6r">4.2 无重因子（<span class="math inline">\(k=6r\)</span>）</h3>
+<p>记 <span class="math inline">\(F_2=[121543945]\)</span>。直接计算给出 <span class="math inline">\(\gcd(u,v)=\gcd(v,F_1)=1\)</span>。若不可约 <span class="math inline">\(h\mid v\)</span>，则对 <span class="math inline">\(k\ge1\)</span> <span class="math display">\[
+F_k\equiv u^{k-1}F_1\pmod h,
+\tag{4.5}
+\]</span> 故 <span class="math inline">\(h\nmid F_k\)</span>；<span class="math inline">\(F_0\)</span> 直接检验无重因子。</p>
+<p>若不可约 <span class="math inline">\(h\nmid v\)</span>，偶子列 <span class="math inline">\(E_j=F_{2j}\)</span> 满足 <span class="math display">\[
+E_{j+2}=u^2E_{j+1}+v^2E_j,\qquad
+E_j=a_j^2F_0+b_j^2F_2,
+\tag{4.6}
+\]</span> 其中系数对 <span class="math inline">\((a_j,b_j)\)</span> 由初值 <span class="math inline">\((1,0),(0,1)\)</span> 按原二阶递推更新；相邻两行行列式为 <span class="math inline">\(v^j\)</span>，故 <span class="math inline">\((a_j,b_j)\)</span> 不同时被 <span class="math inline">\(h\)</span> 整除。若 <span class="math inline">\(h^2\mid E_j\)</span>，则 <span class="math inline">\(E_j,E&#39;_j\)</span> 都被 <span class="math inline">\(h\)</span> 整除；模 <span class="math inline">\(h\)</span> 的线性方程组（平方系数导数为零）有非零解，必有 <span class="math display">\[
+h\mid J:=F_0F&#39;_2+F&#39;_0F_2
+=[69811307520]=[2]^{10}[3]^2[47]^2[193]^2.
+\tag{4.7}
+\]</span> 四个因子均不可约。逐一在模 <span class="math inline">\(h^2\)</span> 下从 <span class="math inline">\((F_0,F_1)\)</span> 迭代至状态返回，并检查整个周期（脚本精确完成）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">因子 <span class="math inline">\(h\)</span></th>
+<th style="text-align: right;">验证周期</th>
+<th style="text-align: left;">周期内 <span class="math inline">\(F_k\equiv0\pmod{h^2}\)</span> 的下标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">无</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">无</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(47\)</span></td>
+<td style="text-align: right;">2046</td>
+<td style="text-align: left;"><span class="math inline">\(26+66j,\ 0\le j\le30\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(193\)</span></td>
+<td style="text-align: right;">10922</td>
+<td style="text-align: left;">无</td>
+</tr>
+</tbody>
+</table>
+<p>唯一的坏下标全部模 <span class="math inline">\(6\)</span> 余 <span class="math inline">\(2\)</span>，故每个 <span class="math inline">\(k=6r\)</span> 均排除所有重因子。特别地 <span class="math inline">\(F_k\)</span> 平方自由，零本征值代数重数为 <span class="math inline">\(4\)</span>，每个非零本征值代数重数为 <span class="math inline">\(2\)</span>。</p>
+<h3 id="核基与半单性">4.3 核基与半单性</h3>
+<p>用以下四个支撑向量（第三行的“其余块”指所有非头块顶点）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">向量</th>
+<th style="text-align: left;">支撑</th>
+<th style="text-align: center;"><span class="math inline">\(q\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(v_1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1,4,5,9,11,12,13,14,16\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(v_2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(S\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(v_3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0,1,2,4,5,6,7,8,9,12,14,15,18\)</span> 与其余块</td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(v_4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0,5,7,9,10,11,13,14,15,19\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>在头块直接检查四向量独立、邻点和均为偶数，且 <span class="math inline">\(q(v_i)=v_2\cdot v_i\)</span>。接口点 <span class="math inline">\(8\)</span> 与 <span class="math inline">\(18\)</span> 取值相同，延伸到后面各块时全填入该值，故邻点和条件保持；<span class="math inline">\(D=4\)</span> 时 <span class="math inline">\(q\)</span> 只计支撑内边数奇偶。填零时支撑内边数不变，填一时每增加 <span class="math inline">\(12\)</span> 点相对原闭合头块净增 <span class="math inline">\(24\)</span> 条支撑内边，奇偶不变。因此这四个向量构成完整核基，零本征值半单，且 (2.7) 的解为 <span class="math inline">\(v_2\)</span>。</p>
+<p>对非零本征值的半单性：<span class="math inline">\(A\)</span> 对称零对角且 <span class="math inline">\(A\mathbf1=0\)</span>，对每个 <span class="math inline">\(j\ge1\)</span>，<span class="math inline">\(A^j\)</span> 都是交替矩阵。在代数闭包中 <span class="math inline">\(y^TA^j y=0\)</span>；也可在非零广义本征空间上用非退化交替形式 <span class="math inline">\(\langle y,z\rangle_A=y^TAz\)</span>。若存在长度二的 Jordan 链 <span class="math inline">\(y,(A-\lambda I)y\)</span>，二者对该形式配对为零，但它们张成整个二维空间，与非退化性矛盾。故所有非零本征值半单。§2 的对角化前提成立。</p>
+<hr />
+<h2 id="从单点到全部单点与全部边">§5 从单点到全部单点与全部边</h2>
+<h3 id="逐块细分与归纳">5.1 逐块细分与归纳</h3>
+<p>从 <span class="math inline">\(U,I,R_0\)</span> 三块开始，每轮按各点到其余旧块的邻点数奇偶向量细分原块；旧块之和仍可用。有限核验（脚本 <code>check_local</code>）对 <span class="math inline">\(k=0,\dots,6\)</span> 给出：</p>
+<ol type="1">
+<li>头块 20 点在四轮后全部成为单点块；</li>
+<li>对剩余中块数 <span class="math inline">\(0\)</span> 到 <span class="math inline">\(6\)</span>，四轮均能拆开紧接的 <span class="math inline">\(12\)</span> 点块（包括无中块时的末块）；</li>
+<li>两个测试开始时远处顶点同属一个未区分块；用已得颜色及到各类的邻点数奇偶作新颜色时，四正则性使本类奇偶由其他类确定。故颜色由带初始标记的半径四邻域决定，前四轮所有可能被区别的顶点及其标记传播与六中块情形相同，远处同色类始终非空且不止一点。差异每轮只从已标记区域向外扩一条边，故有限核验覆盖任意长度。</li>
+</ol>
+<p>因此任意 <span class="math inline">\(k=6r\)</span> 均可逐块拆出全部单点。</p>
+<h3 id="全部边与满代数">5.2 全部边与满代数</h3>
+<p>所有单点可得后，对任意相邻两个单点 <span class="math inline">\(u,v\)</span>，用 <span class="math inline">\(X_u\)</span> 半转共轭 <span class="math inline">\(C\)</span> 并取半差可得 <span class="math inline">\(Z_uZ_v\)</span>（或取割边交集）。故 (0.2) 成立。</p>
+<p id="lem-5-2-1"><strong>引理 5.2.1（单点＋边生成满代数）.</strong> 设 <span class="math inline">\(G\)</span> 连通且含一个三角形。由全部 <span class="math inline">\(iX_v\)</span> 与全部 <span class="math inline">\(iZ_uZ_v\)</span> 生成的实 Lie 代数包含所有与全局翻转 <span class="math inline">\(X^{\otimes N}\)</span> 对易的 Pauli 串（除 <span class="math inline">\(I\)</span> 与 <span class="math inline">\(X^{\otimes N}\)</span> 自身）。因此在两个全局翻转扇区上 <span class="math display">\[
+\mathfrak g=\mathfrak{su}(2^{N-1})\oplus\mathfrak{su}(2^{N-1}).
+\tag{5.1}
+\]</span></p>
+<p><strong>证明.</strong> 把 Pauli 串记为二元标签 <span class="math inline">\((x,z)\)</span>（<span class="math inline">\(z\)</span> 的汉明重量偶即与全局翻转对易）。两个 Pauli 串的括号非零当且仅当辛积 <span class="math inline">\(x\cdot z&#39;+z\cdot x&#39;=1\)</span>，此时得到标签和 <span class="math inline">\((x+x&#39;,z+z&#39;)\)</span>。先在三角形上直接做 <span class="math inline">\(\mathbb F_2\)</span> 标签闭包：从 <span class="math inline">\(X_v\)</span>（三个 <span class="math inline">\(z=0\)</span> 标签）与三条边 <span class="math inline">\(Z_uZ_v\)</span> 出发，括号闭包恰为全部 <span class="math inline">\(2\cdot(2^{2-1})^2-2=30\)</span> 个非平凡偶 <span class="math inline">\(z\)</span> 标签；脚本逐项验证。再把该闭包按连通图逐点扩充：设已得 <span class="math inline">\(S\)</span> 上全部偶 <span class="math inline">\(z\)</span> 标签（除 <span class="math inline">\(I,X_S\)</span>），加入与 <span class="math inline">\(v\in S\)</span> 相邻的新点 <span class="math inline">\(w\)</span>，手头有 <span class="math inline">\(X_w\)</span> 与 <span class="math inline">\(Z_vZ_w\)</span>。对旧奇 <span class="math inline">\(z\)</span> 标签 <span class="math inline">\(P\)</span>，若 <span class="math inline">\(P\)</span> 在 <span class="math inline">\(v\)</span> 的 <span class="math inline">\(x\)</span>-位为 1，则 <span class="math inline">\([PZ_v,Z_vZ_w]\)</span> 给出 <span class="math inline">\(PZ_w\)</span>；若不为 1 且 <span class="math inline">\(P\ne Z_v\)</span>，取旧奇 <span class="math inline">\(z\)</span> 标签 <span class="math inline">\(P_0\)</span> 使 <span class="math inline">\(x_v(P_0)=1\)</span>、辛积 <span class="math inline">\(\langle P,P_0\rangle=1\)</span>，由 <span class="math inline">\([P_0+P,P_0Z_w]\)</span> 给出 <span class="math inline">\(PZ_w\)</span>（<span class="math inline">\(P=Z_v\)</span> 即边 <span class="math inline">\(Z_vZ_w\)</span> 本身）。偶 <span class="math inline">\(z\)</span> 情形由两个已得 <span class="math inline">\(P_1Z_w,P_2Z_w\)</span> 的括号补出旧偶标签及 <span class="math inline">\(X_S\)</span>；边界标签 <span class="math inline">\(I\)</span> 与 <span class="math inline">\(X_SX_w\)</span> 是中心元，不在生成元张成中。扩充一步保持“全部非平凡偶 <span class="math inline">\(z\)</span> 标签”，归纳即得。由于上述 Pauli 串在每个翻转扇区上的限制张成全部无迹算子（维数 <span class="math inline">\(a^2-1\)</span>，<span class="math inline">\(a=2^{N-1}\)</span>），(5.1) 成立。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="双拷贝固定空间与深层贫瘠高原">§6 双拷贝固定空间与深层贫瘠高原</h2>
+<p>在偶扇区 <span class="math inline">\(H_+=\{|\psi\rangle:X^{\otimes N}|\psi\rangle=|\psi\rangle\}\)</span>，维数 <span class="math inline">\(a=2^{N-1}\)</span>，两份副本上 <span class="math inline">\(B_+,C_+\)</span> 在 (5.1) 下生成 <span class="math inline">\(\mathfrak{su}(a)\)</span>。双拷贝平均通道的投影 <span class="math inline">\(P,Q\)</span> 的公共图像由与整个 <span class="math inline">\(\mathfrak{su}(a)\)</span> 对易的算子张成，即 <span class="math display">\[
+\operatorname{im}R=\operatorname{span}\{I,\mathrm{Swap}\},\qquad
+R=\frac{I+\mathrm{Swap}}{a(a+1)}.
+\tag{6.1}
+\]</span> 于是对任意固定 <span class="math inline">\(k\)</span>，迭代 <span class="math inline">\(QP\)</span> 收敛到 <span class="math inline">\(R\)</span> 的像空间；取足够大的 <span class="math inline">\(p_N\)</span> 使迹距离 <span class="math inline">\(\le2^{-N}\)</span>。由 Zb281 的谱宽界（坐标 <span class="math inline">\(t\)</span> 的频率绝对值至多 <span class="math inline">\(2m\)</span>，<span class="math inline">\(m=2N\)</span>），每边能量 <span class="math inline">\(f=\langle C\rangle/m\)</span> 的坐标偏导方差满足 <span class="math display">\[
+\mathbb E|\partial_t f|^2
+\le4m^2\,\mathbb E f^2
+\le4m^2\left(\frac{1}{m(a+1)}+2^{-N}\right)
+=O(N^2 2^{-N}).
+\tag{6.2}
+\]</span> 故在显式无穷图族上存在足够深的序列使全部坐标梯度方差指数小。显式混合深度上界见 Zb283 定理 2.2；该深度依赖图族，不能当作实际临界深度。</p>
+<hr />
+<h2 id="数值与精确证书">§7 数值与精确证书</h2>
+<p>脚本 <code>zb282_four_regular_family.py</code> 全部通过；数据 <code>zb282_four_regular_family.json</code>。</p>
+<ul>
+<li><strong>匹配多项式证书</strong>：传递矩阵、<span class="math inline">\(F_0,F_1,F_2\)</span>、<span class="math inline">\(\gcd\)</span>、不可约因子 <span class="math inline">\(2,3,47,193\)</span> 与模 <span class="math inline">\(h^2\)</span> 周期检查全部通过；<span class="math inline">\(47\)</span> 的坏下标恰为 <span class="math inline">\(26+66j\)</span>，均模 <span class="math inline">\(6\)</span> 余 <span class="math inline">\(2\)</span>。</li>
+<li><strong>核与局部</strong>：四核向量独立、邻点和为偶数、<span class="math inline">\(q(v_i)=v_2\cdot v_i\)</span>；头块与后续块的有限细分窗口通过。</li>
+<li><strong>带符号 Clifford 检查</strong>：<span class="math inline">\(N=32\)</span> 时取 <span class="math inline">\(t=17891055\)</span>，直接检查所有 <span class="math inline">\(X_i\)</span> 的翻号集为 <span class="math inline">\(S\)</span>；诱导块 <span class="math inline">\(S\)</span> 的第 <span class="math inline">\(63\)</span> 次共轭翻号集为 <span class="math inline">\(U\)</span>。另对 <span class="math inline">\(N=104,176\)</span> 取对应奇数幂验证同样 <span class="math inline">\(S\)</span>。</li>
+<li><strong>全图细分</strong>：<span class="math inline">\(N=32,104,176,248,320\)</span> 分别用 <span class="math inline">\(7,18,30,42,54\)</span> 轮得到所有单点块。</li>
+</ul>
+<hr />
+<h2 id="判定与指针">§8 判定与指针</h2>
+<ol type="1">
+<li><strong>判定</strong>：<span class="math inline">\(\Gamma_k\)</span>（<span class="math inline">\(k=6r\)</span>）是连通、简单、非二部、非环的四正则图，<span class="math inline">\(N=32+12k\)</span>；<span class="math inline">\(iX_0\in\mathfrak g\)</span> 有显式提取链，<span class="math inline">\(iX_v\)</span> 与 <span class="math inline">\(iZ_uZ_v\)</span> 全部在 <span class="math inline">\(\mathfrak g\)</span> 中。指针：§1–§3、§5；脚本 <code>zb282_four_regular_family.py</code>。</li>
+<li><strong>判定</strong>：<span class="math inline">\(\mathfrak g=\mathfrak{su}(2^{N-1})\oplus\mathfrak{su}(2^{N-1})\)</span>，双拷贝公共像空间为 <span class="math inline">\(\operatorname{span}\{I,\mathrm{Swap}\}\)</span>。指针：§5.2 引理 5.2.1、§6.1。</li>
+<li><strong>判定</strong>：对该图族存在 <span class="math inline">\(p_N\)</span> 使全部坐标梯度方差 <span class="math inline">\(O(N^2 2^{-N})\)</span>；显式上界见 Zb283 定理 2.2。指针：§6。</li>
+</ol>
+<hr />
+<h2 id="边界">§9 边界</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">图族 <span class="math inline">\(\Gamma_k\)</span> 的构造与图论性质</td>
+<td style="text-align: left;">导出（块表＋接口规则）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">单点 <span class="math inline">\(iX_0\)</span> 与全部单点/单边提取</td>
+<td style="text-align: left;">导出（符号引理＋奇偶测试）＋精确证书</td>
+<td style="text-align: left;">§2–§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">满李代数 <span class="math inline">\(\mathfrak{su}(2^{N-1})^{\oplus2}\)</span></td>
+<td style="text-align: left;">导出（引理 5.2.1：单点＋边标签闭包）＋脚本</td>
+<td style="text-align: left;">§5.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">双拷贝固定空间与深层梯度方差</td>
+<td style="text-align: left;">导出（引理 5.2.1）；存在性不依赖显式深度</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">多项式混合深度、实际临界深度</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb283 定理 2.2：目前只有单指数深度上界）</td>
+<td style="text-align: left;">Zb283</td>
+</tr>
+<tr>
+<td style="text-align: left;">其它四正则图族的单点生成</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb282 §1：仅证本块链族）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">高次多项式矩阵的显式因子分解通法</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb282 §4：仅对本块链给出证书）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">本篇证明的 Lean 形式化</td>
+<td style="text-align: left;">待形式化</td>
+<td style="text-align: left;">§2–§5</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="自检与量纲">§10 自检与量纲</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">(2.5)</td>
+<td style="text-align: left;">符号引理 <span class="math inline">\(W^tX_vW^{-t}=(-1)^{s_v}X_v\)</span></td>
+<td style="text-align: left;">导出＋直接证书</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">(3.3)</td>
+<td style="text-align: left;">奇偶测试提取单点</td>
+<td style="text-align: left;">导出＋证书</td>
+<td style="text-align: left;">§3.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">(4.4)</td>
+<td style="text-align: left;"><span class="math inline">\(\deg F_k=14+6k\)</span></td>
+<td style="text-align: left;">导出＋证书</td>
+<td style="text-align: left;">§4.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">(4.7)</td>
+<td style="text-align: left;">无重因子障碍 <span class="math inline">\(J\)</span></td>
+<td style="text-align: left;">导出＋周期证书</td>
+<td style="text-align: left;">§4.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">(6.1)</td>
+<td style="text-align: left;">公共像空间 <span class="math inline">\(\operatorname{span}\{I,\mathrm{Swap}\}\)</span></td>
+<td style="text-align: left;">导出（引理 5.2.1）</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">(6.2)</td>
+<td style="text-align: left;">坐标梯度方差 <span class="math inline">\(O(N^2 2^{-N})\)</span></td>
+<td style="text-align: left;">导出＋Zb281 定理 1.1</td>
+<td style="text-align: left;">§6</td>
+</tr>
+</tbody>
+</table>
+<p>所有 <span class="math inline">\(N,k,r,t,s,q\)</span> 与多项式编码均为无量纲整数；<span class="math inline">\(B,C\)</span> 的 Pauli 项与图度数均为无量纲计数；不含任何有量纲常数。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb282,
+  title  = {四正则无穷图族的单点生成：Clifford 符号、匹配多项式与满李代数},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb282},
+  url    = {https://sdoygb.github.io/Zero/Zb282/}
+}</pre></div><div class="nav"><a href="../Zb281/">← Zb281</a><a href="../Zb283/">Zb283 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

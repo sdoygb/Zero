@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb176 · 电阻 MHD 与破裂的接口：运行窗口的三个边界与档位</title>
+<meta name="description" content="电阻 MHD 与破裂的接口：运行窗口的三个边界与档位">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb176 · 电阻 MHD 与破裂的接口：运行窗口的三个边界与档位</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb064（流体只到 Navier–Stokes，Reynolds 应力是 C）、Zb174（0D 设计点）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb176_mhd_window.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb176_mhd_window.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-10</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>库内没有磁流体：MHD 稳定性与破裂只能作为外部判据（F）。本篇给三个<strong>定义式</strong>边界（<span class="math inline">\(q\)</span>、<span class="math inline">\(\beta_N\)</span>、<span class="math inline">\(n/n_{GW}\)</span>）的位置，列四条外部判据，并明确边界位置是定义、稳定性判定是 F。</p>
+<hr />
+<h2 id="对象">§1 对象</h2>
+<p>运行窗口是四条边界围出的区域：</p>
+<p><span class="math display">\[
+q_{95}&gt;2,\qquad \beta_N\lesssim3,\qquad \frac{n}{n_{GW}}&lt;1,\qquad \Delta&#39;&lt;0 .
+\tag{1.1}
+\]</span></p>
+<p>前三条给”能开到哪里”，第四条给”剖面稳不稳”。</p>
+<hr />
+<h2 id="库内依据">§2 库内依据</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Zb064</td>
+<td style="text-align: left;">流体只到 Navier–Stokes 型 (3.4)；<span class="math inline">\(\mu\)</span>、<span class="math inline">\(p(\rho)\)</span>、<span class="math inline">\(R_{ij}\)</span> 是输入（C）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb072</td>
+<td style="text-align: left;">规范场动力学，对象是电流弛豫与电阻，不是等离子体 MHD</td>
+</tr>
+<tr>
+<td style="text-align: left;">库内无</td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf B\)</span> 与 <span class="math inline">\(\mathbf u\)</span> 耦合的动量方程；无 Ohm 定律；无磁面平衡</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定.</strong> 库内能写的是”边界在哪里”（定义式），不能写”边界为什么在那里”（稳定性理论）。</p>
+<hr />
+<h2 id="三个定义式边界">§3 三个定义式边界</h2>
+<p><span class="math display">\[
+q_{\rm cyl}=\frac{2\pi a^2B}{\mu_0RI_p},\qquad
+\beta_N=\beta\frac{aB}{I_p}\times100,\qquad
+n_{GW}=\frac{I_p}{\pi a^2}.
+\tag{3.1}
+\]</span></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">装置</th>
+<th style="text-align: right;"><span class="math inline">\(q_{\rm cyl}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\beta\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\beta_N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(n_{GW}\)</span> / <span class="math inline">\(10^{20}\mathrm{m^{-3}}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(n/n_{GW}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">ITER</td>
+<td style="text-align: right;">1.14</td>
+<td style="text-align: right;">0.0252</td>
+<td style="text-align: right;">1.78</td>
+<td style="text-align: right;">1.194</td>
+<td style="text-align: right;">0.84</td>
+</tr>
+<tr>
+<td style="text-align: left;">SPARC</td>
+<td style="text-align: right;">1.23</td>
+<td style="text-align: right;">0.0162</td>
+<td style="text-align: right;">1.30</td>
+<td style="text-align: right;">8.524</td>
+<td style="text-align: right;">0.35</td>
+</tr>
+<tr>
+<td style="text-align: left;">DEMO</td>
+<td style="text-align: right;">1.56</td>
+<td style="text-align: right;">0.0268</td>
+<td style="text-align: right;">2.59</td>
+<td style="text-align: right;">0.681</td>
+<td style="text-align: right;"><strong>1.47</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 三行里只有 DEMO 的 <span class="math inline">\(n/n_{GW}=1.47\)</span> 越界；把 <span class="math inline">\(n\)</span> 降到 <span class="math inline">\(0.7\times10^{20}\)</span> 才回到窗口内（Zb174 §3 的 0D 点因此要改密度）。</p>
+<hr />
+<h2 id="四条外部判据f">§4 四条外部判据（F）</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">判据</th>
+<th style="text-align: left;">形式</th>
+<th style="text-align: left;">来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">扭曲模（kink）</td>
+<td style="text-align: left;"><span class="math inline">\(q_{95}&gt;2\)</span></td>
+<td style="text-align: left;">外部 MHD</td>
+</tr>
+<tr>
+<td style="text-align: left;">Troyon 极限</td>
+<td style="text-align: left;"><span class="math inline">\(\beta_N\lesssim3\)</span></td>
+<td style="text-align: left;">外部 MHD</td>
+</tr>
+<tr>
+<td style="text-align: left;">Greenwald 密度极限</td>
+<td style="text-align: left;"><span class="math inline">\(n/n_{GW}&lt;1\)</span></td>
+<td style="text-align: left;">经验定标；无第一性理论</td>
+</tr>
+<tr>
+<td style="text-align: left;">撕裂模</td>
+<td style="text-align: left;"><span class="math inline">\(\Delta&#39;&lt;0\)</span></td>
+<td style="text-align: left;">外部电阻 MHD</td>
+</tr>
+<tr>
+<td style="text-align: left;">RWM</td>
+<td style="text-align: left;"><span class="math inline">\(\beta\)</span> 极限依赖旋转与壁</td>
+<td style="text-align: left;">外部</td>
+</tr>
+</tbody>
+</table>
+<p><strong>边界（必须写）.</strong> 这五条都按 F 记：库内没有 MHD 方程，其中没有一条是库内结论；<span class="math inline">\(\Delta&#39;\)</span> 的定义需要磁面平衡，也不在库内。</p>
+<hr />
+<h2 id="判定表">§5 判定表</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">命题</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;"><span class="math inline">\(q_{\rm cyl}\)</span>、<span class="math inline">\(\beta_N\)</span>、<span class="math inline">\(n_{GW}\)</span> 的定义式</td>
+<td style="text-align: left;">导出（定义）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">三装置窗口位置</td>
+<td style="text-align: left;">数值（代入设计点）</td>
+<td style="text-align: left;">§3；脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">四条判据的阈值</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">稳定性判定／破裂预测</td>
+<td style="text-align: left;">F（库内无 MHD）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话.</strong> 本库能算的是<strong>窗口的坐标</strong>，不是<strong>窗口的边界物理</strong>。</p>
+<hr />
+<h2 id="边界本篇不覆盖的">§6 边界（本篇不覆盖的）</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(q_{\rm cyl}\)</span> 是圆截面近似</strong>：真实 <span class="math inline">\(q_{95}\)</span> 更高（ITER 约 3）；本篇只给 <span class="math inline">\(q_{\rm cyl}\)</span>，不给 <span class="math inline">\(q_{95}\)</span>。</li>
+<li><strong>不导出</strong> MHD 判据：<span class="math inline">\(q&gt;2\)</span>、<span class="math inline">\(\beta_N&lt;3\)</span>、<span class="math inline">\(\Delta&#39;&lt;0\)</span> 都是外部结论。</li>
+<li><strong>密度极限无第一性理论</strong>：Greenwald 定标是经验护栏（外部共识），本篇不解释它。</li>
+<li><strong>不覆盖</strong> RWM 的旋转依赖、撕裂模的非线性演化、破裂的统计预测。</li>
+</ol>
+<hr />
+<h2 id="附复跑">附：复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zb176_mhd_window.py</span></code></pre></div>
+<p>输出 <code>ZeroGPU/results/zb176_mhd_window.json</code>。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb176,
+  title  = {电阻 MHD 与破裂的接口：运行窗口的三个边界与档位},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb176},
+  url    = {https://sdoygb.github.io/Zero/Zb176/}
+}</pre></div><div class="nav"><a href="../Zb175/">← Zb175</a><a href="../Zb177/">Zb177 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

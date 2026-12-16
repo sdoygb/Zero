@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb179 · 中子输运与核数据的接口：壁负载、氚年耗与 TBR</title>
+<meta name="description" content="中子输运与核数据的接口：壁负载、氚年耗与 TBR">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb179 · 中子输运与核数据的接口：壁负载、氚年耗与 TBR</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb065（D-T 的 17.59 MeV 与中子 14.1 MeV）、Zb174（0D 设计点）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb179_neutron_wall.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb179_neutron_wall.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-10</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>库内没有中子输运与核数据；只有 Zb065 的 D-T 中子能量 <span class="math inline">\(14.1\ \mathrm{MeV}\)</span>。定义式给：ITER 壁负载 <span class="math inline">\(0.82\ \mathrm{MW/m^2}\)</span>、满功率氚耗 <span class="math inline">\(27.9\ \mathrm{kg/yr}\)</span>（duty <span class="math inline">\(0.3\)</span> → <span class="math inline">\(8.4\)</span>）；DEMO 壁负载 <span class="math inline">\(1.91\ \mathrm{MW/m^2}\)</span>、满功率 <span class="math inline">\(137\ \mathrm{kg/yr}\)</span>（duty <span class="math inline">\(0.5\)</span> → <span class="math inline">\(68.7\)</span>）。TBR <span class="math inline">\(1.05\)</span>–<span class="math inline">\(1.15\)</span> 是 F，全球民用氚库存约 <span class="math inline">\(20\ \mathrm{kg}\)</span>。</p>
+<hr />
+<h2 id="对象">§1 对象</h2>
+<p>四个量：中子功率 <span class="math inline">\(P_n\)</span>、第一壁面积 <span class="math inline">\(A_{\rm wall}\)</span>、壁负载 <span class="math inline">\(P_n/A_{\rm wall}\)</span>、氚年耗 <span class="math inline">\(\dot m_T\)</span>。TBR（氚增殖比）不在定义式里，是外部判据。</p>
+<hr />
+<h2 id="库内依据">§2 库内依据</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Zb065</td>
+<td style="text-align: left;">D-T 的 <span class="math inline">\(17.59\ \mathrm{MeV}\)</span>，其中中子 <span class="math inline">\(14.1\ \mathrm{MeV}\)</span>、<span class="math inline">\(\alpha\)</span> <span class="math inline">\(3.52\ \mathrm{MeV}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">库内无</td>
+<td style="text-align: left;">中子截面、输运方程、增殖包层几何</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定.</strong> 库内只给中子的<strong>出生能量</strong>；它怎么慢化、在哪增殖氚，都是 F。</p>
+<hr />
+<h2 id="定义式">§3 定义式</h2>
+<p><span class="math display">\[
+P_n=0.8P_{\rm fus},\qquad
+A_{\rm wall}=4\pi^2Ra,\qquad
+\dot m_T=\frac{P_{\rm fus}}{E_{DT}}\cdot3u\cdot1\ \mathrm{yr}.
+\tag{3.1}
+\]</span></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">装置</th>
+<th style="text-align: right;">壁负载 / <span class="math inline">\(\mathrm{MW/m^2}\)</span></th>
+<th style="text-align: right;">壁面积 / <span class="math inline">\(\mathrm{m^2}\)</span></th>
+<th style="text-align: right;">氚耗（满功率）/ <span class="math inline">\(\mathrm{kg/yr}\)</span></th>
+<th style="text-align: right;">氚耗（duty）/ <span class="math inline">\(\mathrm{kg/yr}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">ITER</td>
+<td style="text-align: right;">0.82</td>
+<td style="text-align: right;">490</td>
+<td style="text-align: right;">27.9</td>
+<td style="text-align: right;">8.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">SPARC</td>
+<td style="text-align: right;">2.79</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">8.1</td>
+<td style="text-align: right;">0.8</td>
+</tr>
+<tr>
+<td style="text-align: left;">DEMO</td>
+<td style="text-align: right;">1.91</td>
+<td style="text-align: right;">1030</td>
+<td style="text-align: right;">137.3</td>
+<td style="text-align: right;">68.7</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="读法">§4 读法</h2>
+<ul>
+<li><strong>SPARC 的壁负载 <span class="math inline">\(2.79\ \mathrm{MW/m^2}\)</span> 最高</strong>（紧凑、面积小），DEMO 次之（<span class="math inline">\(1.91\)</span>），ITER 最低（<span class="math inline">\(0.82\)</span>）。</li>
+<li><strong>DEMO 的氚耗 <span class="math inline">\(68.7\ \mathrm{kg/yr}\)</span>（duty <span class="math inline">\(0.5\)</span>）远大于全球民用库存约 <span class="math inline">\(20\ \mathrm{kg}\)</span></strong>：TBR 必须 <span class="math inline">\(&gt;1\)</span> 且在线增殖，否则装料都补不上。</li>
+<li>这三行都是定义式（<span class="math inline">\(P_n=0.8P_{\rm fus}\)</span>、圆柱面积、<span class="math inline">\(3u\)</span> 每反应）；TBR 的<strong>实际</strong>值需要中子输运，不在本表。</li>
+</ul>
+<hr />
+<h2 id="判定表">§5 判定表</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">命题</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">中子 <span class="math inline">\(14.1\ \mathrm{MeV}\)</span>、<span class="math inline">\(\alpha\)</span> <span class="math inline">\(3.52\ \mathrm{MeV}\)</span></td>
+<td style="text-align: left;">导出（Zb065）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;"><span class="math inline">\(P_n=0.8P_{\rm fus}\)</span></td>
+<td style="text-align: left;">导出（能量比）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;"><span class="math inline">\(A_{\rm wall}=4\pi^2Ra\)</span></td>
+<td style="text-align: left;">导出（圆环近似）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">表中壁负载与氚耗</td>
+<td style="text-align: left;">数值（代入设计点）</td>
+<td style="text-align: left;">§3；脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">TBR <span class="math inline">\(1.05\)</span>–<span class="math inline">\(1.15\)</span>、库存约 <span class="math inline">\(20\ \mathrm{kg}\)</span></td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">增殖包层的中子学</td>
+<td style="text-align: left;">库内无</td>
+<td style="text-align: left;">§2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话.</strong> 本库能算的是<strong>中子要带走多少能量、每年烧掉多少氚</strong>；氚从哪增殖回来，需要中子输运与核数据，两者都不在库内。</p>
+<hr />
+<h2 id="边界本篇不覆盖的">§6 边界（本篇不覆盖的）</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(A_{\rm wall}\)</span> 是圆环近似</strong>：真实第一壁有偏滤器、端口、包层厚度，面积会差 <span class="math inline">\(10\%\)</span>–<span class="math inline">\(20\%\)</span>。</li>
+<li><strong>氚耗按满功率算</strong>：duty 是外部假设（ITER <span class="math inline">\(0.3\)</span>、DEMO <span class="math inline">\(0.5\)</span>），不是本篇导出。</li>
+<li><strong>不覆盖 TBR</strong>：TBR 需要中子输运与包层几何，本篇只给需求侧。</li>
+<li><strong>不覆盖屏蔽与活化</strong>：中子谱、活化产物、衰变热都需要核数据。</li>
+</ol>
+<hr />
+<h2 id="附复跑">附：复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zb179_neutron_wall.py</span></code></pre></div>
+<p>输出 <code>ZeroGPU/results/zb179_neutron_wall.json</code>。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb179,
+  title  = {中子输运与核数据的接口：壁负载、氚年耗与 TBR},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb179},
+  url    = {https://sdoygb.github.io/Zero/Zb179/}
+}</pre></div><div class="nav"><a href="../Zb178/">← Zb178</a><a href="../Zb180/">Zb180 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

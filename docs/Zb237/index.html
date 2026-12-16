@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb237 · 环图上所有方向同时大：平移不变性、解析性与全 p 正测度</title>
+<meta name="description" content="环图上所有方向同时大：平移不变性、解析性与全 p 正测度">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb237 · 环图上所有方向同时大：平移不变性、解析性与全 p 正测度</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb230（固定 p 平均下界）、Zb231（典型参数测度）、Zb235（p=1 同时交集）、Zb224（定理 8.1）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb237_ring_simultaneous_allp.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb237_ring_simultaneous_allp.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-14</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>对固定 <span class="math inline">\(p\ge1\)</span>，环图 <span class="math inline">\(C_N\)</span>（<span class="math inline">\(N\)</span> 为偶数且足够大）存在一个<strong>与 <span class="math inline">\(N\)</span> 无关的正测度开集</strong> <span class="math inline">\(B_p\subset\mathbb T^{2p}\)</span> 与常数 <span class="math inline">\(\varepsilon_p&gt;0\)</span>，使<strong>全部 <span class="math inline">\(2p\)</span> 个方向</strong>同时满足 <span class="math display">\[
+\operatorname{Var}_{\theta_j}[C]\ \ge\ \varepsilon_p N^2
+\qquad(j=1,\dots,2p,\ \theta\in B_p),
+\tag{0.1}
+\]</span> 并且同一事件上 <span class="math inline">\(\operatorname{Var}_{\theta_j}[\partial_{\theta_j}C]\ge\varepsilon_pN^2\)</span>。证明只用三件事：环图的平移不变性（<span class="math inline">\(C\)</span> 的期望 <span class="math inline">\(=N\cdot\)</span>单边期望）、<span class="math inline">\(p\)</span> 固定时的局部性（<span class="math inline">\(N&gt;2p+1\)</span> 时单边期望函数与 <span class="math inline">\(N\)</span> 无关）、以及非零解析函数的零点集测度为零。</p>
+<p><strong>判定</strong>：Zb235 的 <span class="math inline">\(p=1\)</span> 同时交集在环图上推广到<strong>任意固定 <span class="math inline">\(p\)</span></strong>；“所有 <span class="math inline">\(2p\)</span> 方向同时大”在环图上成立。一般 <span class="math inline">\(D\)</span>-正则图（<span class="math inline">\(D\ge3\)</span>）的 <span class="math inline">\(p\ge2\)</span> 同时 <span class="math inline">\(\Omega(N^2)\)</span> 交集仍<strong>开放</strong>（背靠 Zb230 定理 1.1：缺少平移不变性）；但任意有限图、固定 <span class="math inline">\(p\)</span> 下“所有方向同时非零”在全测度上成立（命题 2.1）。</p>
+<hr />
+<h2 id="主定理">§1 主定理</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（方向方差）.</strong> 固定 <span class="math inline">\(p\ge1\)</span>，参数 <span class="math inline">\(\theta=(\beta_1,\dots,\beta_p,\gamma_1,\dots,\gamma_p)\in\mathbb T^{2p}\)</span>。记 <span class="math display">\[
+F_j(\theta):=\operatorname{Var}_{\theta_j}[C],\qquad
+G_j(\theta):=\operatorname{Var}_{\theta_j}[\partial_{\theta_j}C]
+\qquad(j=1,\dots,2p).
+\tag{1.1}
+\]</span></p>
+</blockquote>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（环图全 <span class="math inline">\(p\)</span> 同时 <span class="math inline">\(\Omega(N^2)\)</span> 正测度集）.</strong> 固定 <span class="math inline">\(p\ge1\)</span>。存在 <span class="math inline">\(\varepsilon_p&gt;0\)</span> 与开集 <span class="math inline">\(B_p\subset\mathbb T^{2p}\)</span>（<span class="math inline">\(\mu(B_p)&gt;0\)</span>，与 <span class="math inline">\(N\)</span> 无关），使对每个偶数 <span class="math inline">\(N&gt;2p+1\)</span>、每个 <span class="math inline">\(\theta\in B_p\)</span>、每个 <span class="math inline">\(j\in\{1,\dots,2p\}\)</span>， <span class="math display">\[
+F_j(\theta)\ \ge\ \varepsilon_p N^2,\qquad
+G_j(\theta)\ \ge\ F_j(\theta)\ \ge\ \varepsilon_p N^2 .
+\tag{1.2}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 分四步。</p>
+<p><strong>(i) 平移不变性与局部性。</strong> <span class="math inline">\(\langle C\rangle=\sum_{i=0}^{N-1}\langle Z_iZ_{i+1}\rangle\)</span>；环图的循环平移使每条边期望相同，故 <span class="math display">\[
+\langle C\rangle_\theta=N\,e_{p,N}(\theta),
+\tag{1.3}
+\]</span> 其中 <span class="math inline">\(e_{p,N}\)</span> 为单边期望。<span class="math inline">\(p\)</span> 层线路对一条边的影响半径至多 <span class="math inline">\(p\)</span> 条边；当 <span class="math inline">\(N&gt;2p+1\)</span> 时，光锥不绕环，故 <span class="math inline">\(e_{p,N}=e_p\)</span> 与 <span class="math inline">\(N\)</span> 无关，且是 <span class="math inline">\(\theta\)</span> 的三角多项式。</p>
+<p><strong>(ii) 每个方向函数不恒为零。</strong> 由 (1.3)，<span class="math inline">\(F_j(\theta)=N^2\phi_j(\theta)\)</span>，其中 <span class="math display">\[
+\phi_j(\theta):=\operatorname{Var}_{\theta_j}\bigl[e_p(\theta)\bigr].
+\tag{1.4}
+\]</span> 对环图 <span class="math inline">\(D=2\)</span>，Zb230 给出 <span class="math inline">\(\mathbb E_{\theta_{\ne j}}F_j\ge c_{p,2}N^2\)</span>；除以 <span class="math inline">\(N^2\)</span> 得 <span class="math display">\[
+\mathbb E_{\theta_{\ne j}}\phi_j\ \ge\ c_{p,2}&gt;0.
+\tag{1.5}
+\]</span> 故每个 <span class="math inline">\(\phi_j\)</span> 不恒为零。</p>
+<p><strong>(iii) 零点集测度为零。</strong> 每个 <span class="math inline">\(\phi_j\ge0\)</span> 是非负三角多项式（实解析）。非零实解析函数的零点集测度为零。有限个 <span class="math inline">\(j\)</span> 的并集仍测度为零，因此 <span class="math display">\[
+U:=\bigl\{\theta\in\mathbb T^{2p}:\ \phi_j(\theta)&gt;0\ \text{对所有 }j\bigr\}
+\tag{1.6}
+\]</span> 是开集且满测度（补集为零测集），特别地 <span class="math inline">\(U\ne\varnothing\)</span>。</p>
+<p><strong>(iv) 取开球得一致下界。</strong> 取 <span class="math inline">\(\theta_0\in U\)</span>。由 <span class="math inline">\(\phi_j\)</span> 连续且 <span class="math inline">\(\phi_j(\theta_0)&gt;0\)</span>，存在以 <span class="math inline">\(\theta_0\)</span> 为中心的开球 <span class="math inline">\(B_p\)</span> 及 <span class="math inline">\(\varepsilon_p&gt;0\)</span>，使 <span class="math inline">\(\phi_j\ge\varepsilon_p\)</span> 在 <span class="math inline">\(B_p\)</span> 上对所有 <span class="math inline">\(j\)</span> 成立。<span class="math inline">\(\mu(B_p)&gt;0\)</span> 且与 <span class="math inline">\(N\)</span> 无关。于是 <span class="math inline">\(\theta\in B_p\)</span> 时 <span class="math inline">\(F_j=N^2\phi_j\ge\varepsilon_pN^2\)</span>。最后，<span class="math inline">\(G_j\ge F_j\)</span> 由 Zb224 定理 1.1（整数频率，<span class="math inline">\(d_{\min}\ge1\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="一般有限图同时非零弱形式">§2 一般有限图：同时非零（弱形式）</h2>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（任意有限图的全方向同时非零）.</strong> 设 <span class="math inline">\(G\)</span> 是任意有限 <span class="math inline">\(D\)</span>-正则图，固定 <span class="math inline">\(p\ge1\)</span>。则每个 <span class="math inline">\(F_j\)</span> 的零点集测度为零，因而 <span class="math display">\[
+\mu\bigl(\{\theta:\ F_j(\theta)&gt;0\ \text{对所有 }j=1,\dots,2p\}\bigr)=2\pi^{2p}.
+\tag{2.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 由 Zb230，<span class="math inline">\(\mathbb E_{\theta_{\ne j}}F_j\ge c_{p,D}N^2&gt;0\)</span>，故 <span class="math inline">\(F_j\)</span> 作为非负实解析函数不恒为零，其零点集测度为零；有限并集仍测度为零；补集满测度。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>边界</strong>：命题 2.1 只给“同时 <span class="math inline">\(&gt;0\)</span>”（阈值可依赖 <span class="math inline">\(\theta\)</span>、可能远小于 <span class="math inline">\(N^2\)</span>）；要得到定理 1.1 那样与 <span class="math inline">\(N\)</span> 无关的 <span class="math inline">\(\varepsilon_pN^2\)</span> 下界，需要把 <span class="math inline">\(\phi_j\)</span> 的尺度与 <span class="math inline">\(N\)</span> 分离——环图上由平移不变性与局部性做到，一般图未做到。</p>
+<hr />
+<h2 id="数值核验">§3 数值核验</h2>
+<p>脚本 <code>zb237_ring_simultaneous_allp.py</code> 的判据 2/2 全过，数据 <code>zb237_ring_simultaneous_allp.json</code>。</p>
+<p><strong><span class="math inline">\(N\)</span> 无关性（P1）：</strong> 固定样本角点，<span class="math inline">\(F_j/N^2\)</span> 在光锥不绕环后与 <span class="math inline">\(N\)</span> 无关：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(p\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: left;"><span class="math inline">\((F_j/N^2)_{j=1}^{2p}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: left;"><span class="math inline">\([0.00076,0.07289,0.08397,0.00803]\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: left;"><span class="math inline">\([0.00076,0.07289,0.08397,0.00803]\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: left;"><span class="math inline">\([0.00757,0.10647,0.04973,0.08199,0.09624,0.00432]\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: left;"><span class="math inline">\([0.00757,0.10647,0.04973,0.08199,0.09624,0.00432]\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>随机角点全正（P2）：</strong> <span class="math inline">\(p=2,N=10\)</span> 的五个随机点最小值 <span class="math inline">\(F_j/N^2\)</span> 为 <span class="math inline">\(0.00074,0.00147,0.00150,0.00055,0.07998\)</span>；<span class="math inline">\(p=3,N=12\)</span> 为 <span class="math inline">\(0.04845,0.00067,0.00421,0.02644,0.00039\)</span>。全部 <span class="math inline">\(&gt;0\)</span>；个别方向接近零符合“零点集只是测度零的闭集”的图像。</p>
+<hr />
+<h2 id="判定与指针">§4 判定与指针</h2>
+<ol type="1">
+<li><strong>判定</strong>：固定 <span class="math inline">\(p\ge1\)</span>、环图、<span class="math inline">\(N&gt;2p+1\)</span> 时，存在与 <span class="math inline">\(N\)</span> 无关的正测度开集 <span class="math inline">\(B_p\)</span>，其上所有 <span class="math inline">\(2p\)</span> 个方向的 <span class="math inline">\(F_j\)</span> 与 <span class="math inline">\(G_j\)</span> 同时 <span class="math inline">\(\ge\varepsilon_pN^2\)</span>（定理 1.1）。指针：§1；P1/P2。</li>
+<li><strong>判定</strong>：任意有限 <span class="math inline">\(D\)</span>-正则图、固定 <span class="math inline">\(p\)</span> 时，所有方向同时非零的参数集满测度（命题 2.1）。指针：§2。</li>
+<li><strong>判定</strong>：一般 <span class="math inline">\(D\)</span>-正则图（<span class="math inline">\(D\ge3\)</span>）在 <span class="math inline">\(p\ge2\)</span> 的“所有方向同时 <span class="math inline">\(\Omega(N^2)\)</span>”正测度交集仍<strong>开放</strong>（背靠 Zb230 定理 1.1；缺少平移不变性使 <span class="math inline">\(\phi_j\)</span> 无法与 <span class="math inline">\(N\)</span> 分离）。指针：§2、§5。</li>
+</ol>
+<hr />
+<h2 id="边界">§5 边界</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">环图、固定 <span class="math inline">\(p\)</span>、<span class="math inline">\(N&gt;2p+1\)</span> 的全方向同时 <span class="math inline">\(\Omega(N^2)\)</span></td>
+<td style="text-align: left;">导出（平移不变性＋局部性＋解析性）</td>
+<td style="text-align: left;">定理 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">环图 <span class="math inline">\(p\)</span> 随 <span class="math inline">\(N\)</span> 增长（如 <span class="math inline">\(p\asymp\log N\)</span>）</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb230 定理 1.1：<span class="math inline">\(\varepsilon_p\)</span> 依赖 <span class="math inline">\(p\)</span>，未控其随 <span class="math inline">\(p\)</span> 衰减）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">一般有限图、固定 <span class="math inline">\(p\)</span> 的全方向同时非零</td>
+<td style="text-align: left;">导出（满测度）</td>
+<td style="text-align: left;">命题 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">一般 <span class="math inline">\(D\)</span>-正则图（<span class="math inline">\(D\ge3\)</span>）、<span class="math inline">\(p\ge2\)</span> 的全方向同时 <span class="math inline">\(\Omega(N^2)\)</span></td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb230 定理 1.1）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(p=1\)</span> 任意固定 <span class="math inline">\(D\)</span>-正则图</td>
+<td style="text-align: left;">导出（Zb235 定理 1.1）</td>
+<td style="text-align: left;">Zb235</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lean 形式化</td>
+<td style="text-align: left;"><strong>待形式化</strong></td>
+<td style="text-align: left;">§6</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="自检">§6 自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 1.1</td>
+<td style="text-align: left;">环图全 <span class="math inline">\(p\)</span> 同时 <span class="math inline">\(\Omega(N^2)\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§1、P1/P2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.1</td>
+<td style="text-align: left;">任意图全方向同时非零</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">数值表</td>
+<td style="text-align: left;"><span class="math inline">\(N\)</span> 无关性与随机点全正</td>
+<td style="text-align: left;">数值（小样本）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="量纲">§7 量纲</h2>
+<p>全部为计数、相位角与无量纲测度；<span class="math inline">\(N,D,p,\varepsilon_p\)</span> 均为无量纲。本篇不引入有量纲常数。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb237,
+  title  = {环图上所有方向同时大：平移不变性、解析性与全 p 正测度},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb237},
+  url    = {https://sdoygb.github.io/Zero/Zb237/}
+}</pre></div><div class="nav"><a href="../Zb236/">← Zb236</a><a href="../Zb238/">Zb238 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

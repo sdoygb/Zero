@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb238 · 固定深度、双拷贝通道与条件 C 的基础</title>
+<meta name="description" content="固定深度、双拷贝通道与条件 C 的基础">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb238 · 固定深度、双拷贝通道与条件 C 的基础</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb224（谱夹逼）、Zb230（固定 p 平均下界）、Zb232（深度窗口）、Zb234–Zb237（匹配图、p=1 交集、PL 反例、环图全 p）</td></tr><tr><th>关联脚本</th><td><details><summary>7 项</summary><div>`ZeroGPU/src/zb238_local_types_all_graphs.py`、`ZeroGPU/src/zb239_rigorous_local_max.py`、`ZeroGPU/src/zb240_connected_depth_scan.py`、`ZeroGPU/src/zb242_connected_deep_phase.py`、`ZeroGPU/src/zb243_two_copy_exact.py`、`ZeroGPU/src/zb244_fixed_point_scaling.py`、`ZeroGPU/src/zb245_symmetry_obstruction.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>7 项</summary><div>`ZeroGPU/results/zb238_local_types_all_graphs.json`、`ZeroGPU/results/zb239_rigorous_local_max.json`、`ZeroGPU/results/zb240_connected_depth_scan.json`、`ZeroGPU/results/zb242_connected_deep_phase.json`、`ZeroGPU/results/zb243_two_copy_exact.json`、`ZeroGPU/results/zb244_fixed_point_scaling.json`、`ZeroGPU/results/zb245_symmetry_obstruction.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-14</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p><strong>判定</strong>：</p>
+<ol type="1">
+<li>固定 <span class="math inline">\(p\ge1\)</span>、<span class="math inline">\(D\ge1\)</span> 时，任意简单 <span class="math inline">\(D\)</span>-正则图 <span class="math inline">\(G\)</span> 的全部 <span class="math inline">\(2p\)</span> 个方向同时 <span class="math inline">\(\Omega(N^2)\)</span> 的正测度交集存在，常数只依赖 <span class="math inline">\(p,D\)</span>（§1，定理 1.1）。</li>
+<li>三角棱柱图 <span class="math inline">\(C_3\times K_2\)</span>（<span class="math inline">\(N=6,D=3,p=2\)</span>）存在一个严格局部极小、非全局极小的 <span class="math inline">\(E_C\)</span> 驻点，带区间证书（§2，定理 2.1）。</li>
+<li>当 <span class="math inline">\(p\gg\log N\)</span> 时，连通 <span class="math inline">\(D\ge2\)</span> 正则图的半径 <span class="math inline">\(p\)</span> 邻域覆盖全图（Moore 界）；数值扫描记录深层方差，不作渐近判定（§3）。</li>
+<li>深层方差精确写成双拷贝退相干通道差 <span class="math inline">\(\mathcal T=\mathcal D_B\circ\mathcal D_C\)</span>；<span class="math inline">\(N=4\)</span> 的两个固定点给出 <span class="math inline">\(K_4\)</span> 的 <span class="math inline">\(V_\infty=7/4\)</span>、<span class="math inline">\(C_4\)</span> 的 <span class="math inline">\(5/3\)</span>、<span class="math inline">\(C_5\)</span> 的 <span class="math inline">\(35/24\)</span>（§4，§5）。</li>
+<li>在 Lie 生成条件 <span class="math inline">\(C_L\)</span> 下，固定空间为 <span class="math inline">\(\operatorname{span}\{I,F\}\)</span> 或 <span class="math inline">\(\operatorname{span}\{Q_{++},Q_{s+}\}\)</span>，并给条件上界 <span class="math inline">\(V_\infty\le 2m/(2^N+2)\)</span>；对称图使条件 <span class="math inline">\(C\)</span> 失败（§5，Zb241 §1）。</li>
+</ol>
+<hr />
+<h2 id="固定-p-全参数正测度">§1 固定 <span class="math inline">\(p\)</span> 全参数正测度</h2>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1.</strong> 固定 <span class="math inline">\(p\ge1\)</span>、<span class="math inline">\(D\ge1\)</span>。对任意简单 <span class="math inline">\(D\)</span>-正则图 <span class="math inline">\(G\)</span>（<span class="math inline">\(N\)</span> 个顶点），存在只依赖 <span class="math inline">\(p,D\)</span> 的 <span class="math inline">\(\epsilon_{p,D}&gt;0\)</span>、<span class="math inline">\(\mu_{p,D}&gt;0\)</span>，使 <span class="math display">\[
+\mu\Bigl\{\theta:\ \min_{j=1,\dots,2p}F_j(\theta)\ge\epsilon_{p,D}N^2\Bigr\}\ge\mu_{p,D}&gt;0,
+\tag{1.1}
+\]</span> 其中 <span class="math inline">\(F_j=\operatorname{Var}_{\theta_j}[C]\)</span>；同一集合上 <span class="math inline">\(\min_jG_j(\theta)\ge\epsilon_{p,D}N^2\)</span>，<span class="math inline">\(G_j=\operatorname{Var}_{\theta_j}[\partial_{\theta_j}C]\)</span>。</p>
+</blockquote>
+<p><strong>证明.</strong> 取安全半径 <span class="math inline">\(p+1\)</span>。深度 <span class="math inline">\(p\)</span> 的边期望只依赖每条边的半径 <span class="math inline">\(p+1\)</span> 局域边型；固定 <span class="math inline">\(D,p\)</span> 时局域边型只有有限种。把 <span class="math inline">\(\langle C\rangle_\theta\)</span> 精确写成 <span class="math display">\[
+\langle C\rangle_\theta=\frac{ND}{2}\sum_{\tau}w_\tau e_\tau(\theta),
+\tag{1.2}
+\]</span> <span class="math inline">\(e_\tau\)</span> 为固定三角多项式，<span class="math inline">\(w\)</span> 在有限维单纯形中。Zb230 给每个方向方差的平均下界 <span class="math inline">\(\ge c_{p,D}N^2\)</span>，归一化后每个 <span class="math inline">\(\phi_{j,w}\)</span> 非负、非零且在零点集之外为正；利用 <span class="math inline">\(w\)</span> 的单形紧性取有限开覆盖，得到与 <span class="math inline">\(G,N\)</span> 无关的 <span class="math inline">\(\epsilon_{p,D},\mu_{p,D}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>判定</strong>：一般固定 <span class="math inline">\(D\)</span>-正则图、固定 <span class="math inline">\(p\)</span> 的 <span class="math inline">\(2p\)</span> 方向同时 <span class="math inline">\(\Omega(N^2)\)</span> 正测度交集成立（§1，P1）。环图、边传递图、大围长图是单一边型的特例。</p>
+<hr />
+<h2 id="三角棱柱的严格区间证书">§2 三角棱柱的严格区间证书</h2>
+<p>对 <span class="math inline">\(N=6,D=3,p=2\)</span> 的三角棱柱图 <span class="math inline">\(C_3\times K_2\)</span>，取 <span class="math display">\[
+x_0=(5.0446473960,\ 5.5794260956,\ 6.7098855370,\ 2.9816948329),
+\quad X=[x_0-\delta\mathbf1,x_0+\delta\mathbf1],\ \delta=10^{-7}.
+\]</span> 区间 Taylor jet + Krawczyk 算子给出：</p>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（区间证书）.</strong> 存在唯一 <span class="math inline">\(x^*\in X\)</span> 使 <span class="math inline">\(\nabla E_C(x^*)=0\)</span>，且 <span class="math inline">\(\operatorname{Hess}E_C(x)\succ0\)</span> 对所有 <span class="math inline">\(x\in X\)</span>；取 <span class="math inline">\(x_{\rm best}=(4.2340,4.4265,0.2512,0.4584)\)</span>，有 <span class="math inline">\(E_C(x_{\rm best})&lt;-4.205\)</span> 而 <span class="math inline">\(E_C(x^*)&gt;-3.822\)</span>。</p>
+</blockquote>
+<p><strong>证明.</strong> 在 <span class="math inline">\(X\)</span> 上用区间 Taylor jet 得 <span class="math inline">\(F=\nabla E_C\)</span> 与 <span class="math inline">\(\operatorname{Hess}E_C\)</span> 的区间包络；取 <span class="math inline">\(R\)</span> 为 <span class="math inline">\(\operatorname{Hess}E_C(x_0)\)</span> 的数值逆，Krawczyk 算子 <span class="math inline">\(K(X)\)</span> 在 <span class="math inline">\(X\)</span> 内收缩，给出唯一驻点与 Hessian 正定。故 <span class="math inline">\(x^*\)</span> 是 <span class="math inline">\(C\)</span> 的严格局部极小（<span class="math inline">\(J=-C\)</span> 的严格局部极大）且非全局极小；由 Zb236 引理 1.1，该点使 PL 不等式失效（§2，P2）。</p>
+<hr />
+<h2 id="深度窗口覆盖与数值扫描">§3 深度窗口、覆盖与数值扫描</h2>
+<ol type="1">
+<li><strong>Moore 界</strong>：<span class="math inline">\(D\ge3\)</span> 连通正则图的围长 <span class="math inline">\(g\le2\log_{D-1}N+O(1)\)</span>；当 <span class="math inline">\(p\gg\log N\)</span> 时，每条边的半径 <span class="math inline">\(p\)</span> 邻域必含环（§3，P3）。</li>
+<li><strong>覆盖结论</strong>：<span class="math inline">\(p\ge\operatorname{diam}(G)\)</span> 时半径 <span class="math inline">\(p\)</span> 球等于全图；因此“所有边同一局域边型”的树形论证在此区域不适用（Zb241 §3 覆盖障碍）。</li>
+<li><strong>数值扫描（不作渐近结论）</strong>：随机 3-正则图 <span class="math inline">\(N=6,8,10,12\)</span> 在 <span class="math inline">\(p=30\)</span> 时 <span class="math inline">\(V_p\)</span> 分别为 <span class="math inline">\(0.865,0.214,0.063,0.0091\)</span>；<span class="math inline">\(p=50\)</span> 时为 <span class="math inline">\(1.075,0.195,0.073,0.0113\)</span>（脚本 <code>zb242_connected_deep_phase.py</code>，表见数据 <code>zb242_connected_deep_phase.json</code>）。环图 <span class="math inline">\(N=6,8,10,12\)</span> 的 <span class="math inline">\(p=30\)</span> 均值与 <span class="math inline">\(N^2/24\)</span> 同量级。</li>
+</ol>
+<hr />
+<h2 id="双拷贝退相干通道">§4 双拷贝退相干通道</h2>
+<p>记 <span class="math inline">\(C=\sum_eZ_e\)</span>、<span class="math inline">\(B=\sum_iX_i\)</span>、<span class="math inline">\(\rho_0=|+\rangle\langle+|^{\otimes N}\)</span>。把平均与方差写成双拷贝迹： <span class="math display">\[
+V_p=\operatorname{Tr}\Bigl(C^{\otimes2}\bigl(\mathcal T^p-\mathcal T_{\rm ind}\mathcal T^{p-1}\bigr)(\rho_0^{\otimes2})\Bigr),
+\tag{4.1}
+\]</span> 其中 <span class="math inline">\(\mathcal T=\mathcal D_B\circ\mathcal D_C\)</span>：<span class="math inline">\(\mathcal D_C\)</span> 按 <span class="math inline">\(C\)</span> 本征值对消（<span class="math inline">\(c_1+c_2=c_3+c_4\)</span>），<span class="math inline">\(\mathcal D_B\)</span> 按 <span class="math inline">\(B\)</span> 本征值对消（<span class="math inline">\(b_1+b_2=b_3+b_4\)</span>）；<span class="math inline">\(\mathcal T_{\rm ind}\)</span> 是独立退相干项。<span class="math inline">\(\mathcal T\)</span> 作用在 <span class="math inline">\(\mathcal H\otimes\mathcal H\)</span> 的算子空间（维数 <span class="math inline">\(d^4\)</span>，<span class="math inline">\(d=2^N\)</span>），不是单拷贝 <span class="math inline">\(a\times a\)</span> 矩阵空间（<span class="math inline">\(a=2^{N-1}\)</span>）。</p>
+<p><strong>精确有限 <span class="math inline">\(N\)</span> 固定点</strong>（迭代至收敛，误差 <span class="math inline">\(&lt;10^{-12}\)</span>）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(V_\infty\)</span></th>
+<th style="text-align: right;">正极限秩</th>
+<th style="text-align: right;">负极限秩</th>
+<th style="text-align: right;">最高权</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_4\)</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;"><span class="math inline">\(7/4\)</span></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_4\)</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;"><span class="math inline">\(5/3\)</span></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_5\)</span></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;"><span class="math inline">\(35/24\)</span></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>（§4，P4；脚本 <code>zb243_two_copy_exact.py</code>）。</p>
+<hr />
+<h2 id="条件-c_l固定空间与对称性障碍">§5 条件 <span class="math inline">\(C_L\)</span>、固定空间与对称性障碍</h2>
+<p>设 <span class="math inline">\(P=X^{\otimes N}\)</span>，<span class="math inline">\(H_+=\{|\psi\rangle:P|\psi\rangle=|\psi\rangle\}\)</span>，<span class="math inline">\(a=2^{N-1}\)</span>，<span class="math inline">\(C_+,B_+\)</span> 为限制。</p>
+<ul>
+<li><strong>条件 <span class="math inline">\(C\)</span></strong>：<span class="math inline">\(C_+,B_+\)</span> 生成的结合代数等于 <span class="math inline">\(M_a\)</span>。</li>
+<li><strong>条件 <span class="math inline">\(C_L\)</span></strong>：<span class="math inline">\(C_+,B_+\)</span> 生成的 Lie 代数（复化）等于 <span class="math inline">\(\mathfrak{sl}_a\)</span> 或 <span class="math inline">\(\mathfrak{gl}_a\)</span>。</li>
+</ul>
+<p><strong>判定</strong>：条件 <span class="math inline">\(C\)</span> 本身不够（Zb241 §1 给出 spin-1 反例）；在条件 <span class="math inline">\(C_L\)</span> 下，两拷贝通道的固定空间为 <span class="math display">\[
+\operatorname{Fix}(\mathcal T_-)=\operatorname{span}\{Q_{++},Q_{s+}\},\qquad
+\operatorname{Fix}(\mathcal T_+)=\operatorname{span}\{I,F\},
+\tag{5.1}
+\]</span> 且 <span class="math inline">\(V_\infty\le 2m/(2^N+2)\)</span>（Zb240 §6；Zb241 §1）。</p>
+<p><strong>对称性障碍</strong>：若连通图 <span class="math inline">\(N\ge3\)</span> 有非平凡自同构 <span class="math inline">\(\sigma\)</span>，则 <span class="math inline">\(U_\sigma\)</span> 在 <span class="math inline">\(H_+\)</span> 上不是标量且与 <span class="math inline">\(C_+,B_+\)</span> 对易，故条件 <span class="math inline">\(C\)</span> 失败。于是平凡自同构是条件 <span class="math inline">\(C\)</span> 的必要条件（§5，P5）。小图公共对易子维数：<span class="math inline">\(K_4\)</span> 为 <span class="math inline">\(14\)</span>、<span class="math inline">\(C_4\)</span> 为 <span class="math inline">\(17\)</span>、三角棱柱为 <span class="math inline">\(11\)</span>、<span class="math inline">\(K_{3,3}\)</span> 为 <span class="math inline">\(34\)</span>；<span class="math inline">\(N=6\)</span> 的连通不对称图（8 条边）为 <span class="math inline">\(1\)</span>。</p>
+<hr />
+<h2 id="判定与指针">§6 判定与指针</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">固定 <span class="math inline">\(p,D\)</span> 全方向正测度交集</td>
+<td style="text-align: left;">§1 定理 1.1</td>
+<td style="text-align: left;"><code>zb238_local_types_all_graphs.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">三角棱柱严格局部极小非全局</td>
+<td style="text-align: left;">§2 定理 2.1</td>
+<td style="text-align: left;"><code>zb239_rigorous_local_max.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(p\gg\log N\)</span> 覆盖全图、数值扫描</td>
+<td style="text-align: left;">§3</td>
+<td style="text-align: left;"><code>zb240_connected_depth_scan.py</code>、<code>zb242_connected_deep_phase.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">双拷贝通道差公式</td>
+<td style="text-align: left;">§4 (4.1)</td>
+<td style="text-align: left;"><code>zb242_connected_deep_phase.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">有限 <span class="math inline">\(N\)</span> 固定点 <span class="math inline">\(K_4,C_4,C_5\)</span></td>
+<td style="text-align: left;">§4 表</td>
+<td style="text-align: left;"><code>zb243_two_copy_exact.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">条件 <span class="math inline">\(C_L\)</span> 下固定空间与上界</td>
+<td style="text-align: left;">§5 (5.1)</td>
+<td style="text-align: left;">Zb241 §1</td>
+</tr>
+<tr>
+<td style="text-align: left;">非平凡自同构使条件 <span class="math inline">\(C\)</span> 失败</td>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;"><code>zb245_symmetry_obstruction.py</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(p\)</span> 或 <span class="math inline">\(D\)</span> 随 <span class="math inline">\(N\)</span> 增长的固定 <span class="math inline">\(p\)</span> 结论</td>
+<td style="text-align: left;">显式常数已证：Zb280 定理 2.1、3.1（内层平均与全方向正测度）</td>
+<td style="text-align: left;">Zb280 §2–§3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(p\gg\log N\)</span> 时 <span class="math inline">\(V_p\ge N^{2-o(1)}\)</span> 或反例</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb232 定理 1.1）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">条件 <span class="math inline">\(C_L\)</span> 的无穷连通正则图列</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 4.1）</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">主定理的完全 Lean 形式化</td>
+<td style="text-align: left;">待形式化（背靠 Zb224 谱夹逼）</td>
+<td style="text-align: left;">Zb241 §4</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="自检与量纲">§8 自检与量纲</h2>
+<ul>
+<li>所有 <span class="math inline">\(N,D,p,m,a\)</span> 为无量纲计数；方差为 <span class="math inline">\(C\)</span> 的无量纲平方；迹范数为无量纲。</li>
+<li>数值表的误差：<span class="math inline">\(K_4,C_4,C_5\)</span> 收敛误差 <span class="math inline">\(&lt;10^{-12}\)</span>；随机扫描误差见各数据文件。</li>
+</ul>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb238,
+  title  = {固定深度、双拷贝通道与条件 C 的基础},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb238},
+  url    = {https://sdoygb.github.io/Zero/Zb238/}
+}</pre></div><div class="nav"><a href="../Zb237/">← Zb237</a><a href="../Zb239/">Zb239 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

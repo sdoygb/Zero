@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb224 · 贫瘠高原的谱夹逼：标签转移、退化二分与非阿贝尔末层</title>
+<meta name="description" content="贫瘠高原的谱夹逼：标签转移、退化二分与非阿贝尔末层">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb224 · 贫瘠高原的谱夹逼：标签转移、退化二分与非阿贝尔末层</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb222（标签相干与面积相位族）、Zb223（表达性与方差标尺）</td></tr><tr><th>关联脚本</th><td><details><summary>7 项</summary><div>`ZeroGPU/src/qaoa_spectral_sandwich.py`、`ZeroGPU/src/abelian_dichotomy.py`、`ZeroGPU/src/c3_general_pauli.py`、`ZeroGPU/src/qaoa_nonabelian_lastgamma.py`、`ZeroGPU/src/qaoa_shallow_ladder.py`、`ZeroGPU/src/qaoa_sweetspot_scan.py`、`ZeroGPU/src/qaoa_p2_front.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>8 项</summary><div>`ZeroGPU/results/qaoa_spectral_sandwich.json`、`ZeroGPU/results/abelian_dichotomy.json`、`ZeroGPU/results/c3_general_pauli.json`、`ZeroGPU/results/qaoa_nonabelian_lastgamma.json`、`ZeroGPU/results/qaoa_shallow_ladder.json`、`ZeroGPU/results/qaoa_sweetspot_scan.json`、`ZeroGPU/results/qaoa_p2_front.json`、`ZeroGPU/results/qaoa_landscape.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-12</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇确立一条谱判据：对整数频率的相位族，梯度方差与代价的相位方差只差一个频率因子（定理 1.1），由此”梯度消失”与”代价对参数平坦”是同一件事（推论 1.3）。在乘积态 + 全 X 串的模型里，方差写成标签多重数的显式式（定理 2.1），给出通用标签 <span class="math inline">\(2^{-|S|}\)</span>、退化标签 <span class="math inline">\(\sim1/\sqrt{\pi|S|}\)</span> 的二分（表 2.1）。证明一般化为任意乘积态与一般 Pauli 串（定理 3.1）。非阿贝尔情形给出三条定理：逐参数夹逼对任意电路成立（定理 4.1）；QAOA 末层的谱支撑 <span class="math inline">\(|d|\le4\Delta\)</span>（定理 4.2）；环图精确式 <span class="math inline">\(\operatorname{Var}[\partial]=16\operatorname{Var}[C]\)</span>（定理 4.3）。代数核心入 ZeroLean（<code>ZeroLean/Zero/Zb224_Sandwich.lean</code>，6 条定理）。§八 把末层 <span class="math inline">\(\gamma_p\)</span> 的 <span class="math inline">\(\beta\)</span>-平均谱功率写成对任意 <span class="math inline">\(p\)</span> 成立的精确恒等式（定理 8.1），给出 <span class="math inline">\(p=1\)</span> 闭式（推论 8.2）与”状态无关逐点下界不成立”的构造（命题 8.3），并把全参数、近似比与相干桥的三张扫描表落在 §8.4；§8.6–8.7 由 Fejér（每层损失常数 5）给出 <span class="math inline">\(p=2,3\)</span> 的 <span class="math inline">\(\Omega(N^2)\)</span>（定理 8.6、8.7）与固定 <span class="math inline">\(p\)</span> 的 <span class="math inline">\(5^{-(p-1)}N^2\)</span>；§8.8 用局域对易子给出无损路线（定理 8.9、推论 8.10）；§8.9 把同一路线用于前层 <span class="math inline">\(\beta_1\)</span>，给出 <span class="math inline">\(\Omega(N^2)\)</span>（定理 8.12）；§8.10 在前层 <span class="math inline">\(\gamma_1\)</span> 的锚点 <span class="math inline">\(\gamma_2=0\)</span> 精确算出 <span class="math inline">\(\operatorname{Var}_{\gamma_1}\ge2N^2D^2K^22^{-2D}\)</span>（定理 8.14），并在 <span class="math inline">\((\beta_1,\beta_2,\gamma_2)\)</span> 三维窗口内给出测度型下界（定理 8.16），<span class="math inline">\(K\)</span> 为 <span class="math inline">\(\beta_1,\beta_2\)</span> 的显式三角多项式。</p>
+<h2 id="一谱夹逼">一、谱夹逼</h2>
+<h3 id="设定">1.1 设定</h3>
+<p>设 <span class="math inline">\(A\)</span> 是整数谱自伴算子，本征值 <span class="math inline">\(\lambda_j\)</span>、本征基 <span class="math inline">\(\{|j\rangle\}\)</span>；<span class="math inline">\(|\psi_0\rangle=\sum_jc_j|j\rangle\)</span>；族 <span class="math inline">\(|\psi_\theta\rangle=e^{i\theta A}|\psi_0\rangle\)</span>；<span class="math inline">\(H\)</span> 自伴，代价 <span class="math inline">\(C(\theta)=\langle\psi_\theta|H|\psi_\theta\rangle\)</span>。展开</p>
+<p><span class="math display">\[
+C(\theta)=\sum_d\hat H_d\,e^{i\theta d},\qquad
+\hat H_d=\sum_{\lambda_k-\lambda_j=d}\overline{c_j}c_k\,H_{jk}. \tag{1.1}
+\]</span></p>
+<p><span class="math inline">\(\hat H_d\)</span> 是标签差 <span class="math inline">\(d\)</span> 的相干和。记 <span class="math inline">\(d_{\min}=\min\{|d|:\hat H_d\ne0\}\)</span>、<span class="math inline">\(d_{\max}=\max\{|d|:\hat H_d\ne0\}\)</span>。</p>
+<h3 id="定理谱夹逼">1.2 定理（谱夹逼）</h3>
+<p><span class="math display">\[
+\operatorname{Var}_\theta[\partial_\theta C]=\sum_{d\ne0}d^2|\hat H_d|^2,\qquad
+\operatorname{Var}_\theta[C]=\sum_{d\ne0}|\hat H_d|^2, \tag{1.2}
+\]</span></p>
+<p>故</p>
+<p><span class="math display">\[
+d_{\min}^2\operatorname{Var}_\theta[C]\;\le\;\operatorname{Var}_\theta[\partial_\theta C]\;\le\;d_{\max}^2\operatorname{Var}_\theta[C]. \tag{1.3}
+\]</span></p>
+<p><strong>证明</strong>：在 <span class="math inline">\([0,2\pi)\)</span> 上平均有 <span class="math inline">\(\frac1{2\pi}\int e^{i\theta(d-d&#39;)}d\theta=\delta_{dd&#39;}\)</span>；<span class="math inline">\(\partial_\theta C=i\sum_dd\hat H_de^{i\theta d}\)</span>。对两式各用一次 Parseval，再用 <span class="math inline">\(d_{\min}^2\le d^2\le d_{\max}^2\)</span>。单频情形取等，故 (1.3) 两端可达。</p>
+<h3 id="推论">1.3 推论</h3>
+<p id="cor-1-3"><strong>推论 1.3（梯度消失 <span class="math inline">\(\iff\)</span> 代价平坦）</strong>：<span class="math inline">\(\operatorname{Var}_\theta[\partial_\theta C]\)</span> 与 <span class="math inline">\(\operatorname{Var}_\theta[C]\)</span> 只差因子 <span class="math inline">\(d_{\max}^2/d_{\min}^2\)</span>。若 <span class="math inline">\(d_{\max}=\operatorname{poly}(N)\)</span>、<span class="math inline">\(d_{\min}\ge1\)</span>，则梯度方差指数小 <span class="math inline">\(\iff\)</span> 代价的相位方差指数小。有界度 QAOA 满足此条件（<span class="math inline">\(d_{\max}\le4\Delta\)</span>、<span class="math inline">\(\Delta\)</span> 固定，定理 4.2）。</p>
+<p id="cor-1-4"><strong>推论 1.4（局域转移）</strong>：若 <span class="math inline">\(H=\sum_kh_k\)</span> 且每个 <span class="math inline">\(h_k\)</span> 的非零矩阵元只在标签差 <span class="math inline">\(|d|\le K_k\)</span>，则 <span class="math inline">\(d_{\max}\le K=\max_kK_k\)</span>，且 <span class="math inline">\(d_{\min}\ge1\)</span>，(1.3) 化为 <span class="math inline">\(\operatorname{Var}[\partial]\in[1,K^2]\operatorname{Var}[C]\)</span>。</p>
+<p id="cor-1-5"><strong>推论 1.5（浅层与 2-设计）</strong>：浅层给 <span class="math inline">\(\operatorname{Var}_\theta[C]=\Theta(N)\)</span>（<span class="math inline">\(N\)</span> 个局域项的相位变化相加）；2-设计给谱功率指数抑制。两端都落在 (1.3) 里。</p>
+<h3 id="频率因子">1.4 频率因子</h3>
+<p>(1.3) 里只有 <span class="math inline">\(d_{\min},d_{\max}\)</span> 与线路结构有关：局域性定频率范围，态与代价定谱功率。第二节把这两项分开算。</p>
+<h2 id="二标签退化二分">二、标签退化二分</h2>
+<h3 id="设定与定理">2.1 设定与定理</h3>
+<p>设 <span class="math inline">\(A=\sum_i a_iZ_i\)</span>、<span class="math inline">\(|\psi_0\rangle=|+\rangle^{\otimes N}\)</span>、<span class="math inline">\(H=X_S\)</span>（支撑 <span class="math inline">\(S\)</span> 上的全 X 串）。则</p>
+<p><span class="math display">\[
+C(\theta)=\prod_{i\in S}\cos(2a_i\theta)
+=4^{-|S|}\sum_{\varepsilon\in\{\pm1\}^S}e^{2i\theta\sum_{i\in S}\varepsilon_ia_i}. \tag{2.1}
+\]</span></p>
+<p id="thm-2-1"><strong>定理 2.1</strong>：设 <span class="math inline">\(m_d=\#\{\varepsilon:2\sum_{i\in S}\varepsilon_ia_i=d\}\)</span>、<span class="math inline">\(c_0=m_0/2^{|S|}\)</span>，则</p>
+<p><span class="math display">\[
+\operatorname{Var}_\theta[C]=4^{-|S|}\sum_dm_d^2-c_0^2. \tag{2.2}
+\]</span></p>
+<p><strong>证明</strong>：把 (2.1) 按 <span class="math inline">\(d\)</span> 归并同频项得 <span class="math inline">\(C=\sum_dc_de^{i\theta d}\)</span>，<span class="math inline">\(c_d=m_d2^{-|S|}\)</span>；再用 Parseval。</p>
+<h3 id="二分">2.2 二分</h3>
+<ul>
+<li><strong>标签通用</strong>（<span class="math inline">\(a_i=2^{i-1}\)</span>，有理独立）：<span class="math inline">\(m_d\in\{0,1\}\)</span>、<span class="math inline">\(c_0=0\)</span>，故 <span class="math inline">\(\operatorname{Var}_\theta[C]=2^{-|S|}\)</span>。</li>
+<li><strong>标签退化</strong>（<span class="math inline">\(a_i=1\)</span>）：<span class="math inline">\(m_d=\binom{|S|}{(|S|+d/2)/2}\)</span>，故</li>
+</ul>
+<p><span class="math display">\[
+\operatorname{Var}_\theta[C]=4^{-|S|}\binom{2|S|}{|S|}-c_0^2\;\sim\;\frac{1}{\sqrt{\pi|S|}}\quad(|S|\text{ 大}). \tag{2.3}
+\]</span></p>
+<p>表 2.1（<span class="math inline">\(N=4,6,8,10,12\)</span>，网格与 (2.2) 一致到 <span class="math inline">\(10^{-15}\)</span>）：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">标签</th>
+<th style="text-align: left;">局部串 <span class="math inline">\(|S|=2\)</span></th>
+<th style="text-align: left;">全局串 <span class="math inline">\(|S|=N\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">通用</td>
+<td style="text-align: left;"><span class="math inline">\(0.25\)</span>（与 <span class="math inline">\(N\)</span> 无关）</td>
+<td style="text-align: left;"><span class="math inline">\(2^{-N}\)</span>：<span class="math inline">\(6.25\times10^{-2},3.91\times10^{-3},2.44\times10^{-4}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">退化</td>
+<td style="text-align: left;"><span class="math inline">\(0.125\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.1328,0.1216,0.1103\)</span>（<span class="math inline">\(N=4,8,12\)</span>）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：方差由标签多重数的分布决定；支撑大小只定频率范围。通用标签把谱功率压到 <span class="math inline">\(2^{-|S|}\)</span>，退化标签把它拉回 <span class="math inline">\(1/\sqrt{\pi|S|}\)</span>。同一机制即 Zb222 的 <span class="math inline">\(x_\lambda=n_\lambda/N\)</span>：(=4_<sup>2x_</sup>2)。</p>
+<h2 id="三一般化任意乘积态与一般-pauli-串">三、一般化：任意乘积态与一般 Pauli 串</h2>
+<h3 id="定理">3.1 定理</h3>
+<p>设 <span class="math inline">\(A=\sum_i\lambda_iZ_i\)</span>（<span class="math inline">\(\lambda_i\)</span> 有理独立）、<span class="math inline">\(|\psi_0\rangle=\bigotimes_i|v_i\rangle\)</span> 为乘积态、<span class="math inline">\(P=\bigotimes_{i\in S}P_i\)</span>（<span class="math inline">\(P_i\in\{X,Y,Z\}\)</span>）。记 <span class="math inline">\(u_i=\langle X_i\rangle\)</span>、<span class="math inline">\(w_i=\langle Y_i\rangle\)</span>、<span class="math inline">\(z_i=\langle Z_i\rangle\)</span>，并令</p>
+<p><span class="math display">\[
+E_i=\begin{cases}(u_i^2+w_i^2)/2,&amp;P_i\in\{X,Y\}\\ z_i^2,&amp;P_i=Z\end{cases},\qquad
+\bar z_i=\begin{cases}0,&amp;P_i\in\{X,Y\}\\ z_i,&amp;P_i=Z\end{cases}. \tag{3.1}
+\]</span></p>
+<p>则</p>
+<p><span class="math display">\[
+\operatorname{Var}_\theta[C]=\prod_{i\in S}E_i-\prod_{i\in S}\bar z_i^2. \tag{3.2}
+\]</span></p>
+<p><strong>证明</strong>：每个因子是频率 <span class="math inline">\(2\lambda_i\)</span> 的三角多项式（<span class="math inline">\(X,Y\)</span> 给振荡项，<span class="math inline">\(Z\)</span> 给常数项）；<span class="math inline">\(\lambda_i\)</span> 有理独立 <span class="math inline">\(\Rightarrow\)</span> 乘积的频率是独立和，故 <span class="math inline">\(\mathbb E_\theta\prod f_i=\prod\mathbb E_\theta f_i\)</span> 且 <span class="math inline">\(\mathbb E_\theta\prod f_i^2=\prod\mathbb E_\theta f_i^2\)</span>；两式相减即 (3.2)。</p>
+<h3 id="推论-1">3.2 推论</h3>
+<p>含任一 <span class="math inline">\(X/Y\)</span> 因子时 <span class="math inline">\(\operatorname{Var}=\prod E_i\)</span>；全 <span class="math inline">\(Z\)</span> 串 <span class="math inline">\(\operatorname{Var}=0\)</span>；局部项 <span class="math inline">\(|S|=s\)</span> 有 <span class="math inline">\(\operatorname{Var}\ge(\min E_i)^s\)</span>；全局项 <span class="math inline">\(\operatorname{Var}=\prod_{i=1}^{N}E_i\)</span>。</p>
+<h3 id="数值">3.3 数值</h3>
+<p><span class="math inline">\(N=4,6,8\)</span>，随机乘积态与随机 Pauli 串（含 <span class="math inline">\(X/Y/Z\)</span>）：全部与 (3.2) 一致，相对差 <span class="math inline">\(\le2\times10^{-16}\)</span>；全 <span class="math inline">\(Z\)</span> 串 <span class="math inline">\(\operatorname{Var}\sim10^{-34}\)</span>（数值零）。指针：<code>c3_general_pauli.py</code>、<code>c3_general_pauli.json</code>。</p>
+<h2 id="四非阿贝尔qaoa-末层参数">四、非阿贝尔：QAOA 末层参数</h2>
+<h3 id="逐参数夹逼">4.1 逐参数夹逼</h3>
+<p>设 <span class="math inline">\(U=e^{-i\theta G}W\)</span>（<span class="math inline">\(G\)</span> 整谱，<span class="math inline">\(W\)</span> 任意），<span class="math inline">\(C(\theta)=\langle\psi_0|W^\dagger e^{i\theta G}He^{-i\theta G}W|\psi_0\rangle\)</span>。<span class="math inline">\(C(\theta)\)</span> 是整数频率的傅里叶级数，定理 1.1 逐参数成立：<strong>不需要 <span class="math inline">\(G\)</span> 与 <span class="math inline">\(W\)</span> 对易</strong>。</p>
+<h3 id="末层频率界">4.2 末层频率界</h3>
+<p>设 <span class="math inline">\(C=\sum_{(i,j)\in E}Z_iZ_j\)</span>、<span class="math inline">\(B=\sum_iX_i\)</span>、<span class="math inline">\(\Delta\)</span> 为图的最大度。混入子共轭</p>
+<p><span class="math display">\[
+e^{i\beta B}Z_iZ_je^{-i\beta B}
+=Z_iZ_j\cos^22\beta+(Z_iY_j+Y_iZ_j)\sin2\beta\cos2\beta+Y_iY_j\sin^22\beta \tag{4.1}
+\]</span></p>
+<p>的每项最多翻转两个格点；单翻转改变 <span class="math inline">\(C\)</span> 不超过 <span class="math inline">\(2\Delta\)</span>，双翻转（共享边抵消）不超过 <span class="math inline">\(4\Delta\)</span>。故末层参数 <span class="math inline">\(\gamma_p\)</span> 的谱支撑 <span class="math inline">\(|d|\le4\Delta\)</span>，对任意 <span class="math inline">\(p\)</span> 成立，且</p>
+<p><span class="math display">\[
+4\operatorname{Var}_{\gamma_p}[C]\;\le\;\operatorname{Var}_{\gamma_p}[\partial_{\gamma_p}C]\;\le\;16\Delta^2\operatorname{Var}_{\gamma_p}[C]. \tag{4.2}
+\]</span></p>
+<h3 id="环图精确式">4.3 环图精确式</h3>
+<p><span class="math inline">\(\Delta=2\)</span> 时环上邻点符号和 <span class="math inline">\(\in\{-2,0,2\}\)</span>，单/双翻转的 <span class="math inline">\(\Delta C\in\{0,\pm4\}\)</span>。故谱支撑恰为 <span class="math inline">\(\{0,\pm4\}\)</span>，对任意 <span class="math inline">\(p\)</span>、<span class="math inline">\(N\)</span>、角度：</p>
+<p><span class="math display">\[
+\operatorname{Var}_{\gamma_p}[\partial_{\gamma_p}C]=16\operatorname{Var}_{\gamma_p}[C]. \tag{4.3}
+\]</span></p>
+<h3 id="数值-1">4.4 数值</h3>
+<p>表 4.1（<code>qaoa_nonabelian_lastgamma.py</code>）：</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: right;"><span class="math inline">\(p\)</span></th>
+<th style="text-align: left;">谱支撑</th>
+<th style="text-align: right;"><span class="math inline">\(\operatorname{Var}_\gamma[C]\)</span></th>
+<th style="text-align: right;">比值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">cycle（<span class="math inline">\(\Delta=2\)</span>）</td>
+<td style="text-align: right;">1–3，<span class="math inline">\(N=3..6\)</span></td>
+<td style="text-align: left;">恰 <span class="math inline">\(\{\pm4\}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.007\)</span>–<span class="math inline">\(3.83\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16.00\)</span>（全）</td>
+</tr>
+<tr>
+<td style="text-align: left;">ladder（<span class="math inline">\(\Delta=3\)</span>）</td>
+<td style="text-align: right;">1–3，<span class="math inline">\(N=6..12\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{\pm2,\pm4,\pm6,\pm8\}\subseteq[0,12]\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.107\)</span>–<span class="math inline">\(5.84\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(14.8\)</span>–<span class="math inline">\(32.2\subseteq[4,144]\)</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="末层下界的位置">4.5 末层下界的位置</h3>
+<p>末层系数 <span class="math inline">\(c_2,c_4\)</span> 的普适下界在 §八 处理：任意 <span class="math inline">\(p\)</span> 的 <span class="math inline">\(\beta\)</span>-平均谱功率有精确恒等式（定理 8.1），状态无关的逐点下界由命题 8.3 排除，<span class="math inline">\(p\le6\)</span>、<span class="math inline">\(N\le12\)</span> 的全参数扫描见表 8.1；相干桥 <span class="math inline">\(K_d\)</span> 见表 8.2。</p>
+<h2 id="五与随机线路二分的结构对齐">五、与随机线路二分的结构对齐</h2>
+<p>表 5.1（结构项对齐；两侧的参数化不同，常数不逐字比较）：</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">结构项</th>
+<th style="text-align: left;">随机 local 2-design 分层线路</th>
+<th style="text-align: left;">本篇通用标签</th>
+<th style="text-align: left;">随机线路局部</th>
+<th style="text-align: left;">本篇局部</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">界</td>
+<td style="text-align: left;">全局 <span class="math inline">\(\le F_n(L,l)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(=2^{-|S|}\)</span>（闭式）</td>
+<td style="text-align: left;"><span class="math inline">\(\ge G_n(L,l)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(=2^{-s}\)</span>（闭式）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(n\)</span> 标度</td>
+<td style="text-align: left;"><span class="math inline">\(\mathcal O(2^{-(1-1/m)n})\)</span></td>
+<td style="text-align: left;">每格速率 <span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\Omega(1/\mathrm{poly}\,n)\)</span>（<span class="math inline">\(L\in\mathcal O(\log n)\)</span>）</td>
+<td style="text-align: left;">常数</td>
+</tr>
+<tr>
+<td style="text-align: left;">局域参数</td>
+<td style="text-align: left;"><span class="math inline">\(m\)</span>（每个成本项的支撑）</td>
+<td style="text-align: left;"><span class="math inline">\(|S|\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(m\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(s\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">深度</td>
+<td style="text-align: left;"><span class="math inline">\(L\in\mathcal O(\mathrm{poly}\log n)\)</span></td>
+<td style="text-align: left;">单层 abelian；非阿贝尔末层给 <span class="math inline">\(4\Delta\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(G\)</span> 含 <span class="math inline">\((2^m+1)^{-(L+l)}\)</span></td>
+<td style="text-align: left;">另给 <span class="math inline">\(4\Delta\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">机制</td>
+<td style="text-align: left;">随机块 + 光锥</td>
+<td style="text-align: left;">标签铺展</td>
+<td style="text-align: left;">光锥 + 局域</td>
+<td style="text-align: left;">标签铺展 + 局域</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本框架多出的自由度</strong>：标签退化把全局项的速率从 <span class="math inline">\(1\)</span> 降到 <span class="math inline">\(0\)</span>（<span class="math inline">\(1/\sqrt{\pi n}\)</span>）；随机块线路的全局成本是张量积，这一支不出现。</p>
+<h2 id="六判定与指针">六、判定与指针</h2>
+<ol type="1">
+<li><strong>判定</strong>：梯度方差 <span class="math inline">\(=\)</span> 代价的相位方差乘频率因子；梯度消失 <span class="math inline">\(\iff\)</span> 代价对参数平坦（定理 1.1、推论 1.3）。指针：§1.2–1.3；Lean <code>zb224_spectral_sandwich</code>。</li>
+<li><strong>判定</strong>：乘积态 + 全 X 串的方差 <span class="math inline">\(=4^{-|S|}\sum_dm_d^2-c_0^2\)</span>；通用标签 <span class="math inline">\(2^{-|S|}\)</span>、退化标签 <span class="math inline">\(\sim1/\sqrt{\pi|S|}\)</span>（定理 2.1、表 2.1）。指针：§2.2；<code>abelian_dichotomy.py</code>、<code>abelian_dichotomy.json</code>。</li>
+<li><strong>判定</strong>：任意乘积态与一般 Pauli 串的方差 <span class="math inline">\(=\prod E_i-\prod\bar z_i^2\)</span>（定理 3.2）。指针：§3；<code>c3_general_pauli.py</code>、<code>c3_general_pauli.json</code>。</li>
+<li><strong>判定</strong>：逐参数夹逼对任意电路成立；QAOA 末层谱支撑 <span class="math inline">\(\le4\Delta\)</span>，环图精确 <span class="math inline">\(16\)</span> 倍（定理 4.1–4.3）。指针：§4；<code>qaoa_nonabelian_lastgamma.py</code>、<code>qaoa_nonabelian_lastgamma.json</code>。</li>
+<li><strong>判定</strong>：代数核验入 ZeroLean：<code>ZeroLean/Zero/Zb224_Sandwich.lean</code> 六条定理（余弦正交性、谱功率、导数谱功率、系数夹逼、积分夹逼），ZeroLean 624 条、守则全过。指针：§七。</li>
+<li><strong>判定</strong>：末层 <span class="math inline">\(\gamma_p\)</span> 的 <span class="math inline">\(\beta\)</span>-平均谱功率对任意 <span class="math inline">\(p\)</span> 等于 <span class="math inline">\(\sum_{d\ne0}(|\beta_d|^2/8+3|\gamma_d|^2/8)\)</span>；<span class="math inline">\(p=1\)</span> 有闭式；状态无关逐点下界不成立（定理 8.1、推论 8.2、命题 8.3）。指针：§8；<code>qaoa_sweetspot_scan.py</code>、<code>qaoa_sweetspot_scan.json</code>。</li>
+<li><strong>判定</strong>：<span class="math inline">\(p=2\)</span> 末层方差随 <span class="math inline">\(N\)</span> 增长（<span class="math inline">\(2.08\to7.58\)</span>，<span class="math inline">\(N=6\to14\)</span>）；前层 <span class="math inline">\(\gamma_1,\beta_1\)</span> 方差同样随 <span class="math inline">\(N\)</span> 增长；景观成功占比随 <span class="math inline">\(p\)</span> 下降（<span class="math inline">\(0.93\to0.15\)</span>）；小图上 <span class="math inline">\(p\ge3\)</span> 才够到经典 SDP 界 <span class="math inline">\(0.9326\)</span>。指针：§8.5；<code>qaoa_p2_front.py</code>、<code>qaoa_landscape.json</code>。</li>
+<li><strong>判定</strong>：任意 <span class="math inline">\(D\)</span>-正则图 <span class="math inline">\(p=2\)</span> 的末层方差有 <span class="math inline">\(\Omega(N^2)\)</span> 下界 <span class="math inline">\(\mathbb E\operatorname{Var}_{\gamma_2}[C]\ge N^2D^22^{-2D-2}/5\)</span>（对一切 <span class="math inline">\(N\)</span>），故无 BP（定理 8.6）。指针：§8.6。</li>
+<li><strong>判定</strong>：<span class="math inline">\(p=3\)</span> 有 <span class="math inline">\(\Omega(N^2)\)</span> 下界 <span class="math inline">\(\mathbb E\operatorname{Var}_{\gamma_3}[C]\ge N^2D^22^{-2D-2}/25\)</span>（定理 8.7）；一般 <span class="math inline">\(p\)</span> 的迭代给出 <span class="math inline">\(5^{-(p-1)}N^2D^22^{-2D-2}\)</span>，深度窗口 <span class="math inline">\(p=O(\log N)\)</span>。指针：§8.7。</li>
+<li><strong>判定</strong>：任意 <span class="math inline">\(D\)</span>-正则图 <span class="math inline">\(p=2\)</span> 有 <span class="math inline">\(\Omega(N^2)\)</span> 无损下界 <span class="math inline">\(\mathbb E\operatorname{Var}_{\gamma_2}[C]\ge N^2D^22^{-4D}/[64\pi(D+1)]\)</span>（定理 8.9，Lipschitz 引理 8.8）；固定 <span class="math inline">\(p\)</span> 为 <span class="math inline">\(\Omega_{p,D}(N^2)\)</span>；环图在 <span class="math inline">\(p=o(\log N/\log\log N)\)</span> 时为 <span class="math inline">\(N^{2-o(1)}\)</span>、<span class="math inline">\(p=O(\log N/\log\log N)\)</span> 时仅 <span class="math inline">\(N^{2-O(1)}\)</span>（推论 8.10）。指针：§8.8。</li>
+<li><strong>判定</strong>：<span class="math inline">\(p=2\)</span> 的前层 <span class="math inline">\(\beta_1\)</span> 有 <span class="math inline">\(\Omega(N^2)\)</span> 下界 <span class="math inline">\(\mathbb E\operatorname{Var}_{\beta_1}[C]\ge N^2D^22^{-4D}/(256\pi\sqrt{20})\)</span>（定理 8.12；混合方差引理 8.11）；<span class="math inline">\(\gamma_1\)</span> 的锚点与三维测度窗口见 §8.10（定理 8.14、8.16），<span class="math inline">\(k\ge2\)</span> 的前层参数不在本篇范围内。指针：§8.9–8.10。</li>
+</ol>
+<h2 id="七自检">七、自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">论断</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+<th style="text-align: left;">Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">(1.2)–(1.3)</td>
+<td style="text-align: left;">定理 1.1（Parseval + 正交性）</td>
+<td style="text-align: left;"><code>zb224_avg_cos_sq</code>/<code>zb224_deriv_var</code></td>
+<td style="text-align: left;"><code>zb224_spectral_sandwich</code>（积分形式）</td>
+</tr>
+<tr>
+<td style="text-align: left;">系数夹逼</td>
+<td style="text-align: left;">定理 1.1 的系数形式</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><code>zb224_spectral_sandwich_coeff</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">余弦正交性</td>
+<td style="text-align: left;">积化和差 + 周期积分</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><code>zb224_orthogonal_cos</code>、<code>zb224_cos_mul_cos</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">(2.2)–(2.3)</td>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;"><code>abelian_dichotomy.py/json</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">(3.2)</td>
+<td style="text-align: left;">定理 3.1</td>
+<td style="text-align: left;"><code>c3_general_pauli.py/json</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">(4.2)</td>
+<td style="text-align: left;">定理 4.2（混入子共轭的翻转计数）</td>
+<td style="text-align: left;"><code>qaoa_nonabelian_lastgamma.py/json</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">(4.3)</td>
+<td style="text-align: left;">定理 4.3（环图 <span class="math inline">\(\Delta C\in\{0,\pm4\}\)</span>）</td>
+<td style="text-align: left;">同上</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">(8.1)</td>
+<td style="text-align: left;">定理 8.1（<span class="math inline">\(\beta\)</span>-平均谱功率）</td>
+<td style="text-align: left;"><code>qaoa_sweetspot_scan.py/json</code>（P1 伴随梯度 <span class="math inline">\(1.5\times10^{-10}\)</span>；<span class="math inline">\(p=1,2,3\)</span> 公式与 MC 一致）</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">(8.2)</td>
+<td style="text-align: left;">推论 8.2（<span class="math inline">\(p=1\)</span> 闭式）</td>
+<td style="text-align: left;">同上（P2：公式 <span class="math inline">\(4.605\)</span> vs MC <span class="math inline">\(4.761\pm0.23\)</span>）</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">表 8.1</td>
+<td style="text-align: left;">全参数扫描</td>
+<td style="text-align: left;">同上</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">表 8.3</td>
+<td style="text-align: left;"><span class="math inline">\(p=2\)</span> 末层方差</td>
+<td style="text-align: left;"><code>qaoa_p2_front.py/json</code>（P1 伴随梯度 <span class="math inline">\(1.6\times10^{-9}\)</span>）</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">表 8.4</td>
+<td style="text-align: left;">景观盆地</td>
+<td style="text-align: left;"><code>qaoa_landscape.json</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">(8.3)</td>
+<td style="text-align: left;">定理 8.6（<span class="math inline">\(d\)</span>-正则 <span class="math inline">\(p=2\)</span> 的 <span class="math inline">\(\Omega(N^2)\)</span> 下界）</td>
+<td style="text-align: left;"><span class="math inline">\(F(\pi/2)\)</span> 与 <span class="math inline">\(\gamma_1\)</span> 无关、比值 <span class="math inline">\(2.0\)</span>（<span class="math inline">\(D=3\)</span>）/<span class="math inline">\(5.2\)</span>（<span class="math inline">\(D=4\)</span>）</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">(8.4)</td>
+<td style="text-align: left;">定理 8.7（<span class="math inline">\(p=3\)</span> 常数下界）</td>
+<td style="text-align: left;"><span class="math inline">\(p=3\)</span> 的 <span class="math inline">\(\beta_1=\beta_2=\pi/2\)</span> 值等于 <span class="math inline">\(p=2\)</span> 相位态值</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">(8.5)</td>
+<td style="text-align: left;">引理 8.8（Lipschitz 界）</td>
+<td style="text-align: left;">数值：<span class="math inline">\(g(\pi/2)=N^2/4\)</span>、<span class="math inline">\(\max|\beta|\le2N\)</span>、<span class="math inline">\(\max|g&#39;|\approx20\)</span>–<span class="math inline">\(54\)</span>（<span class="math inline">\(N=6\)</span>–<span class="math inline">\(10\)</span>）远低于界</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">(8.6)</td>
+<td style="text-align: left;">定理 8.9（无损下界）</td>
+<td style="text-align: left;">同上 + 表 8.5（<span class="math inline">\(F(\pi/2)=N^2/16\)</span> 精确）</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">(8.7)</td>
+<td style="text-align: left;">引理 8.11（混合方差）</td>
+<td style="text-align: left;">数值：<span class="math inline">\(\operatorname{Var}_{\beta_1}[\partial_{\beta_2}C]=1.86N^2\)</span>（<span class="math inline">\(N=6..12\)</span>），远低于界 <span class="math inline">\(20N^2D^2\)</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">(8.8)</td>
+<td style="text-align: left;">定理 8.12（前层 <span class="math inline">\(\beta_1\)</span>）</td>
+<td style="text-align: left;">角平均 <span class="math inline">\(\operatorname{Var}_{\beta_1}=3.83,7.51\)</span>（<span class="math inline">\(N=8,10\)</span>）≫ 界</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">(8.9)</td>
+<td style="text-align: left;">定理 8.14（前层 <span class="math inline">\(\gamma_1\)</span> 锚点）</td>
+<td style="text-align: left;">数值：矩阵元对构型 std <span class="math inline">\(\sim10^{-16}\)</span>、<span class="math inline">\(K=-0.427\)</span>（<span class="math inline">\(\beta_1=1.2,\beta_2=0.9\)</span>）</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">(8.10)</td>
+<td style="text-align: left;">引理 8.15（混合方差）</td>
+<td style="text-align: left;">数值：<span class="math inline">\(1.88N^2\)</span>、<span class="math inline">\(0.75N^2\)</span>（<span class="math inline">\(N=6\)</span>–<span class="math inline">\(10\)</span>）<span class="math inline">\(\le\)</span> 界 <span class="math inline">\(180N^2D^2\)</span>、<span class="math inline">\(20N^2D^2\)</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">(8.11)</td>
+<td style="text-align: left;">定理 8.16（测度型）</td>
+<td style="text-align: left;">窗口 <span class="math inline">\(\delta\)</span> 与 <span class="math inline">\(N\)</span> 无关；平均 <span class="math inline">\(\ge(\delta^3/\pi^3)\)</span>·锚点值</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">表 8.5</td>
+<td style="text-align: left;">Fejér 界的紧度标定</td>
+<td style="text-align: left;">环图 <span class="math inline">\(p=2\)</span>：<span class="math inline">\(\mathbb E\)</span> 为 <span class="math inline">\(F(\pi/2)\)</span> 的 <span class="math inline">\(0.83\)</span>–<span class="math inline">\(0.89\)</span> 倍</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="八低深度甜点窗口gamma_p-的精确式与四缺口扫描">八、低深度甜点窗口：<span class="math inline">\(\gamma_p\)</span> 的精确式与四缺口扫描</h2>
+<h3 id="定理任意-p末层-gamma-的-beta-平均谱功率">8.1 定理（任意 <span class="math inline">\(p\)</span>，末层 <span class="math inline">\(\gamma\)</span> 的 <span class="math inline">\(\beta\)</span>-平均谱功率）</h3>
+<p>设末层为 <span class="math inline">\(e^{-i\beta_pB}e^{-i\gamma_pC}\)</span>，<span class="math inline">\(|\phi\rangle\)</span> 为末层之前的状态。记 <span class="math inline">\(\beta_d,\gamma_d\)</span> 为 <span class="math inline">\(|\phi\rangle\)</span> 在 <span class="math inline">\(ZY/YZ\)</span> 与 <span class="math inline">\(YY\)</span> 转移上的相干和（配对 <span class="math inline">\(\Delta C=d\)</span>）。则对任意 <span class="math inline">\(p\)</span>：</p>
+<p><span class="math display">\[
+\mathbb E_{\beta_p}\operatorname{Var}_{\gamma_p}[C]
+=\sum_{d\ne0}\left(\frac{|\beta_d|^2}{8}+\frac{3|\gamma_d|^2}{8}\right). \tag{8.1}
+\]</span></p>
+<p><strong>证明</strong>：由 (4.1)，<span class="math inline">\(O=e^{i\beta B}Ce^{-i\beta B}=\sum_e[Z_iZ_j\cos^22\beta+(Z_iY_j+Y_iZ_j)\sin2\beta\cos2\beta+Y_iY_j\sin^22\beta]\)</span>。<span class="math inline">\(ZZ\)</span> 项对角，故 <span class="math inline">\(d\ne0\)</span> 的傅里叶系数只有后两项：<span class="math inline">\(c_d(\beta)=\beta_d\sin2\beta\cos2\beta+\gamma_d\sin^22\beta\)</span>。对 <span class="math inline">\(\beta\)</span> 平均用 <span class="math inline">\(\mathbb E[\cos^4]=\mathbb E[\sin^4]=\frac38\)</span>、<span class="math inline">\(\mathbb E[\sin^2\cos^2]=\frac18\)</span>、<span class="math inline">\(\mathbb E[\sin^3\cos]=0\)</span>，得 <span class="math inline">\(\mathbb E_\beta|c_d|^2=\frac18|\beta_d|^2+\frac38|\gamma_d|^2\)</span>；对 <span class="math inline">\(d\ne0\)</span> 求和即 (8.1)。</p>
+<p>数值（3-正则，<span class="math inline">\(p=2,3\)</span>）：公式 <span class="math inline">\(3.782\)</span> vs <span class="math inline">\(3.905\pm0.18\)</span>（<span class="math inline">\(N=6,p=2\)</span>）、<span class="math inline">\(4.42\)</span> vs <span class="math inline">\(4.43\pm0.19\)</span>（<span class="math inline">\(N=8,p=2\)</span>）、<span class="math inline">\(0.661\)</span> vs <span class="math inline">\(0.630\pm0.025\)</span>（<span class="math inline">\(N=8,p=3\)</span>）。</p>
+<h3 id="推论p1-闭式">8.2 推论（<span class="math inline">\(p=1\)</span> 闭式）</h3>
+<p><span class="math inline">\(|\phi\rangle=|+\rangle\)</span> 时，<span class="math inline">\(\beta_d=a_d\)</span>、<span class="math inline">\(\gamma_d=b_d\)</span> 是配置计数，(8.1) 化为</p>
+<p><span class="math display">\[
+\mathbb E_{\beta,\gamma}\operatorname{Var}_\gamma[C]=\sum_{d\ne0}\left(\frac{|a_d|^2}{8}+\frac{3|b_d|^2}{8}\right). \tag{8.2}
+\]</span></p>
+<p>数值（3-正则 <span class="math inline">\(N=8\)</span>）：公式 <span class="math inline">\(4.605\)</span> vs MC <span class="math inline">\(4.761\pm0.23\)</span>（<span class="math inline">\(0.7\sigma\)</span>）。</p>
+<h3 id="命题状态无关的逐点下界不成立">8.3 命题（状态无关的逐点下界不成立）</h3>
+<p><span class="math inline">\(\beta_p\in\{0,\pi/2\}\)</span> 时 <span class="math inline">\(\sin2\beta_p=0\)</span>，故 <span class="math inline">\(c_d=0\)</span>（<span class="math inline">\(d\ne0\)</span>）、<span class="math inline">\(\operatorname{Var}_{\gamma_p}[C]=0\)</span>，对任意态。因此”普适下界”的正确形式是 (8.1) 的 <span class="math inline">\(\beta\)</span>-平均（或带态因子 <span class="math inline">\(\beta_d,\gamma_d\)</span> 的逐点式）；状态无关的逐点下界在构造上为零。</p>
+<h3 id="四缺口扫描">8.4 四缺口扫描</h3>
+<p><strong>(1) 全参数（<span class="math inline">\(2p\)</span> 个参数）</strong>：伴随梯度与中心差分一致到 <span class="math inline">\(1.5\times10^{-10}\)</span>；对随机角度取方差，记录最坏参数的 <span class="math inline">\(\min_k\operatorname{Var}[\partial_kC]\)</span>：</p>
+<p>表 8.1（节选；完整数据在 <code>qaoa_sweetspot_scan.json</code>）</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p=1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p=2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p=3\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p=4\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p=5\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p=6\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">cycle</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">34.6</td>
+<td style="text-align: right;">23.1</td>
+<td style="text-align: right;">28.8</td>
+<td style="text-align: right;">21.9</td>
+<td style="text-align: right;">27.6</td>
+<td style="text-align: right;">25.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">ladder</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">53.8</td>
+<td style="text-align: right;">36.8</td>
+<td style="text-align: right;">19.3</td>
+<td style="text-align: right;">13.4</td>
+<td style="text-align: right;">16.6</td>
+<td style="text-align: right;">11.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">3-正则</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">70.6–89.6</td>
+<td style="text-align: right;">47.2–49.5</td>
+<td style="text-align: right;">47.6–50.1</td>
+<td style="text-align: right;">36.2–43</td>
+<td style="text-align: right;">26.6–28.7</td>
+<td style="text-align: right;">20.8–25.9</td>
+</tr>
+<tr>
+<td style="text-align: left;">3-正则</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">106–118</td>
+<td style="text-align: right;">67.4–108</td>
+<td style="text-align: right;">61.6–69.5</td>
+<td style="text-align: right;">36.9–42</td>
+<td style="text-align: right;">43.6–48.4</td>
+<td style="text-align: right;">29.3–32.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">3-正则</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">149–170</td>
+<td style="text-align: right;">119–127</td>
+<td style="text-align: right;">89.3–89.4</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<p>三条结论：<span class="math inline">\(p\le6\)</span>、<span class="math inline">\(N\le12\)</span> 内无指数衰减（最坏参数方差 <span class="math inline">\(O(1)\)</span>–<span class="math inline">\(O(10^2)\)</span>）；固定 <span class="math inline">\(p\)</span> 随 <span class="math inline">\(N\)</span> 增长（<span class="math inline">\(p=1\)</span> 约 <span class="math inline">\(N^2\)</span>，<span class="math inline">\(p\ge2\)</span> 约 <span class="math inline">\(N\)</span>）；固定 <span class="math inline">\(N\)</span> 随 <span class="math inline">\(p\)</span> 缓慢下降（<span class="math inline">\(p=6\)</span> 仍 <span class="math inline">\(p=1\)</span> 的 <span class="math inline">\(1/3\)</span>–<span class="math inline">\(1/5\)</span>，阈值 <span class="math inline">\(p^*(N)&gt;6\)</span>）。</p>
+<p><strong>(2) 近似比（3-正则）</strong>：多起点 BFGS 与暴力最优割比：<span class="math inline">\(p=1\)</span>：<span class="math inline">\(0.769\)</span>–<span class="math inline">\(0.849\)</span>；<span class="math inline">\(p=2\)</span>：<span class="math inline">\(0.835\)</span>–<span class="math inline">\(0.943\)</span>；<span class="math inline">\(p=3\)</span>：<span class="math inline">\(0.932\)</span>–<span class="math inline">\(0.977\)</span>（<span class="math inline">\(N=6\)</span>–<span class="math inline">\(12\)</span>；有限尺寸效应，不作渐近结论）。<strong>交集</strong>：<span class="math inline">\(N=10\)</span>、<span class="math inline">\(p=2\)</span> 时 <span class="math inline">\(\min_k\)</span> Var <span class="math inline">\(67\)</span>–<span class="math inline">\(108\)</span>（无 BP）且比值 <span class="math inline">\(0.883\)</span>；<span class="math inline">\(p=3\)</span> 时 <span class="math inline">\(62\)</span>–<span class="math inline">\(70\)</span> 且 <span class="math inline">\(0.932\)</span>——可训练窗口与高比值窗口在 <span class="math inline">\(p=2\)</span>–<span class="math inline">\(3\)</span> 上交叠。</p>
+<p><strong>(3) 相干桥</strong>：末层谱功率与状态的单翻转相干 <span class="math inline">\(K_2\)</span> 同量级（比值 <span class="math inline">\(0.9\)</span>–<span class="math inline">\(1.3\)</span>）：</p>
+<p>表 8.2</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">实例</th>
+<th style="text-align: right;"><span class="math inline">\(p\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(K_2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\operatorname{Var}_\gamma[C]\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=8\)</span>，sd=1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6.00</td>
+<td style="text-align: right;">6.44</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=8\)</span>，sd=1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.134</td>
+<td style="text-align: right;">0.124</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=8\)</span>，sd=1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2.60</td>
+<td style="text-align: right;">3.05</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=8\)</span>，sd=1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.335</td>
+<td style="text-align: right;">0.441</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(K_2\)</span> 即 Zb222 定理 2.1 的 <span class="math inline">\(x_\lambda\)</span> 在 QAOA 态上的对应：非阿贝尔末层的谱功率 <span class="math inline">\(=\)</span> 状态的标签相干 <span class="math inline">\(\times\)</span> 转移因子。</p>
+<h3 id="渐近标定p2前层参数与景观">8.5 渐近标定：<span class="math inline">\(p=2\)</span>、前层参数与景观</h3>
+<p><strong>(1) <span class="math inline">\(p=2\)</span> 末层方差的大 <span class="math inline">\(N\)</span> 标定</strong>（3-正则，<span class="math inline">\(M=10\)</span>–<span class="math inline">\(18\)</span> 个随机角样本）：</p>
+<p>表 8.3</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;">6</th>
+<th style="text-align: right;">8</th>
+<th style="text-align: right;">10</th>
+<th style="text-align: right;">12</th>
+<th style="text-align: right;">14</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathbb E\operatorname{Var}_{\gamma_2}[C]\)</span></td>
+<td style="text-align: right;">2.08</td>
+<td style="text-align: right;">3.04</td>
+<td style="text-align: right;">5.66</td>
+<td style="text-align: right;">7.30</td>
+<td style="text-align: right;">7.58</td>
+</tr>
+</tbody>
+</table>
+<p>随 <span class="math inline">\(N\)</span> 增长（<span class="math inline">\(N=6\to14\)</span> 比值 <span class="math inline">\(3.6\)</span>，约 <span class="math inline">\(N^{1.3}\)</span>–<span class="math inline">\(N^{1.6}\)</span>，样本有限），无指数衰减。</p>
+<p><strong>(2) 前层参数</strong>（同批，<span class="math inline">\(p=2\)</span>，3-正则）：<span class="math inline">\(\operatorname{Var}[\partial_{\gamma_1}C]\)</span>：<span class="math inline">\(76.1,59.1,168,265,194\)</span>；<span class="math inline">\(\operatorname{Var}[\partial_{\beta_1}C]\)</span>：<span class="math inline">\(42.7,58.7,100,116,181\)</span>；最坏参数 <span class="math inline">\(\min_k\operatorname{Var}\)</span>：<span class="math inline">\(34.8,58.7,84.9,112,169\)</span>（<span class="math inline">\(N=6,\dots,14\)</span>）。前层与前层混入子参数的方差同样随 <span class="math inline">\(N\)</span> 增长。</p>
+<p><strong>(3) 景观盆地</strong>（3-正则，60 个随机起点，BFGS；成功占比 = 到达最好能量 <span class="math inline">\(+10^{-3}\)</span> 以内）：</p>
+<p>表 8.4</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p\)</span></th>
+<th style="text-align: right;">成功占比</th>
+<th style="text-align: right;">局部极小数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">6</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.92</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">6</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td style="text-align: left;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.18</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td style="text-align: left;">8</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">8</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;">8</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.13</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td style="text-align: left;">10</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.93</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">10</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">10</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.18</td>
+<td style="text-align: right;">7</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：方差大（表 8.1）不等于好优化——成功占比随 <span class="math inline">\(p\)</span> 从 <span class="math inline">\(\sim0.93\)</span> 降到 <span class="math inline">\(\sim0.15\)</span>，局部极小数从 <span class="math inline">\(2\)</span> 增到 <span class="math inline">\(6\)</span>–<span class="math inline">\(11\)</span>。低深度可训与高深度难优化是两条不同的线。</p>
+<p><strong>(4) 与经典基线的窗口</strong>：3-正则 MaxCut 的已知 SDP 界 <span class="math inline">\(0.9326\)</span>。本篇小图比值：<span class="math inline">\(p=1\)</span>：<span class="math inline">\(0.769\)</span>–<span class="math inline">\(0.849\)</span>；<span class="math inline">\(p=2\)</span>：<span class="math inline">\(0.835\)</span>–<span class="math inline">\(0.943\)</span>；<span class="math inline">\(p=3\)</span>：<span class="math inline">\(0.932\)</span>–<span class="math inline">\(0.977\)</span>（<span class="math inline">\(N\le12\)</span>，有限尺寸）。按小图数据，<span class="math inline">\(p\ge3\)</span> 才够到 <span class="math inline">\(0.9326\)</span>，<span class="math inline">\(p=2\)</span> 在边缘；与表 8.1 的可训练窗口 <span class="math inline">\(p\le6\)</span> 取交集，得到 <span class="math inline">\(p\in[3,6]\)</span> 的候选窗口（有限尺寸，不作渐近结论）。</p>
+<p><strong>(5) 大 <span class="math inline">\(N\)</span> 与典型参数</strong>：环图的最优能量精确为 <span class="math inline">\(C_{\min}/N=-p/(p+1)\)</span>，相应的割近似比精确为 <span class="math inline">\((2p+1)/(2p+2)\)</span>（<span class="math inline">\(p=1,2,3\)</span>：<span class="math inline">\(0.750,5/6\approx0.833,7/8=0.875\)</span>；<span class="math inline">\(N=8\)</span>–<span class="math inline">\(16\)</span>，与 <span class="math inline">\(N\)</span> 无关，<span class="math inline">\(N\)</span> 为偶数、最优割 <span class="math inline">\(=N\)</span>）。角度分布：环图 CV <span class="math inline">\(0.35\)</span>–<span class="math inline">\(0.50\)</span>、3-正则 <span class="math inline">\(0.65\)</span>–<span class="math inline">\(0.80\)</span>；<span class="math inline">\(89\%\)</span>–<span class="math inline">\(99\%\)</span> 的角样本满足 <span class="math inline">\(F\ge\mathbb E F/10\)</span>，<span class="math inline">\(71\%\)</span>–<span class="math inline">\(97\%\)</span> 满足 <span class="math inline">\(F\ge\mathbb E F/3\)</span>——平均下界在多数参数点成立（下尾存在：<span class="math inline">\(p_{10}\)</span> 可低到均值的 <span class="math inline">\(1/10\)</span> 以下）。</p>
+<p><strong>Paley–Zygmund</strong>：<span class="math inline">\(\mathbb P(F\ge\tfrac12\mathbb E F)\ge\frac14(\mathbb E F)^2/\mathbb E[F^2]\)</span>；数值 <span class="math inline">\(\mathbb E[F^2]/(\mathbb E F)^2=1.13\)</span>–<span class="math inline">\(1.63\)</span>（环图与 3-正则，<span class="math inline">\(p=2,3\)</span>），故至少 <span class="math inline">\(15\%\)</span>–<span class="math inline">\(22\%\)</span> 的角点满足 <span class="math inline">\(F\ge\mathbb E F/2\)</span>——平均下界在正测度集上成立。</p>
+<p><strong>3-正则 <span class="math inline">\(N=12\)</span>–<span class="math inline">\(16\)</span></strong>（8–30 起点 BFGS）：<span class="math inline">\(p=2\)</span>：<span class="math inline">\(0.839,0.842,0.887\)</span>（<span class="math inline">\(N=12,14,16\)</span>）；<span class="math inline">\(p=3\)</span>：<span class="math inline">\(0.892\)</span>（<span class="math inline">\(N=12\)</span>，30 起点）、<span class="math inline">\(0.892\)</span>（<span class="math inline">\(N=14\)</span>，20 起点）。<span class="math inline">\(p=3\)</span> 的比值在 <span class="math inline">\(N=12\)</span>–<span class="math inline">\(16\)</span> 散布 <span class="math inline">\(0.89\)</span>–<span class="math inline">\(0.93\)</span>（<span class="math inline">\(0.892,0.892,0.929\)</span>；<span class="math inline">\(N=12,14\)</span> 用 20–30 起点、<span class="math inline">\(N=16\)</span> 用 2 起点），实例依赖、非系统趋势；<span class="math inline">\(p=2\)</span> 的 <span class="math inline">\(N=12\)</span>–<span class="math inline">\(18\)</span> 为 <span class="math inline">\(0.839\)</span>–<span class="math inline">\(0.887\)</span>。渐近边界未定。</p>
+<p><strong>(6) 无限尺寸极限（3-正则）</strong>：在无限 3-正则树的半径 <span class="math inline">\(p\)</span> 光锥上做腔/消息传递（<span class="math inline">\(p=1\)</span>：6 格点；<span class="math inline">\(p=2\)</span>：14 格点；<span class="math inline">\(p=3\)</span>：30 格点；<span class="math inline">\(p=1,2\)</span> 与精确 brute force 一致），多起点优化得 QAOA cut 分数：<span class="math inline">\(p=1\)</span>：<span class="math inline">\(0.6925\)</span>（与文献 <span class="math inline">\(0.6924\)</span> 一致）、<span class="math inline">\(p=2\)</span>：<span class="math inline">\(0.7559\)</span>、<span class="math inline">\(p=3\)</span>：<span class="math inline">\(0.7924\)</span>、<span class="math inline">\(p=4\)</span>：<span class="math inline">\(0.817\)</span>、<span class="math inline">\(p=5\)</span>：<span class="math inline">\(0.836\)</span>（多起点 BFGS；<span class="math inline">\(p=4,5\)</span> 的样本间散布 <span class="math inline">\(0.01\)</span>–<span class="math inline">\(0.02\)</span>，标注为最优值）。这是随机 3-正则图 <span class="math inline">\(N\to\infty\)</span> 的 cut 分数（相对 <span class="math inline">\(|E|\)</span>）。渐近最优割分数 <span class="math inline">\(\alpha_3\)</span> 的严格区间为 <span class="math inline">\([0.912,\ 0.92386]\)</span>（下界来自大围长 3-正则图的可构造割、上界为 1RSB/2RSB 界），故比值 <span class="math inline">\(q_p/\alpha_3\)</span> 落在 <span class="math display">\[
+\begin{array}{c|ccccc}
+p&amp;1&amp;2&amp;3&amp;4&amp;5\\\hline
+q_p/\alpha_3&amp;[0.750,0.759]&amp;[0.818,0.829]&amp;[0.858,0.869]&amp;[0.884,0.896]&amp;[0.905,0.917]
+\end{array}
+\]</span> <span class="math inline">\(p=5\)</span> 的比值约 <span class="math inline">\(0.91\)</span>，仍低于 SDP 相对最优割的 <span class="math inline">\(0.9326\)</span>（后者对一切 3-正则图成立，口径不同）。</p>
+<h3 id="定理d-正则图p2-的-omegan2-下界">8.6 定理（<span class="math inline">\(d\)</span>-正则图，<span class="math inline">\(p=2\)</span> 的 <span class="math inline">\(\Omega(N^2)\)</span> 下界）</h3>
+<p>对任意 <span class="math inline">\(D\)</span>-正则图（<span class="math inline">\(D\)</span> 固定）、<span class="math inline">\(p=2\)</span>：</p>
+<p><span class="math display">\[
+\mathbb E_{\beta_1,\gamma_1,\beta_2}\operatorname{Var}_{\gamma_2}[C]
+\;\ge\;\frac{N^2D^2\,2^{-2D-2}}{5}
+\;=\;\Omega(N^2).
+\tag{8.3}
+\]</span></p>
+<p>特别地 <span class="math inline">\(D=2\)</span>（环图）：<span class="math inline">\(\ge N^2/80\)</span>。<strong>对一切 <span class="math inline">\(N\)</span> 成立，按 <span class="math inline">\(N^2\)</span> 增长</strong>——<span class="math inline">\(p=2\)</span> 的末层方差在任意 <span class="math inline">\(d\)</span>-正则图上都不指数小。</p>
+<p><strong>证明</strong>： 1. 由定理 8.1，<span class="math inline">\(F(\beta_1,\gamma_1):=\mathbb E_{\beta_2}\operatorname{Var}_{\gamma_2}[C]\ge0\)</span> 是 <span class="math inline">\((\beta_1,\gamma_1)\)</span> 的三角多项式；单格点混入子共轭至多给出 2 个 <span class="math inline">\(\cos2\beta_1/\sin2\beta_1\)</span> 因子，模方后 <span class="math inline">\(\phi=2\beta_1\)</span> 方向的次数 <span class="math inline">\(\le4\)</span>（与 <span class="math inline">\(N\)</span> 无关）。 2. 在 <span class="math inline">\(\beta_1=\pi/2\)</span>：混入子为 <span class="math inline">\((-i)^NX^{\otimes N}\)</span>，态为相位态（差全局相位）。单翻转的 <span class="math inline">\(\Delta C=2D\)</span> 要求被翻转格点的 <span class="math inline">\(D\)</span> 个邻点全与它相反（唯一配置），此时边值 <span class="math inline">\(C_e=-1\)</span>；每条边两个转移项各贡献 <span class="math inline">\(i e^{-2iD\gamma_1}2^{-D}\)</span>，<span class="math inline">\(ND/2\)</span> 条边共 <span class="math inline">\(ND\,i e^{-2iD\gamma_1}2^{-D}\)</span>。故 <span class="math inline">\(|\beta_{\pm2D}|=ND2^{-D}\)</span>，<span class="math inline">\(F(\pi/2)\ge(|\beta_{2D}|^2+|\beta_{-2D}|^2)/8=N^2D^22^{-2D-2}\)</span>。 3. 记 <span class="math inline">\(h(\beta_1)=\mathbb E_{\gamma_1}F\)</span>，则 <span class="math inline">\(h\ge0\)</span>、<span class="math inline">\(\phi=2\beta_1\)</span> 方向次数 <span class="math inline">\(\le4\)</span>、<span class="math inline">\(h(\pi/2)=F(\pi/2)\)</span>（<span class="math inline">\(\beta_1=\pi/2\)</span> 时 <span class="math inline">\(F\)</span> 与 <span class="math inline">\(\gamma_1\)</span> 无关）。<span class="math inline">\(h\)</span> 以 <span class="math inline">\(\pi\)</span> 为周期；Fejér：<span class="math inline">\(\max h\le5\,\mathbb E h\)</span>，故 <span class="math inline">\(\mathbb E F\ge h(\pi/2)/5\ge N^2D^22^{-2D-2}/5\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值核对</strong>：<span class="math inline">\(F(\pi/2)\)</span> 与 <span class="math inline">\(\gamma_1\)</span> 无关（<span class="math inline">\(\gamma_1=0.3\)</span> 与 <span class="math inline">\(1.1\)</span> 的差 <span class="math inline">\(&lt;10^{-15}\)</span>）；比值 <span class="math inline">\(F(\pi/2)/[N^2D^22^{-2D-2}]\)</span> 在 <span class="math inline">\(D=3\)</span> 时 <span class="math inline">\(2.08,2.01,2.01\)</span>、<span class="math inline">\(D=4\)</span> 时 <span class="math inline">\(5.16,5.23\)</span>（<span class="math inline">\(N=6,8,10\)</span>）——下界成立且只差常数倍。<span class="math inline">\(D=2\)</span> 时 <span class="math inline">\(F(\pi/2)=N^2/16\)</span> 恰等于下界（只有 <span class="math inline">\(\pm4\)</span> 两支）。</p>
+<h3 id="定理p3-的常数下界">8.7 定理（<span class="math inline">\(p=3\)</span> 的常数下界）</h3>
+<p>对任意 <span class="math inline">\(D\)</span>-正则图、<span class="math inline">\(p=3\)</span>：</p>
+<p><span class="math display">\[
+\mathbb E_{\beta_1,\gamma_1,\beta_2,\gamma_2,\beta_3}\operatorname{Var}_{\gamma_3}[C]
+\;\ge\;\frac{N^2D^2\,2^{-2D-2}}{25}.
+\tag{8.4}
+\]</span></p>
+<p>即 <span class="math inline">\(N^2\)</span> 标度（<span class="math inline">\(D=2\)</span>：<span class="math inline">\(N^2/400\)</span>；<span class="math inline">\(D=3\)</span>：<span class="math inline">\(9N^2/6400\)</span>；<span class="math inline">\(D=4\)</span>：<span class="math inline">\(N^2/1600\)</span>）——<span class="math inline">\(p=3\)</span> 无 BP。</p>
+<p><strong>证明</strong>： 1. <span class="math inline">\(F(\beta_1,\gamma_1,\beta_2,\gamma_2):=\mathbb E_{\beta_3}\operatorname{Var}_{\gamma_3}[C]\ge0\)</span>（定理 8.1）。 2. 在 <span class="math inline">\(\beta_1=\pi/2\)</span>：<span class="math inline">\(M_1P_1|+\rangle=(-i)^NX^{\otimes N}P_1|+\rangle=(-i)^NP_1|+\rangle\)</span>（相位态；<span class="math inline">\(C\)</span> 在全局翻转下不变），故末层前态为 <span class="math inline">\(M_2P_2\)</span>(相位态，角度 <span class="math inline">\(\gamma_1\)</span>)——单层态，混入子 <span class="math inline">\(\beta_2\)</span>、相位 <span class="math inline">\(\gamma_1+\gamma_2\)</span>。于是 <span class="math inline">\(F(\pi/2;\gamma_1,\beta_2,\gamma_2)=f(\beta_2,\gamma_1+\gamma_2)\)</span>，<span class="math inline">\(f\)</span> 为单层 <span class="math inline">\(F\)</span>。 3. <span class="math inline">\(\gamma_1+\gamma_2\)</span> 在均匀平均下仍均匀，故 <span class="math inline">\(h(\pi/2):=\mathbb E_{\gamma_1,\beta_2,\gamma_2}F(\pi/2;\cdot)=\mathbb E_{\beta_2,\gamma}f(\beta_2,\gamma)\ge N^2D^22^{-2D-2}/5\)</span>（定理 8.6：一维 Fejér 分母 5 + <span class="math inline">\(f(\pi/2)=N^2D^22^{-2D-2}\)</span>）。 4. <span class="math inline">\(h(\beta_1):=\mathbb E_{\gamma_1,\beta_2,\gamma_2}F\)</span> 非负、以 <span class="math inline">\(\pi\)</span> 为周期（<span class="math inline">\(\phi=2\beta_1\)</span> 次数 <span class="math inline">\(\le4\)</span>）；Fejér：<span class="math inline">\(\mathbb E_{\beta_1}h\ge h(\pi/2)/5\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值核对</strong>：<span class="math inline">\(p=3\)</span>、<span class="math inline">\(\beta_1=\beta_2=\pi/2\)</span> 时 <span class="math inline">\(F\)</span> 等于 <span class="math inline">\(p=2\)</span> 的相位态值（<span class="math inline">\(N=6\)</span>：<span class="math inline">\(2.6367\)</span>；<span class="math inline">\(N=8\)</span>：<span class="math inline">\(4.5264\)</span>），且与 <span class="math inline">\(\gamma_1,\gamma_2\)</span> 无关（三组角度差 <span class="math inline">\(&lt;10^{-15}\)</span>）。</p>
+<p><strong>一般 <span class="math inline">\(p\)</span></strong>：逐层迭代（每层在 <span class="math inline">\(\beta_k=\pi/2\)</span> 折叠一层相位，再用一维 Fejér）给出 <span class="math inline">\(\mathbb E\operatorname{Var}\ge5^{-(p-1)}N^2D^22^{-2D-2}=\Omega_p(N^2)\)</span>——每层只损失常数因子 5，深度窗口达 <span class="math inline">\(p=O(\log N)\)</span>。§8.8 的无损路线给出同一 <span class="math inline">\(N^2\)</span> 标度的另一证明。</p>
+<h3 id="无损下界局部对易子">8.8 无损下界：局部对易子</h3>
+<p>Fejér 每层只损失常数因子 <span class="math inline">\(5\)</span>（<span class="math inline">\(\S8.6\)</span>）；<strong>局域对易子</strong>路线给出同一 <span class="math inline">\(N^2\)</span> 标度的另一证明，并给出去掉 <span class="math inline">\(5\)</span> 的窗口论证。</p>
+<p id="lem-8-8"><strong>引理 8.8（Lipschitz 界）</strong>：<span class="math inline">\(g(\beta_1)=\mathbb E_{\gamma_1}|\beta_{2D}|^2\)</span> 满足 <span class="math display">\[
+|g(\beta_1)-g(\pi/2)|\le4N^2D^2(D+1)\,|\beta_1-\pi/2|. \tag{8.5}
+\]</span></p>
+<p><strong>证明</strong>：<span class="math inline">\(\beta_{2D}=\sum_{\text{terms}}\langle\psi|M_1^\dagger A_{\text{term}}M_1|\psi\rangle\)</span>，每个 <span class="math inline">\(A_{\text{term}}\)</span> 支撑在 <span class="math inline">\(\{j\}\cup N(j)\)</span>（<span class="math inline">\(D+1\)</span> 个格点）且 <span class="math inline">\(\|A_{\text{term}}\|\le1\)</span>，共 <span class="math inline">\(ND\)</span> 项，故 <span class="math inline">\(|\beta_{2D}|\le ND\)</span>。求导得 <span class="math inline">\(\partial_{\beta_1}\beta_{2D}=i\langle\psi|M_1^\dagger[B,A]M_1|\psi\rangle\)</span>（<span class="math inline">\(A=\sum A_{\text{term}}\)</span>）；<span class="math inline">\([B,A_{\text{term}}]\)</span> 支撑在 <span class="math inline">\(D+1\)</span> 个格点、范数 <span class="math inline">\(\le2(D+1)\)</span>，故 <span class="math inline">\(\|[B,A]\|\le2ND(D+1)\)</span>、<span class="math inline">\(|\partial_{\beta_1}\beta_{2D}|\le2ND(D+1)\)</span>，于是 <span class="math inline">\(|g&#39;|\le2|\beta_{2D}|\,|\partial_{\beta_1}\beta_{2D}|\le4N^2D^2(D+1)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p id="thm-8-9"><strong>定理 8.9（无损下界，<span class="math inline">\(p=2\)</span>）</strong>：任意 <span class="math inline">\(D\)</span>-正则图， <span class="math display">\[
+\mathbb E_{\beta_1,\gamma_1,\beta_2}\operatorname{Var}_{\gamma_2}[C]
+\;\ge\;\frac{N^2D^2\,2^{-4D}}{64\pi(D+1)}
+\;=\;\Omega_D(N^2). \tag{8.6}
+\]</span></p>
+<p><strong>证明</strong>：由 §8.6 的计数，<span class="math inline">\(g(\pi/2)=N^2D^2 2^{-2D}\)</span>。由 (8.5)，在 <span class="math inline">\(|\beta_1-\pi/2|\le\delta:=2^{-2D}/[8(D+1)]\)</span>（<strong>与 <span class="math inline">\(N\)</span> 无关</strong>）内 <span class="math inline">\(g\ge g(\pi/2)/2\)</span>；又由 (8.1) 与 <span class="math inline">\(|\beta_{-2D}|=|\beta_{2D}|\)</span>，<span class="math inline">\(F\ge(|\beta_{2D}|^2+|\beta_{-2D}|^2)/8=|\beta_{2D}|^2/4\)</span>，故 <span class="math inline">\(\mathbb E_{\gamma_1}F\ge g/4\)</span>；对均匀 <span class="math inline">\(\beta_1\)</span> 积分得 <span class="math inline">\(\mathbb E F\ge\delta g(\pi/2)/(8\pi)=N^2D^2 2^{-4D}/[64\pi(D+1)]\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p id="cor-8-10"><strong>推论 8.10（固定 <span class="math inline">\(p\)</span> 与环图深度）</strong>： (a) <strong>任意 <span class="math inline">\(D\)</span>-正则图、固定 <span class="math inline">\(p\)</span></strong>：逐层折叠同一论证，固定 <span class="math inline">\(p\)</span> 有 <span class="math inline">\(\mathbb E\operatorname{Var}_{\gamma_p}[C]\ge c_{p,D}N^2\)</span>（<span class="math inline">\(c_{p,D}&gt;0\)</span> 只依赖 <span class="math inline">\(p,D\)</span>）。 (b) <strong>环图（<span class="math inline">\(D=2\)</span>）的深度窗口</strong>：环图上第 <span class="math inline">\(k\)</span> 层被后 <span class="math inline">\(p-k\)</span> 层共轭，光锥支撑 <span class="math inline">\(\le2(p-k)+3\)</span>、保留因子 <span class="math inline">\(\Omega(1/(2(p-k)+3))\)</span>，<span class="math inline">\(p-1\)</span> 层乘积 <span class="math inline">\(\Omega((c/p)^{p-1})\)</span>，故 <span class="math display">\[\mathbb E\operatorname{Var}_{\gamma_p}[C]\ \ge\ N^2(c/p)^{p-1}.\]</span> 三个分档（均在环图上）：①固定 <span class="math inline">\(p\)</span>：<span class="math inline">\(\Omega_p(N^2)\)</span>；②<span class="math inline">\(p=o(\log N/\log\log N)\)</span>：<span class="math inline">\(N^{2-o(1)}\)</span>；③<span class="math inline">\(p=O(\log N/\log\log N)\)</span>：<span class="math inline">\(N^{2-O(1)}\)</span>（指数依赖深度的常数，不能写成 <span class="math inline">\(N^{2-o(1)}\)</span>）。</p>
+<p><strong>界不紧的标定（精确 <span class="math inline">\(F\)</span>）</strong>：把末层谱功率写成转移系数的精确式 <span class="math inline">\(F=(|\beta_4|^2+|\beta_{-4}|^2+3|\gamma_4|^2+3|\gamma_{-4}|^2)/8\)</span>（<span class="math inline">\(p=2\)</span>，环图），对 <span class="math inline">\((\beta_1,\gamma_1)\)</span> 平均：</p>
+<p>表 8.5（环图，<span class="math inline">\(p=2\)</span>，200 个角样本）</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;">6</th>
+<th style="text-align: right;">8</th>
+<th style="text-align: right;">10</th>
+<th style="text-align: right;">12</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(F(\pi/2)\)</span>（精确）</td>
+<td style="text-align: right;">2.250</td>
+<td style="text-align: right;">4.000</td>
+<td style="text-align: right;">6.250</td>
+<td style="text-align: right;">9.000</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathbb E F\)</span></td>
+<td style="text-align: right;">1.871</td>
+<td style="text-align: right;">3.355</td>
+<td style="text-align: right;">5.273</td>
+<td style="text-align: right;">7.236</td>
+</tr>
+<tr>
+<td style="text-align: left;">与 <span class="math inline">\(F(\pi/2)\)</span> 之比</td>
+<td style="text-align: right;">0.832</td>
+<td style="text-align: right;">0.839</td>
+<td style="text-align: right;">0.844</td>
+<td style="text-align: right;">0.804</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(F(\pi/2)=N^2/16\)</span> 精确成立；平均是它的 <span class="math inline">\(0.80\)</span>–<span class="math inline">\(0.84\)</span> 倍、即 <span class="math inline">\(\sim N^2/21\)</span>——比 (8.3) 的界 <span class="math inline">\(N^2/80\)</span> 大 <span class="math inline">\(\sim4\)</span> 倍，同阶。</p>
+<p><strong>无损下界（定理 8.9）</strong>：<span class="math inline">\(\mathbb E\operatorname{Var}_{\gamma_2}[C]\ge N^2D^22^{-4D}/[64\pi(D+1)]\)</span> 对任意 <span class="math inline">\(D\)</span>-正则图无条件成立；推论 8.10 把它推到任意固定 <span class="math inline">\(p\)</span>。</p>
+<h3 id="前层参数beta_1-的下界">8.9 前层参数：<span class="math inline">\(\beta_1\)</span> 的下界</h3>
+<p>末层定理只管 <span class="math inline">\(\gamma_p\)</span>。对前层的第一个混入子 <span class="math inline">\(\beta_1\)</span>（<span class="math inline">\(p=2\)</span>），同一路线（折叠 + 局部对易子）也能给出 <span class="math inline">\(\Omega(N^2)\)</span>：</p>
+<p id="lem-8-11"><strong>引理 8.11（混合方差）</strong>：记 <span class="math inline">\(f(\beta_1):=\partial_{\beta_2}C\)</span>，则 <span class="math display">\[
+\operatorname{Var}_{\beta_1}[f]\le20N^2D^2. \tag{8.7}
+\]</span></p>
+<p><strong>证明</strong>：<span class="math inline">\(f(\beta_1)=\langle\varphi|M_1^\dagger AM_1|\varphi\rangle\)</span>，<span class="math inline">\(A=iP_2^\dagger M_2^\dagger[B,C]M_2P_2\)</span>，而 <span class="math inline">\([B,C]=\sum_u\sum_{v\sim u}(-2iY_uZ_v)\)</span> 是 <span class="math inline">\(ND\)</span> 个 2-格点局域项（每项范数 2）。每个局域项作为 <span class="math inline">\(\beta_1\)</span> 的函数只有 5 个 <span class="math inline">\(B\)</span>-频率（<span class="math inline">\(0,\pm2,\pm4\)</span>），故其方差 <span class="math inline">\(\le5\cdot2^2=20\)</span>；由 <span class="math inline">\(\operatorname{Var}(\sum g)\le(\sum\sqrt{\operatorname{Var}g})^2\)</span> 得 (8.7)。<span class="math inline">\(\blacksquare\)</span></p>
+<p id="thm-8-12"><strong>定理 8.12（前层 <span class="math inline">\(\beta_1\)</span> 的 <span class="math inline">\(\Omega(N^2)\)</span> 下界，<span class="math inline">\(p=2\)</span>）</strong>：任意 <span class="math inline">\(D\)</span>-正则图， <span class="math display">\[
+\mathbb E_{\beta_1,\beta_2,\gamma_1,\gamma_2}\operatorname{Var}_{\beta_1}[C]
+\;\ge\;\frac{N^2D^2\,2^{-4D}}{256\pi\sqrt{20}}
+\;=\;\Omega_D(N^2). \tag{8.8}
+\]</span></p>
+<p><strong>证明</strong>：在折叠构型 <span class="math inline">\(\beta_2=\pi/2\)</span> 下 <span class="math inline">\(O=P_2^\dagger M_2^\dagger CM_2P_2=C\)</span>（对任意图），故 <span class="math inline">\(\operatorname{Var}_{\beta_1}\)</span> 的基值 <span class="math inline">\(=(G^2+G_{\rm YY}^2)/8\ge G^2/8\)</span>，其中 <span class="math inline">\(G(\gamma_1)=\sum_d\beta_d(0)e^{-id\gamma_1}=\langle\varphi|(\mathrm{ZY}+\mathrm{YZ})|\varphi\rangle\)</span> 是厄米算符的期望、<strong>恒为实数</strong>（<span class="math inline">\(G(\gamma_1)^2\)</span> 无需取模）。由 Parseval，<span class="math inline">\(\mathbb E_{\gamma_1}[G^2]=\sum_d|\beta_d(0)|^2\ge|\beta_{2D}(0)|^2=N^2D^22^{-2D}\)</span>（§8.6 第 2 步的计数），故基值的 <span class="math inline">\(\gamma_1\)</span> 平均 <span class="math inline">\(\ge N^2D^22^{-2D}/8\)</span>。稳定性：<span class="math inline">\(\operatorname{Var}\le|E|^2=(ND/2)^2=N^2D^2/4\)</span>（能量范围界）；由引理 8.11，<span class="math inline">\(|d\operatorname{Var}/d\beta_2|\le2\sqrt{\operatorname{Var}}\sqrt{20}ND\le\sqrt{20}N^2D^2\)</span>，故窗口 <span class="math inline">\(\delta=\operatorname{Var}/(2L)\ge\operatorname{Var}/(2\sqrt{20}N^2D^2)\)</span>；对 <span class="math inline">\(\beta_2\)</span> 在窗口内积分得 <span class="math inline">\(\ge\delta\operatorname{Var}/(2\pi)=\operatorname{Var}^2/(4\pi\sqrt{20}N^2D^2)\)</span>，再对 <span class="math inline">\(\gamma_1\)</span> 平均、用 Cauchy–Schwarz <span class="math inline">\(\mathbb E[G^4]\ge(\mathbb E[G^2])^2\)</span>：<span class="math inline">\(\mathbb E[\operatorname{Var}^2]\ge(N^2D^22^{-2D}/8)^2=N^4D^42^{-4D}/64\)</span>，最终 <span class="math inline">\(\ge N^2D^22^{-4D}/(256\pi\sqrt{20})\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>推论</strong>：<span class="math inline">\(\mathbb E\operatorname{Var}[\partial_{\beta_1}C]\ge4\cdot(8.8)\)</span>（<span class="math inline">\(B\)</span> 谱为偶数）；数值上角平均 <span class="math inline">\(\operatorname{Var}_{\beta_1}=3.83,7.51\)</span>（<span class="math inline">\(N=8,10\)</span>），远高于 (8.8) 的常数——界成立但松。</p>
+<p><strong>边界</strong>：本定理只处理 <span class="math inline">\(p=2\)</span> 的 <span class="math inline">\(\beta_1\)</span>；<span class="math inline">\(\gamma_1\)</span> 另见 §8.10（锚点与三维测度窗口），<span class="math inline">\(k\ge2\)</span> 的前层参数不在本篇范围内。</p>
+<h3 id="前层-gamma_1锚点处的精确值">8.10 前层 <span class="math inline">\(\gamma_1\)</span>：锚点处的精确值</h3>
+<p>末层管 <span class="math inline">\(\gamma_p\)</span>，前层 <span class="math inline">\(\beta_1\)</span> 已在 §8.9 处理。前层 <span class="math inline">\(\gamma_1\)</span> 的折叠路线失效：<span class="math inline">\(\beta_2=\pi/2\)</span> 时 <span class="math inline">\(O=C\)</span>，能量与 <span class="math inline">\(\gamma_1\)</span> 无关；但 <span class="math inline">\(\gamma_2=0\)</span> 的锚点可精确求值。</p>
+<p id="lem-8-13"><strong>引理 8.13（单翻转矩阵元的均匀性）</strong>：<span class="math inline">\(p=2\)</span>、<span class="math inline">\(\gamma_2=0\)</span>、任意 <span class="math inline">\(\beta_1,\beta_2\)</span>、任意 <span class="math inline">\(D\)</span>-正则图。记 <span class="math inline">\(c_i=\cos2\beta_i\)</span>、<span class="math inline">\(s_i=\sin2\beta_i\)</span>（<span class="math inline">\(i=1,2\)</span>）与 <span class="math display">\[
+K(\beta_1,\beta_2)=c_1s_1\cos4\beta_2+c_2s_2\cos4\beta_1 .
+\]</span> 则对任意满足 <span class="math inline">\(\Delta_j=2D\)</span> 的构型对 <span class="math inline">\((s,s\oplus j)\)</span>， <span class="math display">\[
+O_{s\oplus j,s}=-\,iDK(\beta_1,\beta_2),\qquad O=M_1^\dagger M_2^\dagger CM_2M_1,
+\]</span> 与构型无关。</p>
+<p><strong>证明</strong>：<span class="math inline">\(M_2^\dagger CM_2=\sum_{e}(Z_ic_2+Y_is_2)(Z_jc_2+Y_js_2)\)</span>；<span class="math inline">\(M_1^\dagger\)</span> 共轭逐格点把 <span class="math inline">\(Z\mapsto Zc_1+Ys_1\)</span>、<span class="math inline">\(Y\mapsto Yc_1-Zs_1\)</span>。展开后，翻转 <span class="math inline">\(j\)</span> 的单翻转项每条关联边恰有一个 <span class="math inline">\(Y_j\)</span> 因子，逐边系数相同，设为 <span class="math inline">\(K\)</span>。矩阵元的自旋因子为 <span class="math inline">\((Z_u)_s(Y_j)_{s\oplus j,s}=s_u(-is_j)\)</span>；在 <span class="math inline">\(\Delta_j=2D\)</span> 下全部 <span class="math inline">\(D\)</span> 个邻点 <span class="math inline">\(s_u=-s_j\)</span>，故 <span class="math inline">\(s_u(-is_j)=i\)</span>，<span class="math inline">\(D\)</span> 条边求和给出 <span class="math inline">\(-iDK\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p id="thm-8-14"><strong>定理 8.14（前层 <span class="math inline">\(\gamma_1\)</span> 的锚点值，<span class="math inline">\(p=2\)</span>）</strong>：设 <span class="math inline">\(\gamma_2=0\)</span>、<span class="math inline">\(K(\beta_1,\beta_2)\ne0\)</span>，则 <span class="math display">\[
+\operatorname{Var}_{\gamma_1}[C]\ \ge\ 2N^2D^2K^2\,2^{-2D}\ =\ \Omega_D(N^2). \tag{8.9}
+\]</span></p>
+<p><strong>证明</strong>：<span class="math inline">\(\gamma_1\)</span>-傅里叶系数 <span class="math inline">\(q_{2D}\)</span> 是 <span class="math inline">\(\Delta=2D\)</span> 单翻转对之和：每格点 <span class="math inline">\(2^{N-D}\)</span> 对、每对 <span class="math inline">\(2^{-N}(-iDK)\)</span>，共 <span class="math inline">\(N\)</span> 个格点，故 <span class="math inline">\(q_{2D}=-iNDK2^{-D}\)</span>；<span class="math inline">\(C\)</span> 实给出 <span class="math inline">\(q_{-2D}=\overline{q_{2D}}\)</span>，于是 <span class="math inline">\(\operatorname{Var}_{\gamma_1}=\sum_{d\ne0}|q_d|^2\ge2|q_{2D}|^2=2N^2D^2K^22^{-2D}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读数</strong>：<span class="math inline">\(\beta_1=1.2\)</span>、<span class="math inline">\(\beta_2=0.9\)</span> 给 <span class="math inline">\(K=-0.427\)</span>，故 <span class="math inline">\(\operatorname{Var}_{\gamma_1}\ge0.365\,N^2D^22^{-2D}\)</span>——前层 <span class="math inline">\(\gamma_1\)</span> 的 <span class="math inline">\(N^2\)</span> 标度在某点精确确定，不依赖平均。</p>
+<p id="lem-8-15"><strong>引理 8.15（两个混合方差）</strong>：<span class="math inline">\(\gamma_2=0\)</span>，则对任意 <span class="math inline">\(\beta_1,\beta_2\)</span>， <span class="math display">\[
+\operatorname{Var}_{\gamma_1}[\partial_{\beta_1}C]\le180N^2D^2,\qquad
+\operatorname{Var}_{\gamma_1}[\partial_{\beta_2}C]\le20N^2D^2,\qquad
+\operatorname{Var}_{\gamma_1}[\partial_{\gamma_2}C]\le1152N^2D^4. \tag{8.10}
+\]</span></p>
+<p><strong>证明</strong>：<span class="math inline">\(C(\gamma_1)=\langle+|e^{i\gamma_1C}Oe^{-i\gamma_1C}|+rangle\)</span>，<span class="math inline">\(O=M_1^\dagger M_2^\dagger CM_2M_1\)</span>。<span class="math inline">\(\partial_{\beta_1}O=iM_1^\dagger[B,M_2^\dagger CM_2]M_1\)</span>，而 <span class="math inline">\([B,M_2^\dagger CM_2]\)</span> 的每个非零项来自某个 <span class="math inline">\(X_u\)</span> 与某个 2-格点项的交换子（支撑 <span class="math inline">\(\le2\)</span>），共 <span class="math inline">\(\le3ND\)</span> 项、每项范数 <span class="math inline">\(\le2\)</span>、<span class="math inline">\(\gamma_1\)</span>-频率 <span class="math inline">\(\le5\)</span>；由 <span class="math inline">\(\operatorname{Var}(\sum g)\le(\sum\sqrt{\operatorname{Var}g})^2\)</span> 得 <span class="math inline">\(180N^2D^2\)</span>。<span class="math inline">\(\partial_{\beta_2}O=iM_1^\dagger M_2^\dagger[B,C]M_2M_1\)</span>，而 <span class="math inline">\([B,C]\)</span> 是 <span class="math inline">\(ND\)</span> 个 2-格点项，同理得 <span class="math inline">\(20N^2D^2\)</span>。<span class="math inline">\(\partial_{\gamma_2}O=M_1^\dagger P_2^\dagger(i[C,M_2^\dagger CM_2])P_2M_1\)</span>，<span class="math inline">\([C,M_2^\dagger CM_2]\)</span> 的非零项支撑 <span class="math inline">\(\le3\)</span>、每项 <span class="math inline">\(\gamma_1\)</span>-频率 <span class="math inline">\(\le8\)</span>、范数 <span class="math inline">\(\le4\)</span>，共 <span class="math inline">\(\le3ND^2\)</span> 项，故 <span class="math inline">\(\le(3ND^2\sqrt{128})^2=1152N^2D^4\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p id="thm-8-16"><strong>定理 8.16（前层 <span class="math inline">\(\gamma_1\)</span> 的测度型下界，三方向）</strong>：<span class="math inline">\(K=K(1.2,0.9)= -0.427\)</span>。任意 <span class="math inline">\(D\)</span>-正则图， <span class="math display">\[
+\mathbb E_{\beta_1,\beta_2,\gamma_2}\operatorname{Var}_{\gamma_1}[C]\ \ge\ \frac{\delta^3}{\pi^3}\,N^2D^2K^2\,2^{-2D}
+\;=\;\Omega_D(N^2),\qquad
+\delta=\frac{\sqrt2\,|K|\,2^{-D}}{4\sqrt{1152}\,D}. \tag{8.11}
+\]</span></p>
+<p><strong>证明</strong>：由定理 8.14，锚点 <span class="math inline">\((\beta_1,\beta_2,\gamma_2)=(1.2,0.9,0)\)</span> 处 <span class="math inline">\(\operatorname{Var}_{\gamma_1}\ge2N^2D^2K^22^{-2D}\)</span>。由引理 8.15 的三条界与 <span class="math inline">\(|d\operatorname{Var}/d\theta|\le2\sqrt{\operatorname{Var}}\sqrt{\operatorname{Var}_{\gamma_1}[\partial_\theta C]}\)</span>，三个方向各给一个与 <span class="math inline">\(N\)</span> 无关的半径 <span class="math inline">\(\delta_i\)</span>；取最小者 <span class="math inline">\(\delta\)</span>，三维窗口内 <span class="math inline">\(\operatorname{Var}\ge\)</span> 锚点值的一半，窗口测度 <span class="math inline">\((2\delta/2\pi)^3\)</span>，积分得 (8.11)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>边界</strong>：本定理覆盖 <span class="math inline">\((\beta_1,\beta_2,\gamma_2)\)</span> 三维窗口；<span class="math inline">\(k\ge2\)</span> 的前层参数不在本篇范围内。</p>
+<h3 id="判定">8.11 判定</h3>
+<ol type="1">
+<li><strong>判定</strong>：末层谱功率对任意 <span class="math inline">\(p\)</span> 有精确式 (8.1)；<span class="math inline">\(p=1\)</span> 有闭式 (8.2)；状态无关的逐点下界不成立（定理 8.1、推论 8.2、命题 8.3）。</li>
+<li><strong>判定</strong>：任意 <span class="math inline">\(D\)</span>-正则图 <span class="math inline">\(p=2\)</span> 有 <span class="math inline">\(\Omega(N^2)\)</span> 下界 <span class="math inline">\(\mathbb E\operatorname{Var}_{\gamma_2}[C]\ge N^2D^22^{-2D-2}/5\)</span>（定理 8.6）；<span class="math inline">\(p=3\)</span> 有 <span class="math inline">\(\Omega(N^2)\)</span> 下界 <span class="math inline">\(/(25)\)</span>（定理 8.7）。</li>
+<li><strong>判定</strong>：精确 <span class="math inline">\(F\)</span> 的标定给出 <span class="math inline">\(F(\pi/2)=N^2/16\)</span>、<span class="math inline">\(\mathbb E F\sim N^2/21\)</span>（表 8.5）；PZ 给出至少 <span class="math inline">\(15\%\)</span>–<span class="math inline">\(22\%\)</span> 的角点满足 <span class="math inline">\(F\ge\mathbb E F/2\)</span>；<span class="math inline">\(p\le6\)</span>、<span class="math inline">\(N\le12\)</span> 内最坏参数方差无指数衰减（表 8.1）；逐层 Fejér 给出 <span class="math inline">\(5^{-(p-1)}N^2D^22^{-2D-2}\)</span>（固定 <span class="math inline">\(D\)</span> 即 <span class="math inline">\(5^{-(p-1)}N^2\)</span>）。</li>
+<li><strong>判定</strong>：<span class="math inline">\(p\le2\)</span> 全参数扫描、前层参数与景观见表 8.3–8.4；环图最优能量 <span class="math inline">\(C_{\min}/N=-p/(p+1)\)</span>，割近似比 <span class="math inline">\((2p+1)/(2p+2)\)</span>；3-正则 <span class="math inline">\(p=3\)</span> 的比值在 <span class="math inline">\(N=12\)</span>–<span class="math inline">\(16\)</span> 散布 <span class="math inline">\(0.89\)</span>–<span class="math inline">\(0.93\)</span>（<span class="math inline">\(0.892,0.892,0.929\)</span>；实例依赖，非趋势），渐近边界未定。</li>
+<li><strong>判定</strong>：任意 <span class="math inline">\(D\)</span>-正则图 <span class="math inline">\(p=2\)</span> 有 <span class="math inline">\(\Omega(N^2)\)</span> 无损下界 <span class="math inline">\(\mathbb E\operatorname{Var}_{\gamma_2}[C]\ge N^2D^22^{-4D}/[64\pi(D+1)]\)</span>（定理 8.9）；固定 <span class="math inline">\(p\)</span> 为 <span class="math inline">\(\Omega_{p,D}(N^2)\)</span>，环图保持多项式至 <span class="math inline">\(p=O(\log N/\log\log N)\)</span>（推论 8.10）。</li>
+<li><strong>判定</strong>：<span class="math inline">\(p=2\)</span> 的前层 <span class="math inline">\(\beta_1\)</span> 有 <span class="math inline">\(\Omega(N^2)\)</span> 下界 <span class="math inline">\(\mathbb E\operatorname{Var}_{\beta_1}[C]\ge N^2D^22^{-4D}/(256\pi\sqrt{20})\)</span>（定理 8.12，混合方差引理 8.11）；<span class="math inline">\(\gamma_1\)</span> 见 §8.10，<span class="math inline">\(k\ge2\)</span> 的前层参数不在本篇范围内。</li>
+<li><strong>判定</strong>：前层 <span class="math inline">\(\gamma_1\)</span> 在锚点 <span class="math inline">\(\gamma_2=0\)</span> 有精确值 <span class="math inline">\(\operatorname{Var}_{\gamma_1}[C]\ge2N^2D^2K^22^{-2D}\)</span>（定理 8.14），并在 <span class="math inline">\((\beta_1,\beta_2,\gamma_2)\)</span> 三维方向上有测度型下界 <span class="math inline">\(\mathbb E_{\beta_1,\beta_2,\gamma_2}\operatorname{Var}_{\gamma_1}[C]\ge(\delta^3/\pi^3)N^2D^2K^22^{-2D}\)</span>（定理 8.16，引理 8.15）；一般 <span class="math inline">\(\gamma_2\)</span> 与 <span class="math inline">\(k\ge2\)</span> 不在本篇范围内。</li>
+</ol>
+<p><strong>工具口径</strong>：<code>zero_lint</code> 0 处；<code>zero_check_note</code> 无问题；<code>zero_lean</code> 624 条、守则全过。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb224,
+  title  = {贫瘠高原的谱夹逼：标签转移、退化二分与非阿贝尔末层},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb224},
+  url    = {https://sdoygb.github.io/Zero/Zb224/}
+}</pre></div><div class="nav"><a href="../Zb223/">← Zb223</a><a href="../Zb225/">Zb225 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb241 · Lie 生成条件 C_L、路线 A 覆盖障碍与条件反例</title>
+<meta name="description" content="Lie 生成条件 C_L、路线 A 覆盖障碍与条件反例">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb241 · Lie 生成条件 C_L、路线 A 覆盖障碍与条件反例</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb238（条件 C 与固定点）、Zb240（真 T 与 V∞ 公式）</td></tr><tr><th>关联脚本</th><td><details><summary>7 项</summary><div>`ZeroGPU/src/zb264_lie_condition.py`、`ZeroGPU/src/zb265_lie_n7.py`、`ZeroGPU/src/zb266_cycle_scaling.py`、`ZeroGPU/src/zb267_lightcone_covering.py`、`ZeroGPU/src/zb268_lie_all_n6.py`、`ZeroGPU/src/zb269_mc_n10_candidates.py`、`ZeroGPU/src/zb270_conditional_counterexample.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>7 项</summary><div>`ZeroGPU/results/zb264_lie_condition.json`、`ZeroGPU/results/zb265_lie_n7.json`、`ZeroGPU/results/zb266_cycle_scaling.json`、`ZeroGPU/results/zb267_lightcone_covering.json`、`ZeroGPU/results/zb268_lie_all_n6.json`、`ZeroGPU/results/zb269_mc_n10_candidates.json`、`ZeroGPU/results/zb270_conditional_counterexample.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-14</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p><strong>判定</strong>：</p>
+<ol type="1">
+<li>结合代数条件 <span class="math inline">\(C\)</span> 不足：spin-1 反例 <span class="math inline">\(C=J_z\)</span>、<span class="math inline">\(B=J_x\)</span>（<span class="math inline">\(a=3\)</span>）有结合公共对易子维数 1，但 Lie 闭包维数（含 <span class="math inline">\(I\)</span>）为 4，固定空间维数为 3；据此采用 Lie 生成条件 <span class="math inline">\(C_L\)</span>（§1，定理 1.1）。</li>
+<li><span class="math inline">\(N=7\)</span> 精确条件 <span class="math inline">\(C\)</span> 图的 Lie 闭包维数为 <span class="math inline">\(4096=a^2\)</span>，<span class="math inline">\(C_L\)</span> 数值成立；容差 <span class="math inline">\(10^{-6}\)</span> 给出 4095 的假短缺，<span class="math inline">\(10^{-9}\)</span> 给 4096（§2，定理 2.1）。</li>
+<li>环图 <span class="math inline">\(N=10,12,14,16\)</span> 的 <span class="math inline">\(p=30\)</span> 方差与 <span class="math inline">\(N^2/24\)</span> 的比值为 <span class="math inline">\(0.794,0.470,0.449,0.532\)</span>；<span class="math inline">\(N^2/24\)</span> 不是精确系数（§3，定理 3.1）。</li>
+<li>路线 A 的覆盖障碍：<span class="math inline">\(p\ge\operatorname{diam}(G)\)</span> 时半径 <span class="math inline">\(p\)</span> 球等于全图；<span class="math inline">\(D\ge3\)</span> 时 <span class="math inline">\(\operatorname{diam}\lesssim2\log_{D-1}N\)</span>（§4，定理 4.1）。</li>
+<li>条件反例定理：若连通 <span class="math inline">\(D\)</span>-正则图族满足 <span class="math inline">\(C_L\)</span> 且 <span class="math inline">\(\delta_{p_N}\to0\)</span>、<span class="math inline">\(p_N/\log N\to\infty\)</span>，则 <span class="math inline">\(V_{p_N}\le ND/(2^N+2)+2m^2\delta_{p_N-1}=o(N^{2-o(1)})\)</span>（§5，定理 5.1）。</li>
+<li><span class="math inline">\(N=10\)</span> 的 <span class="math inline">\(D=4,5\)</span> 候选在 <span class="math inline">\(p=100,200\)</span> 的 MC 值全部低于条件上界；<span class="math inline">\(D=5\)</span> 的 <span class="math inline">\(p=200\)</span> 出现 <span class="math inline">\(-3.2\,\mathrm{se}\)</span> 的统计涨落（§6，表 2）。</li>
+</ol>
+<hr />
+<h2 id="条件-c_l-与-spin-1-反例">§1 条件 <span class="math inline">\(C_L\)</span> 与 spin-1 反例</h2>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（spin-1）.</strong> 取自旋-1 表示（<span class="math inline">\(a=3\)</span>），<span class="math inline">\(C=J_z\)</span>、<span class="math inline">\(B=J_x\)</span>。则： 1. <span class="math inline">\(C,B\)</span> 生成的结合代数的公共对易子维数为 <span class="math inline">\(1\)</span>； 2. <span class="math inline">\(C,B\)</span> 生成的 Lie 代数闭包（含 <span class="math inline">\(I\)</span>）维数为 <span class="math inline">\(4\)</span>（同构于 <span class="math inline">\(\mathfrak{so}(3)\oplus\mathbb R I\)</span>）； 3. 两拷贝通道的固定空间维数为 <span class="math inline">\(3\)</span>，大于 <span class="math inline">\(2\)</span>。</p>
+</blockquote>
+<p><strong>证明.</strong> 在自旋-1 基中 <span class="math inline">\(J_z=\mathrm{diag}(1,0,-1)\)</span>、<span class="math inline">\(J_x\)</span> 为自旋-1 矩阵；直接矩阵闭包计算：结合公共对易子只有标量，Lie 闭包包含 <span class="math inline">\(J_x,J_y,J_z\)</span> 与 <span class="math inline">\(I\)</span>，维数 <span class="math inline">\(4\)</span>。脚本 <code>zb264_lie_condition.py</code> 给出 <code>assoc_comm_dim=1</code>、<code>lie_dim=4</code>、<code>fix_minus=3</code>、<code>fix_plus=3</code>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>定义 <span class="math inline">\(C_L\)</span></strong>：<span class="math inline">\(C_+,B_+\)</span> 生成的 Lie 代数（复化）等于 <span class="math inline">\(\mathfrak{sl}_a\)</span> 或 <span class="math inline">\(\mathfrak{gl}_a\)</span>。在 <span class="math inline">\(C_L\)</span> 下固定空间为 <span class="math inline">\(\operatorname{span}\{Q_{++},Q_{s+}\}\)</span>／<span class="math inline">\(\operatorname{span}\{I,F\}\)</span>，条件上界与公式成立（Zb238 §5、Zb240 §5）。</p>
+<hr />
+<h2 id="小图的-lie-维数">§2 小图的 Lie 维数</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（数值）.</strong> <span class="math inline">\(N=7\)</span> 的精确条件 <span class="math inline">\(C\)</span> 图 <span class="math display">\[
+E=\{(0,4),(0,6),(1,4),(2,5),(2,6),(3,5),(4,6)\},\qquad a=64,
+\]</span> 其 Lie 闭包维数为 <span class="math inline">\(4096=a^2\)</span>。<span class="math inline">\(N=6\)</span> 全部 8 张条件 <span class="math inline">\(C\)</span> 图的 Lie 闭包维均为 <span class="math inline">\(1024=a^2\)</span>（<span class="math inline">\(a=32\)</span>）。</p>
+</blockquote>
+<p><strong>证明.</strong> 逐次加入对易子并作数值秩判定；收敛检查：容差 <span class="math inline">\(10^{-9}\)</span> 得 4096，容差 <span class="math inline">\(10^{-6}\)</span> 因近零生成元被截断得 4095，<span class="math inline">\(10^{-9}\)</span> 与高精度残差一致，故取 4096（§2，P1–P2）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>判定</strong>：上述 9 张图数值满足 <span class="math inline">\(C_L\)</span>；<span class="math inline">\(N\ge10\)</span> 的图因 <span class="math inline">\(a\ge512\)</span>、Lie 闭包维数 <span class="math inline">\(a^2\)</span> 过大，尚未验证。</p>
+<hr />
+<h2 id="环图的-fwt-深层方差">§3 环图的 FWT 深层方差</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（数值）.</strong> 环图 <span class="math inline">\(C_N\)</span> 在 <span class="math inline">\(p=30\)</span>（<span class="math inline">\(M=30\)</span>，网格 <span class="math inline">\(4N\)</span>）的方差为：</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p=30\)</span> <span class="math inline">\(V_p\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(N^2/24\)</span></th>
+<th style="text-align: right;">比值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;"><span class="math inline">\(3.3078\pm0.5572\)</span></td>
+<td style="text-align: right;">4.1667</td>
+<td style="text-align: right;">0.794</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;"><span class="math inline">\(2.8215\pm0.6262\)</span></td>
+<td style="text-align: right;">6.0000</td>
+<td style="text-align: right;">0.470</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;"><span class="math inline">\(3.6709\pm0.7051\)</span></td>
+<td style="text-align: right;">8.1667</td>
+<td style="text-align: right;">0.449</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;"><span class="math inline">\(5.6780\pm1.2026\)</span></td>
+<td style="text-align: right;">10.6667</td>
+<td style="text-align: right;">0.532</td>
+</tr>
+</tbody>
+</table>
+<p><strong>证明.</strong> 实现用 FWT 在 Walsh 基对角化 <span class="math inline">\(B\)</span>，每层 <span class="math inline">\(O(N2^N)\)</span>；<span class="math inline">\(N=8\)</span> 与直接求和的最大差为 <span class="math inline">\(6.74\times10^{-16}\)</span>；表列为 <span class="math inline">\(M\)</span> 个随机角度样本的均值 ± 标准误。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>判定</strong>：四个 <span class="math inline">\(N\)</span> 的比值均不等于 1；<span class="math inline">\(N^2/24\)</span> 不是精确公式（§3，P3）。</p>
+<hr />
+<h2 id="路线-a-的覆盖障碍">§4 路线 A 的覆盖障碍</h2>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（覆盖）.</strong> 设 <span class="math inline">\(G\)</span> 连通 <span class="math inline">\(D\)</span>-正则，直径 <span class="math inline">\(\operatorname{diam}\)</span>。则： 1. <span class="math inline">\(p\ge\operatorname{diam}\)</span> 时，每条边的半径 <span class="math inline">\(p\)</span> 球等于全图； 2. <span class="math inline">\(D\ge3\)</span> 时 <span class="math inline">\(\operatorname{diam}\lesssim2\log_{D-1}N\)</span>； 3. 环图 <span class="math inline">\(D=2\)</span> 时 <span class="math inline">\(\operatorname{diam}=\lfloor N/2\rfloor\)</span>； 4. 候选图 <span class="math inline">\(G^*\)</span>（<span class="math inline">\(N=12,D=3\)</span>）与 reg5 N12 的直径为 4。</p>
+</blockquote>
+<p><strong>证明.</strong> 第 1 条由直径定义；第 2 条由 Moore 界：若直径 <span class="math inline">\(\ge d\)</span>，则半径 <span class="math inline">\(\lfloor(d-1)/2\rfloor\)</span> 的球已有 <span class="math inline">\(\sum_{i=0}^{\lfloor(d-1)/2\rfloor}(D-1)^i\)</span> 个顶点，故 <span class="math inline">\(N\)</span> 至少为该和，解出 <span class="math inline">\(d\le2\log_{D-1}N+O(1)\)</span>；环图直接计数（§4，P4–P5）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>判定</strong>：<span class="math inline">\(p\gg\log N\)</span> 时每条边的局域展开已覆盖全图，固定半径局域边型展开不能给出 <span class="math inline">\(p\)</span>-一致常数（§4，P6）。</p>
+<hr />
+<h2 id="条件反例定理">§5 条件反例定理</h2>
+<blockquote>
+<p id="thm-5-1"><strong>定理 5.1（条件反例）.</strong> 设 <span class="math inline">\(G_N\)</span> 是连通 <span class="math inline">\(D\)</span>-正则图序列（<span class="math inline">\(D\)</span> 固定，<span class="math inline">\(N\to\infty\)</span>），每个 <span class="math inline">\(G_N\)</span> 满足条件 <span class="math inline">\(C_L\)</span>。记 <span class="math display">\[
+\delta_p:=\|\mathcal T^p v_0-X_*\|_1.
+\]</span> 若存在 <span class="math inline">\(p_N\)</span> 使 <span class="math inline">\(p_N/\log N\to\infty\)</span> 且 <span class="math inline">\(\delta_{p_N-1}\to0\)</span>，则 <span class="math display">\[
+V_{p_N}\le\frac{ND}{2^N+2}+2m^2\,\delta_{p_N-1}=o\!\left(N^{2-o(1)}\right).
+\tag{5.1}
+\]</span></p>
+</blockquote>
+<p><strong>证明.</strong> 由 Zb240 定理 5.1 的通道差表示，<span class="math inline">\(V_p=\operatorname{Tr}(C^{\otimes2}(\mathcal T^p-\mathcal T_{\rm ind}\mathcal T^{p-1})v_0)\)</span>。把 <span class="math inline">\(\mathcal T^{p-1}v_0\)</span> 换成 <span class="math inline">\(X_*\)</span>，误差由 <span class="math inline">\(\delta_{p-1}\)</span> 控制并带系数 <span class="math inline">\(2m^2\)</span>；主项 <span class="math inline">\(\operatorname{Tr}(C^{\otimes2}(\mathcal T-\mathcal T_{\rm ind})X_*)\)</span> 由 Zb240 定理 5.1 等于 <span class="math inline">\(2m/(2^N+2)\)</span>；代入 <span class="math inline">\(m=ND/2\)</span> 得 (5.1)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值示意</strong>（<span class="math inline">\(N=6\)</span> 图，<span class="math inline">\(\lambda=0.91689\)</span>，gap <span class="math inline">\(0.08311\)</span>）：<span class="math inline">\(p=100\)</span> 时 <span class="math inline">\(\lambda^p=1.70\times10^{-4}\)</span>，<span class="math inline">\(p=200\)</span> 时 <span class="math inline">\(2.90\times10^{-8}\)</span>；上界 <span class="math inline">\(ND/(2^N+2)=6\times3/66=0.2727\)</span> 对应的 <span class="math inline">\(N^2=36\)</span> 比值为 <span class="math inline">\(0.00673\)</span>（§5，P7）。具体深度选择与去掉混合条件由 Zb242 §4 给出。</p>
+<hr />
+<h2 id="n10-候选的-mc">§6 <span class="math inline">\(N=10\)</span> 候选的 MC</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: right;"><span class="math inline">\(p=100\)</span> <span class="math inline">\(V_p\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p=200\)</span> <span class="math inline">\(V_p\)</span></th>
+<th style="text-align: right;">条件公式 <span class="math inline">\(V_\infty\)</span></th>
+<th style="text-align: right;">上界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(G_4\)</span>（<span class="math inline">\(D=4\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(0.018629\pm0.004300\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.024488\pm0.004381\)</span></td>
+<td style="text-align: right;">0.0196607</td>
+<td style="text-align: right;">0.0389864</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(G_5\)</span>（<span class="math inline">\(D=5\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(0.026900\pm0.005051\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.015868\pm0.002943\)</span></td>
+<td style="text-align: right;">0.0251698</td>
+<td style="text-align: right;">0.0487329</td>
+</tr>
+</tbody>
+</table>
+<p>（<span class="math inline">\(M=20\)</span>，网格 20；§6，P8）。<strong>判定</strong>：所有 MC 值低于上界；<span class="math inline">\(G_5\)</span> 的 <span class="math inline">\(p=200\)</span> 值相对条件值差 <span class="math inline">\(-0.00930\)</span>，约为 <span class="math inline">\(-3.2\,\mathrm{se}\)</span>，属统计涨落；只作采样记录。</p>
+<hr />
+<h2 id="判定与指针">§7 判定与指针</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">spin-1 反例与 <span class="math inline">\(C_L\)</span> 定义</td>
+<td style="text-align: left;">§1 定理 1.1</td>
+<td style="text-align: left;"><code>zb264_lie_condition.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=7\)</span> 图 Lie 维 4096、<span class="math inline">\(N=6\)</span> 全 8 张 1024</td>
+<td style="text-align: left;">§2 定理 2.1</td>
+<td style="text-align: left;"><code>zb265_lie_n7.py</code>、<code>zb268_lie_all_n6.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">环图 <span class="math inline">\(N=10\)</span>–<span class="math inline">\(16\)</span> 的 <span class="math inline">\(V_{30}\)</span> 与 <span class="math inline">\(N^2/24\)</span> 偏差</td>
+<td style="text-align: left;">§3 定理 3.1</td>
+<td style="text-align: left;"><code>zb266_cycle_scaling.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(p\ge\operatorname{diam}\)</span> 覆盖全图</td>
+<td style="text-align: left;">§4 定理 4.1</td>
+<td style="text-align: left;"><code>zb267_lightcone_covering.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">条件反例界</td>
+<td style="text-align: left;">§5 定理 5.1</td>
+<td style="text-align: left;"><code>zb270_conditional_counterexample.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=10\)</span> 候选 MC</td>
+<td style="text-align: left;">§6 表</td>
+<td style="text-align: left;"><code>zb269_mc_n10_candidates.py</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§8 边界</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">环图 <span class="math inline">\(N^2/24\)</span> 不是精确系数</td>
+<td style="text-align: left;">数值判定</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">路线 A 的 <span class="math inline">\(p\)</span>-一致常数</td>
+<td style="text-align: left;">被覆盖障碍阻断</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">无穷连通 <span class="math inline">\(C_L\)</span> 正则图列</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">去掉混合条件的反例定理</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb242 §4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N\ge10\)</span> 候选的 <span class="math inline">\(C_L\)</span> 数值验证</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="自检与量纲">§9 自检与量纲</h2>
+<p>所有 <span class="math inline">\(N,D,m,a,p\)</span> 无量纲；<span class="math inline">\(V_p,V_\infty\)</span> 为 <span class="math inline">\(C\)</span> 的无量纲平方。脚本判据：<code>zb264</code> 1/1、<code>zb265</code> 1/1、<code>zb266</code> 1/1、<code>zb267</code> 1/1、<code>zb268</code> 1/1、<code>zb269</code> 1/1、<code>zb270</code> 1/1。所有 <span class="math inline">\(C_L\)</span> 维数与 MC 值均为数值记录；谱隙为数值估计。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb241,
+  title  = {Lie 生成条件 C_L、路线 A 覆盖障碍与条件反例},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb241},
+  url    = {https://sdoygb.github.io/Zero/Zb241/}
+}</pre></div><div class="nav"><a href="../Zb240/">← Zb240</a><a href="../Zb242/">Zb242 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

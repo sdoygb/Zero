@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb283 · 双拷贝谱隙的单点判据与单指数混合上界</title>
+<meta name="description" content="双拷贝谱隙的单点判据与单指数混合上界">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb283 · 双拷贝谱隙的单点判据与单指数混合上界</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb238（双拷贝通道）、Zb282（四正则图族的单点生成）、Zb281（坐标梯度下界）</td></tr><tr><th>关联脚本</th><td><details><summary>2 项</summary><div>`ZeroGPU/src/zb283_spectral_gap_single_point.py`、`ZeroGPU/src/zb282_four_regular_family.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>2 项</summary><div>`ZeroGPU/results/zb283_spectral_gap_single_point.json`、`ZeroGPU/results/zb282_four_regular_family.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-15</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p><strong>判定</strong>：沿用 Zb282 的四正则图族 <span class="math inline">\(\Gamma_k\)</span>（<span class="math inline">\(k=6r\)</span>，<span class="math inline">\(N=32+12k\)</span>）。在全局翻转偶扇区 <span class="math inline">\(H_+\)</span>（维数 <span class="math inline">\(a=2^{N-1}\)</span>）的两份副本算子空间上用 Hilbert–Schmidt 范数，记 <span class="math display">\[
+\rho(U)Y:=U^{\otimes2}Y(U^\dagger)^{\otimes2},
+\tag{0.1}
+\]</span> <span class="math inline">\(P,Q\)</span> 分别为相位 <span class="math inline">\(e^{-i\gamma C}\)</span>、混入 <span class="math inline">\(e^{-i\beta B}\)</span> 的均匀角平均投影，<span class="math inline">\(R\)</span> 为到公共像空间 <span class="math inline">\(\operatorname{im}R=\operatorname{span}\{I,\mathrm{Swap}\}\)</span> 的投影。定义双拷贝谱隙 <span class="math display">\[
+g_N:=1-\|PQP-R\|_{2\to2}
+=\min_{\substack{PY=Y,\ RY=0\\ \|Y\|_2=1}}\|(I-Q)Y\|_2^2,
+\tag{0.2}
+\]</span> 以及单点比较常数 <span class="math display">\[
+\kappa_N:=\min\Bigl\{K\ge1:\ 
+\|\rho(X_0)Y-Y\|_2\le 2K\|(I-Q)Y\|_2
+\quad\forall\,PY=Y\Bigr\}.
+\tag{0.3}
+\]</span> <span class="math inline">\(X_0\)</span> 为 Zb282 费心提取的固定单点；取 <span class="math inline">\(-iX_0\)</span> 或半转 <span class="math inline">\(X_0\)</span> 给出同一共轭作用。则：</p>
+<ol type="1">
+<li><strong>单点判据（定理 1.1）</strong>： <span class="math display">\[
+\frac{1}{8\cdot10^{32}N^6\kappa_N^2}\ \le\ g_N\ \le\ \frac{1}{\kappa_N^2}.
+\tag{0.4}
+\]</span> 因而 <span class="math inline">\(g_N\ge N^{-O(1)}\)</span> 当且仅当 <span class="math inline">\(\kappa_N\le N^{O(1)}\)</span>。</li>
+<li><strong>单指数混合上界（定理 2.2）</strong>：令 <span class="math inline">\(t_N\)</span> 为 Zb282 的全局 Clifford 层在二元邻接矩阵非零谱部分的标签返回指数，则 <span class="math display">\[
+\kappa_N\le10^{12}(t_N+1),\qquad
+t_N\le e\,2^{(N-4)/2}.
+\tag{0.5}
+\]</span> 于是 <span class="math display">\[
+g_N\ \ge\ [8\cdot10^{56}N^6(t_N+1)^2]^{-1}
+\ \ge\ 10^{-59}N^{-6}2^{-N}.
+\tag{0.6}
+\]</span> 达到双拷贝迹范数精度 <span class="math inline">\(2^{-N}\)</span> 的充分深度为 <span class="math display">\[
+p\ \ge\ 1+\left\lceil10^{59}N^6 2^N(2N-1)\ln2\right\rceil .
+\tag{0.7}
+\]</span> 此时全部 <span class="math inline">\(2p\)</span> 个坐标的每边能量偏导方差 <span class="math inline">\(O(N^2 2^{-N})\)</span>。</li>
+<li><strong>开放项</strong>：<span class="math inline">\(\kappa_N\)</span> 的多项式上界尚未证明，因此 <span class="math inline">\(g_N\)</span> 的逆多项式下界、实际临界深度与多项式训练成功率仍开放（背靠 Zb283 定理 1.1：等价判据已闭合）。</li>
+</ol>
+<hr />
+<h2 id="定义与定理-1.1">§1 定义与定理 1.1</h2>
+<h3 id="公共像空间">1.1 公共像空间</h3>
+<p>由 Zb282 §5.2 引理 5.2.1，在 <span class="math inline">\(H_+\)</span> 上 <span class="math inline">\(B_+,C_+\)</span> 生成 <span class="math inline">\(\mathfrak{su}(a)\)</span>。<span class="math inline">\(P\)</span> 是相位群平均，<span class="math inline">\(Q\)</span> 是混入群平均，二者都是正交投影；它们公共像空间由与整个 <span class="math inline">\(\mathfrak{su}(a)\)</span> 对易的算子张成： <span class="math display">\[
+\operatorname{im}R=\operatorname{span}\{I,\mathrm{Swap}\},\qquad
+R=\frac{I+\mathrm{Swap}}{a(a+1)}.
+\tag{1.1}
+\]</span> （<span class="math inline">\(I\)</span> 与 <span class="math inline">\(\mathrm{Swap}\)</span> 的 Hilbert–Schmidt 内积为 <span class="math inline">\(a\)</span>，范数平方均为 <span class="math inline">\(a^2\)</span>；归一化正交基为 <span class="math inline">\(I/a\)</span> 与 <span class="math inline">\((a\,\mathrm{Swap}-I)/\sqrt{a^4-a^2}\)</span>。）</p>
+<p><span class="math inline">\(P,Q\)</span> 是正交投影且 <span class="math inline">\(R\)</span> 是 <span class="math inline">\(PQP\)</span> 的特征值 <span class="math inline">\(1\)</span> 空间投影；对 <span class="math inline">\(Y\in\operatorname{im}P\)</span> 且 <span class="math inline">\(RY=0\)</span>， <span class="math display">\[
+\|(I-Q)Y\|_2^2
+=1-\langle Y,QY\rangle
+=1-\langle Y,PQPY\rangle .
+\]</span> 由于 <span class="math inline">\(PQP\)</span> 在 <span class="math inline">\(R^\perp\cap\operatorname{im}P\)</span> 上最大特征值为 <span class="math inline">\(1-g_N\)</span>，(0.2) 成立。</p>
+<h3 id="上界-g_nle1kappa_n2">1.2 上界 <span class="math inline">\(g_N\le1/\kappa_N^2\)</span></h3>
+<p>在 <span class="math inline">\(\operatorname{im}P\cap R^\perp\)</span> 上取单位向量 <span class="math inline">\(Y\)</span> 使比值 <span class="math display">\[
+\frac{\|\rho(X_0)Y-Y\|_2}{\|(I-Q)Y\|_2}
+\]</span> 最大。由 (0.3)，该最大比值恰为 <span class="math inline">\(2\kappa_N\)</span>。因为 <span class="math inline">\(\rho(X_0)\)</span> 是酉算子，且 <span class="math inline">\(\rho(X_0)Y\)</span> 与 <span class="math inline">\(Y\)</span> 范数均为 <span class="math inline">\(1\)</span>， <span class="math display">\[
+\|\rho(X_0)Y-Y\|_2\le2 .
+\]</span> 故 <span class="math inline">\(2\kappa_N\|(I-Q)Y\|_2\le2\)</span>，即 <span class="math inline">\(\|(I-Q)Y\|_2\le1/\kappa_N\)</span>。由于 <span class="math inline">\(g_N\)</span> 是所有这些 <span class="math inline">\(Y\)</span> 的最小值，(0.4) 右半成立。</p>
+<h3 id="下界-g_nge18l2-的路线">1.3 下界 <span class="math inline">\(g_N\ge1/(8L^2)\)</span> 的路线</h3>
+<p>若能把任意偶扇区 Pauli 旋转 <span class="math inline">\(\rho(U)\)</span> 写成成本不超过 <span class="math inline">\(L\)</span> 的全局相位旋转、全局混入旋转与固定 <span class="math inline">\(X_0\)</span> 半转的乘积（成本定义见 §2），并且对成本 <span class="math inline">\(L\)</span> 的任意乘积有位移界 <span class="math display">\[
+\|\rho(U)Y-Y\|_2\ \le\ 2L\,\|(I-Q)Y\|_2
+\qquad(PY=Y),
+\tag{1.2}
+\]</span> 则构造一个取值于这些乘积的随机通道 <span class="math inline">\(\mathcal D\)</span>；若 <span class="math inline">\(\mathcal D\)</span> 在 <span class="math inline">\(R^\perp\)</span> 上的算子范数 <span class="math inline">\(\le3/4\)</span>，则对任意 <span class="math inline">\(PY=Y,RY=0,\|Y\|=1\)</span>， <span class="math display">\[
+\mathbb E\|\rho(U)Y-Y\|_2^2
+=2-2\langle Y,\mathcal D Y\rangle
+\ge2-2\cdot\frac34=\frac12.
+\tag{1.3}
+\]</span> 由 (1.2) 得 <span class="math inline">\(2L^2\|(I-Q)Y\|_2^2\ge\mathbb E\|\rho(U)Y-Y\|^2\ge1/2\)</span>，故 <span class="math inline">\(g_N\ge1/(8L^2)\)</span>。下节给出 <span class="math inline">\(L\)</span> 的显式构造与 <span class="math inline">\(\mathcal D\)</span> 的谱界。</p>
+<hr />
+<h2 id="从固定-x_0-到任意偶扇区-pauli-旋转">§2 从固定 <span class="math inline">\(X_0\)</span> 到任意偶扇区 Pauli 旋转</h2>
+<h3 id="二元标签与-w-的幂">2.1 二元标签与 <span class="math inline">\(W\)</span> 的幂</h3>
+<p>记 <span class="math inline">\(A\)</span> 为 <span class="math inline">\(\Gamma_k\)</span> 的二元邻接矩阵，<span class="math inline">\(B=\sum_vX_v\)</span>，<span class="math inline">\(C=\sum_{uv\in E}Z_uZ_v\)</span>， <span class="math display">\[
+W=e^{-i\pi B/4}e^{-i\pi C/4}.
+\tag{2.1}
+\]</span> 对二元标签 <span class="math inline">\((x,z)\)</span>，<span class="math inline">\(W\)</span> 的共轭作用矩阵为 <span class="math display">\[
+M=\begin{pmatrix}I+A&amp;I\\ A&amp;I\end{pmatrix},
+\tag{2.2}
+\]</span> 且在 <span class="math inline">\(\mathbb F_2\)</span> 上 <span class="math display">\[
+M+M^{-1}=\operatorname{diag}(A,A).
+\tag{2.3}
+\]</span> 对 <span class="math inline">\(X_0\)</span> 的标签 <span class="math inline">\(e_0\)</span>，<span class="math inline">\((M+M^{-1})^j e_0\)</span> 的 <span class="math inline">\(x\)</span>-分量为 <span class="math inline">\(A^je_0\)</span>。按幂次升序把 <span class="math inline">\(W^lX_0W^{-l}\)</span> 的乘积排列，相邻幂的 <span class="math inline">\(W^{-l}W^{l&#39;}\)</span> 可合并；对 <span class="math inline">\(0\le j\le10\)</span>，所有 <span class="math inline">\(W,W^{-1}\)</span> 共至多 <span class="math inline">\(4j\)</span> 次，故得到 <span class="math inline">\(X^{A^je_0}\)</span> 的成本至多 <span class="math inline">\(21\kappa_N+80\)</span>。</p>
+<p>再以 <span class="math inline">\(e^{-i\pi C/4}\)</span> 共轭 <span class="math inline">\(X^x\)</span> 并乘回 <span class="math inline">\(X^x\)</span>，得到 <span class="math inline">\(Z^{Ax}\)</span>。因此可取得十个掩码 <span class="math inline">\(Z^{A^je_0}\)</span>，<span class="math inline">\(1\le j\le10\)</span>，每个成本至多 <span class="math inline">\(204\kappa_N\)</span>。定义头块每点的十位码 <span class="math display">\[
+b(v):=\sum_{j=1}^{10}2^{j-1}(A^je_0)_v .
+\tag{2.4}
+\]</span> 对头块点 <span class="math inline">\(v=1,\dots,19\)</span>，<span class="math inline">\(b(v)\)</span> 非零且在全图唯一；对 <span class="math inline">\(k=0,\dots,11\)</span> 由脚本逐一核验。<span class="math inline">\(k\ge11\)</span> 时十步游走不能跨过十一个块接口，未到达点头块以外的码均为零，故检查覆盖无限尾长。以 <span class="math inline">\(k=6\)</span> 为例，头块码依次为</p>
+<pre class="text"><code>0 260 216 853 774 964 72 510 652 240 49 296 450 264 244 826 32 625 16 277</code></pre>
+<p>若已有 <span class="math inline">\(e^{-i\theta X_S}\)</span> 且成本为 <span class="math inline">\(L_0\)</span>，用一个符号掩码共轭，再与原旋转各取半角相乘或取逆，可精确选出正号或负号的子集；各 <span class="math inline">\(X_i\)</span> 对易，成本至多 <span class="math inline">\(2L_0+408\kappa_N\)</span>。从全局混入开始，十步后每个 <span class="math inline">\(v=1,\dots,19\)</span> 的任意旋转成本至多 <span class="math display">\[
+K:=10^6\kappa_N .
+\tag{2.5}
+\]</span></p>
+<h3 id="补齐点-0-的通用奇偶规则">2.2 补齐点 <span class="math inline">\(0\)</span> 的通用奇偶规则</h3>
+<p>已知 <span class="math inline">\(X_P,X_Q\)</span> 的任意旋转且 <span class="math inline">\(P\cap Q=\emptyset\)</span>，成本分别为 <span class="math inline">\(a,b\)</span>。用 <span class="math inline">\(X_P\)</span> 半转共轭 <span class="math inline">\(C\)</span> 取半差，再用 <span class="math inline">\(X_Q\)</span> 半转共轭所得割边和取半差，可精确制备 <span class="math inline">\(P,Q\)</span> 间边和的旋转，成本至多 <span class="math inline">\(4+4a+2b\)</span>。用此边和半转对 <span class="math inline">\(X_P\)</span> 作符号分解，可得 <span class="math inline">\(P\)</span> 中在 <span class="math inline">\(Q\)</span> 有奇数邻点的子集，成本至多 <span class="math inline">\(10a+4b+8\)</span>。取 <span class="math inline">\(P=V\setminus\{1,\dots,19\}\)</span>、<span class="math inline">\(Q=\{3\}\)</span>：<span class="math inline">\(3\)</span> 的邻点为 <span class="math inline">\(0,2,7,8\)</span>，故得到点 <span class="math inline">\(0\)</span>，成本小于 <span class="math inline">\(500K\)</span>。</p>
+<h3 id="全图传播与任意-pauli-旋转的成本">2.3 全图传播与任意 Pauli 旋转的成本</h3>
+<p id="lem-2-1"><strong>引理 2.1（传播秩）</strong>：在 <span class="math inline">\(\mathbb F_2\)</span> 上 <span class="math display">\[
+\mathcal L:=\operatorname{span}\{A^je_h:0\le h&lt;20,\ 1\le j\le N\}
+=\operatorname{im}A.
+\tag{2.6}
+\]</span> <strong>证明.</strong> 由 Zb282，<span class="math inline">\(A\)</span> 半单且 <span class="math inline">\(\dim\ker A=4\)</span>。<span class="math inline">\(\mathcal L\)</span> 在 <span class="math inline">\(A\)</span> 下不变，由 Cayley–Hamilton 可在 <span class="math inline">\(j\le N\)</span> 截断。若 <span class="math inline">\(\mathcal L\subsetneq\operatorname{im}A\)</span>，在代数闭包上 <span class="math inline">\(\mathcal L\)</span> 在 <span class="math inline">\(\operatorname{im}A\)</span> 内的正交补非零且不变；取非零本征向量 <span class="math inline">\(w\)</span>，本征值 <span class="math inline">\(\lambda\ne0\)</span>。于是 <span class="math inline">\(0=w^TAe_h=\lambda w_h\)</span>，<span class="math inline">\(w\)</span> 在头块上为零。</p>
+<p>把尾部断开两条跨块边后记为 <span class="math inline">\(D&#39;\)</span>，输入点为 <span class="math inline">\(c,d&#39;\)</span>；补回两条边得闭合偶度图 <span class="math inline">\(D\)</span>。头块接口 <span class="math inline">\(8,18\)</span> 的本征方程强制 <span class="math inline">\(w_c=w_{d&#39;}=0\)</span>，故 <span class="math inline">\(w\)</span> 同时为 <span class="math inline">\(D&#39;\)</span> 与 <span class="math inline">\(D\)</span> 的 <span class="math inline">\(\lambda\)</span>-本征向量。在 <span class="math inline">\(z=\lambda^{-2}\)</span> 处两图匹配多项式同时为零。沿用 Zb282 的二进制传递矩阵 <span class="math display">\[
+T=\begin{pmatrix}[79]&amp;[34]\\{[33]}&amp;[118]\end{pmatrix},\qquad
+(\alpha,\beta)=([119],[50])T^k,
+\]</span> 按是否选两条跨边分类可得传递行 <span class="math inline">\((f(D&#39;),zf(D))\)</span>，与 (4.2) 和 <span class="math inline">\(F_k\)</span> 无重因子矛盾。故 <span class="math inline">\(\mathcal L=\operatorname{im}A\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p>由引理 2.1，偶扇区中任意与全局翻转对易的 Pauli 标签可由 <span class="math inline">\(A^je_h\)</span> 与头块单点线性组合表示。对每个 <span class="math inline">\(h&lt;20\)</span> 与 <span class="math inline">\(j\le N\)</span>，用 §2.1 的 <span class="math inline">\(W\)</span> 幂按升序合并，所有 <span class="math inline">\(W,W^{-1}\)</span> 共需至多 <span class="math inline">\(8N\)</span> 次；每个头块单点的任意旋转成本 <span class="math inline">\(\le K\)</span>，故任意尾点 Pauli 半转成本 <span class="math inline">\(\le20(2N+1)K\)</span>。再结合 §2.2 的点 <span class="math inline">\(0\)</span> 补齐，任意单点半转成本 <span class="math inline">\(\le10^4NK\)</span>。由对边 <span class="math inline">\(Z_vZ_w\)</span> 与单点的 <span class="math inline">\(CNOT\)</span> 型构造，任意偶扇区 Pauli 半转成本 <span class="math inline">\(\le10^4N^3K\)</span>；再接一个任意 Pauli 四分之一转，得统一成本 <span class="math display">\[
+L:=10^{16}N^3\kappa_N .
+\tag{2.7}
+\]</span></p>
+<h3 id="成本位移界">2.4 成本位移界</h3>
+<p>固定 <span class="math inline">\(PY=Y\)</span>，令 <span class="math inline">\(\Delta=\|(I-Q)Y\|_2\)</span>。每个全局相位旋转在 <span class="math inline">\(Y\)</span> 上位移为零（<span class="math inline">\(Y\)</span> 与 <span class="math inline">\(C_+\)</span> 对易，故 <span class="math inline">\(P\)</span> 固定 <span class="math inline">\(Y\)</span>）；每个全局混入旋转 <span class="math inline">\(V\)</span> 与 <span class="math inline">\(Q\)</span> 对易，故对任意 <span class="math inline">\(W\)</span>， <span class="math inline">\(\|(V-I)W\|=\|(V-I)(I-Q)W\|\le2\|(I-Q)W\|\)</span>，特别对 <span class="math inline">\(W=Y\)</span> 为 <span class="math inline">\(2\Delta\)</span>。固定 <span class="math inline">\(X_0\)</span> 半转由 (0.3) 给出 <span class="math inline">\(2\kappa_N\Delta\)</span>。对这些生成元的乘积，按生成元逐项展开并用酉不变性把前面的乘积移到移位之外，且允许中间向量离开 <span class="math inline">\(\operatorname{im}P\)</span>；每一项由所属生成元的位移界控制，总位移不超过 <span class="math inline">\(2L\Delta\)</span>。这就给出 (1.2)。</p>
+<blockquote>
+<p id="lem-2-2"><strong>引理 2.2（位移界）.</strong> 对任意成本 <span class="math inline">\(L\)</span> 的乘积 <span class="math inline">\(U\)</span> 与任意 <span class="math inline">\(PY=Y\)</span>，有 <span class="math inline">\(\|\rho(U)Y-Y\|_2\le2L\|(I-Q)Y\|_2\)</span>。 <strong>证明</strong>：§2.4 的生成元估计与三角不等式。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<hr />
+<h2 id="比较通道与定理-1.1-的下界">§3 比较通道与定理 1.1 的下界</h2>
+<h3 id="反对易图上的随机游走">3.1 反对易图上的随机游走</h3>
+<p>把偶扇区逻辑 Pauli 标签记为 <span class="math inline">\(\mathbb F_2^{2(N-1)}\)</span>，共 <span class="math inline">\(d^2\)</span> 个标签，其中 <span class="math inline">\(d=2^{N-1}\)</span>。定义 <span class="math display">\[
+\mathcal D:= \mathbb E_{P_b}\, \operatorname{Ad}_{U_b}\,
+\mathbb E_{P_a}\,\operatorname{Ad}_{P_a},
+\qquad U_b=e^{-i\pi P_b/4}.
+\tag{3.1}
+\]</span> 第一步平均 <span class="math inline">\(\mathbb E_{P_a}\operatorname{Ad}_{P_a}\)</span> 把算子投影到 <span class="math inline">\(\{P_a\otimes P_a\}\)</span> 的张成空间（不同标签的交换符号在平均中抵消）。第二步 <span class="math inline">\(\operatorname{Ad}_{U_b}\)</span> 在这些标签上作置换：若 <span class="math inline">\(P_a\)</span> 与 <span class="math inline">\(P_b\)</span> 对易则标签不变；若反对易则标签变为 <span class="math inline">\(a+b\)</span>（相位在双拷贝中平方抵消）。故标签上的矩阵为 <span class="math display">\[
+T=\frac12 I+\frac1{d^2}A_{\rm anti},
+\tag{3.2}
+\]</span> 其中 <span class="math inline">\(A_{\rm anti}\)</span> 是反对易图邻接矩阵。每个非零标签有 <span class="math inline">\(d^2/2\)</span> 个反对易标签；不同两点有 <span class="math inline">\(d^2/4\)</span> 个公共邻点，故 <span class="math display">\[
+A_{\rm anti}^2=\frac{d^2}{4}(I+\mathbf1\mathbf1^{\mathsf T}).
+\tag{3.3}
+\]</span> 恒等标签固定；非零标签上的常数向量（对应 <span class="math inline">\(\mathrm{Swap}\)</span>）特征值为 <span class="math inline">\(1\)</span>。在与常数向量及恒等标签都正交的子空间上，<span class="math inline">\(A_{\rm anti}\)</span> 特征值为 <span class="math inline">\(\pm d/2\)</span>，故 <span class="math inline">\(T\)</span> 的特征值为 <span class="math display">\[
+\frac12\pm\frac1{2d}.
+\tag{3.4}
+\]</span> 因此 <span class="math inline">\(\mathcal D\)</span> 的固定空间为 <span class="math inline">\(\operatorname{span}\{I,\mathrm{Swap}\}\)</span>，而在其正交补上的算子范数至多 <span class="math display">\[
+\frac12+\frac1{2d}\le\frac34\qquad(d\ge2).
+\tag{3.5}
+\]</span> 于是对任意 <span class="math inline">\(PY=Y,RY=0,\|Y\|=1\)</span>，有 (1.3)，即 <span class="math inline">\(\mathbb E\|\rho(U)Y-Y\|^2\ge1/2\)</span>。每个样本 <span class="math inline">\(U\)</span> 的成本不超过 <span class="math inline">\(L\)</span>（(2.7)），由引理 2.2， <span class="math display">\[
+\frac12\ \le\ \mathbb E\|\rho(U)Y-Y\|^2
+\ \le\ 4L^2\|(I-Q)Y\|^2,
+\]</span> 故 <span class="math display">\[
+g_N\ \ge\ \frac{1}{8L^2}
+=\frac{1}{8\cdot10^{32}N^6\kappa_N^2}.
+\tag{3.6}
+\]</span></p>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（单点判据）.</strong> 在 Zb282 的图族上，<span class="math inline">\(g_N\)</span> 与 <span class="math inline">\(\kappa_N\)</span> 满足 (0.4)。 <strong>证明</strong>：§1.2 的上界、§2 的成本构造与 §3 的下界。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<hr />
+<h2 id="标签返回指数与定理-2.2">§4 标签返回指数与定理 2.2</h2>
+<h3 id="t_n-的上界">4.1 <span class="math inline">\(t_N\)</span> 的上界</h3>
+<p>由 Zb282，<span class="math inline">\(F_k\)</span> 无重因子，<span class="math inline">\(\deg F_k=(N-4)/2\)</span>，且在 <span class="math inline">\(\mathbb F_2\)</span> 上 <span class="math inline">\(F_k(z)\)</span> 的根对应 <span class="math inline">\(A\)</span> 的非零本征值。设 <span class="math inline">\(F_k=\prod_j h_j\)</span> 为不可约因子分解，<span class="math inline">\(\deg h_j=b_j\)</span>，<span class="math inline">\(\sum_j b_j=(N-4)/2\)</span>。<span class="math inline">\(A\)</span> 在 <span class="math inline">\(\mathbb F_{2^{b_j}}\)</span> 上的非零本征值 <span class="math inline">\(\lambda\)</span> 的标签返回指数由 <span class="math inline">\(y^2+\lambda y+1\)</span> 的根给出；其阶整除 <span class="math inline">\(2^{b_j}-1\)</span> 或 <span class="math inline">\(2^{b_j}+1\)</span>（视根在 <span class="math inline">\(\mathbb F_{2^{b_j}}\)</span> 或 <span class="math inline">\(\mathbb F_{2^{2b_j}}\)</span>）。故 <span class="math display">\[
+t_N\ \le\ \operatorname{lcm}_j(2^{b_j}\pm1)
+\ \le\ \prod_j\left(1+2^{-b_j}\right)2^{\sum_j b_j}
+\ \le\ e\,2^{(N-4)/2}.
+\tag{4.1}
+\]</span> 由 Zb282 的单点提取构造，每个逻辑 Pauli 标签可由长度 <span class="math inline">\(O(t_N)\)</span> 的 <span class="math inline">\(W\)</span>-幂实现（<span class="math inline">\(W^t\)</span> 在含 <span class="math inline">\(X_0\)</span> 的轨道上返回并修正符号），故 <span class="math display">\[
+\kappa_N\ \le\ 10^{12}(t_N+1).
+\tag{4.2}
+\]</span> 把 (4.1) 代入 (0.4) 得 (0.6)： <span class="math display">\[
+g_N\ \ge\ \frac1{8\cdot10^{56}N^6(t_N+1)^2}
+\ \ge\ 10^{-59}N^{-6}2^{-N}.
+\tag{4.3}
+\]</span> （第二个不等式用了 <span class="math inline">\((t_N+1)^2\le(e^2/4)2^N\)</span> 与 <span class="math inline">\(8e^2/4&lt;1.48\times10^1\)</span>。）</p>
+<h3 id="混合深度">4.2 混合深度</h3>
+<p>双拷贝初始算子 <span class="math inline">\(\rho_0\)</span> 在通道 <span class="math inline">\((QP)^p\)</span> 下收敛到 <span class="math inline">\(R\rho_0\)</span> 的像。在偶扇区两份副本上，算子空间维数 <span class="math inline">\(d^2=2^{2N-2}\)</span>，迹范数与 Hilbert–Schmidt 范数满足 <span class="math inline">\(\|X\|_1\le d\|X\|_2\)</span>。记 <span class="math inline">\(R^\perp\)</span> 上的谱隙为 <span class="math inline">\(g_N\)</span>，则 <span class="math display">\[
+\|(QP)^p\rho_0-R\rho_0\|_1
+\le d\,(1-g_N)^{p-1}\|(I-R)\rho_0\|_2
+\le d\,(1-g_N)^{p-1}.
+\tag{4.4}
+\]</span> 取 (0.7) 的 <span class="math inline">\(p\)</span>，则 <span class="math inline">\((p-1)g_N\ge(2N-1)\ln2\)</span>，从而 <span class="math inline">\(d(1-g_N)^{p-1}\le2^{N-1}2^{-(2N-1)}=2^{-N}\)</span>。</p>
+<h3 id="梯度方差">4.3 梯度方差</h3>
+<p>记 <span class="math inline">\(m=|E|=2N\)</span>，<span class="math inline">\(f=\langle C\rangle/m\)</span>。对任一坐标 <span class="math inline">\(t\)</span>，<span class="math inline">\(f\)</span> 的每个 Fourier 频率绝对值至多 <span class="math inline">\(2m\)</span>，由 Parseval 与周期导数均值零： <span class="math display">\[
+\mathbb E|\partial_t f|^2\le4m^2\,\mathbb E f^2 .
+\tag{4.5}
+\]</span> 由 Zb238 的双拷贝通道收敛与 (0.7)，<span class="math inline">\(f^2\)</span> 的角平均满足 <span class="math display">\[
+\mathbb E f^2\ \le\ \frac{1}{m(a+1)}+2^{-N},
+\qquad a=2^{N-1},
+\tag{4.6}
+\]</span> 故 <span class="math display">\[
+\mathbb E|\partial_t f|^2
+\le4m^2\left(\frac1{m(a+1)}+2^{-N}\right)
+=O(N^2 2^{-N}).
+\tag{4.7}
+\]</span> 所有 <span class="math inline">\(2p\)</span> 个坐标同时成立（同一组角）。</p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（单指数混合上界）.</strong><span class="math inline">\(g_N\)</span>、<span class="math inline">\(t_N\)</span> 满足 (0.5)–(0.7)，且 (0.7) 深度使全部坐标梯度方差为 <span class="math inline">\(O(N^2 2^{-N})\)</span>。 <strong>证明</strong>：§4.1–§4.3。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<hr />
+<h2 id="精确证书与数据">§5 精确证书与数据</h2>
+<p>脚本 <code>zb283_spectral_gap_single_point.py</code> 全部通过；数据 <code>zb283_spectral_gap_single_point.json</code>。</p>
+<ol type="1">
+<li><strong>尾部多项式与传递</strong>：脚本核验十步掩码、尾部两个多项式及小维反对易图公共邻点数；与 Zb282 的传递矩阵一致。</li>
+<li><strong>精确返回指数</strong>：构造 <span class="math display">\[
+H(y)=\sum_{i=0}^s f_i\,y^i(1+y^2)^{s-i},\qquad
+F_k(z)=\sum_{i=0}^s f_i z^i,
+\]</span> 其根正是非零谱部分的 Clifford 标签本征值。脚本验证 <span class="math inline">\(H\)</span> 无重因子、<span class="math inline">\(y^{t_N}=1\bmod H\)</span>，并对 <span class="math inline">\(t_N\)</span> 的每个素因子 <span class="math inline">\(q\)</span> 验证 <span class="math inline">\(y^{t_N/q}\ne1\bmod H\)</span>（素因子用递归 Lucas 检验）。这给出非零谱部分的最小标签返回指数。</li>
+<li><strong>表</strong>：</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;">传播秩</th>
+<th style="text-align: right;">达该秩用的最高幂</th>
+<th style="text-align: right;"><span class="math inline">\(t_N\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">5397</td>
+</tr>
+<tr>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">1130366945476865</td>
+</tr>
+<tr>
+<td style="text-align: right;">176</td>
+<td style="text-align: right;">172</td>
+<td style="text-align: right;">79</td>
+<td style="text-align: right;">19342813113834066795298815</td>
+</tr>
+<tr>
+<td style="text-align: right;">248</td>
+<td style="text-align: right;">244</td>
+<td style="text-align: right;">115</td>
+<td style="text-align: right;">328413512357505451035829426911</td>
+</tr>
+<tr>
+<td style="text-align: right;">320</td>
+<td style="text-align: right;">316</td>
+<td style="text-align: right;">151</td>
+<td style="text-align: right;">365375409332725729550918941443158977484280561663</td>
+</tr>
+</tbody>
+</table>
+<ol start="4" type="1">
+<li><strong>小维一致</strong>：<span class="math inline">\(k=0,\dots,11\)</span> 的十步标记、头块点 <span class="math inline">\(1,\dots,19\)</span> 码唯一性、<span class="math inline">\(A\)</span> 的传播秩与尾部关系全部通过；<span class="math inline">\(k=0,6\)</span> 的 <span class="math inline">\(W\)</span> 与 <span class="math inline">\(W^{-1}\)</span> 在种子 <span class="math inline">\(X\)</span> 上的标签变换满足 <span class="math inline">\(M+M^{-1}=\operatorname{diag}(A,A)\)</span>。</li>
+</ol>
+<hr />
+<h2 id="判定与指针">§6 判定与指针</h2>
+<ol type="1">
+<li><strong>判定</strong>：在 Zb282 图族上， <span class="math inline">\(1/(8\cdot10^{32}N^6\kappa_N^2)\le g_N\le1/\kappa_N^2\)</span>。 指针：定理 1.1、§1–§3；脚本反对易图核验。</li>
+<li><strong>判定</strong>：<span class="math inline">\(\kappa_N\le10^{12}(t_N+1)\)</span>，<span class="math inline">\(t_N\le e2^{(N-4)/2}\)</span>，故 <span class="math inline">\(g_N\ge10^{-59}N^{-6}2^{-N}\)</span>；深度 (0.7) 达到双拷贝迹范数 <span class="math inline">\(2^{-N}\)</span>，全部坐标梯度方差 <span class="math inline">\(O(N^2 2^{-N})\)</span>。指针：定理 2.2、§4；<span class="math inline">\(t_N\)</span> 精确表。</li>
+<li><strong>判定</strong>：<span class="math inline">\(\kappa_N\)</span> 的逆多项式上界与 <span class="math inline">\(g_N\)</span> 的逆多项式下界等价；前者是当前唯一未闭合的承重步。指针：定理 1.1、§6 边界表。</li>
+</ol>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">双拷贝谱隙定义与变分表达</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">上界 <span class="math inline">\(g_N\le1/\kappa_N^2\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">下界 <span class="math inline">\(g_N\ge1/(8\cdot10^{32}N^6\kappa_N^2)\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2–§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">单指数混合上界与显式深度</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\kappa_N\)</span> 的多项式上界</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb283 定理 1.1：等价判据已证）</td>
+<td style="text-align: left;">定理 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(g_N\)</span> 的逆多项式下界与多项式训练成功率</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb283 定理 1.1：等价判据已证）</td>
+<td style="text-align: left;">定理 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">实际临界深度</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb283 定理 2.2：仅给单指数上界）</td>
+<td style="text-align: left;">定理 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">本篇证明的 Lean 形式化</td>
+<td style="text-align: left;">待形式化</td>
+<td style="text-align: left;">§1–§4</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="自检与量纲">§8 自检与量纲</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">(1.1)</td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{im}R=\operatorname{span}\{I,\mathrm{Swap}\}\)</span></td>
+<td style="text-align: left;">导出＋Zb282</td>
+<td style="text-align: left;">§1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">(2.3)</td>
+<td style="text-align: left;"><span class="math inline">\(M+M^{-1}=\operatorname{diag}(A,A)\)</span></td>
+<td style="text-align: left;">导出（<span class="math inline">\(\mathbb F_2\)</span>）</td>
+<td style="text-align: left;">§2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">(3.3)</td>
+<td style="text-align: left;">反对易图谱</td>
+<td style="text-align: left;">导出＋脚本</td>
+<td style="text-align: left;">§3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">(4.1)</td>
+<td style="text-align: left;"><span class="math inline">\(t_N\le e2^{(N-4)/2}\)</span></td>
+<td style="text-align: left;">导出＋精确表</td>
+<td style="text-align: left;">§4.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">(4.7)</td>
+<td style="text-align: left;">梯度方差 <span class="math inline">\(O(N^2 2^{-N})\)</span></td>
+<td style="text-align: left;">导出＋Zb238/Zb281</td>
+<td style="text-align: left;">§4.3</td>
+</tr>
+</tbody>
+</table>
+<p>所有 <span class="math inline">\(N,a,d,m,p,j\)</span> 与 <span class="math inline">\(L,\kappa_N,g_N,t_N\)</span> 均为无量纲计数或比值；<span class="math inline">\(B,C\)</span> 的 Pauli 项无有量纲系数。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb283,
+  title  = {双拷贝谱隙的单点判据与单指数混合上界},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb283},
+  url    = {https://sdoygb.github.io/Zero/Zb283/}
+}</pre></div><div class="nav"><a href="../Zb282/">← Zb282</a><a href="../Zb284/">Zb284 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

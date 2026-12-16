@@ -1,0 +1,1296 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb247 · 固定 D 正则图的 C_L 判据与证书：N=7 到 N=12</title>
+<meta name="description" content="固定 D 正则图的 C_L 判据与证书：N=7 到 N=12">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb247 · 固定 D 正则图的 C_L 判据与证书：N=7 到 N=12</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb238、Zb240、Zb241、Zb242、Zb243（按节引用）</td></tr><tr><th>关联脚本</th><td><details><summary>9 项</summary><div>`ZeroGPU/src/zb247_exact_cl_n7.py`、`ZeroGPU/src/zb247_lie_cert.cpp`、`ZeroGPU/src/zb252_spectral_cl_criterion.py`、`ZeroGPU/src/zb253_frucht_fixed_d_obstruction.py`、`ZeroGPU/src/zb254_frucht_common_eigenvector.py`、`ZeroGPU/src/zb255_fixed_d_candidate.py`、`ZeroGPU/src/zb257_candidate_verified.py`、`ZeroGPU/src/zb259_candidate_n11_verified.py`、`ZeroGPU/src/zb277_n12_candidate_certificate_test.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>8 项</summary><div>`ZeroGPU/results/zb247_exact_cl_n7.json`、`ZeroGPU/results/zb252_spectral_cl_criterion.json`、`ZeroGPU/results/zb253_frucht_fixed_d_obstruction.json`、`ZeroGPU/results/zb254_frucht_common_eigenvector.json`、`ZeroGPU/results/zb255_fixed_d_candidate.json`、`ZeroGPU/results/zb257_candidate_verified.json`、`ZeroGPU/results/zb259_candidate_n11_verified.json`、`ZeroGPU/results/zb277_n12_candidate_certificate_test.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-14</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p><strong>判定</strong>：</p>
+<ol type="1">
+<li><span class="math inline">\(N=7\)</span> 条件 <span class="math inline">\(C\)</span> 图的精确模 <span class="math inline">\(1009\)</span> 证书给出 <span class="math inline">\(\operatorname{Lie}(C_+,B_+)=\mathfrak{sl}_{64}\)</span>；<span class="math inline">\(C_L\)</span> 的简单谱-循环判据由 <span class="math inline">\(H=C+tB\)</span> 简单谱、谱差分离与 <span class="math inline">\(X=[C,B]\)</span> 全非对角元给出；Frucht 图（<span class="math inline">\(N=12,D=3\)</span>）简单谱成立但 <span class="math inline">\(C\)</span> 与 <span class="math inline">\(B\)</span> 有公共本征向量，故不是 <span class="math inline">\(C_L\)</span>；<span class="math inline">\(N=10,D=4\)</span> 与 <span class="math inline">\(N=11,D=4\)</span> 两张固定 <span class="math inline">\(D\)</span> 图有残差界证书；<span class="math inline">\(N=12,D=4\)</span> 候选的简单谱与谱差通过但 <span class="math inline">\(X\)</span> 非对角元余量不足（§1–§6）。</li>
+</ol>
+<hr />
+<h2 id="收录-1-n7-条件-c-图的精确模-1009-证书liecbsl_64">收录 1 · N=7 条件 C 图的精确模 1009 证书：Lie(C+,B+)=sl_64</h2>
+<h3 id="摘要-1">摘要</h3>
+<p><strong>判定</strong>：<span class="math inline">\(N=7\)</span> 的连通不对称条件 <span class="math inline">\(C\)</span> 图（边集 <span class="math inline">\(E=\{(0,4),(0,6),(1,4),(2,5),(2,6),(3,5),(4,6)\}\)</span>）满足精确条件 <span class="math inline">\(C_L\)</span>：</p>
+<ol type="1">
+<li>在互补对基下，<span class="math inline">\(C_+\)</span> 为整数对角矩阵、<span class="math inline">\(B_+\)</span> 为 0/1 整数矩阵，且 <span class="math display">\[
+\operatorname{Tr}C_+=\operatorname{Tr}B_+=0,\qquad B_+\mathbf 1=7\cdot\mathbf 1.
+\tag{0.1}
+\]</span></li>
+<li>模 <span class="math inline">\(1009\)</span> 下，由 <span class="math inline">\(I,C_+,B_+\)</span> 出发的 Lie 括号闭包达到 <span class="math display">\[
+\dim=4096=a^2,\qquad a=64,
+\tag{0.2}
+\]</span> 固定种子 1、迭代 4093 次；C++ 求解器用时约 57.9 秒（§2，表 1）。</li>
+<li>因每条新矩阵都是已有元素的 Lie 括号，模 <span class="math inline">\(p\)</span> 线性无关的 4096 个矩阵在 <span class="math inline">\(\mathbb Q\)</span> 上也线性无关；结合 (0.1) 的迹为零， <span class="math display">\[
+\operatorname{Lie}(C_+,B_+)=\mathfrak{sl}_{64}.
+\tag{0.3}
+\]</span> （§2，定理 2.1。）</li>
+</ol>
+<p>这把 Zb241 的 <span class="math inline">\(N=7\)</span> 数值 Lie 维数 <span class="math inline">\(4096\)</span> 升级为精确有限域秩证书。</p>
+<hr />
+<h3 id="图与整数矩阵">§1 图与整数矩阵</h3>
+<p>取 Zb241 的 <span class="math inline">\(N=7\)</span> 条件 <span class="math inline">\(C\)</span> 图，边集为 <span class="math display">\[
+E=\{(0,4),(0,6),(1,4),(2,5),(2,6),(3,5),(4,6)\}.
+\tag{1.1}
+\]</span> 在互补对基 <span class="math inline">\(b_x=(|x\rangle+|\bar x\rangle)/\sqrt2\)</span>（<span class="math inline">\(x=0,\dots,63\)</span>）下： - <span class="math inline">\(C_+\)</span> 的对角元为 <span class="math inline">\(c_x=\sum_{\{u,v\}\in E}(-1)^{x_u+x_v}\)</span>（整数），<span class="math inline">\(\operatorname{Tr}C_+=0\)</span>； - <span class="math inline">\(B_+\)</span> 为 0/1 整数矩阵，行和 <span class="math inline">\(N=7\)</span>，<span class="math inline">\(\operatorname{Tr}B_+=0\)</span>。</p>
+<p><strong>判定</strong>：<span class="math inline">\(C_+,B_+\)</span> 为整数矩阵且迹为 0，故 <span class="math inline">\(\operatorname{Lie}(C_+,B_+)\subseteq\mathfrak{sl}_{64}\)</span>（维数至多 <span class="math inline">\(4095\)</span>）；补上 <span class="math inline">\(I\)</span> 后满 <span class="math inline">\(\mathfrak{gl}_{64}\)</span> 即得 <span class="math inline">\(C_L\)</span>（§1，P1）。</p>
+<hr />
+<h3 id="模-1009-的精确-lie-证书">§2 模 1009 的精确 Lie 证书</h3>
+<h4 id="求解器">2.1 求解器</h4>
+<p><code>zb247_lie_cert.cpp</code> 用 <span class="math inline">\(1024\)</span> 宽行阶梯基在模 <span class="math inline">\(1009\)</span> 下做 Lie 闭包： - 初始加入 <span class="math inline">\(I,C_+,B_+\)</span>； - 每步取当前基的两个随机线性组合 <span class="math inline">\(X,Y\)</span>，加入 <span class="math inline">\(Z=[X,Y]\pmod{1009}\)</span>； - 只接受与已有基线性无关的元素（约化行阶梯消元，精确整数运算）； - 达到 <span class="math inline">\(a^2=4096\)</span> 维即停。</p>
+<p>随机性只用于寻找候选；每个被接受矩阵严格属于 <span class="math inline">\(\operatorname{Lie}(C_+,B_+)+\mathbb C I\)</span>，秩判定是精确的有限域线性代数。<code>zb247_exact_cl_n7.py</code> 生成矩阵、编译并运行求解器、写出 JSON。</p>
+<h4 id="结果">2.2 结果</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N\)</span></td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(a=2^{N-1}\)</span></td>
+<td style="text-align: right;">64</td>
+</tr>
+<tr>
+<td style="text-align: left;">模 <span class="math inline">\(p\)</span></td>
+<td style="text-align: right;">1009</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Tr}C_+\)</span></td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Tr}B_+\)</span></td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(B_+\)</span> 行和</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td style="text-align: left;">闭包维数</td>
+<td style="text-align: right;">4096</td>
+</tr>
+<tr>
+<td style="text-align: left;">迭代次数</td>
+<td style="text-align: right;">4093</td>
+</tr>
+<tr>
+<td style="text-align: left;">种子</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;">运行时间</td>
+<td style="text-align: right;">57.9 s</td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；数据 <code>ZeroGPU/results/zb247_exact_cl_n7.json</code>；<code>zero_run</code> 日志 <code>_staging/zero_run_logs/20261215/zb247_exact_cl_n7-075344.log</code>。）</p>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（<span class="math inline">\(N=7\)</span> 的精确 <span class="math inline">\(C_L\)</span>）.</strong> 对边集 (1.1) 的 <span class="math inline">\(N=7\)</span> 条件 <span class="math inline">\(C\)</span> 图，<span class="math inline">\(\operatorname{Lie}(C_+,B_+)=\mathfrak{sl}_{64}\)</span>。</p>
+</blockquote>
+<p><strong>证明.</strong> 模 <span class="math inline">\(1009\)</span> 下找到 <span class="math inline">\(4096\)</span> 个线性无关矩阵，都属于 <span class="math inline">\(\operatorname{Lie}(C_+,B_+)+\mathbb C I\)</span>。模素数秩不超过有理数秩，故 <span class="math display">\[
+\dim_{\mathbb C}\bigl(\operatorname{Lie}(C_+,B_+)+\mathbb C I\bigr)\ge4096.
+\]</span> 该空间包含于 <span class="math inline">\(\mathfrak{gl}_{64}\)</span>（维数 <span class="math inline">\(4096\)</span>），所以等号成立。又由 (0.1)，<span class="math inline">\(\operatorname{Lie}(C_+,B_+)\subseteq\mathfrak{sl}_{64}\)</span>（维数 <span class="math inline">\(4095\)</span>），故 <span class="math inline">\(\operatorname{Lie}(C_+,B_+)=\mathfrak{sl}_{64}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h3 id="与既有结果的关系">§3 与既有结果的关系</h3>
+<ul>
+<li>Zb241 定理 2.1 给出 <span class="math inline">\(N=7\)</span> 的 Lie 闭包数值维数 <span class="math inline">\(4096\)</span>；本篇给出模 <span class="math inline">\(1009\)</span> 的精确秩证书，并把“<span class="math inline">\(+\mathbb C I\)</span> 满 <span class="math inline">\(\mathfrak{gl}_{64}\)</span>”提升为“<span class="math inline">\(\operatorname{Lie}=\mathfrak{sl}_{64}\)</span>”（§2，定理 2.1）。</li>
+<li>Zb243 推论 3.1 因此在 <span class="math inline">\(N=7\)</span> 的该图上给出 <span class="math inline">\(\dim\operatorname{Fix}(\mathcal T)=2\)</span>、<span class="math inline">\(\operatorname{Fix}(\mathcal T)=\operatorname{span}\{I,F\}\)</span>。</li>
+<li>Zb243 与 Zb247 合起来给出 <span class="math inline">\(N=6\)</span>（8 图）与 <span class="math inline">\(N=7\)</span>（1 图）共 9 张条件 <span class="math inline">\(C\)</span> 图的精确 <span class="math inline">\(C_L\)</span> 证书。</li>
+</ul>
+<p><strong>判定</strong>：<span class="math inline">\(N\le7\)</span> 的全部条件 <span class="math inline">\(C\)</span> 图满足精确 <span class="math inline">\(C_L\)</span>（<span class="math inline">\(N=6\)</span> 八图、<span class="math inline">\(N=7\)</span> 一图），且 <span class="math inline">\(\dim\operatorname{Fix}(\mathcal T)=2\)</span>（§3，P2）。</p>
+<hr />
+<h3 id="边界">§4 边界</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=6\)</span> 八图精确 <span class="math inline">\(C_L\)</span></td>
+<td style="text-align: left;">导出（Zb243）</td>
+<td style="text-align: left;">Zb243 定理 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=7\)</span> 一图精确 <span class="math inline">\(C_L\)</span></td>
+<td style="text-align: left;">导出（模 1009 精确秩）</td>
+<td style="text-align: left;">§2 定理 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=8\)</span> 及更大图精确 <span class="math inline">\(C_L\)</span></td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">固定 <span class="math inline">\(D\)</span> 无穷连通 <span class="math inline">\(C_L\)</span> 图族</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N\)</span> 增大时的计算复杂度</td>
+<td style="text-align: left;">开放（<span class="math inline">\(4096\)</span> 维已需约 58 秒，<span class="math inline">\(N=8\)</span> 需 <span class="math inline">\(a^2=16384\)</span> 维）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb241 定理 5.1）</strong>：<span class="math inline">\(N=8\)</span> 的 <span class="math inline">\(a=128\)</span>、矩阵空间 <span class="math inline">\(a^2=16384\)</span> 维，按当前消元成本估算约 <span class="math inline">\(4^4=256\)</span> 倍于 <span class="math inline">\(N=7\)</span>（小时量级）；固定 <span class="math inline">\(D\)</span> 无穷 <span class="math inline">\(C_L\)</span> 图族仍无构造，<span class="math inline">\(N\ge8\)</span> 的一般判定未闭合。</p>
+<hr />
+<h3 id="自检与量纲">§5 自检与量纲</h3>
+<p>所有 <span class="math inline">\(N,a,m,p\)</span> 与维数为无量纲整数。求解器采用精确整数模 <span class="math inline">\(1009\)</span> 运算，无浮点容差参与秩判定；<code>zero_run</code> 退出码 0，输出 <code>PASS</code>。运行时间约 58 秒（编译 + 求解）。 ## 收录 2 · C_L 的简单谱-循环判据：H=C+tB 简单谱与 [C,B] 全非对角</p>
+<h3 id="摘要-2">摘要</h3>
+<p><strong>判定</strong>：<span class="math inline">\(C_L\)</span> 有一个只需求一次本征分解的<strong>简单谱-循环判据</strong>（定理 1.1），不必在 <span class="math inline">\(a^2\)</span> 维矩阵空间里做 Lie 闭包。</p>
+<p>设 <span class="math inline">\(g=\operatorname{Lie}(C,B)\subseteq\mathfrak{sl}_a\)</span>（<span class="math inline">\(C,B\)</span> 厄米且迹为零），取 <span class="math inline">\(H\in g\)</span> 为厄米矩阵。若：</p>
+<ol type="1">
+<li><span class="math inline">\(H\)</span> 有简单谱 <span class="math inline">\(h_1,\dots,h_a\)</span>；</li>
+<li>对 <span class="math inline">\(i\ne j\)</span>，<span class="math inline">\(h_i-h_j\)</span> 两两不同；</li>
+<li><span class="math inline">\(X=[C,B]\in g\)</span> 在 <span class="math inline">\(H\)</span> 本征基下的所有非对角元 <span class="math inline">\(X_{ij}\ne0\)</span>（<span class="math inline">\(i\ne j\)</span>）；</li>
+</ol>
+<p>则 <span class="math inline">\(E_{ij}\in g\)</span>（<span class="math inline">\(i\ne j\)</span>），进而 <span class="math inline">\(E_{ii}-E_{jj}\in g\)</span>，故 <span class="math inline">\(g=\mathfrak{sl}_a\)</span>。</p>
+<p>在 <span class="math inline">\(N=6\)</span> 图 0（<span class="math inline">\(a=32\)</span>）与 <span class="math inline">\(N=7\)</span> 条件 <span class="math inline">\(C\)</span> 图（<span class="math inline">\(a=64\)</span>）上取 <span class="math inline">\(H=C+0.731B\)</span>，数值核对：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: right;"><span class="math inline">\(a\)</span></th>
+<th style="text-align: right;">最小本征间隙</th>
+<th style="text-align: right;">最小差间隙</th>
+<th style="text-align: right;">最小 <span class="math inline">\(|X_{ij}|\)</span></th>
+<th style="text-align: right;">非零非对角元</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=6\)</span> 图 0</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;"><span class="math inline">\(0.073130\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.09\times10^{-5}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.40\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(992/992\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=7\)</span></td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;"><span class="math inline">\(0.035163\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.12\times10^{-5}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.44\times10^{-5}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4032/4032\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb252_spectral_cl_criterion.py</code>，数据 <code>zb252_spectral_cl_criterion.json</code>。）</p>
+<hr />
+<h3 id="判据与证明">§1 判据与证明</h3>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（简单谱-循环判据）.</strong> 设 <span class="math inline">\(C,B\)</span> 为迹零厄米 <span class="math inline">\(a\times a\)</span> 矩阵，<span class="math inline">\(g=\operatorname{Lie}(C,B)\)</span>。若存在厄米 <span class="math inline">\(H\in g\)</span> 满足上述 (1)(2)(3)，且 <span class="math inline">\(X=[C,B]\in g\)</span>，则 <span class="math inline">\(g=\mathfrak{sl}_a\)</span>。</p>
+</blockquote>
+<p><strong>证明.</strong> 取 <span class="math inline">\(H\)</span> 的本征基 <span class="math inline">\(|1\rangle,\dots,|a\rangle\)</span>，<span class="math inline">\(H|i\rangle=h_i|i\rangle\)</span>。算符 <span class="math inline">\(\operatorname{ad}_H(Y)=[H,Y]\)</span> 在该基下满足 <span class="math display">\[
+\operatorname{ad}_H(E_{ij})=(h_i-h_j)E_{ij}.
+\tag{1.1}
+\]</span> 由 (2)，非零特征值 <span class="math inline">\(d_{ij}=h_i-h_j\)</span>（<span class="math inline">\(i\ne j\)</span>）两两不同。对任意多项式 <span class="math inline">\(p\)</span>， <span class="math display">\[
+p(\operatorname{ad}_H)X=\sum_{i\ne j}p(d_{ij})X_{ij}E_{ij}.
+\tag{1.2}
+\]</span> 由 (3)，所有 <span class="math inline">\(X_{ij}\ne0\)</span>（<span class="math inline">\(i\ne j\)</span>）。因为 <span class="math inline">\(d_{ij}\)</span> 两两不同，存在多项式 <span class="math inline">\(p_{ij}\)</span> 使 <span class="math inline">\(p_{ij}(d_{ij})=1\)</span>、其余 <span class="math inline">\(p_{ij}(d_{kl})=0\)</span>；于是 <span class="math display">\[
+p_{ij}(\operatorname{ad}_H)X=X_{ij}E_{ij}\ne0.
+\tag{1.3}
+\]</span> <span class="math inline">\(H,X\in g\)</span> 且 <span class="math inline">\(g\)</span> 对括号封闭，故 <span class="math inline">\(p_{ij}(\operatorname{ad}_H)X\in g\)</span>，于是 <span class="math inline">\(E_{ij}\in g\)</span>（<span class="math inline">\(i\ne j\)</span>）。又 <span class="math inline">\([E_{ij},E_{ji}]=E_{ii}-E_{jj}\in g\)</span>，这些加上 <span class="math inline">\(E_{ij}\)</span> 张成 <span class="math inline">\(\mathfrak{sl}_a\)</span>。由 <span class="math inline">\(C,B\)</span> 迹零，<span class="math inline">\(g\subseteq\mathfrak{sl}_a\)</span>，故 <span class="math inline">\(g=\mathfrak{sl}_a\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>判定</strong>：<span class="math inline">\(X=[C,B]\)</span> 的非对角元全非零与 <span class="math inline">\(H\)</span> 的谱差两两不同共同保证 <span class="math inline">\(g\)</span> 含全部 <span class="math inline">\(\mathfrak{sl}_a\)</span> 基元；这是 <span class="math inline">\(C_L\)</span> 的充分条件（§1，P1）。</p>
+<hr />
+<h3 id="数值核对">§2 数值核对</h3>
+<p><span class="math inline">\(N=6\)</span> 图 0 的边集为 <span class="math inline">\(\{(0,2),(1,2),(1,3),(1,4),(2,4),(3,5)\}\)</span>；<span class="math inline">\(N=7\)</span> 图的边集为 <span class="math inline">\(\{(0,4),(0,6),(1,4),(2,5),(2,6),(3,5),(4,6)\}\)</span>。在互补对基下构造整数 <span class="math inline">\(C,B\)</span>，取 <span class="math inline">\(t=0.731\)</span>、<span class="math inline">\(H=C+tB\)</span>、<span class="math inline">\(X=[C,B]\)</span>，做本征分解并检查：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: right;"><span class="math inline">\(N=6\)</span> 图 0</th>
+<th style="text-align: right;"><span class="math inline">\(N=7\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(a\)</span></td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">64</td>
+</tr>
+<tr>
+<td style="text-align: left;">最小本征间隙</td>
+<td style="text-align: right;">0.0731301241</td>
+<td style="text-align: right;">0.0351629338</td>
+</tr>
+<tr>
+<td style="text-align: left;">最小差间隙</td>
+<td style="text-align: right;"><span class="math inline">\(5.09\times10^{-5}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.12\times10^{-5}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">最小 <span class="math inline">\(|X_{ij}|\)</span>（<span class="math inline">\(i\ne j\)</span>）</td>
+<td style="text-align: right;">0.0013956791</td>
+<td style="text-align: right;">0.00001440897</td>
+</tr>
+<tr>
+<td style="text-align: left;">非零非对角元</td>
+<td style="text-align: right;">992/992</td>
+<td style="text-align: right;">4032/4032</td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb252_spectral_cl_criterion.py</code>。）</p>
+<p><strong>判定</strong>：<span class="math inline">\(C+0.731B\)</span> 在两张图上都有简单谱且谱差两两不同，<span class="math inline">\([C,B]\)</span> 的非对角元全非零；判据数值成立，与 Zb243（<span class="math inline">\(N=6\)</span> 精确证书）、Zb247（<span class="math inline">\(N=7\)</span> 精确证书）一致（§2，P2）。</p>
+<hr />
+<h3 id="复杂度与用途">§3 复杂度与用途</h3>
+<ul>
+<li>判据只需一次 <span class="math inline">\(a\times a\)</span> 本征分解与 <span class="math inline">\(O(a^2)\)</span> 个矩阵元检查；与在 <span class="math inline">\(a^2\)</span> 维矩阵空间做 Lie 闭包相比，避免了 <span class="math inline">\(a^2\)</span> 个基向量的存储与消元。</li>
+<li>对 <span class="math inline">\(N=6\)</span>（<span class="math inline">\(a=32\)</span>）与 <span class="math inline">\(N=7\)</span>（<span class="math inline">\(a=64\)</span>），脚本运行均在 0.1 秒内；Zb243/Zb247 的精确闭包分别为 126 秒与 58 秒量级。</li>
+<li>判据是<strong>充分条件</strong>：不满足判据不推出 <span class="math inline">\(C_L\)</span> 失败（可能存在其他 <span class="math inline">\(H\)</span>、其他 <span class="math inline">\(X\)</span> 使判据成立，或 <span class="math inline">\(C_L\)</span> 仍由其他路径证明）。</li>
+</ul>
+<p><strong>判定</strong>：该判据为更大图的 <span class="math inline">\(C_L\)</span> 筛选提供了 <span class="math inline">\(O(a^3)\)</span> 预检，但不替代精确证书（§3，P3）。</p>
+<hr />
+<h3 id="边界-1">§4 边界</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">简单谱-循环判据（定理 1.1）</td>
+<td style="text-align: left;">导出（条件定理）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=6\)</span> 图 0、<span class="math inline">\(N=7\)</span> 图判据数值成立</td>
+<td style="text-align: left;">数值（本征分解 + 间隙检查）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">判据的精确有理数证明（谱差非零、<span class="math inline">\(X_{ij}\ne0\)</span>）</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N\ge8\)</span> 的 <span class="math inline">\(C_L\)</span> 判定</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">固定 <span class="math inline">\(D\)</span> 无穷 <span class="math inline">\(C_L\)</span> 图族</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb241 定理 5.1）</strong>：定理 1.1 是充分条件；<span class="math inline">\(N\ge8\)</span> 图上尚未找到满足判据的图，固定 <span class="math inline">\(D\)</span> 无穷 <span class="math inline">\(C_L\)</span> 图族也尚未构造。数值间隙检查不构成有理数上的精确证明。</p>
+<hr />
+<h3 id="自检与量纲-1">§5 自检与量纲</h3>
+<p>所有 <span class="math inline">\(N,a,t\)</span> 与间隙为无量纲量。数值核对：<span class="math inline">\(N=6\)</span> 图 0 的 992 个非对角元全非零、<span class="math inline">\(N=7\)</span> 的 4032 个全非零；本征间隙与差间隙均 <span class="math inline">\(&gt;10^{-6}\)</span>（脚本阈值）；脚本判据 1/1 通过。 ## 收录 3 · 固定 D 正则图 C_L 搜索：Frucht 图（N=12,D=3）的简单谱成立但 [C,B] 有 64 维核</p>
+<h3 id="摘要-3">摘要</h3>
+<p><strong>判定</strong>：固定 <span class="math inline">\(D\)</span> 正则图上的 <span class="math inline">\(C_L\)</span> 搜索遇到一个<strong>谱判据的核障碍</strong>。取 <span class="math inline">\(N=12\)</span>、<span class="math inline">\(D=3\)</span> 的 Frucht 图（<span class="math inline">\(m=18\)</span>，非对称三次图），取 <span class="math inline">\(H=C+0.731B\)</span>：</p>
+<ul>
+<li><span class="math inline">\(H\)</span> 有简单谱：最小本征间隙 <span class="math inline">\(5.13\times10^{-5}\)</span>；</li>
+<li>非对角谱差两两不同：<span class="math inline">\(4{,}192{,}256\)</span> 个差的最小间隔 <span class="math inline">\(3.98\times10^{-12}\)</span>；</li>
+<li>但 <span class="math inline">\(X=[C,B]\)</span> 有 <strong>64 维核</strong>，在 <span class="math inline">\(H\)</span> 本征基下出现 <span class="math inline">\(4128\)</span> 个零非对角元，最小非对角元 <span class="math inline">\(5.88\times10^{-19}\)</span>。</li>
+</ul>
+<p>因此 Zb247 的简单谱-循环判据在 Frucht 图上不能作为 <span class="math inline">\(C_L\)</span> 证书：障碍不在 <span class="math inline">\(H\)</span> 的谱，而在 <span class="math inline">\([C,B]\)</span> 的核。线性组合 <span class="math inline">\(X=C+cB\)</span>（<span class="math inline">\(c=0,0.37,2.7\)</span>）也分别有 <span class="math inline">\(4604\)</span>、<span class="math inline">\(4960\)</span>、<span class="math inline">\(4344\)</span> 个零非对角元（§2，表 1）。</p>
+<hr />
+<h3 id="设定">§1 设定</h3>
+<p>Frucht 图是 <span class="math inline">\(N=12\)</span>、<span class="math inline">\(D=3\)</span> 连通三次图，边集为 <span class="math display">\[
+\{(0,1),(0,6),(0,7),(1,2),(1,7),(2,3),(2,8),(3,4),(3,9),(4,5),(4,9),(5,6),(5,10),(6,10),(7,11),(8,9),(8,11),(10,11)\}
+\]</span> （§1；脚本 <code>zb253_frucht_fixed_d_obstruction.py</code>）。在互补对基（<span class="math inline">\(a=2^{11}=2048\)</span>）上构造 <span class="math inline">\(C,B\)</span>；取 <span class="math inline">\(t=0.731\)</span>、<span class="math inline">\(H=C+tB\)</span>、<span class="math inline">\(X=[C,B]\)</span>。由 Zb247，若 <span class="math inline">\(H\)</span> 简单谱、谱差两两不同且 <span class="math inline">\(X\)</span> 在 <span class="math inline">\(H\)</span> 本征基下的非对角元全非零，则证得 <span class="math inline">\(\operatorname{Lie}(C,B)=\mathfrak{sl}_{2048}\)</span>。</p>
+<p><strong>判定</strong>：Frucht 图是否满足 <span class="math inline">\(C_L\)</span> 仍需独立证明；这里核对 Zb247 判据的两个前提，并给出其核障碍（§1，P1）。</p>
+<hr />
+<h3 id="核对结果">§2 核对结果</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: right;">Frucht 图 <span class="math inline">\(N=12,D=3\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(a\)</span></td>
+<td style="text-align: right;">2048</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(m\)</span></td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(H=C+0.731B\)</span> 最小本征间隙</td>
+<td style="text-align: right;"><span class="math inline">\(5.13\times10^{-5}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">最小谱差间隔（<span class="math inline">\(h_i-h_j\)</span>，<span class="math inline">\(i\ne j\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(3.98\times10^{-12}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\([C,B]\)</span> 零非对角元个数</td>
+<td style="text-align: right;">4128</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\([C,B]\)</span> 最小非对角元绝对值</td>
+<td style="text-align: right;"><span class="math inline">\(5.88\times10^{-19}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\([C,B]\)</span> 的核维数</td>
+<td style="text-align: right;">64</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C\)</span> 的零非对角元个数</td>
+<td style="text-align: right;">4604</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C+0.37B\)</span> 的零非对角元个数</td>
+<td style="text-align: right;">4960</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C+2.7B\)</span> 的零非对角元个数</td>
+<td style="text-align: right;">4344</td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb253_frucht_fixed_d_obstruction.py</code>，数据 <code>zb253_frucht_fixed_d_obstruction.json</code>。）</p>
+<p><span class="math inline">\(X=[C,B]\)</span> 的核由 <span class="math inline">\(\mathrm iX\)</span> 的零本征值计数得到：<span class="math inline">\(\mathrm iX\)</span> 是厄米矩阵，<span class="math inline">\(|\lambda|&lt;10^{-8}\)</span> 的本征值有 64 个。若 <span class="math inline">\(Xv=0\)</span>，则在任意基下 <span class="math inline">\(X\)</span> 都含零列/零行组合；在本征基下这表现为 4128 个零非对角元（<span class="math inline">\(64\times(2048-1)\)</span> 中的一部分；实际零元数由基的对称性进一步决定）。</p>
+<p><strong>判定</strong>：Frucht 图上 <span class="math inline">\(H\)</span> 的谱前提成立，但 <span class="math inline">\([C,B]\)</span> 奇异（核维数 64）；Zb247 的“所有非对角元非零”前提不成立（§2，P2）。</p>
+<hr />
+<h3 id="判定与指针">§3 判定与指针</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Frucht 图 <span class="math inline">\(a=2048\)</span>、<span class="math inline">\(D=3\)</span>、<span class="math inline">\(m=18\)</span></td>
+<td style="text-align: left;">§1</td>
+<td style="text-align: left;"><code>zb253_frucht_fixed_d_obstruction.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(H=C+0.731B\)</span> 简单谱，最小间隙 <span class="math inline">\(5.13\times10^{-5}\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb253_frucht_fixed_d_obstruction.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">谱差最小间隔 <span class="math inline">\(3.98\times10^{-12}\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb253_frucht_fixed_d_obstruction.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\([C,B]\)</span> 核维数 64、4128 个零非对角元</td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb253_frucht_fixed_d_obstruction.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb247 判据在 Frucht 图上不适用</td>
+<td style="text-align: left;">§2</td>
+<td style="text-align: left;"><code>zb253_frucht_fixed_d_obstruction.py</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="边界-2">§4 边界</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Frucht 图上 <span class="math inline">\(H=C+0.731B\)</span> 的谱间隙与 <span class="math inline">\([C,B]\)</span> 核核（数值）</td>
+<td style="text-align: left;">数值（本征分解）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">Frucht 图的 <span class="math inline">\(C_L\)</span> 不成立</td>
+<td style="text-align: left;">Zb247 定理 1.1</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">固定 <span class="math inline">\(D\)</span> 无穷 <span class="math inline">\(C_L\)</span> 图族</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">避开 <span class="math inline">\([C,B]\)</span> 核的其他生成元/多生成元判据</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定（Zb247 定理 1.1）</strong>：Zb247 判据在 Frucht 图上因 <span class="math inline">\([C,B]\)</span> 的核而不适用；该图的 <span class="math inline">\(C_L\)</span> 不成立，理由为 <span class="math inline">\(C\)</span> 与 <span class="math inline">\(B\)</span> 的公共本征向量。需要寻找其他固定 <span class="math inline">\(D\)</span> 正则图，或把简单谱判据推广到多生成元与谱差碰撞。</p>
+<hr />
+<h3 id="自检与量纲-2">§5 自检与量纲</h3>
+<p>所有 <span class="math inline">\(N,a,t\)</span>、谱间隙与核维数无量纲。数值核对：<span class="math inline">\(a=2048\)</span>、<span class="math inline">\(m=18\)</span>；<span class="math inline">\(H\)</span> 最小本征间隙 <span class="math inline">\(5.13\times10^{-5}\)</span>、谱差最小间隔 <span class="math inline">\(3.98\times10^{-12}\)</span>；<span class="math inline">\([C,B]\)</span> 核维数 64、零非对角元 4128、最小非对角元 <span class="math inline">\(5.88\times10^{-19}\)</span>；脚本判据 1/1 通过，运行约 8.9 秒。 ## 收录 4 · Frucht 图（N=12,D=3）不是 C_L：C 与 B 的公共本征向量</p>
+<h3 id="摘要-4">摘要</h3>
+<p><strong>判定</strong>：固定 <span class="math inline">\(D\)</span> 正则图 Frucht 图（<span class="math inline">\(N=12,D=3\)</span>，<span class="math inline">\(m=18\)</span>）<strong>不是 <span class="math inline">\(C_L\)</span></strong>。</p>
+<p>存在非零向量 <span class="math inline">\(v\)</span> 同时满足 <span class="math display">\[
+Cv=-2v,\qquad Bv=0.
+\tag{0.1}
+\]</span> 于是 <span class="math inline">\(\operatorname{span}\{v\}\)</span> 在 <span class="math inline">\(C\)</span> 与 <span class="math inline">\(B\)</span> 下不变，其正交补也在 <span class="math inline">\(C,B\)</span> 下不变（<span class="math inline">\(C,B\)</span> 厄米）；<span class="math inline">\(\operatorname{Lie}(C,B)\)</span> 的表示在 <span class="math inline">\(H_+\)</span> 上可约，而 <span class="math inline">\(\mathfrak{sl}_{a}\)</span> 的标准表示不可约（<span class="math inline">\(a=2^{11}=2048\)</span>），故 <span class="math inline">\(\operatorname{Lie}(C,B)\ne\mathfrak{sl}_{a}\)</span>，条件 <span class="math inline">\(C_L\)</span> 不成立（§1，定理 1.1）。</p>
+<p>数值核对：<span class="math inline">\(C\)</span> 的 <span class="math inline">\(-2\)</span> 本征空间维数 <span class="math inline">\(370\)</span>；<span class="math inline">\(B\)</span> 在该 <span class="math inline">\(370\)</span> 维子空间上的限制矩阵（<span class="math inline">\(2048\times370\)</span>）最小奇异值 <span class="math inline">\(9.88\times10^{-16}\)</span>；对应向量满足 <span class="math inline">\(\|Bv\|=3.96\times10^{-15}\)</span>、<span class="math inline">\(\|(C+2)v\|=0\)</span>。模 <span class="math inline">\(1009\)</span> 的秩为 <span class="math inline">\(369\)</span>（零空间维数 <span class="math inline">\(1\)</span>，§2，表 1）。</p>
+<hr />
+<h3 id="判定与证明">§1 判定与证明</h3>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1.</strong> 设 <span class="math inline">\(C,B\)</span> 为 <span class="math inline">\(H_+\)</span> 上厄米算符，<span class="math inline">\(g=\operatorname{Lie}(C,B)\)</span>。若存在非零 <span class="math inline">\(v\in H_+\)</span> 与数 <span class="math inline">\(\lambda,\mu\)</span> 使 <span class="math inline">\(Cv=\lambda v\)</span>、<span class="math inline">\(Bv=\mu v\)</span>，则 <span class="math inline">\(g\)</span> 在 <span class="math inline">\(H_+\)</span> 上的表示可约，因而 <span class="math inline">\(g\ne\mathfrak{sl}_{a}\)</span>。</p>
+</blockquote>
+<p><strong>证明.</strong> 由 <span class="math inline">\(Cv=\lambda v\)</span>、<span class="math inline">\(Bv=\mu v\)</span>，<span class="math inline">\(\operatorname{span}\{v\}\)</span> 在 <span class="math inline">\(C,B\)</span> 下不变；因 <span class="math inline">\(C,B\)</span> 厄米，<span class="math inline">\(v^\perp\)</span> 也在 <span class="math inline">\(C,B\)</span> 下不变。于是 <span class="math inline">\(H_+=\operatorname{span}\{v\}\oplus v^\perp\)</span> 是两个非平凡不变子空间的直和，<span class="math inline">\(g\)</span> 可约。<span class="math inline">\(\mathfrak{sl}_a\)</span> 在 <span class="math inline">\(\mathbb C^a\)</span> 上的标准表示不可约，故 <span class="math inline">\(g\ne\mathfrak{sl}_a\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p>在 Frucht 图上取 <span class="math inline">\(v\)</span> 为 <span class="math inline">\(C\)</span> 的 <span class="math inline">\(-2\)</span> 本征空间与 <span class="math inline">\(\ker B\)</span> 的交向量，即 (0.1)；由定理 1.1，<span class="math inline">\(C_L\)</span> 不成立。</p>
+<p><strong>判定</strong>：Frucht 图的 <span class="math inline">\(C_L\)</span> 由公共本征向量直接排除（§1，P1）。</p>
+<hr />
+<h3 id="数值与有限域核对">§2 数值与有限域核对</h3>
+<p><span class="math inline">\(N=12\)</span>、<span class="math inline">\(D=3\)</span>、<span class="math inline">\(m=18\)</span>，<span class="math inline">\(H_+\)</span> 的维数 <span class="math inline">\(a=2^{11}=2048\)</span>。<span class="math inline">\(C=\sum_e Z_e\)</span> 的本征值分布中 <span class="math inline">\(C=-2\)</span> 的重数为 <span class="math inline">\(370\)</span>。取这 <span class="math inline">\(370\)</span> 个基向量，把 <span class="math inline">\(B=\sum_iX_i\)</span> 的相应列组成 <span class="math inline">\(2048\times370\)</span> 矩阵 <span class="math inline">\(M\)</span>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C=-2\)</span> 本征空间维数</td>
+<td style="text-align: right;">370</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(M\)</span> 最小奇异值</td>
+<td style="text-align: right;"><span class="math inline">\(9.88\times10^{-16}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\|Bv\|\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.96\times10^{-15}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\|(C+2)v\|\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(M\)</span> 模 <span class="math inline">\(1009\)</span> 的秩</td>
+<td style="text-align: right;">369</td>
+</tr>
+<tr>
+<td style="text-align: left;">模 <span class="math inline">\(1009\)</span> 零空间维数</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb254_frucht_common_eigenvector.py</code>，数据 <code>zb254_frucht_common_eigenvector.json</code>。）</p>
+<p><strong>判定</strong>：最小值奇异向量给出 <span class="math inline">\(C=-2\)</span>、<span class="math inline">\(B=0\)</span> 的公共本征向量；模 <span class="math inline">\(1009\)</span> 秩 <span class="math inline">\(369\)</span> 与零空间维数 <span class="math inline">\(1\)</span> 与数值结果一致（§2，P2）。</p>
+<hr />
+<h3 id="判定与指针-1">§3 判定与指针</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Frucht 图（<span class="math inline">\(N=12,D=3\)</span>）<span class="math inline">\(C=-2\)</span>、<span class="math inline">\(B=0\)</span> 公共本征向量</td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb254_frucht_common_eigenvector.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">该图 <span class="math inline">\(C_L\)</span> 不成立</td>
+<td style="text-align: left;">§1 定理 1.1</td>
+<td style="text-align: left;"><code>zb254_frucht_common_eigenvector.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C=-2\)</span> 重数 <span class="math inline">\(370\)</span>、<span class="math inline">\(M\)</span> 模 <span class="math inline">\(1009\)</span> 秩 <span class="math inline">\(369\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb254_frucht_common_eigenvector.json</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="边界-3">§4 边界</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Frucht 图的 <span class="math inline">\(C_L\)</span> 不成立</td>
+<td style="text-align: left;">导出（公共本征向量 + 定理 1.1）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">该公共本征向量的精确有理坐标</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">其他固定 <span class="math inline">\(D\)</span> 正则图的 <span class="math inline">\(C_L\)</span></td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">固定 <span class="math inline">\(D\)</span> 无穷 <span class="math inline">\(C_L\)</span> 图族</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb241 定理 5.1）</strong>：本篇排除 Frucht 图这一张固定 <span class="math inline">\(D\)</span> 图；公共本征向量只在数值上给出，精确有理坐标与一般固定 <span class="math inline">\(D\)</span> 图的 <span class="math inline">\(C_L\)</span> 判定仍开放。</p>
+<hr />
+<h3 id="自检与量纲-3">§5 自检与量纲</h3>
+<p>所有 <span class="math inline">\(N,a,m\)</span>、本征值、奇异值与秩均为无量纲量。数值核对：<span class="math inline">\(C=-2\)</span> 重数 <span class="math inline">\(370\)</span>；<span class="math inline">\(M\)</span> 最小奇异值 <span class="math inline">\(9.88\times10^{-16}\)</span>；<span class="math inline">\(\|Bv\|=3.96\times10^{-15}\)</span>、<span class="math inline">\(\|(C+2)v\|=0\)</span>；模 <span class="math inline">\(1009\)</span> 秩 <span class="math inline">\(369\)</span>、零空间维数 <span class="math inline">\(1\)</span>；脚本判据 1/1 通过，运行约 1.1 秒。 ## 收录 5 · 固定 D 正则 C_L 候选：N=10,D=4 非对称图通过简单谱-循环判据（数值）</p>
+<h3 id="摘要-5">摘要</h3>
+<p><strong>判定</strong>：在固定 <span class="math inline">\(D\)</span> 正则图中找到一个<strong>通过 Zb247 简单谱-循环判据全部数值前提</strong>的候选：<span class="math inline">\(N=10\)</span>、<span class="math inline">\(D=4\)</span>、<span class="math inline">\(m=20\)</span> 的连通非对称 4-正则图。</p>
+<p>该图自同构群阶为 <span class="math inline">\(1\)</span>；在 <span class="math inline">\(a=2^{9}=512\)</span> 维 <span class="math inline">\(H_+\)</span> 上取 <span class="math inline">\(H=C+tB\)</span>、<span class="math inline">\(X=C+0.37B\)</span>：</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(t\)</span></th>
+<th style="text-align: right;">最小本征间隙</th>
+<th style="text-align: right;">最小谱差间隔</th>
+<th style="text-align: right;"><span class="math inline">\(X\)</span> 零非对角元</th>
+<th style="text-align: right;">最小 <span class="math inline">\(|X_{ij}|\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.731</td>
+<td style="text-align: right;"><span class="math inline">\(1.64\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.84\times10^{-9}\)</span></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><span class="math inline">\(2.70\times10^{-8}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">1.300</td>
+<td style="text-align: right;"><span class="math inline">\(2.24\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.35\times10^{-9}\)</span></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><span class="math inline">\(2.29\times10^{-7}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb255_fixed_d_candidate.py</code>，数据 <code>zb255_fixed_d_candidate.json</code>。）</p>
+<p>若这些间隙在精确算术下保持非零、且 <span class="math inline">\(X\)</span> 的全部非对角元非零，则由 Zb247 定理 1.1 得 <span class="math inline">\(\operatorname{Lie}(C,B)=\mathfrak{sl}_{512}\)</span>。本篇把该图登记为<strong>数值候选</strong>；精确证书仍开放（§4）。</p>
+<hr />
+<h3 id="图与边集">§1 图与边集</h3>
+<p><span class="math inline">\(N=10\)</span>、<span class="math inline">\(D=4\)</span>、<span class="math inline">\(m=20\)</span>，顶点 <span class="math inline">\(0,\dots,9\)</span>，边集为 <span class="math display">\[
+\begin{aligned}
+\{&amp;(0,2),(0,3),(0,4),(0,9),(1,2),(1,6),(1,7),(1,8),(2,6),(2,7),\\
+ &amp;(3,5),(3,8),(3,9),(4,5),(4,7),(4,8),(5,7),(5,9),(6,8),(6,9)\}.
+\end{aligned}
+\]</span> 图连通，自同构群阶为 <span class="math inline">\(1\)</span>（§1；脚本 <code>zb255_fixed_d_candidate.py</code>）。</p>
+<p><strong>判定</strong>：该图为连通非对称 4-正则图（<span class="math inline">\(N=10\)</span>，<span class="math inline">\(D=4\)</span>），是固定 <span class="math inline">\(D\)</span> 图族中的首个通过简单谱判据数值前提的候选（§1，P1）。</p>
+<hr />
+<h3 id="简单谱-循环判据的数值核对">§2 简单谱-循环判据的数值核对</h3>
+<p>在互补对基（<span class="math inline">\(a=512\)</span>）上构造整数 <span class="math inline">\(C,B\)</span>，对 <span class="math inline">\(t=0.731\)</span> 与 <span class="math inline">\(t=1.3\)</span> 做本征分解，取 <span class="math inline">\(H=C+tB\)</span>、<span class="math inline">\(X=C+0.37B\)</span>，检查：</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(t\)</span></th>
+<th style="text-align: right;">最小本征间隙</th>
+<th style="text-align: right;">最小谱差间隔</th>
+<th style="text-align: right;">零非对角元</th>
+<th style="text-align: right;">最小 <span class="math inline">\(|X_{ij}|\)</span>（<span class="math inline">\(i\ne j\)</span>）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.731</td>
+<td style="text-align: right;"><span class="math inline">\(1.6395\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.8373\times10^{-9}\)</span></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><span class="math inline">\(2.7019\times10^{-8}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">1.300</td>
+<td style="text-align: right;"><span class="math inline">\(2.2448\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.3526\times10^{-9}\)</span></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><span class="math inline">\(2.2891\times10^{-7}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb255_fixed_d_candidate.py</code>。）</p>
+<p><strong>判定</strong>：两个 <span class="math inline">\(t\)</span> 下 <span class="math inline">\(H\)</span> 简单谱、谱差两两不同、<span class="math inline">\(X\)</span> 的 <span class="math inline">\(261{,}632\)</span> 个非对角元全部非零（<span class="math inline">\(512\times511=261{,}632\)</span>）；Zb247 判据的数值前提成立（§2，P2）。</p>
+<hr />
+<h3 id="判定与指针-2">§3 判定与指针</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=10,D=4,m=20\)</span>，连通、自同构群阶 1</td>
+<td style="text-align: left;">§1</td>
+<td style="text-align: left;"><code>zb255_fixed_d_candidate.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(t=0.731\)</span>：本征间隙 <span class="math inline">\(1.64\times10^{-3}\)</span>、差间隔 <span class="math inline">\(1.84\times10^{-9}\)</span>、零非对角元 0</td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb255_fixed_d_candidate.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(t=1.3\)</span>：本征间隙 <span class="math inline">\(2.24\times10^{-3}\)</span>、差间隔 <span class="math inline">\(1.35\times10^{-9}\)</span>、零非对角元 0</td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb255_fixed_d_candidate.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">若上述间隙精确非零，则 <span class="math inline">\(\operatorname{Lie}(C,B)=\mathfrak{sl}_{512}\)</span></td>
+<td style="text-align: left;">Zb247 定理 1.1</td>
+<td style="text-align: left;"><code>zb255_fixed_d_candidate.py</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="边界-4">§4 边界</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">该图通过简单谱-循环判据的数值前提</td>
+<td style="text-align: left;">数值（本征分解 + 间隙检查）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">该图的 <span class="math inline">\(C_L\)</span> 精确证书</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">其他固定 <span class="math inline">\(D\)</span> 正则图的 <span class="math inline">\(C_L\)</span></td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">固定 <span class="math inline">\(D\)</span> 无穷 <span class="math inline">\(C_L\)</span> 图族</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb241 定理 5.1）</strong>：本篇给出一张通过数值前提的 <span class="math inline">\(N=10,D=4\)</span> 固定 <span class="math inline">\(D\)</span> 候选；谱差与矩阵元的非零性的精确有理证明、其他图以及无穷 <span class="math inline">\(C_L\)</span> 图族仍未闭合。</p>
+<hr />
+<h3 id="自检与量纲-4">§5 自检与量纲</h3>
+<p>所有 <span class="math inline">\(N,a,m,t\)</span>、间隙、矩阵元为无量纲量。数值核对：<span class="math inline">\(N=10\)</span>、<span class="math inline">\(a=512\)</span>、<span class="math inline">\(m=20\)</span>、自同构群阶 1；<span class="math inline">\(t=0.731\)</span> 与 <span class="math inline">\(1.3\)</span> 下非对角元总数 <span class="math inline">\(261{,}632\)</span>，零元数 0；脚本判据 1/1 通过，运行约 0.4 秒。 ## 收录 6 · N=10,D=4 候选的计算机辅助证书：H 简单谱、谱差分离与 X 全非对角元</p>
+<h3 id="摘要-6">摘要</h3>
+<p><strong>判定</strong>：Zb247 的 <span class="math inline">\(N=10,D=4\)</span> 连通非对称正则图给出一个<strong>计算机辅助证得的 <span class="math inline">\(C_L\)</span> 图</strong>：其 <span class="math inline">\(C\)</span> 与 <span class="math inline">\(B\)</span> 在 <span class="math inline">\(H_+\)</span>（<span class="math inline">\(a=512\)</span>）上生成的 Lie 代数为 <span class="math inline">\(\mathfrak{sl}_{512}\)</span>。</p>
+<p>证据采用残差界（§1）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">最大残差 <span class="math inline">\(\max_i\|Hv_i-\tilde\lambda_i v_i\|\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.80\times10^{-14}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">本征值区间最小间隙</td>
+<td style="text-align: right;"><span class="math inline">\(1.64\times10^{-3}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">谱差区间最小间隔</td>
+<td style="text-align: right;"><span class="math inline">\(1.84\times10^{-9}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">本征向量夹角上界最大值</td>
+<td style="text-align: right;"><span class="math inline">\(2.12\times10^{-11}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(X\)</span> 最小非对角元</td>
+<td style="text-align: right;"><span class="math inline">\(2.70\times10^{-8}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(X\)</span> 非对角元误差上界</td>
+<td style="text-align: right;"><span class="math inline">\(1.10\times10^{-9}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb257_candidate_verified.py</code>, 数据 <code>zb257_candidate_verified.json</code>。）</p>
+<hr />
+<h3 id="残差界证书">§1 残差界证书</h3>
+<p>设 <span class="math inline">\(H=C+tB\)</span>、<span class="math inline">\(t=731/1000\)</span>；<span class="math inline">\(C\)</span> 为对角整数矩阵，<span class="math inline">\(B\)</span> 为 0/1 邻接矩阵；<span class="math inline">\(X=C+(37/100)B\)</span>。取 <span class="math inline">\(H\)</span> 的数值本征对 <span class="math inline">\((\tilde\lambda_i,v_i)\)</span>（<span class="math inline">\(v_i\)</span> 单位正交），在 80 位精度下计算 <span class="math display">\[
+r_i=Hv_i-\tilde\lambda_i v_i,\qquad e_i=\|r_i\|+10^{-60}.
+\tag{1.1}
+\]</span> <span class="math inline">\(e_i\)</span> 作为残差上界。由对称矩阵的残差界：</p>
+<ol type="1">
+<li><strong>简单谱</strong>：每个区间 <span class="math inline">\([\tilde\lambda_i-e_i,\tilde\lambda_i+e_i]\)</span> 含至少一个本征值；若 <span class="math inline">\(512\)</span> 个区间两两不交，则 <span class="math inline">\(H\)</span> 有 <span class="math inline">\(512\)</span> 个互异本征值（简单谱）。</li>
+<li><strong>谱差分离</strong>：若所有区间差 <span class="math inline">\([(\tilde\lambda_i-\tilde\lambda_j)-(e_i+e_j),(\tilde\lambda_i-\tilde\lambda_j)+(e_i+e_j)]\)</span>（<span class="math inline">\(i\ne j\)</span>，共 <span class="math inline">\(512\times511=261{,}632\)</span> 个）两两不交，则全部谱差 <span class="math inline">\(h_i-h_j\)</span> 两两不同。</li>
+<li><strong>本征向量夹角界</strong>：记 <span class="math inline">\(\delta_i=\min_{j\ne i}(|\tilde\lambda_i-\tilde\lambda_j|-e_i-e_j)\)</span>，则本征向量与真实本征向量的夹角满足 <span class="math inline">\(\sin\theta_i\le3e_i/\delta_i\)</span>。</li>
+<li><strong>矩阵元界</strong>：对 <span class="math inline">\(Y_{ij}=v_i^{\mathsf T}Xv_j\)</span>，真实本征基矩阵元 <span class="math inline">\(Y^*_{ij}\)</span> 满足 <span class="math display">\[
+|Y^*_{ij}-Y_{ij}|\le \|X\|_2(\theta_i+\theta_j)+10^{-10},
+\qquad \|X\|_2\le 20+0.37\times10=23.7.
+\tag{1.2}
+\]</span> 若 <span class="math inline">\(|Y_{ij}|\)</span> 大于该误差上界，则 <span class="math inline">\(Y^*_{ij}\ne0\)</span>。</li>
+</ol>
+<p>由 §2 的数值，四条前提全部成立；代入 Zb247 定理 1.1 得 <span class="math inline">\(\operatorname{Lie}(C,B)=\mathfrak{sl}_{512}\)</span>。</p>
+<p><strong>判定</strong>：Zb247 图的 <span class="math inline">\(C_L\)</span> 在残差界证书下成立（§1，P1）。</p>
+<hr />
+<h3 id="证书数值">§2 证书数值</h3>
+<p><span class="math inline">\(N=10\)</span>、<span class="math inline">\(D=4\)</span>、<span class="math inline">\(m=20\)</span>、<span class="math inline">\(a=512\)</span>，边集与 Zb247 §1 相同；<span class="math inline">\(t=0.731\)</span>。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">最大残差</td>
+<td style="text-align: right;"><span class="math inline">\(1.7982\times10^{-14}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(512\)</span> 本征值区间最小间隙</td>
+<td style="text-align: right;"><span class="math inline">\(1.63954\times10^{-3}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">谱差区间最小间隔</td>
+<td style="text-align: right;"><span class="math inline">\(1.83727\times10^{-9}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">最大本征向量夹角上界</td>
+<td style="text-align: right;"><span class="math inline">\(2.1164\times10^{-11}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">最小 <span class="math inline">\(|Y_{ij}|\)</span>（<span class="math inline">\(i\ne j\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(2.7019\times10^{-8}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">矩阵元误差上界</td>
+<td style="text-align: right;"><span class="math inline">\(1.1032\times10^{-9}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb257_candidate_verified.py</code>。）</p>
+<p><strong>判定</strong>：最大残差 <span class="math inline">\(1.80\times10^{-14}\)</span>；谱差区间最小间隔 <span class="math inline">\(1.84\times10^{-9}&gt;0\)</span>；矩阵元最小 <span class="math inline">\(2.70\times10^{-8}\)</span> 大于误差上界 <span class="math inline">\(1.10\times10^{-9}\)</span>（§2，P2）。</p>
+<hr />
+<h3 id="判定与指针-3">§3 判定与指针</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=10,D=4\)</span> 图 <span class="math inline">\(C_L\)</span> 成立</td>
+<td style="text-align: left;">§1 残差界 + Zb247 定理 1.1</td>
+<td style="text-align: left;"><code>zb257_candidate_verified.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">最大残差 <span class="math inline">\(1.80\times10^{-14}\)</span>、本征间隙 <span class="math inline">\(1.64\times10^{-3}\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb257_candidate_verified.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">谱差最小间隔 <span class="math inline">\(1.84\times10^{-9}\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb257_candidate_verified.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(X\)</span> 非对角元全非零（最小 <span class="math inline">\(2.70\times10^{-8}\)</span>）</td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb257_candidate_verified.json</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="边界-5">§4 边界</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Zb247 图的 <span class="math inline">\(C_L\)</span></td>
+<td style="text-align: left;">计算机辅助（80 位残差界 + 误差余量）</td>
+<td style="text-align: left;">§1、§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">残差界的独立区间算术/形式化复证</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">其他固定 <span class="math inline">\(D\)</span> 正则图的 <span class="math inline">\(C_L\)</span></td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">固定 <span class="math inline">\(D\)</span> 无穷 <span class="math inline">\(C_L\)</span> 图族</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb241 定理 5.1）</strong>：本篇的证书在 80 位精度下计算残差并加 <span class="math inline">\(10^{-60}\)</span> 余量；将残差与区间检查完全形式化（独立区间算术或 Lean），以及其他固定 <span class="math inline">\(D\)</span> 图与无穷 <span class="math inline">\(C_L\)</span> 图族，仍是开放项。</p>
+<hr />
+<h3 id="自检与量纲-5">§5 自检与量纲</h3>
+<p>所有 <span class="math inline">\(N,a,m,t\)</span>、谱间隙、残差、夹角与矩阵元均为无量纲量。数值核对：最大残差 <span class="math inline">\(1.7982\times10^{-14}\)</span>；本征间隙 <span class="math inline">\(1.63954\times10^{-3}\)</span>；谱差最小间隔 <span class="math inline">\(1.83727\times10^{-9}\)</span>；最大夹角界 <span class="math inline">\(2.1164\times10^{-11}\)</span>；最小矩阵元 <span class="math inline">\(2.7019\times10^{-8}\)</span>，误差界 <span class="math inline">\(1.1032\times10^{-9}\)</span>；脚本判据 1/1 通过，运行约 9.7 秒。 ## 收录 7 · 第二个固定 D C_L 图：N=11,D=4 的残差界证书</p>
+<h3 id="摘要-7">摘要</h3>
+<p><strong>判定</strong>：存在第二个固定 <span class="math inline">\(D=4\)</span> 的连通非对称 <span class="math inline">\(C_L\)</span> 正则图示例：<span class="math inline">\(N=11\)</span>、<span class="math inline">\(D=4\)</span>、<span class="math inline">\(m=22\)</span>。取 <span class="math inline">\(H=C+2B\)</span>、<span class="math inline">\(X=C+0.37B\)</span>，80 位残差界证书给出</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">最大残差</td>
+<td style="text-align: right;"><span class="math inline">\(3.28\times10^{-14}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">本征值区间最小间隙</td>
+<td style="text-align: right;"><span class="math inline">\(7.53\times10^{-4}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">谱差区间最小间隔</td>
+<td style="text-align: right;"><span class="math inline">\(6.67\times10^{-11}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">最大本征向量夹角上界</td>
+<td style="text-align: right;"><span class="math inline">\(6.12\times10^{-11}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(X\)</span> 最小非对角元</td>
+<td style="text-align: right;"><span class="math inline">\(1.45\times10^{-8}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(X\)</span> 非对角元误差上界</td>
+<td style="text-align: right;"><span class="math inline">\(3.29\times10^{-9}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb259_candidate_n11_verified.py</code>，数据 <code>zb259_candidate_n11_verified.json</code>。）</p>
+<p>由 Zb247 定理 1.1 得 <span class="math inline">\(\operatorname{Lie}(C,B)=\mathfrak{sl}_{1024}\)</span>。与 Zb247 的 <span class="math inline">\(N=10\)</span> 图并列，现已有两张固定 <span class="math inline">\(D=4\)</span> 的 <span class="math inline">\(C_L\)</span> 图；无穷固定 <span class="math inline">\(D\)</span> <span class="math inline">\(C_L\)</span> 图族仍开放（§4）。</p>
+<hr />
+<h3 id="图与判据">§1 图与判据</h3>
+<p><span class="math inline">\(N=11\)</span>、<span class="math inline">\(D=4\)</span>、<span class="math inline">\(m=22\)</span>，顶点 <span class="math inline">\(0,\dots,10\)</span>，边集为 <span class="math display">\[
+\begin{aligned}
+\{&amp;(0,1),(0,2),(0,3),(0,7),(1,2),(1,9),(1,10),(2,5),(2,7),(3,5),\\
+ &amp;(3,9),(3,10),(4,6),(4,7),(4,8),(4,9),(5,6),(5,10),(6,8),(6,9),(7,8),(8,10)\}.
+\end{aligned}
+\]</span> 该图连通、自同构群阶为 <span class="math inline">\(1\)</span>（§1；脚本 <code>zb259_candidate_n11_verified.py</code>）。</p>
+<p>取 <span class="math inline">\(H=C+2B\)</span>、<span class="math inline">\(X=C+(37/100)B\)</span>，<span class="math inline">\(a=2^{10}=1024\)</span>。由 Zb247 定理 1.1，若 <span class="math inline">\(H\)</span> 简单谱、非对角谱差两两不同、且 <span class="math inline">\(X\)</span> 在 <span class="math inline">\(H\)</span> 本征基下所有非对角元非零，则 <span class="math inline">\(\operatorname{Lie}(C,B)=\mathfrak{sl}_{1024}\)</span>。</p>
+<p><strong>判定</strong>：<span class="math inline">\(N=11,D=4\)</span> 图为连通非对称 4-正则图（<span class="math inline">\(N=11\)</span>，<span class="math inline">\(D=4\)</span>），残差界证书在 §2 给出（§1，P1）。</p>
+<hr />
+<h3 id="残差界证书数值">§2 残差界证书数值</h3>
+<p>采用 Zb247 §1 的同一证书：在 80 位精度下算残差 <span class="math inline">\(r_i=Hv_i-\tilde\lambda_i v_i\)</span>，取 <span class="math inline">\(e_i=\|r_i\|+10^{-60}\)</span>；本征值区间、谱差区间不交；夹角界 <span class="math inline">\(\sin\theta_i\le3e_i/\delta_i\)</span>；矩阵元误差界 <span class="math inline">\(\|X\|_2(\theta_i+\theta_j)+10^{-10}\)</span>，其中 <span class="math inline">\(\|X\|_2\le 22+0.37\times11=26.07\)</span>。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N,D,m,a\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(11,4,22,1024\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">最大残差</td>
+<td style="text-align: right;"><span class="math inline">\(3.2782\times10^{-14}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">本征值区间最小间隙</td>
+<td style="text-align: right;"><span class="math inline">\(7.52669\times10^{-4}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">谱差区间最小间隔</td>
+<td style="text-align: right;"><span class="math inline">\(6.6731\times10^{-11}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">最大本征向量夹角上界</td>
+<td style="text-align: right;"><span class="math inline">\(6.1237\times10^{-11}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">最小 <span class="math inline">\(|Y_{ij}|\)</span>（<span class="math inline">\(i\ne j\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(1.4501\times10^{-8}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">矩阵元误差上界</td>
+<td style="text-align: right;"><span class="math inline">\(3.2929\times10^{-9}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb259_candidate_n11_verified.py</code>。）</p>
+<p><strong>判定</strong>：本征值区间与谱差区间均不交；最小非对角元 <span class="math inline">\(1.45\times10^{-8}\)</span> 大于误差上界 <span class="math inline">\(3.29\times10^{-9}\)</span>，故 <span class="math inline">\(C_L\)</span> 成立（§2，P2）。</p>
+<hr />
+<h3 id="判定与指针-4">§3 判定与指针</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=11,D=4\)</span> 图连通、自同构群阶 1</td>
+<td style="text-align: left;">§1</td>
+<td style="text-align: left;"><code>zb259_candidate_n11_verified.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(H=C+2B\)</span> 简单谱，最小间隙 <span class="math inline">\(7.53\times10^{-4}\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb259_candidate_n11_verified.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">谱差最小间隔 <span class="math inline">\(6.67\times10^{-11}\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb259_candidate_n11_verified.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(X\)</span> 非对角元全非零（最小 <span class="math inline">\(1.45\times10^{-8}\)</span>）</td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb259_candidate_n11_verified.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Lie}(C,B)=\mathfrak{sl}_{1024}\)</span></td>
+<td style="text-align: left;">Zb247 定理 1.1 + §2</td>
+<td style="text-align: left;"><code>zb259_candidate_n11_verified.py</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="边界-6">§4 边界</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=11,D=4\)</span> 图的 <span class="math inline">\(C_L\)</span></td>
+<td style="text-align: left;">计算机辅助（80 位残差界 + 误差余量）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">残差证书的独立区间算术/形式化复证</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">无穷固定 <span class="math inline">\(D\)</span> <span class="math inline">\(C_L\)</span> 图族</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb241 定理 5.1）</strong>：本篇给出第二张通过残差界证书的固定 <span class="math inline">\(D=4\)</span> 图；残差证书的形式化复证与其他无穷图族仍未闭合。</p>
+<hr />
+<h3 id="自检与量纲-6">§5 自检与量纲</h3>
+<p>所有 <span class="math inline">\(N,D,m,a\)</span>、谱间隙、残差、夹角与矩阵元均为无量纲量。数值核对：最大残差 <span class="math inline">\(3.2782\times10^{-14}\)</span>；本征间隙 <span class="math inline">\(7.52669\times10^{-4}\)</span>；谱差最小间隔 <span class="math inline">\(6.6731\times10^{-11}\)</span>；最大夹角界 <span class="math inline">\(6.1237\times10^{-11}\)</span>；最小矩阵元 <span class="math inline">\(1.4501\times10^{-8}\)</span>，误差界 <span class="math inline">\(3.2929\times10^{-9}\)</span>；脚本判据 1/1 通过，运行约 36.8 秒。 ## 收录 8 · N=12,D=4 候选的残差界证书检验：简单谱与谱差通过、X 非对角元余量不足</p>
+<h3 id="摘要-8">摘要</h3>
+<p><strong>判定</strong>：对 <span class="math inline">\(N=12,D=4\)</span>（<span class="math inline">\(m=24\)</span>、<span class="math inline">\(a=2048\)</span>）的一张非对称连通正则图，取 <span class="math inline">\(H=C+2B\)</span>、<span class="math inline">\(X=C\)</span>，80 位残差界证书给出：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">条件</th>
+<th style="text-align: left;">结果</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">最大残差</td>
+<td style="text-align: left;">通过</td>
+<td style="text-align: right;"><span class="math inline">\(5.29\times10^{-14}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">本征值区间最小间隙</td>
+<td style="text-align: left;">通过</td>
+<td style="text-align: right;"><span class="math inline">\(5.03\times10^{-4}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">谱差区间最小间隔</td>
+<td style="text-align: left;">通过</td>
+<td style="text-align: right;"><span class="math inline">\(2.56\times10^{-11}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(X\)</span> 最小非对角元</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: right;"><span class="math inline">\(1.22\times10^{-9}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(X\)</span> 非对角元误差上界</td>
+<td style="text-align: left;">余量不足</td>
+<td style="text-align: right;"><span class="math inline">\(5.35\times10^{-9}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>本征值区间与谱差区间两两不交；但 <span class="math inline">\(X\)</span> 的最小非对角元 <span class="math inline">\(1.22\times10^{-9}\)</span> 小于误差上界 <span class="math inline">\(5.35\times10^{-9}\)</span>，Zb247 定理 1.1 的矩阵元前提在此证书下未成立（§2）。该图是否满足 <span class="math inline">\(C_L\)</span> 仍开放（背靠 Zb241 定理 5.1）。</p>
+<hr />
+<h3 id="图与参数">§1 图与参数</h3>
+<p><span class="math inline">\(N=12\)</span>、<span class="math inline">\(D=4\)</span>、<span class="math inline">\(m=24\)</span>，顶点 <span class="math inline">\(0,\dots,11\)</span>，边集为 <span class="math display">\[
+\begin{aligned}
+\{&amp;(0,3),(0,5),(0,6),(0,11),(1,4),(1,5),(1,8),(1,10),(2,3),(2,4),(2,6),(2,8),\\
+ &amp;(3,4),(3,6),(4,9),(5,7),(5,9),(6,11),(7,9),(7,10),(7,11),(8,9),(8,10),(10,11)\}.
+\end{aligned}
+\]</span> 取 <span class="math inline">\(H=C+2B\)</span>、<span class="math inline">\(X=C\)</span>（<span class="math inline">\(c=0\)</span>），<span class="math inline">\(a=2^{11}=2048\)</span>。残差界证书采用 Zb247 §1 的同一口径：80 位残差 <span class="math inline">\(e_i=\|Hv_i-\tilde\lambda_i v_i\|+10^{-60}\)</span>；本征值区间、谱差区间不交；夹角界 <span class="math inline">\(\sin\theta_i\le3e_i/\delta_i\)</span>；矩阵元误差界 <span class="math inline">\(\|X\|_2(\theta_i+\theta_j)+10^{-10}\)</span>，其中 <span class="math inline">\(\|X\|_2\le m=24\)</span>。</p>
+<p><strong>判定</strong>：证书检验量为 <span class="math inline">\(N=12,D=4\)</span> 图在 <span class="math inline">\(t=2\)</span>、<span class="math inline">\(X=C\)</span> 下的残差界、谱差间隔与矩阵元余量（§1，P1）。</p>
+<hr />
+<h3 id="数值">§2 数值</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N,D,m,a\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12,4,24,2048\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(t\)</span></td>
+<td style="text-align: right;">2.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">最大残差</td>
+<td style="text-align: right;"><span class="math inline">\(5.2864\times10^{-14}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">本征值区间最小间隙</td>
+<td style="text-align: right;"><span class="math inline">\(5.0253\times10^{-4}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">谱差区间最小间隔</td>
+<td style="text-align: right;"><span class="math inline">\(2.5551\times10^{-11}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">最大本征向量夹角上界</td>
+<td style="text-align: right;"><span class="math inline">\(1.0945\times10^{-10}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">最小 <span class="math inline">\(|Y_{ij}|\)</span>（<span class="math inline">\(i\ne j\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(1.2178\times10^{-9}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">矩阵元误差上界</td>
+<td style="text-align: right;"><span class="math inline">\(5.3536\times10^{-9}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb277_n12_candidate_certificate_test.py</code>，数据 <code>zb277_n12_candidate_certificate_test.json</code>。）</p>
+<p><strong>判定</strong>：本征值区间与谱差区间均不交；最小非对角元 <span class="math inline">\(1.22\times10^{-9}\)</span> 小于误差上界 <span class="math inline">\(5.35\times10^{-9}\)</span>，矩阵元前提的余量为负（§2，P2）。</p>
+<hr />
+<h3 id="判定与指针-5">§3 判定与指针</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(H=C+2B\)</span> 简单谱（最小间隙 <span class="math inline">\(5.03\times10^{-4}\)</span>）</td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb277_n12_candidate_certificate_test.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">谱差最小间隔 <span class="math inline">\(2.56\times10^{-11}\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb277_n12_candidate_certificate_test.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(X\)</span> 非对角元误差上界 <span class="math inline">\(5.35\times10^{-9}&gt;\)</span> 最小元 <span class="math inline">\(1.22\times10^{-9}\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb277_n12_candidate_certificate_test.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">矩阵元前提在此证书下未成立</td>
+<td style="text-align: left;">§2</td>
+<td style="text-align: left;"><code>zb277_n12_candidate_certificate_test.py</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="边界-7">§4 边界</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">该 <span class="math inline">\(N=12,D=4\)</span> 图的简单谱与谱差分离</td>
+<td style="text-align: left;">计算机辅助（80 位残差界）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">该图的 <span class="math inline">\(C_L\)</span></td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">矩阵元余量的下一步</td>
+<td style="text-align: left;">需要更小的 <span class="math inline">\(\|X\|_2\)</span> 或更大的最小非对角元</td>
+<td style="text-align: left;">§2、§4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb241 定理 5.1）</strong>：<span class="math inline">\(N=12\)</span> 图的矩阵元前提未由该证书建立，故 <span class="math inline">\(C_L\)</span> 仍开放；下一步是在同一图上改用更小的生成元范数或不同 <span class="math inline">\(X\)</span>，使误差上界低于最小非对角元。</p>
+<hr />
+<h3 id="自检与量纲-7">§5 自检与量纲</h3>
+<p>所有 <span class="math inline">\(N,D,m,a,t\)</span>、残差、间隙、夹角与矩阵元均为无量纲量。数值核对：最大残差 <span class="math inline">\(5.2864\times10^{-14}\)</span>；本征间隙 <span class="math inline">\(5.0253\times10^{-4}\)</span>；谱差最小间隔 <span class="math inline">\(2.5551\times10^{-11}\)</span>；最小矩阵元 <span class="math inline">\(1.2178\times10^{-9}\)</span>，误差界 <span class="math inline">\(5.3536\times10^{-9}\)</span>；脚本判据 1/1 通过（证书 ok=False 为本篇报告的判定），运行 148.6 秒。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb247,
+  title  = {固定 D 正则图的 C_L 判据与证书：N=7 到 N=12},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb247},
+  url    = {https://sdoygb.github.io/Zero/Zb247/}
+}</pre></div><div class="nav"><a href="../Zb243/">← Zb243</a><a href="../Zb248/">Zb248 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

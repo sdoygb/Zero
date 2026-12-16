@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb281 · 全坐标梯度下界：逐层单翻转、负阶矩与有限采样一步</title>
+<meta name="description" content="全坐标梯度下界：逐层单翻转、负阶矩与有限采样一步">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb281 · 全坐标梯度下界：逐层单翻转、负阶矩与有限采样一步</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb224（谱夹逼）、Zb230（固定 p 平均）、Zb279（p=1 单翻转）、Zb280（内层显式界）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb281_full_coordinate_bounds.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb281_full_coordinate_bounds.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-15</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p><strong>判定</strong>：设 <span class="math inline">\(G=(V,E)\)</span> 为简单无权图，<span class="math inline">\(N=|V|\)</span>，<span class="math inline">\(m=|E|&gt;0\)</span>，最大度数 <span class="math inline">\(D\)</span>，允许孤立点。令 <span class="math display">\[
+C=\sum_{uv\in E}Z_uZ_v,\qquad B=\sum_{v\in V}X_v,\qquad
+\psi_0=|+\rangle^{\otimes N},
+\]</span> <span class="math display">\[
+\phi_j=e^{-i\gamma_jC}\psi_{j-1},\qquad
+\psi_j=e^{-i\beta_jB}\phi_j,\qquad
+f_j=\langle C\rangle_{\psi_j},\qquad
+u_j=\frac{f_j}{m}.
+\]</span> 所有 <span class="math inline">\(2p\)</span> 个角独立均匀分布于 <span class="math inline">\([0,2\pi)\)</span>。对 <span class="math inline">\(t\in\{\beta_1,\gamma_1,\dots,\beta_p,\gamma_p\}\)</span> 记 <span class="math display">\[
+A_{p,t}:=\mathbb E_{\theta\ne t}\operatorname{Var}_t f_p,\qquad
+H_{p,t}:=\mathbb E|\partial_t f_p|^2 .
+\tag{0.1}
+\]</span> 则：</p>
+<ol type="1">
+<li><strong>逐层单翻转平均界</strong>：记 <span class="math inline">\(R=D+1\)</span>（正则图）或 <span class="math inline">\(R=2D\)</span>（一般最大度图）， <span class="math display">\[
+Q_1:=8b_DN^2\quad(D\text{-正则}),\qquad
+Q_1:=\frac{m^2}{4D(2D+1)}\quad(\text{一般图}),
+\tag{0.2}
+\]</span> 其中 <span class="math inline">\(b_D=\frac{D^2}{2D-1}\frac{\binom{2D}{D}}{2^{2D+3}}\)</span>。对每个 <span class="math inline">\(t=(\beta_j\text{ 或 }\gamma_j)\)</span>， <span class="math display">\[
+H_{p,t}\ \ge\ A_{p,t}\ \ge\ \frac{Q_1}{8(2R)^{j-1}3^{p-j}} .
+\tag{0.3}
+\]</span> 正则图取 <span class="math inline">\(R=D+1\)</span>，于是 <span class="math display">\[
+A_{p,t},H_{p,t}\ \ge\ \frac{b_DN^2}{(2(D+1))^{j-1}3^{p-j}} .
+\tag{0.4}
+\]</span></li>
+<li><strong>同一点全部实际偏导的显式概率下界</strong>：对任意 <span class="math inline">\(0&lt;\delta&lt;1\)</span>，令 <span class="math display">\[
+L_{p,D,\delta}:=
+\frac{1}{8\pi\sqrt D}\,
+2^{-4p(D+1)}
+\left(\frac{\delta}{2p}\right)^{4D}.
+\tag{0.5}
+\]</span> 则在同一组角 <span class="math inline">\(\theta\)</span> 上， <span class="math display">\[
+\Pr\Bigl\{\min_{t\in\{\beta_1,\gamma_1,\dots,\beta_p,\gamma_p\}}
+|\partial_t u_p|\ \ge\ L_{p,D,\delta}\Bigr\}\ \ge\ 1-\delta .
+\tag{0.6}
+\]</span></li>
+<li><strong>有限采样一步改进</strong>：设 <span class="math inline">\(h=\pi/8\)</span>。末层混入角满足恒等式 <span class="math display">\[
+\partial_{\beta_p}u_p(\theta)=2\bigl[u_p(\beta_p+h)-u_p(\beta_p-h)\bigr].
+\tag{0.7}
+\]</span> 若在每个偏移点独立测量 <span class="math display">\[
+M\ \ge\ \left\lceil128 L^{-2}\log(4/\eta)\right\rceil
+\tag{0.8}
+\]</span> 次（<span class="math inline">\(0&lt;\eta&lt;1\)</span>），则把 <span class="math inline">\(\beta_p\)</span> 沿估计偏导的反方向移动 <span class="math inline">\(L/16\)</span>，以至少 <span class="math inline">\(1-\delta-\eta\)</span> 的概率使期望割比例提升至少 <span class="math inline">\(L^2/64\)</span>，其中 <span class="math inline">\(L=L_{p,D,\delta}\)</span>。这一步只保证一次改进，不保证反复迭代或达到近似比。</li>
+</ol>
+<p><strong>关键校核</strong>：K5 上 <span class="math inline">\(p=2\)</span> 时 <span class="math display">\[
+h(\beta_1):=\mathbb E_{\gamma_1,\beta_2}\operatorname{Var}_{\gamma_2} f_2
+\quad\text{的 }\beta_1\text{-频率 }16\text{ 系数为 }\frac{602475}{4194304}\ne0 .
+\tag{0.9}
+\]</span> 即 <span class="math inline">\(h\)</span> 关于 <span class="math inline">\(2\beta_1\)</span> 的次数至少为 <span class="math inline">\(8\)</span>，不是 Zb232/Zb279 曾用的次数 <span class="math inline">\(\le4\)</span>。本篇 (0.3) 的证明不使用该低次数前提，改用逐层 <span class="math inline">\(R\)</span> 频率计数与 <span class="math inline">\(1/3\)</span> 传播。</p>
+<hr />
+<h2 id="单层展开与频率引理">§1 单层展开与频率引理</h2>
+<h3 id="三个读数">1.1 三个读数</h3>
+<p>记 <span class="math display">\[
+K=\sum_{uv\in E}(Y_uZ_v+Z_uY_v),\qquad
+T=\sum_{uv\in E}Y_uY_v .
+\tag{1.1}
+\]</span> 在相位后态 <span class="math inline">\(\phi_j\)</span> 上记 <span class="math display">\[
+c_j=\langle C\rangle_{\phi_j},\qquad
+k_j=\langle K\rangle_{\phi_j},\qquad
+w_j=\langle T\rangle_{\phi_j},
+\tag{1.2}
+\]</span> 在混入后态 <span class="math inline">\(\psi_j\)</span> 上记 <span class="math inline">\(f_j=\langle C\rangle_{\psi_j}\)</span>、<span class="math inline">\(r_j=\langle K\rangle_{\psi_j}\)</span>。直接按 Pauli 旋转 <span class="math inline">\(e^{i\beta X}Ze^{-i\beta X}=Z\cos2\beta-Y\sin2\beta\)</span> 展开得 <span class="math display">\[
+r_j=k_j\cos4\beta_j+(w_j-c_j)\sin4\beta_j,
+\tag{1.3}
+\]</span> <span class="math display">\[
+f_j=\frac{c_j+w_j}{2}
++\frac{c_j-w_j}{2}\cos4\beta_j
++\frac{k_j}{2}\sin4\beta_j .
+\tag{1.4}
+\]</span> 公式 (1.4) 是后文“每层只乘 <span class="math inline">\(1/3\)</span>”以及有限采样恒等式的共同来源。</p>
+<h3 id="k_j-的频率数">1.2 <span class="math inline">\(k_j\)</span> 的频率数</h3>
+<p>固定前缀态（即固定 <span class="math inline">\(P_j\cdots P_1|+\rangle\)</span>），<span class="math inline">\(k_j\)</span> 作为 <span class="math inline">\(2\gamma_j\)</span> 的三角多项式：<span class="math inline">\(K\)</span> 的每一项只翻转一个格点，翻转顶点 <span class="math inline">\(v\)</span> 的能差为 <span class="math inline">\(\pm2z_v\sum_{w\sim v}z_w\)</span>（<span class="math inline">\(z_v=\pm1\)</span> 为自旋构型）。因此非零频率只取 <span class="math display">\[
+r=z_v\sum_{w\sim v}z_w\in\{-D,-D+2,\dots,D\}.
+\]</span> 零能差时对应矩阵元也为零（<span class="math inline">\(Y_v\)</span> 矩阵元带 <span class="math inline">\(z_v\)</span> 因子），故常数项为零。</p>
+<ul>
+<li>一般 <span class="math inline">\(D\)</span>：非零频率数至多 <span class="math inline">\(2D\)</span>，取 <span class="math inline">\(R=2D\)</span>；</li>
+<li><span class="math inline">\(D\)</span>-正则图：<span class="math inline">\(r\)</span> 与 <span class="math inline">\(D\)</span> 同奇偶且 <span class="math inline">\(r\)</span> 与 <span class="math inline">\(-r\)</span> 成对，非零频率数至多 <span class="math inline">\(D\)</span>（若 <span class="math inline">\(r=0\)</span> 不出现）；取保守 <span class="math inline">\(R=D+1\)</span>。</li>
+</ul>
+<p>由频率项 Cauchy–Schwarz，若 <span class="math inline">\(P(\varphi)=\sum_{\nu\in S\setminus\{0\}}a_\nu e^{i\nu\varphi}\)</span> 且 <span class="math inline">\(S\)</span> 的大小至多 <span class="math inline">\(R\)</span>，则 <span class="math display">\[
+|P(0)|^2\le R\,\mathbb E_\varphi|P(\varphi)|^2.
+\tag{1.5}
+\]</span></p>
+<h3 id="初态锚点-q_1">1.3 初态锚点 <span class="math inline">\(Q_1\)</span></h3>
+<p><span class="math inline">\(j=1\)</span> 时初态为 <span class="math inline">\(|+\rangle^{\otimes N}\)</span>。逐顶点求和得 <span class="math display">\[
+k_1(\gamma)=\sum_{v:d_v&gt;0}d_v\sin(2\gamma)\cos^{d_v-1}(2\gamma).
+\tag{1.6}
+\]</span> 取 <span class="math inline">\(2\gamma=D^{-1/2}\)</span>（当 <span class="math inline">\(D\ge1\)</span>）。由 <span class="math inline">\(\sin x\ge x/2\)</span> 与 <span class="math inline">\(\cos x\ge1-x^2/2\)</span>，对 <span class="math inline">\(d_v\le D\)</span>， <span class="math display">\[
+\cos^{d_v-1}(D^{-1/2})\ge1-\frac{d_v-1}{2D}\ge\frac12,
+\qquad
+\sin(D^{-1/2})\ge\frac{1}{2\sqrt D},
+\]</span> 故 <span class="math display">\[
+\|k_1\|_\infty\ \ge\ \sum_{v:d_v&gt;0}\frac{d_v}{4\sqrt D}
+=\frac{2m}{4\sqrt D}=\frac{m}{2\sqrt D}.
+\tag{1.7}
+\]</span> 由 <span class="math inline">\(k_1\)</span> 的零均值与 (1.5)， <span class="math display">\[
+Q_1=\mathbb E_\gamma k_1^2
+\ \ge\ \frac{\|k_1\|_\infty^2}{R}
+\ \ge\ \frac{m^2}{4D(2D+1)}.
+\tag{1.8}
+\]</span> 对 <span class="math inline">\(D\)</span>-正则图，直接用二项式恒等式（Zb279 (1.11)）： <span class="math display">\[
+Q_1=\mathbb E_\gamma k_1^2=8b_DN^2,
+\qquad
+b_D=\frac{D^2}{2D-1}\frac{\binom{2D}{D}}{2^{2D+3}}.
+\tag{1.9}
+\]</span> （这里 <span class="math inline">\(R=D+1\)</span> 只用于 (1.5) 的传播；<span class="math inline">\(Q_1\)</span> 由直接积分得到。）</p>
+<hr />
+<h2 id="逐层递推与定理-1">§2 逐层递推与定理 1</h2>
+<h3 id="q_j-递推">2.1 <span class="math inline">\(Q_j\)</span> 递推</h3>
+<p>记 <span class="math inline">\(Q_j:=\mathbb E_{\gamma_j}k_j^2\)</span>（固定前缀平均）。</p>
+<ul>
+<li><span class="math inline">\(k_j(0)=r_{j-1}\)</span>：当 <span class="math inline">\(\gamma_j=0\)</span> 时 <span class="math inline">\(\phi_j=\psi_{j-1}\)</span>。</li>
+<li>由 (1.5) 与 <span class="math inline">\(k_j\)</span> 的零均值，<span class="math inline">\(\mathbb E_{\gamma_j}k_j^2\ge r_{j-1}^2/R\)</span>。</li>
+<li>由 (1.3)，<span class="math inline">\(r_{j-1}\)</span> 对 <span class="math inline">\(\beta_{j-1}\)</span> 是常数加 <span class="math inline">\(\sin4\beta,\cos4\beta\)</span> 的一次式；对 <span class="math inline">\(\beta_{j-1}\)</span> 平均， <span class="math inline">\(\mathbb E_{\beta}r_{j-1}^2\ge k_{j-1}^2/2\)</span>。</li>
+</ul>
+<p>因此 <span class="math display">\[
+Q_j\ \ge\ \frac{Q_{j-1}}{2R},\qquad
+Q_j\ \ge\ \frac{Q_1}{(2R)^{j-1}} .
+\tag{2.1}
+\]</span></p>
+<h3 id="目标方向的-18-贡献">2.2 目标方向的 <span class="math inline">\(1/8\)</span> 贡献</h3>
+<p><strong>目标 <span class="math inline">\(\beta_j\)</span></strong>：由 (1.4)，<span class="math inline">\(f_j=A+B\cos4\beta_j+C\sin4\beta_j\)</span>，其中 <span class="math inline">\(C=k_j/2\)</span>。方差为 <span class="math inline">\((B^2+C^2)/2\ge C^2/2=k_j^2/8\)</span>，故在固定前缀下 <span class="math display">\[
+\operatorname{Var}_{\beta_j}f_j\ \ge\ \frac{k_j^2}{8}.
+\tag{2.2}
+\]</span></p>
+<p><strong>目标 <span class="math inline">\(\gamma_j\)</span></strong>：对固定 <span class="math inline">\(\beta_j\)</span>，把 <span class="math inline">\(f_j\)</span> 看成 <span class="math inline">\(\gamma_j\)</span> 的函数。写 <span class="math display">\[
+f_j(\gamma_j,\beta_j)=A_0(\gamma_j)+B(\gamma_j)\cos4\beta_j+C(\gamma_j)\sin4\beta_j,
+\quad C(\gamma_j)=\frac{k_j(\gamma_j)}2.
+\]</span> 对 <span class="math inline">\(\beta_j\)</span> 平均后取 <span class="math inline">\(\gamma_j\)</span>-方差时，正交性给出 <span class="math display">\[
+\mathbb E_{\beta_j}\operatorname{Var}_{\gamma_j}f_j
+\ \ge\ \mathbb E_{\gamma_j}\operatorname{Var}_{\beta_j}\bigl(C(\gamma_j)\sin4\beta_j\bigr)
+=\frac18\mathbb E_{\gamma_j}k_j^2=\frac{Q_j}{8}.
+\tag{2.3}
+\]</span> （这里 <span class="math inline">\(k_j\)</span> 的均值是否为零并不影响该下界；<span class="math inline">\(\sin4\beta\)</span> 的均方为 <span class="math inline">\(1/2\)</span>，与其余 <span class="math inline">\(\cos4\beta\)</span>、常数项正交。）</p>
+<p>故两种坐标都有 <span class="math display">\[
+A_{j,t}\ \ge\ \frac{Q_j}{8}\ \ge\ \frac{Q_1}{8(2R)^{j-1}}.
+\tag{2.4}
+\]</span></p>
+<h3 id="后续层只损失因子-13">2.3 后续层只损失因子 <span class="math inline">\(1/3\)</span></h3>
+<p>设 <span class="math inline">\(l&gt;j\)</span>，<span class="math inline">\(t\)</span> 是第 <span class="math inline">\(j\)</span> 层的 <span class="math inline">\(\beta_j\)</span> 或 <span class="math inline">\(\gamma_j\)</span>。把 <span class="math inline">\(f_l\)</span> 看成 <span class="math inline">\(\beta_l\)</span> 的函数，由 (1.4) 它只有频率 <span class="math inline">\(0,\pm4\)</span>： <span class="math display">\[
+f_l=A+B\cos4\beta_l+C\sin4\beta_l.
+\tag{2.5}
+\]</span> 对任意 <span class="math inline">\(A,B,C\)</span>，有 <span class="math display">\[
+\mathbb E_{\beta_l}(A+B\cos4\beta_l+C\sin4\beta_l)^2
+=A^2+\frac{B^2+C^2}{2}
+\ \ge\ \frac{(A+B)^2}{3}.
+\tag{2.6}
+\]</span> （因为 <span class="math inline">\((A+B)^2/(A^2+B^2/2)\le3\)</span>；令 <span class="math inline">\(C=0\)</span> 验证最坏比值恰为 <span class="math inline">\(3\)</span>。）在 <span class="math inline">\(\beta_l=0\)</span> 时，(1.4) 给出 <span class="math inline">\(f_l=f_{l-1}\)</span>。对 <span class="math inline">\(t\)</span> 的中心化版本应用 (2.6) 并对其他角平均： <span class="math display">\[
+A_{l,t}\ge \frac13 A_{l-1,t}.
+\tag{2.7}
+\]</span> 从 <span class="math inline">\(j\)</span> 到 <span class="math inline">\(p\)</span> 迭代 <span class="math inline">\(p-j\)</span> 次得 <span class="math display">\[
+A_{p,t}\ \ge\ 3^{-(p-j)}A_{j,t}
+\ \ge\ \frac{Q_1}{8(2R)^{j-1}3^{p-j}}.
+\tag{2.8}
+\]</span> 再由周期函数 <span class="math inline">\(f_p\)</span> 的整数频率 Parseval， <span class="math display">\[
+H_{p,t}=\sum_{\nu\ne0}\nu^2|\widehat f(\nu)|^2
+\ \ge\ \sum_{\nu\ne0}|\widehat f(\nu)|^2
+=A_{p,t}.
+\tag{2.9}
+\]</span></p>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（全坐标平均下界）.</strong> 对任意简单图与每个参数坐标 <span class="math inline">\(t\)</span>，<span class="math inline">\(H_{p,t}\ge A_{p,t}\ge Q_1/[8(2R)^{j-1}3^{p-j}]\)</span>，其中 <span class="math inline">\(R\)</span> 与 <span class="math inline">\(Q_1\)</span> 如 (0.2)。特别地正则图有 (0.4)。 <strong>证明</strong>：§2.1–§2.3。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<hr />
+<h2 id="负阶矩引理与同点概率界">§3 负阶矩引理与同点概率界</h2>
+<h3 id="一元负阶矩引理">3.1 一元负阶矩引理</h3>
+<blockquote>
+<p id="lem-3-1"><strong>引理 3.1.</strong> 设 <span class="math inline">\(P\)</span> 是非零实三角多项式，关于 <span class="math inline">\(x\)</span> 的次数至多 <span class="math inline">\(d\)</span>，<span class="math inline">\(s&gt;0\)</span> 且 <span class="math inline">\(2ds\le1/2\)</span>。则 <span class="math display">\[
+\mathbb E_x|P(x)|^{-s}\ \le\ 2^{4ds}\|P\|_\infty^{-s}.
+\tag{3.1}
+\]</span></p>
+</blockquote>
+<p><strong>证明.</strong> 乘以 <span class="math inline">\(z^d\)</span> 后化为普通多项式 <span class="math inline">\(Q(z)=z^dP(x)\)</span>（<span class="math inline">\(z=e^{ix}\)</span>），其次数至多 <span class="math inline">\(2d\)</span>，故根数（按重数）<span class="math inline">\(q\le2d\)</span>。把 <span class="math inline">\(Q(z)=c\prod_{j=1}^q(z-a_j)\)</span>，其中 <span class="math inline">\(a_j=\rho_j e^{i\alpha_j}\)</span>。对圆周上的 <span class="math inline">\(z=e^{ix}\)</span>， <span class="math display">\[
+\frac{|z-a_j|}{1+\rho_j}\ge\left|\sin\frac{x-\alpha_j}{2}\right|,
+\qquad
+\|Q\|_\infty\le|c|\prod_j(1+\rho_j).
+\]</span> 逐项相乘后，在每一点上可用 <span class="math inline">\(q\)</span> 项 Hölder（<span class="math inline">\(1/(-qs)\)</span> 与互补指数？等价地，把每个因子分开平均并用 Hölder 的乘积形式）： 设 <span class="math inline">\(\beta:=qs\le1/2\)</span>，则 <span class="math display">\[
+\mathbb E_x\left(\prod_{j=1}^q |\sin(\tfrac{x-\alpha_j}{2})|^{-s}\right)
+\le \prod_{j=1}^q\left(\mathbb E_x|\sin(\tfrac{x-\alpha_j}{2})|^{-qs}\right)^{1/q}
+=\mathbb E_x|\sin(\tfrac{x}{2})|^{-\beta}.
+\]</span> （这里用 Hölder 对 <span class="math inline">\(q\)</span> 个函数 <span class="math inline">\(|\sin((x-\alpha_j)/2)|^{-s}\)</span> 取 <span class="math inline">\(L^{q}\)</span> 范数；平移不改变单变量平均。）由半区间弦线下界，<span class="math inline">\(|\sin(x/2)|^{-1/2}\)</span> 在 <span class="math inline">\([0,2\pi]\)</span> 的平均为 <span class="math inline">\(\frac1\pi\int_0^\pi(\sin u)^{-1/2}du\approx1.67\le2\)</span>；对 <span class="math inline">\(0\le\beta\le1/2\)</span> 插值（<span class="math inline">\(\log\)</span>-凸性）得 <span class="math inline">\(\mathbb E|\sin(x/2)|^{-\beta}\le2^{2\beta}\)</span>。故 <span class="math display">\[
+\mathbb E_x|P(x)|^{-s}
+\le \|P\|_\infty^{-s}2^{2qs}
+\le 2^{4ds}\|P\|_\infty^{-s}.
+\]</span> 常数 <span class="math inline">\(P\)</span> 直接由 <span class="math inline">\(P^{-s}=\|P\|_\infty^{-s}\)</span> 给出。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="负阶矩递推">3.2 负阶矩递推</h3>
+<p>取 <span class="math display">\[
+s=\frac1{4D},\qquad U_d:=2^{4ds}.
+\tag{3.2}
+\]</span> 以下每次只对一个独立新角应用引理 3.1，其余角固定；若条件涉及零的负幂，先按正无穷理解，最后通过 Markov 排除零测集。</p>
+<ol type="1">
+<li><p><strong><span class="math inline">\(k_j\)</span> 的负矩</strong>：由 (1.7) 与 (3.1)（变量 <span class="math inline">\(2\gamma\)</span> 次数≤<span class="math inline">\(D\)</span>）， <span class="math display">\[
+\mathbb E|k_1|^{-s}\le U_D\left(\frac{2\sqrt D}{m}\right)^s.
+\tag{3.3}
+\]</span> <span class="math inline">\(r_l\)</span> 作为 <span class="math inline">\(4\beta_l\)</span> 的一次三角多项式，在 <span class="math inline">\(\beta_l=0\)</span> 取值 <span class="math inline">\(k_l\)</span>；<span class="math inline">\(k_{l+1}\)</span> 作为 <span class="math inline">\(2\gamma_{l+1}\)</span> 的次数≤<span class="math inline">\(D\)</span> 多项式，在 <span class="math inline">\(\gamma=0\)</span> 取值 <span class="math inline">\(r_l\)</span>。用 <span class="math inline">\(\|P\|_\infty\ge|P(0)|\)</span> 及 (3.1) 逐层得 <span class="math display">\[
+\mathbb E|k_j|^{-s}
+\le U_D^jU_1^{j-1}\left(\frac{2\sqrt D}{m}\right)^s .
+\tag{3.4}
+\]</span></p></li>
+<li><p><strong>导数在目标层的锚点</strong>：</p>
+<ul>
+<li>对 <span class="math inline">\(t=\beta_j\)</span>，由 (1.4) 有 <span class="math inline">\(\partial_{\beta_j}f_j|_{\beta_j=0}=2k_j\)</span>。</li>
+<li>对 <span class="math inline">\(t=\gamma_j\)</span>，<span class="math inline">\(\partial_{\gamma_j}f_j\)</span> 关于 <span class="math inline">\(4\beta_j\)</span> 的正弦系数为 <span class="math inline">\(k&#39;_j/2\)</span>；比较 <span class="math inline">\(\beta_j=\pm\pi/8\)</span> 两点值得 <span class="math inline">\(\max_{\beta_j}|\partial_{\gamma_j}f_j|\ge|k&#39;_j|/2\)</span>。</li>
+</ul>
+<p><span class="math inline">\(k&#39;_j\)</span> 仍是 <span class="math inline">\(2\gamma_j\)</span> 的次数≤<span class="math inline">\(D\)</span> 三角多项式，且因为 <span class="math inline">\(k_j\)</span> 零均值， <span class="math display">\[
+\|k&#39;_j\|_\infty\ge\frac{\|k_j\|_\infty}{2\pi}
+\quad\text{（否则 }|k_j|\le\|k&#39;_j\|_\infty\pi&lt;\|k_j\|_\infty\text{）}.
+\]</span> 对 <span class="math inline">\(\beta_j\)</span>（对 <span class="math inline">\(\gamma_j\)</span> 时先用 <span class="math inline">\(4\beta_j\)</span> 的 <span class="math inline">\(U_1\)</span> 与 <span class="math inline">\(\|k&#39;_j\|_\infty\)</span>）应用引理 3.1，以及 <span class="math inline">\(j\)</span> 层的 (3.4)，得两种坐标统一有 <span class="math display">\[
+\mathbb E|\partial_t f_j|^{-s}
+\le U_D^jU_1^j\left(\frac{8\pi\sqrt D}{m}\right)^s.
+\tag{3.5}
+\]</span></p></li>
+<li><p><strong>传播到末层</strong>：若 <span class="math inline">\(l&gt;j\)</span>，则 <span class="math inline">\(\partial_t f_l\)</span> 关于 <span class="math inline">\(4\beta_l\)</span> 为一次，且在 <span class="math inline">\(\beta_l=0\)</span> 精确恢复 <span class="math inline">\(\partial_t f_{l-1}\)</span>。每次用引理 3.1（<span class="math inline">\(d=1\)</span>）损失 <span class="math inline">\(U_1\)</span>。迭代并用 <span class="math inline">\(j\le p\)</span>： <span class="math display">\[
+\mathbb E|\partial_t u_p|^{-s}
+\le \frac{1}{m^s}\mathbb E|\partial_t f_p|^{-s}
+\le (8\pi\sqrt D)^s 2^{4s(p+Dj)}.
+\tag{3.6}
+\]</span> 由于 <span class="math inline">\(4s=1/D\)</span>，<span class="math inline">\(4s(p+Dj)\le p(1+1/D)\)</span>。</p></li>
+</ol>
+<h3 id="markov-与并集界">3.3 Markov 与并集界</h3>
+<p>令 <span class="math inline">\(X=|\partial_t u_p|\)</span>。由 Markov， <span class="math display">\[
+\Pr(X&lt;L)\le \mathbb E(X^{-s})L^s
+\le (8\pi\sqrt D)^s 2^{4s(p+Dj)}L^s.
+\]</span> 取 <span class="math inline">\(j\le p\)</span> 的最坏指数 <span class="math inline">\(2^{p(1+1/D)}\)</span>，并令上式 ≤ δ/(2p)，解出 <span class="math display">\[
+L\ \le\ \frac{1}{8\pi\sqrt D}\,
+2^{-4p(D+1)}
+\left(\frac{\delta}{2p}\right)^{4D}.
+\]</span> （<span class="math inline">\(2^{p(1+1/D)}\)</span> 升到 <span class="math inline">\(4D\)</span> 次方正是 <span class="math inline">\(2^{4p(D+1)}\)</span>。）对 <span class="math inline">\(2p\)</span> 个坐标取并集，坏概率≤δ。</p>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（同点全坐标导数下界）.</strong> 对任意简单图、最大度 <span class="math inline">\(D\)</span>、任意 <span class="math inline">\(p\ge1\)</span> 与 <span class="math inline">\(\delta\in(0,1)\)</span>，以至少 <span class="math inline">\(1-\delta\)</span> 的概率全部 <span class="math inline">\(2p\)</span> 个坐标满足 <span class="math inline">\(|\partial_t u_p|\ge L_{p,D,\delta}\)</span>，其中 <span class="math inline">\(L\)</span> 由 (0.5) 给出。 <strong>证明</strong>：引理 3.1、§3.2 的递推与 §3.3 的并集界。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<p><strong>标度</strong>：固定 <span class="math inline">\(D\)</span>、<span class="math inline">\(p\le c\log N\)</span>、<span class="math inline">\(\delta=N^{-b}\)</span>（<span class="math inline">\(b,c&gt;0\)</span> 固定），则 <span class="math inline">\(L\ge N^{-O(1)}\)</span>，成功概率≥<span class="math inline">\(1-N^{-b}\)</span>。若 <span class="math inline">\(p=o(\log N)\)</span> 且 <span class="math inline">\(\delta\)</span> 固定，则 <span class="math inline">\(L=N^{-o(1)}\)</span>。该界也排除了“二阶矩只由极少数随机点支撑”的解释。</p>
+<hr />
+<h2 id="有限采样的一步改进">§4 有限采样的一步改进</h2>
+<h3 id="末层单频恒等式">4.1 末层单频恒等式</h3>
+<p>由 (1.4) 和 <span class="math inline">\(f_p/m=u_p\)</span>，把 <span class="math inline">\(u_p\)</span> 看成 <span class="math inline">\(\beta_p\)</span> 的函数： <span class="math display">\[
+u_p(\beta_p)=A+B\cos4\beta_p+C\sin4\beta_p.
+\tag{4.1}
+\]</span> 取 <span class="math inline">\(h=\pi/8\)</span>，则 <span class="math inline">\(4h=\pi/2\)</span>，代入得 <span class="math display">\[
+u_p(\beta_p+h)-u_p(\beta_p-h)
+=2(-B\sin4\beta_p+C\cos4\beta_p),
+\]</span> 而 <span class="math inline">\(\partial_{\beta_p}u_p=4(-B\sin4\beta_p+C\cos4\beta_p)\)</span>，故 <span class="math display">\[
+\partial_{\beta_p}u_p=2\bigl[u_p(\beta_p+h)-u_p(\beta_p-h)\bigr].
+\tag{4.2}
+\]</span></p>
+<h3 id="采样预算与一步进">4.2 采样预算与一步进</h3>
+<p>每个测量结果 <span class="math inline">\(C(z)/m\in[-1,1]\)</span>。在两个偏移点各独立测量 <span class="math inline">\(M\)</span> 次，Hoeffding 界与并集界给出：两均值误差同时≤<span class="math inline">\(L/8\)</span> 的概率至少 <span class="math display">\[
+1-4e^{-M L^2/32}.
+\tag{4.3}
+\]</span> 取 <span class="math inline">\(M\ge(32/L^2)\log(4/\eta)\)</span> 即可；为保守取 (0.8) 的 <span class="math inline">\(128\)</span> 倍。此时估计偏导 <span class="math inline">\(\widehat g\)</span> 满足 <span class="math display">\[
+|\widehat g-\partial_{\beta_p}u_p|\le 2(L/8+L/8)=L/2.
+\tag{4.4}
+\]</span> 在定理 3.1 的事件中 <span class="math inline">\(|\partial_{\beta_p}u_p|\ge L\)</span>，故 <span class="math inline">\(\widehat g\)</span> 与真偏导同号。</p>
+<p>由 <span class="math inline">\(u_p\)</span> 关于 <span class="math inline">\(\beta_p\)</span> 是次数 <span class="math inline">\(4\)</span> 的三角多项式且 <span class="math inline">\(|u_p|\le1\)</span>，Bernstein 不等式给 <span class="math display">\[
+|u_p&#39;&#39;(\beta_p)|\le4^2\|u_p\|_\infty\le16.
+\tag{4.5}
+\]</span> 令 <span class="math inline">\(\theta_{\rm new}=\theta-(L/16)\operatorname{sgn}(\widehat g)\,e_{\beta_p}\)</span>。由 Taylor 展开与 (4.4)： <span class="math display">\[
+u_p(\theta_{\rm new})
+\le u_p(\theta)
+-\frac{L}{16}|\partial_{\beta_p}u_p|
++\frac12\cdot16\cdot\left(\frac{L}{16}\right)^2
+\le u_p(\theta)-\frac{L^2}{32}.
+\tag{4.6}
+\]</span> 割比例 <span class="math inline">\(=(1-u_p)/2\)</span>，故期望割比例提升至少 <span class="math inline">\(L^2/64\)</span>。</p>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（有限采样一步）.</strong> 以至少 <span class="math inline">\(1-\delta-\eta\)</span> 的概率，按 (0.7)–(0.8) 测量并更新 <span class="math inline">\(\beta_p\)</span>，期望割比例提升至少 <span class="math inline">\(L_{p,D,\delta}^2/64\)</span>。 <strong>证明</strong>：§4.1–§4.2。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<p><strong>边界</strong>：定理 4.1 只保证一次更新；更新后角度不再独立均匀，不能直接反复套用定理 3.1。获得给定近似比或精确基态、以及多次迭代的收敛性仍是<strong>开放</strong>（背靠 Zb233 定理 1.1：PL 仅为具名条件，QAOA 未证）。</p>
+<hr />
+<h2 id="数值核验与高频校核">§5 数值核验与高频校核</h2>
+<p>脚本 <code>zb281_full_coordinate_bounds.py</code> 全部通过；数据 <code>zb281_full_coordinate_bounds.json</code>。</p>
+<ol type="1">
+<li><strong>图的传播核验</strong>：对 Zb282 图族 <span class="math inline">\(N=32,\dots,128\)</span> 共 97 个图，核验四正则性、第一点三角形签名唯一性、前四轮细分及后续单点传播（作为 Zb282 的数值配套）。</li>
+<li><strong>精确坐标检查</strong>：11 张图（edge、C3、C4、C5、K4、K5、P4、star、paw、prism、K3,3）在 <span class="math inline">\(p=1,2\)</span>，另 C3 的 <span class="math inline">\(p=3\)</span>，共 72 个坐标，用有理数 Laurent 多项式展开精确计算 <span class="math inline">\(A,H\)</span>，全部满足定理 1.1。例：C4 在 <span class="math inline">\(p=2\)</span> 按层顺序 <span class="math inline">\(A=(19,25,25,19)/16\)</span>、<span class="math inline">\(H=(19,25,25,19)\)</span>；K5 的 <span class="math inline">\(p=2\)</span> 坐标值均远高于下界。</li>
+<li><strong>C4 恒等式</strong>：<span class="math inline">\(p=2\)</span> 时 <span class="math inline">\(h(\beta_1)=25/16-\frac18\cos4\beta_1-\frac{5}{32}\cos8\beta_1\)</span>，与精确展开一致。</li>
+<li><strong>K5 高频</strong>：<span class="math inline">\(p=2\)</span> 时 K5 的 <span class="math inline">\(h(\beta_1)=E_{\gamma_1,\beta_2}\operatorname{Var}_{\gamma_2}f_2\)</span> 的 <span class="math inline">\(\beta_1\)</span>-频率 <span class="math inline">\(16\)</span> 系数为 <span class="math display">\[
+\widehat h_{16}=\frac{602475}{4194304}\ne0.
+\]</span> 因此 <span class="math inline">\(h\)</span> 关于 <span class="math inline">\(2\beta_1\)</span> 的次数至少为 <span class="math inline">\(8\)</span>；任何以“<span class="math inline">\(h\)</span> 关于 <span class="math inline">\(2\beta_1\)</span> 次数≤4”为中间步骤的归纳证明均不成立。Zb279 <span class="math inline">\(p=1\)</span> 定理不受影响；一般 <span class="math inline">\(p\)</span> 的显式界以本篇定理 1.1 与 Zb280 定理 2.1 为准。<span class="math inline">\(5^{-(p-1)}\)</span> 界目前仅对 <span class="math inline">\(p=1\)</span> 成立，一般 <span class="math inline">\(p\)</span> 开放（背靠 Zb281 定理 1.1：现有逐层因子为 <span class="math inline">\(3\)</span> 与 <span class="math inline">\(2R\)</span>）。</li>
+<li><strong>有限差分校核</strong>：对 K4 <span class="math inline">\(p=1\)</span>，数值验证 <span class="math inline">\(\partial_\beta u_p=2[u_p(\beta+h)-u_p(\beta-h)]\)</span> 误差 <span class="math inline">\(&lt;10^{-11}\)</span>；一步 Taylor 下界在随机点成立。</li>
+</ol>
+<hr />
+<h2 id="判定与指针">§6 判定与指针</h2>
+<ol type="1">
+<li><strong>判定</strong>：对任意简单图、任意 <span class="math inline">\(p\)</span> 与任意坐标 <span class="math inline">\(t\)</span>，<span class="math inline">\(H_{p,t}\ge A_{p,t}\ge Q_1/[8(2R)^{j-1}3^{p-j}]\)</span>；正则图 <span class="math inline">\(A_{p,t},H_{p,t}\ge b_DN^2/[(2(D+1))^{j-1}3^{p-j}]\)</span>。指针：定理 1.1、§2；脚本 72 坐标精确核验。</li>
+<li><strong>判定</strong>：同一点全部 <span class="math inline">\(2p\)</span> 个偏导以概率≥<span class="math inline">\(1-\delta\)</span> 同时≥<span class="math inline">\(L_{p,D,\delta}\)</span>，<span class="math inline">\(L\)</span> 由 (0.5) 给出。指针：定理 3.1、§3。</li>
+<li><strong>判定</strong>：末层 <span class="math inline">\(\beta_p\)</span> 可用两个偏移点的有限采样精确估计偏导并作一次下降步；成功概率≥<span class="math inline">\(1-\delta-\eta\)</span>，期望割比例提升≥<span class="math inline">\(L^2/64\)</span>。指针：定理 4.1、§4。</li>
+<li><strong>判定</strong>：K5 上 <span class="math inline">\(p=2\)</span> 的 <span class="math inline">\(h\)</span> 频率 16 系数非零，次数≤4 的前提不成立。指针：§5；脚本 <code>Zero_QAOA_verify</code> 精确有理数核验。</li>
+</ol>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">任意简单图、任意 <span class="math inline">\(p\)</span> 的全坐标平均二阶矩下界</td>
+<td style="text-align: left;">已证（定理 1.1）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">正则图 <span class="math inline">\(p\le c\log N\)</span> 的逆多项式下界</td>
+<td style="text-align: left;">已证（(0.4)）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">同一点全部坐标偏导的概率下界</td>
+<td style="text-align: left;">已证（定理 3.1）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">有限采样一步改进</td>
+<td style="text-align: left;">已证（定理 4.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">多次参数更新后的收敛、达到给定近似比或基态</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb233 定理 1.1：PL 为具名条件）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb279 的 <span class="math inline">\(5^{-(p-1)}\)</span> 一般 <span class="math inline">\(p\)</span> 界</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb281 定理 1.1：K5 高频否定次数≤4 前提）</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">常数优化</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb281 定理 1.1：仅要求存在性/逆多项式）</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">本篇证明的 Lean 形式化</td>
+<td style="text-align: left;">待形式化</td>
+<td style="text-align: left;">§2–§4</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="自检与量纲">§8 自检与量纲</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">(1.4)</td>
+<td style="text-align: left;"><span class="math inline">\(f_j\)</span> 三层展开</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">(2.8)</td>
+<td style="text-align: left;">逐层 <span class="math inline">\(R\)</span> 频率与 <span class="math inline">\(1/3\)</span> 传播</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">(3.1)</td>
+<td style="text-align: left;">一元负阶矩引理</td>
+<td style="text-align: left;">导出＋数值抽检</td>
+<td style="text-align: left;">§3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">(3.6)</td>
+<td style="text-align: left;">负矩从第 <span class="math inline">\(j\)</span> 层传播到 <span class="math inline">\(p\)</span> 层</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">(4.6)</td>
+<td style="text-align: left;">有限采样一步 Taylor 下界</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">(0.9)</td>
+<td style="text-align: left;">K5 频率 16 系数</td>
+<td style="text-align: left;">精确有理数</td>
+<td style="text-align: left;">§5</td>
+</tr>
+</tbody>
+</table>
+<p>所有 <span class="math inline">\(N,m,D,p,j,\delta,\eta\)</span>、<span class="math inline">\(b_D\)</span>、<span class="math inline">\(Q_1\)</span>、<span class="math inline">\(A,H,L\)</span> 均为无量纲计数或比值；<span class="math inline">\(u_p=C/m\)</span> 与割比例均为无量纲。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb281,
+  title  = {全坐标梯度下界：逐层单翻转、负阶矩与有限采样一步},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb281},
+  url    = {https://sdoygb.github.io/Zero/Zb281/}
+}</pre></div><div class="nav"><a href="../Zb280/">← Zb280</a><a href="../Zb282/">Zb282 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

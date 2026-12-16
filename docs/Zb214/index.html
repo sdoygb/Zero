@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb214 · 反转效率、温度上限与混合比下界：饱和动力学给出什么</title>
+<meta name="description" content="反转效率、温度上限与混合比下界：饱和动力学给出什么">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb214 · 反转效率、温度上限与混合比下界：饱和动力学给出什么</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb200（EEDF 与布居）、Zb211（增益通用式）、Zb213（锚账与四个 C）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb215_inversion_theory.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb215_inversion_theory.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-10</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>三个量（混合比 <span class="math inline">\(x\)</span>、气体温度 <span class="math inline">\(T\)</span>、反转效率 <span class="math inline">\(\eta_{\rm inv}\)</span>）里，<strong>只有一个能由理论单独定</strong>：<span class="math inline">\(\eta_{\rm inv}\)</span> 由饱和动力学给；<span class="math inline">\(T\)</span> 与 <span class="math inline">\(x\)</span> 由一条增益方程联立，<strong>理论给出一条曲线与一个上限</strong>，不给点。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\eta_{\rm inv}=\frac{W\tau}{1+W\tau}=0.937\ (\tau=79.1\ {\rm ms}),\quad 0.377\ (\tau=3.25\ {\rm ms}),\\
+&amp;W=kn_e=186.6\ {\rm s^{-1}},\qquad \Delta N\le f_JN\ \Rightarrow\ T\le376\ {\rm K};\\
+&amp;x\ge x_{\min}(T):\ 300\,{\rm K}\to0.700,\ 350\,{\rm K}\to0.888,\ 373\,{\rm K}\to0.985;\\
+&amp;\text{1:1:8 要达到 }0.5\%/{\rm cm}:\ \sigma\times5.98\ (300\,{\rm K})\ /\ \times9.45\ (400\,{\rm K}).
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>五条结果</strong>：</p>
+<ol type="1">
+<li><strong><span class="math inline">\(\eta_{\rm inv}\)</span>（命题 1.1）</strong>：二能级饱和给 <span class="math inline">\(\eta=W\tau/(1+W\tau)\)</span>；取 <span class="math inline">\(\tau\)</span> 的 Landau–Teller 值给 <span class="math inline">\(0.937\)</span>，取下界给 <span class="math inline">\(0.377\)</span>。</li>
+<li><strong>上限（命题 2.1）</strong>：<span class="math inline">\(\Delta N=f_uN_u-f_lN_l\le f_JN\)</span>——上下能级共用一个热化转动配分；<span class="math inline">\(g\le\sigma f_JN\)</span>，不是 <span class="math inline">\(\sigma N\)</span>。</li>
+<li><strong>温度上限（命题 3.1）</strong>：<span class="math inline">\(g_0\le\sigma f_J(T)N(T)\)</span> 给 <span class="math inline">\(T\le376\)</span> K；<span class="math inline">\(400\)</span> K 时纯 CO<span class="math inline">\(_2\)</span> 也不够（<span class="math inline">\(x_{\min}=1.107\)</span>）。</li>
+<li><strong>混合比下界（命题 3.1）</strong>：<span class="math inline">\(x_{\min}(300\,{\rm K})=0.700\)</span>、<span class="math inline">\(x_{\min}(350\,{\rm K})=0.888\)</span>（<span class="math inline">\(\eta=1\)</span>）——气体必须富 CO<span class="math inline">\(_2\)</span>。</li>
+<li><strong>1:1:8 的代价（命题 4.1）</strong>：要它达到 <span class="math inline">\(0.5\%\)</span>/cm，<span class="math inline">\(\sigma\)</span>（或 <span class="math inline">\(A_{\rm band}\)</span>）得大 <span class="math inline">\(6\)</span>–<span class="math inline">\(9\)</span> 倍。</li>
+</ol>
+<p><strong>一句话</strong>：<strong>锚不给 <span class="math inline">\(T,x,\eta\)</span>——它们由放电与配气定；理论给的是 <span class="math inline">\(\eta\approx0.94\)</span>、<span class="math inline">\(T\le376\)</span> K、<span class="math inline">\(x\ge0.7\)</span>，以及”1:1:8 要求 <span class="math inline">\(\sigma\)</span> 大一个量级”这一条可判据。</strong></p>
+<hr />
+<h2 id="反转效率饱和动力学">§1 反转效率（饱和动力学）</h2>
+<blockquote>
+<p id="prop-1-1"><strong>命题 1.1（<span class="math inline">\(\eta_{\rm inv}\)</span> 的饱和形式）.</strong> 上能级 <span class="math inline">\(N_u\)</span> 由速率 <span class="math inline">\(W\)</span> 泵浦、以 <span class="math inline">\(\tau\)</span> 弛豫，下能级快弛豫（<span class="math inline">\(N_l\simeq0\)</span>）：</p>
+</blockquote>
+<p><span class="math display">\[
+\frac{dN_u}{dt}=W(N-N_u-N_l)-\frac{N_u}{\tau},\qquad
+\frac{N_u}{N}=\frac{W\tau}{1+W\tau},\qquad
+\eta_{\rm inv}\equiv\frac{N_u}{N}.
+\tag{1.1}
+\]</span></p>
+<p><em>证明.</em> 稳态令导数为零；<span class="math inline">\(N_l=0\)</span>（下能级弛豫远快于上能级，C）。<span class="math inline">\(\eta_{\rm inv}\)</span> 定义为上能级占总分子的比。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值</strong>：<span class="math inline">\(k=2.99\times10^{-9}\)</span> cm<span class="math inline">\(^3\)</span>/s（Zb200 命题 4.1）、<span class="math inline">\(n_e=6.24\times10^{10}\)</span> cm<span class="math inline">\(^{-3}\)</span>（Zb213 §B3）给 <span class="math inline">\(W=186.6\)</span> s<span class="math inline">\(^{-1}\)</span>；<span class="math inline">\(\tau=79.1\)</span> ms 给 <span class="math inline">\(\eta=0.937\)</span>，<span class="math inline">\(\tau=3.25\)</span> ms 给 <span class="math inline">\(0.377\)</span>。</p>
+<p><strong>读法</strong>：<span class="math inline">\(\eta\)</span> 是「泵浦赢弛豫」的比值，不含增益、不含 <span class="math inline">\(T\)</span>——这才是三个量里唯一与 <span class="math inline">\(g_0\)</span> 无关的理论输出。它的不确定度全部来自 <span class="math inline">\(\tau\)</span> 的区间（<span class="math inline">\([3.25,79]\)</span> ms）。</p>
+<hr />
+<h2 id="单支线的上限">§2 单支线的上限</h2>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（<span class="math inline">\(\Delta N\le f_JN\)</span>）.</strong> 记 <span class="math inline">\(f_J(T)\)</span> 为转动配分中 <span class="math inline">\(J\)</span> 的份额，<span class="math inline">\(N_u,N_l\)</span> 为上下振动能级的分子数：</p>
+</blockquote>
+<p><span class="math display">\[
+\Delta N=f_uN_u-f_lN_l\le f_uN_u\le f_uN.
+\tag{2.1}
+\]</span></p>
+<p><em>证明.</em> <span class="math inline">\(f_lN_l\ge0\)</span>（<span class="math inline">\(N_l\ge0\)</span>），故第一不等号成立；<span class="math inline">\(N_u\le N\)</span> 给第二个。两能级的转动分布同温、同配分（转动弛豫快，C），故 <span class="math inline">\(f_u,f_l\)</span> 是同一函数。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值</strong>：扫描 <span class="math inline">\(N_u+N_l=N\)</span> 的 101 个分点，<span class="math inline">\(\Delta N/(f_JN)\)</span> 的最大值 <span class="math inline">\(=1.000\)</span>（<span class="math inline">\(N_l=0\)</span> 端点）。</p>
+<p><strong>判定</strong>：上限是 <span class="math inline">\(\sigma f_JN\)</span>（400 K 给 <span class="math inline">\(0.452\%\)</span>/cm，Voigt 峰口径），不是 <span class="math inline">\(\sigma N\)</span>。<span class="math inline">\(f_J\approx3.2\%\)</span> 是这条上限的实质内容——单支线最多把总分子的 <span class="math inline">\(3.2\%\)</span> 翻转过来。</p>
+<hr />
+<h2 id="温度上限与混合比下界">§3 温度上限与混合比下界</h2>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（一条增益给出的封闭集）.</strong> 由 <span class="math inline">\(g_0=\sigma f_J(T)\,x\,N(T)\,\eta\)</span>、<span class="math inline">\(N=xp/(k_BT)\)</span>：</p>
+</blockquote>
+<p><span class="math display">\[
+x(T)=\frac{g_0\,k_BT}{\sigma f_JJ(T)\,\eta\,p}.
+\tag{3.1}
+\]</span></p>
+<p><em>证明.</em> <span class="math inline">\(x\le1\)</span> 等价于 <span class="math inline">\(g_0\le\sigma f_J(T)N(T)\eta\)</span>；<span class="math inline">\(\eta\le1\)</span> 时最松的界给 <span class="math inline">\(T\le376\)</span> K（<span class="math inline">\(g_{\rm pure}(376\,K)=0.5\%\)</span>/cm）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值</strong>（<span class="math inline">\(p=20\)</span> Torr，<span class="math inline">\(\sigma_{\rm peak}=2.91\times10^{-19}\)</span> cm<span class="math inline">\(^2\)</span> 的 Voigt 峰口径）：</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(T\)</span> (K)</th>
+<th style="text-align: right;"><span class="math inline">\(g_{\rm pure}\)</span>（%/cm，<span class="math inline">\(\eta=1\)</span>）</th>
+<th style="text-align: right;"><span class="math inline">\(x_{\min}\)</span>（<span class="math inline">\(\eta=1\)</span>）</th>
+<th style="text-align: right;"><span class="math inline">\(x_{\min}\)</span>（<span class="math inline">\(\eta=0.937\)</span>）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">1.212</td>
+<td style="text-align: right;">0.413</td>
+<td style="text-align: right;">0.441</td>
+</tr>
+<tr>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">0.917</td>
+<td style="text-align: right;">0.541</td>
+<td style="text-align: right;">0.578</td>
+</tr>
+<tr>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">0.714</td>
+<td style="text-align: right;"><strong>0.700</strong></td>
+<td style="text-align: right;">0.748</td>
+</tr>
+<tr>
+<td style="text-align: right;">350</td>
+<td style="text-align: right;">0.556</td>
+<td style="text-align: right;"><strong>0.888</strong></td>
+<td style="text-align: right;">0.949</td>
+</tr>
+<tr>
+<td style="text-align: right;">373</td>
+<td style="text-align: right;">0.508</td>
+<td style="text-align: right;">0.985</td>
+<td style="text-align: right;">1.052</td>
+</tr>
+<tr>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">0.452</td>
+<td style="text-align: right;">1.107</td>
+<td style="text-align: right;">1.182</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定</strong>：两条读法——① <strong><span class="math inline">\(T\le376\)</span> K</strong>：再热，纯 CO<span class="math inline">\(_2\)</span> 也给不出 <span class="math inline">\(0.5\%\)</span>/cm；② <strong><span class="math inline">\(x\)</span> 必须富</strong>：300 K 时至少 <span class="math inline">\(70\%\)</span> CO<span class="math inline">\(_2\)</span>，350 K 时至少 <span class="math inline">\(89\%\)</span>。</p>
+<hr />
+<h2 id="的要求">§4 1:1:8 的要求</h2>
+<blockquote>
+<p id="prop-4-1"><strong>命题 4.1（<span class="math inline">\(\sigma\)</span> 的倍数）.</strong> 取 <span class="math inline">\(x=0.125\)</span>、<span class="math inline">\(\eta=0.937\)</span>，要 <span class="math inline">\(g_0=0.5\%\)</span>/cm：</p>
+</blockquote>
+<p><span class="math display">\[
+\sigma_{\rm need}=\frac{g_0}{\sigma_{\rm peak}f_J(T)\,0.125\,N(T)\,\eta}
+\ \Rightarrow\
+\frac{\sigma_{\rm need}}{\sigma_{\rm peak}}=5.98\ (300\,{\rm K}),\ 9.45\ (400\,{\rm K}).
+\tag{4.1}
+\]</span></p>
+<p><em>证明.</em> 把命题 3.1 的 <span class="math inline">\(x(T)\)</span> 代入 <span class="math inline">\(x=0.125\)</span> 解 <span class="math inline">\(\sigma\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>判定</strong>：在现有 <span class="math inline">\(\sigma\)</span> 下，1:1:8 的气体给不出 <span class="math inline">\(0.5\%\)</span>/cm；要它成立，<span class="math inline">\(A_{\rm band}\)</span>（<span class="math inline">\(\sigma\)</span> 与它同族）得大 <span class="math inline">\(6\)</span>–<span class="math inline">\(9\)</span> 倍。这与 <span class="math inline">\(A\)</span> 口径的 <span class="math inline">\(20\)</span> 倍歧义（Zb213 §B4）同向——<strong>分歧在 <span class="math inline">\(\sigma\)</span>，不在配比</strong>。</p>
+<hr />
+<h2 id="锚给了什么没给什么">§5 锚给了什么、没给什么</h2>
+<p><strong>锚 <span class="math inline">\(v\)</span> 给</strong>：质量谱 <span class="math inline">\(\to\)</span> <span class="math inline">\(M,\mu\)</span>；由 Zc040 的转子与 Zc042 的势给 <span class="math inline">\(B_{\rm rot}\)</span>、<span class="math inline">\(\lambda\)</span>；再由它们给 <span class="math inline">\(f_J\)</span>、<span class="math inline">\(\Delta\nu_D\)</span>、<span class="math inline">\(N\)</span> 的温度依赖。</p>
+<p><strong>锚不给</strong>：<span class="math inline">\(T\)</span>（由放电功率与流动定）、<span class="math inline">\(x\)</span>（由配气定）、<span class="math inline">\(\eta\)</span>（由 <span class="math inline">\(W\)</span>、<span class="math inline">\(n_e\)</span>、<span class="math inline">\(\tau\)</span> 定，而 <span class="math inline">\(n_e\)</span> 的 C 是电流 <span class="math inline">\(j\)</span>）。三者都是<strong>器件参数</strong>，不是 <span class="math inline">\(v\)</span> 的函数。</p>
+<p><strong>判定</strong>：要唯一值，必须再有一个独立测量（组分、气温度或饱和曲线）；现有的一个 <span class="math inline">\(g_0\)</span> 只能定 <span class="math inline">\(x\)</span> 与 <span class="math inline">\(T\)</span> 的一条曲线。</p>
+<hr />
+<h2 id="记账">§6 记账</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">归属</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\eta=0.937\)</span>／<span class="math inline">\(0.377\)</span></td>
+<td style="text-align: left;">导出（C：<span class="math inline">\(k\)</span>、<span class="math inline">\(n_e\)</span>、<span class="math inline">\(\tau\)</span>）</td>
+<td style="text-align: left;">命题 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\Delta N\le f_JN\)</span></td>
+<td style="text-align: left;">导出（C：转动弛豫快）</td>
+<td style="text-align: left;">命题 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(T\le376\)</span> K</td>
+<td style="text-align: left;">导出（C：<span class="math inline">\(\sigma\)</span>、<span class="math inline">\(g_0\)</span>）</td>
+<td style="text-align: left;">命题 3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(x_{\min}(T)\)</span> 表</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">命题 3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">1:1:8 需 <span class="math inline">\(\sigma\times6\)</span>–<span class="math inline">\(9\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">命题 4.1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>边界</strong>：</p>
+<ol type="1">
+<li><strong><span class="math inline">\(k\)</span> 的 C</strong> 是电子激发截面 <span class="math inline">\(\sigma_0\)</span>（Zb213 §B4：真 C）；<span class="math inline">\(k\)</span> 的绝对值随它。</li>
+<li><strong><span class="math inline">\(n_e\)</span> 的 C</strong> 是电流 <span class="math inline">\(j\)</span> 与漂移速度 <span class="math inline">\(v_d\)</span>（Zb213 §B3）。</li>
+<li><strong><span class="math inline">\(\tau\)</span> 的区间</strong> <span class="math inline">\([3.25,79]\)</span> ms 给 <span class="math inline">\(\eta\in[0.38,0.94]\)</span>——<span class="math inline">\(T\)</span> 上限与 <span class="math inline">\(x_{\min}\)</span> 都随它小幅移动。</li>
+<li><strong>下能级快弛豫</strong>是 C：10°0 的 R-T/V-V 快；若不快，<span class="math inline">\(\eta\)</span> 更小、<span class="math inline">\(x_{\min}\)</span> 更大。</li>
+<li><strong><span class="math inline">\(\sigma\)</span> 是 C</strong>：1:1:8 的结论对它强依赖，不能当作配比的独立判据。</li>
+</ol>
+<hr />
+<h2 id="复跑">§7 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zb215_inversion_theory.py</span></code></pre></div>
+<p><strong>核对数</strong>（<code>ZeroGPU/results/zb215_inversion_theory.json</code>）：<span class="math inline">\(W=186.6\)</span> s<span class="math inline">\(^{-1}\)</span>；<span class="math inline">\(\eta=0.937\)</span>／<span class="math inline">\(0.377\)</span>；上限比值 <span class="math inline">\(1.000\)</span>；<span class="math inline">\(T_{\max}=376.4\)</span> K；<span class="math inline">\(x_{\min}(300\,{\rm K})=0.700\)</span>、<span class="math inline">\(x_{\min}(350\,{\rm K})=0.888\)</span>；1:1:8 需 <span class="math inline">\(\sigma\times5.98\)</span>（300 K）／<span class="math inline">\(\times9.45\)</span>（400 K）。判据 7 项全 PASS。</p>
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">归属</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">命题 1.1</td>
+<td style="text-align: left;"><span class="math inline">\(\eta=W\tau/(1+W\tau)\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.1</td>
+<td style="text-align: left;"><span class="math inline">\(\Delta N\le f_JN\)</span></td>
+<td style="text-align: left;">导出（C：R-T 快）</td>
+<td style="text-align: left;">§2 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.1</td>
+<td style="text-align: left;"><span class="math inline">\(T\le376\)</span> K，<span class="math inline">\(x_{\min}\)</span> 表</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.1</td>
+<td style="text-align: left;">1:1:8 需 <span class="math inline">\(\sigma\times6\)</span>–<span class="math inline">\(9\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4 证明</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话</strong>：<strong>三个量里只有 <span class="math inline">\(\eta\)</span>（<span class="math inline">\(0.94\)</span>）是纯理论输出；<span class="math inline">\(T\)</span> 得上限（<span class="math inline">\(376\)</span> K）、<span class="math inline">\(x\)</span> 得下界（<span class="math inline">\(0.70\)</span> <span class="citation" data-cites="300">@300</span> K）——而 1:1:8 要在现有 <span class="math inline">\(\sigma\)</span> 下工作，需要 <span class="math inline">\(\sigma\)</span> 大六到九倍，分歧落在 <span class="math inline">\(A_{\rm band}\)</span> 口径上。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb214,
+  title  = {反转效率、温度上限与混合比下界：饱和动力学给出什么},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb214},
+  url    = {https://sdoygb.github.io/Zero/Zb214/}
+}</pre></div><div class="nav"><a href="../Zb213/">← Zb213</a><a href="../Zb215/">Zb215 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

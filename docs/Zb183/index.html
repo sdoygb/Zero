@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb183 · 0D 能量账的温度口径：JET 热离子与 EAST e-ITB 的两条实算边界</title>
+<meta name="description" content="0D 能量账的温度口径：JET 热离子与 EAST e-ITB 的两条实算边界">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb183 · 0D 能量账的温度口径：JET 热离子与 EAST e-ITB 的两条实算边界</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb174（0D 能量账与 τ_E）、Zb065（D-T 反应率）、Zb182（系统账里的 Q 列）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/fusion_data_check.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/fusion_data_check.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-10</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zb174 的 0D 能量账只用一个温度。JET DTE1 shot 42976 的实算：单温度 <span class="math inline">\(T=8\)</span> keV 给 <span class="math inline">\(Q=0.12\)</span>，把聚变率换成 <span class="math inline">\(T_{\rm react}=16\)</span> keV（储能仍 <span class="math inline">\(8\)</span>）给 <span class="math inline">\(Q=0.63\)</span>，实验 <span class="math inline">\(0.64\)</span>。EAST 1066 s 的实算：体积平均 <span class="math inline">\(T=1\)</span> keV 给 <span class="math inline">\(H_{98}=1.44\)</span>，报道 <span class="math inline">\(1.35\)</span>；用 <span class="math inline">\(T_{e0}/2\)</span> 会到 <span class="math inline">\(6\)</span> 以上。本篇判定：<strong>0D 单温度账只在 <span class="math inline">\(T_{\rm react}/T_{\rm avg}\in[1,1.2]\)</span> 且 <span class="math inline">\(T_{\rm avg}/T_{\rm peak}\gtrsim0.3\)</span> 时可用</strong>。</p>
+<hr />
+<h2 id="对象">§1 对象</h2>
+<p>0D 能量账里有两个温度，作用不同：</p>
+<p><span class="math display">\[
+W=3nTV,\qquad P_{\rm fus}=n_Dn_T\langle\sigma v\rangle(T_{\rm react})E_{\rm DT}\,V.
+\tag{1.1}
+\]</span></p>
+<p><span class="math inline">\(T_w\)</span> 进储能（线性），<span class="math inline">\(T_{\rm react}\)</span> 进反应率（<span class="math inline">\(\langle\sigma v\rangle\)</span> 强非线性）。单温度账令二者相等。</p>
+<hr />
+<h2 id="库内依据">§2 库内依据</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">来源</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Zb174</td>
+<td style="text-align: left;">0D 功率平衡、<span class="math inline">\(\tau_E\)</span> 与 <span class="math inline">\(Q\)</span> 的定义</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb065</td>
+<td style="text-align: left;">D-T 的 <span class="math inline">\(17.59\)</span> MeV 与反应率随温度的变化</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb182</td>
+<td style="text-align: left;">系统账里的 <span class="math inline">\(Q\)</span> 列（<span class="math inline">\(9.62\)</span>／<span class="math inline">\(5.82\)</span>／<span class="math inline">\(49.3\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">本篇</td>
+<td style="text-align: left;">两个温度的定义与可用区间</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="jet-42976热离子模式">§3 JET 42976：热离子模式</h2>
+<p>参数：<span class="math inline">\(I_p=4.2\)</span> MA、<span class="math inline">\(B_t=3.6\)</span> T、<span class="math inline">\(T_{i0}=25\)</span> keV、<span class="math inline">\(T_{e0}=14\)</span> keV、<span class="math inline">\(P_{\rm aux}\approx24\)</span> MW；实验 <span class="math inline">\(P_{\rm fus}=16\)</span> MW、<span class="math inline">\(Q=0.64\)</span>。 模型：<span class="math inline">\(\tau_E\)</span>(IPB98)<span class="math inline">\(=0.331\)</span> s、<span class="math inline">\(T_w=8\)</span> keV、<span class="math inline">\(n=3\times10^{19}\)</span>。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(T_{\rm react}\)</span> / keV</th>
+<th style="text-align: right;"><span class="math inline">\(P_{\rm fus}\)</span> / MW</th>
+<th style="text-align: right;"><span class="math inline">\(Q\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">8（单温度）</td>
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;">0.12</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">13.2</td>
+<td style="text-align: right;">0.55</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>16</strong></td>
+<td style="text-align: right;"><strong>14.8</strong></td>
+<td style="text-align: right;"><strong>0.63</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">17.5</td>
+<td style="text-align: right;">17.1</td>
+<td style="text-align: right;">0.74</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">20.8</td>
+<td style="text-align: right;">0.93</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(T_{\rm react}=16\)</span> keV 时 <span class="math inline">\(Q\)</span> 差 <span class="math inline">\(1.6\%\)</span>、<span class="math inline">\(P_{\rm fus}\)</span> 差 <span class="math inline">\(8\%\)</span>。<span class="math inline">\(T_{\rm react}/T_w=2.0\)</span>。</p>
+<hr />
+<h2 id="east-1066-se-itb">§4 EAST 1066 s：e-ITB</h2>
+<p>参数：<span class="math inline">\(I_p=0.3\)</span> MA、<span class="math inline">\(B_t=2.5\)</span> T、<span class="math inline">\(R=1.85\)</span> m、<span class="math inline">\(a=0.45\)</span> m、<span class="math inline">\(n_e/n_G=0.6\)</span>、<span class="math inline">\(n_{e0}\sim3.6\times10^{19}\)</span>、<span class="math inline">\(T_{e0}=10\)</span> keV、<span class="math inline">\(P_{\rm RF}=3\)</span> MW；报道 <span class="math inline">\(H_{98}=1.35\)</span>。 模型：<span class="math inline">\(n_e=2.83\times10^{19}\)</span>、<span class="math inline">\(\tau_E\)</span>(IPB98)<span class="math inline">\(=0.042\)</span> s。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(T_{\rm avg}\)</span> / keV</th>
+<th style="text-align: right;"><span class="math inline">\(\tau_{\rm exp}=W/P\)</span> / s</th>
+<th style="text-align: right;">反推 <span class="math inline">\(H_{98}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><strong>1.0</strong></td>
+<td style="text-align: right;"><strong>0.060</strong></td>
+<td style="text-align: right;"><strong>1.44</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;">0.090</td>
+<td style="text-align: right;">2.16</td>
+</tr>
+<tr>
+<td style="text-align: right;">2.0</td>
+<td style="text-align: right;">0.120</td>
+<td style="text-align: right;">2.87</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(T_{\rm avg}=1\)</span> keV 时 <span class="math inline">\(H_{98}\)</span> 差 <span class="math inline">\(7\%\)</span>。<span class="math inline">\(T_{e0}=10\)</span> keV，但 e-ITB 使体积平均只有 <span class="math inline">\(\sim1\)</span> keV（<span class="math inline">\(T_{\rm avg}/T_{e0}\approx0.1\)</span>）。</p>
+<hr />
+<h2 id="判据与判定">§5 判据与判定</h2>
+<p><span class="math display">\[
+\frac{T_{\rm react}}{T_{\rm avg}}\in[1,1.2],\qquad \frac{T_{\rm avg}}{T_{\rm peak}}\gtrsim0.3.
+\tag{5.1}
+\]</span></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">命题</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">单温度账在 JET 42976 上给 <span class="math inline">\(Q=0.12\)</span>，实验 <span class="math inline">\(0.64\)</span></td>
+<td style="text-align: left;">数值（§3）</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;"><span class="math inline">\(T_{\rm react}=16\)</span> keV 给 <span class="math inline">\(Q=0.63\)</span></td>
+<td style="text-align: left;">数值（§3）</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">EAST 用 <span class="math inline">\(T_{\rm avg}=1\)</span> keV 给 <span class="math inline">\(H_{98}=1.44\)</span></td>
+<td style="text-align: left;">数值（§4）</td>
+<td style="text-align: left;">脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">判据 (5.1) 的两个比值</td>
+<td style="text-align: left;">提出定义（I）</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">平剖面装置（ITER 设计假设）满足 (5.1)</td>
+<td style="text-align: left;">条件（C）</td>
+<td style="text-align: left;">Zb174 §3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话.</strong> 单温度账的偏差是<strong>剖面因子</strong>的函数：JET 热离子越界 <span class="math inline">\(2\)</span> 倍、EAST e-ITB 越界 <span class="math inline">\(10\)</span> 倍，两次都把 <span class="math inline">\(Q\)</span> 或 <span class="math inline">\(H_{98}\)</span> 压/抬了 <span class="math inline">\(5\)</span> 倍；把两个温度分开，两条都在 <span class="math inline">\(7\%\)</span> 内。</p>
+<hr />
+<h2 id="边界本篇不覆盖的">§6 边界（本篇不覆盖的）</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(T_{\rm react}\)</span> 与 <span class="math inline">\(T_{\rm avg}\)</span> 是由 <span class="math inline">\(Q\)</span>／<span class="math inline">\(H_{98}\)</span> 反推的</strong>，不是独立测量；它们与 <span class="math inline">\(T_{i0}\)</span>、<span class="math inline">\(T_{e0}\)</span> 的差距本身是剖面因子。</li>
+<li><strong>判据 (5.1) 的区间来自两个例</strong>，不是扫描出来的：<span class="math inline">\(T_{\rm react}/T_{\rm avg}=1.2\)</span> 与 <span class="math inline">\(T_{\rm avg}/T_{\rm peak}=0.3\)</span> 是量级界，不是硬阈值。</li>
+<li><strong>不覆盖 <span class="math inline">\(Z_{\rm eff}\)</span>、杂质、辐射</strong>：它们改 <span class="math inline">\(P_{\rm loss}\)</span>，与温度口径是两条独立的误差源。</li>
+<li><strong>不覆盖 ITER 自身</strong>：ITER 未运行，<span class="math inline">\(T_{\rm react}/T_{\rm avg}\)</span> 是设计假设。</li>
+</ol>
+<hr />
+<h2 id="附复跑">附：复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/fusion_data_check.py</span></code></pre></div>
+<p>输出 <code>ZeroGPU/results/fusion_data_check.json</code>。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb183,
+  title  = {0D 能量账的温度口径：JET 热离子与 EAST e-ITB 的两条实算边界},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb183},
+  url    = {https://sdoygb.github.io/Zero/Zb183/}
+}</pre></div><div class="nav"><a href="../Zb182/">← Zb182</a><a href="../Zb185/">Zb185 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

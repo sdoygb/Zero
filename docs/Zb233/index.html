@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb233 · 梯度下界与优化成功：两个判据的分离与条件联系</title>
+<meta name="description" content="梯度下界与优化成功：两个判据的分离与条件联系">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb233 · 梯度下界与优化成功：两个判据的分离与条件联系</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb230（固定 p 全参数平均下界）、Zb231（典型参数正测度下界）、Zb224（景观与近似比、定理 1.1、表 8.4）、Zb232（深度窗口）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb233_gradient_vs_opt.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb233_gradient_vs_opt.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-14</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把三个经常混用的判据分开，并给出它们之间成立与不成立的联系。</p>
+<ol type="1">
+<li><strong>平均梯度方差</strong>：Zb230、Zb231 给出固定 <span class="math inline">\(p,D\)</span> 的 <span class="math inline">\(\mathbb E\operatorname{Var}_{\theta_j}[\partial_{\theta_j}C]\ge c_{p,D}N^2\)</span>，并在正测度参数集上成立。</li>
+<li><strong>优化成功</strong>：局部搜索（如多起点 BFGS）从随机初始化到达 QAOA 目标函数全局最大值的概率。</li>
+<li><strong>割近似比</strong>：QAOA 可达的最好割值除以该图的最大割值。</li>
+</ol>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（环图 <span class="math inline">\(p=1\)</span> 的分离反例）.</strong> 对偶数环图 <span class="math inline">\(C_N\)</span>（<span class="math inline">\(N\ge6\)</span>，<span class="math inline">\(D=2\)</span>），<span class="math inline">\(p=1\)</span> QAOA 的代价函数满足精确式 <span class="math display">\[
+C(\beta,\gamma)=\frac N2\sin4\beta\sin4\gamma .
+\tag{1.1}
+\]</span> 因此： - 平均方差 <span class="math inline">\(\mathbb E_\gamma\operatorname{Var}_\beta[C]=N^2/16\)</span>； - 平均梯度方差 <span class="math inline">\(\mathbb E_\gamma\operatorname{Var}_\beta[\partial_\beta C]=N^2\)</span>（<span class="math inline">\(\gamma\)</span> 方向同理）； - 正测度集 <span class="math inline">\(\{F_\beta\ge\frac12\mathbb EF_\beta\}\)</span> 与 <span class="math inline">\(\{G_\beta\ge\frac12\mathbb EG_\beta\}\)</span> 的测度均为 <span class="math inline">\(2/3\)</span>； - 分割目标的割近似比恒为 <span class="math inline">\(3/4\)</span>，达到最大割（比值 <span class="math inline">\(1\)</span>）的概率为零； - 多起点 BFGS 到达 QAOA 目标全局最优（<span class="math inline">\(C_{\min}=-N/2\)</span>）的成功占比为 <span class="math inline">\(1.0\)</span>（<span class="math inline">\(40\)</span> 次随机起点，<span class="math inline">\(N=6,8,10,12\)</span>）。</p>
+<p><strong>证明.</strong> 第一至第四点由 §2 引理 2.1 与推论 2.2 的闭式直接得到；第五点为 §3 脚本的数值结果。</p>
+</blockquote>
+<p>第一、二点说明平均梯度下界确实成立且常数明确；第三点说明典型参数处梯度大；第四点说明<strong>平均梯度大不蕴涵高近似比</strong>；第五点说明<strong>优化成功本身也与高近似比无关</strong>。反过来，3-正则小图的数值显示梯度方差大而 BFGS 的目标成功率随 <span class="math inline">\(p\)</span> 下降：大平均梯度也不蕴涵优化成功率。最后给出条件性联系：<span class="math inline">\(L\)</span>-光滑性只把大梯度转成一步局部增量；若要连到收敛到全局最优，需要额外的 Polyak–Łojasiewicz（PL）条件。</p>
+<p><strong>判定</strong>：平均梯度下界刻画的是<strong>局部非平坦性</strong>；它与优化成功率、可达近似比是三条独立判据。环图 <span class="math inline">\(p=1\)</span> 给出前两者分离的精确反例；优化成功率与近似比的分离由 <span class="math inline">\((2p+1)/(2p+2)&lt;1\)</span> 直接给出。</p>
+<hr />
+<h2 id="三个判据的定义">§1 三个判据的定义</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（平均量）.</strong> 沿用 Zb224/Zb230 的 <span class="math inline">\(C=\sum_{e}Z_e\)</span>、<span class="math inline">\(B=\sum_iX_i\)</span> 与 <span class="math inline">\(p\)</span> 层线路。对参数方向 <span class="math inline">\(\theta_j\)</span> 记 <span class="math display">\[
+\mathcal V_j:=\mathbb E_{\theta_{\ne j}}\operatorname{Var}_{\theta_j}[C],
+\qquad
+\mathcal G_j:=\mathbb E_{\theta_{\ne j}}\operatorname{Var}_{\theta_j}[\partial_{\theta_j}C].
+\tag{1.2}
+\]</span> Zb230 定理 1.1 给出 <span class="math inline">\(\mathcal V_j\ge c_{p,D}N^2\)</span> 与 <span class="math inline">\(\mathcal G_j\ge c_{p,D}N^2\)</span>；Zb231 定理 1.1 给出正测度集上的对应下界。</p>
+</blockquote>
+<blockquote>
+<p id="def-1-2"><strong>定义 1.2（优化成功与近似比）.</strong> 取优化目标 <span class="math inline">\(J:=-C\)</span>（最大化 <span class="math inline">\(J\)</span> 等价于最小化 <span class="math inline">\(C\)</span>，即 MaxCut）。 - <strong>盆地成功占比</strong>：局部算法从随机初始点出发，最终值落在“找到的最好值”给定容差内的比例；它衡量景观的盆地结构，依赖算法与初值分布。 - <strong>割近似比</strong>：设 <span class="math inline">\(G\)</span> 的最大割为 <span class="math inline">\(\mathrm{OPT}\)</span>，QAOA 在参数 <span class="math inline">\(\theta\)</span> 处的割值为 <span class="math inline">\((|E|+J(\theta))/2\)</span>，则 <span class="math display">\[
+  \rho_p(G):=\max_{\theta}\frac{(|E|+J(\theta))/2}{\mathrm{OPT}} .
+  \tag{1.3}
+  \]</span> 这是目标函数可达值的全局上界，与局部算法的成功率是不同对象。</p>
+</blockquote>
+<hr />
+<h2 id="环图-p1-的精确反例">§2 环图 <span class="math inline">\(p=1\)</span> 的精确反例</h2>
+<blockquote>
+<p id="lem-2-1"><strong>引理 2.1（环图 <span class="math inline">\(p=1\)</span> 的代价函数）.</strong> 对偶数环图 <span class="math inline">\(C_N\)</span>（<span class="math inline">\(N\ge6\)</span>）， <span class="math display">\[
+C(\beta,\gamma)=\langle\psi(\beta,\gamma)|C|\psi(\beta,\gamma)\rangle
+=\frac N2\sin4\beta\sin4\gamma .
+\tag{2.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 对环上一条边 <span class="math inline">\(e=(i,i+1)\)</span>，只有与它相邻的两条边 <span class="math inline">\((i-1,i)\)</span>、<span class="math inline">\((i+1,i+2)\)</span> 的相位门不与 <span class="math inline">\(Z_iZ_{i+1}\)</span> 对易；其余边与 <span class="math inline">\(Z_iZ_{i+1}\)</span> 对易，在 <span class="math inline">\(\langle+|\,|+\rangle\)</span> 中消去。把 <span class="math display">\[
+e^{i\beta B}Z_iZ_{i+1}e^{-i\beta B}.
+\]</span> 用 <span class="math inline">\(X\)</span> 旋转展开，再用相邻边的 <span class="math inline">\(e^{i\gamma Z_jZ_k}(\cdot)e^{-i\gamma Z_jZ_k}\)</span> 展开，整理得每条边贡献 <span class="math inline">\(\frac12\sin4\beta\sin4\gamma\)</span>。环图 <span class="math inline">\(N\ge6\)</span> 无三角形与四边形重合，每条边的四条格点邻域都是同一条路径，故对 <span class="math inline">\(N\)</span> 条边求和得 (2.1)。数值上用精确态矢量在随机角核对，误差 <span class="math inline">\(&lt;10^{-14}\)</span>（<span class="math inline">\(N=6,8,10,12\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-2"><strong>推论 2.2（环图 <span class="math inline">\(p=1\)</span> 的四条判据）.</strong> 在 (2.1) 下： 1. <span class="math inline">\(C_{\min}=-N/2\)</span>，<span class="math inline">\(C_{\max}=N/2\)</span>；最大割 <span class="math inline">\(\mathrm{OPT}=N\)</span>，故 <span class="math display">\[
+   \rho_1(C_N)=\frac{(N+N/2)/2}{N}=\frac34 .
+   \tag{2.2}
+   \]</span> 达到最大割（比值 <span class="math inline">\(1\)</span>）的参数集为空。 2. 固定 <span class="math inline">\(\gamma\)</span>，<span class="math inline">\(C\)</span> 对 <span class="math inline">\(\beta\)</span> 的方差为 <span class="math inline">\(\frac{N^2}{8}\sin^2(4\gamma)\)</span>，故 <span class="math display">\[
+   \mathcal V_\beta:=\mathbb E_\gamma\operatorname{Var}_\beta[C]=\frac{N^2}{16}.
+   \tag{2.3}
+   \]</span> 3. <span class="math inline">\(\partial_\beta C=2N\cos4\beta\sin4\gamma\)</span>，故 <span class="math display">\[
+   \mathcal G_\beta:=\mathbb E_\gamma\operatorname{Var}_\beta[\partial_\beta C]=N^2,
+   \tag{2.4}
+   \]</span> <span class="math inline">\(\gamma\)</span> 方向对称地同为 <span class="math inline">\(N^2\)</span>。 4. 由 <span class="math inline">\(\operatorname{Var}_\beta[C]=\frac{N^2}{8}\sin^2(4\gamma)\)</span>，条件 <span class="math inline">\(F_\beta\ge\frac12\mathbb EF_\beta\)</span> 等价于 <span class="math inline">\(\sin^2(4\gamma)\ge1/4\)</span>，其测度为 <span class="math inline">\(2/3\)</span>；对 <span class="math inline">\(G_\beta=\operatorname{Var}_\beta[\partial_\beta C]=2N^2\sin^2(4\gamma)\)</span> 同样为 <span class="math inline">\(2/3\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 由 (2.1) 直接求导、平方、取平均；<span class="math inline">\(\sin4\beta,\cos4\beta\)</span> 在均匀分布下方差均为 <span class="math inline">\(1/2\)</span>；<span class="math inline">\(\sin^2(4\gamma)\ge1/4\)</span> 的测度计算为 <span class="math inline">\(1-2\cdot\frac{2\arcsin(1/2)}{2\pi}=2/3\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>注 2.3（能量与割比的换算.)</strong> 对环图 <span class="math inline">\(C=N-2\,\mathrm{cut}\)</span>，最优能量 <span class="math inline">\(C_{\min}/N=-p/(p+1)\)</span>（<span class="math inline">\(p=1\)</span> 为 <span class="math inline">\(-1/2\)</span>）；相应的割近似比是 <span class="math inline">\((N-C_{\min})/(2N)=(2p+1)/(2p+2)\)</span>（<span class="math inline">\(p=1,2,3\)</span>：<span class="math inline">\(3/4,5/6,7/8\)</span>）。<span class="math inline">\(p/(p+1)\)</span> 是 <span class="math inline">\(|C_{\min}|/N\)</span>，不是割近似比。<span class="math inline">\(p=2,3\)</span> 的 <span class="math inline">\(5/6,7/8\)</span> 在本篇脚本中 <span class="math inline">\(N=8\)</span> 数值核对通过。</p>
+</blockquote>
+<blockquote>
+<p id="thm-2-4"><strong>定理 2.4（大平均梯度不蕴涵高近似比）.</strong> 环图 <span class="math inline">\(p=1\)</span> 上 <span class="math inline">\(\mathcal G_\beta=\mathcal G_\gamma=N^2\)</span>，典型参数集的梯度方差在 <span class="math inline">\(2/3\)</span> 的参数点上不小于 <span class="math inline">\(N^2/2\)</span>；同时 <span class="math inline">\(\rho_1(C_N)=3/4\)</span>，最大割成功率恒为零。</p>
+</blockquote>
+<hr />
+<h2 id="优化成功与平均梯度的分离数值">§3 优化成功与平均梯度的分离（数值）</h2>
+<p>脚本 <code>zb233_gradient_vs_opt.py</code> 对 3-正则图 <span class="math inline">\(N=6,8\)</span>（种子 5）与 <span class="math inline">\(p=1,2,3\)</span> 计算：梯度方差均值（<span class="math inline">\(60\)</span> 个随机角样本）与 BFGS 盆地成功占比（<span class="math inline">\(20\)</span> 个随机起点，成功 = 到达本次运行找到的最小 <span class="math inline">\(C\)</span> 的 <span class="math inline">\(10^{-3}\)</span> 以内；表 1）。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: right;"><span class="math inline">\(p\)</span></th>
+<th style="text-align: right;">梯度方差均值</th>
+<th style="text-align: right;">成功占比</th>
+<th style="text-align: right;">不同终值数</th>
+<th style="text-align: right;">割比（对最好值）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">regular3 <span class="math inline">\(N=6\)</span></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">60.86</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.8485</td>
+</tr>
+<tr>
+<td style="text-align: left;">regular3 <span class="math inline">\(N=6\)</span></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">38.55</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.9433</td>
+</tr>
+<tr>
+<td style="text-align: left;">regular3 <span class="math inline">\(N=6\)</span></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">38.48</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0.9826</td>
+</tr>
+<tr>
+<td style="text-align: left;">regular3 <span class="math inline">\(N=8\)</span></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">89.02</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.8007</td>
+</tr>
+<tr>
+<td style="text-align: left;">regular3 <span class="math inline">\(N=8\)</span></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">75.36</td>
+<td style="text-align: right;">0.15</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.8784</td>
+</tr>
+<tr>
+<td style="text-align: left;">regular3 <span class="math inline">\(N=8\)</span></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">75.14</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.9361</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读数</strong>：梯度方差保持 <span class="math inline">\(O(N^2)\)</span> 的量级，不随 <span class="math inline">\(p\)</span> 衰减；但 BFGS 的盆地成功占比从 <span class="math inline">\(p=1\)</span> 的 <span class="math inline">\(0.95\)</span>–<span class="math inline">\(1.00\)</span> 降到 <span class="math inline">\(p=2,3\)</span> 的 <span class="math inline">\(0.10\)</span>–<span class="math inline">\(0.35\)</span>，不同终值数增加。这与 Zb224 表 8.4 的趋势一致（<span class="math inline">\(N=6\)</span>：成功占比 <span class="math inline">\(0.92,0.28,0.18\)</span>，局部极小数 <span class="math inline">\(2,5,11\)</span>；<span class="math inline">\(N=8\)</span>：<span class="math inline">\(0.95,0.35,0.13\)</span>，局部极小数 <span class="math inline">\(2,4,6\)</span>）。<strong>判读</strong>：大平均梯度不保证优化算法从大多数初值找到 QAOA 目标的最好值；成功率由景观的局部极值与盆地结构决定。此处为小规模数值，不作渐近结论。</p>
+<hr />
+<h2 id="条件性联系光滑性与-pl-不等式">§4 条件性联系：光滑性与 PL 不等式</h2>
+<blockquote>
+<p id="lem-4-1"><strong>引理 4.1（一步下降/上升）.</strong> 设 <span class="math inline">\(J\)</span> 在参数域上 <span class="math inline">\(L\)</span>-光滑（<span class="math inline">\(\|\nabla^2J\|\le L\)</span>）。对任意 <span class="math inline">\(\theta\)</span> 与步长 <span class="math inline">\(\eta\le1/L\)</span>， <span class="math display">\[
+J(\theta+\eta\nabla J(\theta))-J(\theta)\ \ge\ \frac{\eta}{2}\|\nabla J(\theta)\|^2 .
+\tag{4.1}
+\]</span> 因此若 <span class="math inline">\(\|\nabla J(\theta)\|^2\ge\varepsilon\)</span>，一步梯度上升至少增加 <span class="math inline">\(\eta\varepsilon/2\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 由 <span class="math inline">\(L\)</span>-光滑性， <span class="math display">\[
+J(\theta+\Delta)\ge J(\theta)+\langle\nabla J(\theta),\Delta\rangle-\frac L2\|\Delta\|^2 .
+\]</span> 取 <span class="math inline">\(\Delta=\eta\nabla J(\theta)\)</span>；由 <span class="math inline">\(\eta\le1/L\)</span> 得 <span class="math inline">\(J(\theta+\eta\nabla J)-J(\theta)\ge(\eta-\frac{L\eta^2}{2})\|\nabla J\|^2\ge\frac{\eta}{2}\|\nabla J\|^2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p>这条引理是 Zb230/Zb231 平均梯度下界的<strong>精确正面内容</strong>：典型参数点不是平坦驻点，梯度上升/下降可以取得一步非零进展。它<strong>不</strong>给出全局近似比，也<strong>不</strong>给出从随机初值到达全局最优的概率。</p>
+<blockquote>
+<p id="lem-4-2"><strong>引理 4.2（PL 条件下的线性收敛）.</strong> 设 <span class="math inline">\(J\)</span> 为 <span class="math inline">\(L\)</span>-光滑，且满足 Polyak–Łojasiewicz 不等式 <span class="math display">\[
+\|\nabla J(\theta)\|^2\ \ge\ 2\mu\bigl(J_*-J(\theta)\bigr)
+\tag{4.2}
+\]</span> 其中 <span class="math inline">\(J_*=\max J\)</span>、<span class="math inline">\(\mu&gt;0\)</span>。取 <span class="math inline">\(\eta\le1/L\)</span>，则 <span class="math display">\[
+J_*-J(\theta_{t+1})\le\bigl(1-\eta\mu\bigr)\bigl(J_*-J(\theta_t)\bigr).
+\tag{4.3}
+\]</span> 特别地，给定初始梯度下界与 PL 常数，才可推出到达 <span class="math inline">\(J_*\)</span> 所需步数的上界。</p>
+</blockquote>
+<p><em>证明.</em> 由引理 4.1，<span class="math inline">\(J(\theta_{t+1})\ge J(\theta_t)+\frac{\eta}{2}\|\nabla J(\theta_t)\|^2\ge J(\theta_t)+\eta\mu(J_*-J(\theta_t))\)</span>，整理得 (4.3)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>条件的位置</strong>：(4.2) 是<strong>具名条件（C）</strong>，不是 QAOA 的一般性质。环图 <span class="math inline">\(p=1\)</span> 的 <span class="math inline">\(C\)</span> 有多个极大值、极小值与鞍点，<span class="math inline">\(C\)</span> 在极大值附近为局部凹但在全局不满足 PL（存在非最优驻点）；3-正则表 1 也有多个终值。故由平均梯度下界出发，只能得到引理 4.1 的局部进展；要得到 (4.3)，必须另给 (4.2) 或等价景观条件。QAOA 是否满足 (4.2) 当前<strong>开放</strong>（背靠 Zb224 表 8.4：多局部极小数）。</p>
+<hr />
+<h2 id="判定与指针">§5 判定与指针</h2>
+<ol type="1">
+<li><strong>判定</strong>：环图 <span class="math inline">\(p=1\)</span>，<span class="math inline">\(N\ge6\)</span>：<span class="math inline">\(C=(N/2)\sin4\beta\sin4\gamma\)</span>，平均方差 <span class="math inline">\(N^2/16\)</span>，平均梯度方差 <span class="math inline">\(N^2\)</span>，典型参数比例 <span class="math inline">\(2/3\)</span>，割近似比 <span class="math inline">\(3/4\)</span>，最大割成功率 <span class="math inline">\(0\)</span>；BFGS 到达 QAOA 目标全局最优的成功占比 <span class="math inline">\(1.0\)</span>（定理 1.1、推论 2.2）。指针：§2；P1–P4。</li>
+<li><strong>判定</strong>：大平均梯度不蕴涵高近似比，也不蕴涵最大割成功（定理 2.4）。指针：§2。</li>
+<li><strong>判定</strong>：大平均梯度不蕴涵优化成功率；3-正则 <span class="math inline">\(N=6,8\)</span> 上梯度方差 <span class="math inline">\(O(N^2)\)</span> 而 BFGS 成功率随 <span class="math inline">\(p\)</span> 降至 <span class="math inline">\(0.10\)</span>–<span class="math inline">\(0.35\)</span>（数值）。指针：§3；P5。</li>
+<li><strong>判定</strong>：条件联系为引理 4.1 与引理 4.2：<span class="math inline">\(L\)</span>-光滑给出一步进展 <span class="math inline">\(\ge\eta\|\nabla J\|^2/2\)</span>；额外假设 PL 才给线性收敛。PL 是具名条件（C），一般 QAOA 未证。指针：§4。</li>
+<li><strong>判定</strong>：<span class="math inline">\(p=2,3\)</span> 环图割近似比 <span class="math inline">\(5/6,7/8\)</span>（<span class="math inline">\(N=8\)</span> 数值）；<span class="math inline">\(p/(p+1)\)</span> 是能量比 <span class="math inline">\(|C_{\min}|/N\)</span>，割比须加回常数偏移（注 2.3）。指针：§2；P6。</li>
+</ol>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">偶环 <span class="math inline">\(p=1\)</span> 精确式 (2.1)</td>
+<td style="text-align: left;">导出＋数值（<span class="math inline">\(N=6,8,10,12\)</span>）</td>
+<td style="text-align: left;">§2；P1</td>
+</tr>
+<tr>
+<td style="text-align: left;">偶环 <span class="math inline">\(p=1\)</span> 的平均方差、梯度方差、典型比例</td>
+<td style="text-align: left;">导出（闭式）＋数值</td>
+<td style="text-align: left;">§2；P2、P3</td>
+</tr>
+<tr>
+<td style="text-align: left;">大平均梯度 <span class="math inline">\(\Rightarrow\)</span> 高割近似比</td>
+<td style="text-align: left;"><strong>否定</strong>（环图 <span class="math inline">\(p=1\)</span> 反例：<span class="math inline">\(\rho=3/4\)</span>）</td>
+<td style="text-align: left;">§2；P4</td>
+</tr>
+<tr>
+<td style="text-align: left;">大平均梯度 <span class="math inline">\(\Rightarrow\)</span> 优化成功率</td>
+<td style="text-align: left;"><strong>否定（数值小样本）</strong>：3-正则 <span class="math inline">\(N=6,8\)</span> 成功率 <span class="math inline">\(0.10\)</span>–<span class="math inline">\(0.35\)</span></td>
+<td style="text-align: left;">§3；P5</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(p=2,3\)</span> 环图割比公式</td>
+<td style="text-align: left;">数值（<span class="math inline">\(N=8\)</span>）；一般 <span class="math inline">\(N\)</span> 与 <span class="math inline">\(p\)</span> 的解析证明</td>
+<td style="text-align: left;">注 2.3；P6</td>
+</tr>
+<tr>
+<td style="text-align: left;">光滑性 + PL 的线性收敛</td>
+<td style="text-align: left;">导出；PL 为<strong>具名条件（C）</strong>，QAOA 未证</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">QAOA 是否满足 PL / 是否存在大量坏局部最优</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb224 表 8.4：多局部极小数）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">一般图、一般 <span class="math inline">\(p\)</span> 的梯度—成功率关系</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb230 定理 1.1：平均下界不含盆地信息）</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lean 形式化</td>
+<td style="text-align: left;"><strong>待形式化</strong></td>
+<td style="text-align: left;">§7</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="自检">§7 自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">引理 2.1</td>
+<td style="text-align: left;">环图 <span class="math inline">\(p=1\)</span> 代价闭式</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§2、P1</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.2</td>
+<td style="text-align: left;">四个闭式量与比例</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§2、P2/P3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.4</td>
+<td style="text-align: left;">环图 <span class="math inline">\(p=1\)</span> 分离反例</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2、P4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3 表</td>
+<td style="text-align: left;">3-正则梯度方差与 BFGS 成功率</td>
+<td style="text-align: left;">数值（小样本）</td>
+<td style="text-align: left;">§3、P5</td>
+</tr>
+<tr>
+<td style="text-align: left;">引理 4.1</td>
+<td style="text-align: left;"><span class="math inline">\(L\)</span>-光滑一步进展</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">引理 4.2</td>
+<td style="text-align: left;">PL <span class="math inline">\(\Rightarrow\)</span> 线性收敛</td>
+<td style="text-align: left;">导出；PL 为具名条件</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">注 2.3</td>
+<td style="text-align: left;">能量比与割比的换算；<span class="math inline">\(p=2,3\)</span> 数值</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§2、P6</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="量纲">§8 量纲</h2>
+<p>全部为计数、相位角与无量纲比值；<span class="math inline">\(N\)</span>、<span class="math inline">\(D\)</span>、<span class="math inline">\(p\)</span>、<span class="math inline">\(L\)</span>、<span class="math inline">\(\mu\)</span> 均为无量纲（<span class="math inline">\(L,\mu\)</span> 依赖图规模）。本篇不引入有量纲常数。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb233,
+  title  = {梯度下界与优化成功：两个判据的分离与条件联系},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb233},
+  url    = {https://sdoygb.github.io/Zero/Zb233/}
+}</pre></div><div class="nav"><a href="../Zb232/">← Zb232</a><a href="../Zb234/">Zb234 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

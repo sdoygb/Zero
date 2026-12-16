@@ -1,0 +1,792 @@
+\documentclass[aps,pra,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\usepackage{amsthm}
+\usepackage[colorlinks=true,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+
+\begin{document}
+
+\title{Spectral Sandwich and Barren-Plateau-Free Bounds for Shallow QAOA}
+
+\author{Author Name}
+\affiliation{Affiliation}
+
+\date{\today}
+
+\begin{abstract}
+We establish a spectral criterion for the trainability of the Quantum Approximate Optimization Algorithm (QAOA) that does not rely on random-circuit or local 2-design assumptions. For any depth $p$, the phase variance of the energy with respect to the last phase parameter $\gamma_p$ (and, by the spectral sandwich, the gradient variance, which is at least four times it) is an exact quadratic form in the transfer coherences $\beta_d,\gamma_d$ of the state entering the last layer, averaged over the last mixer angle $\beta_p$:
+$\mathbb{E}_{\beta_p}\operatorname{Var}_{\gamma_p}[C]=\sum_{d\neq0}(|\beta_d|^2/8+3|\gamma_d|^2/8)$.
+The identity holds for arbitrary non-commuting QAOA circuits and turns the barren-plateau question into a spectral question: do the state's coherences survive? For $C=\sum_{\langle i,j\rangle}Z_iZ_j$ on an arbitrary $D$-regular graph we prove explicit lower bounds for the phase-averaged variance by folding the mixer angles at $\pi/2$ and applying Fej\'er's inequality to a nonnegative, $\pi$-periodic trigonometric polynomial. For $p=2$ the bound is $N^2D^2 2^{-2D-2}/5$, quadratic in $N$; for $p=3$ it is $N^2D^2 2^{-2D-2}/25$; and for fixed $p$ the iteration gives $5^{-(p-1)}N^2D^2 2^{-2D-2}$, i.e.\ a constant loss per folded mixer and a polynomial bound up to depth $p=O(\log N)$. An independent locality argument (the transfer coefficient is a sum of constant-support operators, so its averaged square has an $N^2$ Lipschitz constant) gives the same $N^2$ scaling with a different constant, $\mathbb{E}\operatorname{Var}_{\gamma_2}[C]\ge N^2D^2 2^{-4D}/[64\pi(D+1)]=\Omega_D(N^2)$ for $p=2$. The same locality argument controls the first mixer: $\mathbb{E}\operatorname{Var}_{\beta_1}[C]\ge N^2D^2 2^{-4D}/(256\pi\sqrt{20})=\Omega_D(N^2)$ at $p=2$. We show that no state-independent pointwise bound can exist, quantify the positive-measure set on which the average is attained (Paley--Zygmund), and report full-parameter, front-layer, landscape and ratio scans. The trigonometric and spectral-sandwich algebra is machine-checked in Lean~4. For the front-layer phase $\gamma_1$ we prove an exact anchor value $\operatorname{Var}_{\gamma_1}[C]\ge2N^2D^2K^22^{-2D}$ at $\gamma_2=0$, with $K$ an explicit trigonometric polynomial of $\beta_1,\beta_2$, and a positive-measure statement $\mathbb E_{\beta_1,\beta_2,\gamma_2}\operatorname{Var}_{\gamma_1}[C]\ge(\delta^3/\pi^3)N^2D^2K^22^{-2D}$; extending it to general $\gamma_2$ and to large-$N$ graph ensembles is stated as open problems.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+Variational quantum algorithms optimize the parameters of a shallow circuit by estimating gradients on quantum hardware. Their scalable optimization is limited by \emph{barren plateaus} (BPs): regions of parameter space where the gradient variance decays exponentially in the number of qubits, so that exponentially many shots are needed to resolve a direction~\cite{mcclean2018,cerezo2021}. The original analyses establish this decay for random circuits forming a 2-design; for local cost functions they give a light-cone bound in terms of a \emph{local} 2-design structure~\cite{cerezo2021}.
+
+QAOA~\cite{farhi2014} is the canonical shallow variational algorithm and is \emph{not} a 2-design: its parameters are shared globally, its layers do not randomize the state, and its cost is a sum of commuting two-qubit terms. Whether QAOA exhibits BPs, and at what depth, is therefore a question that the random-circuit theory does not answer. The known light-cone and 2-design bounds are statements about random blocks; they neither prove nor exclude BPs for a concrete QAOA instance at a given depth.
+
+This paper develops a spectral theory intrinsic to QAOA. With respect to any phase parameter the energy is a trigonometric polynomial in that parameter whose integer frequencies are differences of cost eigenvalues; its gradient and phase variances are the first and second moments of the same spectral measure, related by the \emph{spectral sandwich} (Theorem~\ref{thm:sandwich}). BP questions become questions about the Fourier support and the spectral power of the energy as a function of one angle.
+
+The second ingredient is the structure of the last QAOA layer. The mixer conjugation of a cost term produces only three types of terms ($ZZ$, $ZY/YZ$, $YY$), and the last phase parameter sees a state built by the preceding $p-1$ layers. We show that the $\beta_p$-averaged last-phase variance is an exact quadratic form in the state's \emph{transfer coherences} (Theorem~\ref{thm:transfer}).
+
+The third ingredient is a \emph{folding argument}. At $\beta_k=\pi/2$ the $k$-th mixer is a global spin flip, which commutes with the cost and converts the first $k$ layers into a single phase. Iterating this turns the depth-$p$ problem into a depth-$(p-1)$ problem on a phase state, and Fej\'er's inequality for nonnegative trigonometric polynomials~\cite{fejer1916} converts a single large value of the averaged variance into a lower bound on its average. Because each amplitude carries at most two factors of $\cos2\beta$ or $\sin2\beta$, the relevant polynomial has degree at most $4$ in $\phi=2\beta$, and the Fej\'er loss per layer is only a factor $5$ (Sec.~\ref{sec:bounds}).
+
+\subsection{Related work}
+\label{sec:related}
+
+\paragraph{Random-circuit and light-cone bounds.}
+The exponential decay of gradient variances for deep random circuits is established in~\cite{mcclean2018} and extended to local cost functions and local 2-designs in~\cite{cerezo2021}. These results are statements about the circuit \emph{distribution}: they require the circuit to form a (local) 2-design and bound the variance in terms of its degree. QAOA at any fixed depth is far from a 2-design, so these bounds neither apply nor exclude a BP for a given QAOA instance.
+
+\paragraph{Dynamical Lie algebra theory.}
+A unified framework relates BP absence or presence to the dimension and structure of the dynamical Lie algebra of the parameterized circuit~\cite{larocca2022,ragone2023}. The DLA results are typically formulated for deep circuits or for ensembles that randomize over the algebra; the present bounds are complementary: they do not require the circuit to explore the algebra, and they give explicit constants for a fixed shallow circuit.
+
+\paragraph{Concentration and landscapes in QAOA.}
+For fixed control parameters the QAOA objective concentrates for typical instances~\cite{brandao2018}; the concentration and structure of QAOA parameters are studied in~\cite{streif2020,zhou2020}. These works describe where the optima are and how the objective concentrates, while the present results bound the phase-averaged local sensitivity of the energy and thereby certify the absence of a flat direction at fixed depth. General reviews of the VQA/BP literature are found in~\cite{cerezo2023}.
+
+\paragraph{Formal verification.}
+Machine-checked proofs are increasingly used in quantum information; the Lean~4 proof assistant~\cite{lean4} with Mathlib~\cite{mathlib} is used here to verify the trigonometric and spectral-sandwich algebra (Appendix~\ref{app:lean}).
+
+\subsection{Why this is not the known light-cone or 2-design statement}
+\label{sec:why}
+
+\begin{enumerate}
+\item \emph{No 2-design assumption.} The bounds are proved for the actual QAOA unitary at every $p$, with no average over random circuits.
+\item \emph{No large-girth assumption.} The counting argument at the folded point uses only the degree $D$: the condition $\Delta C=2D$ forces all $D$ neighbours of a flipped vertex to be anti-aligned, a single local condition regardless of the graph's short cycles.
+\item \emph{Explicit constants and explicit $N$-scaling.} The bounds are closed-form functions of $N$ and $D$: quadratic in $N$ for $p=2$ and $p=3$, and $5^{-(p-1)}N^2D^2 2^{-2D-2}$ for fixed $p$.
+\end{enumerate}
+
+The price is equally explicit: the bounds are averages over the last mixer angle and over the parameters of the preceding layers (and, for $p=3$, over one further mixer). They are \emph{not} pointwise statements; Proposition~\ref{prop:nogo} shows that no state-independent pointwise bound can exist.
+
+\subsection{Results}
+\label{sec:results}
+
+\begin{itemize}
+\item \textbf{Spectral sandwich (Theorem~\ref{thm:sandwich}).} $\operatorname{Var}[\partial_\theta C]$ and $\operatorname{Var}_\theta[C]$ differ by the squared frequency: $4\operatorname{Var}[C]\le\operatorname{Var}[\partial C]\le16\Delta^2\operatorname{Var}[C]$ for QAOA. Gradient vanishing and energy flatness are the same statement.
+\item \textbf{Transfer form (Theorem~\ref{thm:transfer}).} The $\beta_p$-averaged last-phase variance is exactly $\sum_{d\neq0}(|\beta_d|^2/8+3|\gamma_d|^2/8)$ for any $p$.
+\item \textbf{Label dichotomy (Theorem~\ref{thm:label}).} In the abelian model the variance is $4^{-|S|}\sum_d m_d^2-c_0^2$; generic labels give $2^{-|S|}$, degenerate labels give $\sim1/\sqrt{\pi|S|}$ (Table~\ref{tab:labels}).
+\item \textbf{General product states (Theorem~\ref{thm:general}).} For arbitrary product states and general Pauli strings the variance is $\prod_i E_i-\prod_i\overline{z}_i^2$.
+\item \textbf{Non-abelian last layer (Theorems~\ref{thm:perparam}--\ref{thm:cycle}).} The sandwich holds per parameter for arbitrary circuits; the last-phase support is $\le4\Delta$; on the cycle the ratio is exactly $16$ at all $p$ and $N$.
+\item \textbf{Barren-plateau-free bounds (Theorems~\ref{thm:p2}--\ref{thm:p3}, Corollary~\ref{cor:genp}).} On any $D$-regular graph, $\mathbb{E}\operatorname{Var}_{\gamma_2}[C]\ge N^2D^2 2^{-2D-2}/5$, $\mathbb{E}\operatorname{Var}_{\gamma_3}[C]\ge N^2D^2 2^{-2D-2}/25$, and for fixed $p$ the bound is $5^{-(p-1)}N^2D^2 2^{-2D-2}$.
+\item \textbf{Front-layer mixer (Theorem~\ref{thm:front}).} The first mixer also satisfies $\mathbb E\operatorname{Var}_{\beta_1}[C]\ge N^2D^2 2^{-4D}/(256\pi\sqrt{20})=\Omega_D(N^2)$ at $p=2$.
+\item \textbf{Front-layer phase, anchor value (Theorem~\ref{thm:frontgamma}).} At $\gamma_2=0$ the transfer coefficient is exactly uniform, giving $\operatorname{Var}_{\gamma_1}[C]\ge2N^2D^2K^22^{-2D}=\Omega_D(N^2)$.
+\item \textbf{Lossless bound (Theorem~\ref{thm:lossless}, Corollary~\ref{cor:losslessp}).} An independent locality argument gives $\mathbb{E}\operatorname{Var}_{\gamma_2}[C]\ge N^2D^2 2^{-4D}/[64\pi(D+1)]=\Omega_D(N^2)$ for every $D$-regular graph and, on the cycle, a polynomial bound up to $p=O(\log N/\log\log N)$ without the per-layer constant.
+\item \textbf{No-go (Proposition~\ref{prop:nogo}).} At $\beta_p\in\{0,\pi/2\}$ the last-phase variance vanishes for every state, so the correct formulation is the parameter-averaged one.
+\item \textbf{Calibration and numerics (Secs.~\ref{sec:calib}--\ref{sec:pz} and~\ref{sec:numerics}).} On the cycle the folded value is exactly $F(\pi/2)=N^2/16$ and the parameter average is $0.80$--$0.84$ of it ($\sim N^2/21$); Paley--Zygmund gives a positive-measure set of angle points with $F\ge\mathbb{E}F/2$ (Table~\ref{tab:calib}). Full-parameter, front-layer, landscape and ratio scans are reported in Tables~\ref{tab:full}--\ref{tab:calib} and Figures~\ref{fig:bound}--\ref{fig:ratio}.
+\item \textbf{Lean~4 (Appendix~\ref{app:lean}).} The trigonometric and spectral-sandwich algebra is machine-checked (six theorems, no \texttt{sorry}; axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+\end{itemize}
+
+\section{Setup and notation}
+\label{sec:setup}
+
+Let $G=(V,E)$ be a graph with $N=|V|$ vertices, maximum degree $\Delta$ and $D$-regular where stated. The cost Hamiltonian is
+\begin{equation}
+C=\sum_{\langle i,j\rangle\in E}Z_iZ_j,
+\end{equation}
+with integer eigenvalues in $[-|E|,|E|]$, and the mixer is $B=\sum_iX_i$. The QAOA state at depth $p$ is
+\begin{equation}
+|\psi(\boldsymbol\beta,\boldsymbol\gamma)\rangle
+=\prod_{k=1}^{p}e^{-i\beta_kB}e^{-i\gamma_kC}\,|+\rangle^{\otimes N},
+\end{equation}
+with $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$.
+with $P_k=e^{-i\gamma_kC}$, $M_k=e^{-i\beta_kB}$. We write $\operatorname{Var}_\theta[X]$ for the variance of $X(\theta)$ under $\theta$ uniform on $[0,2\pi)$, and $\mathbb{E}$ for the corresponding average. The energy as a function of a phase angle is
+\begin{equation}
+C(\gamma)=\langle\phi|e^{i\gamma C}\,O\,e^{-i\gamma C}|\phi\rangle
+=\sum_{d}c_d\,e^{i\gamma d},
+\end{equation}
+where $O=e^{i\beta B}Ce^{-i\beta B}$.
+a finite trigonometric polynomial whose integer frequencies $d$ are differences of cost eigenvalues. The phase variance and the gradient variance are
+\begin{equation}
+\operatorname{Var}_\gamma[C]=\sum_{d\neq0}|c_d|^2,
+\qquad
+\operatorname{Var}_\gamma[\partial_\gamma C]=\sum_{d\neq0}d^2|c_d|^2 .
+\label{eq:var}
+\end{equation}
+For a \emph{transfer coherence} at energy difference $d$ we mean a sum $\sum_{\text{pairs }(s,s'):\,C(s')-C(s)=d}\overline{\phi_s}\phi_{s'}$ over configuration pairs connected by a fixed local flip, weighted by the matrix element of the corresponding local operator.
+
+We use the \emph{Fej\'er inequality}~\cite{fejer1916}: if $T(\theta)=\sum_{k=-n}^{n}a_ke^{ik\theta}$ is real and nonnegative, then
+\begin{equation}
+\max_\theta T\le(n+1)\,\mathbb{E}_\theta T .
+\label{eq:fejer}
+\end{equation}
+If $T$ is in addition $\pi$-periodic, $T(\theta)=P(2\theta)$ with $P$ a trigonometric polynomial of degree at most $n/2$; applying~\eqref{eq:fejer} to $P$ gives the sharper form used in Sec.~\ref{sec:bounds}.
+
+\section{The spectral sandwich}
+\label{sec:sandwich}
+
+\begin{theorem}[Spectral sandwich]
+\label{thm:sandwich}
+Let $C(\theta)$ be a real trigonometric polynomial with integer frequencies. Then
+\begin{equation}
+\operatorname{Var}_\theta[C]=\sum_{d\neq0}|c_d|^2,\qquad
+\operatorname{Var}_\theta[\partial_\theta C]=\sum_{d\neq0}d^2|c_d|^2,
+\end{equation}
+and consequently
+\begin{equation}
+d_{\min}^2\operatorname{Var}_\theta[C]\le\operatorname{Var}_\theta[\partial_\theta C]\le d_{\max}^2\operatorname{Var}_\theta[C],
+\label{eq:sandwich}
+\end{equation}
+where $d_{\min}$ and $d_{\max}$ are the smallest and largest nonzero frequencies present.
+\end{theorem}
+
+\begin{proof}
+Write $C(\theta)=\sum_dc_de^{id\theta}$. The constant $c_0$ is $\mathbb{E}_\theta[C]$, so $\operatorname{Var}_\theta[C]=\sum_{d\neq0}|c_d|^2$. Differentiating termwise, $\partial_\theta C=\sum_did\,c_de^{id\theta}$, whose Fourier coefficients are $id\,c_d$; by Parseval $\operatorname{Var}_\theta[\partial_\theta C]=\sum_{d\neq0}d^2|c_d|^2$. On the support $d_{\min}^2\le d^2\le d_{\max}^2$, which gives~\eqref{eq:sandwich}.
+\end{proof}
+
+\begin{corollary}[BP $\iff$ flatness]
+\label{cor:flat}
+For a phase family the average gradient vanishes if and only if the energy is constant in that parameter.
+\end{corollary}
+
+\begin{proof}
+Both are equivalent to $\sum_{d\neq0}|c_d|^2=0$.
+\end{proof}
+
+\begin{theorem}[Transfer form of the last phase]
+\label{thm:transfer}
+Let $|\phi\rangle$ be the state entering the last layer and write $O=e^{i\beta_pB}Ce^{-i\beta_pB}$. The mixer conjugation of a single cost term is
+\begin{equation}
+\begin{split}
+e^{i\beta B}Z_iZ_je^{-i\beta B}
+={}&Z_iZ_j\cos^22\beta\\
+&+(Z_iY_j+Y_iZ_j)\sin2\beta\cos2\beta\\
+&+Y_iY_j\sin^22\beta .
+\end{split}
+\label{eq:conj}
+\end{equation}
+For each frequency $d\neq0$, let $c_d(\beta)$ be the Fourier coefficient of $C(\gamma_p)$ and let $\beta_d,\gamma_d$ be the transfer coherences of $|\phi\rangle$ in the $ZY/YZ$ and $YY$ channels at energy difference $d$. Then $c_d(\beta)=\beta_d\sin2\beta\cos2\beta+\gamma_d\sin^22\beta$ and
+\begin{equation}
+\mathbb{E}_{\beta_p}\operatorname{Var}_{\gamma_p}[C]
+=\sum_{d\neq0}\left(\frac{|\beta_d|^2}{8}+\frac{3|\gamma_d|^2}{8}\right).
+\label{eq:transfer}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By~\eqref{eq:conj}, $O=\sum_{\langle i,j\rangle}[Z_iZ_j\cos^22\beta+(Z_iY_j+Y_iZ_j)\sin2\beta\cos2\beta+Y_iY_j\sin^22\beta]$. The $ZZ$ part is diagonal, so it contributes only to $d=0$; hence $c_d(\beta)=\beta_d\sin2\beta\cos2\beta+\gamma_d\sin^22\beta$ for $d\neq0$, with $\beta_d,\gamma_d$ the transfer coherences of $|\phi\rangle$. Averaging over $\beta$ uniformly, $\mathbb{E}[\sin^22\beta\cos^22\beta]=1/8$, $\mathbb{E}[\sin^42\beta]=3/8$, and the cross term $\mathbb{E}[\sin^32\beta\cos2\beta]=0$. Since $|c_d|^2=|\beta_d|^2\sin^2\cos^2+|\gamma_d|^2\sin^4+2\operatorname{Re}(\beta_d\overline{\gamma_d})\sin^3\cos$, the average is $\frac18|\beta_d|^2+\frac38|\gamma_d|^2$; summing over $d\neq0$ gives~\eqref{eq:transfer}.
+\end{proof}
+
+The gradient variance is recovered from~\eqref{eq:sandwich} and~\eqref{eq:transfer}: for QAOA the frequencies are even, so $d_{\min}\ge2$ and $\operatorname{Var}[\partial_{\gamma_p}C]\ge4\operatorname{Var}_{\gamma_p}[C]$. Thus every lower bound on the phase variance below is a lower bound on the gradient variance up to the factor $4$ (and an upper bound up to $(4\Delta)^2$, Theorem~\ref{thm:support}).
+
+\section{The abelian model: label multiplicity}
+\label{sec:abelian}
+
+This section isolates the mechanism behind the QAOA bounds. In the abelian model the phase generator is a single Pauli string, the state is a product state, and the energy is an explicit product of cosines; the variance is then governed by the \emph{multiplicity of the labels}: how many configurations share each energy difference. The QAOA last layer is the non-abelian version of the same mechanism: Theorem~\ref{thm:transfer} is~\eqref{eq:labelvar} with the transfer coherences in place of the label multiplicities.
+
+Take $A=\sum_ia_iZ_i$, $|\psi_0\rangle=|+\rangle^{\otimes N}$ and $H=X_S$, the all-$X$ string on $S$. Then
+\begin{equation}
+C(\theta)=\prod_{i\in S}\cos(2a_i\theta)
+=4^{-|S|}\sum_{\varepsilon\in\{\pm1\}^S}e^{2i\theta\sum_i\varepsilon_ia_i}.
+\label{eq:abelspec}
+\end{equation}
+
+\begin{theorem}[Label multiplicity]
+\label{thm:label}
+Let $m_d=\#\{\varepsilon:2\sum_{i\in S}\varepsilon_ia_i=d\}$ and $c_0=m_0/2^{|S|}$. Then
+\begin{equation}
+\operatorname{Var}_\theta[C]=4^{-|S|}\sum_dm_d^2-c_0^2 .
+\label{eq:labelvar}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By~\eqref{eq:abelspec}, $C(\theta)=\sum_dc_de^{id\theta}$ with $c_d=m_d2^{-|S|}$. Parseval gives $\operatorname{Var}_\theta[C]=\sum_{d\neq0}|c_d|^2=\sum_dm_d^24^{-|S|}-c_0^2$.
+\end{proof}
+
+\begin{corollary}[Dichotomy]
+\label{cor:label}
+If the labels $a_i$ are rationally independent (generic), $m_d\in\{0,1\}$ and $c_0=0$, so $\operatorname{Var}=2^{-|S|}$. If all $a_i=1$ (degenerate), $m_d=\binom{|S|}{(|S|+d/2)/2}$ and
+\begin{equation}
+\operatorname{Var}=4^{-|S|}\binom{2|S|}{|S|}-c_0^2\ \sim\ \frac{1}{\sqrt{\pi|S|}} .
+\label{eq:degenerate}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Rationally independent labels give distinct values of $2\sum_i\varepsilon_ia_i$ for distinct $\varepsilon$, hence $m_d\in\{0,1\}$ and $c_0=0$;~\eqref{eq:labelvar} gives $2^{-|S|}$. For $a_i=1$ the binomial identity gives $m_d=\binom{|S|}{(|S|+d/2)/2}$ and the central-binomial asymptotics gives~\eqref{eq:degenerate}.
+\end{proof}
+
+\begin{table*}[t]
+\centering
+\caption{Phase variance in the abelian model (grid values agree with~\eqref{eq:labelvar} to $10^{-15}$).}
+\label{tab:labels}
+\small
+\begin{tabular}{lll}
+\toprule
+labels & local string $|S|=2$ & global string $|S|=N$ \\
+\midrule
+generic & $0.25$ (independent of $N$) & $2^{-N}$: $6.3\times10^{-2}$--$2.4\times10^{-4}$ \\
+degenerate & $0.125$ & $0.133$, $0.122$, $0.110$ ($N=4,8,12$) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The support size fixes only the frequency range; the multiplicity distribution fixes the power. Degeneracy, not support, separates exponential from algebraic decay.
+
+\section{General product states and Pauli strings}
+\label{sec:general}
+
+\begin{theorem}
+\label{thm:general}
+Let $|\psi_0\rangle=\bigotimes_i|v_i\rangle$, $P=\bigotimes_{i\in S}P_i$ with $P_i\in\{X,Y,Z\}$, and let $u_i=\langle X_i\rangle$, $w_i=\langle Y_i\rangle$, $z_i=\langle Z_i\rangle$. Put
+\begin{equation}
+E_i=\begin{cases}(u_i^2+w_i^2)/2,&P_i\in\{X,Y\},\\ z_i^2,&P_i=Z,\end{cases}
+\end{equation}
+\begin{equation}
+\overline{z}_i=\begin{cases}0,&P_i\in\{X,Y\},\\ z_i,&P_i=Z.\end{cases}
+\end{equation}
+Then, for rationally independent $a_i$,
+\begin{equation}
+\operatorname{Var}_\theta[C]=\prod_{i\in S}E_i-\prod_{i\in S}\overline{z}_i^2 .
+\label{eq:general}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The expectation of the string factorizes over sites: $\langle P\rangle_\theta=\prod_{i\in S}f_i(\theta)$ with $f_i(\theta)=\langle\cos(2a_i\theta)X_i+\sin(2a_i\theta)Y_i\rangle$ for $P_i\in\{X,Y\}$ and $f_i=z_i$ for $P_i=Z$. Each $f_i$ has frequencies $\pm2a_i$ (or is constant). Because the $a_i$ are rationally independent, every frequency of the product is a distinct integer combination; hence $\mathbb{E}_\theta\prod_if_i=\prod_i\mathbb{E}_\theta f_i$ and $\mathbb{E}_\theta(\prod_if_i)^2=\prod_i\mathbb{E}_\theta f_i^2$. For $P_i\in\{X,Y\}$, $\mathbb{E}_\theta f_i=0$ and $\mathbb{E}_\theta f_i^2=(u_i^2+w_i^2)/2$; for $P_i=Z$, $f_i=z_i$ and both moments equal $z_i^2$. Subtracting the square of the mean from the second moment gives~\eqref{eq:general}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:general}
+If the string contains at least one $X$ or $Y$, then $\operatorname{Var}=\prod_iE_i\ge(\min_iE_i)^{|S|}$; a pure $Z$ string has zero variance; a local term of support $s$ has variance at least $(\min E_i)^s$, while a global term has $\prod_{i=1}^{N}E_i$.
+\end{corollary}
+
+\section{Non-abelian QAOA}
+\label{sec:nonabelian}
+
+\begin{theorem}[Per-parameter sandwich]
+\label{thm:perparam}
+For any circuit $U=e^{-i\theta G}W$ with integer-spectrum $G$ and arbitrary $W$, the sandwich~\eqref{eq:sandwich} holds with $d_{\min},d_{\max}$ the smallest and largest nonzero frequencies of $C(\theta)$; no commutativity of $G$ and $W$ is required.
+\end{theorem}
+
+\begin{proof}
+This is Theorem~\ref{thm:sandwich} applied to $C(\theta)=\langle\psi_0|W^\dagger e^{i\theta G}He^{-i\theta G}W|\psi_0\rangle$.
+\end{proof}
+
+\begin{theorem}[Last-layer support]
+\label{thm:support}
+For $C=\sum_{\langle i,j\rangle}Z_iZ_j$ and $B=\sum_iX_i$, the mixer conjugation~\eqref{eq:conj} contains only single- and double-flip terms. A single flip changes $C$ by at most $2\Delta$; a double flip on a shared edge cancels that edge and changes $C$ by at most $4\Delta$. Hence the last phase $\gamma_p$ has spectral support $|d|\le4\Delta$ at every $p$, and
+\begin{equation}
+4\operatorname{Var}_{\gamma_p}[C]\le\operatorname{Var}_{\gamma_p}[\partial_{\gamma_p}C]\le16\Delta^2\operatorname{Var}_{\gamma_p}[C].
+\label{eq:support}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+In~\eqref{eq:conj}, $Z_iZ_j$ is diagonal; $Z_iY_j$ and $Y_iZ_j$ flip one end of the edge, while $Y_iY_j$ flips both ends. A single flip at $v$ changes the cost only through the $\Delta$ incident edges, each by at most $2$, so $|\Delta C|\le2\Delta$. For a double flip on the edge $\langle i,j\rangle$ the shared edge cancels and only the remaining incident edges contribute, giving $|\Delta C|\le4\Delta$. The last phase therefore has support $|d|\le4\Delta$. The lower bound in~\eqref{eq:support} uses $d_{\min}\ge2$ (all cost eigenvalues have the same parity); the upper bound uses $d_{\max}\le4\Delta$.
+\end{proof}
+
+\begin{theorem}[Cycle exactness]
+\label{thm:cycle}
+For the cycle ($\Delta=2$) the neighbour sign sum lies in $\{-2,0,2\}$ and both single and double flips change $C$ by an element of $\{0,\pm4\}$. Hence the support is exactly $\{0,\pm4\}$ and, for every $p,N$ and every angle,
+\begin{equation}
+\operatorname{Var}_{\gamma_p}[\partial_{\gamma_p}C]=16\operatorname{Var}_{\gamma_p}[C].
+\label{eq:cycle}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+On the cycle a vertex has two neighbours, so $s_{i-1}+s_{i+1}\in\{-2,0,2\}$ and a single flip changes $C$ by $-2s_i(s_{i-1}+s_{i+1})\in\{0,\pm4\}$. A double flip on an edge cancels the shared edge and changes $C$ by the sum of the two remaining terms, each in $\{0,\pm2\}$, again in $\{0,\pm4\}$. The support is therefore $\{0,\pm4\}$;~\eqref{eq:sandwich} with $d_{\min}=d_{\max}=4$ gives~\eqref{eq:cycle}.
+\end{proof}
+
+\begin{table*}[t]
+\centering
+\caption{Last-phase structure (numerically exact, $p\le3$).}
+\label{tab:structure}
+\small
+\begin{tabular}{lllll}
+\toprule
+graph & $p$ & support & $\operatorname{Var}_\gamma[C]$ & ratio \\
+\midrule
+cycle ($\Delta=2$) & 1--3, $N=3..6$ & $\{\pm4\}$ & $0.007$--$3.83$ & $16.00$ (all) \\
+ladder ($\Delta=3$) & 1--3, $N=6..12$ & $\{\pm2,\pm4,\pm6,\pm8\}$ & $0.107$--$5.84$ & $14.8$--$32.2$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Barren-plateau-free bounds on regular graphs}
+\label{sec:bounds}
+
+Throughout this section $G$ is $D$-regular, $C=\sum_{\langle i,j\rangle}Z_iZ_j$, and
+\begin{equation}
+F(\beta_1,\dots,\beta_{p-1};\gamma_1,\dots,\gamma_{p-1}):=\mathbb{E}_{\beta_p}\operatorname{Var}_{\gamma_p}[C]
+\label{eq:F}
+\end{equation}
+is the last-phase averaged variance. By Theorem~\ref{thm:transfer}, $F\ge0$ and
+\begin{equation}
+F=\sum_{d\neq0}\left(\frac{|\beta_d|^2}{8}+\frac{3|\gamma_d|^2}{8}\right).
+\label{eq:F2}
+\end{equation}
+For the cycle, $F=(|\beta_4|^2+|\beta_{-4}|^2+3|\gamma_4|^2+3|\gamma_{-4}|^2)/8$.
+
+\subsection{The phase-state point}
+\label{sec:phstate}
+
+\begin{lemma}[Phase-state counting]
+\label{lem:count}
+At $\beta_1=\pi/2$ the state is the phase state: $M_1=(-i)^NX^{\otimes N}$ and, since $C$ is invariant under the global flip, $M_1P_1|+\rangle=(-i)^NP_1|+\rangle$. Consider a single flip of a vertex $v$. The condition $\Delta C=2D$ forces every neighbour of $v$ to be anti-aligned with $v$; on each of the $D$ incident edges the cost value is then $C_e=-1$, and the two transfer terms ($ZY$ and $YZ$) each contribute $i\,e^{-2iD\gamma_1}2^{-D}$. Summing over the $ND/2$ edges gives
+\begin{equation}
+|\beta_{\pm2D}|=ND\,2^{-D}.
+\label{eq:folded}
+\end{equation}
+Hence
+\begin{equation}
+F(\pi/2)\ \ge\ \frac{|\beta_{2D}|^2+|\beta_{-2D}|^2}{8}
+=N^2D^2\,2^{-2D-2},
+\label{eq:Ffolded}
+\end{equation}
+and, since every transfer coefficient at a fixed frequency carries the same phase $e^{-id\gamma_1}$ at the phase-state point, $F(\pi/2)$ is independent of $\gamma_1$.
+\end{lemma}
+
+\begin{proof}
+For a fixed vertex $v$ the condition $s_vs_u=-1$ for all $D$ neighbours fixes the $D$ neighbour spins; the remaining $N-1-D$ spins are free, so there are $2^{N-1-D}$ configurations for each choice of $s_v$ (and $2$ choices of $s_v$). Each pair $(s,s\oplus e_v)$ with $\Delta C=2D$ contributes $2^{-N}e^{-2iD\gamma_1}i$ times the matrix element $i$ of the flip, and each edge carries two such terms (one per end); the sum over the $ND/2$ edges and both terms is $ND\,i\,e^{-2iD\gamma_1}2^{-D}$.
+\end{proof}
+
+Figure~\ref{fig:mech} shows $F(\beta_1)$ for the cycle at $p=2$: the phase-state point $\beta_1=\pi/2$ attains exactly $F(\pi/2)=N^2/16$, and the average over $\beta_1$ is a constant fraction of it.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig1.png}
+\caption{The folding mechanism for the cycle ($N=10$, $p=2$): $F(\beta_1)$ at $\gamma_1=0.3$ (solid), its average over $\beta_1$ (dashed), and the phase-state value $F(\pi/2)=N^2/16$ (dash-dotted). The bound of Theorem~\ref{thm:p2} uses the value at $\beta_1=\pi/2$ and the average; no knowledge of the peak structure is required.}
+\label{fig:mech}
+\end{figure}
+
+\subsection{The main bounds}
+\label{sec:mainbounds}
+
+The decisive observation is that all relevant trigonometric polynomials are \emph{$\pi$-periodic in each mixer angle}: $\beta_k\mapsto\beta_k+\pi$ sends $M_k\mapsto-M_k$, hence the state to minus itself, so $F$ is unchanged. The $\beta_1$-dependence comes from the single-site mixer conjugation: each amplitude carries at most two factors of $\cos2\beta_1$ or $\sin2\beta_1$, so after squaring the polynomial has degree at most $4$ in $\phi=2\beta_1$, and Fej\'er's inequality loses only a factor $5$ per folded mixer.
+
+\begin{theorem}[$p=2$]
+\label{thm:p2}
+For every $D$-regular graph,
+\begin{equation}
+\mathbb{E}_{\beta_1,\gamma_1,\beta_2}\operatorname{Var}_{\gamma_2}[C]
+\ \ge\ \frac{N^2D^2\,2^{-2D-2}}{5}.
+\label{eq:p2}
+\end{equation}
+In particular, for the cycle ($D=2$), $\ge N^2/80$.
+\end{theorem}
+
+\begin{proof}
+$F$ is a nonnegative trigonometric polynomial in $(\beta_1,\gamma_1)$; each amplitude carries at most two factors of $\cos2\beta_1$ or $\sin2\beta_1$, so after squaring the degree of $F$ in $\phi=2\beta_1$ is at most $4$. Let $h(\beta_1)=\mathbb{E}_{\gamma_1}F$. Then $h\ge0$, $h$ is $\pi$-periodic and of degree at most $4$ in $\phi=2\beta_1$, and $h(\pi/2)=F(\pi/2)\ge N^2D^2 2^{-2D-2}$ by Lemma~\ref{lem:count}. Fej\'er's inequality~\eqref{eq:fejer} applied to $h$ as a function of $\phi$ gives $\mathbb{E}_{\beta_1}h\ge h(\pi/2)/5$, which is~\eqref{eq:p2}.
+\end{proof}
+
+\begin{theorem}[$p=3$]
+\label{thm:p3}
+For every $D$-regular graph,
+\begin{equation}
+\mathbb{E}\operatorname{Var}_{\gamma_3}[C]\ \ge\ \frac{N^2D^2\,2^{-2D-2}}{25},
+\label{eq:p3}
+\end{equation}
+and the right-hand side tends to $D^2 2^{-2D-2}/4>0$ as $N\to\infty$.
+\end{theorem}
+
+\begin{proof}
+At $\beta_1=\pi/2$ the first layer folds to a phase (Lemma~\ref{lem:count}), so the state entering the last phase is a one-layer state with mixer $\beta_2$ and phase $\gamma_1+\gamma_2$; hence $F(\pi/2;\gamma_1,\beta_2,\gamma_2)=f(\beta_2,\gamma_1+\gamma_2)$ with $f$ the one-layer functional. Since $\gamma_1+\gamma_2$ is uniform, $\mathbb{E}_{\gamma_1,\beta_2,\gamma_2}F(\pi/2)=\mathbb{E}_{\beta_2,\gamma}f(\beta_2,\gamma)$, which is at least $N^2D^2 2^{-2D-2}/5$ by the proof of Theorem~\ref{thm:p2}. Let $h(\beta_1)=\mathbb{E}_{\gamma_1,\beta_2,\gamma_2}F$. Then $h\ge0$, $h$ is $\pi$-periodic and of degree at most $4$ in $\phi=2\beta_1$, and $\mathbb{E}_{\beta_1}h\ge h(\pi/2)/5$, which is~\eqref{eq:p3}.
+\end{proof}
+
+\begin{corollary}[General fixed $p$]
+\label{cor:genp}
+Iterating the folding argument,
+\begin{equation}
+\begin{split}
+\mathbb{E}\operatorname{Var}_{\gamma_p}[C]\ &\ge\ \frac{N^2D^2\,2^{-2D-2}}{5^{p-1}}\\
+&=\ 2^{-(p-1)}N^{3-p}D^2\,2^{-2D-2}\,(1+o(1)).
+\end{split}
+\label{eq:genp}
+\end{equation}
+For fixed $p$ this is $5^{-(p-1)}N^2D^2 2^{-2D-2}$, quadratic in $N$; in particular not exponential.
+\end{corollary}
+
+\begin{proposition}[No state-independent pointwise bound]
+\label{prop:nogo}
+For any state and any $p$, at $\beta_p\in\{0,\pi/2\}$ the last-phase variance vanishes identically. Hence a state-independent lower bound can only be formulated for a parameter average (or with state-dependent coherences), and~\eqref{eq:p2}--\eqref{eq:genp} are the correct universal form.
+\end{proposition}
+
+\begin{proof}
+At $\beta_p=0$ the last mixer is the identity, so the last phase is a global phase and the energy is constant in $\gamma_p$; at $\beta_p=\pi/2$ the mixer is $(-i)^NX^{\otimes N}$, which commutes with $C$, so the conjugation $M_p^\dagger CM_p=C$ and again the energy is constant in $\gamma_p$.
+\end{proof}
+
+\begin{remark}[The folded value is not special]
+\label{rem:folded}
+The bounds are averages; whether the average is attained on a positive-measure set is discussed in Sec.~\ref{sec:pz}.
+\end{remark}
+
+\subsection{Exact folded value and the lossless lower bound}
+\label{sec:calib}
+
+For the cycle the folded value is exactly $F(\pi/2)=N^2/16$; the parameter average is numerically $0.80$--$0.84$ of it (Table~\ref{tab:calib} and Fig.~\ref{fig:bound}). The Fej\'er bounds of Sec.~\ref{sec:mainbounds} lose a constant factor $5$ per layer; the locality argument below gives an independent route to the same $N^2$ scaling: the transfer coefficient is a sum of operators with constant-size support, so its average square has a Lipschitz constant of order $N^2$ and the folded value is retained on an $N$-independent interval of $\beta_1$.
+
+\begin{lemma}[Lipschitz bound]
+\label{lem:lipschitz}
+Let $g(\beta_1)=\mathbb{E}_{\gamma_1}|\beta_{2D}(\beta_1,\gamma_1)|^2$. Then
+\begin{equation}
+|g(\beta_1)-g(\pi/2)|\ \le\ 4N^2D^2(D+1)\,|\beta_1-\pi/2| .
+\label{eq:lipschitz}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\beta_{2D}=\sum_{\text{terms}}\langle\psi|M_1^\dagger A_{\text{term}}M_1|\psi\rangle$, where each $A_{\text{term}}$ is a masked single-flip operator supported on $\{j\}\cup N(j)$ and $\|A_{\text{term}}\|\le1$; there are $ND$ terms, so $|\beta_{2D}|\le ND$. Differentiating, $\partial_{\beta_1}\beta_{2D}=i\langle\psi|M_1^\dagger[B,A]M_1|\psi\rangle$ with $A=\sum A_{\text{term}}$. Since $B=\sum_uX_u$, the commutator $[B,A_{\text{term}}]$ is supported on $\{j\}\cup N(j)$, and $\|[B,A_{\text{term}}]\|\le2(D+1)$. Hence $\|[B,A]\|\le2ND(D+1)$ and $|\partial_{\beta_1}\beta_{2D}|\le2ND(D+1)$. Therefore $|g'|\le2|\beta_{2D}|\,|\partial_{\beta_1}\beta_{2D}|\le2\cdot ND\cdot2ND(D+1)=4N^2D^2(D+1)$.
+\end{proof}
+
+\begin{theorem}[Lossless bound, $p=2$]
+\label{thm:lossless}
+For every $D$-regular graph,
+\begin{equation}
+\mathbb{E}_{\beta_1,\gamma_1,\beta_2}\operatorname{Var}_{\gamma_2}[C]
+\ \ge\ \frac{N^2D^2\,2^{-4D}}{64\pi(D+1)}\ =\ \Omega_D(N^2).
+\label{eq:lossless}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:count}, $g(\pi/2)=|\beta_{2D}(\pi/2)|^2=N^2D^2 2^{-2D}$. By~\eqref{eq:lipschitz}, $g(\beta_1)\ge g(\pi/2)/2$ for $|\beta_1-\pi/2|\le\delta$ with $\delta=g(\pi/2)/[2\cdot4N^2D^2(D+1)]=2^{-2D}/[8(D+1)]$, which is independent of $N$. Since $F\ge g/8$ and $\beta_1$ is uniform on $[0,2\pi)$,
+\begin{equation}
+\mathbb{E}F\ \ge\ \frac18\cdot\frac{2\delta}{2\pi}\cdot\frac{g(\pi/2)}{2}
+=\frac{\delta\,g(\pi/2)}{8\pi}
+=\frac{N^2D^2\,2^{-4D}}{64\pi(D+1)} .
+\end{equation}
+\end{proof}
+
+\begin{corollary}[Fixed depth and cycle threshold]
+\label{cor:losslessp}
+The same argument applied at each folded layer gives, for every fixed $p$,
+\begin{equation}
+\mathbb{E}\operatorname{Var}_{\gamma_p}[C]\ \ge\ c_{p,D}\,N^2 ,
+\label{eq:losslessp}
+\end{equation}
+where $c_{p,D}>0$ depends only on $p$ and $D$. On the cycle the light-cone support of the conjugated transfer operator at layer $k$ is at most $2(p-k)+3$, so the retention factor is $\Omega(1/(2(p-k)+3))$ and the product over the $p-1$ folded layers is $\Omega((c/p)^{p-1})$, so $\mathbb E\operatorname{Var}_{\gamma_p}[C]\ge N^2(c/p)^{p-1}$. Three regimes follow: (i) fixed $p$: $\Omega_{p,D}(N^2)$; (ii) $p=o(\log N/\log\log N)$: $N^{2-o(1)}$; (iii) $p=O(\log N/\log\log N)$: $N^{2-O(1)}$ (the exponent depends on the constant in the depth scaling, so $N^{2-o(1)}$ is not implied).
+\end{corollary}
+
+\begin{proof}[Sketch]
+At layer $k$ the operator $A$ is conjugated by the later $p-k$ layers, which expands its support to at most the light-cone size $s_k$; the commutator bound becomes $\|[B,A]\|\le2NDs_k$ and the retained interval is $\delta_k=2^{-2D}/[8s_k]$, still independent of $N$. Multiplying the retention factors over the folded layers gives the stated product.
+\end{proof}
+
+The same locality argument applies to the first mixer $\beta_1$ at $p=2$. In the folded configuration $\beta_2=\pi/2$ the operator entering the energy is $O=C$ (for any graph), so the variance over $\beta_1$ is the one-layer phase-state value $\ge G(\gamma_1)^2/8$, with $G(\gamma_1)=\sum_d\beta_d(0)e^{-id\gamma_1}$ the single-flip coherence sum. Parseval gives $\mathbb E_{\gamma_1}[G^2]=\sum_d|\beta_d(0)|^2\ge|\beta_{2D}(0)|^2=N^2D^2 2^{-2D}$ by the counting of Lemma~\ref{lem:count}.
+
+\begin{lemma}[Mixed variance]
+\label{lem:mixed}
+Let $f(\beta_1)=\partial_{\beta_2}C$. Then $\operatorname{Var}_{\beta_1}[f]\le20N^2D^2$.
+\end{lemma}
+
+\begin{proof}
+$f(\beta_1)=\langle\varphi|M_1^\dagger AM_1|\varphi\rangle$ with $A=iP_2^\dagger M_2^\dagger[B,C]M_2P_2$, and $[B,C]=\sum_u\sum_{v\sim u}(-2iY_uZ_v)$ is a sum of $ND$ two-site terms of norm $2$. Each term has only five $B$-frequencies ($0,\pm2,\pm4$), hence variance at most $5\cdot2^2=20$; $\operatorname{Var}(\sum g)\le(\sum\sqrt{\operatorname{Var}g})^2$ gives the bound.
+\end{proof}
+
+\begin{theorem}[Front-layer mixer, $p=2$]
+\label{thm:front}
+For every $D$-regular graph,
+\begin{equation}
+\mathbb E_{\beta_1,\beta_2,\gamma_1,\gamma_2}\operatorname{Var}_{\beta_1}[C]
+\ \ge\ \frac{N^2D^2\,2^{-4D}}{256\pi\sqrt{20}}
+\ =\ \Omega_D(N^2).
+\label{eq:front}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+At the folded configuration the base value is $\operatorname{Var}_{\beta_1}=(G^2+G_{\mathrm YY}^2)/8\ge G^2/8$, where $G(\gamma_1)=\langle\varphi|(\mathrm{ZY}+\mathrm{YZ})|\varphi\rangle$ is the expectation of a Hermitian operator and hence real. By Parseval, $\mathbb E_{\gamma_1}[G^2]=\sum_d|\beta_d(0)|^2\ge N^2D^2 2^{-2D}$, so the $\gamma_1$-average of the base value is at least $N^2D^2 2^{-2D}/8$. Since the energy lies in $[-|E|,|E|]$ with $|E|=ND/2$, $\operatorname{Var}\le N^2D^2/4$; by Lemma~\ref{lem:mixed}, $|d\operatorname{Var}/d\beta_2|\le2\sqrt{\operatorname{Var}}\sqrt{20}ND\le\sqrt{20}N^2D^2$, so on a window of width $\delta=\operatorname{Var}/(2L)\ge\operatorname{Var}/(2\sqrt{20}N^2D^2)$ the variance is at least half its folded value. Integrating over $\beta_2$ gives $\operatorname{Var}^2/(4\pi\sqrt{20}N^2D^2)$; averaging over $\gamma_1$ with Cauchy--Schwarz $\mathbb E[G^4]\ge(\mathbb E[G^2])^2$ gives~\eqref{eq:front}.
+\end{proof}
+
+\begin{corollary}
+The gradient variance with respect to $\beta_1$ is at least four times~\eqref{eq:front}, since the $B$-spectrum is even.
+\end{corollary}
+
+\subsection{Front-layer phase: anchor value}
+\label{sec:frontgamma}
+
+The folded configuration that made $\beta_1$ tractable kills $\gamma_1$: for $\beta_2=\pi/2$ the operator entering the energy is again $C$, and the energy is independent of $\gamma_1$. At the anchor $\gamma_2=0$ all phases from $P_2$ disappear and the transfer coefficient can be computed exactly.
+
+\begin{lemma}[Uniform single-flip entry]
+\label{lem:uniform}
+Let $p=2$, $\gamma_2=0$, and let the graph be $D$-regular. With $c_i=\cos2\beta_i$, $s_i=\sin2\beta_i$ and
+\begin{equation}
+K(\beta_1,\beta_2)=c_1s_1\cos4\beta_2+c_2s_2\cos4\beta_1,
+\end{equation}
+the single-flip matrix element of $O=M_1^\dagger M_2^\dagger CM_2M_1$ equals
+\begin{equation}
+O_{s\oplus j,s}=-\,iDK(\beta_1,\beta_2)
+\end{equation}
+for every pair $(s,s\oplus j)$ with $\Delta_j=2D$, independently of the configuration.
+\end{lemma}
+
+\begin{proof}
+$M_2^\dagger CM_2=\sum_{e}(Z_ic_2+Y_is_2)(Z_jc_2+Y_js_2)$; conjugation by $M_1^\dagger$ maps $Z\mapsto Zc_1+Ys_1$, $Y\mapsto Yc_1-Zs_1$ sitewise. Expanding, the flip of $j$ receives one $Y_j$ factor per incident edge with a common coefficient $K$. The spin factor is $(Z_u)_s(Y_j)_{s\oplus j,s}=s_u(-is_j)$; at $\Delta_j=2D$ all $D$ neighbours satisfy $s_u=-s_j$, so $s_u(-is_j)=i$ and the $D$ edges give $-iDK$.
+\end{proof}
+
+\begin{theorem}[Front-layer phase, anchor value]
+\label{thm:frontgamma}
+For every $D$-regular graph, at $\gamma_2=0$ and any $\beta_1,\beta_2$ with $K(\beta_1,\beta_2)\neq0$,
+\begin{equation}
+\operatorname{Var}_{\gamma_1}[C]\ \ge\ 2N^2D^2K^2\,2^{-2D}\ =\ \Omega_D(N^2).
+\label{eq:frontgamma}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The $\gamma_1$-Fourier coefficient $q_{2D}$ is a sum over the $\Delta=2D$ single flips: $2^{N-D}$ pairs per site, each contributing $2^{-N}(-iDK)$, over $N$ sites, hence $q_{2D}=-iNDK2^{-D}$. Since $C$ is real, $q_{-2D}=\overline{q_{2D}}$, so $\operatorname{Var}_{\gamma_1}=\sum_{d\neq0}|q_d|^2\ge2|q_{2D}|^2=2N^2D^2K^22^{-2D}$.
+\end{proof}
+
+For $\beta_1=1.2$, $\beta_2=0.9$ one has $K=-0.427$, so $\operatorname{Var}_{\gamma_1}\ge0.365\,N^2D^22^{-2D}$: the $N^2$ scaling of the front-layer phase is pinned at a point, without any averaging.
+
+\begin{lemma}[Mixed variances in the front-layer phase]
+\label{lem:mixedg}
+At $\gamma_2=0$, for every $\beta_1,\beta_2$,
+\begin{equation}
+\begin{split}
+&\operatorname{Var}_{\gamma_1}[\partial_{\beta_1}C]\le180N^2D^2,\qquad
+\operatorname{Var}_{\gamma_1}[\partial_{\beta_2}C]\le20N^2D^2,\\
+&\operatorname{Var}_{\gamma_1}[\partial_{\gamma_2}C]\le1152N^2D^4.
+\end{split}
+\label{eq:mixedg}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+$\partial_{\beta_1}O=iM_1^\dagger[B,M_2^\dagger CM_2]M_1$; each nonzero term of $[B,M_2^\dagger CM_2]$ comes from a commutator of some $X_u$ with a two-site term (support $\le2$), there are at most $3ND$ such terms, each of norm $\le2$ and with at most five $\gamma_1$-frequencies; $\operatorname{Var}(\sum g)\le(\sum\sqrt{\operatorname{Var}g})^2$ gives $180N^2D^2$. $\partial_{\beta_2}O=iM_1^\dagger M_2^\dagger[B,C]M_2M_1$ with $[B,C]$ a sum of $ND$ two-site terms, giving $20N^2D^2$; $\partial_{\gamma_2}O=M_1^\dagger P_2^\dagger(i[C,M_2^\dagger CM_2])P_2M_1$, whose commutator terms have support $\le3$, at most eight $\gamma_1$-frequencies, norm $\le4$ and number $\le3ND^2$, giving $1152N^2D^4$.
+\end{proof}
+
+\begin{theorem}[Front-layer phase: positive-measure set]
+\label{thm:frontmeasure}
+Let $K=K(1.2,0.9)=-0.427$. For every $D$-regular graph,
+\begin{equation}
+\mathbb E_{\beta_1,\beta_2,\gamma_2}\operatorname{Var}_{\gamma_1}[C]\ \ge\ \frac{\delta^3}{\pi^3}\,N^2D^2K^2\,2^{-2D}\ =\ \Omega_D(N^2),
+\label{eq:frontmeasure}
+\end{equation}
+with $\delta=\sqrt2\,|K|\,2^{-D}/(4\sqrt{1152}\,D)$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:frontgamma} the anchor $(\beta_1,\beta_2,\gamma_2)=(1.2,0.9,0)$ has $\operatorname{Var}_{\gamma_1}\ge2N^2D^2K^22^{-2D}$. By Lemma~\ref{lem:mixedg} and $|d\operatorname{Var}/d\theta|\le2\sqrt{\operatorname{Var}}\sqrt{\operatorname{Var}_{\gamma_1}[\partial_\theta C]}$, each of the three directions gives an $N$-independent radius $\delta_i$; with $\delta=\min_i\delta_i$ the variance is at least half its anchor value on the three-dimensional window of measure $(2\delta/2\pi)^3$, which gives~\eqref{eq:frontmeasure}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig2.png}
+\caption{Cycle, $p=2$: exact parameter average $\mathbb{E}F$ (points), the Fej\'er bound $N^2/80$ of Theorem~\ref{thm:p2}, and the folded value $F(\pi/2)=N^2/16$. The bound captures the polynomial nature of the average; the exact average lies a constant factor above the folded value (Theorem~\ref{thm:lossless}).}
+\label{fig:bound}
+\end{figure}
+
+\subsection{Paley--Zygmund: the average is attained on a positive-measure set}
+\label{sec:pz}
+
+Since $F\ge0$, the Paley--Zygmund inequality gives, for $0<\theta<1$,
+\begin{equation}
+\mathbb{P}\big(F\ge\theta\,\mathbb{E}F\big)\ \ge\ (1-\theta)^2\,\frac{(\mathbb{E}F)^2}{\mathbb{E}[F^2]}.
+\label{eq:pz}
+\end{equation}
+Numerically $\mathbb{E}[F^2]/(\mathbb{E}F)^2=1.13$--$1.63$ for cycles and 3-regular graphs at $p=2,3$, so at least $15\%$--$22\%$ of angle points have $F\ge\mathbb{E}F/2$ (Table~\ref{tab:calib}). Figure~\ref{fig:dist} shows the distribution for the cycle.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig3.png}
+\caption{Distribution of $F$ over uniformly random angles (cycle, $N=10$, $p=2$); the dashed line is the mean $\mathbb{E}F$, the dotted line is $\mathbb{E}F/2$.}
+\label{fig:dist}
+\end{figure}
+
+\section{Numerical evidence}
+\label{sec:numerics}
+
+All numbers below are for the cost $C=\sum_{\langle i,j\rangle}Z_iZ_j$. The MaxCut value of a cut is related to the Ising energy by
+\begin{equation}
+C_{\mathrm{MaxCut}}=\frac12\sum_{\langle i,j\rangle}\bigl(1-Z_iZ_j\bigr),
+\qquad
+\text{ratio}=\frac{C_{\mathrm{MaxCut}}}{\mathrm{MaxCut}_{\mathrm{opt}}},
+\label{eq:maxcut}
+\end{equation}
+with $\mathrm{MaxCut}_{\mathrm{opt}}$ obtained by brute force for $N\le18$.
+
+\subsection{Full-parameter scans}
+\label{sec:full}
+
+Table~\ref{tab:full} lists the worst-parameter variance $\min_k\operatorname{Var}[\partial_kC]$ over the $2p$ parameters (random angles; adjoint gradients agree with finite differences to $1.5\times10^{-10}$). Up to $p=6$ and $N=12$ the worst-parameter variance is $O(1)$--$O(10^2)$: no exponential decay. It grows with $N$ and decreases slowly with $p$ ($p=6$ retains $1/3$--$1/5$ of $p=1$; the threshold $p^*(N)$ exceeds 6 in this range).
+
+\begin{table*}[t]
+\centering
+\caption{Worst-parameter variance $\min_k\operatorname{Var}[\partial_kC]$ over the $2p$ parameters (random angles; adjoint gradients vs.\ finite differences at $1.5\times10^{-10}$).}
+\label{tab:full}
+\begin{tabular}{lrrrrrrr}
+\toprule
+graph & $N$ & $p=1$ & $p=2$ & $p=3$ & $p=4$ & $p=5$ & $p=6$ \\
+\midrule
+cycle & 6 & 34.6 & 23.1 & 28.8 & 21.9 & 27.6 & 25.3 \\
+ladder & 10 & 53.8 & 36.8 & 19.3 & 13.4 & 16.6 & 11.2 \\
+3-regular & 8 & 70.6--89.6 & 47.2--49.5 & 47.6--50.1 & 36.2--43 & 26.6--28.7 & 20.8--25.9 \\
+3-regular & 10 & 106--118 & 67.4--108 & 61.6--69.5 & 36.9--42 & 43.6--48.4 & 29.3--32.2 \\
+3-regular & 12 & 149--170 & 119--127 & 89.3--89.4 & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Front-layer parameters}
+\label{sec:front}
+
+Table~\ref{tab:front} shows the front-layer variances at $p=2$ (3-regular). The front-layer parameters do not decay either; analytically they are controlled by the spectral power of the deep conjugated operator $O=\mathrm{rest}^\dagger C\,\mathrm{rest}$; the lossless bound of Theorem~\ref{thm:lossless} is the last-layer analogue.
+
+\begin{table}[t]
+\centering
+\caption{Front-layer variances at $p=2$ (3-regular).}
+\label{tab:front}
+\begin{tabular}{lrrrrr}
+\toprule
+quantity & $N=6$ & 8 & 10 & 12 & 14 \\
+\midrule
+$\operatorname{Var}[\partial_{\gamma_1}C]$ & 76.1 & 59.1 & 168 & 265 & 194 \\
+$\operatorname{Var}[\partial_{\beta_1}C]$ & 42.7 & 58.7 & 100 & 116 & 181 \\
+$\min_k\operatorname{Var}$ & 34.8 & 58.7 & 84.9 & 112 & 169 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Optimization landscapes}
+\label{sec:landscape}
+
+Table~\ref{tab:basins} shows the basin statistics (3-regular, 60 random starts, BFGS; success = within $10^{-3}$ of the best energy found). Large variance does not imply easy optimization: the success fraction drops from $\sim0.93$ to $\sim0.15$ as $p$ grows, while the number of local minima grows from 2 to 6--11.
+
+\begin{table}[t]
+\centering
+\caption{Basin statistics (3-regular, 60 random starts, BFGS; success = within $10^{-3}$ of the best energy found).}
+\label{tab:basins}
+\begin{tabular}{lrrr}
+\toprule
+$N$ & $p=1$ & $p=2$ & $p=3$ \\
+\midrule
+6 & 0.92 (2 minima) & 0.28 (5) & 0.18 (11) \\
+8 & 0.95 (2) & 0.35 (4) & 0.13 (6) \\
+10 & 0.93 (2) & 0.28 (3) & 0.18 (7) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Approximation ratios}
+\label{sec:ratio}
+
+Table~\ref{tab:ratio} lists the approximation ratios (brute-force optimal cut; ``---'' = not measured, outside the multistart budget for the stated $p$). For reference, the best known SDP bound on cubic MaxCut is $0.9326$~\cite{hlz2004}, the Goemans--Williamson bound is $0.87856$~\cite{gw1995}, the QAOA $p=1$ cubic-graph value is $0.6924$~\cite{farhi2014}, and no polynomial-time algorithm achieves $0.997$ unless P$=$NP~\cite{berman1999}. The cycle's exact $p/(p+1)$ is independent of $N$. On 3-regular graphs the $p=3$ ratio scatters in $0.89$--$0.93$ over $N=12$--$16$ ($0.892$, $0.892$, $0.929$ at $N=12,14,16$; 20--30 restarts), i.e. instance-dependent finite-size values bracketing the SDP bound $0.9326$; they are not a systematic trend. The infinite-size boundary is not determined by these data, and the candidate window $p\in[3,6]$ is finite-size only.
+
+\begin{table*}[t]
+\centering
+\caption{Approximation ratios (brute-force optimal cut; ``---'' = not measured).}
+\label{tab:ratio}
+\begin{tabular}{lrrr}
+\toprule
+instance & $p=1$ & $p=2$ & $p=3$ \\
+\midrule
+cycle, $N=8$--$16$ & $1/2$ & $2/3$ & $3/4$ \\
+3-regular, $N=6$ & $0.849$ & $0.943$ & $0.977$ \\
+3-regular, $N=8$ & $0.801$ & $0.878$ & $0.936$ \\
+3-regular, $N=10$ & $0.799$ & $0.883$ & $0.932$ \\
+3-regular, $N=12$ & $0.769$ & $0.835$ & $0.892$ \\
+3-regular, $N=14$ & --- & $0.842$ & $0.892$ \\
+3-regular, $N=16$ & --- & $0.887$ & $0.929$ \\
+3-regular, $N=18$ & --- & $0.839$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Infinite-size limit.}
+On the infinite $3$-regular tree (the local limit of random $3$-regular graphs) the QAOA cut fraction can be computed exactly by message passing on the radius-$p$ light cone ($p=1$: 6 vertices, $p=2$: 14, $p=3$: 30; $p=1,2$ are cross-checked against exact brute-force clusters). Optimizing the angles gives cut fractions $0.6925$, $0.7559$, $0.7924$ for $p=1,2,3$ and $0.817$, $0.836$ for $p=4,5$ (multi-start BFGS; the spread between starts is $0.01$--$0.02$). The $p=1$ value reproduces the literature value $0.6924$. These are cut fractions relative to $|E|$. The asymptotic optimal cut fraction satisfies $0.912\le\alpha_3\le0.92386$ (the lower bound from constructible cuts on large-girth $3$-regular graphs, the upper bound from the 1RSB/2RSB bounds), so the ratios $q_p/\alpha_3$ lie in $[0.750,0.759]$, $[0.818,0.829]$, $[0.858,0.869]$, $[0.884,0.896]$, $[0.905,0.917]$ for $p=1,\dots,5$; at $p=5$ the ratio is about $0.91$, still below the SDP guarantee $0.9326$ (which holds for every $3$-regular graph, a different scope).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig4.png}
+\caption{Left: 3-regular MaxCut ratios of Table~\ref{tab:ratio} against the GW ($0.87856$) and cubic SDP ($0.9326$) baselines. Right: basin success fractions of Table~\ref{tab:basins}.}
+\label{fig:ratio}
+\end{figure}
+
+\subsection{Folded calibration and Paley--Zygmund}
+\label{sec:calibration}
+
+Table~\ref{tab:calib}: cycle, $p=2$; the ratio is stable around $0.80$--$0.84$ for $N=6$--$12$. For the pooled cycle and 3-regular samples at $p=2,3$ ($N\le10$) the second-moment ratio is $\mathbb{E}[F^2]/(\mathbb{E}F)^2=1.13$--$1.63$, hence~\eqref{eq:pz} gives $\mathbb{P}(F\ge\mathbb{E}F/2)\ge0.15$--$0.22$.
+
+\begin{table}[t]
+\centering
+\caption{Cycle, $p=2$: exact folded value and parameter average.}
+\label{tab:calib}
+\begin{tabular}{lrrrr}
+\toprule
+quantity & $N=6$ & $N=8$ & $N=10$ & $N=12$ \\
+\midrule
+$F(\pi/2)$ (exact) & 2.250 & 4.000 & 6.250 & 9.000 \\
+$\mathbb{E}F$ & 1.871 & 3.355 & 5.273 & 7.236 \\
+ratio $\mathbb{E}F/F(\pi/2)$ & 0.832 & 0.839 & 0.844 & 0.804 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion and open questions}
+\label{sec:discussion}
+
+\subsection{Relation to random-circuit, light-cone and DLA bounds}
+\label{sec:relation}
+
+The bounds proved here are complementary to the 2-design and light-cone results~\cite{mcclean2018,cerezo2021} and to the DLA framework~\cite{larocca2022,ragone2023}. The former describe generic random circuits and predict exponential decay once the circuit is deep enough to form a 2-design (or to explore the algebra); the present results describe a specific shallow algorithm and give explicit polynomial or constant lower bounds at fixed depth. Neither framework implies the other: exponential decay at depth $p\sim N$ is consistent with the present fixed-$p$ bounds, and the present bounds say nothing against it. Concentration results for QAOA~\cite{brandao2018} and landscape studies~\cite{streif2020,zhou2020} describe where optima and typical objective values lie; the present bounds concern the local sensitivity and are compatible with them.
+
+\subsection{Open questions}
+\label{sec:open}
+
+\begin{enumerate}
+\item \emph{Front-layer parameters.} All rigorous bounds concern the last phase $\gamma_p$ (and, through folding, one further mixer). Analytic lower bounds for $\gamma_k,\beta_k$ with $k<p$ require the spectral power of a deep conjugated operator; the numerical data (Table~\ref{tab:front}) show no decay, but the analytic statement is open.
+\item \emph{Front-layer parameters and the depth threshold.} The lossless bound of Theorem~\ref{thm:lossless} concerns the last phase $\gamma_p$; Theorem~\ref{thm:front} covers the first mixer at $p=2$. A lossless treatment of the remaining front-layer parameters ($\gamma_1$ and $k\ge2$) would close the gap to the full $p=O(\log N)$ statement.
+\item \emph{Analytic second moment.} The Paley--Zygmund bound~\eqref{eq:pz} uses the numerical ratio $\mathbb{E}[F^2]/(\mathbb{E}F)^2=O(1)$. Proving this ratio is $O(1)$ (a 4-copy computation) would make ``typical parameters are BP-free'' a theorem.
+\item \emph{Large-$N$ landscapes and ratios.} The basin statistics (Table~\ref{tab:basins}) and ratios (Table~\ref{tab:ratio}) are exact only up to $N=18$; $N\to\infty$ behavior, multi-start costs, and the finite-size window $p\in[3,6]$ require tensor-network or cavity methods.
+\item \emph{Formalization scope.} The Lean~4 development (Appendix~\ref{app:lean}) covers the trigonometric and spectral-sandwich algebra; the graph-counting steps of Theorems~\ref{thm:p2}--\ref{thm:p3} are not yet formalized.
+\end{enumerate}
+
+\begin{acknowledgments}
+We thank colleagues for discussions. This work was supported by [funding].
+\end{acknowledgments}
+
+\appendix
+
+\section{Lean~4 formalization}
+\label{app:lean}
+
+The trigonometric and spectral-sandwich algebra is formalized in Lean~4 with Mathlib (six theorems): the product formula for cosines, orthogonality of cosines, the average of $\cos^2$ over the period, the derivative-variance identity, the coefficient form of the spectral sandwich, and its integral form. The development compiles with no \texttt{sorry}; the only axioms used are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The graph-counting statements of Theorems~\ref{thm:p2}--\ref{thm:p3} are not part of the formalization.
+
+\section{Code and data availability}
+\label{app:code}
+
+The numerical scans (adjoint gradients verified against finite differences at $1.5\times10^{-10}$, full-parameter variances, front-layer variances, multistart landscapes, ratios, PZ statistics) and the Lean~4 development are provided as Supplementary Material / Code Availability. All numbers in Tables~\ref{tab:full}--\ref{tab:calib} and Figures~\ref{fig:mech}--\ref{fig:ratio} are reproducible from the provided scripts.
+
+\begin{thebibliography}{99}
+
+\bibitem{mcclean2018} J.~R. McClean, S. Boixo, V.~N. Smelyanskiy, R. Babbush, H. Neven, ``Barren plateaus in quantum neural network training landscapes,'' Nat. Commun. \textbf{9}, 4812 (2018).
+
+\bibitem{cerezo2021} M. Cerezo, A. Sone, T. Volkoff, L. Cincio, P.~J. Coles, ``Cost function dependent barren plateaus in shallow parametrized quantum circuits,'' Nat. Commun. \textbf{12}, 1791 (2021).
+
+\bibitem{farhi2014} E. Farhi, J. Goldstone, S. Gutmann, ``A quantum approximate optimization algorithm,'' arXiv:1411.4028 (2014).
+
+\bibitem{gw1995} M.~X. Goemans, D.~P. Williamson, ``Improved approximation algorithms for maximum cut and satisfiability problems using semidefinite programming,'' J. ACM \textbf{42}, 1115 (1995).
+
+\bibitem{hlz2004} S. Halperin, D. Livnat, U. Zwick, ``MAX CUT in cubic graphs,'' J. Algorithms \textbf{53}, 169 (2004).
+
+\bibitem{fejer1916} L. Fej\'er, ``\"Uber trigonometrische Polynome,'' J. Reine Angew. Math. \textbf{146}, 53 (1916).
+
+\bibitem{berman1999} P. Berman, M. Karpinski, ``On some tighter inapproximability results,'' in \emph{Automata, Languages and Programming (ICALP)}, Lecture Notes in Computer Science (Springer, 1999).
+
+\bibitem{lean4} L. de Moura, S. Ullrich, ``The Lean~4 theorem prover and programming language,'' in \emph{Automated Deduction (CADE)}, Lecture Notes in Computer Science (Springer, 2021).
+
+\bibitem{mathlib} The mathlib community, ``Mathlib4,'' \url{https://github.com/leanprover-community/mathlib4}.
+
+\bibitem{larocca2022} M. Larocca, P. Czarnik, K. Sharma, G. Muraleedharan, P.~J. Coles, M. Cerezo, ``Diagnosing barren plateaus with tools from quantum optimal control,'' Quantum \textbf{6}, 824 (2022).
+
+\bibitem{ragone2023} A. Ragone, B.~N. Bakalov, F. Sauvage, A.~F. Kemper, C. Ortiz Marrero, M. Larocca, M. Cerezo, ``A Lie algebraic theory of barren plateaus for deep parameterized quantum circuits,'' arXiv:2309.09342 (2023); Nat. Commun. \textbf{15}, 7172 (2024).
+
+\bibitem{streif2020} M. Streif, M. Leib, ``Training the quantum approximate optimization algorithm without access to a quantum processing unit,'' Quantum Sci. Technol. \textbf{5}, 034008 (2020).
+
+\bibitem{brandao2018} F.~G.~S.~L. Brand\~ao, M. Broughton, E. Farhi, S. Gutmann, H. Neven, ``For fixed control parameters the quantum approximate optimization algorithm's objective function value concentrates for typical instances,'' arXiv:1812.04170 (2018).
+
+\bibitem{zhou2020} L. Zhou, S.-T. Wang, S. Choi, H. Pichler, M.~D. Lukin, ``Quantum approximate optimization algorithm: performance, mechanism, and implementation on near-term devices,'' Phys. Rev. X \textbf{10}, 021067 (2020).
+
+\bibitem{cerezo2023} M. Cerezo, A. Arrasmith, R. Babbush, S.~C. Benjamin, S. Endo, K. Fujii, J.~R. McClean, K. Mitarai, X. Yuan, L. Cincio, P.~J. Coles, ``Variational quantum algorithms,'' Nat. Rev. Phys. \textbf{3}, 625 (2021).
+
+\end{thebibliography}
+
+\end{document}

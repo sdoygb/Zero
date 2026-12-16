@@ -679,6 +679,123 @@
 </table>
 <p><strong>机制</strong>：NO 旋转把弱关联的少数通道集中起来，所以参考行列式权重 <span class="math inline">\(\lvert c_{\rm HF}\rvert^2\)</span> 越接近 1，压缩越大。N<span class="math inline">\(_2\)</span> 解离是强多参考（<span class="math inline">\(\lvert c_{\rm HF}\rvert=0.005\)</span>），旋转后参考权重归零，从单一参考出发的选择反而退化（<span class="math inline">\(151\to3\,401\)</span>）。<strong>NO 压缩是弱关联的加速器，不是普遍手段。</strong></p>
 <hr />
+<h2 id="工程实例n₂-解离曲线">§3.8 工程实例：N₂ 解离曲线</h2>
+<p>N₂ 的解离曲线（STO-3G，<span class="math inline">\(R=1.1\)</span>–<span class="math inline">\(3.0\)</span> Å）是工业固氮与燃烧 NOx 的经典强关联测试；<span class="math inline">\(S_z=0\)</span> 块 <span class="math inline">\(14\,400\)</span> 维，全 FCI 是精确参考（0.1–0.3 s）。</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(R\)</span>（Å）</th>
+<th style="text-align: right;"><span class="math inline">\(E_{\rm FCI}\)</span>（Ha）</th>
+<th style="text-align: right;"><span class="math inline">\(E_{\rm PT2}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\rm err_{\rm PT2}\)</span>（mHa）</th>
+<th style="text-align: right;"><span class="math inline">\(|V|\)</span></th>
+<th style="text-align: right;">墙钟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1.1</td>
+<td style="text-align: right;">−107.65412245</td>
+<td style="text-align: right;">−107.65414060</td>
+<td style="text-align: right;">−0.018</td>
+<td style="text-align: right;">241</td>
+<td style="text-align: right;">0.01 s</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.4</td>
+<td style="text-align: right;">−107.62317418</td>
+<td style="text-align: right;">−107.62317346</td>
+<td style="text-align: right;">0.0007</td>
+<td style="text-align: right;">361</td>
+<td style="text-align: right;">0.02 s</td>
+</tr>
+<tr>
+<td style="text-align: right;">2.0</td>
+<td style="text-align: right;">−107.45515560</td>
+<td style="text-align: right;">−107.45515560</td>
+<td style="text-align: right;">0（精确）</td>
+<td style="text-align: right;">7 232</td>
+<td style="text-align: right;">45.1 s</td>
+</tr>
+<tr>
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;">−107.43836170</td>
+<td style="text-align: right;">−107.43798042</td>
+<td style="text-align: right;">0.38</td>
+<td style="text-align: right;">361</td>
+<td style="text-align: right;">0.03 s</td>
+</tr>
+</tbody>
+</table>
+<p>曲线形状：<span class="math inline">\(E(R)\)</span> 在 <span class="math inline">\(R=1.1\)</span> 最低、<span class="math inline">\(R=3.0\)</span> 平台，<span class="math inline">\(D_e=215.8\)</span> mHa（STO-3G 基组限制）。</p>
+<p><strong>强关联点 <span class="math inline">\(R=2.0\)</span> 的行为</strong>：选择迭代在 <span class="math inline">\(E\)</span> 停滞后（连续两轮 <span class="math inline">\(|\Delta E|&lt;10^{-9}\)</span>）若 <span class="math inline">\(\max|\sigma|&lt;10^{-8}\)</span>（选点信号消失），把闭包的余集全部加入（闭包补全）；否则走两步闭包（C 侧 <code>eng_add_sources2</code>）。补全后 <span class="math inline">\(E=-107.45515560\)</span> Ha（与全 FCI 差 <span class="math inline">\(0\)</span>），<span class="math inline">\(|V|=7\,232\)</span> 是完整的 <span class="math inline">\(d\le2\)</span> 闭包。</p>
+<p><strong>判定</strong>：强关联区的选点信号会消失（残差 <span class="math inline">\(\sigma\to0\)</span> 而能量未到精确），此时<strong>闭包补全是必要条件</strong>，且要<strong>分块</strong>（每轮按 <span class="math inline">\(|{\rm diag}-E|\)</span> 升序加固定块，<span class="math inline">\(V_{\max}\)</span> 保护）：<span class="math inline">\(R=2.0\)</span> 分块补全后 <span class="math inline">\(|V|=7\,232\)</span>、<span class="math inline">\(\rm err=-2.5\times10^{-11}\)</span>、36.8 s。<span class="math inline">\(n_{\rm add}\)</span> 不改变「补全后的解」，但<strong>在判停口径下改变停在哪</strong>：<span class="math inline">\(\rm tol=1.6\)</span> mHa 时 <span class="math inline">\(n_{\rm add}=30/60\)</span> 在 0.121/0.053 mHa 停（10/7 轮），<span class="math inline">\(n_{\rm add}=120\)</span> 越过 tol 到精确（54 轮）。弱关联点（<span class="math inline">\(R=1.1,1.4,3.0\)</span>）在 <span class="math inline">\(|V|\le361\)</span>、<span class="math inline">\(0.03\)</span> s 内到化学精度。</p>
+<p><strong>大体系</strong>：H₂O/6-31G（<span class="math inline">\(1.66\times10^6\)</span> 维）按精度分档——化学精度（<span class="math inline">\(\rm tol=1.6\)</span> mHa）：<span class="math inline">\(|V|=1\,981\)</span>、<span class="math inline">\(T=136\,709\)</span>、<span class="math inline">\(\rm err=3.1\times10^{-5}\)</span>、1.1 s；高精度（<span class="math inline">\(\rm tol\le10^{-4}\)</span>）：分块补全 <span class="math inline">\(|V|=7\,201\)</span>、<span class="math inline">\(T=249\,356\)</span>、<span class="math inline">\(\rm err=5.5\times10^{-6}\)</span>、26.9 s。<strong>闭包大小随判停阈值变</strong>（<span class="math inline">\(T\)</span> 随 <span class="math inline">\(|V|\)</span> 增长），不是靠阈值截断压——化学精度档只需 <span class="math inline">\(T\approx1.4\times10^5\)</span>。</p>
+<p><strong>实现层</strong>：稀疏 <span class="math inline">\(H\)</span>（COO/CSR + ARPACK）把 N<span class="math inline">\(_2\)</span> R=2.0 从 37.3 s 压到 2.8 s（13.3×），C<span class="math inline">\(_2\)</span>/cc-pVDZ 冻核（<span class="math inline">\(2.2\times10^8\)</span> 维、60 轮）从 130.4 s 到 69.4 s（1.9×），<span class="math inline">\(E\)</span> 不变；内存从 <span class="math inline">\(O(\mathcal V^2)\)</span> 降到非零元。容差自适应（<span class="math inline">\(\rm eig\_tol=\max(10^{-8},10^{-3}{\rm tol})\)</span>）把化学精度档压到 0.39 s（相对稠密＋<span class="math inline">\(10^{-10}\)</span> 共 96×）。OpenMP 的 <span class="math inline">\(\sigma\)</span> 并行无收益（<span class="math inline">\(\sigma\)</span> 不是瓶颈），并行对象应是 ARPACK 的 matvec 与 <span class="math inline">\(H\)</span> 装配。显式点群过滤与连通闭包等价：H<span class="math inline">\(_2\)</span>O/6-31G 上 A<span class="math inline">\(_1\)</span> 过滤只降 <span class="math inline">\(\mathcal T\)</span> 的 0.25%、<span class="math inline">\(|\mathcal V|\)</span> 不变，对称性筛分由从 HF 出发的连通闭包自动实现（HF 与随机 Sz=0 行列式的闭包交集为零）。</p>
+<hr />
+<h2 id="闭包规模初始闭包与-108-维分档">§3.9 闭包规模：初始闭包与 <span class="math inline">\(10^8\)</span> 维分档</h2>
+<p><strong>初始闭包的规模.</strong> <span class="math inline">\(\mathcal V=\{{\rm HF}\}\)</span> 时 <span class="math inline">\(d\le2\)</span> 闭包的基数 <span class="math inline">\(\mathcal T_0\)</span> 随 <span class="math inline">\(K\)</span> 增长。五体系实测：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">体系</th>
+<th style="text-align: right;"><span class="math inline">\(K\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(n_e\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\mathcal T_0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(c=\mathcal T_0/K^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">CH<span class="math inline">\(_4\)</span></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">411</td>
+<td style="text-align: right;">5.07</td>
+</tr>
+<tr>
+<td style="text-align: left;">H<span class="math inline">\(_2\)</span>O/6-31G</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">679</td>
+<td style="text-align: right;">4.02</td>
+</tr>
+<tr>
+<td style="text-align: left;">C<span class="math inline">\(_2\)</span>H<span class="math inline">\(_4\)</span></td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">897</td>
+<td style="text-align: right;">4.58</td>
+</tr>
+<tr>
+<td style="text-align: left;">C<span class="math inline">\(_2\)</span>/cc-pVDZ 冻核</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2 797</td>
+<td style="text-align: right;">4.14</td>
+</tr>
+<tr>
+<td style="text-align: left;">C<span class="math inline">\(_2\)</span>/cc-pVDZ</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">8 199</td>
+<td style="text-align: right;">10.46</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(c\)</span> 不是普适常数：占据少的体系（<span class="math inline">\(n_{\rm occ}/K\)</span> 小）<span class="math inline">\(c\)</span> 大——双激发组合 <span class="math inline">\(\binom{n_{\rm occ}}2\binom{n_{\rm vir}}2\)</span> 在 <span class="math inline">\(n_{\rm vir}\gg n_{\rm occ}\)</span> 时 <span class="math inline">\(\propto n_{\rm occ}^2K^2\)</span>。占据比例相近的体系（H<span class="math inline">\(_2\)</span>O、C<span class="math inline">\(_2\)</span>H<span class="math inline">\(_4\)</span>、C<span class="math inline">\(_2\)</span> 冻核）<span class="math inline">\(c\approx4\)</span>–<span class="math inline">\(4.6\)</span>。</p>
+<p><strong>论证.</strong> <span class="math inline">\(\mathcal T_0\)</span> 由 HF 的 <span class="math inline">\(d\le2\)</span> 连接构成：单激发 <span class="math inline">\(2n_{\rm occ}n_{\rm vir}\)</span>（两个自旋方向）与双激发 <span class="math inline">\(2\binom{n_{\rm occ}}2\binom{n_{\rm vir}}2\)</span>，加 HF 自身。对 <span class="math inline">\((n_{\rm occ},n_{\rm vir})=(8,6)\)</span> 得 <span class="math inline">\(96+840+1=937\)</span>（实测 897）；<span class="math inline">\((5,8)\)</span> 得 <span class="math inline">\(80+560+1=641\)</span>（实测 679）——与实测同量级。CH<span class="math inline">\(_4\)</span> 的 <span class="math inline">\((5,4)\)</span> 得 161 而实测 411，差来自 <span class="math inline">\(\hat S_z=0\)</span> 块内空间对称性允许的额外自旋组合；<span class="math inline">\(K\)</span> 越小时这类项占比越大，所以 <span class="math inline">\(c\)</span> 在 <span class="math inline">\(K=9\)</span> 抬到 5.07。</p>
+<p><strong><span class="math inline">\(10^8\)</span> 维分档</strong>（C<span class="math inline">\(_2\)</span>/cc-pVDZ 冻核，<span class="math inline">\(2.2\times10^8\)</span> 维）：<span class="math inline">\(\mathcal V=10\,801\)</span>、<span class="math inline">\(\mathcal T=5\,204\,213\)</span>、<span class="math inline">\(E_{\rm var}=-75.7146\)</span>、<span class="math inline">\(E_{\rm PT2}=-75.7277\)</span>、114.5 s；<span class="math inline">\(\mathcal T\)</span> 数组 41.6 MB，<span class="math inline">\(n&gt;400\)</span> 走 ARPACK（<code>EIGH_MAX=400</code>），不是 dense eigh。</p>
+<p><strong>边界</strong>：<span class="math inline">\(\mathcal T_0\)</span> 只给第一轮展开的规模；9M 维（C<span class="math inline">\(_2\)</span>H<span class="math inline">\(_4\)</span>，Zc054）的 <span class="math inline">\(\mathcal T\)</span> 是 <span class="math inline">\(\mathcal V\)</span> 的全闭包，不是 <span class="math inline">\(\mathcal T_0\)</span>——<span class="math inline">\(\mathcal T_0\approx4K^2\)</span> 不能直接外推全闭包。</p>
+<hr />
 <h2 id="判定">§4 判定</h2>
 <blockquote>
 <p><strong>判定 1（测量）.</strong> 化学精度下，闭合选择给出的变分空间比 WCI 的记录小 <span class="math inline">\(3.4\)</span>–<span class="math inline">\(28\)</span> 倍，矩阵元数比全 <span class="math inline">\(H\)</span> 少 <span class="math inline">\(6.7\)</span>–<span class="math inline">\(143\)</span> 倍（表 2、表 3）。</p>
@@ -939,7 +1056,10 @@
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="va">PYTHONPATH</span><span class="op">=</span>/tmp/pyscf-lib <span class="ex">python3</span> src/bench_pyscf_sci_631g.py  <span class="co"># §3.5 的 pyscf SCI 对照</span></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> src/qp_cipsi_h2o.sh                <span class="co"># §3.5 的 QP2 CIPSI（需本机构建的 /tmp/qp2-master）</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/fci_engine.py h2o_ccpvdz 400  <span class="co"># §3.6（1.8×10⁹ 维）</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># §3.7：NO 基的 npz 由 pyscf 的 MP2／CISD 1-RDM 本征基旋转得到（`make_rdm1(ao_repr=False)`）</span></span></code></pre></div>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="va">PYTHONPATH</span><span class="op">=</span>/tmp/pyscf-lib <span class="ex">python3</span> src/zc064_n2_curve.py   <span class="co"># §3.8（N₂ 四点，含全 FCI 参考）</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="va">PYTHONPATH</span><span class="op">=</span>/tmp/pyscf-lib <span class="ex">python3</span> src/zc064_pt2fix_check.py  <span class="co"># §3.8（闭包补全后的四点复跑）</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> src/zc064_large_closure_check.py   <span class="co"># §3.8（分块补全：N₂ R=2.0 + H₂O/6-31G 1.66×10⁶ 维）</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># §3.7：NO 基的 npz 由 pyscf 的 MP2／CISD 1-RDM 本征基旋转得到（`make_rdm1(ao_repr=False)`）</span></span></code></pre></div>
 <ul>
 <li>引擎：<code>src/fci_selected.py</code>（<code>SelectedCI</code>：<code>hf_mask</code>、<code>connections</code>、<code>run</code>；输出含每轮 <code>hist</code>）</li>
 <li>C 引擎：<code>src/fci_fast.c</code>（<code>Eng</code>）＋<code>src/fci_engine.py</code>（<code>run_e</code>）</li>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb288 · 原链慢谱权重与持续贫瘠高原判据</title>
+<meta name="description" content="原链慢谱权重与持续贫瘠高原判据">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb288 · 原链慢谱权重与持续贫瘠高原判据</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb281、Zb282、Zb283、Zb285、Zb286、Zb287</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb287_slow_spectrum_verify.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb287_verify.txt`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-16</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p><strong>判定</strong>：在 Zb282 的严格等权链族上得到两条关于慢谱的等价判据：（A）偏迹零读出可见谱在 <span class="math inline">\([1-\delta,1)\)</span> 内的绝对权重和满足 <span class="math inline">\(\sum_{1-\delta\le\lambda&lt;1}|a_\lambda|\le e^{4/3}(d/m)(L^{-1}+4\sqrt\delta)\)</span>（<span class="math inline">\(L\)</span> 为最短边返回周期，<span class="math inline">\(L\ge k+1\)</span>）；（B）构造非负标量 <span class="math inline">\(\mathcal A(s)\)</span>（保留谱正负抵消），证明存在显式 <span class="math inline">\(D,J=O(N)\)</span>、<span class="math inline">\(B_0=384(J+1)D^2\)</span> 使 <span class="math display">\[
+\mathcal A(s)\le\mathcal M(s)\le2B_0^2\mathcal A(s)+3(B_0+1)2^{-4N}+5m/d.
+\]</span> 故对任意深度序列，持续最大梯度方差指数小当且仅当 <span class="math inline">\(\mathcal A(s)\)</span> 指数小。把 <span class="math inline">\(\mathcal A\)</span> 进一步化为只含真正慢谱、允许符号抵消的标量 <span class="math inline">\(\mathcal B\)</span>，在 <span class="math inline">\(s/N\to\infty\)</span> 时 <span class="math inline">\(\mathcal M(s)=e^{-\Omega(N)}\iff|\mathcal B(s,\eta)|=e^{-\Omega(N)}\)</span>（<span class="math inline">\(\eta=O(N/s)\)</span>）。原链上的 <span class="math inline">\(\mathcal A(\mathrm{poly}\,N)\)</span> 是否指数小仍开放（背靠 Zb288 §6）。</p>
+<h2 id="两个结论和一个仍未跨过的量级">§1 两个结论和一个仍未跨过的量级</h2>
+<p>沿用 Zb282 的严格等权链族 <span class="math inline">\(\Gamma_k\)</span>，<span class="math inline">\(k=6r,N=32+12k,m=2N,d=2^{N-1}\)</span>。生成元为 <span class="math inline">\(C=\sum_{ij\in E} Z_iZ_j\)</span> 和 <span class="math inline">\(B=\sum_i X_i\)</span>，初态 <span class="math inline">\(|+\rangle^{\otimes N}\)</span>，每层先相位后混入，各角独立均匀于 <span class="math inline">\([0,2\pi)\)</span>。每边能量 <span class="math inline">\(u=\langle C\rangle/m\)</span>。记 <span class="math inline">\(H_p\)</span> 为深度 <span class="math inline">\(p\)</span> 的所有原始角偏导方差最大值，<span class="math inline">\(\mathcal M_k^{\rm tail}(s)=\sup_{p\ge s} H_p\)</span>，下文简写为 <span class="math inline">\(\mathcal M(s)\)</span>。</p>
+<p><strong>结论 A。</strong> 对 Zb287 第 5 节的偏迹零读出可见谱系数，在 <span class="math inline">\(0&lt;\delta&lt;1\)</span> 时， <span class="math display">\[
+ \boxed{\sum_{1-\delta\le\lambda&lt;1}|a_\lambda|
+ \le e^{4/3}\frac d m\left(L^{-1}+4\sqrt\delta\right),\qquad L\ge k+1.}
+\]</span> <span class="math inline">\(L\)</span> 是下文定义的最短边返回周期。故 <span class="math inline">\(\delta\le N^{-2}\)</span> 时比直接用 <span class="math inline">\(d/m\)</span> 渐近多省一个 <span class="math inline">\(N\)</span> 因子。<span class="math inline">\(d\)</span> 仍指数增长，这里没有得到 <span class="math inline">\(2^{-\alpha N}\)</span> 所需的绝对小量。</p>
+<p><strong>结论 B。</strong> 另构造非负标量 <span class="math inline">\(\mathcal A(s)\)</span>，用双拷贝通道、一次求导插入和几何加权计算。它保留谱系数的正负抵消。对原链，存在显式的 <span class="math inline">\(D,J=O(N)\)</span> 及 <span class="math inline">\(B_0=384(J+1)D^2\)</span>，使 <span class="math display">\[
+ \boxed{\mathcal A(s)\le\mathcal M(s)\le
+ 2B_0^2\mathcal A(s)+3(B_0+1)2^{-4N}+5m/d.}
+\]</span> 因而任意深度序列 <span class="math inline">\(s_N\)</span> 上，持续最大梯度方差指数小，当且仅当这个标量指数小。对固定阈值需保留多项式因子。计算它仅需多项式次大矩阵操作，但矩阵维数仍是指数级。该结论没有证明 <span class="math inline">\(\mathcal A(\mathrm{poly}(N))\)</span> 已指数小。</p>
+<h2 id="两端可观测性与边返回时间">§2 两端可观测性与边返回时间</h2>
+<p>写 <span class="math inline">\(A\)</span> 为二元邻接矩阵。Zb282 证明其半单、核维数 4、每个非零特征值代数重数为 2。令 <span class="math inline">\(W=e^{-i\pi B/4}e^{-i\pi C/4}\)</span>。其二元 Pauli 作用矩阵为 <span class="math display">\[
+ M=\begin{pmatrix}I+A&amp;I\\A&amp;I\end{pmatrix},\qquad M+M^{-1}=\operatorname{diag}(A,A).
+\]</span> 设 <span class="math inline">\(F_0=0,F_1=1,F_{t+1}=xF_t+F_{t-1}\)</span>。则 <span class="math inline">\(M^t\)</span> 的右上块为 <span class="math inline">\(F_t(A)\)</span>，左下块为 <span class="math inline">\(AF_t(A)\)</span>。对非零特征值 <span class="math inline">\(\xi\)</span>，取 <span class="math inline">\(y+y^{-1}=\xi\)</span>，有 <span class="math inline">\(F_t(\xi)=(y^t+y^{-t})/\xi\)</span>。<span class="math inline">\(y\)</span> 有奇数阶，因此 <span class="math inline">\(F_t(\xi)=0\)</span> 等价于 <span class="math inline">\(y^t=1\)</span>。</p>
+<p>对边 <span class="math inline">\(e=ij\)</span> 写 <span class="math inline">\(z_e=e_i+e_j\)</span>。令 <span class="math inline">\(h_e\)</span> 为 <span class="math inline">\(Az_e\)</span> 的最小消去多项式，<span class="math inline">\(L_e\)</span> 为所有 <span class="math inline">\(\xi\)</span> 满足 <span class="math inline">\(h_e(\xi)=0\)</span> 时所对应的 <span class="math inline">\(y\)</span> 的阶的最小公倍数，令 <span class="math inline">\(L=\min_e L_e\)</span>。全局非零部分的阶记为 <span class="math inline">\(T_*\)</span>。这些定义只涉及非零谱。<span class="math inline">\(Az_e\ne0\)</span>，因为边两端在对方对应的坐标上有 1 而自身无自环。</p>
+<p><strong>两端引理。</strong> 任一非零本征值的非零本征向量不能在整个头块上消失，也不能在整个末块上消失。前者是 Zb283 §3。后者的证明如下。若末块为零，接口方程迫使前缀右侧两个端口也为零。前缀本征向量于是同时适用于断开和补回端口边两种图。在 <span class="math inline">\(z=\xi^{-2}\)</span> 处，两图的二元匹配多项式均为零。补回端口边的匹配多项式与断开时之差是 <span class="math inline">\(z\)</span> 乘删去两个端口的匹配多项式。因此前缀的传递列两个分量均为零。</p>
+<p>按 Zb282 的二进制多项式记法，此列为 <span class="math display">\[
+ \begin{pmatrix}[79]&amp;[34]\\[33]&amp;[118]\end{pmatrix}^{k}
+ \binom{[361]}{[59]}.
+\]</span> 初始两项互素。<span class="math inline">\(k=0\)</span> 直接矛盾。若 <span class="math inline">\(k\ge1\)</span> 则传递矩阵行列式 <span class="math inline">\(v=[6928]\)</span> 必在该处为零，但全图匹配多项式模 <span class="math inline">\(v\)</span> 等于 <span class="math inline">\([57]^{k-1}[1853857]\)</span>，与 <span class="math inline">\(v\)</span> 互素，矛盾。由此两端引理成立。上述匹配恒等式依赖 Zb282 的块表与传递约定，未推广到任意链。</p>
+<p><strong>距离给出周期下界。</strong> 设 <span class="math inline">\(r_e=\deg h_e\)</span>。<span class="math inline">\(Az_e,\ldots,A^{r_e}z_e\)</span> 张成非零不变空间，包含某个非零谱本征向量。它们的支撑至多离原边 <span class="math inline">\(r_e\)</span> 个块接口，所以必须能到达两端。边至多跨一个接口，故 <span class="math inline">\(r_e\ge k/2\)</span>。半单性给出 <span class="math inline">\(r_e\)</span> 个不同非零根，每根对应一对不同的互逆 <span class="math inline">\(y\)</span>，不同根之间不重叠。它们全是 <span class="math inline">\(L_e\)</span> 次单位根且都不为 1，故 <span class="math inline">\(L_e\ge 2r_e+1\ge k+1\)</span>。</p>
+<h2 id="读出轨道正交初态轨道具有一致上界">§3 读出轨道正交，初态轨道具有一致上界</h2>
+<p>以 <span class="math inline">\(\rho(U)\)</span> 表示翻转偶扇区上的双拷贝共轭，记 <span class="math inline">\(U_0=\rho(W)\)</span>，<span class="math inline">\(O=C/m,w=O\otimes O,v=\sigma_0^{\otimes2}\)</span>。用 Hilbert–Schmidt 范数，<span class="math inline">\(\|w\|=d/m,\|v\|=1\)</span>。</p>
+<p><strong>读出。</strong> <span class="math inline">\(0&lt;t&lt;L\)</span> 时，没有边 <span class="math inline">\(z_e\)</span> 满足 <span class="math inline">\(F_t(A)z_e=0\)</span> 或全一向量。否则左乘 <span class="math inline">\(A\)</span> 得 <span class="math inline">\(F_t(A)Az_e=0\)</span>，强制 <span class="math inline">\(L_e\mid t\)</span>。翻转偶扇区中 <span class="math inline">\(X\)</span> 标签只允许相差全一，因此任意演化后的边 Pauli 都与原始所有纯 <span class="math inline">\(Z\)</span> 边正交。故 <span class="math inline">\(U_0^j w/\|w\|\)</span>，<span class="math inline">\(0\le j&lt;L\)</span>，是标准正交族。</p>
+<p><strong>初态。</strong> 有 <span class="math display">\[
+ |\langle v,U_0^t v\rangle|
+ =|\langle +^N|W^t|+^N\rangle|^4
+ \le 2^{-\operatorname{rank}_{\mathbb F_2}(AF_t(A))}.
+\]</span> 证明可在完整物理空间展开 <span class="math inline">\(\sigma_0=2^{-N}\sum_x X^x\)</span>。只有 <span class="math inline">\(AF_t(A)x=0\)</span> 的项可对纯 <span class="math inline">\(X\)</span> 有贡献，忽略符号给单份保真度上界 <span class="math inline">\(2^{-\operatorname{rank}}\)</span>，平方后仍满足显示的较弱界。</p>
+<p>下面证明一个与 <span class="math inline">\(N\)</span> 无关的常数界。把非零特征值按二元 Frobenius 轨道分组，轨道长度为 <span class="math inline">\(b\)</span>。<span class="math inline">\(y^{2^b}=y\)</span> 或 <span class="math inline">\(y^{-1}\)</span>，故其阶整除 <span class="math inline">\(2^b-1\)</span> 或 <span class="math inline">\(2^b+1\)</span>。同一 <span class="math inline">\(b\)</span> 和同一符号的轨道合为一类，类的总阶 <span class="math inline">\(q\)</span> 仍整除对应整数。若 <span class="math inline">\(q\nmid t\)</span>，至少一条长度 <span class="math inline">\(b\)</span> 的轨道未返回，因此至少贡献 <span class="math inline">\(2b\)</span> 的秩。对 <span class="math inline">\(0\le t&lt;T_*\)</span> 按未返回类集合 <span class="math inline">\(S\)</span> 分类。固定 <span class="math inline">\(S\)</span>，其余类的阶都整除 <span class="math inline">\(t\)</span>，故可能的 <span class="math inline">\(t\)</span> 数至多为 <span class="math inline">\(\prod_{i\in S}q_i\)</span>，无需各阶互素。于是 <span class="math display">\[
+ \sum_{t=0}^{T_*-1}2^{-\operatorname{rank}(AF_t(A))}
+ \le\prod_i(1+q_i4^{-b_i})
+ \le\exp\left(2\sum_{b\ge1}(2^{-b}+4^{-b})\right)=e^{8/3}.
+\]</span> 秩的上式控制序列按 <span class="math inline">\(T_*\)</span> 周期重复，负时间具有相同秩。<span class="math inline">\(L\le T_*\)</span>，所以长度 <span class="math inline">\(L\)</span> 的初态轨道 Gram 矩阵每行绝对值之和至多 <span class="math inline">\(e^{8/3}\)</span>，其算子范数亦然。读出与初态的两条结论均不要求对随机角做近似。</p>
+<h2 id="从轨道到可见慢谱的绝对权重">§4 从轨道到可见慢谱的绝对权重</h2>
+<p>设 <span class="math inline">\(P,Q\)</span> 是双拷贝相位与混入平均，<span class="math inline">\(E\)</span> 是 <span class="math inline">\(PQP\)</span> 在 Zb287 的对称偏迹零空间内，对 <span class="math inline">\([1-\delta,1)\)</span> 的谱投影。单位 <span class="math inline">\(Y\in\operatorname{im}E\)</span> 满足 <span class="math inline">\(PY=Y\)</span> 且 <span class="math inline">\(\|(I-Q)Y\|\le\sqrt\delta\)</span>，故 <span class="math inline">\(\|(U_0-I)Y\|\le2\sqrt\delta\)</span>。</p>
+<p>对单位 <span class="math inline">\(x\)</span>，若其前 <span class="math inline">\(L\)</span> 项轨道 Gram 范数至多 <span class="math inline">\(K\)</span>，令 <span class="math inline">\(c_j=\langle U_0^jx,Y\rangle\)</span>。由轨道分析算子界， <span class="math display">\[
+ \sum_{j=0}^{L-1}|c_j|^2\le K,\qquad
+ \sum_{j=0}^{L-2}|c_{j+1}-c_j|^2\le4K\delta .
+\]</span> 取最小平方项并将平方模差望远镜展开，用 Cauchy–Schwarz，得 <span class="math display">\[
+ |c_0|^2\le K/L+4K\sqrt\delta .
+\]</span> 对 <span class="math inline">\(Y\)</span> 取上确界即为 <span class="math inline">\(\|Ex\|^2\)</span> 的界。分别代入 <span class="math inline">\(v\)</span> 和 <span class="math inline">\(w/\|w\|\)</span>。</p>
+<p>因 <span class="math inline">\(Pw=w\)</span>，对偏迹零空间的 <span class="math inline">\(E_\lambda\)</span> 有 <span class="math inline">\(E_\lambda Qw=\lambda E_\lambda w\)</span>。该空间对两个投影均为约化子空间，故此处使用完整 <span class="math inline">\(w\)</span> 与先取 Zb287 中的 <span class="math inline">\(w_2\)</span> 等价。由正交分解， <span class="math display">\[
+ \sum_{1-\delta\le\lambda&lt;1}|a_\lambda|
+ =\sum_\lambda\lambda|\langle E_\lambda w,E_\lambda v\rangle|
+ \le \|Ew\|\|Ev\|
+ \le e^{4/3}\frac d m(L^{-1}+4\sqrt\delta).
+\]</span> 求和均限于同一慢窗口。另可与 <span class="math inline">\(d/m\)</span> 取小值。此界直接压低绝对权重，但因 <span class="math inline">\(d\)</span> 很大，不能单凭它推出多项式临界深度。</p>
+<h2 id="不丢失谱抵消的梯度标量">§5 不丢失谱抵消的梯度标量</h2>
+<p>下面转到完整双拷贝空间。设 <span class="math inline">\(T=QP\)</span>。以 <span class="math inline">\(a,b\)</span> 表示被求导层之前和之后的完整层数。对 <span class="math inline">\(G=B,C\)</span> 令 <span class="math display">\[
+ J_G=-\operatorname{ad}_{G\otimes I}\operatorname{ad}_{I\otimes G}P_G,
+ \qquad L_C=QJ_C,\quad L_B=J_BP,
+\]</span> 其中 <span class="math inline">\(P_C=P,P_B=Q,\operatorname{ad}_A=[A,\cdot]\)</span>。逐份求导再平均同一个角，给出 <span class="math display">\[
+ F_G(a,b)=\langle w,T^b L_G T^a v\rangle
+ =\operatorname{Var}(\partial_{G,a+1}u_{a+b+1})\ge0.
+\]</span> 偏导均值由周期性为零。这里必须保留反对称扇区，因为导数的张量平方没有纯态双矩的支撑限制。<span class="math inline">\(\|L_G\|\le4m^2\)</span>。沿任意一轴固定另一轴，次数 <span class="math inline">\(j\ge1\)</span> 时用 <span class="math inline">\(T^j=QP(PQP)^{j-1}\)</span>，得 <span class="math display">\[
+ F(j)=\sum_{\lambda\in[0,1]}c_\lambda\lambda^{j-1},\qquad
+ \sum|c_\lambda|\le4md .
+\]</span> 允许 <span class="math inline">\(0^0=1\)</span>。系数不要求同号。绝对和界来自正交投影与 Cauchy–Schwarz，另一轴的幂范数至多 1。</p>
+<p>为设置一个明确的截止规模，仅使用 Zb283 已有粗界 <span class="math inline">\(g_0=10^{-59}N^{-6}2^{-N}\)</span>。取 <span class="math display">\[
+ M=\left\lceil 1+(2N+5)\ln2/g_0\right\rceil,\quad
+ J=\lceil\log_2(4M+4)\rceil,\quad
+ \epsilon=2^{-4N},\quad D=\lceil\log_2(4md/\epsilon)\rceil.
+\]</span> 由 Zb285 §7，<span class="math inline">\(H_p\le4m/(d+1)+4md\exp(-g_0(p-1/2))\)</span>，故 <span class="math inline">\(p\ge M\)</span> 时 <span class="math inline">\(H_p\le5m/d\)</span>。<span class="math inline">\(M\)</span> 很大，但 <span class="math inline">\(J,D\)</span> 均为 <span class="math inline">\(O(N)\)</span>。</p>
+<p>令 <span class="math inline">\(r_j=1-2^{-j}\)</span>，定义概率权重 <span class="math display">\[
+ \pi_n=\frac1{J+1}\sum_{j=0}^J(1-r_j)r_j^n,\qquad n\ge0 .
+\]</span> 对 <span class="math inline">\(n\le2M\)</span> 选 <span class="math inline">\(j=\lceil\log_2(2(n+1))\rceil\)</span>，用 Bernoulli 不等式得 <span class="math inline">\(\pi_n\ge1/[8(J+1)(n+1)]\)</span>。定义 <span class="math display">\[
+ \boxed{\mathcal A(s)=\frac12\sum_{G=B,C}\sum_{a+b\ge s-1}\pi_a\pi_b F_G(a,b)}.
+\]</span> 它是未重新归一化的尾和，显然不大于 <span class="math inline">\(\mathcal M(s)\)</span>。抽样解释是独立随机选两侧层数及求导角，深度不足则记零。</p>
+<h2 id="为什么平均不会漏掉狭窄尖峰">§6 为什么平均不会漏掉狭窄尖峰</h2>
+<p>固定另一轴，证明对任意 <span class="math inline">\(0\le n\le M\)</span>， <span class="math display">\[
+ F(n)\le B_0\sum_{j=n}^{2n}\pi_j F(j)+3\epsilon,
+ \qquad B_0=384(J+1)D^2 .
+\]</span> <span class="math inline">\(n&lt;8D^2\)</span> 时单取 <span class="math inline">\(j=n\)</span> 即可。否则在复圆盘 <span class="math inline">\(|z-3n/2|\le n\)</span> 中，<span class="math inline">\(\operatorname{Re}z\ge1\)</span>。忽略零特征值项，因为整个实区间的整数均大于 1。将其余项写成 <span class="math inline">\(\exp((z-1)\ln\lambda)\)</span>，解析延拓模至多 <span class="math inline">\(4md\)</span>。Cauchy 估计给在 <span class="math inline">\([n,2n]\)</span> 上中心 Taylor 多项式 <span class="math inline">\(q\)</span> 截至 <span class="math inline">\(D\)</span> 次的误差至多 <span class="math inline">\(4md\,2^{-D}\le\epsilon\)</span>。</p>
+<p>记 <span class="math inline">\(U=\max|q|\)</span>，由 Markov 多项式不等式 <span class="math inline">\(\max|q&#39;|\le2D^2 U/n\)</span>。故至少有一段长 <span class="math inline">\(n/(4D^2)\)</span> 的区间上 <span class="math inline">\(|q|\ge U/2\)</span>。其中有至少 <span class="math inline">\(n/(8D^2)\)</span> 个整数，每个权重至少 <span class="math inline">\(1/[24(J+1)n]\)</span>。在这些整数处 <span class="math inline">\(F\ge U/2-\epsilon\)</span>，因为真实梯度方差非负。联立 <span class="math inline">\(F(n)\le U+\epsilon\)</span> 即得所述常数。这里使用多项式不等式只控制近似多项式，没有把复数深度解释成实际电路。</p>
+<p>对任意 <span class="math inline">\(a+b+1\ge s\)</span> 且不超过 <span class="math inline">\(M\)</span> 的坐标，先后应用两次该不等式。新矩形只向更大层数延伸，故不越过阈值下边界，且 <span class="math inline">\(\sum_j\pi_j=1\)</span>。于是 <span class="math display">\[
+ \mathcal M(s)\le 2B_0^2\mathcal A(s)+3(B_0+1)\epsilon+5m/d .
+\]</span> 这给出结论 B。特别地，存在某个多项式深度起点使所有更深坐标方差指数小，当且仅当存在多项式起点使 <span class="math inline">\(\mathcal A\)</span> 指数小。对于具体 <span class="math inline">\(h=2^{-\alpha N}\)</span>，若 <span class="math inline">\(\mathcal A(s)&gt;h\)</span> 则尚未持续达标；若 <span class="math inline">\(2B_0^2\mathcal A(s)+3(B_0+1)\epsilon+5m/d\le h\)</span> 则已持续达标。两判据之间还留有多项式因子。</p>
+<h2 id="只保留真正慢的梯度谱">§7 只保留真正慢的梯度谱</h2>
+<p>对 <span class="math inline">\(s\ge4\)</span>，令 <span class="math inline">\(l=\lceil(s-1)/2\rceil\)</span>，取 <span class="math inline">\(0&lt;\eta&lt;1\)</span>。在 <span class="math inline">\(\mathcal A(s)\)</span> 的每个求和项上取较长的那一侧，等长时取前缀。记其长度 <span class="math inline">\(n\ge l\)</span>。仅在此侧将 <span class="math inline">\(T^n\)</span> 替换为 <span class="math display">\[
+ QP(PQP)^{n-1}\mathbf1_{[1-\eta,1)}(PQP).
+\]</span> 另一侧保持完整。所得带符号标量记为 <span class="math inline">\(\mathcal B(s,\eta)\)</span>。这里的谱投影在完整空间上，与第 4 节的对称偏迹零投影不同。被删的快谱贡献至多 <span class="math inline">\(4md e^{-\eta(l-1)}\)</span>。</p>
+<p>还需控制删去的固定项。由原链全控制性，<span class="math inline">\(R\)</span> 是 Haar 双矩投影。若长段在输入侧，随机纯态上无迹导数读出的平方均值至多 <span class="math inline">\(4m/(d+1)\)</span>，因为导数读出二范数平方至多 <span class="math inline">\(4m^2\operatorname{Tr}(O^2)=4md\)</span>。若长段在读出侧，纯态切向量二范数平方至多 <span class="math inline">\(2m^2\)</span>，且 <span class="math inline">\(R(O\otimes O)=d(\mathrm{Swap}-I/d)/(m(d^2-1))\)</span>，故固定项至多 <span class="math inline">\(2md/(d^2-1)\)</span>。对较短的一侧平均不改变界。于是 <span class="math display">\[
+ |\mathcal A(s)-\mathcal B(s,\eta)|\le4m/(d-1)+4md e^{-\eta(l-1)}.
+\]</span> 若 <span class="math inline">\(s/N\to\infty\)</span>，可取 <span class="math inline">\(\eta=(\ln(4md)+4N\ln2)/(l-1)=O(N/s)\)</span>，充分大时小于 1。由第 6 节， <span class="math display">\[
+ \boxed{\mathcal M(s)=e^{-\Omega(N)}
+ \quad\Longleftrightarrow\quad
+ |\mathcal B(s,\eta)|=e^{-\Omega(N)}.}
+\]</span> 特别地，对 <span class="math inline">\(s=N^3\)</span>，仅需研究长侧距离 1 为 <span class="math inline">\(O(N^{-2})\)</span> 的非固定谱。在不损失指数小这一性质的意义下，保留所有符号抵消是允许的。<span class="math inline">\(\mathcal B\)</span> 不要求自身非负。若要求某个特定指数 <span class="math inline">\(\alpha\)</span>，仍须把第 6 节的常数和本节的误差一起计算。此处没有证明慢部分实际已小到所需量级。</p>
+<h2 id="不枚举深度的有限表达式">§8 不枚举深度的有限表达式</h2>
+<p><span class="math inline">\(\mathcal A(s)\)</span> 可直接计算而不拆分任何特征值。固定一对几何参数 <span class="math inline">\(x,y\)</span>，分别对应后缀与前缀，令 <span class="math inline">\(X=xT,Y=yT,k&#39;=s-1\)</span>。对 <span class="math inline">\(L_G\)</span> 写 <span class="math display">\[
+ Z=\begin{pmatrix}X&amp;L_G\\0&amp;Y\end{pmatrix},\quad D_{k&#39;}=(Z^{k&#39;})_{12}.
+\]</span> 按 <span class="math inline">\(b\ge k&#39;\)</span> 和 <span class="math inline">\(b&lt;k&#39;\)</span> 拆分几何级数，得到 <span class="math display">\[
+ \sum_{a+b\ge k&#39;}X^b L_G Y^a
+ =\big[X^{k&#39;}(I-X)^{-1}L_G+D_{k&#39;}Y\big](I-Y)^{-1}.
+\]</span> 其中 <span class="math inline">\(D_0=0\)</span>。将右边夹于 <span class="math inline">\(w,v\)</span>，乘 <span class="math inline">\((1-x)(1-y)\)</span>，再于两种 <span class="math inline">\(G\)</span> 和 <span class="math inline">\((J+1)^2\)</span> 对参数上平均，即为 <span class="math inline">\(\mathcal A(s)\)</span>。因 <span class="math inline">\(x,y&lt;1\)</span> 所需逆矩阵存在。每对参数只需常数次线性求解和 <span class="math inline">\(O(\log(s+1))\)</span> 次矩阵乘法。这里是大矩阵运算次数，完整超算子阶数为 <span class="math inline">\(d^4\)</span>，而最大几何参数接近 1，浮点求解还需单独控制条件数。该公式不是多项式总时间算法，也不保证用少量量子测量就能区分指数小信号。</p>
+<h2 id="程序核验及结论边界">§9 程序核验及结论边界</h2>
+<p>Python 3.10+ 和 NumPy，运行独立文件 zb287_slow_spectrum_verify.py。建议设置 OPENBLAS_NUM_THREADS=1。脚本含两类实验，分别验证不同部分。</p>
+<p><strong>原链的二元精确计算。</strong> 消元求每条边的 <span class="math inline">\(h_e\)</span>，在 <span class="math inline">\(\mathbb F_2[x]/(h_e)\)</span> 上使用 <span class="math inline">\(y^2=xy+1\)</span> 求幂；以候选整数分解及递归 Lucas 素性检验核对阶，剥去可删素因子。各图所有边的阶都等于表值。全图非零谱的阶与 Zb283 所列值一致。<span class="math inline">\(r_e\)</span> 是最小消去次数，不是算子秩。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;">最小 <span class="math inline">\(r_e\)</span></th>
+<th style="text-align: right;">不同 <span class="math inline">\(h_e\)</span> 种数</th>
+<th style="text-align: right;"><span class="math inline">\(L\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5397</td>
+</tr>
+<tr>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1130366945476865</td>
+</tr>
+<tr>
+<td style="text-align: right;">176</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">19342813113834066795298815</td>
+</tr>
+<tr>
+<td style="text-align: right;">248</td>
+<td style="text-align: right;">122</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">328413512357505451035829426911</td>
+</tr>
+<tr>
+<td style="text-align: right;">320</td>
+<td style="text-align: right;">158</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">365375409332725729550918941443158977484280561663</td>
+</tr>
+</tbody>
+</table>
+<p>这五个规模的返回期不能用来假定任意 <span class="math inline">\(k\)</span> 都有 <span class="math inline">\(L=T_*\)</span>。本稿无穷族证明只用 <span class="math inline">\(L\ge k+1\)</span>。</p>
+<p><strong>带导数插入的浮点复算。</strong> 取三点路径、五点完全图、四环，限制到各自循环空间。在 <span class="math inline">\(J=3\)</span> 的测试分布下，对两类坐标和 <span class="math inline">\(s=1,2,4,9,18\)</span>，比较第 8 节公式与 <span class="math inline">\(0\le a,b&lt;320\)</span> 直接枚举，最大绝对差分别为 <span class="math inline">\(3.34\times10^{-16},6.67\times10^{-16},8.89\times10^{-16}\)</span> 以内。另测含固定、零和两个接近 1 模态且系数相消的人造对角矩阵。小图只验证计算公式，不是原链梯度或临界深度的数值结果。</p>
+<p><strong>目前仍缺。</strong> 对原链，需要在多项式 <span class="math inline">\(s\)</span> 上给出 <span class="math inline">\(\mathcal A(s)\)</span> 或 <span class="math inline">\(|\mathcal B(s,\eta)|\)</span> 的指数上界，或者给出反例。绝对权重界中的维数因子尚未消掉；梯度判据则保留抵消但仍须估计其值。本文没有解决原链全空间逆多项式谱隙，也没有确定临界深度的精确渐近阶。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb288,
+  title  = {原链慢谱权重与持续贫瘠高原判据},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb288},
+  url    = {https://sdoygb.github.io/Zero/Zb288/}
+}</pre></div><div class="nav"><a href="../Zb287/">← Zb287</a><a href="../Zb289/">Zb289 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

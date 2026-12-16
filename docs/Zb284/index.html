@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb284 · 双拷贝谱隙的交换子归约、门合成充分条件与临界深度现状</title>
+<meta name="description" content="双拷贝谱隙的交换子归约、门合成充分条件与临界深度现状">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb284 · 双拷贝谱隙的交换子归约、门合成充分条件与临界深度现状</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb281（全坐标梯度界）、Zb282（四正则图族与引理 5.2.1）、Zb283（单点判据与单指数混合上界）</td></tr><tr><th>关联脚本</th><td><details><summary>2 项</summary><div>`ZeroGPU/src/zb284_gap_reduction_probe.py`、`ZeroGPU/src/zb282_lie_generation_lemma.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>2 项</summary><div>`ZeroGPU/results/zb284_gap_reduction_probe.json`、`ZeroGPU/results/zb282_lie_generation_lemma.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-15</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p><strong>判定</strong>：沿用 Zb282 的四正则图族 <span class="math inline">\(\Gamma_k\)</span>（<span class="math inline">\(k=6r\)</span>，<span class="math inline">\(N=32+12k\)</span>）与 Zb283 §1 的记号：<span class="math inline">\(P,Q\)</span> 为双拷贝相位与混入投影，<span class="math inline">\(R\)</span> 为到 <span class="math inline">\(\operatorname{im}R=\operatorname{span}\{I,\mathrm{Swap}\}\)</span> 的投影，<span class="math inline">\(g_N=1-\|PQP-R\|\)</span>。本篇给出三条相互等价的表述与一条充分条件：</p>
+<ol type="1">
+<li><p><strong>交换子归约（定理 1.1）</strong>：把 <span class="math inline">\(P,Q\)</span> 对称化并利用 <span class="math inline">\(C_{\rm tot},B_{\rm tot}\)</span> 的整数谱，有 <span class="math display">\[
+\frac{1}{16\|C_{\rm tot}\|^2}\,
+\inf_{\substack{Z\in\operatorname{im}Q,\ RZ=0\\ \|Z\|_2=1}}
+\|[C_{\rm tot},Z]\|_2^2
+\ \le\ g_N\ \le\
+\frac14\,
+\inf_{\substack{Z\in\operatorname{im}Q,\ RZ=0\\ \|Z\|_2=1}}
+\|[C_{\rm tot},Z]\|_2^2 ,
+\tag{0.1}
+\]</span> 其中 <span class="math inline">\(\|C_{\rm tot}\|\le2m\)</span>（<span class="math inline">\(m\)</span> 为边数）。等价地，<span class="math inline">\(g_N\ge N^{-O(1)}\)</span> 当且仅当 <span class="math inline">\(C_{\rm tot}\)</span> 在 <span class="math inline">\(\operatorname{im}Q\cap R^\perp\)</span> 上的交换子 Poincaré 常数为 <span class="math inline">\(N^{O(1)}\)</span>。</p></li>
+<li><p><strong>块三对角结构（命题 2.1）</strong>：在 <span class="math inline">\(B_{\rm tot}\)</span> 本征基中，<span class="math inline">\(C_{\rm tot}\)</span> 只连接 <span class="math inline">\(B_{\rm tot}\)</span> 本征值相同的块与相差 <span class="math inline">\(\pm4\)</span> 的块；故上述极小值是块三对角线性映射 <span class="math display">\[
+\bigl(C_{\mu\nu}Z_\nu-Z_\mu C_{\mu\nu}\bigr)_{|\mu-\nu|\le4}
+\]</span> 在 <span class="math inline">\(R^\perp\)</span> 上的最小非零奇异值平方问题。</p></li>
+<li><p><strong>纯全局门合成充分条件（定理 3.1）</strong>：若存在多项式 <span class="math inline">\(L_{\rm syn}=N^{O(1)}\)</span>，使每个偶扇区逻辑 Pauli 旋转 <span class="math inline">\(\rho(P_a)\)</span> 都能写成至多 <span class="math inline">\(L_{\rm syn}\)</span> 个全局相位/混入旋转的乘积，则 <span class="math display">\[
+g_N\ge\frac{1}{8L_{\rm syn}^2}.
+\]</span> 因而 <span class="math inline">\(\kappa_N\)</span> 的多项式上界、<span class="math inline">\(g_N\)</span> 的逆多项式下界与临界深度的多项式上界同时成立。</p></li>
+<li><p><strong>临界深度界的汇总（命题 4.1）</strong>：已知严格下界为 <span class="math inline">\(\Omega(\log N)\)</span>（Zb281），严格上界为 <span class="math inline">\(p\le1+\lceil10^{59}N^6 2^N(2N-1)\ln2\rceil\)</span>（Zb283）；若 <span class="math inline">\(g_N\ge N^{-O(1)}\)</span>，则上界降为 <span class="math inline">\(O(N\log N/g_N)\)</span> 型多项式，临界深度为多项式。</p></li>
+<li><p><strong>待证项</strong>：<span class="math inline">\(\kappa_N\)</span> 的多项式上界、<span class="math inline">\(g_N\)</span> 的逆多项式下界、临界深度的多项式/指数判定、以及定理 3.1 所需的显式多项式门合成，均未证明；背靠 Zb283 定理 1.1 与定理 2.2 的等价表述已闭合。</p></li>
+</ol>
+<hr />
+<h2 id="两个投影的对称化与交换子模平方">§1 两个投影的对称化与交换子模平方</h2>
+<h3 id="公共像空间与极小化">1.1 公共像空间与极小化</h3>
+<p>记 <span class="math inline">\(H_+\)</span> 为全局翻转偶扇区，维数 <span class="math inline">\(a=2^{N-1}\)</span>。<span class="math inline">\(P\)</span> 为相位群的均匀平均投影，<span class="math inline">\(Q\)</span> 为混入群的均匀平均投影。它们都是正交投影，且 <span class="math inline">\(P,Q\)</span> 的公共固定空间为 <span class="math display">\[
+\operatorname{im}P\cap\operatorname{im}Q
+=\operatorname{im}R=\operatorname{span}\{I,\mathrm{Swap}\},
+\tag{1.1}
+\]</span> 这里 <span class="math inline">\(R=\frac{I+\mathrm{Swap}}{a(a+1)}\)</span> 是到该二维空间的投影。由 Zb282 引理 5.2.1，<span class="math inline">\(B_+,C_+\)</span> 生成 <span class="math inline">\(\mathfrak{su}(a)\)</span>，故 (1.1) 无条件成立。</p>
+<p>对任意两个正交投影 <span class="math inline">\(P,Q\)</span>，算子 <span class="math inline">\(PQP\)</span> 与 <span class="math inline">\(QPQ\)</span> 的非零特征值（含重数）相同：若 <span class="math inline">\(PQPv=\lambda v\)</span>（<span class="math inline">\(v\in\operatorname{im}P\)</span>，<span class="math inline">\(\lambda\ne0\)</span>），则 <span class="math inline">\(w=Qv\)</span> 满足 <span class="math inline">\(QPQw=\lambda w\)</span>，反之亦然，且该对应在公共固定空间 <span class="math inline">\(R\)</span> 上为恒等。因此 <span class="math display">\[
+g_N=1-\|PQP-R\|
+=1-\|QPQ-R\|.
+\tag{1.2}
+\]</span> 于是 <span class="math display">\[
+g_N
+=\min_{\substack{Z\in\operatorname{im}Q,\ RZ=0\\ \|Z\|_2=1}}\|(I-P)Z\|_2^2
+=\min_{\substack{Y\in\operatorname{im}P,\ RY=0\\ \|Y\|_2=1}}\|(I-Q)Y\|_2^2 .
+\tag{1.3}
+\]</span></p>
+<h3 id="交换子模平方的下界与上界">1.2 交换子模平方的下界与上界</h3>
+<p><span class="math inline">\(C_{\rm tot}=C\otimes I+I\otimes C\)</span> 在 <span class="math inline">\(Z\)</span> 对基中对角，其本征值为整数，且不同本征值之差为非零偶数；因此对任意 <span class="math inline">\(Z\)</span>， <span class="math display">\[
+[C_{\rm tot},Z]
+\]
+的非对角块系数是两端本征值之差，绝对值为至少2的偶数。故
+\]</span> |[C_{},Z]|_2|(I-P)Z|_2 .  <span class="math display">\[
+反之，令 $m$ 为图的边数，则 $C$ 的本征值绝对值不超过 $m$，故 $\|C_{\rm tot}\|\le2m$，从而
+\]</span> |[C_{},Z]|<em>2 |C</em>{}|,|(I-P)Z|_2 4m|(I-P)Z|<em>2 .  <span class="math display">\[
+合并 (1.3)–(1.5)：对 $Z\in\operatorname{im}Q\cap R^\perp$ 取极小，得到
+\]</span> , </em>{ZQR^,|Z|=1} |[C_{},Z]|<em>2^2   g_N <br />
+, </em>{ZQR^,|Z|=1} |[C_{},Z]|_2^2 .  $$ 由于 <span class="math inline">\(\|C_{\rm tot}\|\le2m\le2N^2\)</span>，系数 <span class="math inline">\(1/(16\|C_{\rm tot}\|^2)\)</span> 至多损失 <span class="math inline">\(N^{-4}\)</span> 因子。</p>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（交换子归约）.</strong> 在四正则图族上，<span class="math inline">\(g_N\)</span>、<span class="math inline">\(\kappa_N\)</span> 与上述交换子常数满足 (0.1) 与 (1.6)。特别地， <span class="math display">\[
+g_N\ge N^{-O(1)}
+\iff
+\inf_{Z\in\operatorname{im}Q\cap R^\perp,\|Z\|=1}
+\|[C_{\rm tot},Z]\|_2\ge N^{-O(1)}.
+\]</span> <strong>证明</strong>：由 (1.2)–(1.6) 直接得到；<span class="math inline">\(\kappa_N\)</span> 与 <span class="math inline">\(g_N\)</span> 的多项式等价由 Zb283 定理 1.1 给出。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<p>同样的论证对 <span class="math inline">\(B_{\rm tot}\)</span> 给出：<span class="math inline">\(B_{\rm tot}\)</span> 在 <span class="math inline">\(H_+\otimes H_+\)</span> 上的本征值形如 <span class="math inline">\(2N-4j\)</span>，相邻层差为4，故对 <span class="math inline">\(Y\in\operatorname{im}P\)</span>， <span class="math display">\[
+\frac12\|(I-Q)Y\|_2
+\le\frac14\|[B_{\rm tot},Y]\|_2
+\le\|B_{\rm tot}\|\,\|(I-Q)Y\|_2 .
+\tag{1.7}
+\]</span> 这说明 Zb283 的单点比较常数也可写成 <span class="math inline">\(Y\in\operatorname{im}P\)</span> 上 <span class="math inline">\(\|[B_{\rm tot},Y]\|\)</span> 与 <span class="math inline">\(\|(I-Q)Y\|\)</span> 的比值问题；它不直接给出多项式界，因为 <span class="math inline">\(B_{\rm tot}\)</span> 在 <span class="math inline">\(\operatorname{im}P\)</span> 上的限制谱可以很密。</p>
+<hr />
+<h2 id="块三对角结构">§2 块三对角结构</h2>
+<h3 id="b_rm-tot-能级块">2.1 <span class="math inline">\(B_{\rm tot}\)</span> 能级块</h3>
+<p><span class="math inline">\(B\)</span> 在 <span class="math inline">\(H_+\)</span> 上的本征值为 <span class="math inline">\(N-4j\)</span>（<span class="math inline">\(j=0,\ldots,\lfloor N/4\rfloor\)</span>）。因此 <span class="math inline">\(B_{\rm tot}=B\otimes I+I\otimes B\)</span> 的本征值集合为 <span class="math display">\[
+\mu=2N-4s,\qquad s=0,1,\ldots,\lfloor N/2\rfloor .
+\tag{2.1}
+\]</span> 记 <span class="math inline">\(E_\mu\)</span> 为对应本征空间。对 <span class="math inline">\(Z\in\operatorname{im}Q\)</span>，<span class="math inline">\(Z\)</span> 与 <span class="math inline">\(B_{\rm tot}\)</span> 对易，因此在 <span class="math inline">\(B_{\rm tot}\)</span> 本征基中块对角： <span class="math display">\[
+Z=\bigoplus_\mu Z_\mu,\qquad Z_\mu\in\operatorname{End}(E_\mu).
+\tag{2.2}
+\]</span></p>
+<h3 id="c_rm-tot-的带宽">2.2 <span class="math inline">\(C_{\rm tot}\)</span> 的带宽</h3>
+<p>在 <span class="math inline">\(X\)</span> 自旋基中，<span class="math inline">\(Z_uZ_v\)</span> 只翻转 <span class="math inline">\(u,v\)</span> 两个自旋。对一个副本，这使 <span class="math inline">\(X\)</span> 自旋为负的位数改变 <span class="math inline">\(0\)</span> 或 <span class="math inline">\(\pm2\)</span>；因此 <span class="math inline">\(B\)</span> 本征值改变 <span class="math inline">\(0\)</span> 或 <span class="math inline">\(\pm4\)</span>。两副本取和： $$ C_{}=CI+IC ] 在 <span class="math inline">\(B_{\rm tot}\)</span> 本征基中只有块 <span class="math inline">\((E_\mu,E_\nu)\)</span> 满足 <span class="math inline">\(|\mu-\nu|\le4\)</span> 时非零。</p>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（块三对角形式）.</strong> 记 <span class="math inline">\(C_{\mu\nu}:E_\nu\to E_\mu\)</span> 为 <span class="math inline">\(C_{\rm tot}\)</span> 在相应块上的矩阵。对 <span class="math inline">\(Z=\oplus_\mu Z_\mu\in\operatorname{im}Q\)</span>， <span class="math display">\[
+\|[C_{\rm tot},Z]\|_2^2
+=\sum_{\substack{\mu,\nu\\ |\mu-\nu|\le4}}
+\bigl\|C_{\mu\nu}Z_\nu-Z_\mu C_{\mu\nu}\bigr\|_2^2 .
+\tag{2.3}
+\]</span> 证明：<span class="math inline">\((C_{\rm tot}Z)_{\mu\nu}=C_{\mu\nu}Z_\nu\)</span>，<span class="math inline">\((ZC_{\rm tot})_{\mu\nu}=Z_\mu C_{\mu\nu}\)</span>，逐块相减并对 Hilbert–Schmidt 范数平方求和。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<p>因此 <span class="math inline">\(g_N\)</span> 的多项式下界等价于线性映射 <span class="math display">\[
+\mathcal L(Z)=\bigl(C_{\mu\nu}Z_\nu-Z_\mu C_{\mu\nu}\bigr)_{|\mu-\nu|\le4}
+\tag{2.4}
+\]</span> 在 <span class="math inline">\(R^\perp\cap\operatorname{im}Q\)</span> 上的最小非零奇异值 <span class="math inline">\(\sigma_{\min}\)</span> 满足 <span class="math inline">\(\sigma_{\min}\ge N^{-O(1)}\)</span>。映射核为 <span class="math inline">\(R\)</span>；它的块数随 <span class="math inline">\(N\)</span> 线性增长，块内维数可指数增长。</p>
+<h3 id="数值对象">2.3 数值对象</h3>
+<p>在 <span class="math inline">\(N=6\)</span> 的条件 C 图（边 <span class="math inline">\(\{(0,2),(1,2),(1,3),(1,4),(2,4),(3,5)\}\)</span>，<span class="math inline">\(a=32\)</span>，算符空间维数 <span class="math inline">\(a^4=1{,}048{,}576\)</span>）上，按 (2.3) 与 Zb283 定义直接计算得到：</p>
+<ul>
+<li>双拷贝通道的幂迭代谱隙估计 <span class="math inline">\(g_N\approx0.0765\)</span>；</li>
+<li>在 <span class="math inline">\(\operatorname{im}P\cap R^\perp\)</span> 上对 <span class="math inline">\(\|\rho(X_0)Y-Y\|_2/\|(I-Q)Y\|_2\)</span> 做梯度上升，得比值 <span class="math inline">\(\ge3.97\)</span>，即 <span class="math inline">\(\kappa_N\ge1.99\)</span>。</li>
+</ul>
+<p>因此 <span class="math inline">\(\kappa_N=1\)</span> 不成立，单点比较常数必须实质处理。脚本与数据见文首指针。</p>
+<hr />
+<h2 id="纯全局门合成的充分条件">§3 纯全局门合成的充分条件</h2>
+<h3 id="定义与位移界">3.1 定义与位移界</h3>
+<p>令 <span class="math inline">\(\rho(U)Y=U^{\otimes2}Y(U^\dagger)^{\otimes2}\)</span>。称 <span class="math inline">\(U\)</span> 为<strong>全局门</strong>，若 <span class="math inline">\(U=e^{-i\theta B_+}\)</span>（相位族）或 <span class="math inline">\(U=e^{-i\theta C_+}\)</span>（混入族）；也允许重复乘积与逆。Zb283 引理 2.2 的位移界在 <span class="math inline">\(\kappa_N\)</span> 项之外对全局门本身成立：若 <span class="math inline">\(Y\in\operatorname{im}P\)</span>，则对任意成本 <span class="math inline">\(L\)</span> 的全局门乘积 <span class="math inline">\(U\)</span>， <span class="math display">\[
+\|\rho(U)Y-Y\|_2\le 2L\|(I-Q)Y\|_2 .
+\tag{3.1}
+\]</span> （其证明按生成元展开：相位旋转固定 <span class="math inline">\(Y\)</span>，混入旋转与 <span class="math inline">\(Q\)</span> 对易；中间向量不必留在 <span class="math inline">\(\operatorname{im}P\)</span>。）</p>
+<h3 id="合成假设">3.2 合成假设</h3>
+<p>对偶扇区 <span class="math inline">\(H_+\)</span> 的任意逻辑 Pauli 算子 <span class="math inline">\(P_a\)</span>（<span class="math inline">\(a\)</span> 遍历 <span class="math inline">\(a^2=2^{2N-2}\)</span> 个 Pauli 串，含相位约定），设存在整数 <span class="math inline">\(L_{\rm syn}\ge1\)</span>，使 <span class="math inline">\(\rho(P_a)\)</span> 可写成成本不超过 <span class="math inline">\(L_{\rm syn}\)</span> 的全局门乘积。</p>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（纯全局门合成判据）.</strong> 若上述 <span class="math inline">\(L_{\rm syn}=L_{\rm syn}(N)\)</span> 存在，则 <span class="math display">\[
+g_N\ge\frac{1}{8L_{\rm syn}^2}.
+\tag{3.2}
+\]</span> 因而当 <span class="math inline">\(L_{\rm syn}=N^{O(1)}\)</span> 时，<span class="math inline">\(g_N\ge N^{-O(1)}\)</span>，并得到 <span class="math inline">\(\kappa_N=N^{O(1)}\)</span> 与临界深度多项式上界。</p>
+</blockquote>
+<p><strong>证明.</strong> 在 <span class="math inline">\(H_+\otimes H_+\)</span> 的算符空间上取独立均匀随机的两个逻辑 Pauli 旋转 <span class="math inline">\(\rho(P_a),\rho(P_b)\)</span>。由于 <span class="math inline">\(\rho(P_a),\rho(P_b)\)</span> 遍历所有 <span class="math inline">\(P\otimes Q\)</span>（<span class="math inline">\(P,Q\)</span> 为逻辑 Pauli），它们的平均通道在 <span class="math inline">\(R^\perp\)</span> 上的谱范数为 <span class="math inline">\(\le3/4\)</span>（Zb283 §2 的 Pauli 通道谱界）。按假设每个 <span class="math inline">\(\rho(P_a)\)</span> 可用全局门词实现，成本 <span class="math inline">\(L_{\rm syn}\)</span>；故该随机通道的每个样本都是成本 <span class="math inline">\(L_{\rm syn}\)</span> 的全局门乘积（若独立取两个词，成本至多 <span class="math inline">\(2L_{\rm syn}\)</span>，以下吸收常数2）。对任意 <span class="math inline">\(Y\in\operatorname{im}P\cap R^\perp\)</span>，通道平均固定空间为 <span class="math inline">\(R\)</span>，故 <span class="math display">\[
+\mathbb E\|\rho(U)Y-Y\|_2^2
+=2-2\langle Y,\mathcal D Y\rangle
+\ge2-2\cdot\frac34=\frac12 .
+\tag{3.3}
+\]</span> 另一方面由 (3.1)， <span class="math display">\[
+\mathbb E\|\rho(U)Y-Y\|_2^2
+\le4L_{\rm syn}^2\|(I-Q)Y\|_2^2 .
+\tag{3.4}
+\]</span> 合并得 <span class="math inline">\(\|(I-Q)Y\|_2^2\ge1/(8L_{\rm syn}^2)\)</span>，对所有 <span class="math inline">\(Y\)</span> 取下确界即 (3.2)。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="与-zb283-成本常数的关系">3.3 与 Zb283 成本常数的关系</h3>
+<p>Zb283 把固定单点 <span class="math inline">\(X_0\)</span> 的半转当作成本 <span class="math inline">\(\kappa_N\)</span> 的独立门，得到任意 Pauli 旋转成本 <span class="math inline">\(L=10^{16}N^3\kappa_N\)</span>。若 <span class="math inline">\(X_0\)</span> 本身能只用全局门以成本 <span class="math inline">\(K\)</span> 精确合成，则把 (2.7) 中的每次 <span class="math inline">\(X_0\)</span> 展开，即得 <span class="math inline">\(L_{\rm syn}\le10^{16}N^3K\)</span>；因此定理 3.1 给出 <span class="math inline">\(g_N\ge1/(8(10^{16}N^3K)^2)\)</span>。这条路径把“证明 <span class="math inline">\(\kappa_N\)</span> 多项式”换成“给出 <span class="math inline">\(X_0\)</span> 及全部 Pauli 的多项式全局门合成”。</p>
+<p>现有 Zb282 的 <span class="math inline">\(X_0\)</span> 提取通过 <span class="math inline">\(W^t\)</span> 的差实现，<span class="math inline">\(t_N\)</span> 是二元邻接矩阵谱标签返回指数，目前只有单指数上界 <span class="math inline">\(t_N\le e2^{(N-4)/2}\)</span>。因此显式多项式 <span class="math inline">\(L_{\rm syn}\)</span> 尚未得到；这是与 <span class="math inline">\(\kappa_N\le N^{O(1)}\)</span> 等价的另一承重点。</p>
+<hr />
+<h2 id="临界深度已知严格界与条件化">§4 临界深度：已知严格界与条件化</h2>
+<p>令 <span class="math inline">\(V_p=\mathbb E_{\gamma,\beta}\operatorname{Var}(\partial C)\)</span> 为深度 <span class="math inline">\(p\)</span> 的全部坐标（或单坐标）梯度方差；临界深度 <span class="math inline">\(p_{\rm crit}\)</span> 指使 <span class="math inline">\(V_p\le e^{-cN}\)</span> 或双拷贝迹误差 <span class="math inline">\(\le2^{-N}\)</span> 的深度阈值。Zb281 与 Zb283 给出：</p>
+<blockquote>
+<p id="prop-4-1"><strong>命题 4.1（严格界）.</strong> 在四正则图族上： 1. 对任意 <span class="math inline">\(p\ge1\)</span> 与层内参数，存在下标 <span class="math inline">\(t\)</span> 使平均梯度方差下界为 <span class="math display">\[
+   V_{p,t}\ge\frac{b_DN^2}{[2(D+1)]^{p-1}}
+   \quad\text{（$D=4$ 时为 }b_4N^2/10^{p-1}\text{）}.
+   \tag{4.1}
+   \]</span> 故 <span class="math inline">\(p=o(\log N)\)</span> 时 <span class="math inline">\(V_p=N^{-o(1)}\)</span>，临界深度满足 <span class="math inline">\(p_{\rm crit}\ge\Omega(\log N)\)</span>。 2. 由 Zb283 定理 2.2，取 <span class="math display">\[
+   p\ge1+\left\lceil10^{59}N^6 2^N(2N-1)\ln2\right\rceil
+   \tag{4.2}
+   \]</span> 时全部 <span class="math inline">\(2p\)</span> 个坐标的每边能量偏导方差为 <span class="math inline">\(O(N^2 2^{-N})\)</span>，且双拷贝迹距离 <span class="math inline">\(\le2^{-N}\)</span>。 3. 若 Zb283 的 <span class="math inline">\(\kappa_N\le N^{O(1)}\)</span>（等价于 <span class="math inline">\(g_N\ge N^{-O(1)}\)</span>），则所需深度由 (0.7) 降为多项式 <span class="math display">\[
+   p=O\!\left(\frac{N\log N}{g_N}\right)=N^{O(1)}.
+   \tag{4.3}
+   \]</span></p>
+</blockquote>
+<p><strong>证明</strong>：(4.1) 为 Zb281 定理 1.1 的 <span class="math inline">\(D=4\)</span> 特例；(4.2) 为 Zb283 定理 2.2 的逐字展开；(4.3) 把 <span class="math inline">\(\kappa_N\)</span> 代入 Zb283 的深度公式。<span class="math inline">\(\blacksquare\)</span></p>
+<p>命题 4.1 的上下界之间仍有指数级间隙：下界仅 <span class="math inline">\(\Omega(\log N)\)</span>，上界是 <span class="math inline">\(N^6 2^N\)</span>。因此在未证明 <span class="math inline">\(\kappa_N\)</span> 多项式之前，既不能断言临界深度为多项式，也不能断言其为指数；也不能从 (4.1) 推出指数下界——(4.1) 在 <span class="math inline">\(p=cN\)</span> 时只给 <span class="math inline">\(e^{-O(N)}\)</span> 量级的下界，比率常数不足以排除所有更快的指数衰减。</p>
+<hr />
+<h2 id="数值核验与图论引理">§5 数值核验与图论引理</h2>
+<h3 id="n6-双拷贝探针">5.1 <span class="math inline">\(N=6\)</span> 双拷贝探针</h3>
+<p>脚本 <code>zb284_gap_reduction_probe.py</code> 构造 <span class="math inline">\(N=6\)</span> 条件 C 图（顶点数 6，<span class="math inline">\(H_+\)</span> 维数 <span class="math inline">\(a=2^5=32\)</span>，两份副本算符空间维数 <span class="math inline">\(32^4=1{,}048{,}576\)</span>），在 <span class="math inline">\(B_{\rm tot}\)</span> 本征基中实现 <span class="math inline">\(Q\)</span> 并在 <span class="math inline">\(Z\)</span> 对基中实现 <span class="math inline">\(P\)</span>，得到：</p>
+<pre class="text"><code>N=6 edges [(0, 2), (1, 2), (1, 3), (1, 4), (2, 4), (3, 5)]
+estimated true gap g ~ 0.07652007934936578
+ratio lower bound 3.974337689533036 =&gt; kappa &gt;= 1.987168844766518</code></pre>
+<p>该数值仅作判据与量级核验，不代替任意 <span class="math inline">\(N\)</span> 的证明。</p>
+<h3 id="单点边生成满代数引理-5.2.1">5.2 单点＋边生成满代数（引理 5.2.1）</h3>
+<p>Zb282 引理 5.2.1 的证明由二元 Pauli 标签闭包给出：三角形的闭包为 30 个标签；脚本 <code>zb282_lie_generation_lemma.py</code> 核验的四个图：</p>
+<ul>
+<li>三角形：闭包 30，期望 30；</li>
+<li>三角形加叶：闭包 126，期望 126；</li>
+<li>三角形加两点路径：闭包 510，期望 510；</li>
+<li>三角形加三角尾：闭包 510，期望 510。</li>
+</ul>
+<p>期望值均为 <span class="math inline">\(2\cdot(2^{N-1})^2-2\)</span>（全部与全局翻转对易的非平凡 Pauli 串数）。该引理使 Zb282/Zb283 中关于满 Lie 代数与 <span class="math inline">\(\operatorname{im}R=\operatorname{span}\{I,\mathrm{Swap}\}\)</span> 的结论不需要额外具名条件。</p>
+<hr />
+<h2 id="边界与待证项">§6 边界与待证项</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>条目</th>
+<th>状态</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(P,Q\)</span> 对称化与 <span class="math inline">\(g_N\)</span> 的极小化式 (1.3)</td>
+<td>已证</td>
+<td>定理 1.1</td>
+</tr>
+<tr>
+<td>交换子模平方双边界 (1.6)</td>
+<td>已证</td>
+<td>定理 1.1</td>
+</tr>
+<tr>
+<td>块三对角形式 (2.3)</td>
+<td>已证</td>
+<td>命题 2.1</td>
+</tr>
+<tr>
+<td>纯全局门合成 <span class="math inline">\(\Rightarrow g_N\ge1/(8L_{\rm syn}^2)\)</span></td>
+<td>已证（条件式）</td>
+<td>定理 3.1</td>
+</tr>
+<tr>
+<td>临界深度下界 <span class="math inline">\(\Omega(\log N)\)</span></td>
+<td>已证</td>
+<td>命题 4.1，Zb281</td>
+</tr>
+<tr>
+<td>临界深度上界 <span class="math inline">\(O(N^6 2^N)\)</span></td>
+<td>已证</td>
+<td>命题 4.1，Zb283</td>
+</tr>
+<tr>
+<td>临界深度在 <span class="math inline">\(g_N=N^{-O(1)}\)</span> 时为多项式</td>
+<td>已证（条件式）</td>
+<td>命题 4.1</td>
+</tr>
+<tr>
+<td>块三对角映射最小奇异值 <span class="math inline">\(N^{-O(1)}\)</span></td>
+<td>未证（背靠 Zb284 定理 1.1）</td>
+<td>命题 2.1</td>
+</tr>
+<tr>
+<td><span class="math inline">\(\kappa_N\le N^{O(1)}\)</span> 与 <span class="math inline">\(g_N\ge N^{-O(1)}\)</span></td>
+<td>未证（背靠 Zb284 定理 1.1）</td>
+<td>定理 1.1、Zb283 定理 1.1</td>
+</tr>
+<tr>
+<td>显式多项式 <span class="math inline">\(L_{\rm syn}\)</span> 门合成</td>
+<td>未证（背靠 Zb284 定理 3.1）</td>
+<td>定理 3.1</td>
+</tr>
+<tr>
+<td>临界深度为多项式还是指数</td>
+<td>未证（背靠 Zb284 命题 4.1）</td>
+<td>命题 4.1</td>
+</tr>
+</tbody>
+</table>
+<p>上述待证项不互相独立：由定理 1.1，<span class="math inline">\(\kappa_N\)</span> 多项式与块三对角最小奇异值多项式等价；由定理 3.1 与命题 4.1，任一者成立都会使临界深度上界降为多项式，而临界深度指数下界仍需独立的硬实例。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb284,
+  title  = {双拷贝谱隙的交换子归约、门合成充分条件与临界深度现状},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb284},
+  url    = {https://sdoygb.github.io/Zero/Zb284/}
+}</pre></div><div class="nav"><a href="../Zb283/">← Zb283</a><a href="../Zb285/">Zb285 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

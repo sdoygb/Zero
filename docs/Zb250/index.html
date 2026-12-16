@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb250 · 小图端到端成功率的精确与数值分离：N=2 与 C4</title>
+<meta name="description" content="小图端到端成功率的精确与数值分离：N=2 与 C4">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb250 · 小图端到端成功率的精确与数值分离：N=2 与 C4</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb238、Zb240、Zb241、Zb242、Zb243（按节引用）</td></tr><tr><th>关联脚本</th><td><details><summary>6 项</summary><div>`ZeroGPU/src/zb256_full_torus_random_init.py`、`ZeroGPU/src/zb265_noisy_finite_shot_n2.py`、`ZeroGPU/src/zb266_full_torus_p2.py`、`ZeroGPU/src/zb271_c4_p1_expressivity.py`、`ZeroGPU/src/zb272_c4_p2_full_torus.py`、`ZeroGPU/src/zb275_c4_p1_noise_shot_upper.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>6 项</summary><div>`ZeroGPU/results/zb256_full_torus_random_init.json`、`ZeroGPU/results/zb265_noisy_finite_shot_n2.json`、`ZeroGPU/results/zb266_full_torus_p2.json`、`ZeroGPU/results/zb271_c4_p1_expressivity.json`、`ZeroGPU/results/zb272_c4_p2_full_torus.json`、`ZeroGPU/results/zb275_c4_p1_noise_shot_upper.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-14</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p><strong>判定</strong>：</p>
+<ol type="1">
+<li><span class="math inline">\(N=2,p=1\)</span> 全参数环面 <span class="math inline">\(300/300\)</span> 成功；<span class="math inline">\(N=2,p=1\)</span> 噪声与有限采样精确曲线最大值为 <span class="math inline">\((1+q)/2\)</span>；<span class="math inline">\(N=2,p=2\)</span> 全环面 <span class="math inline">\(100/100\)</span> 成功；<span class="math inline">\(C_4,p=1\)</span> 最大基态概率上界 <span class="math inline">\(0.539854\)</span>，与 <span class="math inline">\(V_1\)</span> 正分离；<span class="math inline">\(C_4,p=2\)</span> 全环面 <span class="math inline">\(100/100\)</span> 成功；<span class="math inline">\(C_4,p=1\)</span> 噪声+采样上界在 <span class="math inline">\(q=1,M=2\)</span> 仅 <span class="math inline">\(0.788\)</span>（§1–§6）。</li>
+</ol>
+<hr />
+<h2 id="收录-1-全参数环面随机初始化对照n2p1-梯度下降-300300-成功数值">收录 1 · 全参数环面随机初始化对照：N=2,p=1 梯度下降 300/300 成功（数值）</h2>
+<h3 id="摘要-1">摘要</h3>
+<p><strong>判定</strong>：在 <span class="math inline">\(N=2\)</span> 边、<span class="math inline">\(p=1\)</span> 上，全参数环面均匀随机初值配合梯度下降给出 <span class="math inline">\(300/300\)</span> 成功；同一图的 <span class="math inline">\(V_1=0.25\)</span> 与小邻域初值 <span class="math inline">\(0/200\)</span>（Zb249）形成对照。</p>
+<p>设定：<span class="math inline">\(C=Z_1Z_2\)</span>，<span class="math inline">\(B=X_1+X_2\)</span>，初态 <span class="math inline">\(|++\rangle\)</span>，<span class="math inline">\(F(\beta,\gamma)=\langle C\rangle\)</span>。初值 <span class="math inline">\(\theta_0\sim\operatorname{Unif}([0,2\pi)^2)\)</span>，梯度下降 <span class="math inline">\(T=100\)</span> 步、步长 <span class="math inline">\(\eta=0.05\)</span>，成功阈值 <span class="math inline">\(-m/4=-0.25\)</span>。<span class="math inline">\(M=300\)</span> 个样本全部成功：终值最小 <span class="math inline">\(-1.000000\)</span>、均值 <span class="math inline">\(-1.000000\)</span>（§2，表 1）。</p>
+<p><strong>判定</strong>：小邻域初值成功率 <span class="math inline">\(0\)</span>（Zb249）与全参数环面初值成功率 <span class="math inline">\(300/300\)</span> 在同一 <span class="math inline">\(N=2,p=1\)</span>、同一阈值、同一 <span class="math inline">\(V_1=0.25\)</span> 下并存；端到端成功率对初值分布敏感（§2，P1）。</p>
+<hr />
+<h3 id="设定">§1 设定</h3>
+<p>取 <span class="math inline">\(N=2\)</span>、<span class="math inline">\(G\)</span> 为单边，<span class="math inline">\(m=1\)</span>，<span class="math inline">\(a=2\)</span>，<span class="math inline">\(C=Z_1Z_2\)</span>，<span class="math inline">\(B=X_1+X_2\)</span>。QAOA <span class="math inline">\(p=1\)</span> 输出为 <span class="math display">\[
+|\psi(\beta,\gamma)\rangle=e^{-\mathrm i\beta B}e^{-\mathrm i\gamma C}|++\rangle,
+\qquad F(\beta,\gamma)=\langle\psi|C|\psi\rangle.
+\tag{1.1}
+\]</span> 参数空间为 <span class="math inline">\([0,2\pi)^2\)</span>；<span class="math inline">\(V_1\)</span> 按 Zb238/Zb249 的定义为 <span class="math inline">\(C\)</span> 在最优 <span class="math inline">\(\gamma\)</span> 附近的方差，数值 <span class="math inline">\(V_1=0.25\)</span>（Zb249 表 1）。</p>
+<p><strong>判定</strong>：本节只定义模型；初值分布与优化器参数在 §2 给出（§1，P1）。</p>
+<hr />
+<h3 id="数值结果">§2 数值结果</h3>
+<p>取 <span class="math inline">\(|\psi\rangle\)</span> 与 <span class="math inline">\(F\)</span> 按 (1.1) 计算；梯度用中心差分 <span class="math inline">\(\varepsilon=10^{-6}\)</span>；初值从 <span class="math inline">\([0,2\pi)^2\)</span> 独立均匀抽取，梯度下降 <span class="math inline">\(T=100\)</span> 步、步长 <span class="math inline">\(\eta=0.05\)</span>。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N,p\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2,1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">初值分布</td>
+<td style="text-align: right;"><span class="math inline">\(\operatorname{Unif}([0,2\pi)^2)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">样本数 <span class="math inline">\(M\)</span></td>
+<td style="text-align: right;">300</td>
+</tr>
+<tr>
+<td style="text-align: left;">步数 <span class="math inline">\(T\)</span></td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td style="text-align: left;">步长 <span class="math inline">\(\eta\)</span></td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td style="text-align: left;">成功阈值</td>
+<td style="text-align: right;"><span class="math inline">\(-0.25\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">成功样本数</td>
+<td style="text-align: right;">300/300</td>
+</tr>
+<tr>
+<td style="text-align: left;">终值最小值</td>
+<td style="text-align: right;"><span class="math inline">\(-0.9999999999999996\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">终值均值</td>
+<td style="text-align: right;"><span class="math inline">\(-0.9999999999999989\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb256_full_torus_random_init.py</code>，数据 <code>zb256_full_torus_random_init.json</code>。）</p>
+<p><strong>判定</strong>：全参数环面初值下 <span class="math inline">\(300/300\)</span> 达到阈值 <span class="math inline">\(-0.25\)</span>；与小邻域初值 <span class="math inline">\(0/200\)</span>（Zb249）相对照（§2，P2）。</p>
+<hr />
+<h3 id="与附近篇的关系">§3 与附近篇的关系</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">结果</th>
+<th style="text-align: left;">初值分布</th>
+<th style="text-align: right;">梯度下降成功数</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">小邻域分离</td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Unif}(B_{10^{-4}}(0))\)</span></td>
+<td style="text-align: right;">0/200</td>
+<td style="text-align: left;">Zb249 表 1</td>
+</tr>
+<tr>
+<td style="text-align: left;">全参数环面</td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Unif}([0,2\pi)^2)\)</span></td>
+<td style="text-align: right;">300/300</td>
+<td style="text-align: left;">§2 表 1</td>
+</tr>
+</tbody>
+</table>
+<p>两行的 <span class="math inline">\(N=2,p=1\)</span>、阈值 <span class="math inline">\(-0.25\)</span>、<span class="math inline">\(V_1=0.25\)</span> 相同；差别只在初值分布。</p>
+<p><strong>判定</strong>：<span class="math inline">\(V_p\)</span> 与原点小邻域的零成功率不决定全参数环面上的成功率（§3，P3）。</p>
+<hr />
+<h3 id="边界">§4 边界</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=2,p=1\)</span> 全参数环面初值的数值成功率 <span class="math inline">\(300/300\)</span></td>
+<td style="text-align: left;">数值（<span class="math inline">\(M=300,T=100\)</span>）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">一般 <span class="math inline">\(N,p\)</span> 全参数环面初值的成功率下界</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">其他图上的局部极小与成功域划分</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb241 定理 5.1）</strong>：本篇的 <span class="math inline">\(300/300\)</span> 是 <span class="math inline">\(N=2,p=1\)</span> 的数值记录；一般 <span class="math inline">\(N,p\)</span> 下全参数环面的成功域测度、局部极小结构与保证仍是开放项。</p>
+<hr />
+<h3 id="自检与量纲">§5 自检与量纲</h3>
+<p>所有 <span class="math inline">\(N,p,\beta,\gamma,\eta,F\)</span> 无量纲；<span class="math inline">\(F\)</span> 为 <span class="math inline">\(C\)</span> 的无量纲期望。数值核对：<span class="math inline">\(M=300\)</span>、<span class="math inline">\(T=100\)</span>、<span class="math inline">\(\eta=0.05\)</span>；成功 300/300，终值最小与均值均约 <span class="math inline">\(-1\)</span>；脚本判据 1/1 通过，运行约 3.2 秒。 ## 收录 2 · N=2 边 p=1 的噪声与有限采样成功率精确曲线：最大 (1+q)/2</p>
+<h3 id="摘要-2">摘要</h3>
+<p><strong>判定</strong>：对 <span class="math inline">\(N=2\)</span> 边、<span class="math inline">\(p=1\)</span>，理想量子线路在网格上达到 <span class="math inline">\(P_{\rm succ}=1\)</span>（β=π/8、γ=3π/4 附近）；每层后加去极化 <span class="math inline">\(\mathcal N_q\)</span> 后，最大单次成功概率恰为 <span class="math display">\[
+P_{\rm succ}^{\max}(q)=\frac{1+q}{2},
+\tag{0.1}
+\]</span> 末态测量 <span class="math inline">\(M\)</span> 次时，最大端到端成功率恰为 <span class="math display">\[
+S_M^{\max}(q)=1-\Bigl(1-\frac{1+q}{2}\Bigr)^M.
+\tag{0.2}
+\]</span> 网格 64×64 核对 (0.1) 到 <span class="math inline">\(10^{-9}\)</span>（§2，表 1）。</p>
+<hr />
+<h3 id="推导">§1 推导</h3>
+<p><span class="math inline">\(N=2\)</span> 边 <span class="math inline">\(C=Z_1Z_2\)</span>，基态 <span class="math inline">\(C=-1\)</span> 的两个态为 <span class="math inline">\(|01\rangle,|10\rangle\)</span>，均匀混合下 <span class="math inline">\(P_{\rm unif}=1/2\)</span>。由 Zb249 推论 2.1， <span class="math display">\[
+P_{\rm succ}^{\rm noisy}(\theta)=qP_{\rm succ}^{\rm ideal}(\theta)+(1-q)\cdot\frac12.
+\tag{1.1}
+\]</span> <span class="math inline">\(p=1\)</span> 时 <span class="math inline">\(P_{\rm succ}^{\rm ideal}=1\)</span> 可达（网格最大值 <span class="math inline">\(1\)</span>），故 <span class="math inline">\(P_{\rm succ}^{\rm noisy}\le(1+q)/2\)</span> 且等号可达，得 (0.1)。再由 <span class="math inline">\(M\)</span> 次测量至少一次的公式（Zb249 引理 3.1）得 (0.2)。</p>
+<p><strong>判定</strong>：<span class="math inline">\(N=2,p=1\)</span> 的最大噪声成功率是 <span class="math inline">\((1+q)/2\)</span>，有限采样成功率为 <span class="math inline">\(1-(1-(1+q)/2)^M\)</span>（§1，P1）。</p>
+<hr />
+<h3 id="数值">§2 数值</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(q\)</span></th>
+<th style="text-align: right;">最大噪声成功率</th>
+<th style="text-align: right;">精确 <span class="math inline">\((1+q)/2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(M=1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(M=2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(M=5\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(M=10\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">1.000000000</td>
+<td style="text-align: right;">1.000000000</td>
+<td style="text-align: right;">1.000000</td>
+<td style="text-align: right;">1.000000</td>
+<td style="text-align: right;">1.000000</td>
+<td style="text-align: right;">1.000000</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">0.950000000</td>
+<td style="text-align: right;">0.950000000</td>
+<td style="text-align: right;">0.950000</td>
+<td style="text-align: right;">0.997500</td>
+<td style="text-align: right;">0.9999997</td>
+<td style="text-align: right;">0.9999999999999</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.7</td>
+<td style="text-align: right;">0.850000000</td>
+<td style="text-align: right;">0.850000000</td>
+<td style="text-align: right;">0.850000</td>
+<td style="text-align: right;">0.977500</td>
+<td style="text-align: right;">0.999924</td>
+<td style="text-align: right;">0.9999999942</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.750000000</td>
+<td style="text-align: right;">0.750000000</td>
+<td style="text-align: right;">0.750000</td>
+<td style="text-align: right;">0.937500</td>
+<td style="text-align: right;">0.999023</td>
+<td style="text-align: right;">0.9999990463</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.500000000</td>
+<td style="text-align: right;">0.500000000</td>
+<td style="text-align: right;">0.500000</td>
+<td style="text-align: right;">0.750000</td>
+<td style="text-align: right;">0.968750</td>
+<td style="text-align: right;">0.9990234375</td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb265_noisy_finite_shot_n2.py</code>，数据 <code>zb265_noisy_finite_shot_n2.json</code>。）</p>
+<p><strong>判定</strong>：<span class="math inline">\(q=0.9\)</span> 时最大单次成功率 <span class="math inline">\(0.95\)</span>、<span class="math inline">\(M=2\)</span> 为 <span class="math inline">\(0.9975\)</span>；<span class="math inline">\(q=0\)</span> 时最大单次 <span class="math inline">\(0.5\)</span>、<span class="math inline">\(M=10\)</span> 为 <span class="math inline">\(0.999023\)</span>（§2，P2）。</p>
+<hr />
+<h3 id="判定与指针">§3 判定与指针</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=2,p=1\)</span> 理想最大成功率 <span class="math inline">\(1\)</span></td>
+<td style="text-align: left;">§2 网格</td>
+<td style="text-align: left;"><code>zb265_noisy_finite_shot_n2.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">最大噪声成功率 <span class="math inline">\((1+q)/2\)</span></td>
+<td style="text-align: left;">§1 + §2 网格</td>
+<td style="text-align: left;"><code>zb265_noisy_finite_shot_n2.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">有限采样成功率 <span class="math inline">\(1-(1-(1+q)/2)^M\)</span></td>
+<td style="text-align: left;">§1 + §2</td>
+<td style="text-align: left;"><code>zb265_noisy_finite_shot_n2.json</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="边界-1">§4 边界</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=2,p=1\)</span> 的精确曲线</td>
+<td style="text-align: left;">导出（Zb249 公式 + 理想最大值 1）</td>
+<td style="text-align: left;">§1、§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">一般 <span class="math inline">\(N,p\)</span> 的噪声+采样下界</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">优化器（梯度法）在噪声/采样下收敛到该最大值的保证</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb241 定理 5.1）</strong>：本篇只给 <span class="math inline">\(N=2,p=1\)</span> 的精确曲线；一般 <span class="math inline">\(N,p\)</span> 的噪声+采样下界与优化器收敛保证仍开放。</p>
+<hr />
+<h3 id="自检与量纲-1">§5 自检与量纲</h3>
+<p>所有 <span class="math inline">\(q,M,P,S\)</span> 均为无量纲量。数值核对：理想网格最大 <span class="math inline">\(1\)</span>；<span class="math inline">\(q=0.9\)</span> 最大 <span class="math inline">\(0.95\)</span>、<span class="math inline">\(M=2\)</span> 给 <span class="math inline">\(0.9975\)</span>；<span class="math inline">\(q=0\)</span> 最大 <span class="math inline">\(0.5\)</span>、<span class="math inline">\(M=10\)</span> 给 <span class="math inline">\(0.999023\)</span>；脚本判据 1/1 通过，运行 1.1 秒。 ## 收录 3 · N=2 边 p=2 全环面随机初始化的 100 100 成功（数值）</p>
+<h3 id="摘要-3">摘要</h3>
+<p><strong>判定</strong>：对 <span class="math inline">\(N=2\)</span> 边、<span class="math inline">\(p=2\)</span>，从整个参数环面 <span class="math inline">\([0,2\pi)^4\)</span> 均匀随机取 <span class="math inline">\(100\)</span> 个初值，用 BFGS 最小化 <span class="math inline">\(F(\theta)=\langle C\rangle\)</span>，<span class="math inline">\(100/100\)</span> 达到 <span class="math inline">\(F\approx-1\)</span>（阈值 <span class="math inline">\(F&lt;-0.99\)</span>）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">初值数 <span class="math inline">\(M\)</span></td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td style="text-align: left;">成功数（<span class="math inline">\(F&lt;-0.99\)</span>）</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\min F\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.0000000000000004\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\max F\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.9999999999999967\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">均值 <span class="math inline">\(F\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.9999999999999997\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb266_full_torus_p2.py</code>，数据 <code>zb266_full_torus_p2.json</code>。）</p>
+<p>与 Zb249 的小邻域初值（<span class="math inline">\(0/200\)</span> 成功）和 Zb250 的 <span class="math inline">\(p=1\)</span> 全环面（<span class="math inline">\(300/300\)</span>）并列，<span class="math inline">\(p=2\)</span> 全环面随机初值同样全部成功（数值）。</p>
+<hr />
+<h3 id="设定-1">§1 设定</h3>
+<p><span class="math inline">\(G=P_2\)</span>（<span class="math inline">\(N=2\)</span>、<span class="math inline">\(m=1\)</span>），<span class="math inline">\(C=Z_1Z_2\)</span>，<span class="math inline">\(B=X_1+X_2\)</span>，<span class="math inline">\(|\psi_0\rangle=|++\rangle\)</span>。<span class="math inline">\(p=2\)</span>，参数 <span class="math inline">\(\theta=(\beta_1,\gamma_1,\beta_2,\gamma_2)\in[0,2\pi)^4\)</span>，目标 <span class="math inline">\(F(\theta)=\langle\psi(\theta)|C|\psi(\theta)\rangle\)</span>，成功阈值 <span class="math inline">\(F&lt;-0.99\)</span>。初值均匀分布于整个 <span class="math inline">\([0,2\pi)^4\)</span>，优化器 BFGS（<code>maxiter=200</code>，<code>gtol=1e-8</code>），随机种子 42。</p>
+<p><strong>判定</strong>：扫描量是整环面随机初值下 BFGS 的最终目标值（§1，P1）。</p>
+<hr />
+<h3 id="数值-1">§2 数值</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N,p\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2,2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">参数维数</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(M\)</span></td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td style="text-align: left;">成功（<span class="math inline">\(F&lt;-0.99\)</span>）</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\min F\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.0000000000000004\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(Q_{0.25}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1.0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">中位数</td>
+<td style="text-align: right;"><span class="math inline">\(-0.9999999999999998\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(Q_{0.75}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.9999999999999994\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\max F\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0.9999999999999967\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">运行时间</td>
+<td style="text-align: right;">2.4 秒</td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb266_full_torus_p2.py</code>，数据 <code>zb266_full_torus_p2.json</code>。）</p>
+<p><strong>判定</strong>：<span class="math inline">\(100\)</span> 个全环面初值全部收敛到 <span class="math inline">\(F=-1\)</span>（最大偏差 <span class="math inline">\(3.3\times10^{-15}\)</span>）（§2，P2）。</p>
+<hr />
+<h3 id="判定与指针-1">§3 判定与指针</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=2,p=2\)</span> 全环面 <span class="math inline">\(100/100\)</span> 成功</td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb266_full_torus_p2.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\max F=-0.9999999999999967\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb266_full_torus_p2.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">小邻域 <span class="math inline">\(0/200\)</span>（Zb249）与全环面全成功并存</td>
+<td style="text-align: left;">Zb249、§2</td>
+<td style="text-align: left;">Zb249 §3</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="边界-2">§4 边界</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=2,p=2\)</span> 全环面随机初值的数值成功率</td>
+<td style="text-align: left;">数值（BFGS，100 个初值）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">一般 <span class="math inline">\(N,p\)</span> 全环面随机初值的严格成功率下界</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">原点驻点陷阱（Zb249 定理 4.1）与全环面成功并存</td>
+<td style="text-align: left;">Zb249、§2</td>
+<td style="text-align: left;">Zb249 §4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb241 定理 5.1）</strong>：本篇只给 <span class="math inline">\(N=2,p=2\)</span> 的数值；一般 <span class="math inline">\(N,p\)</span> 随机初始化下的严格保证仍开放。</p>
+<hr />
+<h3 id="自检与量纲-2">§5 自检与量纲</h3>
+<p><span class="math inline">\(N,p,M,F\)</span> 均为无量纲量。数值核对：<span class="math inline">\(100/100\)</span> 成功；<span class="math inline">\(\min F=-1.0000000000000004\)</span>；<span class="math inline">\(\max F=-0.9999999999999967\)</span>；运行 2.4 秒；脚本判据 1/1 通过。 ## 收录 4 · C4 上 p=1 的基态成功概率上界：0.5399 与 V_1 正分离</p>
+<h3 id="摘要-4">摘要</h3>
+<p><strong>判定</strong>：在 <span class="math inline">\(N=4\)</span> 的 <span class="math inline">\(C_4\)</span> 上，<span class="math inline">\(p=1\)</span> 的最优参数使基态测量成功概率至多为 <span class="math display">\[
+\max_{\beta,\gamma}P_{\rm ground}=0.5398544579,
+\tag{0.1}
+\]</span> 同时能量期望的最小值为 <span class="math inline">\(-2\)</span>（基态能量 <span class="math inline">\(-4\)</span>）；因此取阈值 <span class="math inline">\(\eta&#39;=0.9\)</span> 时，即使全参数优化达到最优，端到端成功概率仍为 <span class="math inline">\(0\)</span>，而 <span class="math inline">\(V_1&gt;0\)</span>（Zb238 定理 1.1）。二者构成 <span class="math inline">\(p=1\)</span> 的<strong>表达能力分离</strong>（§2、§3）。</p>
+<hr />
+<h3 id="设定-2">§1 设定</h3>
+<p><span class="math inline">\(C_4\)</span> 的 <span class="math inline">\(C=Z_{01}+Z_{12}+Z_{23}+Z_{30}\)</span>，本征值 <span class="math inline">\(-4\)</span>（2 个态）、<span class="math inline">\(0\)</span>（12 个态）、<span class="math inline">\(4\)</span>（2 个态）；基态能量 <span class="math inline">\(-4\)</span>。<span class="math inline">\(p=1\)</span> 初态 <span class="math inline">\(|+\rangle^{\otimes4}\)</span>，参数 <span class="math inline">\((\beta,\gamma)\)</span>。成功概率取 <span class="math display">\[
+P_{\rm ground}(\beta,\gamma)=\sum_{x:C(x)=-4}|\langle x|\psi(\beta,\gamma)\rangle|^2.
+\tag{1.1}
+\]</span> 阈值（Zb249 的 <span class="math inline">\(\eta&#39;\)</span>）取 <span class="math inline">\(0.9\)</span>。对 <span class="math inline">\(17\times17\)</span> 网格全部初值做 BFGS 优化 <span class="math inline">\(P_{\rm ground}\)</span> 与 <span class="math inline">\(F=\langle C\rangle\)</span>。</p>
+<p><strong>判定</strong>：<span class="math inline">\(p=1\)</span> 的最大基态概率与最小能量期望是参数空间上的优化问题（§1，P1）。</p>
+<hr />
+<h3 id="数值-2">§2 数值</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">基态能量</td>
+<td style="text-align: right;"><span class="math inline">\(-4\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">最大 <span class="math inline">\(P_{\rm ground}\)</span></td>
+<td style="text-align: right;">0.5398544579</td>
+</tr>
+<tr>
+<td style="text-align: left;">对应角 <span class="math inline">\((\beta,\gamma)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\((0.426643,\ 1.144153)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">最小 <span class="math inline">\(F=\langle C\rangle\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-2.0000000000\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">对应角</td>
+<td style="text-align: right;"><span class="math inline">\((3.534292,\ 1.178097)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">阈值 <span class="math inline">\(\eta&#39;\)</span></td>
+<td style="text-align: right;">0.9</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(P_{\rm ground}\ge\eta&#39;\)</span></td>
+<td style="text-align: right;">否</td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb271_c4_p1_expressivity.py</code>，数据 <code>zb271_c4_p1_expressivity.json</code>。）</p>
+<p><strong>判定</strong>：<span class="math inline">\(p=1\)</span> 的基态测量成功概率最大值 <span class="math inline">\(0.539854&lt;0.9\)</span>；能量期望最小值 <span class="math inline">\(-2\)</span> 高于基态 <span class="math inline">\(-4\)</span>（§2，P2）。</p>
+<hr />
+<h3 id="判定与指针-2">§3 判定与指针</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\max P_{\rm ground}=0.539854\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb271_c4_p1_expressivity.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\min F=-2\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb271_c4_p1_expressivity.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">阈值 <span class="math inline">\(0.9\)</span> 下 <span class="math inline">\(p=1\)</span> 成功概率为 <span class="math inline">\(0\)</span></td>
+<td style="text-align: left;">§2</td>
+<td style="text-align: left;"><code>zb271_c4_p1_expressivity.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">同图 <span class="math inline">\(V_1&gt;0\)</span></td>
+<td style="text-align: left;">Zb238 定理 1.1</td>
+<td style="text-align: left;">Zb238 §1</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="边界-3">§4 边界</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_4,p=1\)</span> 的 <span class="math inline">\(\max P_{\rm ground}\)</span> 与 <span class="math inline">\(\min F\)</span></td>
+<td style="text-align: left;">数值（网格 + BFGS，含 289 初值）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(p=1\)</span> 的表达能力分离（<span class="math inline">\(V_1&gt;0\)</span> 但成功率 <span class="math inline">\(0\)</span>）</td>
+<td style="text-align: left;">导出（Zb238 + §2）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">一般 <span class="math inline">\(N,p\)</span> 的基态成功概率上界</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">一般 <span class="math inline">\(N,p\)</span> 的端到端成功率下界</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb241 定理 5.1）</strong>：本篇给出 <span class="math inline">\(C_4,p=1\)</span> 的表达能力上界；一般 <span class="math inline">\(N,p\)</span> 的基态成功概率上界与成功率下界仍开放。</p>
+<hr />
+<h3 id="自检与量纲-3">§5 自检与量纲</h3>
+<p><span class="math inline">\(N,p\)</span>、角度与概率均为无量纲量。数值核对：<span class="math inline">\(\max P_{\rm ground}=0.5398544579\)</span>；<span class="math inline">\(\min F=-2.0000000000\)</span>；阈值 <span class="math inline">\(0.9\)</span> 不满足；脚本判据 1/1 通过，运行 7.2 秒。 ## 收录 5 · C4 上 p=2 全环面随机初始化的 100 100 成功：深度分离</p>
+<h3 id="摘要-5">摘要</h3>
+<p><strong>判定</strong>：在 <span class="math inline">\(N=4\)</span> 的 <span class="math inline">\(C_4\)</span> 上，<span class="math inline">\(p=2\)</span> 从整个参数环面 <span class="math inline">\([0,2\pi)^4\)</span> 均匀随机取 <span class="math inline">\(100\)</span> 个初值，BFGS 全部达到基态能量 <span class="math inline">\(F=-4\)</span>（<span class="math inline">\(100/100\)</span>，阈值 <span class="math inline">\(F&lt;-3.9\)</span>）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">初值数 <span class="math inline">\(M\)</span></td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td style="text-align: left;">成功数（<span class="math inline">\(F&lt;-3.9\)</span>）</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\min F\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-4.0000000000000036\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\max F\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3.999999999999994\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">均值 <span class="math inline">\(F\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3.9999999999999987\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb272_c4_p2_full_torus.py</code>，数据 <code>zb272_c4_p2_full_torus.json</code>。）</p>
+<p>与 Zb250 的 <span class="math inline">\(p=1\)</span> 上界并列：<span class="math inline">\(p=1\)</span> 的最优基态成功概率仅 <span class="math inline">\(0.539854\)</span>，<span class="math inline">\(p=2\)</span> 全环面随机初值全部达到基态（数值）。</p>
+<hr />
+<h3 id="设定-3">§1 设定</h3>
+<p><span class="math inline">\(G=C_4\)</span>（<span class="math inline">\(N=4\)</span>，<span class="math inline">\(m=4\)</span>），<span class="math inline">\(C=Z_{01}+Z_{12}+Z_{23}+Z_{30}\)</span>，基态能量 <span class="math inline">\(-4\)</span>；<span class="math inline">\(B=\sum_iX_i\)</span>，初态 <span class="math inline">\(|+\rangle^{\otimes4}\)</span>。<span class="math inline">\(p=2\)</span>，参数 <span class="math inline">\(\theta=(\beta_1,\gamma_1,\beta_2,\gamma_2)\in[0,2\pi)^4\)</span>，目标 <span class="math inline">\(F(\theta)=\langle C\rangle\)</span>，成功阈值 <span class="math inline">\(F&lt;-3.9\)</span>。初值均匀分布于整个 <span class="math inline">\([0,2\pi)^4\)</span>；优化器 BFGS（<code>maxiter=300</code>，<code>gtol=1e-8</code>），随机种子 7。</p>
+<p><strong>判定</strong>：扫描量是整环面随机初值下 BFGS 的最终能量期望（§1，P1）。</p>
+<hr />
+<h3 id="数值-3">§2 数值</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N,p\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4,2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">参数维数</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(M\)</span></td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td style="text-align: left;">成功（<span class="math inline">\(F&lt;-3.9\)</span>）</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\min F\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-4.0000000000000036\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(Q_{0.25}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-4.000000000000000\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">中位数</td>
+<td style="text-align: right;"><span class="math inline">\(-3.9999999999999982\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(Q_{0.75}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3.999999999999997\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\max F\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3.999999999999994\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">运行时间</td>
+<td style="text-align: right;">4.7 秒</td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb272_c4_p2_full_torus.py</code>，数据 <code>zb272_c4_p2_full_torus.json</code>。）</p>
+<p><strong>判定</strong>：<span class="math inline">\(100\)</span> 个全环面初值全部收敛到 <span class="math inline">\(F=-4\)</span>（最大偏差 <span class="math inline">\(6\times10^{-15}\)</span>）（§2，P2）。</p>
+<hr />
+<h3 id="判定与指针-3">§3 判定与指针</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_4,p=2\)</span> 全环面 <span class="math inline">\(100/100\)</span> 成功</td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb272_c4_p2_full_torus.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\max F=-3.999999999999994\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb272_c4_p2_full_torus.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(p=1\)</span> 上界 <span class="math inline">\(0.539854\)</span> 与 <span class="math inline">\(p=2\)</span> 全成功并存</td>
+<td style="text-align: left;">Zb250、§2</td>
+<td style="text-align: left;">Zb250 §2</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="边界-4">§4 边界</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_4,p=2\)</span> 全环面随机初值的数值成功率</td>
+<td style="text-align: left;">数值（BFGS，100 初值）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">一般 <span class="math inline">\(N,p\)</span> 全环面随机初值的严格成功率下界</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(p\)</span> 增大时的表达能力阈值</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb241 定理 5.1）</strong>：本篇只给 <span class="math inline">\(C_4,p=2\)</span> 的数值；一般 <span class="math inline">\(N,p\)</span> 的严格保证与表达能力阈值仍开放。</p>
+<hr />
+<h3 id="自检与量纲-4">§5 自检与量纲</h3>
+<p><span class="math inline">\(N,p,M,F\)</span> 均为无量纲量。数值核对：<span class="math inline">\(100/100\)</span> 成功；<span class="math inline">\(\min F=-4.0000000000000036\)</span>；<span class="math inline">\(\max F=-3.999999999999994\)</span>；运行 4.7 秒；脚本判据 1/1 通过。 ## 收录 6 · C4 上 p=1 的噪声与有限采样成功率上界：q=1 时 M=2 仅 0.788</p>
+<h3 id="摘要-6">摘要</h3>
+<p><strong>判定</strong>：在 <span class="math inline">\(C_4\)</span>、<span class="math inline">\(p=1\)</span> 上，设每层后施加去极化 <span class="math inline">\(\mathcal N_q\)</span>，末态测量 <span class="math inline">\(M\)</span> 次。由 Zb250 的最大基态概率 <span class="math inline">\(p_0=0.5398544579\)</span> 与 <span class="math inline">\(P_{\rm unif}=2/16=0.125\)</span>，单次成功概率满足 <span class="math display">\[
+P_{\rm succ}^{\rm noisy}(q)\le q\,p_0+(1-q)\frac18,
+\tag{0.1}
+\]</span> 故 <span class="math inline">\(M\)</span> 次测量至少一次成功的端到端成功率上界为 <span class="math display">\[
+S_M(q)\le1-\bigl(1-q\,p_0-(1-q)/8\bigr)^M.
+\tag{0.2}
+\]</span> 例如 <span class="math inline">\(q=1,M=2\)</span> 时上界 <span class="math inline">\(0.7883&lt;0.9\)</span>；<span class="math inline">\(q=0.9,M=2\)</span> 时 <span class="math inline">\(0.7484&lt;0.9\)</span>（§2，表 1）。</p>
+<hr />
+<h3 id="推导-1">§1 推导</h3>
+<p>Zb250 §2 给出 <span class="math inline">\(p_0=\max_{\beta,\gamma}P_{\rm ground}=0.5398544579\)</span>。由 Zb249 推论 2.1， <span class="math display">\[
+P_{\rm succ}^{\rm noisy}(\theta,q)=qP_{\rm ground}(\theta)+(1-q)P_{\rm unif},
+\tag{1.1}
+\]</span> <span class="math inline">\(C_4\)</span> 基态态数 <span class="math inline">\(2\)</span>、总态数 <span class="math inline">\(16\)</span>，故 <span class="math inline">\(P_{\rm unif}=2/16=1/8\)</span>。对参数取最大得 (0.1)。由 Zb249 引理 3.1，<span class="math inline">\(S_M=1-(1-P_{\rm succ}^{\rm noisy})^M\)</span> 随 <span class="math inline">\(P_{\rm succ}^{\rm noisy}\)</span> 单调递增，代入 (0.1) 得 (0.2)。</p>
+<p><strong>判定</strong>：<span class="math inline">\(C_4,p=1\)</span> 的噪声+有限采样成功率上界由 <span class="math inline">\(p_0\)</span>、<span class="math inline">\(q\)</span>、<span class="math inline">\(M\)</span> 决定（§1，P1）。</p>
+<hr />
+<h3 id="数值-4">§2 数值</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(q\)</span></th>
+<th style="text-align: right;">单次上界 (0.1)</th>
+<th style="text-align: right;"><span class="math inline">\(M=1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(M=2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(M=5\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(M=10\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">0.539854</td>
+<td style="text-align: right;">0.539854</td>
+<td style="text-align: right;">0.788266</td>
+<td style="text-align: right;">0.979371</td>
+<td style="text-align: right;">0.999574</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">0.498369</td>
+<td style="text-align: right;">0.498369</td>
+<td style="text-align: right;">0.748366</td>
+<td style="text-align: right;">0.968237</td>
+<td style="text-align: right;">0.998991</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.7</td>
+<td style="text-align: right;">0.415398</td>
+<td style="text-align: right;">0.415398</td>
+<td style="text-align: right;">0.658241</td>
+<td style="text-align: right;">0.931719</td>
+<td style="text-align: right;">0.995338</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.332427</td>
+<td style="text-align: right;">0.332427</td>
+<td style="text-align: right;">0.554347</td>
+<td style="text-align: right;">0.867415</td>
+<td style="text-align: right;">0.982421</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.125000</td>
+<td style="text-align: right;">0.125000</td>
+<td style="text-align: right;">0.234375</td>
+<td style="text-align: right;">0.487091</td>
+<td style="text-align: right;">0.736924</td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb275_c4_p1_noise_shot_upper.py</code>，数据 <code>zb275_c4_p1_noise_shot_upper.json</code>。）</p>
+<p><strong>判定</strong>：<span class="math inline">\(q=1\)</span> 时 <span class="math inline">\(M=2\)</span> 上界 <span class="math inline">\(0.7883\)</span>；<span class="math inline">\(q=0.9,M=2\)</span> 为 <span class="math inline">\(0.7484\)</span>；<span class="math inline">\(q=0.5,M=5\)</span> 为 <span class="math inline">\(0.8674\)</span>；三者均低于阈值 <span class="math inline">\(0.9\)</span>（§2，P2）。</p>
+<hr />
+<h3 id="判定与指针-4">§3 判定与指针</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">单次噪声上界 <span class="math inline">\(q\,p_0+(1-q)/8\)</span></td>
+<td style="text-align: left;">§1 + Zb250</td>
+<td style="text-align: left;"><code>zb275_c4_p1_noise_shot_upper.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(M\)</span> 次上界 <span class="math inline">\(1-(1-P)^M\)</span></td>
+<td style="text-align: left;">§1 + Zb249</td>
+<td style="text-align: left;"><code>zb275_c4_p1_noise_shot_upper.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(q=1,M=2\)</span> 上界 <span class="math inline">\(0.788266&lt;0.9\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb275_c4_p1_noise_shot_upper.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(q=0.9,M=2\)</span> 上界 <span class="math inline">\(0.748366&lt;0.9\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb275_c4_p1_noise_shot_upper.json</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="边界-5">§4 边界</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_4,p=1\)</span> 噪声+有限采样上界</td>
+<td style="text-align: left;">导出（Zb250 + Zb249）</td>
+<td style="text-align: left;">§1、§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">一般 <span class="math inline">\(N,p\)</span> 噪声+有限采样上界</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">达到这些上界的参数优化保证</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb241 定理 5.1）</strong>：本篇给出 <span class="math inline">\(C_4,p=1\)</span> 的上界；一般 <span class="math inline">\(N,p\)</span> 的噪声+采样上界与相应优化保证仍开放。</p>
+<hr />
+<h3 id="自检与量纲-5">§5 自检与量纲</h3>
+<p><span class="math inline">\(q,M\)</span> 与概率均为无量纲量。数值核对：<span class="math inline">\(p_0=0.5398544579\)</span>、<span class="math inline">\(P_{\rm unif}=0.125\)</span>；<span class="math inline">\(q=1,M=2\)</span> 上界 <span class="math inline">\(0.788266\)</span>；<span class="math inline">\(q=0.9,M=2\)</span> 上界 <span class="math inline">\(0.748366\)</span>；<span class="math inline">\(q=0.5,M=5\)</span> 上界 <span class="math inline">\(0.867415\)</span>；脚本判据 1/1 通过，运行 0.0 秒。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb250,
+  title  = {小图端到端成功率的精确与数值分离：N=2 与 C4},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb250},
+  url    = {https://sdoygb.github.io/Zero/Zb250/}
+}</pre></div><div class="nav"><a href="../Zb249/">← Zb249</a><a href="../Zb251/">Zb251 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

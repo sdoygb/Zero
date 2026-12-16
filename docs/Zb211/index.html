@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb211 · 增益、截面与线型：从负吸收到通用公式</title>
+<meta name="description" content="增益、截面与线型：从负吸收到通用公式">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb211 · 增益、截面与线型：从负吸收到通用公式</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（合并篇：三部分）</td></tr><tr><th>前置</th><td>Zb200（激发与布居）、Zc040（振转谱）</td></tr><tr><th>关联脚本</th><td><details><summary>6 项</summary><div>`zb188_co2_laser.py`、`zb191_doppler_bridge.py`、`zb197_sigma_caliber.py`、`zb210_band_strength.py`、`zb213_residual_source.py`、`zb214_gain_formula.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>6 项</summary><div>`zb188_co2_laser.json`、`zb191_doppler_bridge.json`、`zb197_sigma_caliber.json`、`zb210_band_strength.json`、`zb213_residual_source.json`、`zb214_gain_formula.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-10</td></tr></table></div><p>各部分保留原节编号，前缀为部分字母（§A1、§B2……）；命题编号按部分加字母前缀。 ## 第 A 部分：增益、阈值与截面：负吸收、腔损耗与 20 倍口径</p>
+<h2 id="a.-摘要">A. 摘要</h2>
+<p>激光的增益是<strong>负吸收</strong>，阈值是<strong>单程增益等于单程损耗</strong>，截面是<strong>从线宽与爱因斯坦系数</strong>搭的桥。本篇把三者接起来，并给出一个 20 倍的口径差：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\text{增益}:\ \gamma&lt;0\iff P_{\rm abs}&lt;0,\ P_{\rm abs}=\pm0.9163\ (\gamma=\pm0.05);\\
+&amp;\text{阈值}:\ g_{\rm th}=\alpha+\tfrac1{2l}\ln\tfrac1{R_1R_2}=0.1313\ {\rm m}^{-1};\\
+&amp;\text{截面}:\ \sigma_{\rm peak}=\frac{A\lambda^2}{4\pi^2n^2\Delta\nu}=2.50\times10^{-19}\ {\rm cm}^2;\\
+&amp;\text{口径}:\ \sigma_{A_J}/\sigma_{A}=20.16,\ \text{残余因子 }6.34.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>五条结果</strong>：</p>
+<ol type="1">
+<li><strong>增益的符号（导出）</strong>：<span class="math inline">\(P_{\rm abs}=\gamma f^2\|U\|^2\)</span> 对 <span class="math inline">\(\gamma\)</span> 线性；<span class="math inline">\(\gamma=\pm0.05\)</span> 给 <span class="math inline">\(P_{\rm abs}=\pm0.9163\)</span>（同幅同相，只差符号）。</li>
+<li><strong>阈值（导出＋I）</strong>：腔是边界条件（I），<span class="math inline">\(g_{\rm th}=\alpha+\frac{1}{2l}\ln\frac{1}{R_1R_2}\)</span>；CO<span class="math inline">\(_2\)</span> 在 <span class="math inline">\(L=1\)</span> m、<span class="math inline">\(R_1R_2=0.85\)</span>、<span class="math inline">\(\alpha=0.05\)</span>/m 给 <span class="math inline">\(g_{\rm th}=0.1313\)</span> m<span class="math inline">\(^{-1}\)</span>。</li>
+<li><strong>截面的桥（C）</strong>：<span class="math inline">\(\sigma_{\rm peak}=A\lambda^2/(4\pi^2n^2\Delta\nu)\)</span>；氢 Lyman-<span class="math inline">\(\alpha\)</span> 标定给 <span class="math inline">\(2.34\times10^{-16}\)</span> m<span class="math inline">\(^2\)</span>，反算 Nd:YAG 给 <span class="math inline">\(A=388\)</span> s<span class="math inline">\(^{-1}\)</span>、红宝石 <span class="math inline">\(209\)</span> s<span class="math inline">\(^{-1}\)</span>。</li>
+<li><strong><span class="math inline">\(A\)</span> 与 <span class="math inline">\(\sigma\)</span> 的两条口径差 20.16 倍</strong>：<span class="math inline">\(A_J/A_\sigma=20.16\)</span>；口径因子 <span class="math inline">\(2\times(97.42/61.25)=3.18\)</span> 吃掉一部分，残余 <span class="math inline">\(6.34\)</span> 倍是 <span class="math inline">\(A_{\rm band}/f_J\)</span> 的数值口径。</li>
+<li><strong>增益的上限</strong>：<span class="math inline">\(g\le\sigma_{\rm peak}f_JN\)</span> 给 <span class="math inline">\(0.388\%\)</span>/cm（<span class="math inline">\(\sigma_{\rm exp}\)</span> 口径）与 <span class="math inline">\(7.82\%\)</span>/cm（<span class="math inline">\(\sigma_{A_J}\)</span> 口径，是前者的 <span class="math inline">\(20.16\)</span> 倍）；实测 <span class="math inline">\(0.5\%\)</span>/cm 与两者之比为 <span class="math inline">\(1.29\)</span> 与 <span class="math inline">\(0.064\)</span>。</li>
+</ol>
+<p><strong>一句话</strong>：<strong>增益、阈值、截面三段都有载件；20 倍的截面差是「两条截面口径」而非物理矛盾，残余 6.34 倍反映 <span class="math inline">\(A_{\rm band}/f_J\)</span> 的数值口径，需要外部标定——<span class="math inline">\(f\)</span> 本身不可由 Zero 推出（Zc039 命题 A4.2 只覆盖氢）。</strong></p>
+<hr />
+<h2 id="a1-增益是负吸收">§A1 增益是负吸收</h2>
+<blockquote>
+<p><strong>命题 A1.1（增益的符号）.</strong> 吸收功率 <span class="math inline">\(P_{\rm abs}=\gamma f^2\|U\|^2\)</span> 对 <span class="math inline">\(\gamma\)</span> 线性；<span class="math inline">\(\gamma&lt;0\)</span> 时 <span class="math inline">\(P_{\rm abs}&lt;0\)</span>，介质向场输能（增益）。</p>
+</blockquote>
+<p><em>证明.</em> Zb096 定理 7.1 把场写成 <span class="math inline">\(u=\operatorname{Re}[Ue^{ift}]\)</span> 代入阻尼受迫方程，周期平均得 <span class="math inline">\(P_{\rm abs}=\gamma f^2\|U\|^2\)</span>。该式对 <span class="math inline">\(\gamma\)</span> 是一次齐次，故 <span class="math inline">\(\gamma\to-\gamma\)</span> 给 <span class="math inline">\(P_{\rm abs}\to-P_{\rm abs}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值</strong>：<span class="math inline">\(\gamma=+0.05\)</span> 给 <span class="math inline">\(0.9163\)</span>，<span class="math inline">\(\gamma=-0.05\)</span> 给 <span class="math inline">\(-0.9163\)</span>，<span class="math inline">\(\gamma=0\)</span> 给 <span class="math inline">\(0\)</span>（同幅同相）。</p>
+<hr />
+<h2 id="a2-阈值">§A2 阈值</h2>
+<blockquote>
+<p><strong>命题 A2.1（阈值条件）.</strong> 单程增益等于单程损耗：</p>
+</blockquote>
+<p><span class="math display">\[
+g_{\rm th}=\alpha+\frac{1}{2l}\ln\frac{1}{R_1R_2}.
+\tag{2.1}
+\]</span></p>
+<p><em>证明.</em> 往返一周场幅乘 <span class="math inline">\(R_1R_2e^{(g-\alpha)2l}\)</span>；稳态要求该因子为 <span class="math inline">\(1\)</span>，取对数即得。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值</strong>（CO<span class="math inline">\(_2\)</span>，<span class="math inline">\(l=1\)</span> m、<span class="math inline">\(R_1=1\)</span>、<span class="math inline">\(R_2=0.85\)</span>、<span class="math inline">\(\alpha=0.05\)</span>/m）：<span class="math inline">\(g_{\rm th}=0.05+0.5\ln(1/0.85)=0.1313\)</span> m<span class="math inline">\(^{-1}\)</span>。Nd:YAG（<span class="math inline">\(l=0.1\)</span> m、<span class="math inline">\(R_1R_2=0.81\)</span>、<span class="math inline">\(\alpha=0.1\)</span>/m）给 <span class="math inline">\(1.354\)</span> m<span class="math inline">\(^{-1}\)</span>。</p>
+<p><strong>读法</strong>：阈值不是「粒子数反转达到某值」，是「增益超过损耗」；腔反射率进对数，腔越长阈值越低（但增益长度也变）。</p>
+<hr />
+<h2 id="a3-截面与两条口径">§A3 截面与两条口径</h2>
+<blockquote>
+<p><strong>命题 A3.1（峰值截面）.</strong> <span class="math inline">\(\sigma_{\rm peak}=A\lambda^2/(4\pi^2n^2\Delta\nu)\)</span>，其中 <span class="math inline">\(A\)</span> 是爱因斯坦系数、<span class="math inline">\(\Delta\nu\)</span> 是线宽。</p>
+</blockquote>
+<p><em>证明.</em> 受激截面是 <span class="math inline">\(A\)</span> 与线型峰值 <span class="math inline">\(g(\nu_0)\)</span> 的乘积；洛伦兹线型归一化要求峰值 <span class="math inline">\(\propto1/\Delta\nu\)</span>，代入 <span class="math inline">\(\lambda^2/(8\pi n^2)\)</span> 的态密度因子即得。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>两条口径</strong>：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">口径</th>
+<th style="text-align: left;">式</th>
+<th style="text-align: right;">CO<span class="math inline">\(_2\)</span> 值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(A_\sigma\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(A_{\rm band}/(4\pi^2n^2\Delta\nu)\cdot\lambda^2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.50\times10^{-19}\)</span> cm<span class="math inline">\(^2\)</span>（实验）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(A_J\)</span></td>
+<td style="text-align: left;">用 <span class="math inline">\(A\)</span> 的辐射寿命上限</td>
+<td style="text-align: right;"><span class="math inline">\(5.04\times10^{-18}\)</span> cm<span class="math inline">\(^2\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>比值 <span class="math inline">\(20.16\)</span></strong>；口径因子 <span class="math inline">\(2\times(97.42/61.25)=3.18\)</span>（两分支 × 线宽比）后残余 <span class="math inline">\(6.34\)</span>。</p>
+<p><strong>判定</strong>：<span class="math inline">\(20.16\)</span> 是<strong>两条口径</strong>（<span class="math inline">\(\sigma_{\rm exp}\)</span> 与 <span class="math inline">\(A_J\)</span> 反算）之差，不是同一口径内的矛盾；<span class="math inline">\(6.34\)</span> 是 <span class="math inline">\(A_{\rm band}/f_J\)</span> 的数值，<span class="math inline">\(f\)</span> 不可由 Zero 推出——Zc039 命题 A4.2 只给氢的闭式。</p>
+<hr />
+<h2 id="a4-增益的上限">§A4 增益的上限</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">口径</th>
+<th style="text-align: right;"><span class="math inline">\(g_{\max}\)</span> (cm<span class="math inline">\(^{-1}\)</span>)</th>
+<th style="text-align: right;">实测 <span class="math inline">\(0.5\%\)</span>/cm 与上限之比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\sigma_{\rm exp}=2.5\times10^{-19}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.88\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.29\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\sigma_{A_J}=5.04\times10^{-18}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7.81\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.064\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：上限把两条口径分开——<span class="math inline">\(\sigma_{\rm exp}\)</span> 的上限与实测差 <span class="math inline">\(1.3\)</span> 倍（<span class="math inline">\(T\)</span> 与 <span class="math inline">\(f_J\)</span> 口径），<span class="math inline">\(\sigma_{A_J}\)</span> 的上限高于实测 <span class="math inline">\(15.7\)</span> 倍。20 倍的口径差在上限处表现为「一个贴住实测、一个越过实测」。</p>
+<hr />
+<h2 id="a5-记账">§A5 记账</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">归属</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">增益符号</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">命题 A1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">阈值</td>
+<td style="text-align: left;">导出（腔为 I）</td>
+<td style="text-align: left;">命题 A2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">截面桥</td>
+<td style="text-align: left;">导出（<span class="math inline">\(A\)</span> 为 C）</td>
+<td style="text-align: left;">命题 A3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(20.16\)</span> / <span class="math inline">\(6.34\)</span></td>
+<td style="text-align: left;">导出（数值）</td>
+<td style="text-align: left;">§A3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\sigma_{\rm exp}\)</span>、<span class="math inline">\(A\)</span>、<span class="math inline">\(\alpha\)</span></td>
+<td style="text-align: left;"><strong>C</strong></td>
+<td style="text-align: left;">§A3–§A4</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="a6-边界">§A6 边界</h2>
+<ol type="1">
+<li><strong>阈值假设单模</strong>：多模各自阈值不变，但共享反转（ZbZb212）。</li>
+<li><strong><span class="math inline">\(A\)</span> 是 C</strong>：爱因斯坦系数由振子强度与能级给定，不由 Zero 导出；Zc039 命题 A4.2 只覆盖氢。</li>
+<li><strong><span class="math inline">\(6.34\)</span> 残余是数值口径</strong>：可能来自 <span class="math inline">\(A_{\rm band}\)</span> 的分支比或 <span class="math inline">\(f_J\)</span> 的转动配分，需外部数据判定。</li>
+<li><strong>阈值与增益都是线性近似</strong>：饱和后 <span class="math inline">\(g=g_0/(1+I/I_s)\)</span>（ZbZb213）。</li>
+</ol>
+<hr />
+<h2 id="a7-复跑">§A7 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zb186_laser_closure.py</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zb189_gain_damping_bridge.py</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zb197_sigma_caliber.py</span></code></pre></div>
+<h2 id="a.-自检">A. 自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">归属</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">命题 A1.1</td>
+<td style="text-align: left;">增益符号</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§A1 证明；<span class="math inline">\(\pm0.9163\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 A2.1</td>
+<td style="text-align: left;">阈值</td>
+<td style="text-align: left;">导出（I）</td>
+<td style="text-align: left;">§A2 证明；<span class="math inline">\(0.1313\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 A3.1</td>
+<td style="text-align: left;">截面桥</td>
+<td style="text-align: left;">导出（C）</td>
+<td style="text-align: left;">§A3 证明；<span class="math inline">\(20.16\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">量级</td>
+<td style="text-align: left;"><span class="math inline">\(1.29\)</span> 与 <span class="math inline">\(0.064\)</span></td>
+<td style="text-align: left;">导出（数值）</td>
+<td style="text-align: left;">§A4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话</strong>：<strong>增益是负吸收（<span class="math inline">\(\pm0.9163\)</span>）、阈值 <span class="math inline">\(0.1313\)</span> m<span class="math inline">\(^{-1}\)</span>、截面 <span class="math inline">\(2.5\times10^{-19}\)</span> cm<span class="math inline">\(^2\)</span>；20 倍差异是两条口径，残余 6.34 倍要外部标定 <span class="math inline">\(A_{\rm band}\)</span> 与 <span class="math inline">\(f_J\)</span>。</strong></p>
+<h2 id="第-b-部分增益残差的根源谱线峰归一化温度与混合比">第 B 部分：增益残差的根源：谱线峰归一化、温度与混合比</h2>
+<h2 id="b.-摘要">B. 摘要</h2>
+<p>实测小信号增益 <span class="math inline">\(0.5\%\)</span>/cm 与估计值之比是 <span class="math inline">\(1.29\)</span>。把它拆开：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\text{残差 }1.29=\underbrace{1.166}_{\text{Voigt 峰归一化}}\times\underbrace{1.107}_{T:\ 400\to373\ {\rm K}};\\
+&amp;\text{Voigt/Lorentz 峰比}=1.166,\ \text{反解 }\Delta\nu_V=97.48\ {\rm MHz};\\
+&amp;\text{严格上限 }g\le\sigma_VN=14.1\,\%/{\rm cm};\quad
+\text{估计 }g\simeq\sigma_Vf_JN;\\
+&amp;\text{1:1:8 混合比把估计压到 }0.057\,\%/{\rm cm}\ (\text{实测/估计}=8.85).
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>五条结果</strong>：</p>
+<ol type="1">
+<li><strong>归一化（命题 B1.1）</strong>：增益截面是 <span class="math inline">\((\lambda^2/8\pi)A\,g(0)\)</span>，<span class="math inline">\(g(0)\)</span> 是归一化线型的峰值；A 部分 用的是 Lorentz 峰 <span class="math inline">\(2/(\pi\Delta\nu_V)\)</span>。</li>
+<li><strong>Voigt 峰（命题 B2.1）</strong>：用 ZbZb212 的两个宽度算 Voigt 峰，比 Lorentz 峰大 <span class="math inline">\(1.166\)</span>；反解 <span class="math inline">\(\Delta\nu_V=97.48\)</span> MHz，与 97.46 差 <span class="math inline">\(0.02\%\)</span>——零参数。</li>
+<li><strong>残差分解（命题 B3.1）</strong>：用 Voigt 峰后 <span class="math inline">\(g(400\,{\rm K})=0.452\%\)</span>/cm，剩余比 <span class="math inline">\(1.107\)</span>，由 <span class="math inline">\(T=373\)</span> K 吸收。</li>
+<li><strong>严格上限（命题 B4.1）</strong>：<span class="math inline">\(\Delta N\le N\)</span> 给 <span class="math inline">\(g\le\sigma_VN=14.1\%\)</span>/cm；<span class="math inline">\(f_JN\)</span> 是「转动弛豫快＋纯 CO<span class="math inline">\(_2\)</span>」两条口径下的估计。</li>
+<li><strong>混合比（命题 B4.2）</strong>：1:1:8 的进气把 CO<span class="math inline">\(_2\)</span> 分压降到 1/8，估计值 <span class="math inline">\(0.057\%\)</span>/cm，实测与它差 <span class="math inline">\(8.85\)</span> 倍。</li>
+</ol>
+<p><strong>一句话</strong>：<strong>残差的第一半是 Zero 内部的归一化问题——增益要乘 Voigt 峰（<span class="math inline">\(1.166\)</span>），不是 Lorentz 峰；第二半由 <span class="math inline">\(T\)</span>（<span class="math inline">\(373\)</span> K）吸收；而比这两者都大的是一个未登记的口径——气体混合比，它能把「估计」整体挪一个量级。</strong></p>
+<hr />
+<h2 id="b1-线型的峰归一化">§B1 线型的峰归一化</h2>
+<blockquote>
+<p><strong>命题 B1.1（增益截面与线型峰值）.</strong> 受激截面</p>
+</blockquote>
+<p><span class="math display">\[
+\sigma(\nu)=\frac{\lambda^2}{8\pi}\,A\,g(\nu),\qquad \int g\,d\nu=1,
+\tag{1.1}
+\]</span></p>
+<p>故线心截面 <span class="math inline">\(\sigma_{\rm peak}=(\lambda^2/8\pi)A\,g(0)\)</span>。</p>
+<p><em>证明.</em> 爱因斯坦 <span class="math inline">\(A\)</span> 与 <span class="math inline">\(B\)</span> 的关系给 <span class="math inline">\(B_{ul}=\lambda^3A/(8\pi h)\)</span>；受激速率 <span class="math inline">\(B_{ul}I g(\nu)/c\)</span> 除以光子通量 <span class="math inline">\(I/(h\nu)\)</span> 得截面 <span class="math inline">\(\sigma=(\lambda^2/8\pi)A\,g(\nu)\)</span>（<span class="math inline">\(h\nu\cdot c/\lambda\)</span> 换算）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：<span class="math inline">\(g(0)\)</span> 由线型定。Lorentz 线型给 <span class="math inline">\(g_L(0)=2/(\pi\Delta\nu_L)\)</span>，正是 A 部分 的 <span class="math inline">\(\sigma_{\rm peak}=A\lambda^2/(4\pi^2\Delta\nu)\)</span>；用 Voigt 的 FWHM 套 Lorentz 公式，就把峰值算小了。</p>
+<hr />
+<h2 id="b2-voigt-峰">§B2 Voigt 峰</h2>
+<blockquote>
+<p><strong>命题 B2.1（Voigt 峰与宽度自洽）.</strong> 取 <span class="math inline">\(\Delta\nu_D=61.27\)</span> MHz（<span class="math inline">\(T=400\)</span> K、<span class="math inline">\(M=44\)</span> u）、<span class="math inline">\(\Delta\nu_{\rm coll}=57.33\)</span> MHz：</p>
+</blockquote>
+<p><span class="math display">\[
+g_V(0)=\frac{H(a,0)}{\sigma_G\sqrt{2\pi}},\quad
+a=\frac{\gamma}{\sigma_G\sqrt2},\quad
+H(a,0)=e^{a^2}{\rm erfc}(a),
+\tag{2.1}
+\]</span></p>
+<p>给 <span class="math inline">\(g_V(0)/g_L(0)=1.166\)</span>，反解 <span class="math inline">\(\Delta\nu_V=97.48\)</span> MHz（与 97.46 差 <span class="math inline">\(0.02\%\)</span>）。</p>
+<p><em>证明.</em> Voigt 是 Gaussian（<span class="math inline">\(\sigma_G=\Delta\nu_D/(2\sqrt{2\ln2})=26.02\)</span> MHz）与 Lorentz（HWHM <span class="math inline">\(\gamma=28.67\)</span> MHz）的卷积；其峰值即 <span class="math inline">\(H(a,0)/(\sigma_G\sqrt2\pi)\)</span>；<span class="math inline">\(a=0.779\)</span>、<span class="math inline">\(H=0.498\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>判定</strong>：两个宽度都来自 Zero（多普勒由 <span class="math inline">\(T\)</span>、<span class="math inline">\(M\)</span>；碰撞宽由 <span class="math inline">\(\sigma_{\rm coll}\)</span>），所以 <span class="math inline">\(1.166\)</span> 是<strong>零参数的内部修正</strong>。</p>
+<hr />
+<h2 id="b3-残差分解">§B3 残差分解</h2>
+<blockquote>
+<p><strong>命题 B3.1（残差的乘法分解）.</strong> 用 Voigt 峰重算：</p>
+</blockquote>
+<p><span class="math display">\[
+g(400\,{\rm K})=\sigma_Vf_JN=0.452\,\%/{\rm cm},\qquad
+\frac{g_0}{g(400)}=1.107;
+\tag{3.1}
+\]</span></p>
+<p><span class="math inline">\(g(T)=g_0\)</span> 给 <span class="math inline">\(T=373\)</span> K。</p>
+<p><em>证明.</em> 由命题 B2.1 的 <span class="math inline">\(\sigma_V=2.91\times10^{-19}\)</span> cm<span class="math inline">\(^2\)</span>；<span class="math inline">\(N(T)=P/(k_BT)\)</span>、<span class="math inline">\(f_J(T)\)</span> 由 Boltzmann 分布（ZbZb213 命题 B1.1）；对 <span class="math inline">\(T\)</span> 单调下降，二分求解。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：<span class="math inline">\(1.29=1.166\times1.107\)</span>——第一因子是内部归一化，第二因子是温度口径（<span class="math inline">\(T\)</span> 为 C，见 ZbZb213 §E9）。</p>
+<hr />
+<h2 id="b4-严格上限与混合比">§B4 严格上限与混合比</h2>
+<blockquote>
+<p><strong>命题 B4.1（严格上限）.</strong> <span class="math inline">\(\Delta N=N_{001}-N_{100}\le N\)</span>，故</p>
+</blockquote>
+<p><span class="math display">\[
+g\le\sigma_VN=14.1\,\%/{\rm cm}.
+\tag{4.1}
+\]</span></p>
+<p><em>证明.</em> 反转不超过分子总数；乘受激截面。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：<span class="math inline">\(f_JN\)</span> 是「转动弛豫快、上下能级同 <span class="math inline">\(J\)</span> 分布」时的估计，不是上限。<span class="math inline">\(g_0=0.5\%\)</span>/cm 是严格上限的 <span class="math inline">\(3.5\%\)</span>——这个分数才是”反转效率”的实测值。</p>
+<blockquote>
+<p><strong>命题 B4.2（混合比的量级）.</strong> CO<span class="math inline">\(_2\)</span> 分压为总压的 <span class="math inline">\(x\)</span> 时，<span class="math inline">\(N_{\rm CO_2}=xN\)</span>：</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(N_{\rm CO_2}\)</span> (cm<span class="math inline">\(^{-3}\)</span>)</th>
+<th style="text-align: right;"><span class="math inline">\(g\)</span> (%/cm)</th>
+<th style="text-align: right;"><span class="math inline">\(g_0/g\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1（纯 CO<span class="math inline">\(_2\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(4.83\times10^{17}\)</span></td>
+<td style="text-align: right;">0.452</td>
+<td style="text-align: right;">1.11</td>
+</tr>
+<tr>
+<td style="text-align: left;">0.25</td>
+<td style="text-align: right;"><span class="math inline">\(1.21\times10^{17}\)</span></td>
+<td style="text-align: right;">0.113</td>
+<td style="text-align: right;">4.43</td>
+</tr>
+<tr>
+<td style="text-align: left;">0.125（1:1:8）</td>
+<td style="text-align: right;"><span class="math inline">\(6.04\times10^{16}\)</span></td>
+<td style="text-align: right;">0.057</td>
+<td style="text-align: right;">8.85</td>
+</tr>
+<tr>
+<td style="text-align: left;">0.10</td>
+<td style="text-align: right;"><span class="math inline">\(4.83\times10^{16}\)</span></td>
+<td style="text-align: right;">0.045</td>
+<td style="text-align: right;">11.1</td>
+</tr>
+</tbody>
+</table>
+<p><em>证明.</em> <span class="math inline">\(N_{\rm CO_2}=xP/(k_BT)\)</span>，其余因子不变。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>判定</strong>：混合比是比 <span class="math inline">\(T\)</span> 更强的一个口径——它能把估计整体挪一个量级，而库内没有登记这一项。</p>
+<hr />
+<h2 id="b5-记账">§B5 记账</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">归属</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">线型峰归一化</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">命题 B1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Voigt 峰比 <span class="math inline">\(1.166\)</span></td>
+<td style="text-align: left;">导出（C：<span class="math inline">\(\Delta\nu_{\rm coll}\)</span>）</td>
+<td style="text-align: left;">命题 B2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">残差分解与 <span class="math inline">\(T=373\)</span> K</td>
+<td style="text-align: left;">导出（C：<span class="math inline">\(T\)</span>）</td>
+<td style="text-align: left;">命题 B3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">严格上限 <span class="math inline">\(\sigma_VN\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">命题 B4.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">混合比口径</td>
+<td style="text-align: left;">未登记（外部）</td>
+<td style="text-align: left;">命题 B4.2</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="b6-边界">§B6 边界</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(T\)</span> 是 C</strong>：功率平衡欠定（ZbZb213 §E9），<span class="math inline">\(373\)</span> K 是反解值，不是推导值。</li>
+<li><strong><span class="math inline">\(\Delta\nu_{\rm coll}\)</span> 是外部标定</strong>：<span class="math inline">\(57.33\)</span> MHz 进 <span class="math inline">\(a\)</span>，故 <span class="math inline">\(1.166\)</span> 对它有弱依赖（<span class="math inline">\(\pm10\%\)</span> 的碰撞宽给 <span class="math inline">\(1.16\)</span>–<span class="math inline">\(1.17\)</span>）。</li>
+<li><strong>转动弛豫快是 C</strong>：<span class="math inline">\(\Delta N=f_JN\)</span> 的估计以它为条件（ZbZb213 §E9）。</li>
+<li><strong>混合比未登记</strong>：库内没有进气配比，故 <span class="math inline">\(N_{\rm CO_2}\)</span> 有一个最多约 <span class="math inline">\(10\)</span> 倍的未知因子。</li>
+</ol>
+<hr />
+<h2 id="b7-复跑">§B7 复跑</h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zb213_residual_source.py</span></code></pre></div>
+<p><strong>核对数</strong>（<code>ZeroGPU/results/zb213_residual_source.json</code>）：Voigt/Lorentz 峰比 <span class="math inline">\(1.1655\)</span>；反解 <span class="math inline">\(\Delta\nu_V=97.48\)</span> MHz；<span class="math inline">\(\sigma_V=2.91\times10^{-19}\)</span> cm<span class="math inline">\(^2\)</span>；<span class="math inline">\(g(400\,{\rm K})=0.452\%\)</span>/cm；剩余比 <span class="math inline">\(1.107\)</span>；<span class="math inline">\(T^*=372.9\)</span> K；严格上限 <span class="math inline">\(14.1\%\)</span>/cm；1:1:8 给 <span class="math inline">\(0.057\%\)</span>/cm（比 <span class="math inline">\(8.85\)</span>）。判据 7 项全 PASS。</p>
+<h2 id="b.-自检">B. 自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">归属</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">命题 B1.1</td>
+<td style="text-align: left;">截面与线型峰</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§B1 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 B2.1</td>
+<td style="text-align: left;">Voigt 峰 <span class="math inline">\(1.166\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§B2 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 B3.1</td>
+<td style="text-align: left;">残差 <span class="math inline">\(1.29=1.166\times1.107\)</span></td>
+<td style="text-align: left;">导出（C：<span class="math inline">\(T\)</span>）</td>
+<td style="text-align: left;">§B3 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 B4.1</td>
+<td style="text-align: left;">严格上限 <span class="math inline">\(14.1\%\)</span>/cm</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§B4 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 B4.2</td>
+<td style="text-align: left;">混合比表</td>
+<td style="text-align: left;">导出（口径未登记）</td>
+<td style="text-align: left;">§B4 证明</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话</strong>：<strong>残差的根源不是新物理，是两处归一化：增益必须乘 Voigt 峰（<span class="math inline">\(1.166\)</span>，Zero 内部可算）；余下的 <span class="math inline">\(1.107\)</span> 由 <span class="math inline">\(T=373\)</span> K 吸收；而真正决定”估计”量级的是气体混合比——库内未登记，1:1:8 会把估计压到 <span class="math inline">\(0.057\%\)</span>/cm。</strong></p>
+<h2 id="第-c-部分增益的通用公式配比温度与线型的闭式">第 C 部分：增益的通用公式：配比、温度与线型的闭式</h2>
+<h2 id="c.-摘要">C. 摘要</h2>
+<p>把 B 部分 的三处口径（线型峰、温度、配比）写成一条闭式。<strong>函数形式是正向推导的</strong>：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+g(\nu_0;x,T,p,J)&amp;=\frac{\lambda_J^2}{8\pi}\,A\;\frac{xp}{k_BT}\;f_J(T)\;g_V(0;T,p)\;\eta_{\rm inv},\\
+f_J(T)&amp;=\frac{(2J+1)e^{-hcBJ(J+1)/k_BT}}{Q(T)},\quad Q=\sum_{j}(2j+1)e^{-hcBj(j+1)/k_BT},\\
+\Delta\nu_D&amp;=\frac{2}{\lambda_J}\sqrt{\frac{2k_BT\ln2}{M}},\quad
+g_V(0)=\frac{e^{a^2}{\rm erfc}(a)}{\sigma_G\sqrt{2\pi}},\quad
+a=\frac{\gamma_L}{\sigma_G\sqrt2}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>唯一的标定常数是 <span class="math inline">\(A\)</span></strong>（带强度，C）；其余因子全部由 Zero 的谱与统计给出。因此：</p>
+<ul>
+<li><strong>绝对增益</strong>：给定 <span class="math inline">\(A\)</span>，各处可算；<span class="math inline">\(A\)</span> 由<strong>一个</strong>参考点定（纯 CO<span class="math inline">\(_2\)</span>、<span class="math inline">\(T=373\)</span> K 处 <span class="math inline">\(g_0=0.5\%\)</span>/cm）。</li>
+<li><strong>比值与形状</strong>：<strong>与 <span class="math inline">\(A\)</span> 无关</strong>，是零参数预言。</li>
+</ul>
+<p><strong>五条结果</strong>：</p>
+<ol type="1">
+<li><strong>通用式（命题 C1.1）</strong>：<span class="math inline">\(g\)</span> 对 <span class="math inline">\(x\)</span>、<span class="math inline">\(T\)</span>、<span class="math inline">\(p\)</span>、<span class="math inline">\(J\)</span> 全闭式；<span class="math inline">\(A\)</span> 是唯一标定。</li>
+<li><strong>零参数预言（命题 C2.1）</strong>：<span class="math inline">\(g(300\,{\rm K})/g(400\,{\rm K})=1.58\)</span>；最强支线在 400 K 落在 <span class="math inline">\(J=19\)</span>（P(20)）、在 300 K 落到 <span class="math inline">\(J=16\)</span>（P(17)）。</li>
+<li><strong>等增益曲线（命题 C3.1）</strong>：<span class="math inline">\(x\,f_J(T)\,g_V(0;T)/T=\text{const}\)</span>——数据只定这个组合。</li>
+<li><strong><span class="math inline">\(x\le1\)</span> 要求 <span class="math inline">\(T\le373\)</span> K</strong>：<span class="math inline">\(x^*(373)=0.97\)</span>、<span class="math inline">\(x^*(400)=1.09\)</span>。</li>
+<li><strong><span class="math inline">\(x_{\min}=0.41\)</span></strong>：低于它的混合气在任何温度都到不了 <span class="math inline">\(0.5\%\)</span>/cm；1:1:8（<span class="math inline">\(x=0.125\)</span>）差 <span class="math inline">\(3.3\)</span> 倍。</li>
+</ol>
+<p><strong>一句话</strong>：<strong>函数形式与比值是推导的，绝对归一有一个标定常数 <span class="math inline">\(A\)</span>；<span class="math inline">\(373\)</span> K 是反解（给定纯 CO<span class="math inline">\(_2\)</span> 与 <span class="math inline">\(g_0\)</span> 后解出的温度），不是推导值。</strong></p>
+<hr />
+<h2 id="c1-通用公式推导">§C1 通用公式（推导）</h2>
+<blockquote>
+<p><strong>命题 C1.1（闭式）.</strong> 稳态、单支线 <span class="math inline">\(J\)</span>、上下能级同 <span class="math inline">\(J\)</span> 的热分布下：</p>
+</blockquote>
+<p><span class="math display">\[
+g=\frac{\lambda_J^2}{8\pi}A\,\Delta N,\qquad
+\Delta N=\eta_{\rm inv}\,N_{\rm CO_2}f_J(T),\qquad
+N_{\rm CO_2}=\frac{xp}{k_BT}.
+\tag{1.1}
+\]</span></p>
+<p><em>证明.</em> 受激截面 <span class="math inline">\(\sigma=(\lambda^2/8\pi)A\,g_V(0)\)</span>（命题 B1.1：爱因斯坦 <span class="math inline">\(A\)</span>–<span class="math inline">\(B\)</span> 关系乘归一化线型峰值）；增益 <span class="math inline">\(g=\sigma\Delta N\)</span>；<span class="math inline">\(\Delta N\)</span> 的上界是 <span class="math inline">\(N_{\rm CO_2}f_J\)</span>（同 <span class="math inline">\(J\)</span> 的热份额，转动弛豫快）；分压 <span class="math inline">\(xp\)</span> 给数密度。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Zero 给的部分</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">因子</th>
+<th style="text-align: left;">归属</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\lambda_J\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;"><span class="math inline">\(\nu_J\)</span> 由 <span class="math inline">\(B\)</span> 与 <span class="math inline">\(J\)</span>（Zc040）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(f_J(T)\)</span></td>
+<td style="text-align: left;">导出（C：<span class="math inline">\(T\)</span>）</td>
+<td style="text-align: left;">转动配分（ZbZb213 命题 B1.1）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\Delta\nu_D(T)\)</span></td>
+<td style="text-align: left;">导出（C：<span class="math inline">\(T\)</span>、<span class="math inline">\(M\)</span>）</td>
+<td style="text-align: left;">多普勒</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(g_V(0)\)</span></td>
+<td style="text-align: left;">导出（C：<span class="math inline">\(\gamma_i\)</span>）</td>
+<td style="text-align: left;">Voigt（命题 B2.1）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;"><span class="math inline">\(p/k_BT\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>C／I</strong>：<span class="math inline">\(A\)</span>（带强度）、<span class="math inline">\(x\)</span>（配比）、<span class="math inline">\(p\)</span>（总压）、<span class="math inline">\(\gamma_i\)</span>（各物种碰撞宽系数）、<span class="math inline">\(\eta_{\rm inv}\)</span>（反转效率）。</p>
+<hr />
+<h2 id="c1.5-标定审计">§C1.5 标定审计</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: left;">来源</th>
+<th style="text-align: left;">在本式里的角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\lambda_J\)</span>、<span class="math inline">\(f_J\)</span>、<span class="math inline">\(\Delta\nu_D\)</span>、<span class="math inline">\(g_V(0)\)</span>、<span class="math inline">\(N\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">形状与 <span class="math inline">\(x,T,p,J\)</span> 依赖</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(A\)</span></td>
+<td style="text-align: left;"><strong>C</strong>（Zc039 只覆盖氢）</td>
+<td style="text-align: left;"><strong>唯一的乘法标定</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\gamma_i\)</span></td>
+<td style="text-align: left;">C（外部）</td>
+<td style="text-align: left;">线宽</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\eta_{\rm inv}\)</span></td>
+<td style="text-align: left;">定义（<span class="math inline">\(\le1\)</span>）</td>
+<td style="text-align: left;">反转效率</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(373\)</span> K</td>
+<td style="text-align: left;"><strong>反解</strong>（由 <span class="math inline">\(g_0\)</span> 与纯 CO<span class="math inline">\(_2\)</span> 口径）</td>
+<td style="text-align: left;">不是推导值</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定</strong>：绝对值每处都要 <span class="math inline">\(A\)</span>；一条参考点定出 <span class="math inline">\(A\)</span> 之后，其他 <span class="math inline">\((x,T,p,J)\)</span> 的值都是预言。</p>
+<hr />
+<h2 id="c2-零参数预言与-a-无关">§C2 零参数预言（与 <span class="math inline">\(A\)</span> 无关）</h2>
+<blockquote>
+<p><strong>命题 C2.1（比值与支线形状）.</strong> 对同一支线的不同 <span class="math inline">\(T\)</span>、或同一 <span class="math inline">\(T\)</span> 的不同 <span class="math inline">\(J\)</span>，<span class="math inline">\(A\)</span> 抵消：</p>
+</blockquote>
+<p><span class="math display">\[
+\frac{g(x_1,T_1,J_1)}{g(x_2,T_2,J_2)}=
+\frac{x_1}{x_2}\cdot\frac{T_2}{T_1}\cdot
+\frac{f_{J_1}(T_1)g_V(0;T_1)}{f_{J_2}(T_2)g_V(0;T_2)}\cdot
+\frac{\lambda_{J_1}^2}{\lambda_{J_2}^2}.
+\tag{2.1}
+\]</span></p>
+<p><em>证明.</em> 由命题 C1.1 取比值，<span class="math inline">\(A\)</span> 与 <span class="math inline">\(p\)</span>、<span class="math inline">\(\eta_{\rm inv}\)</span> 约去。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值</strong>（<span class="math inline">\(p=20\)</span> Torr、<span class="math inline">\(\eta_{\rm inv}=1\)</span>）：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">预言</th>
+<th style="text-align: right;">值</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(g(300\,{\rm K})/g(400\,{\rm K})\)</span>（同配比）</td>
+<td style="text-align: right;"><strong>1.58</strong></td>
+<td style="text-align: left;"><span class="math inline">\(f_J/T\cdot g_V\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(g(x=1)/g(x=0.5)\)</span></td>
+<td style="text-align: right;">2.00</td>
+<td style="text-align: left;">线性</td>
+</tr>
+<tr>
+<td style="text-align: left;">P(18)/P(20)</td>
+<td style="text-align: right;">1.002</td>
+<td style="text-align: left;">支线平坦</td>
+</tr>
+<tr>
+<td style="text-align: left;">最强支线（400 K）</td>
+<td style="text-align: right;"><span class="math inline">\(J=19\)</span>（P(20)）</td>
+<td style="text-align: left;"><span class="math inline">\(\lambda_J^2f_Jg_V\)</span> 的极大</td>
+</tr>
+<tr>
+<td style="text-align: left;">最强支线（300 K）</td>
+<td style="text-align: right;"><span class="math inline">\(J=16\)</span>（P(17)）</td>
+<td style="text-align: left;">同上</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定</strong>：<strong>最强支线落在 P(20)</strong> 是零参数结果——它由 Boltzmann 峰（<span class="math inline">\(J_{\max}\approx18.4\)</span>）与 <span class="math inline">\(\lambda_J^2\)</span> 的轻微倾斜共同定，与实验选用的谱线一致。300 K 时峰移到 P(17)：这是可测的预言（换温后哪条线最强）。</p>
+<hr />
+<h2 id="c3-等增益曲线">§C3 等增益曲线</h2>
+<blockquote>
+<p><strong>命题 C3.1（等增益是一维族）.</strong> 固定 <span class="math inline">\(g=g_0\)</span> 时</p>
+</blockquote>
+<p><span class="math display">\[
+x(T)=g_0\frac{8\pi}{\lambda_J^2A\eta_{\rm inv}}\cdot\frac{k_BT}{p\,f_J(T)g_V(0;T)}.
+\tag{3.1}
+\]</span></p>
+<p><em>证明.</em> 由命题 C1.1 直接解出 <span class="math inline">\(x\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值</strong>（<span class="math inline">\(g_0=0.5\%\)</span>/cm、<span class="math inline">\(\eta_{\rm inv}=1\)</span>，纯 CO<span class="math inline">\(_2\)</span> 在 373 K 处标定 <span class="math inline">\(A\)</span>）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(T\)</span> (K)</th>
+<th style="text-align: right;"><span class="math inline">\(f_J\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(g_V(0)\)</span> (MHz<span class="math inline">\(^{-1}\)</span>)</th>
+<th style="text-align: right;"><span class="math inline">\(g\)</span>（<span class="math inline">\(x=1\)</span>，%/cm）</th>
+<th style="text-align: right;"><span class="math inline">\(x^*\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">0.03768</td>
+<td style="text-align: right;">0.00870</td>
+<td style="text-align: right;">1.212</td>
+<td style="text-align: right;">0.407</td>
+</tr>
+<tr>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">0.03731</td>
+<td style="text-align: right;">0.00837</td>
+<td style="text-align: right;">0.917</td>
+<td style="text-align: right;">0.533</td>
+</tr>
+<tr>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">0.03584</td>
+<td style="text-align: right;">0.00809</td>
+<td style="text-align: right;">0.714</td>
+<td style="text-align: right;">0.690</td>
+</tr>
+<tr>
+<td style="text-align: right;">350</td>
+<td style="text-align: right;">0.03401</td>
+<td style="text-align: right;">0.00783</td>
+<td style="text-align: right;">0.556</td>
+<td style="text-align: right;">0.875</td>
+</tr>
+<tr>
+<td style="text-align: right;">373</td>
+<td style="text-align: right;">0.03313</td>
+<td style="text-align: right;">0.00773</td>
+<td style="text-align: right;">0.508</td>
+<td style="text-align: right;">0.971</td>
+</tr>
+<tr>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">0.03211</td>
+<td style="text-align: right;">0.00761</td>
+<td style="text-align: right;">0.452</td>
+<td style="text-align: right;">1.091</td>
+</tr>
+<tr>
+<td style="text-align: right;">450</td>
+<td style="text-align: right;">0.03029</td>
+<td style="text-align: right;">0.00741</td>
+<td style="text-align: right;">0.370</td>
+<td style="text-align: right;">1.336</td>
+</tr>
+<tr>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">0.02858</td>
+<td style="text-align: right;">0.00723</td>
+<td style="text-align: right;">0.306</td>
+<td style="text-align: right;">1.612</td>
+</tr>
+</tbody>
+</table>
+<p><strong>四组配比 × 四个温度</strong>（%<span class="math inline">\(/cm\)</span>，<span class="math inline">\(\eta_{\rm inv}=1\)</span>）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(x\)</span>  <span class="math inline">\(T\)</span></th>
+<th style="text-align: right;">300 K</th>
+<th style="text-align: right;">373 K</th>
+<th style="text-align: right;">400 K</th>
+<th style="text-align: right;">500 K</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1（纯 CO<span class="math inline">\(_2\)</span>）</td>
+<td style="text-align: right;">0.714</td>
+<td style="text-align: right;">0.508</td>
+<td style="text-align: right;">0.452</td>
+<td style="text-align: right;">0.306</td>
+</tr>
+<tr>
+<td style="text-align: left;">0.5</td>
+<td style="text-align: right;">0.357</td>
+<td style="text-align: right;">0.254</td>
+<td style="text-align: right;">0.226</td>
+<td style="text-align: right;">0.153</td>
+</tr>
+<tr>
+<td style="text-align: left;">0.25</td>
+<td style="text-align: right;">0.179</td>
+<td style="text-align: right;">0.127</td>
+<td style="text-align: right;">0.113</td>
+<td style="text-align: right;">0.076</td>
+</tr>
+<tr>
+<td style="text-align: left;">0.125（1:1:8）</td>
+<td style="text-align: right;">0.089</td>
+<td style="text-align: right;">0.063</td>
+<td style="text-align: right;">0.057</td>
+<td style="text-align: right;">0.038</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定</strong>：<span class="math inline">\(x^*\)</span> 随 <span class="math inline">\(T\)</span> 单调升；<span class="math inline">\(T&lt;373\)</span> K 时 <span class="math inline">\(x^*&lt;1\)</span>（可用稀释补），<span class="math inline">\(T&gt;373\)</span> K 时 <span class="math inline">\(x^*&gt;1\)</span>（纯 CO<span class="math inline">\(_2\)</span> 也不够）。</p>
+<hr />
+<h2 id="c4-最小配比">§C4 最小配比</h2>
+<blockquote>
+<p><strong>命题 C4.1（<span class="math inline">\(x_{\min}\)</span>）.</strong> <span class="math inline">\(g(x,T)\)</span> 对 <span class="math inline">\(T\)</span> 在 <span class="math inline">\(T=200\)</span> K 以上单调降，故</p>
+</blockquote>
+<p><span class="math display">\[
+x_{\min}=\frac{g_0}{g(1,200\,{\rm K})}=0.41.
+\tag{4.1}
+\]</span></p>
+<p><em>证明.</em> <span class="math inline">\(g\)</span> 对 <span class="math inline">\(T\)</span> 的导数由 <span class="math inline">\(f_J(T)/T\cdot g_V(0;T)\)</span> 的单调性定：<span class="math inline">\(f_J\)</span> 在 <span class="math inline">\(T\gtrsim213\)</span> K 后缓降、<span class="math inline">\(1/T\)</span> 与 <span class="math inline">\(g_V\)</span> 同向，故 200 K 以上单调降。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>判定</strong>：<span class="math inline">\(x&lt;0.41\)</span> 的混合气在任何温度都到不了 <span class="math inline">\(0.5\%\)</span>/cm（纯 CO<span class="math inline">\(_2\)</span> 归一与 <span class="math inline">\(\eta_{\rm inv}=1\)</span> 下）；1:1:8（<span class="math inline">\(x=0.125\)</span>）差 <span class="math inline">\(3.3\)</span> 倍。</p>
+<hr />
+<h2 id="c5-记账">§C5 记账</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">归属</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">通用式</td>
+<td style="text-align: left;">导出（<span class="math inline">\(A\)</span> 为 C）</td>
+<td style="text-align: left;">命题 C1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">比值与支线峰</td>
+<td style="text-align: left;">导出（零参数）</td>
+<td style="text-align: left;">命题 C2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">等增益曲线</td>
+<td style="text-align: left;">导出（标定 <span class="math inline">\(A\)</span> 后）</td>
+<td style="text-align: left;">命题 C3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(x_{\min}=0.41\)</span></td>
+<td style="text-align: left;">导出（数值）</td>
+<td style="text-align: left;">命题 C4.1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>边界</strong>：</p>
+<ol type="1">
+<li><strong><span class="math inline">\(A\)</span> 是 C</strong>：带强度不在库内（Zc039 只覆盖氢），绝对归一靠它；一条参考点定它，其余是预言。</li>
+<li><strong><span class="math inline">\(373\)</span> K 是反解</strong>：由纯 CO<span class="math inline">\(_2\)</span> 与 <span class="math inline">\(g_0\)</span> 解出的温度，不是推导值；<span class="math inline">\(T\)</span> 本身仍是 C（ZbZb213 §E9）。</li>
+<li><strong><span class="math inline">\(\gamma_i\)</span> 是 C</strong>：本文用 CO<span class="math inline">\(_2\)</span> 的 <span class="math inline">\(57.33\)</span> MHz；混合气按 <span class="math inline">\(\gamma_L=\sum_ix_i\gamma_i\)</span> 合成，各 <span class="math inline">\(\gamma_i\)</span> 是外部数据。</li>
+<li><strong><span class="math inline">\(\eta_{\rm inv}\le1\)</span> 是定义</strong>：真实器件里它可能远小于 1，此时同一条曲线上的 <span class="math inline">\(x\)</span> 要按 <span class="math inline">\(1/\eta_{\rm inv}\)</span> 放大。</li>
+<li><strong><span class="math inline">\(T&gt;200\)</span> K 的单调性</strong>：更低温度下 Boltzmann 因子主导、曲线回头；那一支不在本式使用区间。</li>
+</ol>
+<hr />
+<h2 id="c6-复跑">§C6 复跑</h2>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zb214_gain_formula.py</span></code></pre></div>
+<p><strong>核对数</strong>（<code>ZeroGPU/results/zb214_gain_formula.json</code>）：<span class="math inline">\(g(1,300)=0.714\)</span>、<span class="math inline">\(g(1,373)=0.508\)</span>、<span class="math inline">\(g(1,400)=0.452\)</span>、<span class="math inline">\(g(1,500)=0.306\)</span> %/cm；<span class="math inline">\(g(300)/g(400)=1.581\)</span>；最强线 400 K 在 <span class="math inline">\(J=19\)</span>、300 K 在 <span class="math inline">\(J=16\)</span>；P(18)/P(20)=1.002；<span class="math inline">\(x^*(373)=0.971\)</span>、<span class="math inline">\(x^*(400)=1.091\)</span>；<span class="math inline">\(x_{\min}=0.413\)</span>；1:1:8 在 300 K 给 <span class="math inline">\(0.089\%\)</span>/cm。判据 12 项全 PASS。</p>
+<h2 id="c.-自检">C. 自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">归属</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">命题 C1.1</td>
+<td style="text-align: left;">通用闭式</td>
+<td style="text-align: left;">导出（<span class="math inline">\(A\)</span> 为 C）</td>
+<td style="text-align: left;">§C1 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 C2.1</td>
+<td style="text-align: left;">比值与支线峰</td>
+<td style="text-align: left;">导出（零参数）</td>
+<td style="text-align: left;">§C2 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 C3.1</td>
+<td style="text-align: left;">等增益曲线与表</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§C3 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 C4.1</td>
+<td style="text-align: left;"><span class="math inline">\(x_{\min}=0.41\)</span></td>
+<td style="text-align: left;">导出（数值）</td>
+<td style="text-align: left;">§C4 证明</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话</strong>：<strong>函数形式与全部比值是正向推导（<span class="math inline">\(A\)</span> 抵消），绝对增益靠一个标定常数 <span class="math inline">\(A\)</span>；<span class="math inline">\(373\)</span> K 与”最强线 P(20)“分别是一个反解与一个零参数预言。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb211,
+  title  = {增益、截面与线型：从负吸收到通用公式},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb211},
+  url    = {https://sdoygb.github.io/Zero/Zb211/}
+}</pre></div><div class="nav"><a href="../Zb200/">← Zb200</a><a href="../Zb212/">Zb212 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

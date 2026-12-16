@@ -2,7 +2,7 @@
 """
 ZeroLean CI 守则（新库 Zb 命名口径）。
 
-四条规则（任一违反即非零退出）：
+六条规则（任一违反即非零退出）：
   R1 禁 sorryAx —— 证明里不许有洞。
   R2 axiom 白名单 —— 除 Lean 基石公理与 scripts/axioms-allow.txt 里登记的 Zero 输入外，
      不允许出现别的公有理；出现即列出（那就是"具名输入"，必须显式登记）。
@@ -10,6 +10,12 @@ ZeroLean CI 守则（新库 Zb 命名口径）。
      基础文件（Basic.lean / AxiomLedger.lean）里的定理允许不带篇号。
   R4 模块可达 —— `Zero/` 下每个 `.lean`（Audit.lean 除外）必须被某个文件 import；
      没被 import 的模块不进审计环境，R1–R3 都抓不到。
+  R5 根可达   —— `scripts/root-claims.txt` 里声明的"从 Z₀ 推出"的定理，必须真的在
+     依赖图里可达（承重口径：证明项经引用链走到 `Zero/Z0.lean` 登记的某个根）。
+     声明了却走不到 = 假根，直接失败；走到却没声明只作提示。
+  R6 节号对得上 —— 名字形如 `zbNNN_thmXY_...`（thm/prop/cor/lem/def）时，XY 必须拆成
+     X.Y，且该篇正文里有对应的「定理/命题/推论/引理/定义 X.Y」；R3 只查篇号存在，
+     查不到节号，改名或并篇后最容易在这里漂移。
 
 计数口径（两个数都报，不要混）：
   · 作者声明（declared）：源码里手写的 theorem/lemma，按源码扫描；
@@ -26,6 +32,9 @@ ZeroLean CI 守则（新库 Zb 命名口径）。
 import argparse, json, os, re, subprocess, sys, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+
+import rootlib  # noqa: E402
 VAULT = ROOT.parent
 BASE_MODULES = {"Basic", "AxiomLedger"}
 LEAN_BIN = pathlib.Path.home() / ".local" / "lean4" / "bin"
@@ -146,6 +155,7 @@ def main():
     out = run_audit()
     allow, notes = load_allow(), vault_notes()
     ledger = parse_ledger(out)
+    _, uses, usest, roots = rootlib.parse(out)
     declared = source_theorems()
     mods, imported = module_imports()
 
@@ -169,6 +179,47 @@ def main():
                      "note": f"Zb{m.group(1)}" if m else "-",
                      "ok": not (bad_sorry or bad_ax or r3)})
 
+    # ---- R5：根可达 ----
+    authored_all = {r["theorem"] for r in rows if r["authored"]}
+    strict_set, _ = rootlib.reach(roots, uses)
+    rooted = sorted(authored_all & strict_set) if roots else []
+    if not roots:
+        problems.append("R5 `Zero/Z0.lean` 的 rootConstants 为空——两条公理在依赖图里没有根")
+    else:
+        referenced = set()
+        for d in (uses, usest):
+            for vs in d.values():
+                referenced.update(vs)
+        for r in roots:
+            if r not in referenced and r not in uses:
+                problems.append(f"R5 根 {r} 没有任何常量引用它（形式化与正文脱钩）")
+    claims_file = ROOT / "scripts" / "root-claims.txt"
+    claims = []
+    if claims_file.exists():
+        for line in claims_file.read_text(encoding="utf-8").splitlines():
+            line = line.split("#")[0].strip()
+            if line:
+                claims.append(line)
+    # R5b 反包装：声称 derived 的定理，陈述里必须出现 Z₀ 层（Z0.lean 的定义或根）的常量
+    import pathlib as _pl
+    z0face = set(roots)
+    _t = (_pl.Path(__file__).resolve().parent.parent / "Zero" / "Z0.lean").read_text(encoding="utf-8")
+    for _m in re.finditer(r"^(?:@\[[^\]]*\]\s*)?(?:private\s+)?(?:def|abbrev|structure|inductive)\s+([A-Za-z0-9_]+)", _t, re.M):
+        z0face.add("Zero.Z0." + _m.group(1))
+    claimed = set()
+    for line in claims:
+        name = line.split("|")[0].strip()
+        claimed.add(name)
+        if name not in ledger:
+            problems.append(f"R5 声明了 {name}，但审计环境里没有这条定理")
+        elif name not in strict_set:
+            problems.append(f"R5 {name} 声明为 Z₀ 导出，但依赖图里走不到任何根（假根）")
+        else:
+            face = set(usest.get(name, []))
+            if not (face & z0face):
+                problems.append(f"R5b {name} 陈述里没有 Z₀ 层的常量——像空心包装（`fun _ => 证`），不算导出")
+    unclaimed_rooted = sorted(set(rooted) - claimed)
+
     for p in sorted((ROOT / "Zero").glob("Zb[0-9][0-9][0-9]_*.lean")):
         mm = re.match(r"Zb(\d{3})_", p.name)
         if mm and int(mm.group(1)) not in notes:
@@ -177,6 +228,26 @@ def main():
     for mod, path in sorted(mods.items()):
         if mod not in imported:
             problems.append(f"R4 模块 {path} 没有被任何文件 import（其定理不进审计）")
+
+    # ---- R6：定理名里的节号对得上（防"篇号对、节号错"的锚漂移） ----
+    # 名字形如 zbNNN_<kind><digits>_... 时，digits 必须能拆成 X.Y，且该篇正文里有
+    # 对应的「定理/命题/推论/引理/定义 X.Y」。改名（归档、并篇）后没改名字或没改
+    # 编号，就在这一步被抓到——R3 只查篇号存在，查不到节号。
+    KIND = {"thm": "定理", "prop": "命题", "cor": "推论", "lem": "引理", "def": "定义"}
+    for name in sorted(declared):
+        mm = re.match(r"zb(\d{3})_(thm|prop|cor|lem|def)(\d+)_", name)
+        if not mm:
+            continue
+        n, kind, digits = int(mm.group(1)), mm.group(2), mm.group(3)
+        if n not in notes:
+            continue  # R3 已报篇不存在
+        txt = (VAULT / notes[n]).read_text(encoding="utf-8", errors="ignore")
+        heads = {(k, int(a), int(b)) for k, a, b in
+                 re.findall(r"(定理|命题|推论|引理|定义)\s*(\d+)\.(\d+)", txt)}
+        cands = {(int(digits[:i]), int(digits[i:])) for i in range(1, len(digits))}
+        if not any((KIND[kind], a, b) in heads for a, b in cands):
+            problems.append(
+                f"R6 定理 {name} 声称是 {KIND[kind]} {digits}，但 {notes[n]} 里没有这一条")
 
     author_rows = [r for r in rows if r["authored"]]
     generated = len(rows) - len(author_rows)
@@ -207,12 +278,19 @@ def main():
                           "generated_theorems": generated,
                           "unaudited": unaudited,
                           "problems": problems,
+                          "roots": roots,
+                          "rooted_theorems": rooted,
+                          "root_claims": claims,
+                          "rooted_unclaimed": unclaimed_rooted,
                           "allowed": sorted(allow), "notes": len(notes),
                           "covered_articles": covered,
                           "module_theorems": sum(len(v) for v in cov.values())},
                          ensure_ascii=False, indent=2))
     else:
         print(f"lake build: {'OK' if rc == 0 else f'FAILED (rc={rc})'}")
+        print(f"根：{', '.join(roots) or '（无）'}")
+        print(f"承重可达 Z₀ 的作者定理：{len(rooted)} 条"
+              + (f"（声明 {len(claimed)} 条，另 {len(unclaimed_rooted)} 条未声明）" if unclaimed_rooted else ""))
         print(f"作者定理 {len(declared)} 条（审计 {len(author_rows)}）｜ "
               f"环境常量 {len(rows)}（含生成 {generated}）｜ "
               f"白名单 {len(allow)} 个名字 ｜ 库内 Zb 篇 {len(notes)} 篇 ｜ 有模块 {covered} 篇")
@@ -228,7 +306,7 @@ def main():
             for p in problems:
                 print("  ✗", p)
         else:
-            print("\n守则全过：无 sorryAx、无未登记公理、定理名与 Zb 篇号一致、模块全可达。")
+            print("\n守则全过：无 sorryAx、无未登记公理、定理名与篇号一致、模块全可达、节号对得上。")
     return 1 if (problems or rc != 0) else 0
 
 

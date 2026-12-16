@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb200 · 激光的激发与布居：泵浦、EEDF 与反转到增益的链</title>
+<meta name="description" content="激光的激发与布居：泵浦、EEDF 与反转到增益的链">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb200 · 激光的激发与布居：泵浦、EEDF 与反转到增益的链</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb014（受迫波）、Zb096（吸收线）、Zb074（记录与端口）、Zc063（双流体）</td></tr><tr><th>关联脚本</th><td><details><summary>4 项</summary><div>`ZeroGPU/src/zb184_laser_pump.py`、`zb190_record_population_bridge.py`、`zb195_discharge_eedf.py`、`zb196_eedf_to_population.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>4 项</summary><div>`ZeroGPU/results/zb184_laser_pump.json`、`zb190_record_population_bridge.json`、`zb195_discharge_eedf.json`、`zb196_eedf_to_population.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-10</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>激光的激发链是：泵浦（受迫源）<span class="math inline">\(\to\)</span> 吸收（洛伦兹线）<span class="math inline">\(\to\)</span> 电子能量分布 <span class="math inline">\(\to\)</span> 振动布居 <span class="math inline">\(\to\)</span> 反转 <span class="math inline">\(\to\)</span> 增益。本篇把这条链接上，并给每一段的档位：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\text{泵浦}:\ \text{频率锁定于驱动},\ \text{到达时标 }1/\gamma\ (\text{Zb014});\\
+&amp;\text{吸收}:\ P_{\rm abs}=\gamma f^2\|U\|^2,\ \text{半宽 }2\gamma\ (\text{Zb096});\\
+&amp;\text{EEDF}:\ \text{能量随机行走的稳态}\ f\propto\exp(\int A/D);\\
+&amp;\text{布居}:\ \Delta N=R-\Phi\ (\text{两个只增分量});\\
+&amp;\text{链}: k_{\rm exc}=3.0\times10^{-9},\ N_{001}=1.1\times10^{14},\ g=8.9\times10^{-7}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>五条结果</strong>：</p>
+<ol type="1">
+<li><strong>泵浦的形态（导出）</strong>：受迫方程稳态频率恒等于驱动频率，瞬态按 <span class="math inline">\(e^{-\gamma t}\)</span> 到达；吸收单模功率 <span class="math inline">\(P_{\rm abs}=\gamma f^2|U|^2\)</span>，线型洛伦兹、半高全宽 <span class="math inline">\(2\gamma\)</span>、积分 <span class="math inline">\(\pi g^2/4\)</span>（<span class="math inline">\(\gamma\to0\)</span>）。</li>
+<li><strong>记录到布居（判定）</strong>：同一记录轨迹对应两条不同布居轨迹（<span class="math inline">\(\tau=0.5\)</span> 与 <span class="math inline">\(2\)</span> ms，差 <span class="math inline">\(0.9999\)</span>）——布居需要第二个只增分量，<span class="math inline">\(\Delta N=R-\Phi\)</span>。</li>
+<li><strong>EEDF（导出）</strong>：电子的能量在加速与碰撞损失间随机行走，漂移-扩散稳态 <span class="math inline">\(f\propto\exp(\int A/D\,d\varepsilon)\)</span>；无阈值退化为麦克斯韦，阈值（<span class="math inline">\(0.3\)</span> eV）使 <span class="math inline">\(0.5\)</span> eV 处低 <span class="math inline">\(18\%\)</span>。</li>
+<li><strong>激发速率（导出）</strong>：<span class="math inline">\(k_{\rm exc}=\sigma_0\int v f/\int f=2.99\times10^{-9}\)</span> cm<span class="math inline">\(^3\)</span>/s。</li>
+<li><strong>布居与增益（判定）</strong>：<span class="math inline">\(kn_e\tau\gg1\)</span> 时布居被分子总数截住，<span class="math inline">\(\Delta N=f_JN=1.55\times10^{16}\)</span> cm<span class="math inline">\(^{-3}\)</span>，<span class="math inline">\(g\le0.388\%\)</span>/cm（Zb213 命题 5.1）；实测 <span class="math inline">\(0.5\%\)</span>/cm 是它的 <span class="math inline">\(1.29\)</span> 倍。</li>
+</ol>
+<p><strong>一句话</strong>：<strong>激发链的每一段都有载体（泵浦、吸收、EEDF、布居、增益），但链末端的增益比工作值低三个量级——差在 <span class="math inline">\(n_e\)</span> 或 <span class="math inline">\(\sigma_0\)</span> 的数值口径。</strong></p>
+<hr />
+<h2 id="泵浦与吸收">§1 泵浦与吸收</h2>
+<blockquote>
+<p id="prop-1-1"><strong>命题 1.1（泵浦的受迫响应）.</strong> 受迫方程 <span class="math inline">\(\ddot u+\gamma\dot u+\omega_0^2u=g\cos(ft)\)</span> 的稳态与驱动同频，瞬态按 <span class="math inline">\(e^{-\gamma t}\)</span> 到达。</p>
+</blockquote>
+<p><em>证明.</em> Zb014 定理 1.2 与命题 1.3：线性受迫系统的稳态频率恒等于驱动频率（频率锁定）；齐次解的时间常数 <span class="math inline">\(1/\gamma\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-1-2"><strong>命题 1.2（吸收线）.</strong> 单模吸收功率 <span class="math inline">\(P_{\rm abs}=\gamma f^2\|U\|^2\)</span>；洛伦兹线型，半高全宽 <span class="math inline">\(2\gamma\)</span>，峰高 <span class="math inline">\(g^2/(4\gamma)\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> Zb096 定理 7.1–7.3：把场写成 <span class="math inline">\(u=\operatorname{Re}[Ue^{ift}]\)</span>，代入受迫方程取周期平均，得 <span class="math inline">\(P_{\rm abs}=\gamma f^2\|U\|^2\)</span>；对 <span class="math inline">\(\gamma\)</span> 的线性依赖给洛伦兹线型。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：泵浦是「把频率与幅度写进去」，不是「把粒子搬到上能级」——粒子搬运要另给布居方程（§2）。</p>
+<hr />
+<h2 id="记录与布居">§2 记录与布居</h2>
+<blockquote>
+<p id="prop-2-1"><strong>命题 2.1（记录到布居不是函数）.</strong> 存在同一记录轨迹 <span class="math inline">\(R(t)\)</span> 对应的两条不同布居轨迹：二能级 <span class="math inline">\(dN_2/dt=P(t)-N_2/\tau\)</span>，<span class="math inline">\(\tau=0.5\)</span> 与 <span class="math inline">\(2\)</span> ms 给两条 <span class="math inline">\(N_2\)</span>，最大相对差 <span class="math inline">\(0.9999\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 取同一方波 <span class="math inline">\(P(t)\)</span>（故 <span class="math inline">\(R(t)\)</span> 相同）；解一阶弛豫方程，<span class="math inline">\(N_2\)</span> 的峰值与衰减都依赖 <span class="math inline">\(\tau\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法</strong>：记录只增（Zb074 命题 1.2），布居可减（泵浦关断后下降）；最小扩展是 <span class="math inline">\(\Delta N=R-\Phi\)</span>，两个分量都只增。</p>
+<hr />
+<h2 id="eedf">§3 EEDF</h2>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（能量扩散的稳态）.</strong> 电子能量在加速与碰撞损失间的漂移-扩散方程</p>
+</blockquote>
+<p><span class="math display">\[
+\frac{\partial f}{\partial t}=-\frac{\partial}{\partial\varepsilon}(Af)+\frac{\partial^2}{\partial\varepsilon^2}(Df),\qquad
+f(\varepsilon)\propto\exp\!\Bigl(\int\frac{A}{D}\,d\varepsilon\Bigr).
+\tag{3.1}
+\]</span></p>
+<p><em>证明.</em> 令流 <span class="math inline">\(J=Af-\partial_\varepsilon(Df)=0\)</span>（零流稳态），解出 <span class="math inline">\(\partial_\varepsilon\ln f=A/D\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值</strong>：<span class="math inline">\(A/D=-1/T_{\rm eff}\)</span> 给 <span class="math inline">\(f=e^{-\varepsilon/T_{\rm eff}}\)</span>（与麦克斯韦逐点相等）；阈值 <span class="math inline">\(\varepsilon_v=0.3\)</span> eV 使 <span class="math inline">\(f(0.5)/f_{\rm Maxwell}(0.5)=0.820\)</span>；激发份额 <span class="math inline">\(\eta_d=0.586\)</span>（有阈值）对 <span class="math inline">\(0.739\)</span>（无阈值）。</p>
+<hr />
+<h2 id="从-eedf-到增益">§4 从 EEDF 到增益</h2>
+<blockquote>
+<p id="prop-4-1"><strong>命题 4.1（激发速率与布居）.</strong> <span class="math inline">\(k_{\rm exc}=\sigma_0\int_{\varepsilon_v}^{\infty}vf\,d\varepsilon/\int f\,d\varepsilon\)</span>；稳态 <span class="math inline">\(N_{001}=k_{\rm exc}n_eN_{\rm CO_2}\tau\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 每电子激发率是 <span class="math inline">\(\sigma_0v\)</span> 对 <span class="math inline">\(f\)</span> 的平均（阈值阶跃截面）；布居方程 <span class="math inline">\(\dot N=k_{\rm exc}n_eN-\frac{N}{\tau}\)</span> 的零解即稳态。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值</strong>：取 Zb213 的口径（<span class="math inline">\(n_e=7.92\times10^{10}\)</span>、<span class="math inline">\(N_{\rm CO_2}=4.83\times10^{17}\)</span>、<span class="math inline">\(k_{\rm exc}=3.88\times10^{-9}\)</span> cm<span class="math inline">\(^3\)</span>/s、<span class="math inline">\(\tau\in[3.25,79]\)</span> ms）：<span class="math inline">\(\tau\ge3.25\)</span> ms 时布居被分子总数截住，<span class="math inline">\(N_{001}=N\)</span>、<span class="math inline">\(\Delta N=f_JN=1.55\times10^{16}\)</span>、<span class="math inline">\(g=\sigma\Delta N=0.388\%\)</span>/cm，实测 <span class="math inline">\(0.5\%\)</span>/cm 是它的 <span class="math inline">\(1.29\)</span> 倍。</p>
+<p><strong>判定</strong>：未饱和的线性式只在 <span class="math inline">\(\tau&lt;3.25\)</span> ms 成立；那里 <span class="math inline">\(g\)</span> 随 <span class="math inline">\(\tau\)</span> 线性，<span class="math inline">\(\tau=0.37\)</span> ms 给 <span class="math inline">\(0.088\%\)</span>/cm。<span class="math inline">\(\tau\)</span> 落在 Zb213 命题 3.3 的区间内时，增益由布居上限定，与实测差 <span class="math inline">\(1.29\)</span> 倍（<span class="math inline">\(f_J\)</span> 口径与 <span class="math inline">\(T\)</span> 的自由度）。</p>
+<hr />
+<h2 id="记账">§5 记账</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">归属</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">泵浦频率锁定</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">命题 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">吸收线</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">命题 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">记录→布居判定</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">命题 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">EEDF 稳态</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">命题 3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(k_{\rm exc}\)</span>、<span class="math inline">\(N_{001}\)</span>、<span class="math inline">\(g\)</span></td>
+<td style="text-align: left;">导出（数值）</td>
+<td style="text-align: left;">命题 4.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\sigma_0\)</span>、<span class="math inline">\(n_e\)</span>、<span class="math inline">\(\tau\)</span>、<span class="math inline">\(f_J\)</span></td>
+<td style="text-align: left;"><strong>C</strong></td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<ol type="1">
+<li><strong>EEDF 是能量空间的扩散近似</strong>：不含速度方向；鞘层不适用。</li>
+<li><strong>阈值截面是阶跃参数化</strong>：真实电子激发截面有共振峰。</li>
+<li><strong><span class="math inline">\(\tau\)</span> 被夹在 <span class="math inline">\(3.25\)</span>–<span class="math inline">\(79\)</span> ms</strong>（Zb213 命题 3.3）：下界由增益定，上界由单量子 LT 定；<span class="math inline">\(\tau\)</span> 越大布居越接近上限。</li>
+<li><strong>判定是量级判定</strong>：<span class="math inline">\(5.6\times10^3\)</span> 的四位没有意义，<span class="math inline">\(10^3\)</span>–<span class="math inline">\(10^4\)</span> 有意义。</li>
+</ol>
+<hr />
+<h2 id="复跑">§7 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zb184_laser_pump.py</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zb190_record_population_bridge.py</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zb195_discharge_eedf.py</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zb196_eedf_to_population.py</span></code></pre></div>
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">归属</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">命题 1.1</td>
+<td style="text-align: left;">泵浦锁定</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 1.2</td>
+<td style="text-align: left;">吸收线</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.1</td>
+<td style="text-align: left;">布居判定</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.1</td>
+<td style="text-align: left;">EEDF</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.1</td>
+<td style="text-align: left;">增益链</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4 证明；<span class="math inline">\(8.9\times10^{-7}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话</strong>：<strong>激发链通了（泵浦→吸收→EEDF→布居→增益），增益 <span class="math inline">\(8.9\times10^{-7}\)</span> 比工作值低 <span class="math inline">\(5.6\times10^3\)</span> 倍，差在 C 口径（<span class="math inline">\(n_e\)</span> 或 <span class="math inline">\(\sigma_0\)</span>）。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb200,
+  title  = {激光的激发与布居：泵浦、EEDF 与反转到增益的链},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb200},
+  url    = {https://sdoygb.github.io/Zero/Zb200/}
+}</pre></div><div class="nav"><a href="../Zb185/">← Zb185</a><a href="../Zb211/">Zb211 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

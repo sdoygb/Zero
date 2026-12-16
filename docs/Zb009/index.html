@@ -58,7 +58,7 @@ N^{(k)}_{ij}=k\,(A^{k-1})_{ij}
 \tag{2.1}
 \]</span></p>
 <p><em>证明（引用）.</em> Perron–Frobenius 定理与谱分解。<span class="math inline">\(\blacksquare\)</span></p>
-<p><strong>边界（二部图上的奇偶振荡）.</strong> 上式要求 <span class="math inline">\(|\lambda_2|&lt;\lambda_1\)</span>。<strong>二部图</strong>（方格、偶环）的谱关于原点对称，<span class="math inline">\(-\lambda_1\)</span> 也是本征值，故 <span class="math inline">\(|\lambda_2/\lambda_1|=1\)</span>、上式在 <span class="math inline">\(m\to\infty\)</span> 时无内容。此时收敛只在<strong>偶数步</strong>子列上成立：两步合成后 <span class="math inline">\(A^2\)</span> 的谱非负、<span class="math inline">\(\lambda_2(A^2)&lt;\lambda_1(A^2)\)</span>，故 <span class="math inline">\(m\)</span> 为偶数时 (2.1) 成立；<span class="math inline">\(m\)</span> 为奇数时 <span class="math inline">\((A^m)_{ij}=0\)</span>（二部图上奇长游走不存在）。这与 §5 的”奇数步闭游走为零”是同一件事。</p>
+<p><strong>边界（二部图上的奇偶振荡）.</strong> 上式要求 <span class="math inline">\(|\lambda_2|&lt;\lambda_1\)</span>。<strong>二部图</strong>（方格、偶环）的谱关于原点对称，<span class="math inline">\(-\lambda_1\)</span> 也是本征值，故 <span class="math inline">\(|\lambda_2/\lambda_1|=1\)</span>、上式在 <span class="math inline">\(m\to\infty\)</span> 时无内容。此时 (2.1) 在整列上不成立（<span class="math inline">\(-\lambda_1\)</span> 也是本征值）。正确的读法要按奇偶子列分开：<span class="math inline">\(A^{2n}\)</span> 与 <span class="math inline">\(A^{2n+1}\)</span> 各自有极限，但系数不同（奇子列带一个符号，涉及带符号的 Perron 向量）；对一条边 <span class="math inline">\((i,j)\)</span>（两端异部），奇数步开游走非零、偶数步为零——与闭游走的奇偶相反。故本篇 §5 的权重极限只在<strong>非二部图</strong>上直接取乘积形式；二部图上的大 <span class="math inline">\(k\)</span> 极限系数需按子列另行推导，结果见 <code>_staging/推导/二部图Perron极限与边权系数_20261213.md</code>：边上奇子列的首阶系数为 <span class="math inline">\(2\varphi_i\varphi_j\)</span>、偶子列为零；边权 <span class="math inline">\(w^{(k)}\)</span> 只含偶 <span class="math inline">\(m\)</span>，首项系数是非二部图的 <span class="math inline">\(2\)</span> 倍。</p>
 <blockquote>
 <p id="prop-2-2"><strong>命题 2.2（极限权是乘积形式）.</strong> 把 (1.1) 归一化，<span class="math inline">\(k\)</span> 大时</p>
 </blockquote>
@@ -159,8 +159,9 @@ w^{(k)}_{ij}:=\sum_{m=2}^{k}m\,(A^{m-1})_{ij}
 w_e=P(c_e)=c_e^2\,R(c_e^2)\quad(\text{截断 }k\ge2),
 \tag{5.1}
 \]</span></p>
-<p>其中 <span class="math inline">\(R\)</span> 是幂级数。<span class="math inline">\(c^2\)</span> 出现在外面，是因为<strong>二部图上奇数长的游走数为零</strong>（奇偶交替），故 <span class="math inline">\(W(\text{偶})=0\)</span>，<span class="math inline">\(P\)</span> 的最低次项是 <span class="math inline">\(c^2\)</span>。</p>
+<p>其中 <span class="math inline">\(R\)</span> 是幂级数。<span class="math inline">\(c^2\)</span> 出现在外面，是因为<strong>二部图上奇数长的闭游走数为零</strong>（奇偶交替），故 <span class="math inline">\(W(\text{偶})=0\)</span>，<span class="math inline">\(P\)</span> 的最低次项是 <span class="math inline">\(c^2\)</span>。</p>
 <p><em>证明.</em> 二部图的邻接矩阵满足 <span class="math inline">\(A^2\)</span> 只连同类点、<span class="math inline">\(A^{\text{奇}}\)</span> 只连异类点。计数按长度分层，故幂级数只含偶次项；提出 <span class="math inline">\(c^2\)</span> 后剩下的 <span class="math inline">\(R\)</span> 以 <span class="math inline">\(c^2\)</span> 为变量。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>边界（<span class="math inline">\(c_e\)</span> 的来处）.</strong> 定义 5.0 以每条边的局部标度 <span class="math inline">\(c_e\)</span> 已给为前提；从加权邻接矩阵 <span class="math inline">\(A(c)_{ij}=c_{ij}\)</span> 的闭游走计数推出 <span class="math inline">\(P(c_e)\)</span> 的联合形式（并说明为什么每边可写成同一个单变量函数），是开放项（背靠 Zb009 定理 1.2 的计数公式）。本篇只证：给定 <span class="math inline">\(c_e\)</span>，反解 <span class="math inline">\(P\)</span> 唯一且稳定。</p>
 <blockquote>
 <p id="thm-5-1"><strong>定理 5.1（反解唯一且稳定）.</strong> 若在 <span class="math inline">\(u=c^2&gt;0\)</span> 上 <span class="math inline">\(R(u)&gt;0\)</span>、<span class="math inline">\(R&#39;(u)&gt;0\)</span>，则 <span class="math inline">\(P\)</span> 是 <span class="math inline">\([0,\infty)\to[0,\infty)\)</span> 的严格递增双射；反解的条件数为</p>
 </blockquote>
@@ -241,10 +242,10 @@ w_e=P(c_e)=c_e^2\,R(c_e^2)\quad(\text{截断 }k\ge2),
 <hr />
 <h2 id="记账">§6 记账</h2>
 <blockquote>
-<p><strong>结构选择（I）（截断尺度）.</strong> (3.1) 中的 <span class="math inline">\(k\)</span> 是<strong>结构选择</strong>：本库的公理与零和结构对它不作声，取定一个 <span class="math inline">\(k\)</span> 就是给一个额外对象。<span class="math inline">\(k\to\infty\)</span> 时回到 §2 的全局形式，故全局形式可以看作”<span class="math inline">\(k\)</span> 取到无穷”的那一支。</p>
+<p><strong>结构选择（I）（截断尺度）.</strong> (3.1) 中的 <span class="math inline">\(k\)</span> 是<strong>结构选择</strong>：本库的结构层与零和结构对它不作声，取定一个 <span class="math inline">\(k\)</span> 就是给一个额外对象。<span class="math inline">\(k\to\infty\)</span> 时回到 §2 的全局形式，故全局形式可以看作”<span class="math inline">\(k\)</span> 取到无穷”的那一支。</p>
 </blockquote>
 <blockquote>
-<p><strong>具名条件（C）（<span class="math inline">\(k\)</span> 取词长）.</strong> 若把 <span class="math inline">\(k\)</span> 取为闭词长 <span class="math inline">\(L\)</span>（Zb001 的”一步”的界），需要一条前提：<strong>长度超过 <span class="math inline">\(L\)</span> 的闭游走不对应可实现的历史</strong>。给定这条前提，<span class="math inline">\(k=L\)</span> 被确定；不给，则 <span class="math inline">\(k\)</span> 可取任意值。</p>
+<p><strong>具名条件（C）（<span class="math inline">\(k\)</span> 取词长）.</strong> 若把 <span class="math inline">\(k\)</span> 取为闭词长 <span class="math inline">\(L\)</span>（Zb001 定义 1.3 的词（一步＝一个事件）的界），需要一条前提：<strong>长度超过 <span class="math inline">\(L\)</span> 的闭游走不对应可实现的历史</strong>。给定这条前提，<span class="math inline">\(k=L\)</span> 被确定；不给，则 <span class="math inline">\(k\)</span> 可取任意值。</p>
 </blockquote>
 <p><strong>为什么 <span class="math inline">\(k=L\)</span> 是一个合理的选择（三条理由，均为记账而非推导）</strong>：</p>
 <ol type="1">

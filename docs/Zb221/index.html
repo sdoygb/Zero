@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb221 · FCI 大系统：舞台版积分的成本账</title>
+<meta name="description" content="FCI 大系统：舞台版积分的成本账">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb221 · FCI 大系统：舞台版积分的成本账</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb220（MO 积分＝G=L⁺ 的双线性型）、Zc047（组态图与关联边）、Zc057（成本由非零数决定）、Zc054（大系统标度）、Zb012（离散泊松）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb221_fci_bench.py`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-12</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>问「舞台版积分（Zb220）在 FCI 大系统上是否更快」，要分三个场景回答（脚本 B1–B3）：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{单分子}:\ \text{路径 }K\ \text{与 }G\ \text{同阶（比值 }1.31\text{）};\quad \text{无优势};\\
+&amp;\textbf{多分子}:\ G\ \text{一次求解、}N\ \text{分子复用};\quad N=20\ \text{时 }10.9\times;\\
+&amp;\textbf{大系统}:\ \text{瓶颈是组态图边数（密度 }0.43\to0.020,\ L=6\to10\text{）},\ \text{与积分路径无关}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>判定</strong>：舞台版积分<strong>不给单分子加速</strong>（<span class="math inline">\(1.31\times\)</span> 的差别是噪声量级，两路径都是 <span class="math inline">\(\rho^{\mathsf T}M\rho\)</span> 的矩阵乘）；它的优势只在<strong>同一舞台上的多分子复用</strong>（<span class="math inline">\(G\)</span> 与分子无关：<span class="math inline">\(K\)</span> 每分子重建，<span class="math inline">\(G\)</span> 一次）。<strong>大 FCI 的加速来自组态图稀疏（Zc057），不是积分形式</strong>。所以「比以前好」的准确范围是：多分子/多材料筛选（复用），不是单个大分子。</p>
+<hr />
+<h2 id="问题">§1 问题</h2>
+<p>Zb220 把两电子积分写成 <span class="math inline">\((pq|rs)=\sum\rho_{pq}G\rho_{rs}\)</span>，<span class="math inline">\(G=L^+\)</span>。问它比常规路径快不快，要分开：单个分子、多个分子、大 FCI 求解。</p>
+<p><strong>常规路径</strong>：每个分子用外部 SCF 算 <span class="math inline">\(M^4\)</span> 个 ERI（<span class="math inline">\(M\)</span> 为基函数数），<span class="math inline">\(M^4\)</span> 是主导成本。 <strong>舞台路径</strong>：<span class="math inline">\(G\)</span> 是<strong>舞台的</strong>（与分子无关），一次求解；每个分子只做 <span class="math inline">\(\rho G\rho\)</span> 的矩阵乘。</p>
+<hr />
+<h2 id="单分子b1无优势">§2 单分子（B1）：无优势</h2>
+<p>脚本 B1 用 128 格、8 个轨道、<span class="math inline">\(8^4=1296\)</span> 个 ERI，比较稠密 <span class="math inline">\(1/r\)</span> 核 <span class="math inline">\(K\)</span> 与舞台核 <span class="math inline">\(G\)</span> 的批量时间：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">路径</th>
+<th style="text-align: right;">时间（s）</th>
+<th style="text-align: right;">比值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">稠密核 <span class="math inline">\(K\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0060\)</span></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">舞台核 <span class="math inline">\(G\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0078\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.31\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>两者都是 <span class="math inline">\(\rho^{\mathsf T}M\rho\)</span> 的矩阵乘，<span class="math inline">\(M\)</span> 是同一尺度的稠密矩阵；差别在噪声量级。<strong>单分子上舞台版不更快</strong>——<span class="math inline">\(M^4\)</span> 个 ERI 的个数不变，每个 ERI 还是两次矩阵乘。</p>
+<hr />
+<h2 id="多分子b2g-复用">§3 多分子（B2）：<span class="math inline">\(G\)</span> 复用</h2>
+<p><span class="math inline">\(G\)</span> 与分子无关（Zb220 的 (2.2) 里只有舞台的 <span class="math inline">\(L\)</span>）；<span class="math inline">\(K=1/|x-y|\)</span> 也是格点的核，但常规路径每个分子重建自己的核。脚本 B2 用 20 个分子：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">路径</th>
+<th style="text-align: right;">时间（s）</th>
+<th style="text-align: right;">加速</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">每分子重建核</td>
+<td style="text-align: right;"><span class="math inline">\(1.05\times10^{-3}\)</span></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(G\)</span> 一次、复用</td>
+<td style="text-align: right;"><span class="math inline">\(9.6\times10^{-5}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10.9\times\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>这里的加速来自「核的构建被省掉」，不是 ERI 本身变便宜。<span class="math inline">\(N\)</span> 个分子时加速随 <span class="math inline">\(N\)</span> 增长，上界是 <span class="math inline">\(N/(\text{一次求解}/N)\)</span>——<strong>舞台路径在多分子筛选里是省「核」的，不是省「ERI 的个数」</strong>。</p>
+<hr />
+<h2 id="大系统b3瓶颈在边数">§4 大系统（B3）：瓶颈在边数</h2>
+<p>组态图（Zc047 定义 1.2）的非零元比例随链长下降（Hubbard 链、半满，<span class="math inline">\(d\le2\)</span> 的界）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(L\)</span></th>
+<th style="text-align: right;">维数 <span class="math inline">\(D\)</span></th>
+<th style="text-align: right;">单激发数</th>
+<th style="text-align: right;">非零界 / <span class="math inline">\(D^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(400\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(18\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.43\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4900\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(32\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.108\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(63504\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(50\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0201\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>这就是 Zc057 的结论：<strong>成本由非零数（边）决定</strong>，而边数由组合预算给（Zc047 定理 2.1：行度＝单激发＋双激发）。大 FCI 的加速来自稀疏性（稀疏矩阵-向量乘、截断），与积分用 <span class="math inline">\(G\)</span> 还是 <span class="math inline">\(K\)</span> 无关——积分路径决定的是<strong>每条边的权重怎么算</strong>，不是<strong>有多少条边</strong>。</p>
+<hr />
+<h2 id="判定">§5 判定</h2>
+<ol type="1">
+<li><strong>单分子</strong>：舞台版不更快（B1，<span class="math inline">\(1.31\times\)</span> 噪声级）。</li>
+<li><strong>多分子</strong>：<span class="math inline">\(G\)</span> 复用给出 <span class="math inline">\(10.9\times\)</span>（B2，<span class="math inline">\(N=20\)</span>）；这是「同一舞台」的前提，换舞台要重解 <span class="math inline">\(G\)</span>。</li>
+<li><strong>大系统</strong>：加速来自组态图稀疏（Zc057），与积分形式无关（B3）。</li>
+<li><strong>所以「比以前好」的范围</strong>：多分子/多材料筛选（复用 <span class="math inline">\(G\)</span>）；单个大分子的 FCI 求解不受益。</li>
+</ol>
+<p><strong>一句</strong>：舞台版积分的价值是<strong>来源统一</strong>（不依赖外部 SCF，Zb220）与<strong>多分子复用</strong>（B2），不是单分子/大 FCI 的速度；大 FCI 的速度一直在组态图上（Zc057），不在积分上。</p>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">单分子</td>
+<td style="text-align: left;"><span class="math inline">\(K\)</span> vs <span class="math inline">\(G\)</span> 同阶</td>
+<td style="text-align: left;">脚本 B1；§二</td>
+</tr>
+<tr>
+<td style="text-align: left;">多分子</td>
+<td style="text-align: left;"><span class="math inline">\(G\)</span> 复用 <span class="math inline">\(10.9\times\)</span></td>
+<td style="text-align: left;">脚本 B2；§三</td>
+</tr>
+<tr>
+<td style="text-align: left;">大系统</td>
+<td style="text-align: left;">非零密度 <span class="math inline">\(0.43\to0.020\)</span></td>
+<td style="text-align: left;">脚本 B3；Zc047 定理 2.1、Zc057</td>
+</tr>
+<tr>
+<td style="text-align: left;">积分形式</td>
+<td style="text-align: left;"><span class="math inline">\((pq|rs)=\rho_{pq}G\rho_{rs}\)</span></td>
+<td style="text-align: left;">Zb220 (2.2)</td>
+</tr>
+<tr>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">换舞台要重解 <span class="math inline">\(G\)</span></td>
+<td style="text-align: left;">§三、§五</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb221,
+  title  = {FCI 大系统：舞台版积分的成本账},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb221},
+  url    = {https://sdoygb.github.io/Zero/Zb221/}
+}</pre></div><div class="nav"><a href="../Zb220/">← Zb220</a><a href="../Zb222/">Zb222 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

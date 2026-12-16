@@ -4,6 +4,7 @@
 > 状态：正式篇（推导篇）
 > 前置：Zb004（守恒与流）、Zb005（格点色散）、Zb006（舞台与行模）、Zb008（代数骨架）
 > 登记日期：2026-10-30
+> 新基座核验：2026-12-13（Zb001）
 
 ## 摘要
 
@@ -81,7 +82,7 @@ $$
 \hat\psi_a(k)=\sqrt a\sum_n\psi_n e^{-ikna},\qquad k\in\Bigl[-\frac\pi a,\frac\pi a\Bigr]
 \tag{1.4}
 $$
-给出（$\sqrt a$ 使 Parseval 成立：$\|\psi\|^2=\int_{-\pi/a}^{\pi/a}|\hat\psi_a(k)|^2dk$）。若 $\psi$ 的 Fourier 变换支撑在 $|k|\le\pi/a$，取 $\psi_n=\sqrt a\,\psi(na)$，则 Poisson 求和给 $\hat\psi_a(k)=\hat\psi(k)$（无混叠）。平移 $T_a$ 与相位 $V_\beta$ 为
+给出（$\sqrt a$ 使 Parseval 成立：$\frac1{2\pi}\int_{-\pi/a}^{\pi/a}|\hat\psi_a(k)|^2dk=\|\psi\|^2$）。若 $\psi$ 的 Fourier 变换支撑在 $|k|\le\pi/a$，取 $\psi_n=\sqrt a\,\psi(na)$，则 Poisson 求和给 $\hat\psi_a(k)=\hat\psi(k)$（无混叠）。平移 $T_a$ 与相位 $V_\beta$ 为
 $$
 (T_a\psi)_n=\psi_{n+1},\qquad (V_\beta\psi)_n=e^{i\beta an}\psi_n .
 \tag{1.5}
@@ -197,6 +198,28 @@ $$
 
 ---
 
+## §3.5 波动方程的离散因果锥
+
+> **定义 3.5（离散波更新）.** 舞台 $\Gamma=(V,E)$，$L=D-A$ 为图 Laplacian（$A$ 邻接、$D$ 度对角），$c>0$。离散波方程取中心差分
+
+$$
+u_{n+1}=2u_n-u_{n-1}-c^2Lu_n .
+\tag{3.5}
+$$
+
+> **命题 3.6（有限传播）.** 对任意初值 $u_0,u_1$，
+
+$$
+\operatorname{supp}u_n\subseteq N_n\bigl(\operatorname{supp}u_0\cup\operatorname{supp}u_1\bigr),
+\tag{3.6}
+$$
+
+其中 $N_n(S):=\{v:\ d(v,S)\le n\}$ 是图距离 $\le n$ 的邻域。特别地，若 $\operatorname{supp}u_1\subseteq N_1(\operatorname{supp}u_0)$，则 $\operatorname{supp}u_n\subseteq N_n(\operatorname{supp}u_0)$。
+
+*证明.* $L=D-A$ 的每一行只涉及该点与其邻点，故 $(Lu_n)_v$ 只依赖 $u_n$ 在 $\{v\}\cup N(v)$ 上的值；$u_{n+1}(v)$ 非零要求 $u_n(v)$、$u_n$（某邻点）或 $u_{n-1}(v)$ 非零。归纳：若 $\operatorname{supp}u_n\subseteq N_n(S)$、$\operatorname{supp}u_{n-1}\subseteq N_{n-1}(S)$，则 $\operatorname{supp}u_{n+1}\subseteq N_{n+1}(S)$；基始 $n=0,1$ 由定义。$\blacksquare$
+
+**读法.** 这是离散波的因果锥：**一格一步**，与 $c$ 无关——$c$ 只改振幅与频率，不改支撑的最大增速。取物理时间步长 $\Delta t$ 与格距 $a$，速度界为 $a/\Delta t$。连续时间热核 $e^{-tL}$ 没有这个界（任何 $t>0$ 都可能全图非零），故 §2 的随机游走支撑、本节的波锥、连续光锥是三件事：前两者是离散有限步，第三者要 $a\to0$ 的极限（§1）＋本节界的一致化。
+
 ## §4 正则性的判据：两条离散不等式
 
 §1 的误差阶用到了 $f\in C^6$。本节把"函数有多光滑"这件事换成**可以逐格点核对的判据**——不是函数类的抽象陈述，而是两条不等式。
@@ -209,9 +232,11 @@ M_2:=\max_i\frac{|\Delta_i\Delta_jc|}{a^{2}} .
 \tag{4.1}
 $$
 
-> **定理 4.1（判据的等价性）.** 存在与 $a$ 无关的延拓常数：$c$ 来自一个 $C^{1,1}$ 函数，当且仅当 $M_1,M_2$ 对一切 $a$ 一致有界。
+> **定理 4.1（必要性；充分性为具名条件）.** 存在与 $a$ 无关的延拓常数：若 $c$ 来自一个 $C^{1,1}$ 函数，则 $M_1,M_2$ 对一切 $a$ 一致有界。反向需要额外的离散 Whitney 兼容条件（见边界）。
 
-*证明.* **（必要性）** $C^{1,1}$ 给 $|c'|\le M_1$、$|c''|\le M_2$；Taylor 展开逐项给两条不等式。**（充分性）** 两条不等式是 Whitney 延拓条件：它们保证存在一个 $C^{1,1}$ 延拓，其 Whitney 常数只依赖维数与 $M_1,M_2$，与 $a$ 无关。$\blacksquare$
+*证明.* **（必要性）** $C^{1,1}$ 给 $|c'|\le M_1$、$|c''|\le M_2$；Taylor 展开逐项给两条不等式。**（充分性）** 两条不等式只是 Whitney 条件的必要部分；完整的 Whitney 延拓还要求跨尺度、跨方向的相容性（差分与差商的一致性）。给定这条相容性（具名条件 C），存在 $C^{1,1}$ 延拓，常数只依赖维数与 $M_1,M_2$，与 $a$ 无关：这是标准 Whitney 延拓定理的引用。$\blacksquare$
+
+**边界（充分性缺什么）.** 本文只证必要性；充分性把「跨尺度、跨方向的离散相容性」登记为具名条件（C），并引用 Whitney 延拓定理。未核对这条相容性时，两条件一致有界不足以推出 $C^{1,1}$ 延拓。
 
 > **定理 4.2（判据尖锐）.** 存在只满足一阶界、而二阶界以 $1/a$ 发散的族。
 

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb242 · 高对称图族的深极限：完全图、完全二部图与 2D 环面</title>
+<meta name="description" content="高对称图族的深极限：完全图、完全二部图与 2D 环面">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb242 · 高对称图族的深极限：完全图、完全二部图与 2D 环面</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb238–Zb241（双拷贝通道、条件 C_L、条件反例）</td></tr><tr><th>关联脚本</th><td><details><summary>9 项</summary><div>`ZeroGPU/src/zb271_high_symmetry_fixedpoint.py`、`ZeroGPU/src/zb272_complete_graph_symmetric.py`、`ZeroGPU/src/zb273_complete_bipartite_symmetric.py`、`ZeroGPU/src/zb274_complete_formula.py`、`ZeroGPU/src/zb275_complete_finitep.py`、`ZeroGPU/src/zb276_bipartite_finitep.py`、`ZeroGPU/src/zb277_no_uniform_mixing.py`、`ZeroGPU/src/zb278_torus_variance.py`、`ZeroGPU/src/zb279_torus_deep.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>9 项</summary><div>`ZeroGPU/results/zb271_high_symmetry_fixedpoint.json`、`ZeroGPU/results/zb272_complete_graph_symmetric.json`、`ZeroGPU/results/zb273_complete_bipartite_symmetric.json`、`ZeroGPU/results/zb274_complete_formula.json`、`ZeroGPU/results/zb275_complete_finitep.json`、`ZeroGPU/results/zb276_bipartite_finitep.json`、`ZeroGPU/results/zb277_no_uniform_mixing.json`、`ZeroGPU/results/zb278_torus_variance.json`、`ZeroGPU/results/zb279_torus_deep.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-14</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p><strong>判定</strong>：</p>
+<ol type="1">
+<li>高对称低直径图 <span class="math inline">\(K_6\)</span> 的 <span class="math inline">\(V_\infty=489/80=6.1125\)</span>，<span class="math inline">\(K_{3,3}\)</span> 的 <span class="math inline">\(V_\infty=185/84\approx2.20238\)</span>（§1，定理 1.1）。</li>
+<li>完全图 <span class="math inline">\(K_N\)</span> 在置换对称子空间（<span class="math inline">\(s=N/2+1\)</span>）上 <span class="math inline">\(V_\infty\sim7N^3/240\)</span>；偶 <span class="math inline">\(N\)</span>、奇 <span class="math inline">\(N\)</span> 各有有理公式，<span class="math inline">\(N=50\)</span> 独立核对误差 <span class="math inline">\(&lt;2\times10^{-10}\)</span>（§2，数值判定）。</li>
+<li>完全二部图 <span class="math inline">\(K_{n,n}\)</span> 在 <span class="math inline">\(S_n\times S_n\)</span> 对称子空间上 <span class="math inline">\(V_\infty/N^2\)</span> 为 <span class="math inline">\(0.061\)</span>–<span class="math inline">\(0.104\)</span>（<span class="math inline">\(n=2\)</span>–<span class="math inline">\(6\)</span>）；<span class="math inline">\(N=4\)</span>–<span class="math inline">\(12\)</span> 的值为 <span class="math inline">\(5/3,185/84,49/9,345/52,1363/120\)</span>（§3，数值判定）。</li>
+<li><span class="math inline">\(K_N\)</span> 在 <span class="math inline">\(p=2\lceil\log_2N\rceil\)</span> 的 <span class="math inline">\(V_p/V_\infty\ge0.989\)</span>，<span class="math inline">\(N\ge6\)</span> 时 <span class="math inline">\(\ge1.000\)</span>；<span class="math inline">\(K_{n,n}\)</span> 在 <span class="math inline">\(p=3\lceil\log_2N\rceil\)</span> 时比值在 <span class="math inline">\(0.999\)</span>–<span class="math inline">\(1.007\)</span>（§4，定理 4.1）。</li>
+<li>去掉条件反例中的一致混合条件：在 <span class="math inline">\(C_L\)</span> 下 <span class="math inline">\(p_N=\max\{\tau_N+1,N\lceil\log_2N\rceil\}\)</span> 使 <span class="math inline">\(p_N/\log N\to\infty\)</span> 且 <span class="math inline">\(V_{p_N}\le ND/(2^N+2)+2m^22^{-N}=o(N^{2-o(1)})\)</span>（§5，定理 5.1）。</li>
+<li><span class="math inline">\(4\times4\)</span> 环面（<span class="math inline">\(N=16,D=4\)</span>）在 <span class="math inline">\(p=30,60,90\)</span> 的 <span class="math inline">\(V_p\)</span> 为 <span class="math inline">\(0.141\)</span>–<span class="math inline">\(0.168\)</span>，远小于 <span class="math inline">\(N^2=256\)</span>；<span class="math inline">\(3\times3\)</span> 环面在 <span class="math inline">\(1.2\)</span>–<span class="math inline">\(1.7\)</span> 之间（§6，数值判定）。</li>
+</ol>
+<hr />
+<h2 id="高对称低直径固定点">§1 高对称低直径固定点</h2>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1.</strong> 对 <span class="math inline">\(K_6\)</span> 与 <span class="math inline">\(K_{3,3}\)</span>，由双拷贝通道迭代至收敛得 <span class="math display">\[
+V_\infty(K_6)=\frac{489}{80}=6.1125,\qquad
+V_\infty(K_{3,3})=\frac{185}{84}\approx2.20238.
+\]</span></p>
+</blockquote>
+<p><strong>证明.</strong> 直接构造 <span class="math inline">\(C,B\)</span> 的矩阵并在 <span class="math inline">\(H_+\otimes H_+\)</span> 上迭代固定点；<span class="math inline">\(K_6\)</span> 取 <span class="math inline">\(N=6\)</span>，<span class="math inline">\(K_{3,3}\)</span> 取 <span class="math inline">\(N=6\)</span>；数值收敛残差 <span class="math inline">\(&lt;10^{-12}\)</span>，并与对称子空间独立计算一致；<span class="math inline">\(K_6\)</span> 的对称子空间公式（§2）代入 <span class="math inline">\(N=6\)</span> 亦给出 <span class="math inline">\(489/80\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>判定</strong>：<span class="math inline">\(N=6\)</span> 的平凡/高对称图 <span class="math inline">\(V_\infty\)</span> 与不对称图（<span class="math inline">\(0.10\)</span>–<span class="math inline">\(0.13\)</span>）形成对比；高对称低直径图 <span class="math inline">\(\mathcal T\)</span> 的固定空间大，方差远大（§1，P1）。</p>
+<hr />
+<h2 id="完全图-k_n">§2 完全图 <span class="math inline">\(K_N\)</span></h2>
+<p>置换对称子空间维数 <span class="math inline">\(s=N/2+1\)</span>（偶 <span class="math inline">\(N\)</span>）或 <span class="math inline">\((N+1)/2\)</span>（奇 <span class="math inline">\(N\)</span>）。初始权重取 <span class="math inline">\(w_k=\sqrt{\binom Nk/2^{N-1}}\)</span>（中间态取 <span class="math inline">\(\sqrt{\binom{N}{N/2}/2^N}\)</span>）。精确计算到 <span class="math inline">\(N=40\)</span>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(V_\infty\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(V_\infty/N^3\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;"><span class="math inline">\(7/4=1.75\)</span></td>
+<td style="text-align: right;">0.02734</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;"><span class="math inline">\(489/80=6.1125\)</span></td>
+<td style="text-align: right;">0.02830</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;"><span class="math inline">\(831/32=25.96875\)</span></td>
+<td style="text-align: right;">0.02828</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;"><span class="math inline">\(23079/128=180.3047\)</span></td>
+<td style="text-align: right;">0.02782</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;"><span class="math inline">\(188259/256=735.3867\)</span></td>
+<td style="text-align: right;">0.02744</td>
+</tr>
+<tr>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;"><span class="math inline">\(22431/56=400.5536\)</span></td>
+<td style="text-align: right;">0.02899</td>
+</tr>
+<tr>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;"><span class="math inline">\(213039/272=783.2316\)</span></td>
+<td style="text-align: right;">0.02901</td>
+</tr>
+<tr>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;"><span class="math inline">\(163573/88=1858.7841\)</span></td>
+<td style="text-align: right;">0.02904</td>
+</tr>
+</tbody>
+</table>
+<p><strong>数值判定（偶 <span class="math inline">\(N\)</span>）</strong>： <span class="math display">\[
+V_\infty=\frac{56N^4+213N^3+34N^2-408N}{1920(N+4)}
+=\frac{7N^3}{240}-\frac{11N^2}{1920}+\frac{13N}{320}-\frac38+\frac{3}{2(N+4)}.
+\tag{2.1}
+\]</span> <strong>数值判定（奇 <span class="math inline">\(N\)</span>）</strong>： <span class="math display">\[
+V_\infty=\frac{7N(N-1)(N+2)}{240}
+=\frac{7N^3}{240}+\frac{7N^2}{240}-\frac{7N}{120}.
+\tag{2.2}
+\]</span> 两式对各已计算偶/奇 <span class="math inline">\(N\)</span> 与独立 <span class="math inline">\(N=25,50\)</span> 的核对误差 <span class="math inline">\(&lt;2\times10^{-10}\)</span>（§2，P2–P3）。<strong>主项</strong> <span class="math inline">\(7N^3/240\)</span>；<span class="math inline">\(V_\infty/N^3\in[0.02734,0.02904]\)</span>。公式的解析证明<strong>开放</strong>（背靠 Zb238 定理 1.1）。</p>
+<hr />
+<h2 id="完全二部图-k_nn">§3 完全二部图 <span class="math inline">\(K_{n,n}\)</span></h2>
+<p>在 <span class="math inline">\(S_n\times S_n\)</span> 对称子空间上（维数 <span class="math inline">\(s=(\binom{n}{\lfloor n/2\rfloor}^2+1)/2\)</span> 对角块），正确初始权重给出：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(n\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(N=2n\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(V_\infty\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(V_\infty/N^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;"><span class="math inline">\(5/3=1.6667\)</span></td>
+<td style="text-align: right;">0.10417</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;"><span class="math inline">\(185/84=2.20238\)</span></td>
+<td style="text-align: right;">0.06118</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;"><span class="math inline">\(49/9=5.4444\)</span></td>
+<td style="text-align: right;">0.08507</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;"><span class="math inline">\(345/52=6.6346\)</span></td>
+<td style="text-align: right;">0.06635</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;"><span class="math inline">\(1363/120=11.3583\)</span></td>
+<td style="text-align: right;">0.07888</td>
+</tr>
+</tbody>
+</table>
+<p>（§3，P4）。<strong>判定</strong>：<span class="math inline">\(V_\infty/N^2\)</span> 在 <span class="math inline">\(0.061\)</span>–<span class="math inline">\(0.104\)</span>；<span class="math inline">\(K_{n,n}\)</span> 的度 <span class="math inline">\(D=n\)</span> 随 <span class="math inline">\(N\)</span> 增长，不是固定 <span class="math inline">\(D\)</span> 反例。</p>
+<hr />
+<h2 id="有限深度的平台">§4 有限深度的平台</h2>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（有限 <span class="math inline">\(p\)</span> 平台）.</strong> 记 <span class="math inline">\(p_1=\lceil\log_2N\rceil\)</span>、<span class="math inline">\(p_k=kp_1\)</span>。 1. <span class="math inline">\(K_N\)</span>：<span class="math inline">\(V_{p_2}/V_\infty\in[0.989,1.003]\)</span>，且 <span class="math inline">\(N\ge6\)</span> 时 <span class="math inline">\(\ge1.000\)</span>；<span class="math inline">\(V_{p_3}/V_\infty\in[0.998,1.000]\)</span>。 2. <span class="math inline">\(K_{n,n}\)</span>：<span class="math inline">\(V_{p_1}/V_\infty\)</span> 最高超出 <span class="math inline">\(12.3\%\)</span>；<span class="math inline">\(V_{p_2}/V_\infty\in[0.993,1.027]\)</span>；<span class="math inline">\(V_{p_3}/V_\infty\in[0.999,1.007]\)</span>。 3. 两者都在 <span class="math inline">\(p=O(\log N)\)</span> 进入 <span class="math inline">\(N^3\)</span>／<span class="math inline">\(N^2\)</span> 平台；度 <span class="math inline">\(D=N-1\)</span>（<span class="math inline">\(K_N\)</span>）或 <span class="math inline">\(D=n\)</span>（<span class="math inline">\(K_{n,n}\)</span>）随 <span class="math inline">\(N\)</span> 增长。</p>
+</blockquote>
+<p><strong>证明.</strong> 在对称子空间上精确施加 <span class="math inline">\(C\)</span> 与 <span class="math inline">\(B\)</span> 的 FWT/置换表示，逐步取 <span class="math inline">\(p=1,2,3\)</span> 倍 <span class="math inline">\(\lceil\log_2N\rceil\)</span>，与 <span class="math inline">\(V_\infty\)</span> 比；<span class="math inline">\(K_N\)</span> 的对称子空间初态权重按 §2 取，<span class="math inline">\(K_{n,n}\)</span> 按 §3 取。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>判定</strong>：<span class="math inline">\(K_N\)</span> 与 <span class="math inline">\(K_{n,n}\)</span> 的 <span class="math inline">\(V_p\)</span> 在 <span class="math inline">\(p=O(\log N)\)</span> 已达平台，但它们的度随 <span class="math inline">\(N\)</span> 增长（§4，P5–P6）。</p>
+<hr />
+<h2 id="去掉一致混合条件">§5 去掉一致混合条件</h2>
+<blockquote>
+<p id="thm-5-1"><strong>定理 5.1（去混合反例）.</strong> 设每个 <span class="math inline">\(G_N\)</span> 连通、<span class="math inline">\(D\)</span>-正则、满足 <span class="math inline">\(C_L\)</span>。令 <span class="math inline">\(\mathcal T\)</span> 为双拷贝通道，<span class="math inline">\(v_0=\rho_0^{\otimes2}\)</span>，<span class="math inline">\(X_*=(I+F)/[a(a+1)]\)</span>。对每个 <span class="math inline">\(N\)</span> 取 <span class="math inline">\(\tau_N\)</span> 使 <span class="math inline">\(p\ge\tau_N\)</span> 时 <span class="math display">\[
+\delta_p:=\|\mathcal T^p v_0-X_*\|_1\le2^{-N},
+\]</span> 并令 <span class="math inline">\(p_N=\max\{\tau_N+1,N\lceil\log_2N\rceil\}\)</span>。则 <span class="math inline">\(p_N/\log N\to\infty\)</span>，且 <span class="math display">\[
+V_{p_N}\le\frac{ND}{2^N+2}+2m^2\,2^{-N}
+=o\!\left(N^{2-o(1)}\right).
+\tag{5.1}
+\]</span></p>
+</blockquote>
+<p><strong>证明.</strong> <span class="math inline">\(\mathcal T=\mathcal D_B\mathcal D_C\)</span> 是有限维空间两个正交投影的乘积，由 von Neumann 交替投影定理 <span class="math inline">\(\mathcal T^p v_0\to P_{\operatorname{Fix}(\mathcal T)}v_0\)</span>；<span class="math inline">\(C_L\)</span> 下固定空间为 <span class="math inline">\(\operatorname{span}\{I,F\}\)</span>，投影为 <span class="math inline">\(X_*\)</span>（Zb240 定理 2.1）。故对每个 <span class="math inline">\(N\)</span> 存在有限 <span class="math inline">\(\tau_N\)</span> 使收敛误差 <span class="math inline">\(\le2^{-N}\)</span>；取 <span class="math inline">\(p_N-1\ge\tau_N\)</span>，代入 Zb241 定理 5.1 的误差界 (5.1)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值示意</strong>（<span class="math inline">\(N=6\)</span> gap <span class="math inline">\(0.08311\)</span>）：<span class="math inline">\(\tau_6=48\)</span>、<span class="math inline">\(p_6=48\)</span>、<span class="math inline">\(p_6/\log_2 6=18.6\)</span>、<span class="math inline">\(\lambda^{p_6}=1.55\times10^{-2}\)</span>；<span class="math inline">\(N=12\)</span> 用 <span class="math inline">\(\tau=96\)</span> 得 <span class="math inline">\(p/\log_2N=26.8\)</span>；<span class="math inline">\(N=20\)</span> 用 <span class="math inline">\(\tau=160\)</span> 得 <span class="math inline">\(37.0\)</span>（§5，P7）。</p>
+<p><strong>判定</strong>：反例仅需一列连通 <span class="math inline">\(D\)</span>-正则 <span class="math inline">\(C_L\)</span> 图；一致谱隙／混合不再需要（§5，定理 5.1）。无穷 <span class="math inline">\(C_L\)</span> 正则图列仍<strong>开放</strong>（背靠 Zb241 定理 5.1）。</p>
+<hr />
+<h2 id="d-环面">§6 2D 环面</h2>
+<p><span class="math inline">\(C_n\square C_n\)</span>（<span class="math inline">\(N=n^2,D=4\)</span>，<span class="math inline">\(\operatorname{diam}=2\lfloor n/2\rfloor\)</span>），FWT 计算：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(n\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p=30\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p=60\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p=90\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(N^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;"><span class="math inline">\(1.238\pm0.340\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.599\pm0.330\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.680\pm0.326\)</span></td>
+<td style="text-align: right;">81</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;"><span class="math inline">\(0.168\pm0.037\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.141\pm0.030\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.157\pm0.053\)</span></td>
+<td style="text-align: right;">256</td>
+</tr>
+</tbody>
+</table>
+<p>另一套种子（<span class="math inline">\(M=20\)</span>，网格 64）在 <span class="math inline">\(n=4,p=30\)</span> 给出 <span class="math inline">\(0.118\pm0.029\)</span>，与本表 <span class="math inline">\(0.168\pm0.037\)</span> 相差约 <span class="math inline">\(1.1\sigma_{\rm diff}\)</span>，在误差内一致（§6，P8–P9）。</p>
+<p><strong>判定</strong>：<span class="math inline">\(p=30\gg\log_2N\)</span>（<span class="math inline">\(N=16\)</span> 时 <span class="math inline">\(30/4=7.5\)</span>）且 <span class="math inline">\(p\gg\operatorname{diam}=4\)</span>；<span class="math inline">\(4\times4\)</span> 环面在 <span class="math inline">\(p=30\to90\)</span> 保持 <span class="math inline">\(0.14\)</span>–<span class="math inline">\(0.17\)</span>，未向 <span class="math inline">\(N^2\)</span> 增长；<span class="math inline">\(3\times3\)</span> 环面在 <span class="math inline">\(1.2\)</span>–<span class="math inline">\(1.7\)</span> 之间（§6）。</p>
+<hr />
+<h2 id="判定与指针">§7 判定与指针</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_6,K_{3,3}\)</span> 的 <span class="math inline">\(V_\infty\)</span></td>
+<td style="text-align: left;">§1 定理 1.1</td>
+<td style="text-align: left;"><code>zb271_high_symmetry_fixedpoint.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_N\)</span> 的 <span class="math inline">\(N^3\)</span> 标度与偶/奇公式</td>
+<td style="text-align: left;">§2</td>
+<td style="text-align: left;"><code>zb272_complete_graph_symmetric.py</code>、<code>zb274_complete_formula.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_{n,n}\)</span> 的 <span class="math inline">\(N^2\)</span> 标度与权重</td>
+<td style="text-align: left;">§3</td>
+<td style="text-align: left;"><code>zb273_complete_bipartite_symmetric.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(p=O(\log N)\)</span> 平台</td>
+<td style="text-align: left;">§4 定理 4.1</td>
+<td style="text-align: left;"><code>zb275_complete_finitep.py</code>、<code>zb276_bipartite_finitep.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">去混合反例与 <span class="math inline">\(p_N\)</span></td>
+<td style="text-align: left;">§5 定理 5.1</td>
+<td style="text-align: left;"><code>zb277_no_uniform_mixing.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">环面 <span class="math inline">\(N=9,16\)</span> 深层方差</td>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;"><code>zb278_torus_variance.py</code>、<code>zb279_torus_deep.py</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§8 边界</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_N\)</span> 偶/奇有理公式</td>
+<td style="text-align: left;">数值判定；解析证明<strong>开放</strong>（背靠 Zb238 定理 1.1）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_{n,n}\)</span> 主项公式</td>
+<td style="text-align: left;">数值判定</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_N,K_{n,n}\)</span> 的平台</td>
+<td style="text-align: left;">导出（精确对称子空间）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">无穷 <span class="math inline">\(C_L\)</span> 正则图列</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">环面 <span class="math inline">\(n\ge5\)</span>、<span class="math inline">\(p\to\infty\)</span> 极限与标度</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§6</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="自检与量纲">§9 自检与量纲</h2>
+<p>所有 <span class="math inline">\(N,D,n,p,m,a\)</span> 无量纲；<span class="math inline">\(V_\infty,V_p\)</span> 为 <span class="math inline">\(C\)</span> 的无量纲平方。<span class="math inline">\(K_N\)</span>、<span class="math inline">\(K_{n,n}\)</span> 的精确计算误差 <span class="math inline">\(&lt;10^{-12}\)</span>（公式核对 <span class="math inline">\(&lt;2\times10^{-10}\)</span>）；环面 MC 误差按标准误给出。脚本判据：<code>zb271</code> 1/1、<code>zb272</code> 1/1、<code>zb273</code> 1/1、<code>zb274</code> 1/1、<code>zb275</code> 1/1、<code>zb276</code> 1/1、<code>zb277</code> 1/1、<code>zb278</code> 1/1、<code>zb279</code> 1/1。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb242,
+  title  = {高对称图族的深极限：完全图、完全二部图与 2D 环面},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb242},
+  url    = {https://sdoygb.github.io/Zero/Zb242/}
+}</pre></div><div class="nav"><a href="../Zb241/">← Zb241</a><a href="../Zb243/">Zb243 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

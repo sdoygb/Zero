@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb222 · 贫瘠高原的判据：标签相干与面积相位族</title>
+<meta name="description" content="贫瘠高原的判据：标签相干与面积相位族">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb222 · 贫瘠高原的判据：标签相干与面积相位族</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb003（平衡词与闭合计数）、Zb047（层高、层权与取反 $\mathbb Z_2$）、Zb067（面积、层高、扇区、runs）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb222_bp_label.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb222_bp_label.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-12</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>贫瘠高原是「变分族的梯度方差随位数指数变小」。本篇把梯度方差在词层写成一条精确等式，给出它指数变小的两个来源，并给出词层的一个原生族：它的梯度方差随 <span class="math inline">\(L\)</span> 增长。</p>
+<p>三件对象都取自库内：平衡词 <span class="math inline">\(\mathcal W_L\)</span>（Zb003 定理 3.1）、面积 <span class="math inline">\(a(w)=\sum_{k\le L}s_k\)</span>（Zb067 定义 2.1）、取反对合 <span class="math inline">\(w\mapsto-w\)</span>（Zb047 定理 4.1）。读出取 <span class="math inline">\(R|w\rangle=|-w\rangle\)</span>，族取 <span class="math inline">\(|\psi_\theta\rangle=N^{-1/2}\sum_w e^{i\theta a(w)}|w\rangle\)</span>，代价 <span class="math inline">\(C(\theta)=\langle\psi_\theta|R|\psi_\theta\rangle\)</span>。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{精确式}:\quad
+C(\theta)=\sum_{\lambda}x_\lambda\,e^{-2i\theta\lambda},\qquad
+\operatorname{Var}_\theta[\partial_\theta C]=4\sum_{\lambda\ne0}\lambda^2|x_\lambda|^2,\\
+&amp;\hspace{34mm} x_\lambda:=\langle\psi_0|P_\lambda R|\psi_0\rangle,\quad
+P_\lambda:=\sum_{a(w)=\lambda}|w\rangle\langle w|;\\[2mm]
+&amp;\textbf{下界}:\quad
+\operatorname{Var}_\theta[\partial_\theta C]\ \ge\ \frac{4L_1^2}{R},
+\qquad L_1:=\sum_{\lambda\ne0}|x_\lambda|\le 1,\quad R:=\#\{\lambda\ne0\};\\[2mm]
+&amp;\textbf{原生族}:\quad
+x_\lambda=\frac{n_\lambda}{N}\ \Bigl(L_1=1-\frac{n_0}{N}\Bigr),\qquad
+R=\frac{L^2}{4}\ \text{或}\ \frac{L^2}{4}+1,\\[1mm]
+&amp;\hspace{34mm}\Longrightarrow\quad
+\operatorname{Var}\ \ge\ \frac{4L_1^2}{R}\ \sim\ \frac{16}{L^2}\qquad(L_1^2\ge 0.97,\ L\ge 32).
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>数值</strong>（<span class="math inline">\(L=2,\dots,32\)</span>，精确计数，脚本 21 条判据全过）：原生族方差 <span class="math inline">\(4.444\to61.21\)</span>（对 <span class="math inline">\(L\)</span> 的幂次 <span class="math inline">\(1.255\)</span>），<span class="math inline">\(L=32\)</span> 时 <span class="math inline">\(\sigma=7.82\)</span>、<span class="math inline">\(\mathbb E|\partial_\theta C|=1.26\)</span>；同一代价、同一空间上把相位与标签解耦（随机相位族），<span class="math inline">\(\mathbb E[\operatorname{Var}]=4\langle a^2\rangle/N\)</span>，<span class="math inline">\(L=32\)</span> 时 <span class="math inline">\(1.87\times10^{-5}\)</span>，两族相差 <span class="math inline">\(3.27\times10^6\)</span>。</p>
+<p><strong>两条推论</strong>：逐壳相位给出 <span class="math inline">\(\operatorname{Var}=\sum_hw_h^2V_h\)</span>，中层主导、顶层贡献 <span class="math inline">\(2.4\times10^{-7}\)</span>（<span class="math inline">\(L=22\)</span>）；景观的驻点数 <span class="math inline">\(\le L^2\)</span>（实测 <span class="math inline">\(L^2-2\)</span>，<span class="math inline">\(L=8,\dots,22\)</span>）。</p>
+<p><strong>一处记账</strong>：把词读成 <span class="math inline">\(L\)</span> 个二值位的构型（§6）是<strong>结构选择（I）</strong>；<span class="math inline">\(L\)</span> 的取值是<strong>结构选择（I）</strong>（Zb067 §5）。</p>
+<hr />
+<h2 id="对象">§1 对象</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（词、面积、层）.</strong> 取偶长度 <span class="math inline">\(L\)</span>。词 <span class="math inline">\(w=(w_1,\dots,w_L)\in\{\pm1\}^L\)</span>，前缀和 <span class="math inline">\(s_k=\sum_{i\le k}w_i\)</span>。<strong>平衡词</strong>是 <span class="math inline">\(\sum_iw_i=0\)</span> 的词，记 <span class="math inline">\(\mathcal W_L\)</span>，<span class="math inline">\(|\mathcal W_L|=\binom{L}{L/2}=:N\)</span>（Zb003 定理 3.1）。<strong>面积</strong>是 <span class="math display">\[
+a(w):=\sum_{k=1}^{L}s_k .
+\tag{1.1}
+\]</span> <strong>层高</strong>是 <span class="math inline">\(h(w):=\max_k|s_k|\)</span>；第 <span class="math inline">\(h\)</span> 层的词数记 <span class="math inline">\(b_h\)</span>，层权 <span class="math inline">\(w_h=b_h/N\)</span>（Zb047 定义 4.0、Zb067 定义 2.1）。取反 <span class="math inline">\(s:w\mapsto-w\)</span> 无不动点，把每层分成等大的两半（Zb047 定理 4.1）。</p>
+</blockquote>
+<blockquote>
+<p id="def-1-2"><strong>定义 1.2（读出）.</strong> 在词基上取置换 <span class="math display">\[
+R|w\rangle=|-w\rangle .
+\tag{1.2}
+\]</span> 这是 Zb047 定理 4.1 的取反对合在词基上的置换矩阵；<span class="math inline">\(R^2=\mathbf 1\)</span>，本征值 <span class="math inline">\(\pm1\)</span> 各占 <span class="math inline">\(N/2\)</span> 维。</p>
+</blockquote>
+<blockquote>
+<p id="def-1-3"><strong>定义 1.3（相位族）.</strong> 对 <span class="math inline">\(\theta\in\mathbb R\)</span>， <span class="math display">\[
+|\psi_\theta\rangle=N^{-1/2}\sum_{w\in\mathcal W_L}e^{i\theta a(w)}|w\rangle,\qquad
+C(\theta):=\langle\psi_\theta|R|\psi_\theta\rangle .
+\tag{1.3}
+\]</span> <span class="math inline">\(\theta=0\)</span> 时 <span class="math inline">\(|\psi_0\rangle=N^{-1/2}\sum_w|w\rangle\)</span> 是 <span class="math inline">\(R\)</span> 的 <span class="math inline">\(+1\)</span> 本征态，故 <span class="math inline">\(C(0)=1\)</span>。</p>
+</blockquote>
+<blockquote>
+<p id="prop-1-4"><strong>命题 1.4（对角读出给出常数代价）.</strong> 若 <span class="math inline">\(O|w\rangle=o(w)|w\rangle\)</span> 与 <span class="math inline">\(R\)</span> 对易，则 <span class="math inline">\(\langle O\rangle\)</span> 与 <span class="math inline">\(\theta\)</span> 无关。</p>
+<p><em>证明.</em> <span class="math inline">\(\langle O\rangle=\sum_w|N^{-1/2}|^2o(w)\)</span>；相位在模长上相消。<span class="math inline">\(\blacksquare\)</span></p>
+</blockquote>
+<p><strong>读法.</strong> 命题 1.4 说明：在相位族下能动的只有非对角读出；词层上的非对角结构由 Zb047 定理 4.1 的 <span class="math inline">\(\mathbb Z_2\)</span> 给出，这就是定义 1.2 的 <span class="math inline">\(R\)</span>。</p>
+<hr />
+<h2 id="标签相干与方差等式">§2 标签相干与方差等式</h2>
+<blockquote>
+<p id="def-2-1"><strong>定义 2.1（标签与标签相干）.</strong> 称整数值 <span class="math inline">\(\lambda=a(w)\)</span> 为<strong>标签</strong>，<span class="math inline">\(P_\lambda\)</span> 为标签 <span class="math inline">\(\lambda\)</span> 的扇区投影。对任意归一态 <span class="math inline">\(|\psi_0\rangle\)</span>，称 <span class="math display">\[
+x_\lambda:=\langle\psi_0|P_\lambda R|\psi_0\rangle
+\tag{2.1}
+\]</span> 为<strong>标签相干</strong>。<span class="math inline">\(x_{-\lambda}=\overline{x_\lambda}\)</span>（由 <span class="math inline">\(a(-w)=-a(w)\)</span>），故 <span class="math inline">\(C(\theta)=\sum_\lambda x_\lambda e^{-2i\theta\lambda}\)</span> 取实值。</p>
+</blockquote>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（精确式）.</strong> 族 1.3 的代价与其梯度方差满足 <span class="math display">\[
+C(\theta)=\sum_{\lambda}x_\lambda e^{-2i\theta\lambda},\qquad
+\operatorname{Var}_\theta[\partial_\theta C]=4\sum_{\lambda\ne0}\lambda^2|x_\lambda|^2 .
+\tag{2.2}
+\]</span> 这里 <span class="math inline">\(\operatorname{Var}_\theta\)</span> 是对 <span class="math inline">\(\theta\)</span> 在 <span class="math inline">\([0,2\pi)\)</span> 上均匀取平均。</p>
+</blockquote>
+<p><em>证明.</em> 在词基上展开：<span class="math inline">\(|\psi_\theta\rangle=\sum_w c_we^{i\theta a(w)}|w\rangle\)</span>，<span class="math inline">\(c_w=N^{-1/2}\)</span>。由 <span class="math inline">\(R|w\rangle=|-w\rangle\)</span>， <span class="math display">\[
+C(\theta)=\sum_{w,w&#39;}\overline{c_we^{i\theta a(w)}}\,c_{w&#39;}e^{i\theta a(w&#39;)}\langle w|-w&#39;\rangle
+=\sum_w\overline{c_w}c_{-w}\,e^{-2i\theta a(w)}
+=\sum_\lambda e^{-2i\theta\lambda}\sum_{a(w)=\lambda}\overline{c_w}c_{-w}.
+\]</span> 末式内层和即 <span class="math inline">\(x_\lambda\)</span>（把 <span class="math inline">\(R|\psi_0\rangle\)</span> 在 <span class="math inline">\(|w\rangle\)</span> 上的分量 <span class="math inline">\(c_{-w}\)</span> 代入 (2.1) 即得）。求导得 <span class="math inline">\(\partial_\theta C=-2i\sum_\lambda\lambda x_\lambda e^{-2i\theta\lambda}\)</span>；对 <span class="math inline">\(\theta\)</span> 取模方平均，只有同频项留存： <span class="math display">\[
+\operatorname{Var}_\theta[\partial_\theta C]=\frac1{2\pi}\int_0^{2\pi}\Bigl|\partial_\theta C\Bigr|^2d\theta
+=4\sum_{\lambda,\lambda&#39;}\lambda\lambda&#39;x_\lambda\overline{x_{\lambda&#39;}}\,\delta_{\lambda\lambda&#39;}
+=4\sum_{\lambda\ne0}\lambda^2|x_\lambda|^2 .\ \blacksquare
+\]</span></p>
+<p><strong>Lean 指针</strong>：<code>Zero/Zb222_Variance.lean</code>。定理 2.1 在实对称情形（<span class="math inline">\(x_\lambda\)</span> 实、<span class="math inline">\(x_{-\lambda}=x_\lambda\)</span>，即族 1.3 的均匀态）已机器核验：<code>zb222_variance_identity</code>（<span class="math inline">\(\frac1{2\pi}\int_0^{2\pi}(\sum_{a\in S}2ax_a\sin2a\theta)^2=4\sum_{a\in S}a^2x_a^2\)</span>），经 <code>zb222_orthogonal_sin</code>（<span class="math inline">\(\int_0^{2\pi}\sin2a\theta\sin2b\theta\,d\theta=\pi(\delta_{ab}-\delta_{a,-b})\)</span>）、<code>zb222_avg_sin_sq</code>（逐项积分与双重和）与 <code>zb222_integral_cos_period</code>（<span class="math inline">\(\int_0^{2\pi}\cos2k\theta\,d\theta=2\pi[k=0]\)</span>）。复相位与 <span class="math inline">\(\lvert x_\lambda\rvert\)</span> 的一般情形不在 Lean 账内。</p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（下界）.</strong> 设标签取整数值。则 <span class="math display">\[
+\operatorname{Var}_\theta[\partial_\theta C]\ \ge\ \frac{4L_1^2}{R},\qquad
+L_1:=\sum_{\lambda\ne0}|x_\lambda|\le1,\quad R:=\#\{\lambda\ne0\}.
+\tag{2.3}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 因 <span class="math inline">\(\lambda\ne0\)</span> 为整数，<span class="math inline">\(|\lambda|\ge1\)</span>，故 <span class="math inline">\(4\sum_{\lambda\ne0}\lambda^2|x_\lambda|^2\ge4\sum_{\lambda\ne0}|x_\lambda|^2\)</span>。由 Cauchy–Schwarz，<span class="math inline">\(\sum_{\lambda\ne0}|x_\lambda|^2\ge L_1^2/R\)</span>。<span class="math inline">\(L_1\le1\)</span>：把 <span class="math inline">\(x_\lambda=\langle\psi_\lambda|R|\psi_{-\lambda}\rangle\)</span>（<span class="math inline">\(|\psi_\lambda\rangle:=P_\lambda|\psi_0\rangle\)</span>）取模，得 <span class="math inline">\(|x_\lambda|\le\||\psi_\lambda\rangle\|\,\||\psi_{-\lambda}\rangle\|\)</span>，再对 <span class="math inline">\(\lambda\)</span> 用 Cauchy–Schwarz。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-3"><strong>推论 2.3（抑制的两个来源）.</strong> 由 (2.2)、(2.3)：<span class="math inline">\(\operatorname{Var}\)</span> 的指数小只能来自 ① <span class="math inline">\(R\)</span> 指数大（标签取值指数多），或 ② <span class="math inline">\(L_1\)</span> 指数小（各标签扇区的相干相互抵消）。<span class="math inline">\(\square\)</span></p>
+</blockquote>
+<p><strong>读法.</strong> 标准贫瘠高原的图像（参数化线路把态搅成 2-设计，<span class="math inline">\(\operatorname{Var}\sim2^{-n}\)</span>）在 (2.2) 里对应的是 <strong>②</strong>：每个 <span class="math inline">\(x_\lambda\)</span> 是许多随机相位之和，模长按 <span class="math inline">\(\sqrt{n_\lambda}/N\)</span> 缩小。①与②都要靠具体数据算，而词层的 <span class="math inline">\(n_\lambda\)</span> 是组合数，可精确算。</p>
+<hr />
+<h2 id="原生见证均匀词态与面积标签">§3 原生见证：均匀词态与面积标签</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（均匀态的标签相干）.</strong> 取 <span class="math inline">\(|\psi_0\rangle=N^{-1/2}\sum_w|w\rangle\)</span>，标签取面积。则 <span class="math display">\[
+x_\lambda=\frac{n_\lambda}{N},\qquad n_\lambda:=\#\{w\in\mathcal W_L:\ a(w)=\lambda\},\qquad
+L_1=1-\frac{n_0}{N}.
+\tag{3.1}
+\]</span> 即标签相干取到最大模长：每个标签扇区内的 <span class="math inline">\(N^{-1}\)</span> 项同相相加，没有抵消。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(c_w=N^{-1/2}\)</span>，故 <span class="math inline">\(x_\lambda=\sum_{a(w)=\lambda}\overline{c_w}c_{-w}=\sum_{a(w)=\lambda}N^{-1}=n_\lambda/N\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="lem-3-2"><strong>引理 3.2（面积取遍同奇偶的全部值）.</strong> 对偶 <span class="math inline">\(L\)</span>， <span class="math display">\[
+\{a(w):w\in\mathcal W_L\}=\Bigl\{\lambda\in\mathbb Z:\ \lambda\equiv\frac{L(L+1)}2\ (\mathrm{mod}\ 2),\ |\lambda|\le\frac{L^2}{4}\Bigr\}.
+\tag{3.2}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> <strong>上界与奇偶</strong>：由 Zb067 引理 2.2，<span class="math inline">\(a(w)\equiv L(L+1)/2\pmod2\)</span>；又 <span class="math inline">\(|a|\le\sum_k|s_k|\le\sum_k\min(k,L-k)=L^2/4\)</span>。</p>
+<p><strong>相邻交换</strong>：把 <span class="math inline">\(w_i=+1,w_{i+1}=-1\)</span> 换成 <span class="math inline">\(-1,+1\)</span>。<span class="math inline">\(s_k\)</span>（<span class="math inline">\(k&lt;i\)</span> 与 <span class="math inline">\(k&gt;i+1\)</span>）不变；<span class="math inline">\(s_{i+1}=s_{i-1}\)</span> 两边相同；<span class="math inline">\(s_i\)</span> 从 <span class="math inline">\(s_{i-1}+1\)</span> 变到 <span class="math inline">\(s_{i-1}-1\)</span>。故 <span class="math inline">\(a\)</span> 改变 <span class="math inline">\(-2\)</span>；反向交换改变 <span class="math inline">\(+2\)</span>。</p>
+<p><strong>连通</strong>：固定 <span class="math inline">\(+\)</span> 的个数，任意两个平衡词由相邻交换相连（冒泡排序），故每步面积改变 <span class="math inline">\(\pm2\)</span> 的路径存在。</p>
+<p><strong>端点</strong>：顶层词 <span class="math inline">\((+)^{L/2}(-)^{L/2}\)</span> 的前缀和是 <span class="math inline">\(1,2,\dots,L/2,L/2-1,\dots,1,0\)</span>，面积 <span class="math inline">\(L^2/4\)</span>（Zb067 定理 1.3 的顶层恰两词，取反给 <span class="math inline">\(-L^2/4\)</span>）。由连通性，从任一 <span class="math inline">\((+)^{L/2}(-)^{L/2}\)</span> 出发的交换路径把 <span class="math inline">\([\lambda,L^2/4]\)</span> 中与 <span class="math inline">\(\lambda\)</span> 同奇偶的值全部取到；对 <span class="math inline">\(-L^2/4\)</span> 同理。故 (3.2) 成立。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Lean 指针</strong>：<code>Zero/Zb222_Area.lean</code>、<code>Zero/Zb222_Reach.lean</code>、<code>Zero/Zb222_Coverage.lean</code>。拼接/交换/块词：<code>zb222_area_append</code>（<span class="math inline">\(a(p\Vert l)=a(p)+|l|\,\Sigma p+a(l)\)</span>）、<code>zb222_area_adjacent_swap</code>（交换相邻两步改变 <span class="math inline">\(x-y\)</span>）、<code>zb222_area_swap_pm</code>（<span class="math inline">\(+1,-1\mapsto-1,+1\)</span> 面积减 <span class="math inline">\(2\)</span>）、<code>zb222_area_block</code>（块词面积 <span class="math inline">\(n^2\)</span>，<span class="math inline">\(L=2n\)</span> 时即 <span class="math inline">\(L^2/4\)</span>）。连通：<code>zb222Reach_sort</code> 证明任意 <span class="math inline">\(\pm1\)</span> 词经相邻 <span class="math inline">\(+1,-1\)</span> 对换可达排序形（冒泡把每个 <span class="math inline">\(-1\)</span> 移过前面的 <span class="math inline">\(+1\)</span> 块）。取遍：<code>zb222_coverage_of_reach</code>（沿 <span class="math inline">\(\pm2\)</span> 链面积取遍同奇偶中间值）、<code>zb222_area_coverage</code>（块词取遍 <span class="math inline">\([-n^2,n^2]\)</span> 内与 <span class="math inline">\(n^2\)</span> 同奇偶的值），配合 <code>zb222_area_antiBlock</code>、<code>zb222Reach_block_anti</code>。上界 <span class="math inline">\(\lvert a\rvert\le L^2/4\)</span> 不在 Lean 账内。</p>
+<blockquote>
+<p id="thm-3-3"><strong>定理 3.3（标签取值个数与下界）.</strong> 对偶 <span class="math inline">\(L\)</span>， <span class="math display">\[
+R=\begin{cases}\dfrac{L^2}{4}, &amp; L\equiv0\pmod4,\\[2mm]
+\dfrac{L^2}{4}+1, &amp; L\equiv2\pmod4,\end{cases}
+\qquad
+\operatorname{Var}_\theta[\partial_\theta C]\ \ge\ \frac{4L_1^2}{R},\quad L_1=1-\frac{n_0}{N}.
+\tag{3.3}
+\]</span> 数值上 <span class="math inline">\(L_1\to1\)</span>（<span class="math inline">\(n_0/N\)</span> 从 <span class="math inline">\(0.333\)</span> 降到 <span class="math inline">\(0.0148\)</span>，<span class="math inline">\(L=4\to32\)</span>），故下界为 <span class="math inline">\(16/L^2\)</span> 的量级。</p>
+</blockquote>
+<p><em>证明.</em> 由 (3.2) 数非零值：<span class="math inline">\(L\equiv0\pmod4\)</span> 时 <span class="math inline">\(\lambda\)</span> 全偶，<span class="math inline">\(|\lambda|\le L^2/4\)</span> 的非零偶值有 <span class="math inline">\(2\cdot\frac{L^2/4}2=L^2/4\)</span> 个；<span class="math inline">\(L\equiv2\pmod4\)</span> 时 <span class="math inline">\(\lambda\)</span> 全奇，非零奇值有 <span class="math inline">\(2\cdot\frac{L^2/4+1}2=L^2/4+1\)</span> 个。其余由定理 3.1、2.2。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>表 1（原生族的方差与对照族）.</strong> <span class="math inline">\(N\)</span> 是维数，<span class="math inline">\(R\)</span> 由 (3.3)，<span class="math inline">\(\langle a^2\rangle\)</span> 是面积分布的二阶矩，<span class="math inline">\(\operatorname{Var}_{\rm area}\)</span> 由 (2.2) 精确算，<span class="math inline">\(\operatorname{Var}_{\rm rand}=4\langle a^2\rangle/N\)</span> 是随机相位族（定理 4.1），<span class="math inline">\(|\partial_\theta C|\)</span> 是原生族在 <span class="math inline">\(\theta\)</span> 上的平均绝对值。脚本 <code>zb222_bp_label.py</code>，数据 <code>zb222_bp_label.json</code>。</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(L\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(R\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\langle a^2\rangle\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\operatorname{Var}_{\rm area}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\sigma_{\rm area}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\operatorname{Var}_{\rm rand}\)</span></th>
+<th style="text-align: right;">比值</th>
+<th style="text-align: right;"><span class="math inline">\(\mathbb E\lvert\partial_\theta C\rvert\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6.67\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.444\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.11\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.44\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.804\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(70\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(48.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.829\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.97\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.74\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.558\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(924\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(36\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(156.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(15.027\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.88\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.675\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(22\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.342\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12\,870\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(64\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(362.7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(22.500\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.74\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.113\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.0\times10^2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.285\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(184\,756\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(100\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(700.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(30.952\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.56\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.52\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.0\times10^3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.273\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(24\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\,704\,156\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(144\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1200.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(40.268\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6.35\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.78\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.3\times10^4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.269\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(28\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(40\,116\,600\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(196\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1894.7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(50.374\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7.10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.89\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.7\times10^5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.266\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(32\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(601\,080\,390\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(256\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2816.0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(61.210\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7.82\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.87\times10^{-5}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.3\times10^6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.262\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>拟合</strong>：<span class="math inline">\(\log\operatorname{Var}_{\rm area}=1.255\log L+c\)</span>（<span class="math inline">\(L=2,\dots,32\)</span>；<span class="math inline">\(L\le20\)</span> 时幂次 <span class="math inline">\(1.183\)</span>）；对 <span class="math inline">\(\log N\)</span> 的斜率 <span class="math inline">\(+0.152\)</span>。维数 <span class="math inline">\(N\)</span> 只进入 <span class="math inline">\(L_1\)</span> 与 <span class="math inline">\(R\)</span> 的分母。</p>
+<p><strong>读法.</strong> 表 1 的两列是同一代价 <span class="math inline">\(R\)</span>、同一空间、同一组参数 <span class="math inline">\(\theta\)</span> 的两种相位方案。差别只在相位是否锁定在标签上：锁定后 <span class="math inline">\(\sigma\)</span> 从 <span class="math inline">\(2.11\)</span> 升到 <span class="math inline">\(7.82\)</span>，不锁定时从 <span class="math inline">\(2.11\)</span> 降到 <span class="math inline">\(4.3\times10^{-3}\)</span>。</p>
+<hr />
+<h2 id="对照相位与标签无关的族">§4 对照：相位与标签无关的族</h2>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（随机相位族）.</strong> 取 <span class="math inline">\(|\psi_0\rangle=N^{-1/2}\sum_we^{i\varphi_w}|w\rangle\)</span>，<span class="math inline">\(\varphi_w\)</span> 独立均匀。则 <span class="math display">\[
+\mathbb E|x_\lambda|^2=\frac{n_\lambda}{N^2},\qquad
+\mathbb E_\varphi\operatorname{Var}_\theta[\partial_\theta C]=\frac{4\langle a^2\rangle}{N}.
+\tag{4.1}
+\]</span> 因 <span class="math inline">\(N=\binom{L}{L/2}=2^L/\sqrt{\pi L/2}\,(1+o(1))\)</span>，这是 <span class="math inline">\(2^{-L}\)</span> 的量级。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(x_\lambda=N^{-1}\sum_{a(w)=\lambda}e^{i(\varphi_{-w}-\varphi_w)}\)</span>。展开 <span class="math inline">\(|x_\lambda|^2\)</span> 取期望：<span class="math inline">\(w&#39;=w\)</span> 给 <span class="math inline">\(1\)</span>（<span class="math inline">\(n_\lambda\)</span> 项），<span class="math inline">\(w&#39;=-w\)</span> 与 <span class="math inline">\(w&#39;\ne\pm w\)</span> 的项均值给零，故 <span class="math inline">\(\mathbb E|x_\lambda|^2=n_\lambda/N^2\)</span>。代入 (2.2) 并用 <span class="math inline">\(\sum_\lambda\lambda^2n_\lambda=N\langle a^2\rangle\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验</strong>：蒙特卡洛（<span class="math inline">\(L=6,8,10\)</span>，<span class="math inline">\(300\)</span> 组相位）给 <span class="math inline">\(4.20/2.72/1.46\)</span>，公式给 <span class="math inline">\(4.20/2.74/1.46\)</span>；<span class="math inline">\(L=12\)</span> 的精确式与全枚举、谱导数三条实现一致到 <span class="math inline">\(10^{-8}\)</span>。</p>
+<p><strong>读法.</strong> 定理 4.1 说明：贫瘠高原的指数因子是<strong>相位在标签扇区内的相消</strong>，而 (2.2) 把它写成一个可算的量。均匀态（定理 3.1）让每个扇区内的 <span class="math inline">\(n_\lambda\)</span> 项同相，<span class="math inline">\(|x_\lambda|\)</span> 取到上界 <span class="math inline">\(n_\lambda/N\)</span>；随机相位让它们相消到 <span class="math inline">\(\sqrt{n_\lambda}/N\)</span>。</p>
+<hr />
+<h2 id="层分辨与驻点">§5 层分辨与驻点</h2>
+<blockquote>
+<p id="def-5-1"><strong>定义 5.1（逐壳相位）.</strong> 把单个 <span class="math inline">\(\theta\)</span> 换成每个壳一个相位：<span class="math inline">\(|\psi_{\boldsymbol\theta}\rangle=N^{-1/2}\sum_h\sum_{w\in\mathcal W_h}e^{i\theta_ha(w)}|w\rangle\)</span>，<span class="math inline">\(\mathcal W_h=\{w:h(w)=h\}\)</span>。</p>
+</blockquote>
+<blockquote>
+<p id="thm-5-2"><strong>定理 5.2（层分辨方差）.</strong> 记 <span class="math inline">\(n_{h,\lambda}:=\#\{w\in\mathcal W_h:a(w)=\lambda\}\)</span>，<span class="math inline">\(V_h:=4b_h^{-2}\sum_{\lambda\ne0}\lambda^2n_{h,\lambda}^2\)</span>。则独立相位下 <span class="math display">\[
+\operatorname{Var}_{\boldsymbol\theta}[\partial_{\theta_h}C]=\sum_hw_h^2V_h\ \le\ 4N^{-2}\sum_{\lambda\ne0}\lambda^2n_\lambda^2 .
+\tag{5.1}
+\]</span> 即逐壳相位把相干求和拆成非相干求和（<span class="math inline">\(\sum_hn_{h,\lambda}^2\le n_\lambda^2\)</span>），方差只减不增。</p>
+</blockquote>
+<p><em>证明.</em> 单壳内的代价是 <span class="math inline">\(C_h(\theta_h)=w_h\sum_\lambda(n_{h,\lambda}/b_h)\cos(2\theta_h\lambda)\)</span>；对 <span class="math inline">\(\theta_h\)</span> 求导并平均，得 <span class="math inline">\(w_h^2V_h\)</span>。不同壳的 <span class="math inline">\(\theta_h\)</span> 独立，交叉项平均为零，故总方差是各项之和。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>表 2（层分辨）.</strong> 全局相位与逐壳相位的对照；峰给出主导壳，顶层给出最上壳的权重与贡献。</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(L\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;">全局相位</th>
+<th style="text-align: right;">逐壳相位 <span class="math inline">\(\sum_hw_h^2V_h\)</span></th>
+<th style="text-align: right;">峰 <span class="math inline">\(h\)</span>（贡献）</th>
+<th style="text-align: right;">顶层 <span class="math inline">\(w_h\)</span></th>
+<th style="text-align: right;">顶层贡献</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(70\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.829\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6.452\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span>（<span class="math inline">\(3.572\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(2.9\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.2\times10^{-1}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(924\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(15.027\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8.472\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span>（<span class="math inline">\(4.528\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(2.2\times10^{-3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.2\times10^{-2}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12\,870\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(22.500\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10.860\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span>（<span class="math inline">\(5.010\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(1.6\times10^{-4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.0\times10^{-4}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(184\,756\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(30.952\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(13.328\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span>（<span class="math inline">\(5.431\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(1.1\times10^{-5}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.3\times10^{-6}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(22\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(705\,432\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(35.507\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(14.572\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span>（<span class="math inline">\(5.967\)</span>）</td>
+<td style="text-align: right;"><span class="math inline">\(2.8\times10^{-6}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.4\times10^{-7}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 有效参数个数是「有可观权重的壳数」，随 <span class="math inline">\(L\)</span> 按 <span class="math inline">\(\sqrt L\)</span> 增长（Zb047 命题 4.4 的 <span class="math inline">\(\langle h\rangle\propto\sqrt L\)</span>），而全空间有 <span class="math inline">\(N\)</span> 维。顶层单独一个相位几乎不贡献方差——它的权重是 <span class="math inline">\(2/N\)</span> 量级。</p>
+<blockquote>
+<p id="prop-5-3"><strong>命题 5.3（驻点数）.</strong> <span class="math inline">\(C(\theta)\)</span> 是次数 <span class="math inline">\(2a_{\max}\)</span>（<span class="math inline">\(a_{\max}=L^2/4\)</span>）的三角多项式，<span class="math inline">\(\partial_\theta C\)</span> 在 <span class="math inline">\([0,2\pi)\)</span> 上至多 <span class="math inline">\(4a_{\max}=L^2\)</span> 个零点。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\partial_\theta C=-2\sum_\lambda\lambda x_\lambda\sin(2\theta\lambda)\)</span>，最高频率 <span class="math inline">\(2a_{\max}\)</span>。次数 <span class="math inline">\(D\)</span> 的非零三角多项式在一个周期内至多 <span class="math inline">\(2D\)</span> 个零点。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验</strong>：<span class="math inline">\(L=8,\dots,22\)</span> 实测驻点数恰为 <span class="math inline">\(L^2-2\)</span>（<span class="math inline">\(62,98,142,\dots,482\)</span>），全部 <span class="math inline">\(\le L^2\)</span>。</p>
+<hr />
+<h2 id="物理读法">§6 物理读法</h2>
+<blockquote>
+<p><strong>读法（结构选择 I）.</strong> 把词 <span class="math inline">\(w\in\{\pm1\}^L\)</span> 读成 <span class="math inline">\(L\)</span> 个二值位的构型，<span class="math inline">\(w_i=\pm1\)</span> 是本征值。平衡条件 <span class="math inline">\(\sum_iw_i=0\)</span> 把空间限制在<strong>零磁化扇区</strong>，维数 <span class="math inline">\(N=\binom{L}{L/2}\)</span>。在这个读法下： <span class="math display">\[
+R=X^{\otimes L},\qquad
+A:=\sum_{i=1}^{L}(L-i+1)Z_i\ \equiv\ -\sum_{i=1}^{L}i\,Z_i\quad(\text{在扇区上}),
+\tag{6.1}
+\]</span> 因为 <span class="math inline">\(\sum_iZ_i=0\)</span> 在扇区上成立。<span class="math inline">\(A\)</span> 是<strong>线性场梯度</strong>（权重随位置线性变化），<span class="math inline">\(U(\theta)=e^{i\theta A}\)</span> 是梯度脉冲；读出 <span class="math inline">\(C(\theta)=\langle X^{\otimes L}\rangle\)</span> 是<strong>自旋翻转相干</strong>（<span class="math inline">\(L\)</span> 位同时翻的相干项）；<span class="math inline">\(|\psi_0\rangle\)</span> 是零磁化扇区的均匀叠加。</p>
+</blockquote>
+<p><strong>三条可核对的量.</strong> ①<span class="math inline">\(C(0)=1\)</span>（均匀态是 <span class="math inline">\(R\)</span> 的 <span class="math inline">\(+1\)</span> 本征态，定义 1.3）；②梯度 <span class="math inline">\(\partial_\theta C\)</span> 是翻转相干对梯度脉冲面积的响应；③方差由 (2.2) 给，表 1 的 <span class="math inline">\(\sigma\)</span> 从 <span class="math inline">\(2.11\)</span> 增到 <span class="math inline">\(7.82\)</span>。</p>
+<p><strong>判定（本篇要报的正面结果）.</strong> 在这个读法下，翻转相干的梯度方差随 <span class="math inline">\(L\)</span> 增长；把同一族里的相位换成与标签无关的随机相位，方差按 (4.1) 变成 <span class="math inline">\(2^{-L}\)</span>。两者的差别是一个可算的组合量：标签扇区内的 <span class="math inline">\(n_\lambda\)</span> 项是否同相。</p>
+<p><strong>边界</strong>：均匀词态的制备（零磁化扇区的均匀叠加）与 <span class="math inline">\(X^{\otimes L}\)</span> 的测量都是工程项，不在本篇；§6 的整体是读法（I），不是从词层导出的物理哈密顿量。</p>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">词 <span class="math inline">\(\to\)</span> 二值位构型（零磁化扇区）</td>
+<td style="text-align: left;"><strong>结构选择（I）</strong></td>
+<td style="text-align: left;">§6 读法</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(L\)</span> 的取值</td>
+<td style="text-align: left;"><strong>结构选择（I）</strong></td>
+<td style="text-align: left;">Zb067 §5</td>
+</tr>
+<tr>
+<td style="text-align: left;">均匀词态 <span class="math inline">\(|\psi_0\rangle\)</span></td>
+<td style="text-align: left;">给定态（C）；它在 <span class="math inline">\(R\)</span> 下的本征值 <span class="math inline">\(+1\)</span> 是导出的</td>
+<td style="text-align: left;">定义 1.3、定理 3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">相位族只动相位、不动模长</td>
+<td style="text-align: left;">定义；表达性的边界见下条</td>
+<td style="text-align: left;">定义 1.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">壳外目标（需要非均匀模长）</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb222 定理 2.1：<span class="math inline">\(x_\lambda\)</span> 由模长与相位共同决定）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">随机相位族的 <span class="math inline">\(2^{-L}\)</span></td>
+<td style="text-align: left;">对照族；完整 2-设计的同型标度是外部标准结果，只作标尺</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">制备与全局测量</td>
+<td style="text-align: left;">工程项，不在本篇</td>
+<td style="text-align: left;">§6</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 第三、四行是本文的适用范围：判据 (2.2) 对任意归一态成立，但「不指数小」这个结论用的是均匀态这一支（定理 3.1）。第五行是下一篇的位置：模长自由度把 <span class="math inline">\(x_\lambda\)</span> 从 <span class="math inline">\(n_\lambda/N\)</span> 移开，移动多少由目标态定。</p>
+<hr />
+<h2 id="自检">§8 自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">命题 1.4</td>
+<td style="text-align: left;">对角读出给常数代价</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;"><span class="math inline">\(C=\sum_\lambda x_\lambda e^{-2i\theta\lambda}\)</span>；<span class="math inline">\(\operatorname{Var}=4\sum\lambda^2\lvert x_\lambda\rvert^2\)</span></td>
+<td style="text-align: left;">导出＋数值（三实现）；实对称情形另有 Lean</td>
+<td style="text-align: left;">§2、脚本、<code>Zero/Zb222_Variance.lean</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Var}\ge4L_1^2/R\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.3</td>
+<td style="text-align: left;">抑制的两个来源</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.1</td>
+<td style="text-align: left;">均匀态 <span class="math inline">\(x_\lambda=n_\lambda/N\)</span>，<span class="math inline">\(L_1=1-n_0/N\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">引理 3.2</td>
+<td style="text-align: left;">面积取遍同奇偶全部值</td>
+<td style="text-align: left;">导出（相邻交换＋连通）；拼接/交换/块词/连通/取遍另有 Lean；上界未进 Lean</td>
+<td style="text-align: left;">§3、<code>Zero/Zb222_Area.lean</code>、<code>Zero/Zb222_Reach.lean</code>、<code>Zero/Zb222_Coverage.lean</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 3.3</td>
+<td style="text-align: left;"><span class="math inline">\(R=L^2/4\)</span> 或 <span class="math inline">\(L^2/4+1\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">表 1</td>
+<td style="text-align: left;">方差 <span class="math inline">\(4.444\to61.21\)</span>；幂次 <span class="math inline">\(1.255\)</span></td>
+<td style="text-align: left;">数值（精确计数）</td>
+<td style="text-align: left;">§3、脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.1</td>
+<td style="text-align: left;">随机相位族 <span class="math inline">\(4\langle a^2\rangle/N\)</span></td>
+<td style="text-align: left;">导出＋数值（MC）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 5.2</td>
+<td style="text-align: left;">逐壳相位 <span class="math inline">\(\sum_hw_h^2V_h\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 5.3</td>
+<td style="text-align: left;">驻点数 <span class="math inline">\(\le L^2\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">表 2</td>
+<td style="text-align: left;">中层主导、顶层 <span class="math inline">\(O(10^{-7})\)</span></td>
+<td style="text-align: left;">数值</td>
+<td style="text-align: left;">§5</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="量纲">§9 量纲</h2>
+<p>全部为计数、比值与无量纲相位；面积是整数标签。本篇不引入有量纲常数。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb222,
+  title  = {贫瘠高原的判据：标签相干与面积相位族},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb222},
+  url    = {https://sdoygb.github.io/Zero/Zb222/}
+}</pre></div><div class="nav"><a href="../Zb221/">← Zb221</a><a href="../Zb223/">Zb223 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

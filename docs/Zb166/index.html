@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb166 · 本构系数的锚账：λ 能不能由 a 与 c 组合出来，以及二阶项的可辨边界</title>
+<meta name="description" content="本构系数的锚账：λ 能不能由 a 与 c 组合出来，以及二阶项的可辨边界">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb166 · 本构系数的锚账：λ 能不能由 a 与 c 组合出来，以及二阶项的可辨边界</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb005（唯一有量纲锚与量纲账）、Zb050（比值可内生、绝对量需锚的分栏）、Zb008（差分能量）、Zb012（泊松）、Zb162（格距是单位）、Zb165（导纳依赖势的本构）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb166_anchor_ledger.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb166_anchor_ledger.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-09</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zb165 把导纳写成 <span class="math inline">\(K=f((\varphi_i-\varphi_j)^2)=1+\lambda u+\nu u^2\)</span>，<span class="math inline">\(\lambda,\nu\)</span> 登记为具名条件（C）。本篇问两个问题：<span class="math inline">\(\lambda\)</span> 能不能由锚 <span class="math inline">\(a\)</span>、<span class="math inline">\(c\)</span> 组合出来；二阶系数 <span class="math inline">\(\nu\)</span> 在什么强度上可辨。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{标度}:\quad \varphi\to s\varphi\ \Longrightarrow\ (\lambda,x)\to(\lambda/s^{2},\,sx),\qquad [\lambda]=[\varphi]^{-2};\\
+&amp;\textbf{锚账}:\quad \lambda=\tilde\lambda\,c^{-4}\ (\varphi\ \text{为引力势}),\qquad \mu:=\lambda a^{2}\ \text{才是格点无关的量};\\
+&amp;\textbf{非负}:\quad f(u)\ge0\ (u\ge0)\iff(\lambda\ge0,\nu\ge0)\ \text{或}\ (\lambda&lt;0,\ \nu\ge\lambda^{2}/4);\\
+&amp;\textbf{二阶}:\quad N=L\varphi+2\lambda Q_3+3\nu Q_5,\qquad R=\lambda R_1+\nu R_2+O(2);\\
+&amp;\textbf{可辨}:\quad d_\ast=\sqrt{2\lambda/(3\nu)} .
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p>三条正面结果：<span class="math inline">\(\lambda\)</span> 的量纲里<strong>没有长度幂</strong>，所以 <span class="math inline">\(a\)</span> 不进入 <span class="math inline">\(\lambda\)</span>，<span class="math inline">\(c\)</span> 只以势的量纲进入（§2）；二次本构的非负条件被算清（§4）；二阶项的一阶系数 <span class="math inline">\(R_2=202.5\)</span>、强度标度 <span class="math inline">\(s^5\)</span>，可辨阈值 <span class="math inline">\(d_\ast\)</span> 有闭式（§5）。</p>
+<p><strong>一处记账</strong>：<span class="math inline">\(\lambda\)</span> 与 <span class="math inline">\(\nu\)</span> 都是<strong>具名条件（C）</strong>。本篇给的是它们<strong>与锚的关系</strong>和<strong>可辨边界</strong>，不是它们的值。</p>
+<p><strong>词表（本篇只此一义）</strong>：本篇的 <span class="math inline">\(\lambda\)</span> 是<strong>本构系数</strong>（<span class="math inline">\(K\)</span> 对势差平方的系数）。它与超导里的电声耦合常数 <span class="math inline">\(\lambda\)</span>（Zd009）是不同对象，不作交叉引用；<span class="math inline">\(\nu\)</span> 是二次本构的二阶系数。</p>
+<hr />
+<h2 id="判定表">§0 判定表</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">问题</th>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\lambda\)</span> 是无量纲数吗</td>
+<td style="text-align: left;">不是：<span class="math inline">\([\lambda]=[\varphi]^{-2}\)</span>，随 <span class="math inline">\(\varphi\)</span> 的单位走</td>
+<td style="text-align: left;">§1，定理 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">什么组合与单位无关</td>
+<td style="text-align: left;"><span class="math inline">\(\lambda\varphi^{2}\)</span></td>
+<td style="text-align: left;">§1，命题 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\lambda\)</span> 能由 <span class="math inline">\(a\)</span> 组合出来吗</td>
+<td style="text-align: left;"><span class="math inline">\(a\)</span> 不进入：<span class="math inline">\(\lambda\)</span> 的量纲里没有长度幂</td>
+<td style="text-align: left;">§2，判定 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(c\)</span> 进不进来</td>
+<td style="text-align: left;">进：<span class="math inline">\(\varphi\)</span> 读作引力势时 <span class="math inline">\(\lambda=\tilde\lambda c^{-4}\)</span></td>
+<td style="text-align: left;">§2，判定 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(a\)</span> 从哪条路进来</td>
+<td style="text-align: left;">只在「本构写给梯度」时，以 <span class="math inline">\(\mu=\lambda a^{2}\)</span> 的形式</td>
+<td style="text-align: left;">§3，判定 3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">连续极限下非线性还在吗</td>
+<td style="text-align: left;"><span class="math inline">\(\lambda\)</span> 固定则 <span class="math inline">\(\propto a^{2}\to0\)</span>；<span class="math inline">\(\mu\)</span> 固定则存活</td>
+<td style="text-align: left;">§3，判定 3.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">二阶项什么时候可辨</td>
+<td style="text-align: left;"><span class="math inline">\(|d|&gt;d_\ast=\sqrt{2\lambda/(3\nu)}\)</span></td>
+<td style="text-align: left;">§5，判定 5.3</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="lambda-的标度">§1 <span class="math inline">\(\lambda\)</span> 的标度</h2>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（标度律）.</strong> 把势整体乘 <span class="math inline">\(s\)</span>、源同样乘 <span class="math inline">\(s\)</span>。则 <span class="math display">\[
+N_{\lambda/s^{2}}(s\varphi)=s\,N_{\lambda}(\varphi),
+\tag{1.1}
+\]</span> 故 <span class="math inline">\(\varphi\)</span> 解 <span class="math inline">\((\lambda,x)\)</span> 当且仅当 <span class="math inline">\(s\varphi\)</span> 解 <span class="math inline">\((\lambda/s^{2},sx)\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 三项逐一验：<span class="math inline">\(L(s\varphi)=sL\varphi\)</span>；<span class="math inline">\(Q_3(s\varphi)=s^{3}Q_3(\varphi)\)</span>、<span class="math inline">\(Q_5(s\varphi)=s^{5}Q_5(\varphi)\)</span>（逐边差的三次／五次齐次）。于是 <span class="math inline">\(N_{\lambda/s^2}(s\varphi)=sL\varphi+2\tfrac{\lambda}{s^{2}}s^{3}Q_3+3\tfrac{\nu}{s^{2}}s^{5}Q_5=s\bigl[L\varphi+2\lambda Q_3+3\nu Q_5\bigr]\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>推论（量纲）.</strong> <span class="math inline">\(K=1+\lambda u\)</span> 无量纲、<span class="math inline">\(u\)</span> 的量纲是 <span class="math inline">\([\varphi]^{2}\)</span>，故 <span class="math inline">\([\lambda]=[\varphi]^{-2}\)</span>。</p>
+<blockquote>
+<p id="prop-1-2"><strong>命题 1.2（不变组合）.</strong> <span class="math inline">\(\lambda\varphi^{2}\)</span> 在 <span class="math inline">\(\varphi\to s\varphi\)</span> 下不变。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\lambda\varphi^{2}\to(\lambda/s^{2})(s\varphi)^{2}=\lambda\varphi^{2}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 A1–A3）.</strong> 换单位 <span class="math inline">\(s=2,3,-1.5\)</span> 后逐边 <span class="math inline">\(K\)</span> 的最大偏差 <span class="math inline">\(8.9\times10^{-16}\)</span>；恒等式 (1.1) 的两边逐点相同（偏差 <span class="math inline">\(0.0\)</span>，基准残差 <span class="math inline">\(1.8\times10^{-14}\)</span>）；<span class="math inline">\(\lambda\varphi^{2}=0.37\)</span> 在换单位前后一致。</p>
+<p><strong>读法.</strong> <span class="math inline">\(\lambda\)</span> 不是无量纲数。把它当成「纯数」去和 <span class="math inline">\(a\)</span>、<span class="math inline">\(c\)</span> 比较，等于先默认了 <span class="math inline">\(\varphi\)</span> 的单位；而 <span class="math inline">\(\varphi\)</span> 的单位在库内由整数荷的归一化定（Zb012 定义 1.1 的源是整数），不是由 <span class="math inline">\(a\)</span> 或 <span class="math inline">\(c\)</span> 定。</p>
+<hr />
+<h2 id="锚账c-进a-不进">§2 锚账：<span class="math inline">\(c\)</span> 进、<span class="math inline">\(a\)</span> 不进</h2>
+<p>Zb005 的锚纪律：任何有量纲量 <span class="math inline">\(=c_Xa^{n}\)</span>，同量纲比值是纯数，第二个锚须登记为一个无量纲比；Zb050 把它分成「比值」与「绝对量」两栏。</p>
+<blockquote>
+<p><strong>判定 2.1（<span class="math inline">\(\lambda\)</span> 的锚分解）.</strong> 设势的量纲为 <span class="math inline">\([\varphi]\)</span>。 <strong>(i)</strong> <span class="math inline">\([\lambda]=[\varphi]^{-2}\)</span>，其中<strong>不含长度幂</strong>； <strong>(ii)</strong> 若 <span class="math inline">\(\varphi\)</span> 读作引力势（<span class="math inline">\([\varphi]=\)</span> 速度<span class="math inline">\(^{2}\)</span>），则 <span class="math display">\[
+\lambda=\frac{\tilde\lambda}{c^{4}},
+\tag{2.1}
+\]</span> <span class="math inline">\(\tilde\lambda\)</span> 是无量纲比，属 Zb005 意义上的<strong>登记项</strong>； <strong>(iii)</strong> <span class="math inline">\(a\)</span> 不出现在 (2.1) 里。</p>
+</blockquote>
+<p><em>证明.</em> (i) 是 §1 的推论。(ii)：<span class="math inline">\([\lambda]=({\rm 速度}^{2})^{-2}={\rm 速度}^{-4}\)</span>，而 <span class="math inline">\(c\)</span> 是唯一有量纲锚（Zb005 定义 4.1、Zb017 §4），故 <span class="math inline">\(\lambda\)</span> 只能是 <span class="math inline">\(c^{-4}\)</span> 乘一个纯数。(iii)：<span class="math inline">\(a\)</span> 是长度，<span class="math inline">\(\lambda\)</span> 的量纲里长度幂为零，故 <span class="math inline">\(a\)</span> 的幂次为零。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 「把 <span class="math inline">\(\lambda\)</span> 接到 <span class="math inline">\(a\)</span> 上」这件事，在势差写法下没有通道——不是不知道配方，是量纲账上 <span class="math inline">\(a\)</span> 的指数被钉成零。能接的只有 <span class="math inline">\(c\)</span>，而且只接到 <span class="math inline">\(\varphi\)</span> 的量纲上。</p>
+<p><strong>锚的选择.</strong> 本篇取 Zb005 定义 4.1 的 <span class="math inline">\(c\)</span>。改用 Zb103 的 <span class="math inline">\(v\)</span> 作锚（<span class="math inline">\(v\)</span> 给质量与长度单位）时，(2.1) 的幂次不变：<span class="math inline">\(\hbar\)</span> 与 <span class="math inline">\(v\)</span> 只能组成长度与时间，速度仍只由 <span class="math inline">\(c\)</span> 表达，故 <span class="math inline">\(\lambda\)</span> 仍是 <span class="math inline">\(c^{-4}\)</span> 乘一个无量纲比，(iii) 同样成立。</p>
+<hr />
+<h2 id="势差与梯度a-进入的唯一方式">§3 势差与梯度：<span class="math inline">\(a\)</span> 进入的唯一方式</h2>
+<p>格点上势差与连续梯度差一个格距：<span class="math inline">\(d_{ij}=\varphi_i-\varphi_j\)</span> 对应 <span class="math inline">\(a\,\partial_\mu\varphi\)</span>。把它代进本构：</p>
+<p><span class="math display">\[
+K=1+\lambda d^{2}=1+\lambda a^{2}(\partial\varphi)^{2}.
+\tag{3.1}
+\]</span></p>
+<blockquote>
+<p><strong>判定 3.1（<span class="math inline">\(a\)</span> 的入口）.</strong> 定义 <span class="math display">\[
+\mu:=\lambda a^{2}.
+\tag{3.2}
+\]</span> 则 <span class="math inline">\(a\)</span> 只以 <span class="math inline">\(\mu\)</span> 的形式出现：<span class="math inline">\(\mu\)</span> 的量纲是 <span class="math inline">\([\varphi]^{-2}\)</span>·长度<span class="math inline">\(^{2}\)</span>，即 <span class="math inline">\(\mu=\tilde\mu\,a^{2}/c^{4}\)</span>。<strong><span class="math inline">\(\mu\)</span> 是格点无关的量，<span class="math inline">\(\lambda\)</span> 不是。</strong></p>
+</blockquote>
+<blockquote>
+<p><strong>判定 3.2（连续极限的分叉）.</strong> 固定一个物理梯度 <span class="math inline">\(\partial\varphi\)</span>，令 <span class="math inline">\(a\)</span> 依次取 <span class="math inline">\(1,\tfrac12,\tfrac14\)</span>： <strong>(i)</strong> <span class="math inline">\(\lambda\)</span> 固定时 <span class="math inline">\(K-1=\lambda a^{2}(\partial\varphi)^{2}\propto a^{2}\)</span>； <strong>(ii)</strong> <span class="math inline">\(\mu\)</span> 固定时 <span class="math inline">\(K-1=\mu(\partial\varphi)^{2}\)</span> 与 <span class="math inline">\(a\)</span> 无关。</p>
+</blockquote>
+<p><em>证明.</em> 直接代入 (3.1) 与 (3.2)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 D1、D2）.</strong> <span class="math inline">\(\lambda=0.1\)</span>、<span class="math inline">\(\partial\varphi=1\)</span>：</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(a\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(\lambda\)</span> 固定：<span class="math inline">\(K-1\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(\mu\)</span> 固定：<span class="math inline">\(\lambda\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(\mu\)</span> 固定：<span class="math inline">\(K-1\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(1/2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.025\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(1/4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.00625\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.6\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.1\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定（连续极限的两支）.</strong> 第一列按 <span class="math inline">\(1:0.25:0.0625\)</span> 收缩，第二列恒为 <span class="math inline">\(0.1\)</span>。所以「非线性在连续极限下存活」这件事，只对 <span class="math inline">\(\mu\)</span> 固定那一支成立；<span class="math inline">\(\lambda\)</span> 固定那一支把非线性压成 <span class="math inline">\(O(a^{2})\)</span>，在连续极限下消失。</p>
+<p><strong>读法.</strong> 这一条把 Zb165 的判据说完整了：Zb165 的叠加残差 <span class="math inline">\(\propto\lambda\)</span> 是<strong>格点上</strong>的陈述。要问它在连续极限下留不留，先要说明写的是 <span class="math inline">\(\lambda\)</span> 还是 <span class="math inline">\(\mu\)</span>。</p>
+<hr />
+<h2 id="二次本构的非负">§4 二次本构的非负</h2>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（非负条件）.</strong> 取 <span class="math inline">\(f(u)=1+\lambda u+\nu u^{2}\)</span>。则 <span class="math display">\[
+f(u)\ge0\quad\text{对一切 }u\ge0
+\iff
+\bigl(\lambda\ge0,\ \nu\ge0\bigr)\ \text{或}\ \bigl(\lambda&lt;0,\ \nu\ge\lambda^{2}/4\bigr).
+\tag{4.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(f\)</span> 是 <span class="math inline">\(u\)</span> 的二次多项式，<span class="math inline">\(f(0)=1\)</span>。 <span class="math inline">\(\lambda\ge0\)</span>：<span class="math inline">\(u\ge0\)</span> 上 <span class="math inline">\(f\ge1+\nu u^{2}\ge1&gt;0\)</span>（<span class="math inline">\(\nu\ge0\)</span>）；<span class="math inline">\(\nu&lt;0\)</span> 时 <span class="math inline">\(u\to\infty\)</span> 给 <span class="math inline">\(f\to-\infty\)</span>。 <span class="math inline">\(\lambda&lt;0\)</span>：对称轴 <span class="math inline">\(u_\ast=-\lambda/(2\nu)\)</span>（<span class="math inline">\(\nu&gt;0\)</span>）为正，最小值 <span class="math inline">\(f(u_\ast)=1-\lambda^{2}/(4\nu)\)</span>，故 <span class="math inline">\(f\ge0\iff\nu\ge\lambda^{2}/4\)</span>；<span class="math inline">\(\nu\le0\)</span> 时 <span class="math inline">\(u\to\infty\)</span> 给 <span class="math inline">\(f\to-\infty\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 B）.</strong> <span class="math inline">\(\lambda=-0.5\)</span> 时 <span class="math inline">\(\nu^\ast=0.0625\)</span>：取 <span class="math inline">\(\nu=0.0625\)</span> 得 <span class="math inline">\(f_{\min}=0.0\)</span>（边界贴住），取 <span class="math inline">\(\nu=0.0624\)</span> 得 <span class="math inline">\(f_{\min}=-0.0016\)</span>（跌破），取 <span class="math inline">\(\nu=0.2\)</span> 得 <span class="math inline">\(f_{\min}=0.6875\)</span>。<span class="math inline">\(\lambda=0.1\)</span>、<span class="math inline">\(\nu=-0.01\)</span> 给 <span class="math inline">\(f_{\min}=-19.0\)</span>；<span class="math inline">\(\lambda=-0.5\)</span>、<span class="math inline">\(\nu=0\)</span> 给 <span class="math inline">\(f_{\min}=-24.0\)</span>。</p>
+<p><strong>读法.</strong> 二阶项不是自由加项：一旦 <span class="math inline">\(\lambda&lt;0\)</span>（负曲率，即「梯度大则导纳小」），<span class="math inline">\(\nu\)</span> 被 <span class="math inline">\(\lambda^{2}/4\)</span> 从下面顶住。这一条把 Zb165 定理 1.3 的 <span class="math inline">\(\lambda\ge0\)</span> 推广到 <span class="math inline">\(\nu\)</span>。</p>
+<hr />
+<h2 id="二阶项与可辨边界">§5 二阶项与可辨边界</h2>
+<h3 id="方程">5.1 方程</h3>
+<p><span class="math inline">\(E=\frac12\sum\bigl(u+\lambda u^{2}+\nu u^{3}\bigr)\)</span>，<span class="math inline">\(u=d^{2}\)</span>，故 <span class="math inline">\(\partial E/\partial\varphi_i=\sum_j\bigl(d+2\lambda d^{3}+3\nu d^{5}\bigr)\)</span>：</p>
+<blockquote>
+<p id="thm-5-1"><strong>定理 5.1（方程）.</strong> <span class="math inline">\(N(\varphi)=L\varphi+2\lambda Q_3(\varphi)+3\nu Q_5(\varphi)=-x\)</span>，其中 <span class="math inline">\(Q_k{}_i=\sum_{j\sim i}(\varphi_i-\varphi_j)^{k}\)</span>。</p>
+</blockquote>
+<h3 id="一阶系数">5.2 一阶系数</h3>
+<blockquote>
+<p id="prop-5-2"><strong>命题 5.2（两阶系数）.</strong> 叠加残差的一阶分解为 <span class="math display">\[
+R=\lambda R_1+\nu R_2+O(2),\qquad
+R_1=2\bigl\|L^{+}\Delta Q_3\bigr\|_\infty,\quad R_2=3\bigl\|L^{+}\Delta Q_5\bigr\|_\infty,
+\tag{5.2}
+\]</span> 其中 <span class="math inline">\(\Delta Q_k:=Q_k(\varphi_0^{\delta_1+\delta_2})-Q_k(\varphi_0^{\delta_1})-Q_k(\varphi_0^{\delta_2})\)</span>；且 <span class="math inline">\(R_1\propto s^{3}\)</span>、<span class="math inline">\(R_2\propto s^{5}\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 扰动论一阶：<span class="math inline">\(\varphi_1^{(\lambda)}=-2L^{+}Q_3(\varphi_0)\)</span>、<span class="math inline">\(\varphi_1^{(\nu)}=-3L^{+}Q_5(\varphi_0)\)</span>；代入三支解相减，零阶抵消。齐次性由 <span class="math inline">\(Q_k\)</span> 的 <span class="math inline">\(k\)</span> 次齐次给出。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 C）.</strong> 同一配置（<span class="math inline">\(P_{24}\)</span>，<span class="math inline">\(\delta_1=e_{12}-e_3\)</span>、<span class="math inline">\(\delta_2=e_{20}-e_8\)</span>）：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: left;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(R_1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(27.000000\)</span>（整数，Zb165 同值）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(R_2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(202.500000\)</span>（半整数）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(R_1/s^{3}\)</span>，<span class="math inline">\(s=1,2,3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(27.0\)</span> 全同</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(R_2/s^{5}\)</span>，<span class="math inline">\(s=1,2,3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(202.5\)</span> 全同</td>
+</tr>
+<tr>
+<td style="text-align: left;">一阶式的向量相对误差，<span class="math inline">\(\lambda,\nu\sim10^{-5}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3.0\times10^{-4}\)</span> 至 <span class="math inline">\(4.8\times10^{-3}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>误差随参数平方下降（<span class="math inline">\(\nu=10^{-4},10^{-5},10^{-6}\)</span> 给 <span class="math inline">\(2.5\times10^{-2},2.5\times10^{-3},2.6\times10^{-4}\)</span>），故 (5.2) 是小参数展开，不是恒等式。</p>
+<h3 id="可辨阈值">5.3 可辨阈值</h3>
+<p>一阶项与二阶项在同一处的比较：<span class="math inline">\(3\nu|d|^{5}\)</span> 对 <span class="math inline">\(2\lambda|d|^{3}\)</span>。</p>
+<blockquote>
+<p><strong>判定 5.3（可辨阈值）.</strong> 二阶项与一阶项等大之处为 <span class="math display">\[
+|d|_\ast=\sqrt{\frac{2\lambda}{3\nu}} .
+\tag{5.3}
+\]</span> <span class="math inline">\(|d|\ll d_\ast\)</span> 时二阶项被一阶吞掉；<span class="math inline">\(|d|\gg d_\ast\)</span> 时二阶项主导。</p>
+</blockquote>
+<p><em>证明.</em> 比值 <span class="math inline">\(\dfrac{3\nu d^{5}}{2\lambda d^{3}}=\dfrac{3\nu}{2\lambda}d^{2}\)</span>，令其为 <span class="math inline">\(1\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 C4）.</strong> <span class="math inline">\(\lambda=0.02\)</span>、<span class="math inline">\(\nu=0.005\)</span> 给 <span class="math inline">\(d_\ast=\sqrt{8/3}=1.632993\)</span>；在该处二阶／一阶之比为 <span class="math inline">\(1.000000000000\)</span>。</p>
+<p><strong>读法.</strong> 二阶项不是「更小的修正」那么简单：它的可辨性由一个<strong>长度</strong>（在势的单位下）<span class="math inline">\(d_\ast\)</span> 定。势差超过 <span class="math inline">\(d_\ast\)</span> 之后，一阶公式描述的图像本身失效。</p>
+<hr />
+<h2 id="记账表">§6 记账表</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">要素</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\([\lambda]=[\varphi]^{-2}\)</span></td>
+<td style="text-align: left;">标度律</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">定理 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\lambda\varphi^{2}\)</span> 不变</td>
+<td style="text-align: left;">单位无关组合</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">命题 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\lambda=\tilde\lambda c^{-4}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\varphi\)</span> 为引力势时的锚分解</td>
+<td style="text-align: left;"><strong>导出（给定 <span class="math inline">\(\varphi\)</span> 的量纲）</strong></td>
+<td style="text-align: left;">判定 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\tilde\lambda\)</span> 的值</td>
+<td style="text-align: left;">无量纲比</td>
+<td style="text-align: left;"><strong>具名条件（C）</strong></td>
+<td style="text-align: left;">无额外约束</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mu=\lambda a^{2}\)</span></td>
+<td style="text-align: left;">格点无关的梯度耦合</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">判定 3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(f\ge0\)</span> 的条件</td>
+<td style="text-align: left;"><span class="math inline">\(\nu\ge\lambda^{2}/4\)</span>（<span class="math inline">\(\lambda&lt;0\)</span>）</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">定理 4.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\nu\)</span> 的值</td>
+<td style="text-align: left;">二阶系数</td>
+<td style="text-align: left;"><strong>具名条件（C）</strong></td>
+<td style="text-align: left;">同上</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(d_\ast\)</span></td>
+<td style="text-align: left;">可辨阈值</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">判定 5.3</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<ul>
+<li><strong>开放（背靠 Zb165 判定 2.3）</strong>：非线性方程的可解性。本篇的扰动论只用到线性算子 <span class="math inline">\(L^{+}\)</span> 与一阶展开，解的存在性仍留在 Zb165 的账上。</li>
+<li><strong>具名条件（C）</strong>：<span class="math inline">\(\tilde\lambda\)</span>、<span class="math inline">\(\nu\)</span> 的值；<span class="math inline">\(f\)</span> 在二次以上的形状。</li>
+<li><strong>结构选择（I）</strong>：把「物体」读成顶点上的荷；舞台与截断 <span class="math inline">\(k\)</span>；以及<strong>本构写给势差还是梯度</strong>——这一项决定了 <span class="math inline">\(a\)</span> 进不进入耦合常数。</li>
+<li><strong>数值事实（非定理）</strong>：一阶式的误差系数（实测 <span class="math inline">\(\mathrm{rel}/\nu\approx255\)</span>）是这一个配置的数，不做普适断言。</li>
+</ul>
+<hr />
+<h2 id="附机器核验索引">附：机器核验索引</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">判据</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A1</td>
+<td style="text-align: left;">换单位后 <span class="math inline">\(K\)</span> 不变</td>
+<td style="text-align: left;"><span class="math inline">\(8.9\times10^{-16}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">A2</td>
+<td style="text-align: left;"><span class="math inline">\(N_{\lambda/s^{2}}(s\varphi)=sN_\lambda(\varphi)\)</span></td>
+<td style="text-align: left;">偏差 <span class="math inline">\(0.0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">A3</td>
+<td style="text-align: left;"><span class="math inline">\(\lambda\varphi^{2}\)</span> 不变</td>
+<td style="text-align: left;"><span class="math inline">\(0.37\)</span> 前后一致</td>
+</tr>
+<tr>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">非负条件与阈值</td>
+<td style="text-align: left;"><span class="math inline">\(\nu^\ast=0.0625\)</span>；<span class="math inline">\(0.0624\)</span> 跌破</td>
+</tr>
+<tr>
+<td style="text-align: left;">C1</td>
+<td style="text-align: left;"><span class="math inline">\(R_1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(27.000\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">C1′</td>
+<td style="text-align: left;"><span class="math inline">\(R_2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(202.500\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">C2</td>
+<td style="text-align: left;"><span class="math inline">\(R_1\propto s^{3}\)</span>、<span class="math inline">\(R_2\propto s^{5}\)</span></td>
+<td style="text-align: left;">全同</td>
+</tr>
+<tr>
+<td style="text-align: left;">C3</td>
+<td style="text-align: left;">一阶式的向量误差</td>
+<td style="text-align: left;"><span class="math inline">\(\le4.8\times10^{-3}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">C4</td>
+<td style="text-align: left;"><span class="math inline">\(d_\ast\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.633\)</span>；比值 <span class="math inline">\(1.0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">D1</td>
+<td style="text-align: left;"><span class="math inline">\(\lambda\)</span> 固定：<span class="math inline">\(K-1\propto a^{2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1:0.25:0.0625\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">D2</td>
+<td style="text-align: left;"><span class="math inline">\(\mu\)</span> 固定：<span class="math inline">\(K-1\)</span> 与 <span class="math inline">\(a\)</span> 无关</td>
+<td style="text-align: left;">恒 <span class="math inline">\(0.1\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>脚本 <code>ZeroGPU/src/zb166_anchor_ledger.py</code>，数据 <code>ZeroGPU/results/zb166_anchor_ledger.json</code>，<span class="math inline">\(18/18\)</span> 判据 PASS。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb166,
+  title  = {本构系数的锚账：λ 能不能由 a 与 c 组合出来，以及二阶项的可辨边界},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb166},
+  url    = {https://sdoygb.github.io/Zero/Zb166/}
+}</pre></div><div class="nav"><a href="../Zb165/">← Zb165</a><a href="../Zb167/">Zb167 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

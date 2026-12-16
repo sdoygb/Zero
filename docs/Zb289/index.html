@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb289 · 梯度正矩阵判据与原链两端的单点响应</title>
+<meta name="description" content="梯度正矩阵判据与原链两端的单点响应">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb289 · 梯度正矩阵判据与原链两端的单点响应</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb281、Zb282、Zb283、Zb285、Zb286、Zb287、Zb288</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb288_positive_matrix_verify.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb288_verify.txt`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-16</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p><strong>判定</strong>：把 Zb288 的带符号慢谱问题改写为正半定矩阵的重叠，并给出三个层次的结果。（一）四个正半定矩阵与两种层局域求导映射的判据：<span class="math inline">\(S_r\le\mathcal M(r+1)\)</span> 且 <span class="math inline">\(\mathcal M(2r+1)\le4B_0^2S_r+3(B_0+1)\epsilon+5m/d\)</span>，故存在多项式深度起点使之后最大梯度方差指数小，当且仅当存在多项式 <span class="math inline">\(r\)</span> 使 <span class="math inline">\(S_r\)</span> 指数小。（二）一个深度即够的充分条件：<span class="math inline">\(\mathcal M(2r)\le4m^2U_r\le4m^2\|X_r\|_F\|Y_r\|_F\)</span>，且残量可分侧控制。（三）原链单向量 Chebyshev 滤波定理：若 <span class="math inline">\(\mathcal P X_*\)</span> 或 <span class="math inline">\(Y_*\)</span> 经 <span class="math inline">\(f(A)\)</span> 后的单点响应满足 <span class="math inline">\(b(Z)^2\le\|Z\|_F^2/(4C_0N)\)</span>，则 <span class="math inline">\(p_{\rm stay}=O(N^3)\)</span>；滤波前初态端单点响应有极限 <span class="math inline">\(0.4018096924\)</span>，读出端按 <span class="math inline">\(4/N-8/N^2\)</span> 衰减；一次 <span class="math inline">\(PQP\)</span> 后读出端相对响应反而上升（极限 <span class="math inline">\(62456/12959\approx4.8195\)</span> 乘 <span class="math inline">\(N\)</span>）。这些条件在无穷链上仍未证（背靠 Zb289 §5）。</p>
+<h2 id="结论及其范围">§1 结论及其范围</h2>
+<p>沿用 Zb282 的严格等权四正则链族 <span class="math inline">\(\Gamma_k\)</span>，<span class="math inline">\(k=6r,N=32+12k,m=2N,d=2^{N-1}\)</span>。从全加态出发，先相位 <span class="math inline">\(C=\sum_{ij\in E} Z_i Z_j\)</span> 后混入 <span class="math inline">\(B=\sum_i X_i\)</span>，独立均匀角，每边能量 <span class="math inline">\(u=\langle C\rangle/m\)</span>。<span class="math inline">\(H_p\)</span> 为最大坐标梯度方差，<span class="math inline">\(\mathcal M(s)=\sup_{p\ge s}H_p\)</span>。所有物理算子按全局翻转偶扇区计算。</p>
+<p>本稿把 Zb288 的带符号慢谱问题改写为正半定矩阵的重叠问题。主要结果如下。</p>
+<ul>
+<li>以四个正半定矩阵和两种局域于参数层的求导映射，可判定是否存在多项式起点使所有更深层的最大梯度方差指数小。起点最多差两倍，阈值有显式多项式损失。</li>
+<li>给出只需一个深度、无须完整谱隙的持续上界。原链若在一个指定的滤波向量上满足第 5 节的单点不等式，则持续深度为 <span class="math inline">\(O(N^3)\)</span>。该向量只用 <span class="math inline">\(O(N^2)\)</span> 次投影乘积，向量空间仍为指数维。</li>
+<li>在滤波前，初态经相位平均后的单点响应有严格的非零极限，原始读出端同一响应按 <span class="math inline">\(4/N-8/N^2\)</span> 衰减。这个差异对选取证明方向有用，尚不能把初值代替滤波后的值。</li>
+</ul>
+<p>本文没有证明原链的滤波条件必然满足，也没有宣称临界深度已经确定为三次阶。</p>
+<h2 id="梯度是正半定矩阵的重叠">§2 梯度是正半定矩阵的重叠</h2>
+<p>令 <span class="math inline">\(\mathcal V\)</span> 是 <span class="math inline">\(d\)</span> 维空间上无迹 Hermitian 矩阵的实内积空间，内积为 <span class="math inline">\(\operatorname{Tr}(AB)\)</span>。选择正交归一基。酉共轭在此空间的矩阵记为 <span class="math inline">\(R(U)\)</span>，是实正交矩阵。令 <span class="math display">\[
+ x=\sigma_0-I/d,\qquad y=O=C/m,\qquad X_0=xx^T,\quad Y_0=yy^T .
+\]</span> 右边将 <span class="math inline">\(x,y\)</span> 视为实坐标列向量。<span class="math inline">\(\operatorname{Tr}X_0=1-1/d\)</span>，<span class="math inline">\(\operatorname{Tr}Y_0=d/m\)</span>。此处 <span class="math inline">\(X_0\)</span> 只表示初态二阶矩阵，物理第 0 点 Pauli 另记 <span class="math inline">\(X_{[0]}\)</span>。</p>
+<p>定义 <span class="math inline">\(\mathcal P,\mathcal Q\)</span> 为分别平均相位、混入共轭 <span class="math inline">\(Z\mapsto R(U) Z R(U)^T\)</span> 的映射。两者都是正交投影。写 <span class="math display">\[
+ T=\mathcal Q\mathcal P,\qquad X_a=T^aX_0,\qquad Y_b=(T^*)^bY_0.
+\]</span> 这是双拷贝在无迹算子张量无迹算子上的等距改排，<span class="math inline">\(A\otimes B\)</span> 对应 <span class="math inline">\(AB^T\)</span>，右侧为坐标外积。不能把物理 Hilbert 空间中的正性与改排后的正性混同。这里的正性直接来自随机实向量的外积。<span class="math inline">\(X_a,Y_b\)</span> 未减去各自随机均值的外积，所以严格称为二阶矩阵。</p>
+<p>令 <span class="math inline">\(K_G\)</span> 表示 <span class="math inline">\(-i[G,\cdot]\)</span> 在实坐标下的反对称矩阵。定义 <span class="math display">\[
+ \mathcal L_C(Z)=T(K_C Z K_C^T),\qquad
+ \mathcal L_B(Z)=K_B T(Z)K_B^T .
+\]</span> 由于求导生成元与自身的旋转对易，相位导数可置于本层最前，混入导数可置于本层最后。给定待求导层前后的完整层数 <span class="math inline">\(a,b\)</span>，两侧独立，导数角均值由周期性为零，故 <span class="math display">\[
+ \boxed{F_G(a,b)=\operatorname{Var}(\partial_{G,a+1}u_{a+b+1})
+ =\operatorname{Tr}(Y_b\mathcal L_G(X_a))
+ =\|Y_b^{1/2}\mathcal L_G(X_a)^{1/2}\|_F^2 .}
+\]</span> 最后一式全为非负量。它保留原始谱展开中的抵消，无须假定特征系数同号。无需将导数张量平方投到纯态对称扇区。</p>
+<h2 id="四个矩阵的双向判据">§3 四个矩阵的双向判据</h2>
+<p>沿用 Zb288 §5–6，令 <span class="math display">\[
+ g_0=10^{-59}N^{-6}2^{-N},\quad
+ M=\lceil1+(2N+5)\ln2/g_0\rceil,\quad
+ J=\lceil\log_2(4M+4)\rceil,\quad \epsilon=2^{-4N},
+\]</span> <span class="math display">\[
+ D=\lceil\log_2(4md/\epsilon)\rceil,\quad B_0=384(J+1)D^2,\quad
+ q_j=1-2^{-j},\quad \pi_l=\frac1{J+1}\sum_{j=0}^{J}(1-q_j)q_j^l.
+\]</span> 约定 <span class="math inline">\(0^0=1\)</span>。令 <span class="math display">\[
+ \bar X=\sum_l\pi_lX_l,\quad \bar Y=\sum_l\pi_lY_l,\quad
+ \bar X_r=T^r\bar X,\quad\bar Y_r=(T^*)^r\bar Y .
+\]</span> 下标 <span class="math inline">\(r\)</span> 在本节及以后为自由的非负整数深度，不再表示链参数。四个矩阵均为正半定。定义 <span class="math display">\[
+ S_r=\frac14\sum_{G=B,C}\left[\operatorname{Tr}(\bar Y\mathcal L_G(\bar X_r))+
+ \operatorname{Tr}(\bar Y_r\mathcal L_G(\bar X))\right].
+\]</span></p>
+<p id="thm-1"><strong>定理 1。</strong> 对原链有 <span class="math display">\[
+ \boxed{ S_r\le\mathcal M(r+1),\qquad
+ \mathcal M(2r+1)\le4B_0^2 S_r+3(B_0+1)\epsilon+5m/d .}
+\]</span></p>
+<p><strong>证明</strong>。展开得 <span class="math inline">\(S_r\)</span> 是两个坐标种类和两种位移方向的平均，所有深度均至少 <span class="math inline">\(r+1\)</span>。这证明第一式。若 <span class="math inline">\(a+b\ge2r\)</span>，则至少一边不小于 <span class="math inline">\(r\)</span>。例如 <span class="math inline">\(a=r+n\)</span>，对 <span class="math inline">\(F_G(r+n,b)\)</span> 先沿 <span class="math inline">\(n\)</span> 再沿 <span class="math inline">\(b\)</span> 套用 Zb288 §6 的前向区间不等式。沿位移后的轴，<span class="math inline">\(T^r\)</span> 只把初始向量换为范数不增的新向量，故同一系数绝对和上界 <span class="math inline">\(4md\)</span> 有效。对深度不超过 <span class="math inline">\(M\)</span> 的坐标所得 <span class="math display">\[
+ F_G(r+n,b)\le B_0^2\sum_{i,j\ge0}\pi_i\pi_j F_G(r+i,j)+3(B_0+1)\epsilon .
+\]</span> 右侧加权和不超过 <span class="math inline">\(4S_r\)</span>。另一侧同理。超过 <span class="math inline">\(M\)</span> 的深度使用 Zb288 的 <span class="math inline">\(5m/d\)</span> 上界。证毕。</p>
+<p>因此，存在多项式深度起点使此后所有角梯度方差指数小，当且仅当存在多项式 <span class="math inline">\(r\)</span> 使 <span class="math inline">\(S_r\)</span> 指数小。这个结论针对存在性，不把同一个固定深度的两个阈值等同。若 <span class="math inline">\(S_r&gt;h\)</span>，则从 <span class="math inline">\(r+1\)</span> 开始持续达标不成立；若第二式右边不超过 <span class="math inline">\(h\)</span>，则从 <span class="math inline">\(2r+1\)</span> 开始持续达标。</p>
+<p><strong>计算形式。</strong> <span class="math inline">\(\bar X\)</span> 是 <span class="math inline">\(J+1\)</span> 个向量 <span class="math inline">\((1-q_j)(I-q_jT)^{-1}X_0\)</span> 的平均，<span class="math inline">\(\bar Y\)</span> 使用伴随。两边独立求解，不用 Zb288 的两两几何参数配对和三角形边界求和。需要 <span class="math inline">\(O(J)\)</span> 次大线性求解，再做位移；代价是阈值起点差两倍。<span class="math inline">\(J=O(N)\)</span>，矩阵维数和可能的条件数仍然很大。</p>
+<h2 id="一个深度就能检验的充分条件">§4 一个深度就能检验的充分条件</h2>
+<p>设 <span class="math inline">\(x_{r,i},y_{r,i}\)</span> 分别是 <span class="math inline">\(X_r,Y_r\)</span> 的降序特征值。记 <span class="math display">\[
+ U_r=\sum_i x_{r,i}y_{r,i},\quad
+ C_r=\|X_r\|_F\|Y_r\|_F .
+\]</span> 对任意 <span class="math inline">\(p\ge2r\)</span>，把前后各 <span class="math inline">\(r\)</span> 层独立平均，剩余中间层给出随机正交共轭。故 <span class="math display">\[
+ \mathbb E u_p^2=\operatorname{Tr}(Y_r T^{p-2r}X_r)\le U_r\le C_r .
+\]</span> 对每个正交矩阵，特征基之间重叠的逐项平方组成双随机矩阵，故第一不等式来自降序重排，第二个来自 Cauchy–Schwarz。单角 Fourier 频率不超过 <span class="math inline">\(2m\)</span>，得到 <span class="math display">\[
+ \boxed{\mathcal M(2r)\le4m^2U_r\le4m^2C_r,\qquad r\ge1.}
+\]</span> 两条上界均随 <span class="math inline">\(r\)</span> 单调不增。因为正交共轭平均使每一前缀的最大特征值和不增，与任意非负降序权重作内积也不增；Frobenius 范数由凸性不增。这里没有断言 <span class="math inline">\(H_p\)</span> 本身单调。适用范围也包括其他 <span class="math inline">\(m\ge N\)</span> 的标准无权图，若循环空间上的读出有迹，则先作常数平移。</p>
+<p><strong>两个可单独计算的重叠矩。</strong> 独立取同分布的两份深度 <span class="math inline">\(r\)</span> 线路。其输出态记为 <span class="math inline">\(\psi,\psi&#39;\)</span>，反向演化的读出为 <span class="math inline">\(O_r,O_r&#39;\)</span>。有 <span class="math display">\[
+ \|X_r\|_F^2=\mathbb E(|\langle\psi|\psi&#39;\rangle|^2-1/d)^2,\qquad
+ \|Y_r\|_F^2=\mathbb E (\operatorname{Tr}O_rO_r&#39;)^2 .
+\]</span> 这是外积求迹的恒等式。若两项之积不超过 <span class="math inline">\(2^{-2\alpha N}/(16m^4)\)</span>，则 <span class="math inline">\(2r\)</span> 之后的全部梯度坐标都满足阈值。它是充分条件，不需要计算全谱隙，也不需要扫描所有未来深度。估计指数小期望所需的样本量没有在这里得到多项式保证。</p>
+<p><strong>固定部分可精确减掉。</strong> 原链在无迹算子空间上的不动二阶矩阵只有标量矩阵，这由 Zb282 和 Zb283 的双拷贝固定空间得到。令 <span class="math inline">\(q=d^2-1\)</span>，<span class="math inline">\(X_*=X_0-(\operatorname{Tr}X_0)I_q/q\)</span>，<span class="math inline">\(Y_*=Y_0-(\operatorname{Tr}Y_0)I_q/q\)</span>。精确地 <span class="math display">\[
+ \mathbb E u_p^2=\frac{1}{m(d+1)}+\operatorname{Tr}(Y_* T^p X_*).
+\]</span> 故仅有一侧的残量已足够小时，也能控制此后全部深度。</p>
+<h2 id="原链的单向量滤波定理">§5 原链的单向量滤波定理</h2>
+<p>令 <span class="math inline">\(A=\mathcal P\mathcal Q\mathcal P\)</span>。下述论证直接针对原始严格等权链。对 <span class="math inline">\(\mathcal P Z=Z\)</span> 且无固定分量的向量，Zb287 §3 给 <span class="math display">\[
+ \|Z\|_F^2\le C_0\left[N^2\langle Z,(I-A)Z\rangle+N b(Z)^2\right],\quad
+ b(Z)=\tfrac12\|Z-\rho(X_{[0]})Z\|_F .
+\]</span> 这里 <span class="math inline">\(\rho\)</span> 表示实坐标下的双共轭，<span class="math inline">\(C_0\ge1\)</span> 与规模无关。该常数未做数值优化。取 <span class="math display">\[
+ n=\lceil32C_0N^3\rceil,\qquad K=\min\{n,\lceil\sqrt{7Nn}\rceil\}.
+\]</span> 记 <span class="math inline">\(T_j\)</span> 为第一类 Chebyshev 多项式，定义 <span class="math display">\[
+ f(x)=4^{-n}\left[\binom{2n}n+
+ 2\sum_{j=1}^K\binom{2n}{n+j}T_j(2x-1)\right].
+\]</span> 在两个候选初值中任选其一， <span class="math display">\[
+ z=\mathcal P X_*\quad\text{或}\quad z=\mathcal P Y_*=Y_*,\qquad Z=f(A)z .
+\]</span></p>
+<p id="thm-2"><strong>定理 2。</strong> 对充分大的 <span class="math inline">\(N\)</span>，若任意一个候选滤波向量满足 <span class="math display">\[
+ \boxed{b(Z)^2\le\frac{\|Z\|_F^2}{4C_0N},}
+\]</span> 则对 <span class="math inline">\(p\ge n+1\)</span>， <span class="math display">\[
+ H_p\le4m^2\left[\frac1{m(d+1)}+\frac{8d}{m}e^{-5N}\right].
+\]</span> 因此若对充分大规模都能验证其一，则对固定 <span class="math inline">\(0&lt;\alpha&lt;1\)</span> 有 <span class="math inline">\(p_{\rm stay}=O(N^3)\)</span>。这里只需一个向量上的不等式，不要求控制所有慢谱向量。</p>
+<p><strong>证明</strong>。 写 <span class="math inline">\(2x-1=\cos\theta\)</span>，展开 <span class="math inline">\(x^n=\cos^{2n}(\theta/2)\)</span> 得到上述完整级数。截断误差由 <span class="math inline">\(2n\)</span> 次公平抛币偏离均值超过 <span class="math inline">\(K\)</span> 的概率控制，故 <span class="math inline">\(\max_{[0,1]}|x^n-f(x)|\le 2e^{-7N}\)</span>，若 <span class="math inline">\(K=n\)</span> 则误差为零。<span class="math inline">\(f(1)\le1\)</span> 且整个区间上模至多 1。</p>
+<p>令 <span class="math inline">\(\delta=1/(4C_0N^2)\)</span>。在 <span class="math inline">\(x\le1-\delta\)</span> 上，<span class="math inline">\(x^n\le e^{-8N}\)</span>，所以 <span class="math inline">\(Z\)</span> 在此快谱部分的范数至多 <span class="math inline">\(3e^{-7N}\|z\|\)</span>。由谱分解， <span class="math display">\[
+ \langle Z,(I-A)Z\rangle\le\delta\|Z\|^2+9e^{-14N}\|z\|^2 .
+\]</span> 结合单点条件与比较式得 <span class="math inline">\(\|Z\|\le\sqrt{18C_0}\,N e^{-7N}\|z\|\)</span>。因此对充分大 <span class="math inline">\(N\)</span> 有 <span class="math inline">\(\|A^nz\|\le8e^{-5N}\|z\|\)</span>。有限规模亦可保留原系数 <span class="math inline">\((\sqrt{18C_0}N+2)e^{-7N}\)</span>。</p>
+<p>由于 <span class="math inline">\(\mathcal P Y_*=Y_*\)</span>，对 <span class="math inline">\(p\ge1\)</span> 有 <span class="math display">\[
+ \langle Y_*,T^pX_*\rangle=\langle Y_*,A^p\mathcal P X_*\rangle.
+\]</span> <span class="math inline">\(A\)</span> 自伴且收缩，可将 <span class="math inline">\(n\)</span> 次幂放在任一侧。使用 <span class="math inline">\(\|Y_*\|\le d/m,\ \|X_*\|\le1\)</span> 与第 4 节即得结论。此处实际上 <span class="math inline">\(p\ge n\)</span> 已足够。</p>
+<p><strong>不依赖未知比较常数的数值版。</strong> 对任选正整数 <span class="math inline">\(n\)</span>，截断次数 <span class="math inline">\(K\le n\)</span>，任取一侧非零 <span class="math inline">\(z\)</span>。定义 <span class="math inline">\(R_K=\|f(A)z\|/\|z\|\)</span>。同样推导得到 <span class="math display">\[
+ \mathcal M(n)\le4m^2\left[\frac1{m(d+1)}+\frac d m(R_K+2e^{-K^2/n})\right].
+\]</span> 若 <span class="math inline">\(K=n\)</span> 应将尾误差换成 0。<span class="math inline">\(R_K^2\)</span> 只依赖至多 <span class="math inline">\(2K\)</span> 次的自相关矩 <span class="math inline">\(\langle z,A^jz\rangle/\|z\|^2\)</span>。对 <span class="math inline">\(n=O(N^3)\)</span> 使用 <span class="math inline">\(K=O(N^2)\)</span> 可达指数截断精度。若直接在幂基中展开，系数可能很大，推荐使用 Chebyshev 三项递推并另做舍入误差认证。这里的阶数是代数查询深度，不代表总运行时间、测量次数或所需精度为多项式。</p>
+<h2 id="原链的两端在滤波前差异多大">§6 原链的两端在滤波前差异多大</h2>
+<p>为看清单点响应，先回到物理双拷贝的原始读数和初态，记 <span class="math inline">\(v=\sigma_0^{\otimes2}, w=O\otimes O\)</span>，<span class="math inline">\(P\)</span> 为相位平均，<span class="math inline">\(R\)</span> 为共同不动投影。它们与第 5 节去掉恒等分量后的矩阵有区别，下面给出变换关系。</p>
+<p><strong>读出端。</strong> 单点 <span class="math inline">\(X_{[0]}\)</span> 共轭翻转四条关联边，边 Pauli 正交，所以 <span class="math display">\[
+ \frac{b(w)^2}{\|w\|^2}=\frac{1-(1-8/m)^2}{2}=\frac4N-\frac8{N^2}.
+\]</span> <span class="math inline">\(Pw=w\)</span>。扣掉固定分量只需将此比值除以 <span class="math inline">\(1-1/(d^2-1)\)</span>，即得到第 5 节未滤波的 <span class="math inline">\(Y_*\)</span> 的精确响应。</p>
+<p><strong>初态端。</strong> 对均匀随机自旋串设 <span class="math inline">\(S\)</span> 为割边数，<span class="math inline">\(Z\)</span> 为仅翻转第 0 点后的割边数增量。令 <span class="math inline">\(p_{h,z}=\Pr(S_1+S_2=h,Z_1+Z_2=z)\)</span>，下标表示两次独立抽取。则 <span class="math display">\[
+ A_0=\|Pv\|^2=\sum_h(\sum_z p_{h,z})^2,\qquad
+ A_1=\langle Pv,\rho(X_{[0]})Pv\rangle=\sum_{h,z}p_{h,z}^2.
+\]</span> 因为 <span class="math inline">\(v\)</span> 在计算基中所有矩阵元相等，<span class="math inline">\(P\)</span> 仅保留左右两对串总割值相等的项。与共轭后的掩码取交还要求两对的增量相等。完整物理空间计算与偶扇区一致。故 <span class="math inline">\(b(Pv)^2=(A_0-A_1)/2\)</span>。原链可控性给 <span class="math inline">\(\|Rv\|^2=2/[d(d+1)]\)</span>。</p>
+<p id="thm-3"><strong>定理 3。</strong> 对规模增长的原链， <span class="math display">\[
+ \boxed{\lim\frac{b(Pv)^2}{\|(I-R)Pv\|^2}
+ =\frac12\left(1-\frac{\binom{16}8}{2^{16}}\right)
+ =0.4018096923828125.}
+\]</span> 同一极限也适用于 <span class="math inline">\(\mathcal P X_*\)</span>。前者的未扣固定项版本对任意简单四正则图成立。</p>
+<p><strong>证明</strong>。 记 <span class="math inline">\(\phi(t,u)=\mathbb E e^{itS+iuZ}\)</span>。由 Parseval，<span class="math inline">\(A_0,A_1\)</span> 分别是 <span class="math inline">\(|\phi(t,0)|^4\)</span> 的一维归一化积分和 <span class="math inline">\(|\phi(t,u)|^4\)</span> 的二维归一化积分。四正则意味着割值为偶数，<span class="math inline">\(t\)</span> 可取 <span class="math inline">\([-\pi/2,\pi/2]\)</span>。由于 <span class="math inline">\(Z\)</span> 为四个独立均匀符号之和，<span class="math inline">\(\mathbb E e^{iuZ}=\cos^4 u\)</span>。从 <span class="math inline">\(S\)</span> 中删除所有触及点 0 及其四个邻点的边，删掉至多 20 项，剩下的和与 <span class="math inline">\(Z\)</span> 独立。用 <span class="math inline">\(|e^{ix}-1|\le |x|\)</span> 两次得到 <span class="math display">\[
+ |\phi(t,u)-\phi(t,0)\cos^4u|\le40|t|.
+\]</span></p>
+<p>为控制远离零的部分，选取不在该五点集合内、彼此图距离至少 3 的点集，贪心每次至多排除 <span class="math inline">\(1+4+12=17\)</span> 点，故至少 <span class="math inline">\((N-5)/17\)</span> 个。给定其余自旋，先对这些中心点求平均，<span class="math inline">\(Z\)</span> 不涉及这些中心，取绝对值后每个中心贡献 <span class="math inline">\(|\cos(t\sum_{j\sim i}s_j/2)|\)</span>。再平均其余自旋，各中心邻点集合不交，故因子独立。由平方均值界， <span class="math display">\[
+ |\phi(t,u)|\le \left(\frac{1+\cos^4 t}{2}\right)^{(N-5)/34}\le e^{-cNt^2}
+\]</span> 最后式对充分大 <span class="math inline">\(N\)</span> 一致成立。于是四次模差至多 <span class="math inline">\(C|t|e^{-c&#39;Nt^2}\)</span>，积分得 <span class="math inline">\(A_1=A_0\binom{16}8/2^{16}+O(1/N)\)</span>。又不同边的割指示两两独立，<span class="math inline">\(\operatorname{Var}(S_1+S_2)=m/2=N\)</span>。由切比雪夫不等式，中心附近 <span class="math inline">\(O(\sqrt N)\)</span> 个整数有至少固定概率，平方和 <span class="math inline">\(A_0=\Omega(N^{-1/2})\)</span>，上界由高斯积分给出。相除即得极限及 <span class="math inline">\(O(N^{-1/2})\)</span> 误差。</p>
+<p>最后，<span class="math inline">\(\sigma_0=I/d+x\)</span>。在 <span class="math inline">\(v\)</span> 中去掉含恒等因子的各项，所删部分范数平方至多 <span class="math inline">\(2/d\)</span>。它们与无迹张量无迹部分正交，且分别在相位平均、单点共轭及群平均下不混合。故改用 <span class="math inline">\(\mathcal P X_*\)</span> 不改变上述极限。证毕。</p>
+<p><strong>对下一步的约束。</strong> 初态端在相位平均一次后，绝大规模下仍有常数量级的单点反对易质量。读出端初值只有 <span class="math inline">\(O(1/N)\)</span>，与第 5 节所需的次数相同，但系数不够，且滤波后归一化分母会改变。不能据此声称读出端已过关。优先研究读出端的 <span class="math inline">\(b(f(A)Y_*)/\|f(A)Y_*\|\)</span> 需要另证其演化性质。</p>
+<h2 id="复算">§7 复算</h2>
+<p>Python 3.10 以上和 NumPy。运行独立脚本 zb288_positive_matrix_verify.py，建议设置 OPENBLAS_NUM_THREADS=1。前三组检查如下，另有第 8 节的精确枚举。</p>
+<ol type="1">
+<li>三点路径、五点完全图、四环、六点环的平方图。逐图比较实无迹坐标与原始双拷贝导数插入，前后两侧层数分别 0–12，共 <span class="math inline">\(4\times2\times13^2=1352\)</span> 个梯度方差，最大绝对差小于 <span class="math inline">\(6.3\times10^{-14}\)</span>。另在测试分布 <span class="math inline">\(J=3\)</span> 下核对位移平均及降序上界。小图的循环空间可能有额外不动方向，只用于核对矩阵公式。</li>
+<li>在 8 个含近 1 模态的合成矩阵与四环上，取 <span class="math inline">\(n=512,K=84\)</span>。相对单位输入的截断界约 <span class="math inline">\(2.07\times10^{-6}\)</span>，合成矩阵最大误差约 <span class="math inline">\(6.03\times10^{-8}\)</span>，四环绝对误差约 <span class="math inline">\(2.70\times10^{-8}\)</span>。浮点实验未认证大规模舍入误差。</li>
+<li>原链按头、中、末块枚举内部割值和两端口自旋，头块附加点 0 翻转增量。用整数动态规划连接接口，再对两个独立样本做卷积，求 <span class="math inline">\(A_0,A_1\)</span>。下表前两数值列由整数比值转小数，末列为读出未扣固定部分的响应。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\|Pv\|^2\)</span></th>
+<th style="text-align: right;">初态端扣固定后响应</th>
+<th style="text-align: right;">读出端响应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">0.10002745</td>
+<td style="text-align: right;">0.39818189</td>
+<td style="text-align: right;">0.11718750</td>
+</tr>
+<tr>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">0.05539636</td>
+<td style="text-align: right;">0.40072391</td>
+<td style="text-align: right;">0.03772189</td>
+</tr>
+<tr>
+<td style="text-align: right;">176</td>
+<td style="text-align: right;">0.04256245</td>
+<td style="text-align: right;">0.40117182</td>
+<td style="text-align: right;">0.02246901</td>
+</tr>
+<tr>
+<td style="text-align: right;">248</td>
+<td style="text-align: right;">0.03584750</td>
+<td style="text-align: right;">0.40135814</td>
+<td style="text-align: right;">0.01599896</td>
+</tr>
+<tr>
+<td style="text-align: right;">320</td>
+<td style="text-align: right;">0.03155395</td>
+<td style="text-align: right;">0.40146023</td>
+<td style="text-align: right;">0.01242188</td>
+</tr>
+</tbody>
+</table>
+<p>以上大图表只计算滤波前的端点。没有用小图或端点的结果冒充 <span class="math inline">\(N^3\)</span> 时的原链梯度。尚未解决的关键是滤波后单点界或正矩阵重叠的实际衰减速度。</p>
+<h2 id="再走一次压缩传播读出相对响应反而上升">§8 再走一次压缩传播，读出相对响应反而上升</h2>
+<p>第 6 节的初值不能作为单调衰减证据。对原链令 <span class="math inline">\(w_1=PQP w\)</span>，<span class="math inline">\(D_k=466524k^2+2489652k+3321631\)</span>。本节给出精确式 <span class="math display">\[
+ \boxed{\frac{\|w_1\|^2}{\|w\|^2}=\frac{D_k}{4096m^2},
+ \qquad \frac{b(w_1)^2}{\|w_1\|^2}=\frac{187368k+455846}{D_k}.}
+\]</span> 因此第一步的范数平方保留率趋于 <span class="math inline">\(12959/65536\simeq0.197739\)</span>，归一化单点响应乘以 <span class="math inline">\(N\)</span> 则从 4 上升到 <span class="math inline">\(62456/12959\simeq4.819508\)</span>。扣除共同固定分量不改变这两个极限。实际绝对反对易质量在下降，但其占比上升。这排除了沿 <span class="math inline">\(PQP\)</span> 迭代时相对响应从起点即单调不增的证明路线。</p>
+<p><strong>局部计数证明。</strong> 令 <span class="math inline">\(T_y=\sum_{ij\in E} Y_iY_j\)</span>，<span class="math inline">\(K_y=\sum_{ij\in E}(Y_iZ_j+Z_iY_j)\)</span>。因 <span class="math inline">\(Pw=w\)</span>，只需求 <span class="math inline">\(PQw\)</span>。混入旋转后 <span class="math inline">\(C\)</span> 的三项系数为余弦平方、正弦平方、正余弦乘积（最后一项的共同符号不影响结果）。故 <span class="math display">\[
+ 8m^2 Qw=3C\otimes C+C\otimes T_y+T_y\otimes C+
+ 3T_y\otimes T_y+K_y\otimes K_y .
+\]</span> 三类单份算子在计算基分别翻转零点、相邻两点、单点。不同翻转集合在相位平均及单点共轭后仍正交。用完整计算基的归一化迹可求偶扇区的归一化迹，因相乘后的每份翻转数至多 4，不能等于全翻转。单点共轭只同时替换矩阵元的输入与输出自旋，不改变翻转集合。</p>
+<p>对翻转集合 <span class="math inline">\(F\)</span> 和均匀自旋串 <span class="math inline">\(z\)</span> 定义 <span class="math inline">\(h_F(z)=\sum_{ij\in\partial F}z_i z_j\)</span>，它是翻转前后能量差的一半。取 <span class="math inline">\(z&#39;\)</span> 为翻转点 0 后的自旋串。对 <span class="math inline">\(T_y\)</span> 各边取实振幅 <span class="math inline">\(u_F=-z_i z_j\)</span>，对 <span class="math inline">\(K_y\)</span> 各顶点取 <span class="math inline">\(u_F=h_F\)</span>，其共同因子 <span class="math inline">\(i\)</span> 在内积中消掉。定义两种直方图 <span class="math display">\[
+ s_A(h)=\sum_F\mathbb E[u_F(z)^2\mathbf1_{h_F(z)=h}],
+ \qquad
+ j_A(h,t)=\sum_F\mathbb E[u_F(z)u_F(z&#39;)\mathbf1_{h_F(z)=h,h_F(z&#39;)=t}].
+\]</span> <span class="math inline">\(C\)</span> 的直方图为 <span class="math inline">\(s_C(0)=m,j_C(0,0)=m-8\)</span>，其余为零。对上式五对 <span class="math inline">\((A,B)\)</span> 及各自系数 <span class="math inline">\(c\)</span>，令 <span class="math display">\[
+ U=\sum_{A,B}c^2\sum_h s_A(h)s_B(-h),
+ \qquad V=\sum_{A,B}c^2\sum_{h,t}j_A(h,t)j_B(-h,-t).
+\]</span> 相位平均要求两份能差之和为零。与单点共轭后的矩阵取内积时，两种自旋串上的能差都必须相消。于是所求两比值恰为 <span class="math inline">\(U/(64m^2)\)</span>、<span class="math inline">\((U-V)/(2U)\)</span>。</p>
+<p>每个单点直方图只看该点和四个邻点，每个边直方图只看两个端点及其共同、非共同邻点。未触及点 0 时，<span class="math inline">\(j_A\)</span> 即 <span class="math inline">\(s_A\)</span> 的对角嵌入。端点局部类型只取决于共同邻点数，跨块边无共同邻点。两条接口边是匹配，跨接口无法出现三角形。因此每插入一个中块，<span class="math inline">\(s_A\)</span> 增量固定。触及点 0 的项完全位于头块内，<span class="math inline">\(j_A\)</span> 偏离对角嵌入的部分固定。故 <span class="math inline">\(U\)</span> 至多二次且 <span class="math inline">\(U-V\)</span> 至多一次。程序用局部最多八个自旋的精确分数枚举，在 <span class="math inline">\(k=0,6,12\)</span> 三个点确定系数，另在 <span class="math inline">\(18,24\)</span> 验算，得 <span class="math inline">\(64U=D_k\)</span> 及 <span class="math inline">\(32(U-V)=187368k+455846\)</span>。多项式次数的证明保证了无穷推广。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;">未滤波响应</th>
+<th style="text-align: right;">一次 <span class="math inline">\(PQP\)</span> 后响应</th>
+<th style="text-align: right;">后者乘 <span class="math inline">\(N\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">0.117188</td>
+<td style="text-align: right;">0.137236</td>
+<td style="text-align: right;">4.39154</td>
+</tr>
+<tr>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">0.037722</td>
+<td style="text-align: right;">0.045074</td>
+<td style="text-align: right;">4.68773</td>
+</tr>
+<tr>
+<td style="text-align: right;">176</td>
+<td style="text-align: right;">0.022469</td>
+<td style="text-align: right;">0.026941</td>
+<td style="text-align: right;">4.74163</td>
+</tr>
+<tr>
+<td style="text-align: right;">248</td>
+<td style="text-align: right;">0.015999</td>
+<td style="text-align: right;">0.019211</td>
+<td style="text-align: right;">4.76424</td>
+</tr>
+<tr>
+<td style="text-align: right;">320</td>
+<td style="text-align: right;">0.012422</td>
+<td style="text-align: right;">0.014927</td>
+<td style="text-align: right;">4.77667</td>
+</tr>
+</tbody>
+</table>
+<p>程序中的 response(g) 独立完成本节的二元直方图内积。这个精确反例只针对相对单点响应的单调性，不否定第 4 节单调上界，也没有给出更深滤波向量的符号或规模。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb289,
+  title  = {梯度正矩阵判据与原链两端的单点响应},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb289},
+  url    = {https://sdoygb.github.io/Zero/Zb289/}
+}</pre></div><div class="nav"><a href="../Zb288/">← Zb288</a><a href="../Zb290/">Zb290 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

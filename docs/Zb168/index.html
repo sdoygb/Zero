@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb168 · 想很多事的账：势跟着模态走，记录只增，一圈归零</title>
+<meta name="description" content="想很多事的账：势跟着模态走，记录只增，一圈归零">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb168 · 想很多事的账：势跟着模态走，记录只增，一圈归零</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb074（记录定义）、Zb084（命题 5.1 互斥、§4 读法）、Zb085（积累速率与容量）、Zs001（记录账：只增、周期不写、可分辨封顶）、Zs002（记录的三个量）、Zb167（单次想的账）、Zb043（容量出口）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb168_accumulation_ledger.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb168_accumulation_ledger.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-09</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zb167 算了「想一次」的账。本篇算「想很多次」：同一件事反复地想，宇宙会不会一直变下去。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{势}:\quad \text{跟着当前荷走：}\ \varphi=-L^{+}x\ \text{是可逆的},\ \text{荷回到原值则势回到原值};\\
+&amp;\textbf{记录}:\quad R_{t+1}=R_t+g(m_t),\ g\ge0\ \Longrightarrow\ \text{只增（Zb074 命题 1.2）};\\
+&amp;\textbf{一圈}:\quad \text{有限映射的周期段上}\ \sum_{\text{一圈}}g=0\quad(\text{Zb084 命题 5.1});\\
+&amp;\textbf{分开}:\quad \text{同一段历史里势可回、记录不回}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p>三条正面结果：势那一笔是<strong>可逆</strong>的（§1）；记录那一笔是<strong>只增</strong>的（§2）；而<strong>反复地想</strong>（周期轨道）一圈内记录不增（§3）——这是「想很多事」唯一会一直变下去的那一半被关掉的地方。<strong>记录账的三条是 Zs001 定理 3.1、3.3、4.2 的内容</strong>（只增、周期不写、可分辨封顶）；本篇用到它们处只给指针，不另立定理。</p>
+<p><strong>一处记账</strong>：把「想」读成荷的局域重排是<strong>结构选择（I）</strong>；记录的计数函数 <span class="math inline">\(g\)</span> 是 Zb074 定义 1.1 给定的，属<strong>具名条件（C）</strong>。</p>
+<hr />
+<h2 id="判定表">§0 判定表</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">问题</th>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">想一次，宇宙变了吗</td>
+<td style="text-align: left;">变：脑区那处的势（Zb167 的 <span class="math inline">\(0.167\)</span>，别处 <span class="math inline">\(1/r^{2}\)</span>）</td>
+<td style="text-align: left;">Zb167 §2</td>
+</tr>
+<tr>
+<td style="text-align: left;">想完不想了，变回来了吗</td>
+<td style="text-align: left;">势回得来（<span class="math inline">\(\varphi=-L^{+}x\)</span> 只跟当前荷走）</td>
+<td style="text-align: left;">§1，判据 A</td>
+</tr>
+<tr>
+<td style="text-align: left;">想五次和想一次一样吗</td>
+<td style="text-align: left;">势只看净荷：五次同向是五倍，不是五次</td>
+<td style="text-align: left;">§1，判据 A3</td>
+</tr>
+<tr>
+<td style="text-align: left;">记录会退回去吗</td>
+<td style="text-align: left;">不退：<span class="math inline">\(g\ge0\)</span> ⟹ 逐点单调不减</td>
+<td style="text-align: left;">§2，Zb074 命题 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">反复想同一件事会一直累积吗</td>
+<td style="text-align: left;">不：周期段上一圈内 <span class="math inline">\(g\)</span> 之和为零</td>
+<td style="text-align: left;">§3，Zb084 命题 5.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">那什么会累积</td>
+<td style="text-align: left;">只有<strong>出了新闭合</strong>的那部分（<span class="math inline">\(\beta_1&gt;0\)</span> 的闭合事件）</td>
+<td style="text-align: left;">§3，Zb084 命题 4.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">「想的内容」进账吗</td>
+<td style="text-align: left;">不进：记录只记份数</td>
+<td style="text-align: left;">Zb084 命题 4.4</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="势跟着模态走">§1 势：跟着模态走</h2>
+<p>势由泊松方程给（Zb012 定理 1.2）：</p>
+<p><span class="math display">\[
+L\varphi=-x\quad\Longrightarrow\quad \varphi=-L^{+}x .
+\tag{1.1}
+\]</span></p>
+<p><strong><span class="math inline">\(x\)</span> 是当前的荷分布，不是历史。</strong> 于是：</p>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（势可逆）.</strong> 若荷从 <span class="math inline">\(x\)</span> 变到 <span class="math inline">\(x+\delta\)</span> 再变回 <span class="math inline">\(x\)</span>，则势从 <span class="math inline">\(\varphi\)</span> 到 <span class="math inline">\(\varphi+\Delta\varphi\)</span> 再回到 <span class="math inline">\(\varphi\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> (1.1) 对 <span class="math inline">\(x\)</span> 线性，<span class="math inline">\(L^{+}\)</span> 线性，故 <span class="math inline">\(\varphi(x+\delta)-\varphi(x)=-L^{+}\delta\)</span>，再减一次即零。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 A）.</strong> <span class="math inline">\(\delta\)</span> 与 <span class="math inline">\(-\delta\)</span> 两次解的势之和为零（偏差 <span class="math inline">\(0.0\)</span>）；「想一次再把荷移回」的末势与初势相同（偏差 <span class="math inline">\(0.0\)</span>）；五次同向位移的势是一次同向的五倍（比值 <span class="math inline">\(5.0\)</span>）。</p>
+<p><strong>读法.</strong> 势那一笔是「跟着模态走」的：它反映的是<strong>此刻</strong>的荷，不是「想过多少次」。所以想一件事可以想完放下——宇宙在那处的势<strong>回到原值</strong>。</p>
+<hr />
+<h2 id="记录只增">§2 记录：只增</h2>
+<blockquote>
+<p><strong>引（Zs001 定理 3.1；Zb074 命题 1.2）.</strong> <span class="math inline">\(R_{t+1}(v)=R_t(v)+g(m_t(v))\)</span>，<span class="math inline">\(g\ge0\)</span>。则对每个 <span class="math inline">\(v\)</span>，<span class="math inline">\(t\mapsto R_t(v)\)</span> 单调不减。</p>
+</blockquote>
+<p>一行证明：<span class="math inline">\(R_{t+1}(v)-R_t(v)=g(m_t(v))\ge0\)</span>。</p>
+<p><strong>机器核验（判据 B）.</strong> 500 条随机历史（每条 60 步、4 个顶点、<span class="math inline">\(g=\mathrm{id}\)</span>），逐点下降的实例 <span class="math inline">\(0\)</span> 个。</p>
+<p><strong>读法.</strong> 记录那一笔<strong>退不回去</strong>：它在任意历史下都只增。这是它与势最本质的区别——同一段历史里，势可以回零，记录回不去。</p>
+<hr />
+<h2 id="一圈归零反复想为什么不累积">§3 一圈归零：反复想为什么不累积</h2>
+<blockquote>
+<p><strong>引（Zs001 定理 3.3；Zb084 命题 5.1；本库的「周期不写」）.</strong> 设 <span class="math inline">\((\text{状态},\text{记录})\)</span> 的联合更新是有限集上的自映射，记录只增。若轨道周期化、周期为 <span class="math inline">\(p\)</span>，则一圈内 <span class="math display">\[
+\sum_{k=j}^{j+p-1}g\bigl(m_k(v)\bigr)=0\qquad\text{对每个}\ v .
+\tag{3.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 周期化给 <span class="math inline">\(x_{j+p}=x_j\)</span>；联合状态含记录，故 <span class="math inline">\(R_{j+p}(v)=R_j(v)\)</span>。由只增逐代相加得 <span class="math inline">\(R_{j+p}=R_j+\sum g\)</span>。两式相减得和为零；每项非负，故每项为零。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 C）.</strong> 周期 <span class="math inline">\(p=2,3,5\)</span> 上，若每步写 <span class="math inline">\(1\)</span>，末值分别为 <span class="math inline">\(2,3,5\)</span>，回不到初值 <span class="math inline">\(0\)</span>——所以「一圈内总写入为零」是唯一可能。</p>
+<blockquote>
+<p><strong>判定 3.2（「想很多事」的两种）.</strong> 反复地想有两支： <strong>(i) 周期地想</strong>（同一圈转回来）：一圈内记录不增（定理 3.1）。 <strong>(ii) 想出新的闭合</strong>：<span class="math inline">\(\beta_1&gt;0\)</span> 的闭合事件入档（Zb084 命题 4.3），记录增。 <strong>只有第二支会一直累积。</strong></p>
+</blockquote>
+<p><strong>读法.</strong> 「想很多事」在宇宙账上不会被记成「想了多少件」：想的<strong>次数</strong>不进账，进的只有<strong>新闭合</strong>。同一件事想一千遍，记录与想一遍相同。</p>
+<hr />
+<h2 id="两本账">§4 两本账</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">账</th>
+<th style="text-align: left;">跟着什么走</th>
+<th style="text-align: left;">可逆吗</th>
+<th style="text-align: left;">判据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">势</td>
+<td style="text-align: left;">当前的荷 <span class="math inline">\(x\)</span></td>
+<td style="text-align: left;"><strong>可逆</strong>（荷回到原值）</td>
+<td style="text-align: left;">§1，判据 A</td>
+</tr>
+<tr>
+<td style="text-align: left;">记录</td>
+<td style="text-align: left;">闭合计数 <span class="math inline">\(m_t\)</span></td>
+<td style="text-align: left;"><strong>不可逆</strong>（只增）</td>
+<td style="text-align: left;">§2，Zb074 命题 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">事件</td>
+<td style="text-align: left;">事件集</td>
+<td style="text-align: left;">只增（不删）</td>
+<td style="text-align: left;">Zb084 定义 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">内容</td>
+<td style="text-align: left;">不进账</td>
+<td style="text-align: left;">——</td>
+<td style="text-align: left;">Zb084 命题 4.4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 「想很多事会不会一直改变宇宙」这个问题，答案取决于问哪本账：<strong>势</strong>不会（它只跟此刻的荷）；<strong>记录</strong>会，但只在出新闭合时；<strong>内容</strong>根本不在账上。</p>
+<hr />
+<h2 id="本篇的增量">§4.5 本篇的增量</h2>
+<p>记录账的三条（只增、周期不写、可分辨封顶）是 Zs001 定理 3.1／3.3／4.2 的内容；Zb084 命题 5.1 给了其中「周期不写」的独立证明；<strong>积累的速率与容量</strong>是 Zb085 的四条（输入不写记录、写入速率 <span class="math inline">\(\le\ln(1+\lambda/\kappa)/[2   au\ln(2+\sqrt3)]\)</span>、计数无上界而可分辨 <span class="math inline">\(\ln\)</span> 封顶、跨代不加分辨），记录的三个量（计数／记录类／可分辨等级）的分栏见 Zs002。这些本篇只给指针，增量在两处：</p>
+<ol type="1">
+<li><strong>势与记录的不可逆性不同</strong>（§1、判据 A／D）：势是当前荷的函数（可逆），记录是历史累积（不可逆）。同一段历史里，势可以回到原值而记录回不去。</li>
+<li><strong>把它们套到「想」上</strong>（§3 判定 3.2、§5）：想的<strong>次数</strong>不进账，只有<strong>新闭合</strong>进账；周期地想一圈内不写。</li>
+</ol>
+<h2 id="回到如果没有影响脑袋怎么变">§5 回到「如果没有影响，脑袋怎么变」</h2>
+<p>「想」若对宇宙没有影响，脑袋怎么会有变化——这句里的两半其实是同一个东西：</p>
+<ul>
+<li><strong>脑袋的变化</strong> ＝ 脑内荷的重排 ＝ 势的那一笔（Zb167 的 <span class="math inline">\(0.167\)</span>，别处 <span class="math inline">\(1/r^{2}\)</span>）。</li>
+<li>所以「想」<strong>有</strong>宇宙效应，不需要额外的通道：它就是物质侧的一次局域位移。</li>
+<li>真正<strong>不进账</strong>的是「想的是哪件事」：记录只记份数（Zb084 命题 4.4），内容不在账上。</li>
+</ul>
+<blockquote>
+<p><strong>判定 5.1（两半各自的位置）.</strong> 「脑袋在变」由势那一笔承担（可逆）；「想多了会留下什么」由记录那一笔承担（不可逆、且只在出新闭合时）。把两者混成一件事，就会同时问出「没影响怎么会有变化」与「有影响为什么算不出来」这一对矛盾——它们问的是两本不同的账。</p>
+</blockquote>
+<hr />
+<h2 id="记账表">§6 记账表</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">档</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">势的线性与可逆</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">定理 1.1；Zb012 定理 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">记录只增</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zs001 定理 3.1；Zb074 命题 1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">一圈归零</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zs001 定理 3.3；Zb084 命题 5.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">只有 <span class="math inline">\(\beta_1&gt;0\)</span> 才入档</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb084 命题 4.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">记录只记份数</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb084 命题 4.4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(g\)</span> 的取值</td>
+<td style="text-align: left;"><strong>具名条件（C）</strong></td>
+<td style="text-align: left;">Zb074 定义 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">「想」读成荷重排</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb167</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<ul>
+<li><strong>开放（背靠 Zb043 定理 2.2）</strong>：累积的<strong>容量</strong>上限与出口。记录只增，但可分辨性有容量（<span class="math inline">\(\ln(1+\lambda/\kappa)\)</span>，Zb157 定理 19.2）；新内容只能来自初值、新层、结构改变、生长四类出口。</li>
+<li><strong>开放（背靠 Zb115 §4.4）</strong>：把「想」接到身体之外的物体上需要载体（C1–C5 的空缺仍在）。</li>
+<li><strong>具名条件（C）</strong>：<span class="math inline">\(g\)</span> 的取值；「想」所对应的荷重排的具体分布。</li>
+<li><strong>结构选择（I）</strong>：把「想」读成荷的局域重排；舞台与截断。</li>
+</ul>
+<hr />
+<h2 id="附机器核验索引">附：机器核验索引</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">判据</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A1</td>
+<td style="text-align: left;"><span class="math inline">\(\delta\)</span> 与 <span class="math inline">\(-\delta\)</span> 的势之和为零</td>
+<td style="text-align: left;"><span class="math inline">\(0.0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">A2</td>
+<td style="text-align: left;">想完把荷移回：势回到初值</td>
+<td style="text-align: left;"><span class="math inline">\(0.0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">A3</td>
+<td style="text-align: left;">五次同向 = 一次的五倍</td>
+<td style="text-align: left;"><span class="math inline">\(5.0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">记录沿历史逐点不减</td>
+<td style="text-align: left;"><span class="math inline">\(0/500\)</span> 违例</td>
+</tr>
+<tr>
+<td style="text-align: left;">C2</td>
+<td style="text-align: left;">周期 <span class="math inline">\(p\)</span> 上每步写 <span class="math inline">\(1\)</span> 回不到初值</td>
+<td style="text-align: left;"><span class="math inline">\(2,3,5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">同一段历史：势回零、记录不减</td>
+<td style="text-align: left;"><span class="math inline">\(\varphi_{\rm back}=0\)</span>，<span class="math inline">\(R\)</span> 不减</td>
+</tr>
+</tbody>
+</table>
+<p>脚本 <code>ZeroGPU/src/zb168_accumulation_ledger.py</code>，数据 <code>ZeroGPU/results/zb168_accumulation_ledger.json</code>，<span class="math inline">\(9/9\)</span> 判据 PASS。</p>
+<hr />
+<h2 id="一句话">§8 一句话</h2>
+<p><strong>「想」有宇宙效应，而且分两本账：势那一笔跟着此刻的荷走，可逆——想完可以放下；记录那一笔只增，不可逆——但它只在想出</strong>新闭合<strong>时才记。反复想同一件事（周期轨道）一圈内记录不增；所以「想很多事」不会按件数累积，累积的只有真正把它想通的那几次。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb168,
+  title  = {想很多事的账：势跟着模态走，记录只增，一圈归零},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb168},
+  url    = {https://sdoygb.github.io/Zero/Zb168/}
+}</pre></div><div class="nav"><a href="../Zb167/">← Zb167</a><a href="../Zb169/">Zb169 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

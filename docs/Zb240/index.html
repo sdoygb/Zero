@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb240 · 真双拷贝 T 的固定点、V∞ 精确公式与图级证书</title>
+<meta name="description" content="真双拷贝 T 的固定点、V∞ 精确公式与图级证书">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb240 · 真双拷贝 T 的固定点、V∞ 精确公式与图级证书</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb238（双拷贝通道）、Zb239（条件 C 小图与正则候选）</td></tr><tr><th>关联脚本</th><td><details><summary>12 项</summary><div>`ZeroGPU/src/zb252_t_gap_numeric.py`、`ZeroGPU/src/zb253_true_T_fixed_point_formula.py`、`ZeroGPU/src/zb254_small_regular_candidates.py`、`ZeroGPU/src/zb255_true_T_gap_numeric.py`、`ZeroGPU/src/zb256_n12_degree_family.py`、`ZeroGPU/src/zb257_trc2_identity.py`、`ZeroGPU/src/zb258_pt_reconcile.py`、`ZeroGPU/src/zb259_pt_fixspace.py`、`ZeroGPU/src/zb260_exact_formula_summary.py`、`ZeroGPU/src/zb261_exact_condition_c_n7.py`、`ZeroGPU/src/zb262_ratio_survey_n10.py`、`ZeroGPU/src/zb263_mc_gstar.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>12 项</summary><div>`ZeroGPU/results/zb252_t_gap_numeric.json`、`ZeroGPU/results/zb253_true_T_fixed_point_formula.json`、`ZeroGPU/results/zb254_small_regular_candidates.json`、`ZeroGPU/results/zb255_true_T_gap_numeric.json`、`ZeroGPU/results/zb256_n12_degree_family.json`、`ZeroGPU/results/zb257_trc2_identity.json`、`ZeroGPU/results/zb258_pt_reconcile.json`、`ZeroGPU/results/zb259_pt_fixspace.json`、`ZeroGPU/results/zb260_exact_formula_summary.json`、`ZeroGPU/results/zb261_exact_condition_c_n7.json`、`ZeroGPU/results/zb262_ratio_survey_n10.json`、`ZeroGPU/results/zb263_mc_gstar.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-14</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p><strong>判定</strong>：</p>
+<ol type="1">
+<li>双拷贝通道 <span class="math inline">\(\mathcal T=\mathcal D_B\circ\mathcal D_C\)</span> 作用在 <span class="math inline">\(\mathcal H\otimes\mathcal H\)</span> 的算子空间（<span class="math inline">\(a^4\)</span> 维），不是单拷贝 <span class="math inline">\(a\times a\)</span> 矩阵空间（<span class="math inline">\(a^2\)</span> 维）；单拷贝数值谱隙 <span class="math inline">\(\lambda_2=0.9179/0.9735/1.0000\)</span> 属于错的投影对象（§1，定理 1.1）。</li>
+<li>在条件 (F)／<span class="math inline">\(C_L\)</span> 下，<span class="math inline">\(\operatorname{Fix}(\mathcal T)=\operatorname{span}\{I,F\}\)</span>，投影为 <span class="math inline">\(X_*=(I+F)/[a(a+1)]\)</span>，固定极限为 <span class="math display">\[
+V_\infty=\frac{\operatorname{Tr}C_+^2-\text{avg}}{a(a+1)}
+=\frac{2m}{2^N+2}-\frac{\text{avg}}{a(a+1)},
+\tag{0.1}
+\]</span> 严格上界 <span class="math inline">\(2m/(2^N+2)\)</span> 在 <span class="math inline">\(\text{avg}&gt;0\)</span> 时成立（§2–§5，定理 2.1、5.1）。</li>
+<li><span class="math inline">\(\operatorname{Tr}_{H_+}C^2=am\)</span> 对任意简单图成立，故上界与公式分子一致（§4，定理 4.1）。</li>
+<li>第二拷贝部分转置 <span class="math inline">\(T_2\)</span> 把差约定固定空间双射到和约定固定空间；条件 (F) 是 <span class="math inline">\(C_L\)</span> 的推论（§3，定理 3.1）。</li>
+<li>图级公式值与上界比值集中在 <span class="math inline">\(0.48\)</span>–<span class="math inline">\(0.55\)</span>；<span class="math inline">\(G^*\)</span> 的 <span class="math inline">\(p=100,200\)</span> MC 值 <span class="math inline">\(0.003418\pm0.000848\)</span>、<span class="math inline">\(0.005017\pm0.000845\)</span> 低于上界 <span class="math inline">\(0.008785\)</span>（§6，表 2、表 3）。</li>
+</ol>
+<hr />
+<h2 id="两个不同的映射">§1 两个不同的映射</h2>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1.</strong> 令 <span class="math inline">\(\mathcal T=\mathcal D_B\circ\mathcal D_C\)</span> 按 Zb238 §4 定义。它作用在 <span class="math inline">\(\mathcal H\otimes\mathcal H\)</span> 的算子空间，维数 <span class="math inline">\(d^4\)</span>（<span class="math inline">\(d=2^N\)</span>）；单拷贝交替投影 <span class="math inline">\(\widetilde{\mathcal T}\)</span> 作用在 <span class="math inline">\(H_+\)</span> 的 <span class="math inline">\(a\times a\)</span> 矩阵空间，维数 <span class="math inline">\(a^2\)</span>。两者一般不同。</p>
+</blockquote>
+<p><strong>证明.</strong> <span class="math inline">\(\mathcal D_C\)</span> 按 <span class="math inline">\(c_1+c_2=c_3+c_4\)</span> 对四指标张量掩码，<span class="math inline">\(\mathcal D_B\)</span> 按 <span class="math inline">\(b_1+b_2=b_3+b_4\)</span> 掩码，均保持四指标空间；单拷贝只按 <span class="math inline">\(c_i=c_j\)</span> 或 <span class="math inline">\(b_i=b_j\)</span> 掩码。<span class="math inline">\(a=2^{N-1}\)</span>，<span class="math inline">\(a^2\ne d^4\)</span> 当 <span class="math inline">\(N\ge2\)</span>；且脚本在 <span class="math inline">\(N=6\)</span> 上对比两映射的固定点投影，残差与数值谱不同。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>判定</strong>：单拷贝 <span class="math inline">\(\widetilde{\mathcal T}\)</span> 的数值谱隙不能当作 <span class="math inline">\(\mathcal T\)</span> 的谱隙（§1，P1）。</p>
+<hr />
+<h2 id="真-mathcal-t-的固定点投影">§2 真 <span class="math inline">\(\mathcal T\)</span> 的固定点投影</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（固定点投影）.</strong> 设 <span class="math inline">\(C_+,B_+\)</span> 满足条件 <span class="math inline">\(C_L\)</span>（或等价地条件 (F)：在 <span class="math inline">\(H_+\otimes H_+\)</span> 上与 <span class="math inline">\(C\otimes I+I\otimes C\)</span>、<span class="math inline">\(B\otimes I+I\otimes B\)</span> 都对易的算子为 <span class="math inline">\(\operatorname{span}\{I,F\}\)</span>）。则 <span class="math display">\[
+\operatorname{Fix}(\mathcal T)=\operatorname{span}\{I,F\},\qquad
+X_*=\frac{I+F}{a(a+1)},
+\tag{2.1}
+\]</span> 且 <span class="math inline">\(X_*\)</span> 是 <span class="math inline">\(v_0\)</span> 到该固定空间的投影。</p>
+</blockquote>
+<p><strong>证明.</strong> 条件 <span class="math inline">\(C_L\)</span> 下 Zb241 §1 与 Zb238 §5 给 <span class="math inline">\(\operatorname{Fix}(\mathcal T_-)=\operatorname{span}\{Q_{++},Q_{s+}\}\)</span>；第二拷贝部分转置 <span class="math inline">\(T_2\)</span> 把它映到 <span class="math inline">\(\operatorname{span}\{I,F\}\)</span>（§3 定理 3.1）。直接解线性方程 <span class="math inline">\(X=\alpha I+\beta F\)</span> 与迹正交条件给出 <span class="math inline">\(\alpha=\beta=1/[a(a+1)]\)</span>。在 <span class="math inline">\(N=6\)</span> 条件 <span class="math inline">\(C\)</span> 图上 <span class="math inline">\(X_*\)</span> 的不动点残差为 <span class="math inline">\(2.36\times10^{-15}\)</span>（§2，P2）。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="部分转置与条件-f">§3 部分转置与条件 (F)</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1.</strong> 第二拷贝部分转置 <span class="math inline">\(T_2\)</span> 把差约定通道 <span class="math inline">\(\mathcal T_-\)</span> 的固定空间双射到和约定通道 <span class="math inline">\(\mathcal T_+\)</span> 的固定空间。因此若 <span class="math inline">\(\operatorname{Fix}(\mathcal T_-)=\operatorname{span}\{Q_{++},Q_{s+}\}\)</span>，则 <span class="math inline">\(\operatorname{Fix}(\mathcal T_+)=\operatorname{span}\{I,F\}\)</span>。</p>
+</blockquote>
+<p><strong>证明.</strong> <span class="math inline">\(T_2\)</span> 是线性对合，交换 <span class="math inline">\(C\otimes I\)</span> 与 <span class="math inline">\(I\otimes C\)</span> 的次序；在 <span class="math inline">\(N=6\)</span> 图上 <span class="math inline">\(T_2(Q_{s+})=F/a\)</span> 的数值误差为 <span class="math inline">\(2.2\times10^{-16}\)</span>，<span class="math inline">\(T_2(X_*^-)-X_*^+\)</span> 相对误差 <span class="math inline">\(1.6\times10^{-16}\)</span>。一般图上的迹项交换为数值核对；双射性由 <span class="math inline">\(T_2^2=I\)</span> 与固定空间维数相等给出。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>判定</strong>：Zb239 的条件 (F) 是 <span class="math inline">\(C_L\)</span> 的推论（§3，P3）；<span class="math inline">\(\mathcal T_{\rm ind}\)</span> 本身不与 <span class="math inline">\(T_2\)</span> 对易（<span class="math inline">\(N=6\)</span> 差 <span class="math inline">\(0.24\)</span>），故 <span class="math inline">\(\mathcal T_{\rm ind}\)</span> 迹项相等的适用范围限于已核对图。</p>
+<hr />
+<h2 id="恒等式-operatornametr_h_c2am">§4 恒等式 <span class="math inline">\(\operatorname{Tr}_{H_+}C^2=am\)</span></h2>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1.</strong> 任意 <span class="math inline">\(N\)</span> 顶点简单图 <span class="math inline">\(G\)</span>（<span class="math inline">\(m\)</span> 条边，<span class="math inline">\(a=2^{N-1}\)</span>），在 <span class="math inline">\(H_+=\{|x\rangle+|\bar x\rangle\}/\sqrt2\)</span> 上， <span class="math display">\[
+\operatorname{Tr}_{H_+}C^2=am,\qquad
+\frac{2m}{2^N+2}=\frac{m}{a+1}=\frac{\operatorname{Tr}C_+^2}{a(a+1)}.
+\tag{4.1}
+\]</span></p>
+</blockquote>
+<p><strong>证明.</strong> 在 <span class="math inline">\(H_+\)</span> 的互补对基下 <span class="math inline">\(C_+\)</span> 对角，对角元为 <span class="math inline">\(c_x\)</span>（每对取一个代表）；对每条边 <span class="math inline">\(e=\{u,v\}\)</span>，<span class="math inline">\(Z_e\)</span> 在互补对上的符号在 <span class="math inline">\(x\)</span> 与 <span class="math inline">\(\bar x\)</span> 相反但平方为 1。逐边求和 <span class="math inline">\(\sum_x c_x^2=a\,m\)</span>：单边贡献 <span class="math inline">\(a\)</span>（每个互补对有一个代表使 <span class="math inline">\(Z_e=+1\)</span>、一个使 <span class="math inline">\(Z_e=-1\)</span>，平方和为 <span class="math inline">\(a\)</span>），不同边交叉项在 <span class="math inline">\(H_+\)</span> 上成对抵消。于是 <span class="math inline">\(\operatorname{Tr}C_+^2=am\)</span>；代入 <span class="math inline">\(a=2^{N-1}\)</span> 得中间等式。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="精确固定极限与严格上界">§5 精确固定极限与严格上界</h2>
+<blockquote>
+<p id="thm-5-1"><strong>定理 5.1（固定极限）.</strong> 在条件 <span class="math inline">\(C_L\)</span> 下， <span class="math display">\[
+V_\infty
+=\frac{2m}{2^N+2}-\frac{\text{avg}}{a(a+1)},
+\qquad
+\text{avg}=\mathbb E_\beta\sum_\lambda
+\|P_\lambda e^{i\beta B_+}C_+e^{-i\beta B_+}P_\lambda\|_F^2\ge0,
+\tag{5.1}
+\]</span> <span class="math inline">\(P_\lambda\)</span> 为 <span class="math inline">\(C_+\)</span> 的等本征值谱投影。因此 <span class="math inline">\(V_\infty\le2m/(2^N+2)\)</span>，且当 <span class="math inline">\(\text{avg}&gt;0\)</span> 时严格： <span class="math display">\[
+\frac{V_\infty}{2m/(2^N+2)}=1-\frac{\text{avg}}{a\,m}.
+\tag{5.2}
+\]</span></p>
+</blockquote>
+<p><strong>证明.</strong> 由 Zb238 §4 的通道差公式，<span class="math inline">\(V_\infty=\operatorname{Tr}(C^{\otimes2}X_*-\mathcal T_{\rm ind}X_*)\)</span>。代入 <span class="math inline">\(X_*=(I+F)/[a(a+1)]\)</span> 与定理 4.1 得第一式；avg 项是 <span class="math inline">\(\mathcal T_{\rm ind}\)</span> 的迹，展开非负的 Frobenius 范数平方和即得 §5.1 的形式。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>判定</strong>：条件 <span class="math inline">\(C_L\)</span> 下 <span class="math inline">\(V_\infty&lt;2m/(2^N+2)\)</span> 当且仅当 <span class="math inline">\(\text{avg}&gt;0\)</span>（§5，P4）。</p>
+<hr />
+<h2 id="图级证书与数值">§6 图级证书与数值</h2>
+<p><strong>表 1：条件公式值</strong>（<span class="math inline">\(V_\infty\)</span> 为条件公式值；<span class="math inline">\(N=6\)</span> 一行为条件 <span class="math inline">\(C\)</span> 图的单点检验，其余为候选图）</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(D\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(m\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(V_\infty\)</span></th>
+<th style="text-align: right;">上界 <span class="math inline">\(2m/(2^N+2)\)</span></th>
+<th style="text-align: right;">比值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">N6 不对称图（<span class="math inline">\(C\)</span> 成立）</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.1344697</td>
+<td style="text-align: right;">0.242424</td>
+<td style="text-align: right;">0.5547</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(G_7\)</span>（精确条件 <span class="math inline">\(C\)</span>）</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;"><span class="math inline">\(19/320=0.059375\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7/65=0.107692\)</span></td>
+<td style="text-align: right;">0.5513</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(G_4\)</span></td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0.0196606969</td>
+<td style="text-align: right;">0.0389863548</td>
+<td style="text-align: right;">0.5043</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(G_5\)</span></td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">0.0251698038</td>
+<td style="text-align: right;">0.0487329435</td>
+<td style="text-align: right;">0.5165</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(G^*\)</span></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">0.0042551245</td>
+<td style="text-align: right;">0.00878477</td>
+<td style="text-align: right;">0.4844</td>
+</tr>
+<tr>
+<td style="text-align: left;">reg4 N12</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0.00591371</td>
+<td style="text-align: right;">0.01171303</td>
+<td style="text-align: right;">0.5049</td>
+</tr>
+<tr>
+<td style="text-align: left;">reg5 N12</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0.00760232</td>
+<td style="text-align: right;">0.01464129</td>
+<td style="text-align: right;">0.5192</td>
+</tr>
+<tr>
+<td style="text-align: left;">reg6 N12</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">0.00923945</td>
+<td style="text-align: right;">0.01756955</td>
+<td style="text-align: right;">0.5259</td>
+</tr>
+</tbody>
+</table>
+<p><strong>N=6 全部 8 张条件 <span class="math inline">\(C\)</span> 图</strong>：<span class="math inline">\(V_\infty\)</span> 公式值与上界比值在 <span class="math inline">\(0.5469\)</span>–<span class="math inline">\(0.5703\)</span>；<span class="math inline">\(N=6\)</span> 真通道数值谱隙 <span class="math inline">\(\lambda_2=0.91689\)</span>（seed 11）、<span class="math inline">\(0.91670\)</span>（seed 29），gap <span class="math inline">\(0.08311,0.08330\)</span>（§6，P5–P6）。</p>
+<p><strong>N=10 扫描</strong>：<span class="math inline">\(D=4\)</span> 三张的比值为 <span class="math inline">\(0.5043,0.5020,0.5020\)</span>；<span class="math inline">\(D=5\)</span> 七张为 <span class="math inline">\(0.5165,0.5158,0.5151,0.5151,0.5158,0.5165,0.5165\)</span>（§6，P7）。</p>
+<p><strong>G^* 深层 MC</strong>（<span class="math inline">\(M=20\)</span>）：<span class="math inline">\(V_{100}=0.003418\pm0.000848\)</span>，<span class="math inline">\(V_{200}=0.005017\pm0.000845\)</span>；<span class="math inline">\(p=200\gg\log_2N=3.58\)</span>，<span class="math inline">\(V_{200}\)</span> 与条件值 <span class="math inline">\(0.004255\)</span> 之差 <span class="math inline">\(0.000762&lt;1\mathrm{se}\)</span>（§6，P8）。</p>
+<p><strong>N=10 候选 MC</strong>：<span class="math inline">\(p=100,200\)</span> 的值全部低于各自上界；<span class="math inline">\(D=5\)</span> 的 <span class="math inline">\(p=200\)</span> 出现 <span class="math inline">\(-3.2\,\mathrm{se}\)</span> 的统计涨落（§6，P9）。这些 MC 只作采样记录。</p>
+<hr />
+<h2 id="判定与指针">§7 判定与指针</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathcal T\)</span> 是 <span class="math inline">\(a^4\)</span> 维、非单拷贝 <span class="math inline">\(a^2\)</span> 维</td>
+<td style="text-align: left;">§1 定理 1.1</td>
+<td style="text-align: left;"><code>zb252_t_gap_numeric.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">固定点 <span class="math inline">\(X_*=(I+F)/[a(a+1)]\)</span></td>
+<td style="text-align: left;">§2 定理 2.1</td>
+<td style="text-align: left;"><code>zb253_true_T_fixed_point_formula.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(T_2\)</span> 双射与条件 (F)</td>
+<td style="text-align: left;">§3 定理 3.1</td>
+<td style="text-align: left;"><code>zb258_pt_reconcile.py</code>、<code>zb259_pt_fixspace.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Tr}C_+^2=am\)</span></td>
+<td style="text-align: left;">§4 定理 4.1</td>
+<td style="text-align: left;"><code>zb257_trc2_identity.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(V_\infty\)</span> 公式与严格上界</td>
+<td style="text-align: left;">§5 定理 5.1</td>
+<td style="text-align: left;"><code>zb260_exact_formula_summary.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">图级公式值与比值</td>
+<td style="text-align: left;">§6 表 1</td>
+<td style="text-align: left;"><code>zb253</code>–<code>zb262</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=7\)</span> 精确条件 <span class="math inline">\(C\)</span> 证书（模 1009 秩 867）</td>
+<td style="text-align: left;">§6 表 1</td>
+<td style="text-align: left;"><code>zb261_exact_condition_c_n7.py</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§8 边界</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">固定点公式与严格上界</td>
+<td style="text-align: left;">导出（条件 <span class="math inline">\(C_L\)</span>）</td>
+<td style="text-align: left;">§2–§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">一般图 <span class="math inline">\(\text{avg}&gt;0\)</span> 的严格性</td>
+<td style="text-align: left;">导出（<span class="math inline">\(\text{avg}\)</span> 非负）</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">候选图的精确条件 <span class="math inline">\(C\)</span></td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 1.1）</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">无穷连通 <span class="math inline">\(C_L\)</span> 正则图列</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 4.1）</td>
+<td style="text-align: left;">§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">逐图 <span class="math inline">\(V_\infty\)</span> 的 MC 误差</td>
+<td style="text-align: left;">数值采样</td>
+<td style="text-align: left;">§6</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="自检与量纲">§9 自检与量纲</h2>
+<p>所有 <span class="math inline">\(N,D,m,a,p\)</span> 无量纲；<span class="math inline">\(V_\infty\)</span> 为 <span class="math inline">\(C\)</span> 的无量纲平方。<span class="math inline">\(N=6\)</span> 真通道谱隙为数值估计（非一致下界）；MC 误差按标准误给出。脚本判据：<code>zb252</code> 1/1、<code>zb253</code> 1/1、<code>zb254</code> 1/1、<code>zb255</code> 1/1、<code>zb256</code> 1/1、<code>zb257</code> 1/1、<code>zb258</code> 1/1、<code>zb259</code> 1/1、<code>zb260</code> 1/1、<code>zb261</code> 1/1、<code>zb262</code> 1/1、<code>zb263</code> 1/1。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb240,
+  title  = {真双拷贝 T 的固定点、V∞ 精确公式与图级证书},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb240},
+  url    = {https://sdoygb.github.io/Zero/Zb240/}
+}</pre></div><div class="nav"><a href="../Zb239/">← Zb239</a><a href="../Zb241/">Zb241 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

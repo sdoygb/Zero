@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb172 · 维数判据表：五条判据的交集、冗余与三维的唯一性</title>
+<meta name="description" content="维数判据表：五条判据的交集、冗余与三维的唯一性">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb172 · 维数判据表：五条判据的交集、冗余与三维的唯一性</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb001（两条约束）、Zb011（定理 1.1 环图模型；命题 3.1、3.2 低维代数事实）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb172_dimension_table.py`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-09</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇把”空间维数是几”从一句断言变成一张可复算的表，并给出三条判定。</p>
+<p><strong>判定一（来源）</strong>：空间维数不被公理选出（背靠 Zb011 定理 1.1：环图 <span class="math inline">\(C_m\)</span> 对每个 <span class="math inline">\(m\ge2\)</span> 都满足条款）。它只能由一组外部判据选出。</p>
+<p><strong>判定二（唯一性）</strong>：取五条判据——引力局部自由度数为二、稳定闭合轨道、原子基态、拓扑非平凡的闭合结构、手征费米子——合取的交集恰为空间三维。五条判据在三维处的五格全部是定理（定理 2.1–2.5）。</p>
+<p><strong>判定三（冗余）</strong>：每个替代维数至少四行不满足，故删去任意三行，交集不变（定理 4.3）。判据因此是并联结构：单行的逻辑强度为零，任意三行的联合都不可去。</p>
+<p><strong>边界</strong>：这是条件唯一性，不是推导。判据清单本身是具名条件；排除侧仍有三格是具名条件（§3.3），它们不承重（定理 4.4）。</p>
+<p>指针：表在 §4，交集与冗余由 <code>zb172_dimension_table.py</code> 复算。</p>
+<hr />
+<h2 id="一约定">一、约定</h2>
+<h3 id="维数与档位">1.1 维数与档位</h3>
+<ul>
+<li><span class="math inline">\(n\)</span> 记空间维数，<span class="math inline">\(D=n+1\)</span> 记时空维数。</li>
+<li>表中每格标两档之一：</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>定理</strong></td>
+<td style="text-align: left;">本篇给出证明，或指向库内已证命题</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>具名条件（C）</strong></td>
+<td style="text-align: left;">该格成立，但本篇不给证明；给定它，结论成立</td>
+</tr>
+</tbody>
+</table>
+<h3 id="两条规矩">1.2 两条规矩</h3>
+<ul>
+<li><strong>(R1)</strong> 每个”不满足”格都必须有出处（定理或具名条件），不许留形容词。</li>
+<li><strong>(R2)</strong> <strong>承重格必须是定理</strong>。承重格＝把该格的真假翻转、交集会变的格。</li>
+</ul>
+<h3 id="判据清单先列后算">1.3 判据清单（先列后算）</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">记号</th>
+<th style="text-align: left;">判据</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(R_1\)</span></td>
+<td style="text-align: left;">引力局部自由度数为二</td>
+<td style="text-align: left;">无质量自旋 <span class="math inline">\(2\)</span> 场在 <span class="math inline">\(D\)</span> 维的偏振数取 <span class="math inline">\(2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(R_2\)</span></td>
+<td style="text-align: left;">稳定闭合轨道</td>
+<td style="text-align: left;">中心力下存在对扰动稳定的闭合轨道</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(R_3\)</span></td>
+<td style="text-align: left;">原子基态</td>
+<td style="text-align: left;">库仑型两体问题有可归一的基态</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(R_4\)</span></td>
+<td style="text-align: left;">拓扑非平凡的闭合结构</td>
+<td style="text-align: left;">嵌入空间里存在不能连续解除的结</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(R_5\)</span></td>
+<td style="text-align: left;">手征费米子</td>
+<td style="text-align: left;">存在由与 <span class="math inline">\(\gamma_5\)</span> 对易的投影定义的旋量</td>
+</tr>
+</tbody>
+</table>
+<p><strong>表外判据</strong>（已考虑、未采用）：黑洞热力学、规范反常消除、可积性、Kaluza–Klein 稳定性。未采用的共同原因是它们要么需要额外的量（温度、中心荷、额外维的半径），要么在三维之外不给新的”不满足”格。这一栏的作用是防止事后挑判据。</p>
+<hr />
+<h2 id="二三维处的五格定理">二、三维处的五格（定理）</h2>
+<blockquote>
+<p>本节五条对应表 4.1 中 <span class="math inline">\(n=3\)</span> 那一列。由定理 4.4，这五格即全部承重格。</p>
+</blockquote>
+<p id="thm-2-1"><strong>定理 2.1（偏振数）.</strong> <span class="math inline">\(D\ge3\)</span> 时无质量自旋 <span class="math inline">\(2\)</span> 场的偏振数为 <span class="math inline">\(\tfrac12D(D-3)\)</span>；<span class="math inline">\(D=4\)</span> 时为 <span class="math inline">\(2\)</span>。</p>
+<p><em>证明.</em> 无质量粒子的小群为 <span class="math inline">\(SO(D-2)\)</span>（在 <span class="math inline">\(D\ge4\)</span>）。自旋 <span class="math inline">\(2\)</span> 态是 <span class="math inline">\(SO(D-2)\)</span> 的对称无迹张量，其维数为 <span class="math inline">\(\tfrac12(D-2)(D-1)-1=\tfrac12(D^2-3D)=\tfrac12D(D-3)\)</span>。<span class="math inline">\(D=4\)</span> 代入得 <span class="math inline">\(2\)</span>。<span class="math inline">\(D=3\)</span> 时小群为 <span class="math inline">\(SO(1)\)</span>，同式给 <span class="math inline">\(0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><em>补.</em> <span class="math inline">\(D=2\)</span> 不在上式适用范围：该情形由定理 3.3 单独处理。</p>
+<p id="thm-2-2"><strong>定理 2.2（闭合轨道）.</strong> 空间三维、势 <span class="math inline">\(V=-k/r\)</span>（<span class="math inline">\(k&gt;0\)</span>）时，有效势有唯一极小点，故存在对径向扰动稳定的圆轨道。</p>
+<p><em>证明.</em> 有效势 <span class="math inline">\(U(r)=\dfrac{L^2}{2mr^2}-\dfrac{k}{r}\)</span>。<span class="math inline">\(U&#39;(r)=-\dfrac{L^2}{mr^3}+\dfrac{k}{r^2}\)</span>，零点 <span class="math inline">\(r_0=\dfrac{L^2}{mk}\)</span>。在该点 <span class="math display">\[
+U&#39;&#39;(r_0)=\frac{3L^2}{mr_0^4}-\frac{2k}{r_0^3}
+=\frac{3k}{r_0^3}-\frac{2k}{r_0^3}=\frac{k}{r_0^3}&gt;0 .
+\]</span> 故 <span class="math inline">\(r_0\)</span> 是极小点，圆轨道对径向扰动稳定。<span class="math inline">\(\blacksquare\)</span></p>
+<p id="thm-2-3"><strong>定理 2.3（原子基态）.</strong> 空间三维的库仑两体问题有负能基态。</p>
+<p><em>证明.</em> 取归一化试探函数 <span class="math inline">\(\psi_a=(\pi a^3)^{-1/2}e^{-r/a}\)</span>。直接计算得 <span class="math inline">\(\langle T\rangle=\dfrac{\hbar^2}{2ma^2}\)</span>、<span class="math inline">\(\langle V\rangle=-\dfrac{e^2}{a}\)</span>，故 <span class="math display">\[
+\langle H\rangle_a=\frac{\hbar^2}{2ma^2}-\frac{e^2}{a},
+\]</span> 在 <span class="math inline">\(a=\hbar^2/(me^2)\)</span> 取极小值 <span class="math inline">\(-\dfrac{me^4}{2\hbar^2}&lt;0\)</span>。由变分原理，基态能量不高于此值；势在无穷远趋于零，故该态为束缚态。<span class="math inline">\(\blacksquare\)</span></p>
+<p id="thm-2-4"><strong>定理 2.4（结）.</strong> 空间三维存在拓扑非平凡的闭合结构。</p>
+<p><em>证明.</em> 用 <span class="math inline">\(\mathbb Z_3\)</span> 染色不变量：把投影图的每条弧染色，要求每个交叉处”同色或三色全异”，即覆盖弧 <span class="math inline">\(b\)</span>、两条底弧 <span class="math inline">\(a,c\)</span> 满足 <span class="math inline">\(a+c=2b\)</span>。平凡结只有一个弧、没有交叉，故只有三个常值染色。三叶结的标准投影给出三条弧与三个关系 <span class="math display">\[
+2a=b+c,\qquad 2b=c+a,\qquad 2c=a+b ,
+\]</span> 其解为三常值解加六个非常值解（<span class="math inline">\(a,b,c\)</span> 两两不同），共九个。染色数不同，故两图不同痕；三叶结因此不能被连续解除。<span class="math inline">\(\blacksquare\)</span></p>
+<p id="thm-2-5"><strong>定理 2.5（手征）.</strong> 偶数 <span class="math inline">\(D\)</span> 存在手征旋量，奇数 <span class="math inline">\(D\)</span> 不存在。</p>
+<p><em>证明.</em> 偶数 <span class="math inline">\(D\)</span> 时取 <span class="math inline">\(\gamma_5\propto\gamma^0\gamma^1\cdots\gamma^{D-1}\)</span>，它与每个 <span class="math inline">\(\gamma^\mu\)</span> 反对易、与 <span class="math inline">\(\Sigma^{\mu\nu}=\tfrac{i}{4}[\gamma^\mu,\gamma^\nu]\)</span> 对易；故投影 <span class="math inline">\(P_\pm=\tfrac12(1\pm\gamma_5)\)</span> 与 Lorentz 生成元对易，像空间即两个 Weyl 旋量。奇数 <span class="math inline">\(D\)</span> 时全积 <span class="math inline">\(\Gamma=\gamma^0\cdots\gamma^{D-1}\)</span> 与所有 <span class="math inline">\(\gamma^\mu\)</span> 对易（需交换 <span class="math inline">\(D-1\)</span> 次，为偶数），由 Schur 引理 <span class="math inline">\(\Gamma\propto\mathbf 1\)</span>，不存在非平凡的同类投影。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="三其余格">三、其余格</h2>
+<h3 id="上界nge4">3.1 上界：<span class="math inline">\(n\ge4\)</span></h3>
+<p id="thm-3-1"><strong>定理 3.1（无稳定圆轨道）.</strong> 空间 <span class="math inline">\(n\ge4\)</span>、势 <span class="math inline">\(V=-k r^{-(n-2)}\)</span> 时，有效势没有极小点。</p>
+<p><em>证明.</em> <span class="math inline">\(U(r)=\dfrac{L^2}{2mr^2}-k r^{-(n-2)}\)</span>。</p>
+<p><span class="math inline">\(n=4\)</span> 时 <span class="math inline">\(U=\Bigl(\dfrac{L^2}{2m}-k\Bigr)r^{-2}\)</span>，单调（<span class="math inline">\(L^2=2mk\)</span> 时为常数），无极值。</p>
+<p><span class="math inline">\(n\ge5\)</span> 时 <span class="math inline">\(U&#39;(r)=-\dfrac{L^2}{mr^3}+k(n-2)r^{-(n-1)}\)</span>，零点满足 <span class="math inline">\(r^{n-4}=\dfrac{k(n-2)}{L^2}\)</span>。在该点 <span class="math display">\[
+U&#39;&#39;=\frac{3L^2}{r^4}-k(n-2)(n-1)r^{-(n+2)}
+=\frac{L^2}{r^4}\bigl[3-(n-1)\bigr]=\frac{L^2(4-n)}{r^4}&lt;0 ,
+\]</span> 故该唯一极值是极大点。<span class="math inline">\(\blacksquare\)</span></p>
+<p id="thm-3-2"><strong>定理 3.2（无原子基态）.</strong> 空间 <span class="math inline">\(n\ge4\)</span>（以及 <span class="math inline">\(n=1\)</span>）时，库仑型两体问题没有可归一的基态。</p>
+<p><em>证明.</em> 令 <span class="math inline">\(u=r^{(n-1)/2}R\)</span>，径向量子问题化为带上有效势 <span class="math display">\[
+V_{\rm eff}(r)=-K r^{-(n-2)}+\frac{\hbar^2(n-1)(n-3)}{8mr^2}.
+\]</span> <span class="math inline">\(n\ge5\)</span> 时第一项指数 <span class="math inline">\(\ge3\)</span>，在 <span class="math inline">\(r\to0\)</span> 压过任何 <span class="math inline">\(r^{-2}\)</span> 项，能量无下界。<span class="math inline">\(n=4\)</span> 时 <span class="math inline">\(V_{\rm eff}=\bigl(\tfrac{3\hbar^2}{8m}-K\bigr)r^{-2}\)</span>：系数为负则落心（能量无下界），系数非负则只有连续谱、无束缚态。<span class="math inline">\(n=1\)</span> 时无量测项，<span class="math inline">\(V=-K/|x|\)</span> 在原点无下界。三种情形都没有可归一的基态。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="下界nle2">3.2 下界：<span class="math inline">\(n\le2\)</span></h3>
+<p id="thm-3-3"><strong>定理 3.3（<span class="math inline">\(D=2\)</span> 无局部引力自由度）.</strong> <span class="math inline">\(D=2\)</span> 时 Einstein 张量恒为零。<em>（背靠 Zb011 命题 3.1。）</em></p>
+<p id="thm-3-4"><strong>定理 3.4（<span class="math inline">\(D=3\)</span> 无局部引力自由度）.</strong> <span class="math inline">\(D=3\)</span> 时 Weyl 张量恒为零，故无传播的引力自由度。<em>（背靠 Zb011 命题 3.2。）</em></p>
+<p id="thm-3-5"><strong>定理 3.5（奇数 <span class="math inline">\(D\)</span> 无手征）.</strong> 见定理 2.5 后半。</p>
+<h3 id="三条具名条件">3.3 三条具名条件</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">记号</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>C1</strong></td>
+<td style="text-align: left;"><span class="math inline">\(n\ne3\)</span> 时不存在拓扑非平凡的结</td>
+<td style="text-align: left;">给 <span class="math inline">\(R_4\)</span> 的四个”不满足”格</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>C2</strong></td>
+<td style="text-align: left;"><span class="math inline">\(n=2\)</span> 时中心力的闭合轨道只有圆</td>
+<td style="text-align: left;">给 <span class="math inline">\(R_2\)</span> 在 <span class="math inline">\(n=2\)</span> 的格</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>C3</strong></td>
+<td style="text-align: left;"><span class="math inline">\(n=1\)</span> 时中心力退化为直线运动，无闭合轨道</td>
+<td style="text-align: left;">给 <span class="math inline">\(R_2\)</span> 在 <span class="math inline">\(n=1\)</span> 的格</td>
+</tr>
+</tbody>
+</table>
+<p><strong>为什么它们不是定理.</strong> C1 在 <span class="math inline">\(n\ge4\)</span> 需要一般位置与同痕的论证，在 <span class="math inline">\(n=2\)</span> 需要 Jordan 曲线定理；C2 是经典力学的一条分类结论。三者都超出本篇的自足范围，故登记为条件。<strong>它们都不承重</strong>（定理 4.4）：三维那一列不依赖它们。</p>
+<p>另有一格：<span class="math inline">\(n=2\)</span> 的 <span class="math inline">\(R_3\)</span> 标 <strong>C</strong>（二维库仑问题有离散谱），同为非承重格。</p>
+<hr />
+<h2 id="四表与三条定理">四、表与三条定理</h2>
+<p><strong>表 4.1（五判据 × 五维）.</strong> ✓ 为满足，✗ 为不满足，括注为依据。</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判据</th>
+<th style="text-align: left;"><span class="math inline">\(n=1\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(n=2\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(n=3\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(n=4\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(n=5\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(R_1\)</span></td>
+<td style="text-align: left;">✗ 定理 3.3</td>
+<td style="text-align: left;">✗ 定理 3.4</td>
+<td style="text-align: left;">✓ 定理 2.1</td>
+<td style="text-align: left;">✗ 定理 2.1</td>
+<td style="text-align: left;">✗ 定理 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(R_2\)</span></td>
+<td style="text-align: left;">✗ C3</td>
+<td style="text-align: left;">✗ C2</td>
+<td style="text-align: left;">✓ 定理 2.2</td>
+<td style="text-align: left;">✗ 定理 3.1</td>
+<td style="text-align: left;">✗ 定理 3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(R_3\)</span></td>
+<td style="text-align: left;">✗ 定理 3.2</td>
+<td style="text-align: left;">✓ C</td>
+<td style="text-align: left;">✓ 定理 2.3</td>
+<td style="text-align: left;">✗ 定理 3.2</td>
+<td style="text-align: left;">✗ 定理 3.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(R_4\)</span></td>
+<td style="text-align: left;">✗ C1</td>
+<td style="text-align: left;">✗ C1</td>
+<td style="text-align: left;">✓ 定理 2.4</td>
+<td style="text-align: left;">✗ C1</td>
+<td style="text-align: left;">✗ C1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(R_5\)</span></td>
+<td style="text-align: left;">✓ 定理 2.5</td>
+<td style="text-align: left;">✗ 定理 3.5</td>
+<td style="text-align: left;">✓ 定理 2.5</td>
+<td style="text-align: left;">✓ 定理 3.5</td>
+<td style="text-align: left;">✓ 定理 3.5</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(n\ge6\)</span> 不必单列：定理 3.1 与 3.2 对一切 <span class="math inline">\(n\ge4\)</span> 成立，故 <span class="math inline">\(R_1,R_2,R_3\)</span> 三行在 <span class="math inline">\(n\ge6\)</span> 与 <span class="math inline">\(n=4,5\)</span> 同形。</p>
+<p id="thm-4-2"><strong>定理 4.2（交集）.</strong> 在表 4.1 下，唯一同时满足五条判据的维数是 <span class="math inline">\(n=3\)</span>。</p>
+<p><em>证明.</em> <span class="math inline">\(n=1\)</span> 不满足 <span class="math inline">\(R_1,R_2,R_3,R_4\)</span>；<span class="math inline">\(n=2\)</span> 不满足 <span class="math inline">\(R_1,R_2,R_4,R_5\)</span>；<span class="math inline">\(n\ge4\)</span> 不满足 <span class="math inline">\(R_1\)</span>（定理 2.1 给 <span class="math inline">\(\tfrac12D(D-3)\ne2\)</span>，<span class="math inline">\(D=2\)</span> 除外）并同时不满足 <span class="math inline">\(R_2,R_3\)</span>（定理 3.1、3.2）。<span class="math inline">\(n=3\)</span> 满足五行（定理 2.1–2.5）。<span class="math inline">\(\blacksquare\)</span></p>
+<p id="thm-4-3"><strong>定理 4.3（冗余）.</strong> 表 4.1 中每个替代维数至少四行不满足；故删去任意三行，交集仍为 <span class="math inline">\(\{n=3\}\)</span>。删去四行的组合可以改变结论：去掉 <span class="math inline">\(R_1,R_2,R_4,R_5\)</span> 后，<span class="math inline">\(n=2\)</span> 同时满足剩余的 <span class="math inline">\(R_3\)</span>。</p>
+<p><em>证明.</em> 逐行数：<span class="math inline">\(n=1\)</span> 不满足四行，<span class="math inline">\(n=2\)</span> 不满足四行，<span class="math inline">\(n\ge4\)</span> 不满足四行。删去任意三行后每个替代维数仍至少剩一行不满足，而 <span class="math inline">\(n=3\)</span> 五行全满足。四行的情形由直接核验给出（脚本枚举全部 <span class="math inline">\(2^5\)</span> 个子集）。<span class="math inline">\(\blacksquare\)</span></p>
+<p id="thm-4-4"><strong>定理 4.4（承重格）.</strong> 承重格恰为 <span class="math inline">\(n=3\)</span> 那一列的五个格；其中每一格翻成”不满足”，交集即为空集。</p>
+<p><em>证明.</em> <span class="math inline">\(n=3\)</span> 是表中唯一的全满足行。把它任一行翻成”不满足”，全满足行不存在。反之，把任一”不满足”格翻成”满足”，该维数仍至少有三行不满足，交集不变。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 定理 4.3 与 4.4 合起来说明这张表的逻辑形状：它不是一根链条（每一环都必需），而是一束并联的线（任意三根可断，联合不可断）。由此，“哪一条判据在承重”没有唯一答案；能承重的只有三维那一列本身。</p>
+<hr />
+<h2 id="五判定与边界">五、判定与边界</h2>
+<p><strong>判定 5.1.</strong> 空间维数由判据选出，不由公理选出。<em>（指针：Zb011 定理 1.1；本篇定理 4.2。）</em></p>
+<p><strong>判定 5.2.</strong> 唯一性所需的五格都是定理；排除侧的三条具名条件与两处 C 格不承重。<em>（指针：§二、§3.3、定理 4.4。）</em></p>
+<p><strong>判定 5.3.</strong> 判据是并联结构，冗余度为三行。<em>（指针：定理 4.3。）</em></p>
+<p><strong>适用范围</strong>（四条，正面陈述）：</p>
+<ol type="1">
+<li>本篇的结论形式是条件唯一性：五条判据成立 <span class="math inline">\(\Longrightarrow\)</span> <span class="math inline">\(n=3\)</span>；判据本身登记为具名条件（§1.3）。</li>
+<li>本篇的判据集止于 §1.3 的五条与表外四条；表外四条的位置见那一段。</li>
+<li>C1、C2、C3 登记为具名条件（§3.3），两处 C 格同；它们不承重（定理 4.4）。</li>
+<li>定理 3.1、3.2 对一切 <span class="math inline">\(n\ge4\)</span> 成立，故表 4.1 的五列覆盖全部维数。</li>
+</ol>
+<p><strong>待做</strong>（两项，均不承重）：</p>
+<ul>
+<li>C1 的证明（<span class="math inline">\(n\ge4\)</span> 的结平凡性；<span class="math inline">\(n=2\)</span> 的 Jordan 曲线定理）。</li>
+<li><span class="math inline">\(n=2\)</span> 的 <span class="math inline">\(R_3\)</span> 格（现标 C）：二维库仑问题的离散谱。</li>
+</ul>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb172,
+  title  = {维数判据表：五条判据的交集、冗余与三维的唯一性},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb172},
+  url    = {https://sdoygb.github.io/Zero/Zb172/}
+}</pre></div><div class="nav"><a href="../Zb171/">← Zb171</a><a href="../Zb173/">Zb173 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

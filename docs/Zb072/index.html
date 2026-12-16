@@ -13,7 +13,7 @@
 <body>
 <header class="site"><a href="../index.html">Zero</a>
 <nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
-<main><h1>Zb072 · 规范场的动力学与耗散：横向模式数、逐点守恒与电阻为零的判据</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb004（边空间分解）、Zb005（格点色散）、Zb006（舞台谱）、Zb025（Kraus／GKSL）、Zb029（边相位与和乐）、Zb037（能隙）、Zb038（两个常数的分工）、Zb063（BCS 基态与准粒子谱）</td></tr><tr><th>关联脚本</th><td><details><summary>11 项</summary><div>`_staging/规范场动力学核验.py`、`_staging/耗散结构选择_电流弛豫核验.py`、`_staging/能隙保护电流_核验.py`、`_staging/ρ绝对值_不用第二个锚.py`、`_staging/Tc_晶格态密度.py`、`_staging/材料库_Tc对表.py`、`_staging/材料库_α2F自洽核验.py`、`_staging/μstar_库仑赝势.py`、`_staging/Tc_端到端.py`、`_staging/实验Tc_匹配.py`、`_staging/实验Tc_对表.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>11 项</summary><div>`_staging/规范场动力学核验.json`、`_staging/耗散结构选择_电流弛豫核验.json`、`_staging/能隙保护电流_核验.json`、`_staging/ρ绝对值_不用第二个锚.json`、`_staging/Tc_晶格态密度.json`、`_staging/材料库_Tc对表.json`、`_staging/材料库_α2F自洽核验.json`、`_staging/μstar_库仑赝势.json`、`_staging/Tc_端到端.json`、`_staging/实验Tc_匹配.json`、`_staging/实验Tc_对表.json`</div></details></td></tr><tr><th>可复跑包</th><td><details><summary>1 项</summary><div>`verify/`（https://github.com/sdoygb/zero-verify）</div></details></td></tr><tr><th>登记日期</th><td>2026-11-02</td></tr></table></div><h2 id="摘要">摘要</h2>
+<main><h1>Zb072 · 规范场的动力学与耗散：横向模式数、逐点守恒与电阻为零的判据</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb004（边空间分解）、Zb005（格点色散）、Zb006（舞台谱）、Zb025（Kraus／GKSL）、Zb029（边相位与和乐）、Zb037（能隙）、Zb038（两个常数的分工）、Zb063（BCS 基态与准粒子谱）</td></tr><tr><th>关联脚本</th><td><details><summary>13 项</summary><div>`_staging/规范场动力学核验.py`、`_staging/耗散结构选择_电流弛豫核验.py`、`_staging/能隙保护电流_核验.py`、`_staging/ρ绝对值_不用第二个锚.py`、`_staging/Tc_晶格态密度.py`、`_staging/材料库_Tc对表.py`、`_staging/材料库_α2F自洽核验.py`、`_staging/μstar_库仑赝势.py`、`_staging/Tc_端到端.py`、`_staging/实验Tc_匹配.py`、`_staging/实验Tc_对表.py`、`ZeroGPU/src/zb072_mu_fermi_average.py`、`ZeroGPU/src/zb072_tc_chain_fix.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>13 项</summary><div>`_staging/规范场动力学核验.json`、`_staging/耗散结构选择_电流弛豫核验.json`、`_staging/能隙保护电流_核验.json`、`_staging/ρ绝对值_不用第二个锚.json`、`_staging/Tc_晶格态密度.json`、`_staging/材料库_Tc对表.json`、`_staging/材料库_α2F自洽核验.json`、`_staging/μstar_库仑赝势.json`、`_staging/Tc_端到端.json`、`_staging/实验Tc_匹配.json`、`_staging/实验Tc_对表.json`、`ZeroGPU/results/zb072_mu_fermi_average.json`、`ZeroGPU/results/zb072_tc_chain_fix.json`</div></details></td></tr><tr><th>可复跑包</th><td><details><summary>1 项</summary><div>`verify/`（https://github.com/sdoygb/zero-verify）</div></details></td></tr><tr><th>登记日期</th><td>2026-11-02</td></tr></table></div><h2 id="摘要">摘要</h2>
 <p>Zb029 把规范场写成边相位 <span class="math inline">\(\theta_e\)</span> 与面通量 <span class="math inline">\(\Phi_f\)</span>，那是<strong>联络</strong>的一层。本篇先给它一个动能项（§1–§6，保守部分），再给它一个耗散通道（§7–§10），把”规范场怎么动、电流什么时候会被耗散掉”写成一条可验的链：</p>
 <p><span class="math display">\[
 \boxed{\;\begin{aligned}
@@ -42,12 +42,12 @@
 <li><strong><span class="math inline">\(\rho\)</span> 的绝对值不需要第二个锚（命题 10.1–10.4）</strong>：<span class="math inline">\(\tau=1/\Gamma\)</span> 与 Drude 对接；<span class="math inline">\(e=\sqrt{4\pi\alpha}\)</span> 是纯数（<span class="math inline">\(\alpha\)</span> 由 Zb036 定），<span class="math inline">\(\rho\,v\)</span> 是纯数。</li>
 <li><strong>临界温度（定义 11.1、命题 11.2–11.4、11.3′）</strong>：<span class="math inline">\(T_c=\omega_D\,F(\lambda,\text{填充})\)</span>，<span class="math inline">\(F\)</span> 由 Zb005 的同一个谱定；弱耦合复现 BCS（比值 <span class="math inline">\(1.0003\)</span>，前因子 <span class="math inline">\(2e^\gamma/\pi\)</span> 由积分常数给出）；<span class="math inline">\(T_c\)</span> 就是 §9 门槛关闭的温度。</li>
 <li><strong>与材料库的对表（命题 11.5–11.7）</strong>：1058 条公开材料的 <span class="math inline">\(T_c\)</span> 是 Allen–Dynes 计算值（<span class="math inline">\(\mu^{*}=0.085\)</span> 逐条精确复现，偏差 <span class="math inline">\(0.0\)</span>）；§11 的 <span class="math inline">\(\mu^{*}\to0\)</span> 形式与其中位比 <span class="math inline">\(7.94\)</span>。</li>
-<li><strong><span class="math inline">\(\mu^{*}\)</span> 不是第四个独立数（命题 11.8–11.10）</strong>：<span class="math inline">\(N(0)V_C(q\to0)=1\)</span> 恒成立；<span class="math inline">\(\mu\)</span> 只依赖 <span class="math inline">\(\hat e^2=e^2/(at)\)</span>；标准金属参数给 <span class="math inline">\(\mu^{*}=0.135\)</span>（与常用值 <span class="math inline">\(0.1\)</span>–<span class="math inline">\(0.13\)</span> 相符）。</li>
-<li><strong>最后两个材料量（命题 11.11–11.13）</strong>：<span class="math inline">\(\varepsilon_F/\omega_D=(ak_F)\sqrt{M/2m_e}=93.7\)</span>（<span class="math inline">\(\ln=4.54\)</span>，由 Zb065 的 <span class="math inline">\(m_p/m_e\)</span> 给）；<span class="math inline">\(\hat e^2=2(a/a_B)/(ak_F)^2\)</span>；<span class="math inline">\(a=3\)</span> Å 时 <span class="math inline">\(\mu^{*}=0.112\)</span>，中等金属给 <span class="math inline">\(0.087\)</span>–<span class="math inline">\(0.092\)</span>（与库值 <span class="math inline">\(0.085\)</span> 同量级）。</li>
-<li><strong>端到端（命题 11.14）</strong>：对 845 条材料逐条算，导出的 <span class="math inline">\(\mu^{*}\)</span> 中位 <span class="math inline">\(0.0997\)</span>、区间 <span class="math inline">\([0.0850,0.1188]\)</span>；<span class="math inline">\(T_c\)</span> 与库值的中位比 <span class="math inline">\(\mathbf{0.884}\)</span>（<span class="math inline">\([0.5,2]\)</span> 内 <span class="math inline">\(92.0\%\)</span>）——§11.6 的 <span class="math inline">\(7.94\)</span> 倍收敛到 <span class="math inline">\(1.13\)</span> 倍。</li>
-<li><strong>材料只需四个数（§11.10）</strong>：<span class="math inline">\(T_c=T_c(\lambda,\omega_{\log},a,M)\)</span>；其余经命题 11.9–11.13 导出；<span class="math inline">\(\lambda\)</span> 与 <span class="math inline">\(\omega_{\log}\)</span> 是同一个 <span class="math inline">\(\alpha^2F\)</span> 的两个矩。</li>
-<li><strong>与实测对表（命题 11.15）</strong>：74 条匹配，本篇中位比 <span class="math inline">\(\mathbf{0.992}\)</span>（库自带 <span class="math inline">\(1.135\)</span>），去离群后 <span class="math inline">\(\ln\)</span> 相关 <span class="math inline">\(0.687\)</span>。</li>
-<li><strong>规模与精度（命题 11.16）</strong>：对计算值 <span class="math inline">\(92.0\%\)</span> 在 <span class="math inline">\([0.5,2]\)</span> 内；对实测中位比 <span class="math inline">\(0.992\)</span>；吞吐 <span class="math inline">\(3.4\times10^3\)</span> 条/秒；瓶颈是 <span class="math inline">\(\alpha^2F\)</span> 的覆盖。</li>
+<li><strong><span class="math inline">\(\mu^{*}\)</span> 不是第四个独立数（命题 11.8–11.10）</strong>：<span class="math inline">\(N(0)V_C(q\to0)=1\)</span> 是定义恒等式；在三维简立方半满舞台上 <span class="math inline">\(N(0)=2c_N=0.2854\)</span>，<span class="math inline">\(\mu\)</span> 是费米面平均 <span class="math inline">\(\mu(\hat e^2)\)</span>（<span class="math inline">\(\hat e^2=e^2/(at)\)</span>）；标准金属参数给 <span class="math inline">\(\mu^{*}=0.128\)</span>（与常用值 <span class="math inline">\(0.1\)</span>–<span class="math inline">\(0.13\)</span> 相符）。</li>
+<li><strong>最后两个材料量（命题 11.11–11.13）</strong>：<span class="math inline">\(\varepsilon_F/\omega_D=(ak_F)\sqrt{M/2m_e}=93.7\)</span>（<span class="math inline">\(\ln=4.54\)</span>，由 Zb065 的 <span class="math inline">\(m_p/m_e\)</span> 给）；<span class="math inline">\(\hat e^2=2(a/a_B)/(ak_F)^2\)</span>；<span class="math inline">\(a=3\)</span> Å 时 <span class="math inline">\(\mu^{*}=0.119\)</span>，中等金属给 <span class="math inline">\(0.093\)</span>–<span class="math inline">\(0.099\)</span>（与库值 <span class="math inline">\(0.085\)</span> 同量级）。</li>
+<li><strong>端到端（命题 11.14）</strong>：对 845 条材料逐条算，导出的 <span class="math inline">\(\mu^{*}\)</span> 中位 <span class="math inline">\(0.1027\)</span>、区间 <span class="math inline">\([0.0899,0.1198]\)</span>；<span class="math inline">\(T_c\)</span> 与库值的中位比 <span class="math inline">\(\mathbf{0.850}\)</span>（<span class="math inline">\([0.5,2]\)</span> 内 <span class="math inline">\(86.9\%\)</span>）——§11.6 的 <span class="math inline">\(7.94\)</span> 倍收敛到 <span class="math inline">\(1.18\)</span> 倍。</li>
+<li><strong>材料只需四个数（§11.10）</strong>：<span class="math inline">\(T_c=T_c(\lambda,\omega_{\log},a,M)\)</span>；其余经命题 11.9–11.13 导出（半满舞台、<span class="math inline">\(K=\varepsilon_F/a^2\)</span> 与裸带 <span class="math inline">\(t=\varepsilon_F\)</span> 是具名条件）；<span class="math inline">\(\lambda\)</span> 与 <span class="math inline">\(\omega_{\log}\)</span> 是同一个 <span class="math inline">\(\alpha^2F\)</span> 的两个矩。</li>
+<li><strong>与实测对表（命题 11.15）</strong>：74 条匹配，本篇中位比 <span class="math inline">\(\mathbf{0.949}\)</span>（库自带 <span class="math inline">\(1.135\)</span>），去离群后 <span class="math inline">\(\ln\)</span> 相关 <span class="math inline">\(0.689\)</span>。</li>
+<li><strong>规模与精度（命题 11.16）</strong>：对计算值 <span class="math inline">\(86.9\%\)</span> 在 <span class="math inline">\([0.5,2]\)</span> 内；对实测中位比 <span class="math inline">\(0.949\)</span>；吞吐 <span class="math inline">\(3.4\times10^3\)</span> 条/秒；瓶颈是 <span class="math inline">\(\alpha^2F\)</span> 的覆盖。</li>
 </ol>
 <p><strong>六处记账</strong>：给边相位加动能是<strong>结构选择（I1）</strong>；物质耦合取余弦型是<strong>结构选择（I2）</strong>；取 GKSL 是<strong>结构选择（I3）</strong>（Zb025 已登记）；<span class="math inline">\(\beta\)</span>、<span class="math inline">\(c_{\rm em}=c\)</span> 是<strong>具名条件（C）</strong>；跳跃集 <span class="math inline">\(\{A_k\}\)</span>、<span class="math inline">\(\gamma_k\)</span>、浴谱是<strong>输入</strong>；<span class="math inline">\(\Delta\)</span> 由 Zb037 定理 2.2 给（其前提”吸引”是 C）。</p>
 <hr />
@@ -587,11 +587,11 @@ e=2c_W\sin\theta_W,
 <p>其中 <span class="math inline">\(N(\varepsilon)\)</span> 是单自旋态密度（归一到 <span class="math inline">\(1\)</span>），<span class="math inline">\(V\)</span> 是配对强度。</p>
 <h3 id="态密度由本库的谱定">11.2 态密度由本库的谱定</h3>
 <blockquote>
-<p id="prop-11-2"><strong>命题 11.2（同一个谱的第三次使用）.</strong> 取 <span class="math inline">\(\varepsilon_k=t\lambda_k-2dt\)</span>，<span class="math inline">\(\lambda_k=4\sum_i\sin^2(k_i/2)\)</span>（Zb005 定理 1.2）。则 <span class="math inline">\(N(\varepsilon)\)</span> 是<strong>同一个谱</strong>的密度，三维立方格在 <span class="math inline">\(\varepsilon=0\)</span> 处有 van Hove 对数奇点。</p>
+<p id="prop-11-2"><strong>命题 11.2（同一个谱的第三次使用）.</strong> 取 <span class="math inline">\(\varepsilon_k=t\lambda_k-2dt\)</span>，<span class="math inline">\(\lambda_k=4\sum_i\sin^2(k_i/2)\)</span>（Zb005 定理 1.2）。则 <span class="math inline">\(N(\varepsilon)\)</span> 是<strong>同一个谱</strong>的密度；三维立方格在 <span class="math inline">\(\varepsilon=\pm 2t\)</span> 有 van Hove 鞍点（态密度有限跃变），带心 <span class="math inline">\(\varepsilon=0\)</span> 是正则点（<span class="math inline">\(N\)</span> 有限光滑，无对数奇点）。半满时单自旋 <span class="math inline">\(c_N=0.1427\)</span>、双自旋 <span class="math inline">\(2c_N=0.2854\)</span>。</p>
 </blockquote>
-<p><em>证明.</em> <span class="math inline">\(\varepsilon_k\)</span> 是 <span class="math inline">\(\lambda_k\)</span> 的线性像（平移 <span class="math inline">\(-2dt\)</span>、乘 <span class="math inline">\(t\)</span>），故态密度只差一个缩放：<span class="math inline">\(N(\varepsilon)=\frac1t\rho_\lambda\bigl(\frac{\varepsilon+2dt}{t}\bigr)\)</span>，其中 <span class="math inline">\(\rho_\lambda\)</span> 是 Zb005 的谱密度。三维立方格的谱密度是三个一维谱密度的卷积，<span class="math inline">\(\varepsilon=0\)</span> 对应 <span class="math inline">\(\lambda=2d\)</span>（能带中心），该处一维谱的端点奇点给出对数发散。<span class="math inline">\(\blacksquare\)</span></p>
-<p><strong>核验.</strong> <span class="math inline">\(k\)</span> 网格 <span class="math inline">\(100^3\)</span>、高斯平滑：<span class="math inline">\(N(0)=0.164055\)</span>，带边 <span class="math inline">\(N(-5.996)=0.002243\)</span>，比值 <span class="math inline">\(73\)</span>。</p>
-<p><strong>边界（<span class="math inline">\(N(0)\)</span> 依赖正则化）.</strong> 带中心 <span class="math inline">\(\varepsilon=0\)</span> 是 van Hove 对数奇点，故 <span class="math inline">\(N(0)\)</span> 的有限值是平滑产物：同一个 <span class="math inline">\(100^3\)</span> 网格，bin 宽 <span class="math inline">\(0.01\)</span> 的直方图给 <span class="math inline">\(\rho(6)=0.238\)</span>，高斯平滑给 <span class="math inline">\(0.164\)</span>——相差 <span class="math inline">\(45\%\)</span>。所以 <span class="math inline">\(0.164055\)</span> 只在一组约定（<span class="math inline">\(100^3\)</span>＋高斯）下可比，跨分辨率引用无效；凡是把 <span class="math inline">\(N(0)\)</span> 当唯一数值的下游计算，都要带上它的正则化约定。</p>
+<p><em>证明.</em> <span class="math inline">\(\varepsilon_k\)</span> 是 <span class="math inline">\(\lambda_k\)</span> 的线性像（平移 <span class="math inline">\(-2dt\)</span>、乘 <span class="math inline">\(t\)</span>），故态密度只差一个缩放：<span class="math inline">\(N(\varepsilon)=\frac1t\rho_\lambda\bigl(\frac{\varepsilon+2dt}{t}\bigr)\)</span>，其中 <span class="math inline">\(\rho_\lambda\)</span> 是 Zb005 的谱密度。三维立方格的谱密度是三个一维谱密度的卷积；<span class="math inline">\(\nabla_k\varepsilon_k=0\)</span> 只出现在 <span class="math inline">\(k_i\in\{0,\pi\}\)</span>，临界能量为 <span class="math inline">\(\pm6t\)</span>（带边）与 <span class="math inline">\(\pm2t\)</span>（鞍点）。<span class="math inline">\(\varepsilon=0\)</span> 不是临界值，故 <span class="math inline">\(N\)</span> 在带心光滑。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验.</strong> 三维简立方半满的态密度：<span class="math inline">\(c_N=0.1427\)</span>（单自旋，Monte Carlo 与网格两法一致；脚本 <code>ZeroGPU/src/zb072_mu_fermi_average.py</code>），<span class="math inline">\(2c_N=0.2854\)</span>；在 <span class="math inline">\(\varepsilon=\pm 2t\)</span> 处出现有限跃变，带边为平方根起点。</p>
+<p><strong>边界（自旋口径）.</strong> 配对公式里用单自旋 <span class="math inline">\(c_N\)</span>，屏蔽波数 <span class="math inline">\(\kappa^2=4\pi e^2N(0)\)</span> 与 <span class="math inline">\(\mu\)</span> 用双自旋 <span class="math inline">\(2c_N\)</span> 的同一 <span class="math inline">\(N(0)\)</span>；两者不可混用（差 2 倍）。半满（每格一电子）是舞台选择（I）。</p>
 <p><strong>读法.</strong> 同一个 <span class="math inline">\(\lambda_k\)</span> 已三处出现：规范场的色散（§2）、费米子的能带（此处）、以及配对窗口的底。<strong>材料不必另给一个谱。</strong></p>
 <h3 id="形状">11.3 形状</h3>
 <blockquote>
@@ -722,7 +722,7 @@ T_c=\omega_D\,F\bigl(\lambda,\ \text{填充}\bigr),
 </table>
 <p><strong>三处读数.</strong></p>
 <ol type="1">
-<li><strong>峰在半满</strong>（<span class="math inline">\(\varepsilon_F=0\)</span>，能带中心）：van Hove 奇点抬高 <span class="math inline">\(N(\varepsilon_F)\)</span>，从而抬高 <span class="math inline">\(\lambda\)</span>。</li>
+<li><strong>峰在半满</strong>（<span class="math inline">\(\varepsilon_F=0\)</span>，能带中心）：半满落在带心 DOS 平台（<span class="math inline">\(N(0)=0.1427\)</span>／自旋），抬高 <span class="math inline">\(\lambda\)</span>。</li>
 <li><strong>两端趋零</strong>：填充 <span class="math inline">\(\to0\)</span> 或 <span class="math inline">\(\to2\)</span> 时 <span class="math inline">\(N(\varepsilon_F)\to0\)</span>，<span class="math inline">\(T_c\)</span> 指数压低。</li>
 <li><strong>强耦合时变平</strong>：<span class="math inline">\(V=1.0\)</span> 的曲线在半满两侧有一个宽平台——<span class="math inline">\(T_c\)</span> 对填充不敏感。这与”强耦合下 <span class="math inline">\(T_c\)</span> 饱和”是同一件事。</li>
 </ol>
@@ -817,15 +817,17 @@ N(0)\,V_C(q\to0)=N(0)\cdot\frac{4\pi e^2}{\kappa^2}=1
 <p><em>证明.</em> 把 <span class="math inline">\(\kappa^2=4\pi e^2N(0)\)</span> 代入右端，<span class="math inline">\(e^2\)</span> 与 <span class="math inline">\(N(0)\)</span> 同时约去。<span class="math inline">\(\blacksquare\)</span></p>
 <p><strong>核验.</strong> 半满与 <span class="math inline">\(0.6\)</span>、<span class="math inline">\(1.4\)</span> 电子/格点三处，<span class="math inline">\(N(0)V_C(0)\)</span> 都等于 <span class="math inline">\(1.000000\)</span>。</p>
 <blockquote>
-<p id="prop-11-9"><strong>命题 11.9（<span class="math inline">\(\mu\)</span> 的费米面平均）.</strong> <span class="math inline">\(\mu=N(0)\langle V_C\rangle_{\rm FS}\)</span>，其中</p>
-</blockquote>
-<p><span class="math display">\[
-\langle V_C\rangle_{\rm FS}=4\pi e^2\Bigl\langle\frac1{q^2+\kappa^2}\Bigr\rangle,\qquad q=|k-k&#39;| .
+<p id="prop-11-9"><strong>命题 11.9（<span class="math inline">\(\mu\)</span> 的费米面平均）.</strong> 取三维简立方半满费米面（<span class="math inline">\(\varepsilon_F=0\)</span>）与 <span class="math inline">\(N(0)=2c_N=0.2854\)</span>（双自旋总态密度），令 <span class="math display">\[
+\mu=N(0)\langle V_C\rangle_{\rm FS},\qquad
+\langle V_C\rangle_{\rm FS}=4\pi e^2\Bigl\langle\frac1{q^2+\kappa^2}\Bigr\rangle_{\rm FS},\qquad q=|k-k&#39;|,\quad \kappa^2=4\pi e^2N(0).
 \tag{11.6}
-\]</span></p>
-<p>因 <span class="math inline">\(\langle q^2\rangle\gg\kappa^2\)</span>，费米面平均远小于 <span class="math inline">\(q\to0\)</span> 值；<span class="math inline">\(\mu\)</span> 只依赖一个无量纲组合 <span class="math inline">\(\hat e^2\equiv e^2/(at)\)</span>。</p>
-<p><em>证明.</em> <span class="math inline">\(V_C\)</span> 只在 <span class="math inline">\(q^2/\kappa^2\)</span> 处依赖参数，而 <span class="math inline">\(\kappa^2=4\pi e^2N(0)\)</span>；把 <span class="math inline">\(e^2\)</span> 与 <span class="math inline">\(a,t\)</span> 无量纲化即得 <span class="math inline">\(\hat e^2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
-<p><strong>核验（三维立方格、半满、<span class="math inline">\(\langle q^2\rangle=18.97\)</span>）.</strong></p>
+\]</span> 平均遍历费米面上的 <span class="math inline">\(k,k&#39;\)</span>（BZ 坐标直接相减，不折回第一布里渊区）。无量纲化（<span class="math inline">\(q\to aq\)</span>、<span class="math inline">\(\hat e^2=e^2/(at)\)</span>）后 <span class="math display">\[
+\mu(\hat e^2)=2c_N\cdot4\pi\hat e^2\Bigl\langle\frac1{q^2+4\pi\hat e^2\cdot2c_N}\Bigr\rangle_{\rm FS}.
+\tag{11.6′}
+\]</span> 对固定的三维简立方半满舞台，<span class="math inline">\(\mu\)</span> 只依赖 <span class="math inline">\(\hat e^2\)</span>；<strong>它不等于</strong> <span class="math inline">\(1/(\langle q^2\rangle+\kappa^2)\)</span> 形式的闭式。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(V_C\)</span> 只通过 <span class="math inline">\(\hat e^2\)</span> 依赖参数：<span class="math inline">\(\kappa^2=4\pi e^2N(0)\)</span> 与分子同乘 <span class="math inline">\(e^2\)</span>，而无量纲化后只剩 <span class="math inline">\(e^2/(at)\)</span>；半满费米面由 Zb005 的谱固定，故 (11.6′) 是 <span class="math inline">\(\hat e^2\)</span> 的一元函数。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>核验（三维简立方、半满；<code>ZeroGPU/src/zb072_mu_fermi_average.py</code>）.</strong> 费米面平均直接数值求积（四组独立抽样；相对散布 <span class="math inline">\(&lt;0.5\%\)</span>；<span class="math inline">\(\langle q^2\rangle_{\rm FS}=18.86\)</span>）：</p>
 <table>
 <thead>
 <tr>
@@ -841,15 +843,16 @@ N(0)\,V_C(q\to0)=N(0)\cdot\frac{4\pi e^2}{\kappa^2}=1
 <tbody>
 <tr>
 <td style="text-align: left;"><span class="math inline">\(\mu\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.177\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.273\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.356\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.446\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.546\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.732\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.148\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.233\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.309\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.393\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.491\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.684\)</span></td>
 </tr>
 </tbody>
 </table>
+<p>（<span class="math inline">\(\hat e^2=1.185\)</span> 时 <span class="math inline">\(\mu=0.259\)</span>。）用 <span class="math inline">\(1/(\langle q^2\rangle+\kappa^2)\)</span> 代替 (11.6′) 会在低 <span class="math inline">\(\hat e^2\)</span> 端把 <span class="math inline">\(\mu\)</span> 低估三成左右，故链里用上表的数值平均；数据 <code>ZeroGPU/results/zb072_mu_fermi_average.json</code>。</p>
 <blockquote>
 <p id="prop-11-10"><strong>命题 11.10（<span class="math inline">\(\mu^{*}\)</span> 的反解）.</strong> 由 <span class="math inline">\(\mu^{*}=\mu/(1+\mu\ln(\varepsilon_F/\omega_D))\)</span> 与库值 <span class="math inline">\(\mu^{*}=0.085\)</span>：</p>
 </blockquote>
@@ -877,27 +880,27 @@ N(0)\,V_C(q\to0)=N(0)\cdot\frac{4\pi e^2}{\kappa^2}=1
 </tr>
 <tr>
 <td style="text-align: left;">所需 <span class="math inline">\(\hat e^2\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.242\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.351\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.485\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.318\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.458\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.631\)</span></td>
 </tr>
 <tr>
 <td style="text-align: left;">所需 <span class="math inline">\(a\!\cdot\!t\)</span>（<span class="math inline">\(\mathrm{eV}\!\cdot\!\text{Å}\)</span>）</td>
-<td style="text-align: center;"><span class="math inline">\(59.4\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(41.1\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(29.7\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(45.4\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(31.5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(22.8\)</span></td>
 </tr>
 </tbody>
 </table>
-<p><em>证明.</em> 把 <span class="math inline">\(\mu=\mu^{*}/(1-\mu^{*}\ln L)\)</span> 代入 <span class="math inline">\(L=\varepsilon_F/\omega_D\)</span> 的各取值，得所需的 <span class="math inline">\(\mu\)</span>；再由命题 11.9 的 <span class="math inline">\(\mu(\hat e^2)\)</span> 单调性反解 <span class="math inline">\(\hat e^2\)</span>，最后 <span class="math inline">\(at=e^2/\hat e^2\)</span>（<span class="math inline">\(e^2=4\pi\alpha\)</span> 换成 <span class="math inline">\(\mathrm{eV}\!\cdot\!\text{Å}\)</span> 为 <span class="math inline">\(14.4\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
-<p><strong>标准金属对照.</strong> <span class="math inline">\(a\approx3\,\text{Å}\)</span>、<span class="math inline">\(t\approx3\,\mathrm{eV}\)</span> 给 <span class="math inline">\(a t=9\,\mathrm{eV}\!\cdot\!\text{Å}\)</span>、<span class="math inline">\(\hat e^2=1.6\)</span>、<span class="math inline">\(\mu=0.356\)</span>；再取 <span class="math inline">\(\ln=4.6\)</span> 得</p>
+<p><em>证明.</em> 把 <span class="math inline">\(\mu=\mu^{*}/(1-\mu^{*}\ln L)\)</span> 代入 <span class="math inline">\(L=\varepsilon_F/\omega_D\)</span> 的各取值，得所需的 <span class="math inline">\(\mu\)</span>；再由命题 11.9 的单调性反解 <span class="math inline">\(\hat e^2\)</span>，最后 <span class="math inline">\(at=e^2/\hat e^2\)</span>（<span class="math inline">\(e^2=4\pi\alpha\)</span> 换成 <span class="math inline">\(\mathrm{eV}\!\cdot\!\text{Å}\)</span> 为 <span class="math inline">\(14.4\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>标准金属对照.</strong> <span class="math inline">\(a\approx3\,\text{Å}\)</span>、<span class="math inline">\(t\approx3\,\mathrm{eV}\)</span> 给 <span class="math inline">\(a t=9\,\mathrm{eV}\!\cdot\!\text{Å}\)</span>、<span class="math inline">\(\hat e^2=1.6\)</span>、<span class="math inline">\(\mu=0.309\)</span>；再取 <span class="math inline">\(\ln=4.6\)</span> 得</p>
 <p><span class="math display">\[
-\mu^{*}=\frac{0.356}{1+0.356\times4.6}=0.135 ,
+\mu^{*}=\frac{0.309}{1+0.309\times4.6}=0.128 ,
 \tag{11.7}
 \]</span></p>
-<p>与常用值 <span class="math inline">\(0.1\)</span>–<span class="math inline">\(0.13\)</span> 相符，与库值的比是 <span class="math inline">\(1.6\)</span>。</p>
+<p>与常用值 <span class="math inline">\(0.1\)</span>–<span class="math inline">\(0.13\)</span> 相符，与库值的比是 <span class="math inline">\(1.5\)</span>。</p>
 <p><strong>读法.</strong> 三个”材料参数”里，<span class="math inline">\(\mu^{*}\)</span> 不是独立的第四个：它由 <span class="math inline">\(a\!\cdot\!t\)</span>（格距乘带宽，一个<strong>几何</strong>量）与 <span class="math inline">\(\varepsilon_F/\omega_D\)</span>（填充与声子截断之比）复合而成。故材料 <span class="math inline">\(T_c\)</span> 的实际输入是 <span class="math inline">\((\lambda,\ \omega_{\log},\ a t,\ \varepsilon_F/\omega_D)\)</span>。</p>
-<p><strong>边界.</strong> <span class="math inline">\(a t\)</span> 与 <span class="math inline">\(\varepsilon_F/\omega_D\)</span> 仍是材料量；本节没有把它们从 Zero 导出。</p>
+<p><strong>边界.</strong> <span class="math inline">\(a t\)</span> 与 <span class="math inline">\(\varepsilon_F/\omega_D\)</span> 仍是材料量；本节没有把它们从 Zero 导出。<span class="math inline">\(\mu\)</span> 的数值表依赖三件具名条件：三维简立方舞台（I）、半满（I）与 <span class="math inline">\(q=k-k&#39;\)</span> 不折叠的平均约定（C）。</p>
 <hr />
 <h3 id="最后两个材料量电声尺度分离">11.8 最后两个材料量：电声尺度分离</h3>
 <p>§11.7 把 <span class="math inline">\(\mu^{*}\)</span> 化成了 <span class="math inline">\((at,\ \varepsilon_F/\omega_D)\)</span>。本节说明这两个量各自有出处：一个是<strong>质量比</strong>，一个是<strong>同样的格距与 <span class="math inline">\(\alpha\)</span></strong>。</p>
@@ -925,7 +928,7 @@ N(0)\,V_C(q\to0)=N(0)\cdot\frac{4\pi e^2}{\kappa^2}=1
 <p><em>证明.</em> <span class="math inline">\(e^2/(a t)=e^2/(a\cdot\hbar^2k_F^2/2m_e)=2m_ee^2a/(\hbar^2(a k_F)^2)=2(a/a_B)/(a k_F)^2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
 <p><strong>核验.</strong> <span class="math inline">\(a=3\,\text{Å}\)</span>：<span class="math inline">\(a/a_B=5.67\)</span>、<span class="math inline">\(\hat e^2=1.185\)</span>，代入 §11.7 的表得 <span class="math inline">\(\mu=0.226\)</span>。</p>
 <blockquote>
-<p id="prop-11-13"><strong>命题 11.13（<span class="math inline">\(\mu^{*}\)</span> 的闭式）.</strong> 合并 (11.8)、(11.10) 与 <span class="math inline">\(\mu^{*}=\mu/(1+\mu\ln(\varepsilon_F/\omega_D))\)</span>：</p>
+<p id="prop-11-13"><strong>命题 11.13（<span class="math inline">\(\mu^{*}\)</span> 的合成）.</strong> 合并 (11.8)、(11.10) 与 <span class="math inline">\(\mu^{*}=\mu/(1+\mu\ln(\varepsilon_F/\omega_D))\)</span>：</p>
 </blockquote>
 <table>
 <colgroup>
@@ -960,18 +963,18 @@ N(0)\,V_C(q\to0)=N(0)\cdot\frac{4\pi e^2}{\kappa^2}=1
 </tr>
 <tr>
 <td style="text-align: left;"><span class="math inline">\(\mu^{*}\)</span>（<span class="math inline">\(a=3\,\text{Å}\)</span>）</td>
-<td style="text-align: center;"><span class="math inline">\(0.112\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.119\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.105\)</span></td>
 <td style="text-align: center;"><span class="math inline">\(0.099\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.094\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.097\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.093\)</span></td>
 <td style="text-align: center;"><span class="math inline">\(0.092\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.089\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.087\)</span></td>
 </tr>
 </tbody>
 </table>
 <p><em>证明.</em> 把 (11.8) 的 <span class="math inline">\(\ln(\varepsilon_F/\omega_D)\)</span> 与 (11.10) 的 <span class="math inline">\(\hat e^2\)</span> 代入 <span class="math inline">\(\mu^{*}=\mu/(1+\mu\ln)\)</span>，其中 <span class="math inline">\(\mu=\mu(\hat e^2)\)</span> 由命题 11.9 给。<span class="math inline">\(M\)</span> 只出现在 <span class="math inline">\(\ln\)</span> 里（<span class="math inline">\(\tfrac12\ln(M/2m_e)\)</span>），故 <span class="math inline">\(M\)</span> 增大时 <span class="math inline">\(\mu^{*}\)</span> 单调下降。<span class="math inline">\(\blacksquare\)</span></p>
-<p><strong>核验（<span class="math inline">\(a\)</span> 依赖）.</strong> 固定 <span class="math inline">\(M=m_p\)</span>，<span class="math inline">\(a=2/2.5/3/3.5/4\,\text{Å}\)</span> 给 <span class="math inline">\(\mu^{*}=0.094/0.104/0.112/0.118/0.123\)</span>。</p>
-<p><strong>读法.</strong> 两条路都落在常用区间 <span class="math inline">\(0.1\)</span>–<span class="math inline">\(0.13\)</span>： - 轻离子（<span class="math inline">\(M\sim m_p\)</span>）给 <span class="math inline">\(\mu^{*}\approx0.11\)</span>； - 中等金属（<span class="math inline">\(M\sim50\)</span>–<span class="math inline">\(100\,m_p\)</span>）给 <span class="math inline">\(0.087\)</span>–<span class="math inline">\(0.092\)</span>，<strong>与库值的 <span class="math inline">\(0.085\)</span> 同量级</strong>（比值 <span class="math inline">\(1.02\)</span>–<span class="math inline">\(1.08\)</span>）。</p>
+<p><strong>核验（<span class="math inline">\(a\)</span> 依赖）.</strong> 固定 <span class="math inline">\(M=m_p\)</span>，<span class="math inline">\(a=2/2.5/3/3.5/4\,\text{Å}\)</span> 给 <span class="math inline">\(\mu^{*}=0.105/0.113/0.119/0.124/0.128\)</span>。</p>
+<p><strong>读法.</strong> 两条路都落在常用区间 <span class="math inline">\(0.1\)</span>–<span class="math inline">\(0.13\)</span>： - 轻离子（<span class="math inline">\(M\sim m_p\)</span>）给 <span class="math inline">\(\mu^{*}\approx0.12\)</span>； - 中等金属（<span class="math inline">\(M\sim50\)</span>–<span class="math inline">\(100\,m_p\)</span>）给 <span class="math inline">\(0.093\)</span>–<span class="math inline">\(0.097\)</span>，<strong>与库值的 <span class="math inline">\(0.085\)</span> 同量级</strong>（比值 <span class="math inline">\(1.1\)</span>）。</p>
 <p><strong>记账（材料 Tc 的输入清单）.</strong></p>
 <table>
 <thead>
@@ -1020,15 +1023,15 @@ N(0)\,V_C(q\to0)=N(0)\cdot\frac{4\pi e^2}{\kappa^2}=1
 <tr>
 <td style="text-align: left;"><span class="math inline">\(\mu\)</span>、<span class="math inline">\(\mu^{*}\)</span></td>
 <td style="text-align: left;">命题 11.9–11.13</td>
-<td style="text-align: left;"><strong>导出</strong></td>
+<td style="text-align: left;"><strong>导出（在具名条件 I/C 下）</strong></td>
 </tr>
 </tbody>
 </table>
-<p><strong>边界.</strong> 命题 11.11 用 <span class="math inline">\(K=\varepsilon_F/a^2\)</span> 与”裸带 <span class="math inline">\(t=\varepsilon_F\)</span>“两处近似；真实金属的 <span class="math inline">\(t\)</span> 与 <span class="math inline">\(\varepsilon_F\)</span> 差一个因子，故 <span class="math inline">\(\hat e^2\)</span> 与 <span class="math inline">\(\mu^{*}\)</span> 有 <span class="math inline">\(O(1)\)</span> 的模型误差（表中 <span class="math inline">\(a\)</span> 从 <span class="math inline">\(2\)</span> 到 <span class="math inline">\(4\,\text{Å}\)</span> 的变化量即此量级）。</p>
+<p><strong>边界.</strong> 命题 11.11 用 <span class="math inline">\(K=\varepsilon_F/a^2\)</span> 与”裸带 <span class="math inline">\(t=\varepsilon_F\)</span>“两处具名条件；全链固定三维简立方舞台、半满（<span class="math inline">\(ak_F=(3\pi^2)^{1/3}\)</span>）与 <span class="math inline">\(N(0)=2c_N\)</span> 的双自旋口径。真实金属的 <span class="math inline">\(t\)</span> 与 <span class="math inline">\(\varepsilon_F\)</span> 差一个因子、填充也不必是半满，故 <span class="math inline">\(\hat e^2\)</span> 与 <span class="math inline">\(\mu^{*}\)</span> 有 <span class="math inline">\(O(1)\)</span> 的模型误差（表中 <span class="math inline">\(a\)</span> 从 <span class="math inline">\(2\)</span> 到 <span class="math inline">\(4\,\text{Å}\)</span> 的变化量即此量级）。</p>
 <hr />
 <h3 id="端到端用导出的-mu-逐条算-t_c">11.9 端到端：用导出的 <span class="math inline">\(\mu^{*}\)</span> 逐条算 <span class="math inline">\(T_c\)</span></h3>
 <p>§11.6 把库的 <span class="math inline">\((\lambda,\omega_{\log})\)</span> 代入 <span class="math inline">\(\mu^{*}\to0\)</span> 的形式，中位比是 <span class="math inline">\(7.94\)</span>。现在把 §11.8 导出的 <span class="math inline">\(\mu^{*}\)</span> 接上，再算一次。</p>
-<p><strong>做法.</strong> 对 <span class="math inline">\(845\)</span> 条有效材料，从库的 <code>atoms.abc</code> 取 <span class="math inline">\(a\)</span>（Å）、从 <code>atoms.elements</code> 取 <span class="math inline">\(M\)</span>（以 <span class="math inline">\(m_e\)</span> 计），按命题 11.11–11.13 算 <span class="math inline">\(\mu^{*}\)</span>，代回 (11.4)：</p>
+<p><strong>做法.</strong> 对 <span class="math inline">\(845\)</span> 条有效材料，从库的 <code>atoms.abc</code> 取 <span class="math inline">\(a\)</span>（Å）、从 <code>atoms.elements</code> 取 <span class="math inline">\(M\)</span>（以 <span class="math inline">\(m_e\)</span> 计），按命题 11.11–11.13 算 <span class="math inline">\(\mu^{*}\)</span>（<span class="math inline">\(\mu\)</span> 用命题 11.9 的费米面平均表），代回 (11.4)：</p>
 <p><span class="math display">\[
 T_c=\frac{\omega_{\log}}{1.2}\exp\Bigl[-\frac{1.04(1+\lambda)}{\lambda-\mu^{*}(1+0.62\lambda)}\Bigr].
 \tag{11.11}
@@ -1054,19 +1057,19 @@ T_c=\frac{\omega_{\log}}{1.2}\exp\Bigl[-\frac{1.04(1+\lambda)}{\lambda-\mu^{*}(1
 <tbody>
 <tr>
 <td style="text-align: left;"><span class="math inline">\(\mu^{*}\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.0997\)</span></td>
-<td style="text-align: center;"><span class="math inline">\([0.0974,\,0.1022]\)</span></td>
-<td style="text-align: center;"><span class="math inline">\([0.0850,\,0.1188]\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.1027\)</span></td>
+<td style="text-align: center;"><span class="math inline">\([0.1007,\,0.1049]\)</span></td>
+<td style="text-align: center;"><span class="math inline">\([0.0899,\,0.1198]\)</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><span class="math inline">\(T_c^{\rm mine}/T_c^{\rm db}\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\mathbf{0.884}\)</span></td>
-<td style="text-align: center;"><span class="math inline">\([0.712,\,0.958]\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\mathbf{0.850}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\([0.658,\,0.947]\)</span></td>
 <td style="text-align: center;">—</td>
 </tr>
 </tbody>
 </table>
-<p>落在 <span class="math inline">\([0.5,2]\)</span> 内的比例 <span class="math inline">\(0.920\)</span>，落在 <span class="math inline">\([0.8,1.25]\)</span> 内的比例 <span class="math inline">\(0.618\)</span>。</p>
+<p>落在 <span class="math inline">\([0.5,2]\)</span> 内的比例 <span class="math inline">\(0.869\)</span>，落在 <span class="math inline">\([0.8,1.25]\)</span> 内的比例 <span class="math inline">\(0.573\)</span>。</p>
 <p><em>证明.</em> 逐条代入即得；<span class="math inline">\(\mu^{*}\)</span> 的界由 <span class="math inline">\(a\in[2.44,7.15]\,\text{Å}\)</span> 与 <span class="math inline">\(M/m_e\in[9\times10^3,3.8\times10^5]\)</span> 经命题 11.13 给出。<span class="math inline">\(\blacksquare\)</span></p>
 <p><strong>按 <span class="math inline">\(\lambda\)</span> 分带（中位比）.</strong></p>
 <table>
@@ -1102,20 +1105,20 @@ T_c=\frac{\omega_{\log}}{1.2}\exp\Bigl[-\frac{1.04(1+\lambda)}{\lambda-\mu^{*}(1
 </tr>
 <tr>
 <td style="text-align: left;">中位比</td>
-<td style="text-align: center;"><span class="math inline">\(0.574\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.810\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.910\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.950\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.969\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.984\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.497\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.773\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.894\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.938\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.962\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.980\)</span></td>
 </tr>
 </tbody>
 </table>
 <p><strong>读法.</strong></p>
 <ol type="1">
-<li><strong>中位比 <span class="math inline">\(7.94\to0.884\)</span></strong>：补上 <span class="math inline">\(\mu^{*}\)</span> 之后，与库值的中位偏差是 <span class="math inline">\(1/0.884=1.13\)</span> 倍。</li>
+<li><strong>中位比 <span class="math inline">\(7.94\to0.850\)</span></strong>：补上 <span class="math inline">\(\mu^{*}\)</span> 之后，与库值的中位偏差是 <span class="math inline">\(1/0.850=1.18\)</span> 倍。</li>
 <li><strong>偏差随 <span class="math inline">\(\lambda\)</span> 收窄</strong>：弱耦合端最敏感（(11.11) 的分母 <span class="math inline">\(\lambda-\mu^{*}(1+0.62\lambda)\)</span> 在 <span class="math inline">\(\lambda\)</span> 小时逼近零），§11.6 的残余系统性全部集中在这里。</li>
-<li><strong>导出的 <span class="math inline">\(\mu^{*}\)</span> 区间 <span class="math inline">\([0.085,0.119]\)</span> 把库用的 <span class="math inline">\(0.085\)</span> 包在下端</strong>：库的取值是这组几何参数能给出的下限。</li>
+<li><strong>导出的 <span class="math inline">\(\mu^{*}\)</span> 区间 <span class="math inline">\([0.090,0.120]\)</span> 与库用的 <span class="math inline">\(0.085\)</span> 相差约 <span class="math inline">\(6\%\)</span></strong>：库值接近这组几何参数给出的下限。</li>
 </ol>
 <p><strong>边界.</strong> 这一步检验的是<strong>两种近似之间的一致性</strong>，不是与实测的一致性——库里的 <span class="math inline">\(T_c\)</span> 本身是 (11.4) 的计算值（命题 11.5）。真正的检验要实测 <span class="math inline">\(T_c\)</span> 数据集。</p>
 <hr />
@@ -1160,7 +1163,7 @@ T_c=T_c\bigl(\underbrace{\lambda}_{\text{电声耦合}},\ \underbrace{\omega_{\l
 </tr>
 </tbody>
 </table>
-<p><strong>核验.</strong> 对 845 条材料用这四项（其中 <span class="math inline">\(a\)</span>、<span class="math inline">\(M\)</span> 取自结构、<span class="math inline">\(\lambda\)</span> 与 <span class="math inline">\(\omega_{\log}\)</span> 取自谱）算出的 <span class="math inline">\(T_c\)</span> 与库值中位比 <span class="math inline">\(0.884\)</span>（命题 11.14）。</p>
+<p><strong>核验.</strong> 对 845 条材料用这四项（其中 <span class="math inline">\(a\)</span>、<span class="math inline">\(M\)</span> 取自结构、<span class="math inline">\(\lambda\)</span> 与 <span class="math inline">\(\omega_{\log}\)</span> 取自谱，<span class="math inline">\(\mu\)</span> 由命题 11.9 的费米面平均表给）算出的 <span class="math inline">\(T_c\)</span> 与库值中位比 <span class="math inline">\(0.850\)</span>（命题 11.14）。</p>
 <p><strong>读法.</strong> 四件事里，<span class="math inline">\(a\)</span> 与 <span class="math inline">\(M\)</span> 是结构/成分的函数（任何结构库都给），<span class="math inline">\(\lambda\)</span> 与 <span class="math inline">\(\omega_{\log}\)</span> 是<strong>同一个对象</strong> <span class="math inline">\(\alpha^2F(\omega)\)</span> 的两个矩：</p>
 <p><span class="math display">\[
 \lambda=2\int\frac{\alpha^2F(\omega)}{\omega}\,d\omega,\qquad
@@ -1169,7 +1172,7 @@ T_c=T_c\bigl(\underbrace{\lambda}_{\text{电声耦合}},\ \underbrace{\omega_{\l
 \]</span></p>
 <p>故”给全四项”的库，本质上是<strong>给了 <span class="math inline">\(\alpha^2F\)</span> 的库</strong>。§11.6 的 845 条正是这样来的（<code>a2F_original_x</code> 单位 meV，见 <code>_staging/材料库_α2F自洽核验.py</code>：重算的比值中位 <span class="math inline">\(0.9803\)</span> 与 <span class="math inline">\(1.0056\)</span>）。</p>
 <p><strong>两条矩的精度与谱宽的散布.</strong> (11.13) 的两个积分对 <span class="math inline">\(\alpha^2F\)</span> 是精确的：对 1046 条重算，<span class="math inline">\(\lambda\)</span> 的中位比 <span class="math inline">\(0.9803\)</span>、<span class="math inline">\(\omega_{\log}\)</span> 的 <span class="math inline">\(1.0056\)</span>。谱本身不普适：宽度 <span class="math inline">\(\sigma(\ln\omega)\)</span> 的中位是 <span class="math inline">\(0.79\)</span>（频率上下界之比 <span class="math inline">\(2.2\)</span>），范围 <span class="math inline">\(0.18\)</span>–<span class="math inline">\(3.09\)</span>，且 <span class="math inline">\(\operatorname{corr}(\sigma,\ln\lambda)=+0.524\)</span>——谱宽的变异与 <span class="math inline">\(\lambda\)</span> 的变异同向。</p>
-<p><strong>为什么不能只要 <span class="math inline">\(\omega_{\log}\)</span>.</strong> <span class="math inline">\(\lambda\)</span> 与 <span class="math inline">\(\omega_{\log}\)</span> 的 <span class="math inline">\(\ln\)</span> 相关是 <span class="math inline">\(-0.785\)</span>，但一参数律 <span class="math inline">\(\lambda=16.9\,\omega_{\log}^{-0.652}\)</span> 的残差是 <span class="math inline">\(1.42\)</span> 倍；把它接到 <span class="math inline">\(T_c\)</span> 上，与实测的相关从 <span class="math inline">\(+0.243\)</span> 掉到 <span class="math inline">\(-0.146\)</span>。原因是 <span class="math inline">\(T_c\propto e^{-1/\lambda}\)</span>：<span class="math inline">\(\lambda\)</span> 差 <span class="math inline">\(1.42\)</span> 倍，<span class="math inline">\(T_c\)</span> 就差 <span class="math inline">\(1.4\)</span>–<span class="math inline">\(2\)</span> 倍，符号会被翻掉。故 <span class="math inline">\(\lambda\)</span> 与 <span class="math inline">\(\omega_{\log}\)</span> 必须<strong>各自给</strong>，不能由一个推另一个。</p>
+<p><strong>为什么不能只要 <span class="math inline">\(\omega_{\log}\)</span>.</strong> <span class="math inline">\(\lambda\)</span> 与 <span class="math inline">\(\omega_{\log}\)</span> 的 <span class="math inline">\(\ln\)</span> 相关是 <span class="math inline">\(-0.785\)</span>，但一参数律 <span class="math inline">\(\lambda=16.9\,\omega_{\log}^{-0.652}\)</span> 的残差是 <span class="math inline">\(1.42\)</span> 倍；把它接到 <span class="math inline">\(T_c\)</span> 上，与实测的相关从 <span class="math inline">\(+0.247\)</span> 掉到 <span class="math inline">\(-0.146\)</span>。原因是 <span class="math inline">\(T_c\propto e^{-1/\lambda}\)</span>：<span class="math inline">\(\lambda\)</span> 差 <span class="math inline">\(1.42\)</span> 倍，<span class="math inline">\(T_c\)</span> 就差 <span class="math inline">\(1.4\)</span>–<span class="math inline">\(2\)</span> 倍，符号会被翻掉。故 <span class="math inline">\(\lambda\)</span> 与 <span class="math inline">\(\omega_{\log}\)</span> 必须<strong>各自给</strong>，不能由一个推另一个。</p>
 <hr />
 <h3 id="与实测-t_c-对表">11.11 与实测 <span class="math inline">\(T_c\)</span> 对表</h3>
 <p>§11.9 比的是<strong>计算值之间</strong>的一致性。本节换成<strong>实测值</strong>。</p>
@@ -1204,33 +1207,33 @@ T_c=T_c\bigl(\underbrace{\lambda}_{\text{电声耦合}},\ \underbrace{\omega_{\l
 </tr>
 <tr>
 <td style="text-align: left;"><strong>本篇（导出 <span class="math inline">\(\mu^{*}\)</span>）</strong></td>
-<td style="text-align: center;"><span class="math inline">\(\mathbf{0.992}\)</span></td>
-<td style="text-align: center;"><span class="math inline">\([0.577,\,1.884]\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.527\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.243\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\mathbf{0.949}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\([0.550,\,1.872]\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.541\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.247\)</span></td>
 </tr>
 </tbody>
 </table>
-<p>去掉 <span class="math inline">\(13\)</span> 条偏差超过 <span class="math inline">\(e^2\)</span> 的离群（<span class="math inline">\(n=61\)</span>）后：中位比 <span class="math inline">\(\mathbf{0.992}\)</span>、<span class="math inline">\(\ln\)</span> 相关 <span class="math inline">\(\mathbf{0.687}\)</span>。</p>
+<p>去掉 <span class="math inline">\(13\)</span> 条偏差超过 <span class="math inline">\(e^2\)</span> 的离群（<span class="math inline">\(n=61\)</span>）后：中位比 <span class="math inline">\(\mathbf{0.988}\)</span>、<span class="math inline">\(\ln\)</span> 相关 <span class="math inline">\(\mathbf{0.689}\)</span>。</p>
 <p><em>证明.</em> 逐条代入 (11.11) 即得；<span class="math inline">\(\mu^{*}\)</span> 由命题 11.13 从 <span class="math inline">\((a,M)\)</span> 导出。<span class="math inline">\(\\blacksquare\)</span></p>
 <p><strong>读法（三条）.</strong></p>
 <ol type="1">
-<li><strong>无偏</strong>：中位比 <span class="math inline">\(0.992\)</span>。</li>
-<li><strong><span class="math inline">\(\mu^{*}\)</span> 这一笔是干净的</strong>：本篇与库自带的 <span class="math inline">\(\ln\)</span> 相关是 <span class="math inline">\(0.993\)</span>——同一个函数，只差 <span class="math inline">\(\mu^{*}\)</span>。</li>
-<li><strong>散布来自输入</strong>：<span class="math inline">\(\lambda\)</span> 单独与实验的 <span class="math inline">\(\ln\)</span> 相关是 <span class="math inline">\(0.408\)</span>，经 <span class="math inline">\(T_c\propto e^{-1/\lambda}\)</span> 之后降到 <span class="math inline">\(0.243\)</span>——指数把 <span class="math inline">\(\lambda\)</span> 的误差放大了。</li>
+<li><strong>略低</strong>：中位比 <span class="math inline">\(0.949\)</span>。</li>
+<li><strong><span class="math inline">\(\mu^{*}\)</span> 这一笔是干净的</strong>：本篇与库自带的 <span class="math inline">\(\ln\)</span> 相关是 <span class="math inline">\(0.9933\)</span>——同一个函数，只差 <span class="math inline">\(\mu^{*}\)</span>。</li>
+<li><strong>散布来自输入</strong>：<span class="math inline">\(\lambda\)</span> 单独与实验的 <span class="math inline">\(\ln\)</span> 相关是 <span class="math inline">\(0.408\)</span>，经 <span class="math inline">\(T_c\propto e^{-1/\lambda}\)</span> 之后降到 <span class="math inline">\(0.247\)</span>——指数把 <span class="math inline">\(\lambda\)</span> 的误差放大了。</li>
 </ol>
-<p><strong>核验（代表值）.</strong> MgB<span class="math inline">\(_2\)</span> 实验 <span class="math inline">\(38.6\)</span> / 本篇 <span class="math inline">\(29.3\)</span>；Nb <span class="math inline">\(9.20/10.55\)</span>；Pb <span class="math inline">\(7.19/5.27\)</span>；La <span class="math inline">\(5.45/5.02\)</span>；Al <span class="math inline">\(1.18/1.35\)</span>；ZrN <span class="math inline">\(9.43/8.97\)</span>；HfN <span class="math inline">\(7.71/7.65\)</span>；NbN <span class="math inline">\(15.0/11.9\)</span>。</p>
+<p><strong>核验（代表值）.</strong> MgB<span class="math inline">\(_2\)</span> 实验 <span class="math inline">\(38.6\)</span> / 本篇 <span class="math inline">\(28.1\)</span>；Nb <span class="math inline">\(9.20/10.2\)</span>；Pb <span class="math inline">\(7.19/5.19\)</span>；La <span class="math inline">\(5.45/5.01\)</span>；Al <span class="math inline">\(1.18/1.18\)</span>；ZrN <span class="math inline">\(9.43/8.56\)</span>；HfN <span class="math inline">\(7.71/7.34\)</span>；NbN <span class="math inline">\(15.0/11.8\)</span>。</p>
 <blockquote>
-<p id="crit-11-16"><strong>判据 11.16（分组留出与配对检验）.</strong> 对 <span class="math inline">\(74\)</span> 条实验匹配（<span class="math inline">\(74\)</span> 个不同化学式）按化学式分 <span class="math inline">\(5\)</span> 折：每折在训练折上选全局 <span class="math inline">\(\mu^{*}\)</span>、在测试折上算 MAE，得 <span class="math inline">\(3.24\)</span>–<span class="math inline">\(6.65\ \mathrm{K}\)</span>（均值 <span class="math inline">\(4.49\ \mathrm{K}\)</span>）；固定 <span class="math inline">\(\mu^{*}=0.085\)</span> 的 MAE 为 <span class="math inline">\(4.49\ \mathrm{K}\)</span>。配对比较：本篇与库自带的 <span class="math inline">\(\lvert\log(T_c/T_{c,\exp})\rvert\)</span> 中位分别为 <span class="math inline">\(0.584\)</span>、<span class="math inline">\(0.651\)</span>，本篇更近 <span class="math inline">\(40/74\)</span>（符号检验 <span class="math inline">\(p\approx0.56\)</span>）。</p>
+<p id="crit-11-16"><strong>判据 11.16（分组留出与配对检验）.</strong> 对 <span class="math inline">\(74\)</span> 条实验匹配（<span class="math inline">\(74\)</span> 个不同化学式）按化学式分 <span class="math inline">\(5\)</span> 折：每折在训练折上选全局 <span class="math inline">\(\mu^{*}\)</span>、在测试折上算 MAE，得 <span class="math inline">\(3.24\)</span>–<span class="math inline">\(6.65\ \mathrm{K}\)</span>（均值 <span class="math inline">\(4.49\ \mathrm{K}\)</span>）；固定 <span class="math inline">\(\mu^{*}=0.085\)</span> 的 MAE 为 <span class="math inline">\(4.49\ \mathrm{K}\)</span>。配对比较：本篇与库自带的 <span class="math inline">\(\lvert\log(T_c/T_{c,\exp})\rvert\)</span> 中位分别为 <span class="math inline">\(0.624\)</span>、<span class="math inline">\(0.651\)</span>，本篇更近 <span class="math inline">\(38/74\)</span>（符号检验 <span class="math inline">\(p\approx0.91\)</span>）。</p>
 </blockquote>
-<p><em>证明.</em> 脚本 <code>ZeroGPU/src/zb072_tc_exp_holdout.py</code>（数据 <code>_staging/实验Tc_对表.json</code>；结果 <code>ZeroGPU/results/zb072_tc_exp_holdout.json</code>）。<span class="math inline">\(\blacksquare\)</span></p>
-<p><strong>读法.</strong> 分组留出排除「同一化学式的结构泄漏」后，绝对误差是 <span class="math inline">\(4.5\ \mathrm{K}\)</span> 量级；这与中位比 <span class="math inline">\(0.992\)</span> 可同时成立——<span class="math inline">\(T_c\)</span> 跨 <span class="math inline">\(0.05\)</span>–<span class="math inline">\(33\ \mathrm{K}\)</span>，高温端的绝对误差主导 MAE。训练折选出的 <span class="math inline">\(\mu^{*}\)</span> 落在 <span class="math inline">\(0.105\)</span>–<span class="math inline">\(0.15\)</span>（网格上界），随训练折移动；跨化学式外推时，误差同时来自 <span class="math inline">\(\mu^{*}\)</span>、<span class="math inline">\(\lambda\)</span> 输入与模型形式。</p>
-<p><strong>边界与结构的作用.</strong> 匹配按化学式，不按结构相。结构的作用可以量化：§11.6 的 1058 条里，<strong>同一个化学式有多个结构</strong>的共 64 个；逐一算它们的 <span class="math inline">\(T_c\)</span>，同一式不同结构的极差比是</p>
+<p><em>证明.</em> 脚本 <code>ZeroGPU/src/zb072_tc_exp_holdout.py</code>（数据 <code>_staging/超导筛选_20261214/exp74_fixed.json</code>；结果 <code>ZeroGPU/results/zb072_tc_exp_holdout_fixed.json</code>）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 分组留出排除「同一化学式的结构泄漏」后，绝对误差是 <span class="math inline">\(4.5\ \mathrm{K}\)</span> 量级；这与中位比 <span class="math inline">\(0.949\)</span> 可同时成立——<span class="math inline">\(T_c\)</span> 跨 <span class="math inline">\(0.05\)</span>–<span class="math inline">\(33\ \mathrm{K}\)</span>，高温端的绝对误差主导 MAE。训练折选出的 <span class="math inline">\(\mu^{*}\)</span> 落在 <span class="math inline">\(0.105\)</span>–<span class="math inline">\(0.15\)</span>（网格上界），随训练折移动；跨化学式外推时，误差同时来自 <span class="math inline">\(\mu^{*}\)</span>、<span class="math inline">\(\lambda\)</span> 输入与模型形式。</p>
+<p><strong>边界与结构的作用.</strong> 匹配按化学式，不按结构相。结构的作用可以量化：§11.6 的 1058 条里（只取 <span class="math inline">\(T_c&gt;0.05\ \mathrm K\)</span> 的结构），<strong>同一个化学式有多个结构</strong>的共 59 个；逐一算它们的 <span class="math inline">\(T_c\)</span>，同一式不同结构的极差比是</p>
 <p><span class="math display">\[
-\text{中位}\ 1.42,\qquad \text{四分位}\ [1.01,\ 2.59],\qquad \text{最大}\ 74
+\text{中位}\ 1.42,\qquad \text{四分位}\ [1.01,\ 2.59],\qquad \text{最大}\ 38
 \tag{11.14}
 \]</span></p>
-<p>（<span class="math inline">\(34.4\%\)</span> 的式超过 <span class="math inline">\(2\)</span> 倍，<span class="math inline">\(18.8\%\)</span> 超过 <span class="math inline">\(5\)</span> 倍。）对上述 74 条里的 15 条多结构式，把实验值与结构带 <span class="math inline">\([T_c^{\min},T_c^{\max}]\)</span> 比，<strong>落在带内 5 条（<span class="math inline">\(33\%\)</span>）</strong>。</p>
+<p>（<span class="math inline">\(39\%\)</span> 的式超过 <span class="math inline">\(2\)</span> 倍，<span class="math inline">\(17\%\)</span> 超过 <span class="math inline">\(5\)</span> 倍。）对上述 74 条里的 15 条多结构式，把实验值与结构带 <span class="math inline">\([T_c^{\min},T_c^{\max}]\)</span> 比，<strong>落在带内 5 条（<span class="math inline">\(33\%\)</span>）</strong>。</p>
 <p><strong>相的身份可以对齐.</strong> 胞怎么取会改 <span class="math inline">\(a,b,c\)</span>，但<strong>每原子体积</strong>不变：</p>
 <p><span class="math display">\[
 \frac{V}{N_{\rm atom}}=\frac{\lvert\det(\text{lattice\_mat})\rvert}{N_{\rm atom}}
@@ -1254,11 +1257,11 @@ T_c=T_c\bigl(\underbrace{\lambda}_{\text{电声耦合}},\ \underbrace{\omega_{\l
 <tbody>
 <tr>
 <td style="text-align: left;">对计算值的偏差</td>
-<td style="text-align: left;">中位 <span class="math inline">\(0.884\)</span>，<span class="math inline">\([0.5,2]\)</span> 内 <span class="math inline">\(92.0\%\)</span></td>
+<td style="text-align: left;">中位 <span class="math inline">\(0.850\)</span>，<span class="math inline">\([0.5,2]\)</span> 内 <span class="math inline">\(86.9\%\)</span></td>
 </tr>
 <tr>
 <td style="text-align: left;">对实测的偏差</td>
-<td style="text-align: left;">中位 <span class="math inline">\(0.992\)</span>，<span class="math inline">\([0.5,2]\)</span> 内 <span class="math inline">\(52.7\%\)</span></td>
+<td style="text-align: left;">中位 <span class="math inline">\(0.949\)</span>，<span class="math inline">\([0.5,2]\)</span> 内 <span class="math inline">\(54.1\%\)</span></td>
 </tr>
 <tr>
 <td style="text-align: left;">吞吐</td>
@@ -1267,7 +1270,7 @@ T_c=T_c\bigl(\underbrace{\lambda}_{\text{电声耦合}},\ \underbrace{\omega_{\l
 </tbody>
 </table>
 <p><em>证明.</em> 前两行是命题 11.14 与 11.15 的数值；第三行是 (11.11) 的向量化求值，<span class="math inline">\(845\)</span> 条一次 <span class="math inline">\(0.3\ \mathrm{ms}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
-<p><strong>读法.</strong> 链的计算部分不是瓶颈；<strong>瓶颈是 <span class="math inline">\(\alpha^2F\)</span> 的覆盖</strong>——本篇能算的材料数等于有 <span class="math inline">\(\alpha^2F\)</span> 的材料数。对计算值的 <span class="math inline">\(92\%\)</span> 与对实测的 <span class="math inline">\(53\%\)</span> 之差，来自 §11.11 诊断出的 <span class="math inline">\(\lambda\)</span> 精度。</p>
+<p><strong>读法.</strong> 链的计算部分不是瓶颈；<strong>瓶颈是 <span class="math inline">\(\alpha^2F\)</span> 的覆盖</strong>——本篇能算的材料数等于有 <span class="math inline">\(\alpha^2F\)</span> 的材料数。对计算值的 <span class="math inline">\(86.9\%\)</span> 与对实测的 <span class="math inline">\(54.1\%\)</span> 之差，来自 §11.11 诊断出的 <span class="math inline">\(\lambda\)</span> 精度。</p>
 <p><strong>边界.</strong> 三层：① <span class="math inline">\(T_c\)</span> 是平均场/crossover（Zb063 边界 4.2）；② (11.11) 在 <span class="math inline">\(\lambda&gt;1.5\)</span> 有系统偏差（§11.6 的 <span class="math inline">\(4.28\)</span> 倍）；③ 给定化学式不能直接算——需要结构、再经 DFPT 得 <span class="math inline">\(\alpha^2F\)</span>。</p>
 <hr />
 <h3 id="记账">11.13 记账</h3>
@@ -1293,11 +1296,15 @@ T_c=T_c\bigl(\underbrace{\lambda}_{\text{电声耦合}},\ \underbrace{\omega_{\l
 </tr>
 <tr>
 <td style="text-align: left;">填充（电子/格点）</td>
-<td style="text-align: left;"><strong>计数</strong>（Zb063 的 <span class="math inline">\(k_F\)</span> 口径）</td>
+<td style="text-align: left;"><strong>计数</strong>（Zb063 的 <span class="math inline">\(k_F\)</span> 口径）；本节的材料计算取半满（I）</td>
 </tr>
 <tr>
-<td style="text-align: left;">态密度 <span class="math inline">\(N(\varepsilon)\)</span> 与形状函数 <span class="math inline">\(F\)</span></td>
-<td style="text-align: left;"><strong>导出</strong>（Zb005 的谱）</td>
+<td style="text-align: left;">态密度 <span class="math inline">\(N(0)=2c_N\)</span> 与形状函数 <span class="math inline">\(F\)</span></td>
+<td style="text-align: left;"><strong>导出</strong>（Zb005 的谱；<span class="math inline">\(c_N=0.1427\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K=\varepsilon_F/a^2\)</span>、裸带 <span class="math inline">\(t=\varepsilon_F\)</span></td>
+<td style="text-align: left;"><strong>具名条件（C）</strong>（命题 11.11–11.12）</td>
 </tr>
 <tr>
 <td style="text-align: left;">弱耦合复现 BCS 的 <span class="math inline">\(1.134\)</span></td>
@@ -1305,7 +1312,7 @@ T_c=T_c\bigl(\underbrace{\lambda}_{\text{电声耦合}},\ \underbrace{\omega_{\l
 </tr>
 </tbody>
 </table>
-<p><strong>边界.</strong> 本节的 <span class="math inline">\(T_c\)</span> 是<strong>平均场</strong>的（Zb063 命题 4.1）；有限谱上它是 crossover（Zb063 边界 4.2）。把 <span class="math inline">\(F\)</span> 用到具体材料要三件：<span class="math inline">\(\lambda\)</span>、<span class="math inline">\(\omega_D\)</span>、填充；三者都不由本库给出。</p>
+<p><strong>边界.</strong> 本节的 <span class="math inline">\(T_c\)</span> 是<strong>平均场</strong>的（Zb063 命题 4.1）；有限谱上它是 crossover（Zb063 边界 4.2）。把 <span class="math inline">\(F\)</span> 用到具体材料要三件：<span class="math inline">\(\lambda\)</span>、<span class="math inline">\(\omega_D\)</span>、填充；三者都不由本库给出。链里的 <span class="math inline">\(\mu^{*}\)</span> 不是无条件的材料预言：它带半满、<span class="math inline">\(K=\varepsilon_F/a^2\)</span>、<span class="math inline">\(t=\varepsilon_F\)</span> 三条具名条件，真实金属偏离时给 <span class="math inline">\(O(1)\)</span> 误差。</p>
 <hr />
 <h2 id="记账与量纲">§12 记账与量纲</h2>
 <table>
@@ -1605,6 +1612,12 @@ T_c=T_c\bigl(\underbrace{\lambda}_{\text{电声耦合}},\ \underbrace{\omega_{\l
 <td style="text-align: left;">具名条件／输入</td>
 <td style="text-align: left;"><strong>C</strong></td>
 <td style="text-align: left;">§12</td>
+</tr>
+<tr>
+<td style="text-align: left;">半满舞台、3D 简立方费米面、<span class="math inline">\(N(0)=2c_N\)</span> 口径</td>
+<td style="text-align: left;">结构选择／计数／口径</td>
+<td style="text-align: left;"><strong>I／C</strong></td>
+<td style="text-align: left;">§11.2、§11.7</td>
 </tr>
 <tr>
 <td style="text-align: left;"><span class="math inline">\(\Delta\)</span></td>

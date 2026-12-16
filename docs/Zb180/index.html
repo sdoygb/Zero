@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb180 · 辐照损伤的接口：dpa 换算与多尺度缺口</title>
+<meta name="description" content="辐照损伤的接口：dpa 换算与多尺度缺口">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb180 · 辐照损伤的接口：dpa 换算与多尺度缺口</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb179（中子壁负载）、Zb064（流体边界不代表辐照）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb180_dpa.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb180_dpa.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-10</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>库内没有辐照损伤的多尺度模型。外部换算（<span class="math inline">\(1\ \mathrm{MW\cdot yr/m^2}\approx10\ \mathrm{dpa}\)</span> 钢）给 ITER <span class="math inline">\(24.6\ \mathrm{dpa}\)</span>（<span class="math inline">\(10\ \mathrm{yr}\)</span>、duty <span class="math inline">\(0.3\)</span>）、DEMO <span class="math inline">\(191\ \mathrm{dpa}\)</span>（<span class="math inline">\(20\ \mathrm{yr}\)</span>、duty <span class="math inline">\(0.5\)</span>；满功率 <span class="math inline">\(382\)</span>）。缺陷演化、肿胀、寿命都是 F。</p>
+<hr />
+<h2 id="对象">§1 对象</h2>
+<p>四个量：位移损伤 <span class="math inline">\(E_{\rm damage}\)</span>、每原子位移数 <span class="math inline">\(\mathrm{dpa}\)</span>、级联（cascade）、缺陷迁移与聚集。工程判据是”材料在目标 dpa 下还能不能用”。</p>
+<hr />
+<h2 id="库内依据">§2 库内依据</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Zb179</td>
+<td style="text-align: left;">中子壁负载（本篇的输入）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb043／Zb085</td>
+<td style="text-align: left;">抽象的”毁灭—重播种”“容量”映射，<strong>不是</strong>辐照级联；不能拿来当 dpa 模型</td>
+</tr>
+<tr>
+<td style="text-align: left;">库内无</td>
+<td style="text-align: left;">中子截面、级联分子动力学、缺陷速率方程</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定.</strong> 库内只有”中子打进来多少能量”；能量怎么变成缺陷、缺陷怎么演化，都是 F。</p>
+<hr />
+<h2 id="换算f">§3 换算（F）</h2>
+<p><span class="math display">\[
+\mathrm{dpa}=\text{壁负载}\times\text{年数}\times\text{duty}\times10\ \ [\mathrm{dpa}],
+\tag{3.1}
+\]</span></p>
+<p>其中 <span class="math inline">\(10\ \mathrm{dpa}\)</span> 每 <span class="math inline">\(\mathrm{MW\cdot yr/m^2}\)</span> 是钢的外部换算（NRT 量级）。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">装置</th>
+<th style="text-align: right;">壁负载 / <span class="math inline">\(\mathrm{MW/m^2}\)</span></th>
+<th style="text-align: right;">年数</th>
+<th style="text-align: right;">duty</th>
+<th style="text-align: right;"><span class="math inline">\(\mathrm{dpa}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">ITER</td>
+<td style="text-align: right;">0.82</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">24.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">DEMO</td>
+<td style="text-align: right;">1.91</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">191</td>
+</tr>
+<tr>
+<td style="text-align: left;">DEMO（满功率）</td>
+<td style="text-align: right;">1.91</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">382</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="读法">§4 读法</h2>
+<ul>
+<li>ITER 的 <span class="math inline">\(24.6\ \mathrm{dpa}\)</span> 是”低剂量”端：材料问题可以在 ITER 上部分验证，但到不了 DEMO 的 <span class="math inline">\(191\)</span>–<span class="math inline">\(382\)</span>。</li>
+<li><span class="math inline">\(10\ \mathrm{dpa}\)</span> 每 <span class="math inline">\(\mathrm{MW\cdot yr/m^2}\)</span> 是<strong>钢</strong>的换算；钨、铍、锂陶瓷的换算不同（外部核数据）。</li>
+<li>(3.1) 只给”剂量”，不给”损伤”：同样 dpa 下，缺陷类型、肿胀、氦泡比例由级联与温度定，不在本式里。</li>
+</ul>
+<hr />
+<h2 id="判定表">§5 判定表</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">命题</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">壁负载</td>
+<td style="text-align: left;">导出（Zb179）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{dpa}=\)</span> 壁负载×年×duty×10</td>
+<td style="text-align: left;">F（换算因子外部）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">表中 dpa</td>
+<td style="text-align: left;">数值（代入假设）</td>
+<td style="text-align: left;">§3；脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">缺陷演化／肿胀／寿命</td>
+<td style="text-align: left;">F（多尺度模型，库内无）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话.</strong> 本库能算的是<strong>剂量</strong>（dpa），不是<strong>损伤</strong>（材料还活不活）；后者需要级联—速率方程—连续介质三层，库内一层都没有。</p>
+<hr />
+<h2 id="边界本篇不覆盖的">§6 边界（本篇不覆盖的）</h2>
+<ol type="1">
+<li><strong>换算因子 <span class="math inline">\(10\)</span> 是钢的</strong>：不同材料要换，且 NRT-dpa 与”实际损伤 dpa”（<span class="math inline">\(N_{\rm RT}\)</span> vs MD）有系统差。</li>
+<li><strong>duty 与年数是假设</strong>：不是本篇导出。</li>
+<li><strong>不覆盖级联</strong>：<span class="math inline">\(E_{\rm damage}\)</span> 到 Frenkel 对数的转换需要中子谱与分子动力学。</li>
+<li><strong>不覆盖氦/氢脆、肿胀、蠕变</strong>：这些是多尺度模型的输出，不在 dpa 一个数里。</li>
+</ol>
+<hr />
+<h2 id="附复跑">附：复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zb180_dpa.py</span></code></pre></div>
+<p>输出 <code>ZeroGPU/results/zb180_dpa.json</code>。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb180,
+  title  = {辐照损伤的接口：dpa 换算与多尺度缺口},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb180},
+  url    = {https://sdoygb.github.io/Zero/Zb180/}
+}</pre></div><div class="nav"><a href="../Zb179/">← Zb179</a><a href="../Zb181/">Zb181 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

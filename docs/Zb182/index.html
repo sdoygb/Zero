@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb182 · 集成系统码的接口：把各层定义式拼成一张红绿灯</title>
+<meta name="description" content="集成系统码的接口：把各层定义式拼成一张红绿灯">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb182 · 集成系统码的接口：把各层定义式拼成一张红绿灯</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb174（0D Q）、Zb176（运行窗口）、Zb179（壁负载/氚耗）、Zb180（dpa）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb182_system_check.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb182_system_check.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-10</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>库内没有系统码。把 Zb174／Zb176／Zb179／Zb180 的定义式拼成一张红绿灯：ITER 只有 <span class="math inline">\(Q=9.62\)</span> 略低于 10（其余四条过）、SPARC 全过、DEMO 的密度（<span class="math inline">\(1.47\)</span>）、氚耗（<span class="math inline">\(68.7\ \mathrm{kg/yr}\)</span>）、dpa（<span class="math inline">\(191\)</span>）三条不过。阈值全是外部 F；集成优化不在本表。</p>
+<hr />
+<h2 id="对象">§1 对象</h2>
+<p>系统码 = 0D／1D 功率平衡 ＋ 约束 ＋ 边界 ＋ 氚 ＋ 材料 ＋ 成本。本篇只拼前五项的<strong>定义式</strong>，不拼优化器。</p>
+<hr />
+<h2 id="库内依据">§2 库内依据</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">来源</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Zb174</td>
+<td style="text-align: left;">0D 功率平衡的 <span class="math inline">\(Q\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb176</td>
+<td style="text-align: left;"><span class="math inline">\(q\)</span>、<span class="math inline">\(\beta_N\)</span>、<span class="math inline">\(n/n_{GW}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb179</td>
+<td style="text-align: left;">中子壁负载、氚年耗</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb180</td>
+<td style="text-align: left;">dpa</td>
+</tr>
+<tr>
+<td style="text-align: left;">库内无</td>
+<td style="text-align: left;">系统码的集成框架（成本、可用性、裕度、控制）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="红绿灯">§3 红绿灯</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">装置</th>
+<th style="text-align: right;"><span class="math inline">\(Q\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(n/n_{GW}\)</span></th>
+<th style="text-align: right;">壁负载 / <span class="math inline">\(\mathrm{MW/m^2}\)</span></th>
+<th style="text-align: right;">氚耗 / <span class="math inline">\(\mathrm{kg/yr}\)</span></th>
+<th style="text-align: right;">dpa</th>
+<th style="text-align: left;">通过</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">ITER</td>
+<td style="text-align: right;">9.62</td>
+<td style="text-align: right;">0.84</td>
+<td style="text-align: right;">0.82</td>
+<td style="text-align: right;">8.4</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: left;">✗✓✓✓✓</td>
+</tr>
+<tr>
+<td style="text-align: left;">SPARC</td>
+<td style="text-align: right;">5.82</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">2.79</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: left;">✓✓✓✓</td>
+</tr>
+<tr>
+<td style="text-align: left;">DEMO</td>
+<td style="text-align: right;">49.3</td>
+<td style="text-align: right;"><strong>1.47</strong></td>
+<td style="text-align: right;">1.91</td>
+<td style="text-align: right;"><strong>68.7</strong></td>
+<td style="text-align: right;"><strong>191</strong></td>
+<td style="text-align: left;">✓✗✓✗✗</td>
+</tr>
+</tbody>
+</table>
+<p>判据（全为 F）：<span class="math inline">\(Q\ge\)</span> 目标（ITER 10／SPARC 2／DEMO 30）、<span class="math inline">\(n/n_{GW}&lt;1\)</span>、壁负载 <span class="math inline">\(&lt;5\ \mathrm{MW/m^2}\)</span>、氚耗 <span class="math inline">\(&lt;20\ \mathrm{kg/yr}\)</span>、<span class="math inline">\(\mathrm{dpa}&lt;50\)</span>。</p>
+<hr />
+<h2 id="读法">§4 读法</h2>
+<ul>
+<li><strong>ITER 的 <span class="math inline">\(Q=9.62\)</span> 略低于 10</strong>：在 0D 模型误差内（模型忽略剖面、杂质、辐射细节），不是”设计失败”。</li>
+<li><strong>DEMO 三条不过</strong>：密度超 Greenwald（<span class="math inline">\(1.47\)</span>）、氚耗 <span class="math inline">\(68.7\ \mathrm{kg/yr}\)</span> 超过全球民用库存约 <span class="math inline">\(20\ \mathrm{kg}\)</span>、dpa <span class="math inline">\(191\)</span> 超过材料实验窗口（<span class="math inline">\(50\)</span>）。<strong>单层都”能算”，拼起来就不过</strong>——这是系统码存在的理由。</li>
+<li>SPARC 全过是因为它只要求 <span class="math inline">\(Q&gt;2\)</span>、且壁负载高但未越 <span class="math inline">\(5\ \mathrm{MW/m^2}\)</span>；dpa 未计（脉冲短）。</li>
+</ul>
+<hr />
+<h2 id="判定表">§5 判定表</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">命题</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">各层定义式（<span class="math inline">\(Q\)</span>、窗口、壁负载、氚耗、dpa）</td>
+<td style="text-align: left;">导出／F</td>
+<td style="text-align: left;">Zb174／176／179／180</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">红绿灯表</td>
+<td style="text-align: left;">数值（代入设计点）</td>
+<td style="text-align: left;">§3；脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">阈值</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">集成优化（成本、可用性、裕度）</td>
+<td style="text-align: left;">库内无</td>
+<td style="text-align: left;">§2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话.</strong> 本库能给”每一层是否过线”的逐条检查，不能给”哪组参数最优”的集成优化。</p>
+<hr />
+<h2 id="边界本篇不覆盖的">§6 边界（本篇不覆盖的）</h2>
+<ol type="1">
+<li><strong>阈值是外部的、示意的</strong>：<span class="math inline">\(5\ \mathrm{MW/m^2}\)</span>、<span class="math inline">\(20\ \mathrm{kg/yr}\)</span>、<span class="math inline">\(50\ \mathrm{dpa}\)</span> 不是库内导出，改阈值整张表变。</li>
+<li><strong>不覆盖成本与可用性</strong>：系统码的一半是经济学与可靠性，本篇没有。</li>
+<li><strong>不覆盖控制与运行场景</strong>： ramp-up、ELM、破裂规避都不在 0D 账里。</li>
+<li><strong>不覆盖不确定性传播</strong>：各层误差如何合成到”通过/不通过”，需要蒙特卡洛，本篇未做。</li>
+</ol>
+<hr />
+<h2 id="附复跑">附：复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zb182_system_check.py</span></code></pre></div>
+<p>输出 <code>ZeroGPU/results/zb182_system_check.json</code>。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb182,
+  title  = {集成系统码的接口：把各层定义式拼成一张红绿灯},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb182},
+  url    = {https://sdoygb.github.io/Zero/Zb182/}
+}</pre></div><div class="nav"><a href="../Zb181/">← Zb181</a><a href="../Zb183/">Zb183 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

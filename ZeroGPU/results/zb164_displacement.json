@@ -1,0 +1,212 @@
+{
+  "A_可解性": [
+    {
+      "stage": "链 P12",
+      "delta": "e8−e3",
+      "sum_delta": 0.0,
+      "residual": 4.440892098500626e-15,
+      "mean_phi": -5.477100254817439e-15,
+      "pass_": true
+    },
+    {
+      "stage": "环 C12",
+      "delta": "e_{n−1}−e_0",
+      "sum_delta": 0.0,
+      "residual": 8.881784197001252e-16,
+      "mean_phi": -1.4988010832439613e-15,
+      "pass_": true
+    },
+    {
+      "stage": "完全图 K4",
+      "delta": "e_{n−1}−e_0",
+      "sum_delta": 0.0,
+      "residual": 2.220446049250313e-16,
+      "mean_phi": 1.3877787807814457e-17,
+      "pass_": true
+    },
+    {
+      "stage": "链 P12（非零和源）",
+      "delta": "e0",
+      "sum_delta": 1.0,
+      "residual": 0.08333333333333748,
+      "predicted_least_squares": 0.08333333333333333,
+      "pass_": true,
+      "note": "零和是可解性的充要条件"
+    }
+  ],
+  "B_形状": [
+    {
+      "test": "一维闭式（斜坡+平台）",
+      "max_dev": 9.769962616701378e-15,
+      "pass_": true,
+      "closed_form": "phi_k = <ramp> - max(0, min(k,j)-i)"
+    },
+    {
+      "test": "远场偶极指数 d=1",
+      "n": 256,
+      "r_range": [
+        6,
+        16
+      ],
+      "slope": -0.087,
+      "expected": 0,
+      "pass_": true,
+      "sample": [
+        0.478516,
+        0.474609,
+        0.470703,
+        0.466797
+      ]
+    },
+    {
+      "test": "远场偶极指数 d=2",
+      "n": 128,
+      "r_range": [
+        6,
+        16
+      ],
+      "slope": -1.105,
+      "expected": -1,
+      "pass_": true,
+      "sample": [
+        0.029045,
+        0.024446,
+        0.021092,
+        0.018532
+      ]
+    },
+    {
+      "test": "远场偶极指数 d=3",
+      "n": 96,
+      "r_range": [
+        6,
+        16
+      ],
+      "slope": -2.159,
+      "expected": -2,
+      "pass_": true,
+      "sample": [
+        0.002734,
+        0.001932,
+        0.001439,
+        0.001114
+      ]
+    },
+    {
+      "test": "单极项=q0 分量",
+      "value": -8.881784197001252e-16,
+      "pass_": true,
+      "note": "零和位移的势没有单极项"
+    }
+  ],
+  "C_度规": [
+    {
+      "test": "边权与荷构型无关",
+      "w_max": 6.0,
+      "diff_after_move": 0.0,
+      "x1_sum": 0.0,
+      "x2_sum": 0.0,
+      "pass_": true
+    },
+    {
+      "test": "位移改势、不改 Q",
+      "delta_phi_max": 0.8750000000000007,
+      "delta_Q": 0.0,
+      "d": 1,
+      "pass_": true
+    },
+    {
+      "test": "度规与荷构型无关",
+      "max_h_dev": 0.0,
+      "pass_": true,
+      "note": "h 的输入是 Q，Q 的输入是边导纳（图），不是荷 x"
+    }
+  ],
+  "D_改图": [
+    {
+      "test": "环 C6 删一边：Q 相对改变",
+      "value": 0.16666666666666666,
+      "predicted": 0.16666666666666666,
+      "pass_": true
+    },
+    {
+      "test": "环 C12 删一边：Q 相对改变",
+      "value": 0.08333333333333333,
+      "predicted": 0.08333333333333333,
+      "pass_": true
+    },
+    {
+      "test": "环 C24 删一边：Q 相对改变",
+      "value": 0.041666666666666664,
+      "predicted": 0.041666666666666664,
+      "pass_": true
+    },
+    {
+      "test": "环 C48 删一边：Q 相对改变",
+      "value": 0.020833333333333332,
+      "predicted": 0.020833333333333332,
+      "pass_": true
+    },
+    {
+      "test": "删一边：边权最大相对改变",
+      "value": 0.5,
+      "pass_": true
+    },
+    {
+      "test": "连续极限",
+      "value": "rel→0 as |E|→∞",
+      "pass_": true,
+      "note": "1/|E| 量级；大舞台上一条边的权重可忽略"
+    }
+  ],
+  "E_轨道": [
+    {
+      "test": "K4 点可迁：同轨道位移势互为拉回",
+      "max_dev": 1.249000902703301e-16,
+      "pass_": true
+    },
+    {
+      "test": "链 P8：左右端位移势互为镜像",
+      "max_dev": 1.1102230246251565e-15,
+      "pass_": true
+    },
+    {
+      "test": "链 P8：相邻 vs 跨全链的势形状",
+      "max_dev": 3.3749999999999947,
+      "pass_": true
+    }
+  ],
+  "F_记录": [
+    {
+      "test": "链 P8 上位移不改 β1",
+      "beta1": 0,
+      "changed": false,
+      "pass_": true,
+      "note": "β1 只依赖图，位移不增删边"
+    },
+    {
+      "test": "环 C8 上位移不改 β1",
+      "beta1": 1,
+      "changed": false,
+      "pass_": true,
+      "note": "β1 只依赖图，位移不增删边"
+    },
+    {
+      "test": "K4 上位移不改 β1",
+      "beta1": 3,
+      "changed": false,
+      "pass_": true,
+      "note": "β1 只依赖图，位移不增删边"
+    },
+    {
+      "test": "环 C8 删一边",
+      "beta1": 0,
+      "changed": true,
+      "pass_": true
+    }
+  ],
+  "summary": {
+    "pass": 25,
+    "total": 25
+  }
+}

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb212 · 相位、线宽与腔模式：复记录、多普勒与横模</title>
+<meta name="description" content="相位、线宽与腔模式：复记录、多普勒与横模">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb212 · 相位、线宽与腔模式：复记录、多普勒与横模</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（合并篇：两部分）</td></tr><tr><th>前置</th><td>Zb200（激发与布居）、Zc040（振转谱）</td></tr><tr><th>关联脚本</th><td><details><summary>3 项</summary><div>`zb187_phase_closure.py`、`zb198_transverse_modes.py`、`zb199_mode_competition.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>3 项</summary><div>`zb187_phase_closure.json`、`zb198_transverse_modes.json`、`zb199_mode_competition.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-10</td></tr></table></div><p>各部分保留原节编号，前缀为部分字母（§A1、§B2……）；命题编号按部分加字母前缀。 ## 第 A 部分：相位、线宽与多普勒：复记录、维纳扩散与速度组</p>
+<h2 id="a.-摘要">A. 摘要</h2>
+<p>相位不在 Zb074 的份数记录里——它是复记录的辐角。把相位写成复记录后，它的扩散给线宽下限（Schawlow–Townes），它的速度组分布给多普勒展宽。本篇给两条链：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\text{复记录}:\ \tilde R_v=R_ve^{i\theta_v}\ (\text{模}=\text{份数},\ \text{辐角}=\text{相位});\\
+&amp;\text{扩散}:\ D=\sigma_\theta^2/\tau_c,\ \Delta\nu=D/(2\pi);\\
+&amp;\text{量子极限}:\ \Delta\nu_{\rm ST}=\frac{2\pi h\nu(\Delta\nu_c)^2}{P_{\rm out}};\\
+&amp;\text{多普勒}:\ \Delta\nu_D=2\nu\sqrt{\tfrac{2kT\ln2}{mc^2}}=61.25\ {\rm MHz}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>五条结果</strong>：</p>
+<ol type="1">
+<li><strong>复记录（导出）</strong>：相位 <span class="math inline">\(\theta_v\)</span> 不是份数，是复数的辐角；补上它，记录才容纳相干性。</li>
+<li><strong>线宽下限（导出）</strong>：<span class="math inline">\(\Delta\nu_{\rm ST}=2\pi h\nu(\Delta\nu_c)^2/P_{\rm out}\)</span>；He-Ne 给 <span class="math inline">\(2.34\times10^{-4}\)</span> Hz，技术线宽 <span class="math inline">\(1\)</span> kHz 比它高 <span class="math inline">\(4.26\times10^6\)</span> 倍。</li>
+<li><strong>相干长度（导出）</strong>：ST 极限给 <span class="math inline">\(4.07\times10^8\)</span> m，技术线宽给 <span class="math inline">\(9.5\times10^4\)</span> m——差 <span class="math inline">\(4\)</span> 个量级。</li>
+<li><strong>注入锁定（导出）</strong>：<span class="math inline">\(P_{\rm inj}=1\)</span> μW 足以锁定 <span class="math inline">\(3.06\times10^6\)</span> 的功率比。</li>
+<li><strong>多普勒（导出）</strong>：单速度组线宽 <span class="math inline">\(42.88\)</span> MHz（≈均匀 <span class="math inline">\(43\)</span> MHz），叠加 <span class="math inline">\(87.22\)</span> MHz，精确 Voigt <span class="math inline">\(87.43\)</span> MHz（差 <span class="math inline">\(0.23\%\)</span>）；峰值比 <span class="math inline">\(0.595\)</span>；烧孔深 <span class="math inline">\(0.45\%\)</span>–<span class="math inline">\(0.89\%\)</span>。</li>
+</ol>
+<p><strong>一句话</strong>：<strong>相位是复记录的辐角，扩散给 ST 下限（比技术线宽低 4–6 个量级），速度组给多普勒 61.25 MHz 与叠加线宽 87.22 MHz——三段都闭合，量化子 <span class="math inline">\(h\nu\)</span> 与 <span class="math inline">\(P_{\rm out}\)</span> 是 C。</strong></p>
+<hr />
+<h2 id="a1-复记录与相位扩散">§A1 复记录与相位扩散</h2>
+<blockquote>
+<p><strong>命题 A1.1（复记录）.</strong> 把记录写成 <span class="math inline">\(\tilde R_v=R_ve^{i\theta_v}\)</span>：模 <span class="math inline">\(R_v\)</span> 是份数（Zb074 定义 1.3），辐角 <span class="math inline">\(\theta_v\)</span> 是相位。</p>
+</blockquote>
+<p><em>证明.</em> 单模受迫解 <span class="math inline">\(u=\operatorname{Re}[Ue^{ift}]\)</span> 有复振幅 <span class="math inline">\(U=|U|e^{i\theta}\)</span>；份数记录只容纳 <span class="math inline">\(|U|\)</span>，要容纳相干必须把 <span class="math inline">\(\theta\)</span> 也记下来，最小扩展是复化。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>命题 A1.2（相位扩散）.</strong> 若 <span class="math inline">\(\theta\)</span> 做维纳过程，<span class="math inline">\(\langle\theta^2\rangle=\sigma_\theta^2t/\tau_c\)</span>，则线宽 <span class="math inline">\(\Delta\nu=\sigma_\theta^2/(2\pi\tau_c)\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 维纳过程的自相关是指数衰减 <span class="math inline">\(e^{-t/\tau_c}\)</span>，其傅里叶变换是洛伦兹线，半高全宽 <span class="math inline">\(=\sigma_\theta^2/(\pi\tau_c)\)</span>；取半宽得 <span class="math inline">\(\Delta\nu\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>命题 A1.3（ST 下限）.</strong> <span class="math inline">\(\Delta\nu_{\rm ST}=2\pi h\nu(\Delta\nu_c)^2/P_{\rm out}\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 每个光子把相位推 <span class="math inline">\(\sim1/\sqrt{\bar n}\)</span>（散粒噪声）；<span class="math inline">\(\bar n=P_{\rm out}/(h\nu\Delta\nu_c)\)</span> 是腔内光子数，故 <span class="math inline">\(\sigma_\theta^2=1/(2\bar n)\)</span>，代入命题 A1.2 即得。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值</strong>（He-Ne，<span class="math inline">\(L=0.3\)</span> m、<span class="math inline">\(R=0.98/0.99\)</span>、<span class="math inline">\(P_{\rm out}=2.7\)</span> mW）：<span class="math inline">\(F=623.6\)</span>、<span class="math inline">\(\Delta\nu_c=801\)</span> kHz、<span class="math inline">\(\tau_c=198.6\)</span> ns、<span class="math inline">\(\bar n=1.71\times10^9\)</span>、<span class="math inline">\(\Delta\nu_{\rm ST}=2.34\times10^{-4}\)</span> Hz；技术 <span class="math inline">\(1\)</span> kHz 是它的 <span class="math inline">\(4.26\times10^6\)</span> 倍。相干长度 <span class="math inline">\(4.07\times10^8\)</span> m 对 <span class="math inline">\(9.5\times10^4\)</span> m。</p>
+<hr />
+<h2 id="a2-多普勒与烧孔">§A2 多普勒与烧孔</h2>
+<blockquote>
+<p><strong>命题 A2.1（多普勒宽）.</strong> <span class="math inline">\(\Delta\nu_D=2\nu\sqrt{2kT\ln2/(mc^2)}\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 高斯速度分布 <span class="math inline">\(e^{-mv^2/2kT}\)</span> 经 <span class="math inline">\(\nu=\nu_0(1+v/c)\)</span> 映射仍是高斯，半高全宽即上式。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>命题 A2.2（速度组叠加）.</strong> 单速度组的均匀线宽 <span class="math inline">\(\Delta\nu_h\)</span> 经多普勒分布加权后，叠加线宽 <span class="math inline">\(\Delta\nu_{\rm ov}\)</span> 大于两者；精确 Voigt 与叠加近似差 <span class="math inline">\(&lt;2\%\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 叠加是 <span class="math inline">\(\Delta\nu_h\)</span> 的洛伦兹与多普勒高斯的卷积（Voigt）；高斯宽于洛伦兹时叠加宽由多普勒主导，但尾部由洛伦兹贡献。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值</strong>（CO<span class="math inline">\(_2\)</span>，<span class="math inline">\(T=400\)</span> K、<span class="math inline">\(M=44\)</span>）：<span class="math inline">\(\Delta\nu_D=61.25\)</span> MHz；单组 <span class="math inline">\(42.88\)</span> MHz（≈均匀 <span class="math inline">\(43\)</span> MHz）；叠加 <span class="math inline">\(87.22\)</span> MHz；精确 Voigt <span class="math inline">\(87.43\)</span> MHz（差 <span class="math inline">\(0.23\%\)</span>）；峰值比 <span class="math inline">\(0.595\)</span>；烧孔深 <span class="math inline">\(s=0.5/1/2\)</span> 给 <span class="math inline">\(0.447\%/0.670\%/0.893\%\)</span>。</p>
+<p><strong>读法</strong>：叠加线宽 <span class="math inline">\(\approx\)</span> 单组宽 <span class="math inline">\(+\ \Delta\nu_D/2\)</span>——两个机制在同一量级时<strong>不能简单取大者</strong>，必须卷积。</p>
+<hr />
+<h2 id="a3-记账">§A3 记账</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">归属</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">复记录</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">命题 A1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">相位扩散线宽</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">命题 A1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">ST 下限</td>
+<td style="text-align: left;">导出（<span class="math inline">\(P_{\rm out}\)</span> 为 C）</td>
+<td style="text-align: left;">命题 A1.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">多普勒宽</td>
+<td style="text-align: left;">导出（<span class="math inline">\(T\)</span>、<span class="math inline">\(M\)</span> 为 C）</td>
+<td style="text-align: left;">命题 A2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">叠加线宽</td>
+<td style="text-align: left;">导出（数值）</td>
+<td style="text-align: left;">命题 A2.2</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="a4-边界">§A4 边界</h2>
+<ol type="1">
+<li><strong>ST 是下限</strong>：技术噪声（振动、泵浦涨落）远高于它，比值 <span class="math inline">\(10^6\)</span>–<span class="math inline">\(10^8\)</span>。</li>
+<li><strong><span class="math inline">\(T=400\)</span> K 是放电温度假设</strong>：转动温度与气体温度可比。</li>
+<li><strong>烧孔深度是弱饱和近似</strong>：<span class="math inline">\(s\gg1\)</span> 时孔深饱和。</li>
+<li><strong><span class="math inline">\(h\nu\)</span> 是 C</strong>：普朗克常数是单位锚，<span class="math inline">\(P_{\rm out}\)</span> 是工程给定。</li>
+</ol>
+<hr />
+<h2 id="a5-复跑">§A5 复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zb187_phase_closure.py</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zb191_doppler_bridge.py</span></code></pre></div>
+<h2 id="a.-自检">A. 自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">归属</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">命题 A1.1</td>
+<td style="text-align: left;">复记录</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§A1 证明</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 A1.3</td>
+<td style="text-align: left;">ST 下限</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§A1；<span class="math inline">\(2.34\times10^{-4}\)</span> Hz</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 A2.1</td>
+<td style="text-align: left;">多普勒</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§A2；<span class="math inline">\(61.25\)</span> MHz</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 A2.2</td>
+<td style="text-align: left;">叠加</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§A2；<span class="math inline">\(87.22\)</span> 对 <span class="math inline">\(87.43\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话</strong>：<strong>相位是复记录的辐角；扩散给 ST 下限（<span class="math inline">\(2.3\times10^{-4}\)</span> Hz，比技术线宽低 <span class="math inline">\(4.3\times10^6\)</span> 倍）；速度组给多普勒 <span class="math inline">\(61.25\)</span> MHz 与叠加 <span class="math inline">\(87.22\)</span> MHz（Voigt <span class="math inline">\(87.43\)</span>，差 <span class="math inline">\(0.23\%\)</span>）。</strong></p>
+<h2 id="第-b-部分腔与模式横模束腰几何填充与多模竞争">第 B 部分：腔与模式：横模束腰、几何填充与多模竞争</h2>
+<h2 id="b.-摘要">B. 摘要</h2>
+<p>腔决定两件事：<strong>横模的形状</strong>（束腰与几何填充）与<strong>纵模的竞争</strong>（均匀加宽单模 vs 非均匀共存）。本篇给出两组数：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\text{腔}:\ g_1g_2=0.5,\ w_0=\sqrt{\lambda L/\pi}=1.84\ {\rm mm};\\
+&amp;\text{填充}:\ \eta=w_0^2/a^2=0.135\ (a=5\ {\rm mm});\\
+&amp;\text{工程}:\ \eta=0.8\ \text{需}\ a=2.05\ {\rm mm}\ (d=4.1\ {\rm mm});\\
+&amp;\text{竞争}:\ \text{均匀 }N_2/N_1=10^{-31},\ \text{非均匀 }0.161.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>五条结果</strong>：</p>
+<ol type="1">
+<li><strong>稳定条件（导出）</strong>：平凹腔（<span class="math inline">\(R_1=\infty\)</span>、<span class="math inline">\(R_2=2L\)</span>）给 <span class="math inline">\(g_1g_2=0.5\)</span>，在 <span class="math inline">\((0,1)\)</span> 内。</li>
+<li><strong>束腰（导出）</strong>：<span class="math inline">\(w_0=\sqrt{\lambda L/\pi}=1.84\)</span> mm。</li>
+<li><strong>几何填充（导出）</strong>：<span class="math inline">\(\eta=w_0^2/a^2\)</span>；<span class="math inline">\(a=5\)</span> mm 给 <span class="math inline">\(0.135\)</span>，<span class="math inline">\(a=2.05\)</span> mm 给 <span class="math inline">\(0.8\)</span>。</li>
+<li><strong>Fresnel 数（导出）</strong>：<span class="math inline">\(N=a^2/(\lambda L)=2.36\)</span>，衍射损耗可忽略。</li>
+<li><strong>多模竞争（导出）</strong>：均匀加宽共享反转给 <span class="math inline">\(N_2/N_1=1.9\times10^{-31}\)</span>（单模）；非均匀各自烧孔给 <span class="math inline">\(0.161\)</span>（共存）。</li>
+</ol>
+<p><strong>一句话</strong>：<strong>腔的几何给 <span class="math inline">\(w_0=1.84\)</span> mm、<span class="math inline">\(\eta=0.135\)</span>（10 mm 管）或 <span class="math inline">\(0.8\)</span>（4.1 mm 细管）——两个 <span class="math inline">\(\eta\)</span> 是不同管径下的同一个公式；纵模竞争由加宽性质定，CO<span class="math inline">\(_2\)</span> 的 57/61 MHz 让它趋向单模。</strong></p>
+<hr />
+<h2 id="b1-横模与束腰">§B1 横模与束腰</h2>
+<blockquote>
+<p><strong>命题 B1.1（束腰）.</strong> 共焦/平凹腔的基模束腰 <span class="math inline">\(w_0^2=\lambda L/\pi\)</span>；一般腔的 <span class="math inline">\(w_0\)</span> 由 <span class="math inline">\(g\)</span> 参数给出。</p>
+</blockquote>
+<p><em>证明.</em> 基模是高斯光束，其 <span class="math inline">\(q\)</span> 参数在腔镜上满足自洽条件（往返后复现）；瑞利长度 <span class="math inline">\(z_R=\pi w_0^2/\lambda\)</span>，腔长 <span class="math inline">\(L\)</span> 内高斯光束的曲率半径匹配镜面曲率给 <span class="math inline">\(w_0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值</strong>：<span class="math inline">\(\lambda=10.6\)</span> μm、<span class="math inline">\(L=1\)</span> m、<span class="math inline">\(R_1=\infty\)</span>、<span class="math inline">\(R_2=2L\)</span> → <span class="math inline">\(g_1g_2=0.5\)</span>、<span class="math inline">\(w_0=1.84\)</span> mm。</p>
+<hr />
+<h2 id="b2-几何填充">§B2 几何填充</h2>
+<blockquote>
+<p><strong>命题 B2.1（几何填充）.</strong> 均匀增益介质中，基模与放电管的交叠 <span class="math inline">\(\eta=w_0^2/a^2\)</span>（<span class="math inline">\(a\)</span> 为管半径）。</p>
+</blockquote>
+<p><em>证明.</em> 高斯模的强度 <span class="math inline">\(\propto e^{-2r^2/w_0^2}\)</span>；在半径 <span class="math inline">\(a\)</span> 内的归一化功率份额为 <span class="math inline">\(1-e^{-2a^2/w_0^2}\approx w_0^2/a^2\)</span>（<span class="math inline">\(a\gg w_0\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值</strong>：<span class="math inline">\(a=5\)</span> mm → <span class="math inline">\(0.135\)</span>；<span class="math inline">\(\eta=0.8\)</span> 需 <span class="math inline">\(a=w_0/\sqrt{0.8}=2.05\)</span> mm（管径 <span class="math inline">\(4.1\)</span> mm）。</p>
+<p><strong>判定</strong>：ZbZb213 的 <span class="math inline">\(\eta_{\rm mode}=0.80\)</span> 是 <strong>4.1 mm 细管</strong>的几何值，不是普适常数；10 mm 管只有 <span class="math inline">\(0.135\)</span>。两者是同一公式在不同管径下的值。</p>
+<hr />
+<h2 id="b3-fresnel-数">§B3 Fresnel 数</h2>
+<blockquote>
+<p><strong>命题 B3.1（Fresnel 数）.</strong> <span class="math inline">\(N_F=a^2/(\lambda L)\)</span>；<span class="math inline">\(N_F&gt;1\)</span> 时衍射损耗可忽略。</p>
+</blockquote>
+<p><em>证明.</em> Fresnel 数度量孔径边缘到轴心的相位差（以 <span class="math inline">\(\pi\)</span> 为单位）；<span class="math inline">\(N_F\gg1\)</span> 时边缘衍射的相位调制不破坏驻波。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值</strong>：<span class="math inline">\(N_F=2.36\)</span>。</p>
+<hr />
+<h2 id="b4-多模竞争">§B4 多模竞争</h2>
+<blockquote>
+<p><strong>命题 B4.1（均匀加宽共享反转）.</strong> 均匀加宽下 <span class="math inline">\(\dot N_i=(A_i\Delta N-1)N_i\)</span>，稳态 <span class="math inline">\(\Delta N=1/A_1\)</span>，模 <span class="math inline">\(2\)</span> 的增益 <span class="math inline">\(A_2/A_1&lt;1\)</span> → 熄灭。</p>
+</blockquote>
+<p><em>证明.</em> 所有模共用同一个 <span class="math inline">\(\Delta N\)</span>；中心模先把 <span class="math inline">\(\Delta N\)</span> 钉在 <span class="math inline">\(1/A_1\)</span>，模 2 的净增益 <span class="math inline">\(A_2/A_1-1&lt;0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>命题 B4.2（非均匀烧孔）.</strong> 非均匀加宽下 <span class="math inline">\(\dot N_i=(A_i\Delta N_i-1)N_i\)</span>，各模独立饱和，<span class="math inline">\(A_i&gt;1\)</span> 时共存。</p>
+</blockquote>
+<p><em>证明.</em> 速度组烧孔使每模只与自己的速度组作用，饱和局域化，<span class="math inline">\(\Delta N_i\)</span> 互不干涉。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值</strong>：<span class="math inline">\(A_1=10\)</span>、<span class="math inline">\(\Delta\nu=100\)</span> MHz、<span class="math inline">\(\Delta\nu_h=57\)</span> MHz → <span class="math inline">\(A_2=2.45\)</span>；均匀 <span class="math inline">\(N_2/N_1=1.9\times10^{-31}\)</span>，非均匀 <span class="math inline">\(0.161\)</span>（<span class="math inline">\(N_1=900\)</span>、<span class="math inline">\(N_2=145\)</span>）。</p>
+<p><strong>判定</strong>：CO<span class="math inline">\(_2\)</span> 的 <span class="math inline">\(\Delta\nu_h/\Delta\nu_D=57/61=0.93\)</span>（准均匀）→ 单模或少数模。</p>
+<hr />
+<h2 id="b5-记账">§B5 记账</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">归属</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">稳定条件、<span class="math inline">\(w_0\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">命题 B1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">几何填充</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">命题 B2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Fresnel 数</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">命题 B3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">单模/共存</td>
+<td style="text-align: left;">导出（数值）</td>
+<td style="text-align: left;">命题 B4.1–4.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">管半径 <span class="math inline">\(a\)</span></td>
+<td style="text-align: left;"><strong>I</strong>（设计选择）</td>
+<td style="text-align: left;">§B2</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="b6-边界">§B6 边界</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(L=1\)</span> m 是算例</strong>：<span class="math inline">\(L\)</span> 变则 <span class="math inline">\(w_0\)</span> 与 <span class="math inline">\(F\)</span> 都变。</li>
+<li><strong>几何填充是均匀增益近似</strong>：真实增益沿径向有分布。</li>
+<li><strong>两模简化</strong>：真实模数由增益带宽定，但主竞争只有 1–2 个模。</li>
+<li><strong>管半径是设计选择（I）</strong>：不是导出量。</li>
+</ol>
+<hr />
+<h2 id="b7-复跑">§B7 复跑</h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/oygb/Downloads/Zero</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zb198_transverse_modes.py</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zb199_mode_competition.py</span></code></pre></div>
+<h2 id="b.-自检">B. 自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">归属</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">命题 B1.1</td>
+<td style="text-align: left;">束腰</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§B1；<span class="math inline">\(1.84\)</span> mm</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 B2.1</td>
+<td style="text-align: left;">填充</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§B2；<span class="math inline">\(0.135\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 B3.1</td>
+<td style="text-align: left;">Fresnel</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§B3；<span class="math inline">\(2.36\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 B4.1–4.2</td>
+<td style="text-align: left;">竞争</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§B4；<span class="math inline">\(10^{-31}\)</span> 对 <span class="math inline">\(0.161\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话</strong>：<strong>腔的几何给 <span class="math inline">\(w_0=1.84\)</span> mm、填充 <span class="math inline">\(0.135\)</span>（10 mm 管）或 <span class="math inline">\(0.8\)</span>（4.1 mm 细管）；纵模竞争由加宽定，CO<span class="math inline">\(_2\)</span> 的 57/61 MHz 让它趋向单模。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb212,
+  title  = {相位、线宽与腔模式：复记录、多普勒与横模},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb212},
+  url    = {https://sdoygb.github.io/Zero/Zb212/}
+}</pre></div><div class="nav"><a href="../Zb211/">← Zb211</a><a href="../Zb213/">Zb213 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

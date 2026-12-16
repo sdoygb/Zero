@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb229 · 最后混入子β2：p=2 第四个参数方向的 Ω(N²) 下界</title>
+<meta name="description" content="最后混入子β2：p=2 第四个参数方向的 Ω(N²) 下界">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb229 · 最后混入子β2：p=2 第四个参数方向的 Ω(N²) 下界</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb224（谱夹逼、p=2 的 γ2／β1／γ1 下界与定理 8.6、8.9、8.12、8.16）、Zb223（预算口径）、Zb222（标签相干）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb229_beta2_lower_bound.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb229_beta2_lower_bound.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-14</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇给出 <span class="math inline">\(p=2\)</span> QAOA 的末层混入子方向 <span class="math inline">\(\beta_2\)</span> 的谱结构与全平均下界。对任意 <span class="math inline">\(D\)</span>-正则图（<span class="math inline">\(D\ge1\)</span> 固定）， <span class="math display">\[
+\mathbb E_{\beta_1,\gamma_1,\gamma_2}\operatorname{Var}_{\beta_2}[C]
+\;\ge\;\kappa_D N^2,\qquad
+\kappa_D=\frac{b_D^2}{16\pi D^2(D+1)}&gt;0,
+\]</span> 其中 <span class="math display">\[
+b_D=\frac{D^2}{2D-1}\,\frac{\binom{2D}{D}}{2^{2D+3}} .
+\]</span> 又 <span class="math inline">\(\operatorname{Var}_{\beta_2}[\partial_{\beta_2}C]=16\operatorname{Var}_{\beta_2}[C]\)</span>，故同一平均下梯度方差也满足 <span class="math inline">\(\mathbb E\operatorname{Var}_{\beta_2}[\partial_{\beta_2}C]\ge16\kappa_D N^2=\Omega_D(N^2)\)</span>。</p>
+<p>证明分三层：<span class="math inline">\(\beta_2\)</span> 的谱支撑恰为 <span class="math inline">\(\{0,\pm4\}\)</span>，Fourier 系数写成 <span class="math inline">\(f=\langle\chi|A_4|\chi\rangle\)</span>（§2）；在 <span class="math inline">\(\beta_1=\pi/2\)</span> 处态折成相位态，单翻转部分给出 <span class="math inline">\(H(\pi/2)\ge b_DN^2\)</span>（§3）；局域对易子给出 <span class="math inline">\(|\partial_{\beta_1}F|\le4D^2(D+1)N^2\)</span>，把锚点值推成全平均下界（§4）。</p>
+<p><strong>数值</strong>（<code>zb229_beta2_lower_bound.py</code>，九条判据全过）：两条独立实现（FFT 与矩阵 <span class="math inline">\(A_4\)</span>）一致到 <span class="math inline">\(10^{-9}\)</span>；谱支撑只出现 <span class="math inline">\(\{0,\pm4\}\)</span>；锚点值对环图 <span class="math inline">\(N=4,6,8,10\)</span> 恰为 <span class="math inline">\(N^2/8\)</span>，对 3-正则 <span class="math inline">\(N=6,8\)</span> 为 <span class="math inline">\(5.34,9.28\)</span>（下界 <span class="math inline">\(5.06,9.00\)</span>）；<span class="math inline">\(\beta_1=\pi/2\)</span> 的 <span class="math inline">\(\gamma\)</span> 平均对环图恰为 <span class="math inline">\(N^2/16\)</span>，对 3-正则 <span class="math inline">\(N=8\)</span> 为 <span class="math inline">\(4.61\)</span>（下界 <span class="math inline">\(4.50\)</span>）。</p>
+<p><strong>判定</strong>：<span class="math inline">\(p=2\)</span> 的四个参数方向全部有 <span class="math inline">\(\Omega(N^2)\)</span> 下界；其中 <span class="math inline">\(\gamma_2,\beta_1,\gamma_1\)</span> 由 Zb224 的定理 8.6、8.9、8.12、8.16 给出，<span class="math inline">\(\beta_2\)</span> 由本篇定理 4.3 给出。</p>
+<hr />
+<h2 id="对象与记号">§1 对象与记号</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（<span class="math inline">\(p=2\)</span> QAOA）.</strong> 设 <span class="math inline">\(G=(V,E)\)</span> 是 <span class="math inline">\(N\)</span> 个顶点的简单 <span class="math inline">\(D\)</span>-正则图（<span class="math inline">\(D\ge1\)</span> 固定），<span class="math inline">\(C=\sum_{(i,j)\in E}Z_iZ_j\)</span>，<span class="math inline">\(B=\sum_{i=1}^NX_i\)</span>，<span class="math inline">\(|+\rangle=2^{-N/2}\sum_{s\in\{0,1\}^N}|s\rangle\)</span>。记 <span class="math display">\[
+P_j=e^{-i\gamma_jC},\qquad M_j=e^{-i\beta_jB}\qquad(j=1,2),
+\tag{1.1}
+\]</span> 并取 <span class="math display">\[
+|\psi\rangle=M_2P_2M_1P_1|+\rangle,\qquad
+C(\beta_1,\gamma_1,\beta_2,\gamma_2):=\langle\psi|C|\psi\rangle .
+\tag{1.2}
+\]</span> 记末层混入子之前的状态 <span class="math display">\[
+|\chi\rangle=P_2M_1P_1|+\rangle,\qquad \operatorname{Var}_{\beta_2}[C]:=\mathbb E_{\beta_2}(C-\mathbb E_{\beta_2}C)^2 .
+\tag{1.3}
+\]</span> 均匀平均 <span class="math inline">\(\mathbb E_{\beta_1,\gamma_1,\gamma_2}\)</span> 对三个角各自在 <span class="math inline">\([0,2\pi)\)</span> 上取 Haar 平均。</p>
+</blockquote>
+<hr />
+<h2 id="beta_2-的谱支撑与-fourier-系数">§2 <span class="math inline">\(\beta_2\)</span> 的谱支撑与 Fourier 系数</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（频率 <span class="math inline">\(0,\pm4\)</span>）.</strong> 记 <span class="math inline">\(q_i:=Z_i-iY_i\)</span> 与 <span class="math display">\[
+A_4:=\frac14\sum_{(i,j)\in E}q_iq_j .
+\tag{2.1}
+\]</span> 则 <span class="math display">\[
+M_2^\dagger(\beta_2)\,C\,M_2(\beta_2)=C_0+e^{4i\beta_2}A_4+e^{-4i\beta_2}A_4^\dagger ,
+\tag{2.2}
+\]</span> 其中 <span class="math inline">\(C_0\)</span> 是频率 <span class="math inline">\(0\)</span> 的项。令 <span class="math inline">\(f:=\langle\chi|A_4|\chi\rangle\)</span>，则 <span class="math display">\[
+C(\beta_2)=c_0+2\operatorname{Re}\bigl(fe^{4i\beta_2}\bigr),
+\qquad
+\operatorname{Var}_{\beta_2}[C]=2|f|^2,
+\qquad
+\operatorname{Var}_{\beta_2}[\partial_{\beta_2}C]=16\,\operatorname{Var}_{\beta_2}[C].
+\tag{2.3}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 由 <span class="math inline">\(e^{i\beta X}Ze^{-i\beta X}=Z\cos2\beta+Y\sin2\beta\)</span>，对每条边 <span class="math display">\[
+e^{i\beta X_i}e^{i\beta X_j}Z_iZ_je^{-i\beta X_i}e^{-i\beta X_j}
+=Z_iZ_j\cos^22\beta+(Z_iY_j+Y_iZ_j)\sin2\beta\cos2\beta+Y_iY_j\sin^22\beta .
+\]</span> 把 <span class="math inline">\(\cos^22\beta=\frac12+\frac14(e^{4i\beta}+e^{-4i\beta})\)</span>、<span class="math inline">\(\sin^22\beta=\frac12-\frac14(e^{4i\beta}+e^{-4i\beta})\)</span>、<span class="math inline">\(\sin2\beta\cos2\beta=\frac{-i}{4}e^{4i\beta}+\frac{i}{4}e^{-4i\beta}\)</span> 代入并逐边求和，即得 (2.2)，其中 <span class="math inline">\(e^{4i\beta}\)</span> 的系数正是 <span class="math inline">\((1/4)\sum_e(Z_iZ_j-Y_iY_j-i(Z_iY_j+Y_iZ_j))=(1/4)\sum_eq_iq_j\)</span>。对 <span class="math inline">\(\beta_2\)</span> 取平均即得 <span class="math inline">\(\operatorname{Var}_{\beta_2}[C]=|f|^2+|f|^2\)</span>；求导把频率 <span class="math inline">\(d\)</span> 乘 <span class="math inline">\(d\)</span>，非零频率只有 <span class="math inline">\(d=\pm4\)</span>，故 <span class="math inline">\(\operatorname{Var}_{\beta_2}[\partial_{\beta_2}C]=16\operatorname{Var}_{\beta_2}[C]\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 与 Zb224 §4.2 的 <span class="math inline">\(|d|\le4\Delta\)</span> 相比，<span class="math inline">\(\beta_2\)</span> 的频率界与图度无关：末层混入子的谱支撑总是 <span class="math inline">\(\{0,\pm4\}\)</span>。因此 Zb224 定理 1.1 的谱夹逼在这里变成精确倍数关系 (2.3)。</p>
+<hr />
+<h2 id="锚点-beta_1pi2相位态与单翻转部分">§3 锚点 <span class="math inline">\(\beta_1=\pi/2\)</span>：相位态与单翻转部分</h2>
+<blockquote>
+<p id="lem-3-1"><strong>引理 3.1（折叠）.</strong> 在 <span class="math inline">\(\beta_1=\pi/2\)</span> 处 <span class="math display">\[
+|\chi\rangle=(-i)^N e^{-i(\gamma_1+\gamma_2)C}|+\rangle .
+\tag{3.1}
+\]</span> 因而 <span class="math inline">\(H(\pi/2):=\mathbb E_{\gamma_1,\gamma_2}\operatorname{Var}_{\beta_2}[C]
+=\mathbb E_\gamma\,2|f_\gamma|^2\)</span>，其中 <span class="math inline">\(f_\gamma:=\langle\psi_\gamma|A_4|\psi_\gamma\rangle\)</span>，<span class="math inline">\(\psi_\gamma:=e^{-i\gamma C}|+\rangle\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(M_1(\pi/2)=\prod_i e^{-i(\pi/2)X_i}=(-i)^NX^{\otimes N}\)</span>。<span class="math inline">\(X^{\otimes N}\)</span> 与 <span class="math inline">\(P_1\)</span> 对易且 <span class="math inline">\(X^{\otimes N}|+\rangle=|+\rangle\)</span>，故 <span class="math inline">\(P_2M_1(\pi/2)P_1|+\rangle=(-i)^NP_2P_1|+\rangle\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="lem-3-2"><strong>引理 3.2（单翻转与双翻转）.</strong> 把 <span class="math inline">\(A_4\)</span> 写成 <span class="math display">\[
+A_4=A_0+A_1+A_2,\quad
+A_0=\frac14\sum_eZ_iZ_j=\frac14C,\quad
+A_1=-\frac i4\sum_e(Z_iY_j+Y_iZ_j),\quad
+A_2=-\frac14\sum_eY_iY_j .
+\tag{3.2}
+\]</span> 对任意相位态 <span class="math inline">\(\psi_\gamma=e^{-i\gamma C}|+\rangle\)</span>： - <span class="math inline">\(\langle\psi_\gamma|A_0|\psi_\gamma\rangle=0\)</span>； - <span class="math inline">\(S(\gamma):=\langle\psi_\gamma|A_1|\psi_\gamma\rangle\)</span> 为纯虚数； - <span class="math inline">\(R(\gamma):=\langle\psi_\gamma|A_2|\psi_\gamma\rangle\)</span> 为实数； 因而 <span class="math inline">\(|f_\gamma|^2\ge|S(\gamma)|^2\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 第一项：<span class="math inline">\(|\psi_\gamma|\)</span> 的模长与配置无关，故 <span class="math inline">\(\langle C\rangle=\frac14\cdot\frac1{2^N}\sum_sC_s=0\)</span>。第二项：<span class="math inline">\(A_1=-\frac i4\)</span> 乘一个厄米算符，期望为纯虚数；第三项：<span class="math inline">\(A_2\)</span> 是厄米算符的实系数组合，期望为实数。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="lem-3-3"><strong>引理 3.3（单翻转闭式）.</strong> 对任意 <span class="math inline">\(D\)</span>-正则图， <span class="math display">\[
+S(\gamma)=-iN\,2^{-D-2}\sum_{\substack{m=-D\\ m\equiv D\ (\mathrm{mod}\ 2)}}^{D}
+\binom{D}{(D+m)/2}\,m\,\sin(2\gamma m).
+\tag{3.3}
+\]</span> 特别地，在 <span class="math inline">\(\gamma=\pi/8\)</span>： <span class="math display">\[
+|S(\pi/8)|=\frac{ND}{4\cdot2^{D/2}},\qquad
+\operatorname{Var}_{\beta_2}[C]\Big|_{\beta_1=\pi/2,\;\gamma_1+\gamma_2=\pi/8}
+\ge\frac{N^2D^2\,2^{-D}}{8}.
+\tag{3.4}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 在 <span class="math inline">\(Z\)</span> 基上，<span class="math inline">\(O=Z_iY_j\)</span> 满足 <span class="math inline">\(O|s\rangle=i s_i s_j|s^{(j)}\rangle\)</span>（<span class="math inline">\(s^{(j)}\)</span> 翻转第 <span class="math inline">\(j\)</span> 位），且 <span class="math display">\[
+C_{s^{(j)}}-C_s=-2s_j\sum_{k\sim j}s_k=:-2s_jn_j .
+\]</span> 故 <span class="math display">\[
+\langle\psi_\gamma|Z_iY_j|\psi_\gamma\rangle=i\,2^{-N}\sum_s s_i s_j\,e^{-2i\gamma s_jn_j}.
+\]</span> 把 <span class="math inline">\(A_1\)</span> 中两条项合并为有向相邻对 <span class="math inline">\((i,j)\)</span>（<span class="math inline">\(i\sim j\)</span>）的求和，并对固定的 <span class="math inline">\(j\)</span> 用 <span class="math inline">\(\sum_{i\sim j}s_i=n_j\)</span>，得 <span class="math display">\[
+S(\gamma)=\frac14\,2^{-N}\sum_j\sum_s s_jn_j\,e^{-2i\gamma s_jn_j}.
+\]</span> 对 <span class="math inline">\(s_j=\pm1\)</span> 求和得 <span class="math inline">\(-2im\sin(2\gamma m)\)</span>；对 <span class="math inline">\(D\)</span> 个邻点的配置用二项式分布求和（其余 <span class="math inline">\(N-D-1\)</span> 个自旋给因子 <span class="math inline">\(2^{N-D-1}\)</span>），即 (3.3)。对 <span class="math inline">\(\gamma=\pi/8\)</span>，用生成函数 <span class="math display">\[
+\sum_k\binom Dk e^{i\theta(2k-D)}=(2\cos\theta)^D
+\;\Longrightarrow\;
+\sum_k\binom Dk(2k-D)\sin(\theta(2k-D))=2D\sin\theta\,(2\cos\theta)^{D-1},
+\]</span> 取 <span class="math inline">\(\theta=\pi/4\)</span> 得 <span class="math inline">\(\sum_m\binom D{(D+m)/2}m\sin(\pi m/4)=D2^{D/2}\)</span>；代回 (3.3) 得 <span class="math inline">\(|S(\pi/8)|=ND2^{-D-2}D2^{D/2}=ND/(4\cdot2^{D/2})\)</span>。最后由引理 3.2，<span class="math inline">\(\operatorname{Var}_{\beta_2}[C]=2|f_\gamma|^2\ge2|S(\gamma)|^2\)</span> 得 (3.4)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="lem-3-4"><strong>引理 3.4（<span class="math inline">\(\gamma\)</span> 平均）.</strong> 对 <span class="math inline">\(D\)</span>-正则图， <span class="math display">\[
+\mathbb E_\gamma\,|S(\gamma)|^2
+=N^2\,2^{-2D-4}\,\frac{D^2}{2D-1}\binom{2D}{D},
+\qquad
+H(\pi/2)\ge b_DN^2,
+\tag{3.5}
+\]</span> 其中 <span class="math display">\[
+b_D=\frac{D^2}{2D-1}\,\frac{\binom{2D}{D}}{2^{2D+3}}.
+\tag{3.6}
+\]</span> 数值：<span class="math inline">\(D=2\)</span> 时 <span class="math inline">\(H(\pi/2)=N^2/16\)</span>（环图等号）；<span class="math inline">\(D=3\)</span> 时 <span class="math inline">\(b_3=9/128\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 在 (3.3) 中记 <span class="math inline">\(C_m:=\binom D{(D+m)/2}\)</span>。利用 <span class="math inline">\(\mathbb E_\gamma[\sin(2\gamma m)\sin(2\gamma m&#39;)]=\frac12(\delta_{m,m&#39;}-\delta_{m,-m&#39;})\)</span> 与 <span class="math inline">\(C_{-m}=C_m\)</span>，得 <span class="math display">\[
+\mathbb E_\gamma|S(\gamma)|^2=N^2\,2^{-2D-4}\sum_m C_m^2m^2 .
+\]</span> 再由超几何分布 <span class="math inline">\(P(K=k)=\binom Dk^2/\binom{2D}{D}\)</span> 的方差 <span class="math inline">\(\operatorname{Var}(K)=D^2/[4(2D-1)]\)</span>（<span class="math inline">\(m=2K-D\)</span>）得 <span class="math inline">\(\sum_k\binom Dk^2(2k-D)^2=\frac{D^2}{2D-1}\binom{2D}{D}\)</span>。代回并用引理 3.2 的 <span class="math inline">\(|f_\gamma|^2\ge|S(\gamma)|^2\)</span>： <span class="math inline">\(H(\pi/2)=\mathbb E_{\gamma_1,\gamma_2}2|f_{\gamma_1+\gamma_2}|^2\ge2\mathbb E_\gamma|S|^2=b_DN^2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="从锚点推成全平均下界">§4 从锚点推成全平均下界</h2>
+<blockquote>
+<p id="lem-4-1"><strong>引理 4.1（<span class="math inline">\(A_4\)</span> 与对易子界）.</strong> 下列界对任意 <span class="math inline">\(D\)</span>-正则图与任意 <span class="math inline">\(\gamma_2\)</span> 成立： <span class="math display">\[
+\|A_4\|\le\frac{ND}{2},\qquad
+\|[G(\gamma_2),A_4]\|\le2ND(D+1),\qquad G(\gamma_2):=P_2(\gamma_2)BP_2(\gamma_2)^\dagger .
+\tag{4.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\|q_i\|=2\)</span>，故每条边 <span class="math inline">\(\|q_iq_j/4\|\le1\)</span>，共 <span class="math inline">\(ND/2\)</span> 条边，得 <span class="math inline">\(\|A_4\|\le ND/2\)</span>。 写 <span class="math inline">\(B=\sum_iX_i\)</span>、<span class="math inline">\(G=\sum_ig_i\)</span>，其中 <span class="math inline">\(g_i=P_2X_iP_2^\dagger\)</span>。因为 <span class="math inline">\(P_2=\prod_e e^{-i\gamma_2Z_aZ_b}\)</span> 的因子彼此对易，与 <span class="math inline">\(X_i\)</span> 不对易的只有含顶点 <span class="math inline">\(i\)</span> 的 <span class="math inline">\(D\)</span> 条边，所以 <span class="math inline">\(g_i\)</span> 支撑在星 <span class="math inline">\(S_i=\{i\}\cup N(i)\)</span> 上（<span class="math inline">\(|S_i|\le D+1\)</span>），且 <span class="math inline">\(\|g_i\|=1\)</span>。把 <span class="math inline">\(A_4=\frac14\sum_eq_aq_b\)</span> 按边拆开：与 <span class="math inline">\(S_i\)</span> 不相交的边对应的项与 <span class="math inline">\(g_i\)</span> 对易；与 <span class="math inline">\(S_i\)</span> 相交的边至多 <span class="math inline">\(|S_i|D\le D(D+1)\)</span> 条，每条 <span class="math inline">\(\|q_aq_b/4\|\le1\)</span>，故 <span class="math inline">\(\|[g_i,A_4]\|\le2D(D+1)\)</span>。对 <span class="math inline">\(i\)</span> 求和即得 (4.1)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="lem-4-2"><strong>引理 4.2（<span class="math inline">\(\beta_1\)</span> 导数界）.</strong> 记 <span class="math inline">\(F(\beta_1,\gamma_1,\gamma_2):=\operatorname{Var}_{\beta_2}[C]\)</span>。则 <span class="math display">\[
+|\partial_{\beta_1}F|\le4D^2(D+1)N^2 .
+\tag{4.2}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 由 <span class="math inline">\(|\chi\rangle=P_2M_1P_1|+\rangle\)</span>，<span class="math inline">\(\partial_{\beta_1}|\chi\rangle=-iG(\gamma_2)|\chi\rangle\)</span>。故 <span class="math inline">\(\partial_{\beta_1}f=i\langle\chi|[G,A_4]|\chi\rangle\)</span>，由 (4.1) 得 <span class="math inline">\(|\partial_{\beta_1}f|\le2ND(D+1)\)</span>。又 <span class="math inline">\(|f|\le\|A_4\|\le ND/2\)</span>，于是 <span class="math inline">\(|\partial_{\beta_1}F|=|4\operatorname{Re}(\bar f\partial_{\beta_1}f)|\le4\cdot\frac{ND}{2}\cdot2ND(D+1)=4D^2(D+1)N^2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-4-3"><strong>定理 4.3（全平均下界）.</strong> 对任意 <span class="math inline">\(D\)</span>-正则图（<span class="math inline">\(D\ge1\)</span>）， <span class="math display">\[
+\mathbb E_{\beta_1,\gamma_1,\gamma_2}\operatorname{Var}_{\beta_2}[C]
+\;\ge\;\kappa_D N^2,\qquad
+\kappa_D=\frac{b_D^2}{16\pi D^2(D+1)}
+=\frac{D^2\binom{2D}{D}^2}{16\pi(D+1)(2D-1)^2\,2^{4D+6}},
+\tag{4.3}
+\]</span> 其中 <span class="math inline">\(b_D\)</span> 由 (3.6) 给出。特别地，固定 <span class="math inline">\(D\)</span> 时右端为 <span class="math inline">\(\Omega_D(N^2)\)</span>。此外 <span class="math display">\[
+\mathbb E_{\beta_1,\gamma_1,\gamma_2}\operatorname{Var}_{\beta_2}[\partial_{\beta_2}C]
+\;\ge\;16\kappa_D N^2 .
+\tag{4.4}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 令 <span class="math inline">\(H(\beta_1):=\mathbb E_{\gamma_1,\gamma_2}F(\beta_1,\gamma_1,\gamma_2)\)</span>。由引理 3.4，<span class="math inline">\(H(\pi/2)\ge b_DN^2\)</span>；由引理 4.2，<span class="math inline">\(|H&#39;(\beta_1)|\le4D^2(D+1)N^2\)</span>。取 <span class="math display">\[
+\delta:=\frac{b_D}{8D^2(D+1)} .
+\]</span> 当 <span class="math inline">\(|\beta_1-\pi/2|\le\delta\)</span> 时，<span class="math inline">\(H(\beta_1)\ge H(\pi/2)-4D^2(D+1)N^2\delta\ge \frac12H(\pi/2)\ge\frac12b_DN^2\)</span>。窗口测度占比 <span class="math inline">\(\frac{2\delta}{2\pi}=\frac{\delta}{\pi}\)</span>，故 <span class="math display">\[
+\mathbb E_{\beta_1}H\ge\frac{\delta}{\pi}\cdot\frac12 b_DN^2
+=\frac{b_D^2}{16\pi D^2(D+1)}N^2=\kappa_D N^2 .
+\]</span> 再由 (2.3) 的 <span class="math inline">\(\operatorname{Var}_{\beta_2}[\partial_{\beta_2}C]=16\operatorname{Var}_{\beta_2}[C]\)</span> 得 (4.4)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 定理 4.3 是 <span class="math inline">\(p=2\)</span> 第四个参数方向的下界：Zb224 的定理 8.6、8.9、8.12、8.16 分别覆盖 <span class="math inline">\(\gamma_2,\gamma_1,\beta_1\)</span>（以及 <span class="math inline">\(\gamma_2\)</span> 的无损路线），本篇给出 <span class="math inline">\(\beta_2\)</span>。四个方向合起来：<span class="math inline">\(\gamma_2,\beta_1,\gamma_1,\beta_2\)</span> 都在各自其余三个角的均匀平均下满足 <span class="math inline">\(\Omega(N^2)\)</span>。</p>
+<hr />
+<h2 id="数值核验">§5 数值核验</h2>
+<p>脚本 <code>zb229_beta2_lower_bound.py</code> 的九条判据全过，输出 <code>zb229_beta2_lower_bound.json</code>。核心对照：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: right;"><span class="math inline">\(D\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;">锚点 <span class="math inline">\(\operatorname{Var}_{\beta_2}[C]\)</span></th>
+<th style="text-align: right;">锚点下界 <span class="math inline">\(N^2D^22^{-D}/8\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(H(\pi/2)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(b_DN^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">cycle</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">cycle</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">cycle</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;"><span class="math inline">\(18\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(18\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_4\)</span></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;"><span class="math inline">\(3.375\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.25\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.547\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.125\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">3-正则</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;"><span class="math inline">\(5.344\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.062\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.637\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.531\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">3-正则</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;"><span class="math inline">\(9.281\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.605\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4.5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">4-正则</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;"><span class="math inline">\(8.633\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.277\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_6\)</span></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;"><span class="math inline">\(10.547\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.516\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6.757\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.076\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">matching</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>其余核验项：<span class="math inline">\(\beta_2\)</span> 谱支撑在所有测试点只出现 <span class="math inline">\(0,\pm4\)</span>；FFT 方差与矩阵 <span class="math inline">\(A_4\)</span> 的 <span class="math inline">\(2|f|^2\)</span> 一致到 <span class="math inline">\(10^{-9}\)</span>；<span class="math inline">\(\|A_4\|\)</span>、<span class="math inline">\(\|[G,A_4]\|\)</span>、<span class="math inline">\(|\partial_{\beta_1}F|\)</span> 的样本值均在 (4.1)、(4.2) 界内；<span class="math inline">\(D=1,\dots,12\)</span> 的组合恒等式逐项成立。</p>
+<hr />
+<h2 id="判定与指针">§6 判定与指针</h2>
+<ol type="1">
+<li><strong>判定</strong>：<span class="math inline">\(\beta_2\)</span> 的谱支撑为 <span class="math inline">\(\{0,\pm4\}\)</span>；<span class="math inline">\(f=\langle\chi|A_4|\chi\rangle\)</span>，<span class="math inline">\(\operatorname{Var}_{\beta_2}[C]=2|f|^2\)</span>，<span class="math inline">\(\operatorname{Var}_{\beta_2}[\partial_{\beta_2}C]=16\operatorname{Var}_{\beta_2}[C]\)</span>（定理 2.1）。指针：§2；<code>zb229_beta2_lower_bound.py</code> 的 P1、P2、P8。</li>
+<li><strong>判定</strong>：在 <span class="math inline">\(\beta_1=\pi/2\)</span> 处相位态的单翻转部分给出 <span class="math inline">\(|S(\pi/8)|=ND/(4\cdot2^{D/2})\)</span>，锚点方差 <span class="math inline">\(\ge N^2D^22^{-D}/8\)</span>（引理 3.3）；对 <span class="math inline">\(\gamma\)</span> 平均得 <span class="math inline">\(H(\pi/2)\ge b_DN^2\)</span>（引理 3.4）。指针：§3；P3、P4。</li>
+<li><strong>判定</strong>：对任意 <span class="math inline">\(D\)</span>-正则图与 <span class="math inline">\(p=2\)</span>，<span class="math inline">\(|\partial_{\beta_1}F|\le4D^2(D+1)N^2\)</span>，从而全平均 <span class="math inline">\(\mathbb E_{\beta_1,\gamma_1,\gamma_2}\operatorname{Var}_{\beta_2}[C]\ge\kappa_DN^2\)</span>（定理 4.3，<span class="math inline">\(\kappa_D\)</span> 显式如 (4.3)）；梯度版本乘 <span class="math inline">\(16\)</span>（(4.4)）。指针：§4；P5、P6。</li>
+<li><strong>判定</strong>：<span class="math inline">\(p=2\)</span> 的四个参数方向 <span class="math inline">\(\gamma_2,\beta_1,\gamma_1,\beta_2\)</span> 均满足其余三角平均下的 <span class="math inline">\(\Omega_D(N^2)\)</span> 下界（<span class="math inline">\(\gamma_2,\beta_1,\gamma_1\)</span> 见 Zb224 定理 8.6、8.9、8.12、8.16；<span class="math inline">\(\beta_2\)</span> 见本篇定理 4.3）。指针：§4 末读法；Zb224 §8.6—8.10。</li>
+</ol>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">图取任意简单 <span class="math inline">\(D\)</span>-正则图（<span class="math inline">\(D\ge1\)</span> 固定）</td>
+<td style="text-align: left;"><strong>具名条件（C）</strong>；常数 <span class="math inline">\(\kappa_D\)</span> 含 <span class="math inline">\(2^{-4D}\)</span></td>
+<td style="text-align: left;">§1、定理 4.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">角度平均取三个角独立均匀</td>
+<td style="text-align: left;">定义（Haar 平均）</td>
+<td style="text-align: left;">定义 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">节点数 <span class="math inline">\(N\)</span> 与图结构</td>
+<td style="text-align: left;">定理对每个 <span class="math inline">\(N\)</span> 与每张 <span class="math inline">\(D\)</span>-正则图成立（非渐近等号）</td>
+<td style="text-align: left;">定理 4.3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(D\)</span> 随 <span class="math inline">\(N\)</span> 增长</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb224 定理 8.6：常数含 <span class="math inline">\(2^{-2D}\)</span>，本证明的 <span class="math inline">\(2^{-4D}\)</span> 依赖 <span class="math inline">\(D\)</span> 固定）</td>
+<td style="text-align: left;">定理 4.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">一般 <span class="math inline">\(p\)</span> 的 <span class="math inline">\(\beta_k\)</span> 与中间层</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb224 定理 8.6、8.9：逐层折叠的推广入口）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">逐点（非平均）下界</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb224 定理 8.1：<span class="math inline">\(F\)</span> 的频域恒等式只给平均量）</td>
+<td style="text-align: left;">§2、§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">典型参数的概率下界</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb224 定理 8.1 的二阶矩路线）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">制备与测量</td>
+<td style="text-align: left;">不在本篇；Zb224 §8.4 的数值窗口只作标定</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lean 形式化</td>
+<td style="text-align: left;"><strong>待形式化</strong></td>
+<td style="text-align: left;">§8</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="自检">§8 自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">谱支撑 <span class="math inline">\(\{0,\pm4\}\)</span>；<span class="math inline">\(\operatorname{Var}[C]=2|f|^2\)</span>；梯度方差 <span class="math inline">\(=16\operatorname{Var}[C]\)</span></td>
+<td style="text-align: left;">导出＋数值（两条实现）</td>
+<td style="text-align: left;">§2、P1／P2／P8</td>
+</tr>
+<tr>
+<td style="text-align: left;">引理 3.1</td>
+<td style="text-align: left;"><span class="math inline">\(\beta_1=\pi/2\)</span> 折叠成相位态</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">引理 3.2</td>
+<td style="text-align: left;">单翻转纯虚、双翻转实、对角零</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">引理 3.3</td>
+<td style="text-align: left;"><span class="math inline">\(S(\gamma)\)</span> 闭式、锚点 <span class="math inline">\(\gamma=\pi/8\)</span> 下界 <span class="math inline">\(N^2D^22^{-D}/8\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§3、P3</td>
+</tr>
+<tr>
+<td style="text-align: left;">引理 3.4</td>
+<td style="text-align: left;"><span class="math inline">\(\gamma\)</span> 平均 <span class="math inline">\(H(\pi/2)\ge b_DN^2\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§3、P4</td>
+</tr>
+<tr>
+<td style="text-align: left;">引理 4.1</td>
+<td style="text-align: left;"><span class="math inline">\(\|A_4\|\le ND/2\)</span>、<span class="math inline">\(\|[G,A_4]\|\le2ND(D+1)\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§4、P6</td>
+</tr>
+<tr>
+<td style="text-align: left;">引理 4.2</td>
+<td style="text-align: left;"><span class="math inline">\(|\partial_{\beta_1}F|\le4D^2(D+1)N^2\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§4、P6</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4.3</td>
+<td style="text-align: left;">全平均 <span class="math inline">\(\ge\kappa_DN^2\)</span>；梯度版本 (4.4)</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§4、P5</td>
+</tr>
+<tr>
+<td style="text-align: left;">组合恒等式</td>
+<td style="text-align: left;"><span class="math inline">\(\sum_k\binom Dk^2(2k-D)^2=\frac{D^2}{2D-1}\binom{2D}{D}\)</span></td>
+<td style="text-align: left;">导出＋机器（<span class="math inline">\(D=1..12\)</span>）</td>
+<td style="text-align: left;">P7</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="量纲">§9 量纲</h2>
+<p>全部为计数、相位角与比值；<span class="math inline">\(\kappa_D\)</span> 与 <span class="math inline">\(b_D\)</span> 是无量纲常数。本篇不引入有量纲常数。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb229,
+  title  = {最后混入子β2：p=2 第四个参数方向的 Ω(N²) 下界},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb229},
+  url    = {https://sdoygb.github.io/Zero/Zb229/}
+}</pre></div><div class="nav"><a href="../Zb228/">← Zb228</a><a href="../Zb230/">Zb230 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

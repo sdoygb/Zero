@@ -1,0 +1,1059 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb251 · 固定 D=4 C_L 图的 V∞ 与 V_p、以及四缺口总表</title>
+<meta name="description" content="固定 D=4 C_L 图的 V∞ 与 V_p、以及四缺口总表">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb251 · 固定 D=4 C_L 图的 V∞ 与 V_p、以及四缺口总表</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb238、Zb240、Zb241、Zb242、Zb243（按节引用）</td></tr><tr><th>关联脚本</th><td><details><summary>6 项</summary><div>`ZeroGPU/src/zb258_vinf_bound_candidate.py`、`ZeroGPU/src/zb260_vinf_two_candidates.py`、`ZeroGPU/src/zb261_vinf_exact_two.py`、`ZeroGPU/src/zb264_deep_variance_candidates.py`、`ZeroGPU/src/zb276_deep_variance_p60.py`、`ZeroGPU/src/zb274_four_gap_ledger.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>6 项</summary><div>`ZeroGPU/results/zb258_vinf_bound_candidate.json`、`ZeroGPU/results/zb260_vinf_two_candidates.json`、`ZeroGPU/results/zb261_vinf_exact_two.json`、`ZeroGPU/results/zb264_deep_variance_candidates.json`、`ZeroGPU/results/zb276_deep_variance_p60.json`、`ZeroGPU/results/zb274_four_gap_ledger.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-14</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p><strong>判定</strong>：</p>
+<ol type="1">
+<li>固定 <span class="math inline">\(D=4\)</span> <span class="math inline">\(C_L\)</span> 图 <span class="math inline">\(N=10\)</span> 的 <span class="math inline">\(V_\infty\)</span> 严格上界 <span class="math inline">\(0.03899\ll N^2\)</span>；<span class="math inline">\(N=10,11\)</span> 两图上界均指数小；两图 <span class="math inline">\(V_\infty\)</span> 精确值由 <span class="math inline">\(\mathrm{avg}\)</span> 项给出（上界减半）；<span class="math inline">\(N=10,11\)</span> 在 <span class="math inline">\(p=30\)</span> 的 <span class="math inline">\(V_p\)</span> 远小于 <span class="math inline">\(N^2\)</span>，<span class="math inline">\(N=10,11\)</span> 在 <span class="math inline">\(p=60\)</span> 接近各自 <span class="math inline">\(V_\infty\)</span>；最后是 QAOA 连通正则四缺口的已证判定与未证项总表（§1–§6）。</li>
+</ol>
+<hr />
+<h2 id="收录-1-固定-d4-c_l-图的-v-严格上界n10-图上-0.03899-n²">收录 1 · 固定 D=4 C_L 图的 V∞ 严格上界：N=10 图上 0.03899 ≪ N²</h2>
+<h3 id="摘要-1">摘要</h3>
+<p><strong>判定</strong>：Zb247 的 <span class="math inline">\(N=10,D=4\)</span> 连通正则 <span class="math inline">\(C_L\)</span> 图满足 <span class="math display">\[
+V_\infty\le \frac{2m}{2^N+2}=\frac{40}{1026}
+=0.0389863548.
+\tag{0.1}
+\]</span> 与 <span class="math inline">\(N^2=100\)</span> 之比为 <span class="math inline">\(3.90\times10^{-4}\)</span>；故在该固定 <span class="math inline">\(D\)</span> 图上，<span class="math inline">\(V_p\to V_\infty\)</span> 给出充分大的 <span class="math inline">\(p\)</span> 使 <span class="math inline">\(V_p&lt;0.039\)</span>，远小于 <span class="math inline">\(N^2=100\)</span>（§1、§2）。</p>
+<p>因此，若把第 4 项缺口的“必有 <span class="math inline">\(V_p\ge N^{2-o(1)}\)</span>”理解为<strong>对单个固定 <span class="math inline">\(D\)</span> 图、所有 <span class="math inline">\(p\)</span> 的逐点下界</strong>，该图已给出反例：它在 <span class="math inline">\(p\)</span> 充分大时 <span class="math inline">\(V_p\le0.039\)</span>。无穷固定 <span class="math inline">\(D\)</span> 反例族见 §4（开放，背靠 Zb241 定理 5.1）。</p>
+<hr />
+<h3 id="上界">§1 上界</h3>
+<p>由 Zb247，Zb247 的 <span class="math inline">\(N=10,D=4\)</span> 图满足 <span class="math inline">\(C_L\)</span>。由 Zb240 定理 5.1，在 <span class="math inline">\(C_L\)</span> 下 <span class="math display">\[
+V_\infty=\frac{2m}{2^N+2}-\frac{\mathrm{avg}}{a(a+1)}
+\le\frac{2m}{2^N+2}.
+\tag{1.1}
+\]</span> 取 <span class="math inline">\(N=10\)</span>、<span class="math inline">\(m=20\)</span>、<span class="math inline">\(a=512\)</span>： <span class="math display">\[
+\frac{2m}{2^N+2}=\frac{40}{1026}=0.0389863548.
+\tag{1.2}
+\]</span> 另一方面 <span class="math inline">\(V_p\to V_\infty\)</span>（Zb240 §5 固定极限），故对充分大的 <span class="math inline">\(p\)</span> 有 <span class="math inline">\(V_p&lt;0.039\)</span>。</p>
+<p><strong>判定</strong>：在 <span class="math inline">\(N=10,D=4\)</span> 的 <span class="math inline">\(C_L\)</span> 图上，<span class="math inline">\(V_\infty\le0.038986\)</span>，且 <span class="math inline">\(V_p\)</span> 可低于 <span class="math inline">\(0.039\)</span>（§1，P1）。</p>
+<hr />
+<h3 id="数值">§2 数值</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N\)</span></td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(D\)</span></td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(m\)</span></td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(a\)</span></td>
+<td style="text-align: right;">512</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(2m/(2^N+2)\)</span></td>
+<td style="text-align: right;">0.0389863548</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N^2\)</span></td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td style="text-align: left;">上界 / <span class="math inline">\(N^2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3.8986\times10^{-4}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb258_vinf_bound_candidate.py</code>，数据 <code>zb258_vinf_bound_candidate.json</code>。）</p>
+<p><strong>判定</strong>：<span class="math inline">\(2m/(2^N+2)=40/1026=0.038986\)</span>；与 <span class="math inline">\(N^2\)</span> 的比值 <span class="math inline">\(3.90\times10^{-4}\)</span>（§2，P2）。</p>
+<hr />
+<h3 id="判定与指针">§3 判定与指针</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Zb247 图满足 <span class="math inline">\(C_L\)</span></td>
+<td style="text-align: left;">Zb247</td>
+<td style="text-align: left;"><code>zb257_candidate_verified.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(V_\infty\le40/1026=0.038986\)</span></td>
+<td style="text-align: left;">Zb240 定理 5.1 + §1</td>
+<td style="text-align: left;"><code>zb258_vinf_bound_candidate.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">上界 / <span class="math inline">\(N^2=3.90\times10^{-4}\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb258_vinf_bound_candidate.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">充分大 <span class="math inline">\(p\)</span> 时 <span class="math inline">\(V_p&lt;0.039\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(V_p\to V_\infty\)</span></td>
+<td style="text-align: left;">§1</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="边界">§4 边界</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=10,D=4\)</span> 图的 <span class="math inline">\(V_\infty\)</span> 上界 <span class="math inline">\(0.038986\)</span></td>
+<td style="text-align: left;">导出（<span class="math inline">\(C_L\)</span> + Zb240 定理 5.1）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">该图上充分大 <span class="math inline">\(p\)</span> 有 <span class="math inline">\(V_p&lt;0.039\)</span></td>
+<td style="text-align: left;">导出（固定极限收敛）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">无穷固定 <span class="math inline">\(D\)</span> 连通正则反例族</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">精确 <span class="math inline">\(V_\infty\)</span>（avg 项）与有限 <span class="math inline">\(p\)</span> 阈值</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb241 定理 5.1）</strong>：本篇给出一个固定 <span class="math inline">\(D\)</span> 图上的 <span class="math inline">\(V_\infty\)</span> 上界；无穷固定 <span class="math inline">\(D\)</span> 反例族、精确 <span class="math inline">\(V_\infty\)</span> 与达到 <span class="math inline">\(V_p&lt;0.039\)</span> 的显式 <span class="math inline">\(p\)</span> 阈值仍开放。</p>
+<hr />
+<h3 id="自检与量纲">§5 自检与量纲</h3>
+<p>所有 <span class="math inline">\(N,D,m,a\)</span> 与 <span class="math inline">\(V\)</span> 均为无量纲量（<span class="math inline">\(V\)</span> 为 <span class="math inline">\(C\)</span> 的方差量纲）。数值核对：<span class="math inline">\(40/1026=0.0389863548\)</span>；<span class="math inline">\(N^2=100\)</span>；上界/<span class="math inline">\(N^2=3.8986\times10^{-4}\)</span>；脚本判据 1/1 通过，运行 0.0 秒。 ## 收录 2 · 两张固定 D=4 C_L 图的 V∞ 上界对照：N=10,11 均指数小</p>
+<h3 id="摘要-2">摘要</h3>
+<p><strong>判定</strong>：两张固定 <span class="math inline">\(D=4\)</span> 的 <span class="math inline">\(C_L\)</span> 图（<span class="math inline">\(N=10\)</span> 与 <span class="math inline">\(N=11\)</span>）的固定极限 <span class="math inline">\(V_\infty\)</span> 均满足指数小上界： <span class="math display">\[
+V_\infty\le\frac{2m}{2^N+2}
+=\begin{cases}
+40/1026=0.0389863548,&amp; N=10,\ m=20,\\
+44/2050=0.0214634146,&amp; N=11,\ m=22.
+\end{cases}
+\tag{0.1}
+\]</span> 与 <span class="math inline">\(N^2\)</span> 之比分别为 <span class="math inline">\(3.90\times10^{-4}\)</span> 与 <span class="math inline">\(1.77\times10^{-4}\)</span>（§2，表 1）。</p>
+<hr />
+<h3 id="上界与依据">§1 上界与依据</h3>
+<p>由 Zb247 与 Zb247，两张图均满足 <span class="math inline">\(C_L\)</span>；由 Zb240 定理 5.1，在 <span class="math inline">\(C_L\)</span> 下 <span class="math display">\[
+V_\infty\le\frac{2m}{2^N+2},
+\tag{1.1}
+\]</span> 且 <span class="math inline">\(V_p\to V_\infty\)</span>。取两组 <span class="math inline">\((N,m)=(10,20),(11,22)\)</span> 得 (0.1)。</p>
+<p><strong>判定</strong>：两张固定 <span class="math inline">\(D=4\)</span> <span class="math inline">\(C_L\)</span> 图的 <span class="math inline">\(V_\infty\)</span> 上界分别为 <span class="math inline">\(0.038986\)</span> 与 <span class="math inline">\(0.021463\)</span>，均远小于对应 <span class="math inline">\(N^2\)</span>（§1，P1）。</p>
+<hr />
+<h3 id="数值对照">§2 数值对照</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(D\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(m\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(2m/(2^N+2)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(N^2\)</span></th>
+<th style="text-align: right;">上界 / <span class="math inline">\(N^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0.0389863548</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;"><span class="math inline">\(3.8986\times10^{-4}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">0.0214634146</td>
+<td style="text-align: right;">121</td>
+<td style="text-align: right;"><span class="math inline">\(1.7738\times10^{-4}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb260_vinf_two_candidates.py</code>，数据 <code>zb260_vinf_two_candidates.json</code>。）</p>
+<p><strong>判定</strong>：两个上界随 <span class="math inline">\(N\)</span> 从 10 到 11 继续下降；二者均小于 <span class="math inline">\(0.04\)</span>（§2，P2）。</p>
+<hr />
+<h3 id="判定与指针-1">§3 判定与指针</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">两图满足 <span class="math inline">\(C_L\)</span></td>
+<td style="text-align: left;">Zb247、Zb247</td>
+<td style="text-align: left;"><code>zb257_candidate_verified.py</code>、<code>zb259_candidate_n11_verified.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(V_\infty(10)\le0.038986\)</span></td>
+<td style="text-align: left;">Zb240 定理 5.1 + §1</td>
+<td style="text-align: left;"><code>zb260_vinf_two_candidates.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(V_\infty(11)\le0.021463\)</span></td>
+<td style="text-align: left;">Zb240 定理 5.1 + §1</td>
+<td style="text-align: left;"><code>zb260_vinf_two_candidates.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">两上界均远小于 <span class="math inline">\(N^2\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb260_vinf_two_candidates.json</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="边界-1">§4 边界</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">两张固定 <span class="math inline">\(D=4\)</span> <span class="math inline">\(C_L\)</span> 图的 <span class="math inline">\(V_\infty\)</span> 上界</td>
+<td style="text-align: left;">导出（<span class="math inline">\(C_L\)</span> + Zb240 定理 5.1）</td>
+<td style="text-align: left;">§1、§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">无穷固定 <span class="math inline">\(D\)</span> <span class="math inline">\(C_L\)</span> 图族（进而无穷反例族）</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">精确 <span class="math inline">\(V_\infty\)</span>（avg 项）与达到小 <span class="math inline">\(V_p\)</span> 的显式 <span class="math inline">\(p\)</span></td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb241 定理 5.1）</strong>：本篇给出两张固定 <span class="math inline">\(D=4\)</span> 图上的指数小 <span class="math inline">\(V_\infty\)</span> 上界；无穷图族、精确 <span class="math inline">\(V_\infty\)</span> 与显式 <span class="math inline">\(p\)</span> 阈值仍开放。</p>
+<hr />
+<h3 id="自检与量纲-1">§5 自检与量纲</h3>
+<p>所有 <span class="math inline">\(N,D,m\)</span> 与 <span class="math inline">\(V\)</span> 均为无量纲量（<span class="math inline">\(V\)</span> 为 <span class="math inline">\(C\)</span> 的方差量纲）。数值核对：<span class="math inline">\(40/1026=0.0389863548\)</span>、<span class="math inline">\(44/2050=0.0214634146\)</span>；两上界均 <span class="math inline">\(&lt;0.04\)</span>；脚本判据 1/1 通过，运行 0.0 秒。 ## 收录 3 · 两张固定 D=4 C_L 图的 V∞ 精确值：avg 项与上界减半</p>
+<h3 id="摘要-3">摘要</h3>
+<p><strong>判定</strong>：对两张固定 <span class="math inline">\(D=4\)</span> 的 <span class="math inline">\(C_L\)</span> 图，Zb240 公式中的 <span class="math inline">\(\mathrm{avg}\)</span> 项约为上界的一半，故实际固定极限 <span class="math inline">\(V_\infty\)</span> 约为上界的一半：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(m\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(a\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\mathrm{avg}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(2m/(2^N+2)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(V_\infty\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">5076</td>
+<td style="text-align: right;">0.0389863548</td>
+<td style="text-align: right;">0.0196606969</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">1024</td>
+<td style="text-align: right;">11160</td>
+<td style="text-align: right;">0.0214634146</td>
+<td style="text-align: right;">0.0108307927</td>
+</tr>
+</tbody>
+</table>
+<p>两个 <span class="math inline">\(V_\infty\)</span> 均满足 <span class="math display">\[
+V_\infty=\frac{2m}{2^N+2}-\frac{\mathrm{avg}}{a(a+1)},
+\tag{0.1}
+\]</span> 其中 <span class="math inline">\((a(a+1))\)</span> 分别为 <span class="math inline">\(262{,}656\)</span> 与 <span class="math inline">\(1{,}049{,}600\)</span>（§1、§2）。</p>
+<hr />
+<h3 id="计算式">§1 计算式</h3>
+<p>由 Zb240 定理 5.1，在 <span class="math inline">\(C_L\)</span> 下 <span class="math display">\[
+V_\infty=\frac{2m}{2^N+2}-\frac{\mathrm{avg}}{a(a+1)},\qquad
+\mathrm{avg}=\mathbb E_\beta\sum_\lambda\|P_\lambda e^{\mathrm i\beta B_+}C_+e^{-\mathrm i\beta B_+}P_\lambda\|_F^2.
+\tag{1.1}
+\]</span> 在 <span class="math inline">\(B\)</span> 的本征基中写 <span class="math inline">\(C_+&#39;=V^{\mathsf T}C_+V\)</span>、<span class="math inline">\(B=v_k\)</span>。由于 <span class="math inline">\(B\)</span> 的本征值为整数， <span class="math display">\[
+e^{\mathrm i\beta B}C_+e^{-\mathrm i\beta B}
+=\sum_{d\in\mathbb Z}e^{\mathrm i\beta d}A_d,
+\qquad
+A_d=V\bigl[(v_k-v_l=d)\,C&#39;\bigr]V^{\mathsf T}.
+\tag{1.2}
+\]</span> 对 <span class="math inline">\(\beta\)</span> 平均后只剩 <span class="math inline">\(d=d&#39;\)</span> 项： <span class="math display">\[
+\mathrm{avg}=\sum_{d}\sum_\lambda\|P_\lambda A_d P_\lambda\|_F^2.
+\tag{1.3}
+\]</span> 逐 <span class="math inline">\(d\)</span> 求和重建 <span class="math inline">\(C_+\)</span> 的误差为 <span class="math inline">\(1.8\times10^{-14}\)</span>（<span class="math inline">\(N=10\)</span>）与 <span class="math inline">\(2.8\times10^{-14}\)</span>（<span class="math inline">\(N=11\)</span>）。</p>
+<p><strong>判定</strong>：<span class="math inline">\(\mathrm{avg}\)</span> 可按 (1.3) 逐 <span class="math inline">\(d\)</span> 精确求和，无需对 <span class="math inline">\(\beta\)</span> 采样（§1，P1）。</p>
+<hr />
+<h3 id="数值-1">§2 数值</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: right;"><span class="math inline">\(N=10,D=4\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(N=11,D=4\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(m\)</span></td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(a\)</span></td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">1024</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{avg}\)</span></td>
+<td style="text-align: right;">5076</td>
+<td style="text-align: right;">11160</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(a(a+1)\)</span></td>
+<td style="text-align: right;">262656</td>
+<td style="text-align: right;">1049600</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(2m/(2^N+2)\)</span></td>
+<td style="text-align: right;">0.0389863548</td>
+<td style="text-align: right;">0.0214634146</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{avg}/[a(a+1)]\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.9326\times10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.0632\times10^{-2}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(V_\infty\)</span></td>
+<td style="text-align: right;">0.0196606969</td>
+<td style="text-align: right;">0.0108307927</td>
+</tr>
+<tr>
+<td style="text-align: left;">重建误差</td>
+<td style="text-align: right;"><span class="math inline">\(1.8\times10^{-14}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.8\times10^{-14}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb261_vinf_exact_two.py</code>，数据 <code>zb261_vinf_exact_two.json</code>。）</p>
+<p><strong>判定</strong>：<span class="math inline">\(N=10\)</span> 的 <span class="math inline">\(V_\infty=0.0196607\)</span>、<span class="math inline">\(N=11\)</span> 的 <span class="math inline">\(V_\infty=0.0108308\)</span>；两图的实际 <span class="math inline">\(V_\infty\)</span> 分别约为上界 <span class="math inline">\(0.038986\)</span>、<span class="math inline">\(0.021463\)</span> 的一半（§2，P2）。</p>
+<hr />
+<h3 id="判定与指针-2">§3 判定与指针</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{avg}\)</span> 的 Fourier 块求和式 (1.3)</td>
+<td style="text-align: left;">§1</td>
+<td style="text-align: left;"><code>zb261_vinf_exact_two.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=10\)</span>：<span class="math inline">\(\mathrm{avg}=5076\)</span>、<span class="math inline">\(V_\infty=0.0196607\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb261_vinf_exact_two.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=11\)</span>：<span class="math inline">\(\mathrm{avg}=11160\)</span>、<span class="math inline">\(V_\infty=0.0108308\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb261_vinf_exact_two.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">实际 <span class="math inline">\(V_\infty\)</span> 约为 Zb251 上界的一半</td>
+<td style="text-align: left;">§2</td>
+<td style="text-align: left;"><code>zb261_vinf_exact_two.py</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="边界-2">§4 边界</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">两图 <span class="math inline">\(V_\infty\)</span> 与 <span class="math inline">\(\mathrm{avg}\)</span> 的数值</td>
+<td style="text-align: left;">数值（Fourier 块求和，重建误差 <span class="math inline">\(10^{-14}\)</span>）</td>
+<td style="text-align: left;">§1、§2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{avg}\)</span> 的精确有理/整数证明</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">无穷固定 <span class="math inline">\(D\)</span> <span class="math inline">\(C_L\)</span> 图族</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb241 定理 5.1）</strong>：本篇给出两张固定 <span class="math inline">\(D=4\)</span> 图上 <span class="math inline">\(V_\infty\)</span> 的高精度数值；<span class="math inline">\(\mathrm{avg}\)</span> 的精确整数证明与无穷图族仍开放。</p>
+<hr />
+<h3 id="自检与量纲-2">§5 自检与量纲</h3>
+<p>所有 <span class="math inline">\(N,m,a\)</span>、<span class="math inline">\(\mathrm{avg}\)</span> 与 <span class="math inline">\(V_\infty\)</span> 均为无量纲量。数值核对：<span class="math inline">\(N=10\)</span>：<span class="math inline">\(\mathrm{avg}=5076\)</span>、<span class="math inline">\(V_\infty=0.0196606969\)</span>、重建误差 <span class="math inline">\(1.8\times10^{-14}\)</span>；<span class="math inline">\(N=11\)</span>：<span class="math inline">\(\mathrm{avg}=11160\)</span>、<span class="math inline">\(V_\infty=0.0108307927\)</span>、重建误差 <span class="math inline">\(2.8\times10^{-14}\)</span>；脚本判据 1/1 通过，运行 0.9 秒。 ## 收录 4 · 固定 D=4 C_L 图的深层方差 V_p 数值扫描：p=30 时远小于 N²</p>
+<h3 id="摘要-4">摘要</h3>
+<p><strong>判定</strong>：对两张固定 <span class="math inline">\(D=4\)</span> 的 <span class="math inline">\(C_L\)</span> 图（<span class="math inline">\(N=10\)</span>、<span class="math inline">\(N=11\)</span>），<span class="math inline">\(V_p\)</span> 随深度下降，在 <span class="math inline">\(p=30\gg\log_2N\)</span> 时分别为 <span class="math inline">\(0.0210\pm0.0034\)</span> 与 <span class="math inline">\(0.00945\pm0.00222\)</span>，均远小于 <span class="math inline">\(N^2\)</span>：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p=10\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p=20\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p=30\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(N^2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p=30\)</span> 比 <span class="math inline">\(N^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;"><span class="math inline">\(0.778\pm0.316\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0471\pm0.0158\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0210\pm0.0034\)</span></td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;"><span class="math inline">\(2.10\times10^{-4}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;"><span class="math inline">\(0.627\pm0.379\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0305\pm0.0060\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.00945\pm0.00222\)</span></td>
+<td style="text-align: right;">121</td>
+<td style="text-align: right;"><span class="math inline">\(7.81\times10^{-5}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(p=30\)</span> 的数值接近对应的 <span class="math inline">\(V_\infty\)</span>（Zb251：<span class="math inline">\(0.01966\)</span> 与 <span class="math inline">\(0.01083\)</span>）；扫描为随机参数平均，不作渐近判定。</p>
+<hr />
+<h3 id="设定">§1 设定</h3>
+<p><span class="math inline">\(V_p=\operatorname{Tr}\bigl(C^{\otimes2}(\mathcal T^p-\mathcal T_{\rm ind}\mathcal T^{p-1})\rho_0^{\otimes2}\bigr)\)</span>（Zb238 §4）。按 Zb242 的深层扫描口径：固定 <span class="math inline">\(p\)</span>，随机均匀取其余 <span class="math inline">\(2p-1\)</span> 个参数 <span class="math inline">\(M=30\)</span> 次，对最后一个 <span class="math inline">\(\gamma_p\)</span> 在 <span class="math inline">\(24\)</span> 点网格上计算 <span class="math inline">\(\operatorname{Var}_{\gamma_p}[C]\)</span>（脚本 <code>zb242_connected_deep_phase.py</code> 的 <code>var_last</code>）。</p>
+<p><strong>判定</strong>：扫描量是 <span class="math inline">\(\mathbb E_{\theta\setminus\gamma_p}\operatorname{Var}_{\gamma_p}[C]\)</span> 的采样均值（§1，P1）。</p>
+<hr />
+<h3 id="数值-2">§2 数值</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(D\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p\)</span></th>
+<th style="text-align: right;">均值</th>
+<th style="text-align: right;">标准误</th>
+<th style="text-align: right;"><span class="math inline">\(N^2\)</span></th>
+<th style="text-align: right;">均值/<span class="math inline">\(N^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.777880</td>
+<td style="text-align: right;">0.315864</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;"><span class="math inline">\(7.78\times10^{-3}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0.047077</td>
+<td style="text-align: right;">0.015761</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;"><span class="math inline">\(4.71\times10^{-4}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0.021009</td>
+<td style="text-align: right;">0.003429</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;"><span class="math inline">\(2.10\times10^{-4}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.627076</td>
+<td style="text-align: right;">0.379559</td>
+<td style="text-align: right;">121</td>
+<td style="text-align: right;"><span class="math inline">\(5.18\times10^{-3}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0.030483</td>
+<td style="text-align: right;">0.006045</td>
+<td style="text-align: right;">121</td>
+<td style="text-align: right;"><span class="math inline">\(2.52\times10^{-4}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0.009446</td>
+<td style="text-align: right;">0.002224</td>
+<td style="text-align: right;">121</td>
+<td style="text-align: right;"><span class="math inline">\(7.81\times10^{-5}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb264_deep_variance_candidates.py</code>，数据 <code>zb264_deep_variance_candidates.json</code>。）</p>
+<p><strong>判定</strong>：两图在 <span class="math inline">\(p=30\)</span> 时 <span class="math inline">\(V_p/N^2&lt;3\times10^{-4}\)</span>，且 <span class="math inline">\(V_p\)</span> 随 <span class="math inline">\(p\)</span> 从 <span class="math inline">\(10\)</span> 到 <span class="math inline">\(30\)</span> 下降约 <span class="math inline">\(37\)</span> 倍（<span class="math inline">\(N=10\)</span>）与 <span class="math inline">\(66\)</span> 倍（<span class="math inline">\(N=11\)</span>）（§2，P2）。</p>
+<hr />
+<h3 id="判定与指针-3">§3 判定与指针</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=10\)</span> 图 <span class="math inline">\(p=30\)</span>：<span class="math inline">\(V_p=0.0210\pm0.0034\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb264_deep_variance_candidates.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=11\)</span> 图 <span class="math inline">\(p=30\)</span>：<span class="math inline">\(V_p=0.00945\pm0.00222\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb264_deep_variance_candidates.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">两图 <span class="math inline">\(p=30\)</span> 的 <span class="math inline">\(V_p\)</span> 远小于 <span class="math inline">\(N^2\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb264_deep_variance_candidates.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">两图 <span class="math inline">\(V_p\)</span> 随 <span class="math inline">\(p\)</span> 下降</td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb264_deep_variance_candidates.json</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="边界-3">§4 边界</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">两图 <span class="math inline">\(p=10,20,30\)</span> 的 <span class="math inline">\(V_p\)</span> 数值</td>
+<td style="text-align: left;">数值（<span class="math inline">\(M=30\)</span> 随机参数平均）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">深层 <span class="math inline">\(V_p\)</span> 的渐近标度</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">无穷固定 <span class="math inline">\(D\)</span> 反例族</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb241 定理 5.1）</strong>：本篇给出两张固定 <span class="math inline">\(D=4\)</span> <span class="math inline">\(C_L\)</span> 图在 <span class="math inline">\(p=30\)</span> 的方差数值；渐近标度与无穷反例族仍开放。</p>
+<hr />
+<h3 id="自检与量纲-3">§5 自检与量纲</h3>
+<p><span class="math inline">\(N,p,M\)</span>、<span class="math inline">\(V_p\)</span> 均为无量纲量。数值核对：<span class="math inline">\(N=10\)</span>：<span class="math inline">\(p=10,20,30\)</span> 均值 <span class="math inline">\(0.7779,0.04708,0.02101\)</span>；<span class="math inline">\(N=11\)</span>：<span class="math inline">\(0.6271,0.03048,0.009446\)</span>；<span class="math inline">\(p=30\)</span> 比值 <span class="math inline">\(2.10\times10^{-4}\)</span> 与 <span class="math inline">\(7.81\times10^{-5}\)</span>；脚本判据 1/1 通过，运行 32.0 秒。 ## 收录 5 · 固定 D=4 C_L 图的 p=60 深层方差：0.0191 与 0.0124，接近 V∞</p>
+<h3 id="摘要-5">摘要</h3>
+<p><strong>判定</strong>：两张固定 <span class="math inline">\(D=4\)</span> 的 <span class="math inline">\(C_L\)</span> 图在 <span class="math inline">\(p=60\)</span> 时 <span class="math inline">\(V_p\)</span> 分别为 <span class="math inline">\(0.01908\pm0.00380\)</span>（<span class="math inline">\(N=10\)</span>）与 <span class="math inline">\(0.01245\pm0.00233\)</span>（<span class="math inline">\(N=11\)</span>），与 Zb251 的 <span class="math inline">\(V_\infty=0.0196607\)</span>、<span class="math inline">\(0.0108308\)</span> 在标准误内一致，且均远小于 <span class="math inline">\(N^2\)</span>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(M\)</span></th>
+<th style="text-align: right;">均值 <span class="math inline">\(V_p\)</span></th>
+<th style="text-align: right;">标准误</th>
+<th style="text-align: right;"><span class="math inline">\(N^2\)</span></th>
+<th style="text-align: right;">均值/<span class="math inline">\(N^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0.019076</td>
+<td style="text-align: right;">0.003797</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;"><span class="math inline">\(1.91\times10^{-4}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0.012449</td>
+<td style="text-align: right;">0.002333</td>
+<td style="text-align: right;">121</td>
+<td style="text-align: right;"><span class="math inline">\(1.03\times10^{-4}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb276_deep_variance_p60.py</code>，数据 <code>zb276_deep_variance_p60.json</code>。）</p>
+<hr />
+<h3 id="设定-1">§1 设定</h3>
+<p>按 Zb242 的深层扫描口径：固定 <span class="math inline">\(p=60\)</span>，随机均匀取其余 <span class="math inline">\(119\)</span> 个参数 <span class="math inline">\(M=30\)</span> 次，对最后一个 <span class="math inline">\(\gamma_p\)</span> 在 <span class="math inline">\(24\)</span> 点网格上计算 <span class="math inline">\(\operatorname{Var}_{\gamma_p}[C]\)</span>（函数 <code>var_last</code>）。两图与 Zb247、Zb247 一致，<span class="math inline">\(N=10\)</span>（<span class="math inline">\(m=20\)</span>）与 <span class="math inline">\(N=11\)</span>（<span class="math inline">\(m=22\)</span>）。</p>
+<p><strong>判定</strong>：扫描量是 <span class="math inline">\(\mathbb E_{\theta\setminus\gamma_p}\operatorname{Var}_{\gamma_p}[C]\)</span> 的采样均值（§1，P1）。</p>
+<hr />
+<h3 id="数值-3">§2 数值</h3>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(D\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p\)</span></th>
+<th style="text-align: right;">均值</th>
+<th style="text-align: right;">标准误</th>
+<th style="text-align: right;"><span class="math inline">\(N^2\)</span></th>
+<th style="text-align: right;">均值/<span class="math inline">\(N^2\)</span></th>
+<th style="text-align: right;">运行时间（秒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">0.019076</td>
+<td style="text-align: right;">0.003797</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;"><span class="math inline">\(1.91\times10^{-4}\)</span></td>
+<td style="text-align: right;">12.0</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">0.012449</td>
+<td style="text-align: right;">0.002333</td>
+<td style="text-align: right;">121</td>
+<td style="text-align: right;"><span class="math inline">\(1.03\times10^{-4}\)</span></td>
+<td style="text-align: right;">18.1</td>
+</tr>
+</tbody>
+</table>
+<p>（§2，表 1；脚本 <code>zb276_deep_variance_p60.py</code>，数据 <code>zb276_deep_variance_p60.json</code>。）</p>
+<p><strong>判定</strong>：<span class="math inline">\(N=10\)</span> 的 <span class="math inline">\(p=60\)</span> <span class="math inline">\(V_p\)</span> 与 <span class="math inline">\(V_\infty\)</span> 差 <span class="math inline">\(-0.000584\)</span>（<span class="math inline">\(0.15\)</span> 个标准误）；<span class="math inline">\(N=11\)</span> 差 <span class="math inline">\(+0.001619\)</span>（<span class="math inline">\(0.69\)</span> 个标准误）；两图均远小于 <span class="math inline">\(N^2\)</span>（§2，P2）。</p>
+<hr />
+<h3 id="判定与指针-4">§3 判定与指针</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">脚本/数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=10,p=60\)</span>：<span class="math inline">\(V_p=0.01908\pm0.00380\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb276_deep_variance_p60.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=11,p=60\)</span>：<span class="math inline">\(V_p=0.01245\pm0.00233\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb276_deep_variance_p60.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">与 <span class="math inline">\(V_\infty\)</span> 在标准误内一致</td>
+<td style="text-align: left;">§2 + Zb251</td>
+<td style="text-align: left;"><code>zb276_deep_variance_p60.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">两图 <span class="math inline">\(V_p\ll N^2\)</span></td>
+<td style="text-align: left;">§2 表 1</td>
+<td style="text-align: left;"><code>zb276_deep_variance_p60.json</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="边界-4">§4 边界</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">两图 <span class="math inline">\(p=60\)</span> 的 <span class="math inline">\(V_p\)</span> 数值</td>
+<td style="text-align: left;">数值（<span class="math inline">\(M=30\)</span> 随机参数平均）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">深层 <span class="math inline">\(V_p\)</span> 的渐近标度</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">无穷固定 <span class="math inline">\(D\)</span> 反例族</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">§4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放（背靠 Zb241 定理 5.1）</strong>：本篇给出两张固定 <span class="math inline">\(D=4\)</span> <span class="math inline">\(C_L\)</span> 图在 <span class="math inline">\(p=60\)</span> 的方差数值；渐近标度与无穷反例族仍开放。</p>
+<hr />
+<h3 id="自检与量纲-4">§5 自检与量纲</h3>
+<p><span class="math inline">\(N,p,M\)</span>、<span class="math inline">\(V_p\)</span> 均为无量纲量。数值核对：<span class="math inline">\(N=10\)</span>：<span class="math inline">\(0.0190763\pm0.0037967\)</span>；<span class="math inline">\(N=11\)</span>：<span class="math inline">\(0.0124495\pm0.0023334\)</span>；比值 <span class="math inline">\(1.91\times10^{-4}\)</span>、<span class="math inline">\(1.03\times10^{-4}\)</span>；脚本判据 1/1 通过，运行 31.1 秒。 ## 收录 6 · QAOA 连通正则四缺口：已证判定与未证项总表</p>
+<h3 id="摘要-6">摘要</h3>
+<p><strong>判定</strong>：四项缺口的已证结论、数值实例与未证项汇总如下（各条的判定与指针在 §1–§4）：</p>
+<ol type="1">
+<li><strong>缺口 1（<span class="math inline">\(C_L\)</span> 图族）</strong>：有可判定充分判据（Zb247），有 Frucht 图的障碍实例（Zb247），有 <span class="math inline">\(N=10,D=4\)</span> 与 <span class="math inline">\(N=11,D=4\)</span> 两张经残差界证书的 <span class="math inline">\(C_L\)</span> 图（Zb247、Zb247）；无穷固定 <span class="math inline">\(D\)</span> <span class="math inline">\(C_L\)</span> 图族开放（背靠 Zb241 定理 5.1）。</li>
+<li><strong>缺口 2（<span class="math inline">\(\tau_N\)</span>）</strong>：<span class="math inline">\(N=4\)</span> 真 gap 与单拷贝 gap 已测（Zb243）；<span class="math inline">\(N=2..6\)</span> 全部 11 张连通正则图的 <span class="math inline">\(\tau_{\rm fix}\)</span> 已得（Zb248）；同 <span class="math inline">\(N,D\)</span> 的 <span class="math inline">\(14\)</span> 对 <span class="math inline">\(6\)</span> 分离与单拷贝谱隙时间尺度的高估已记录（Zb248、Zb248）；固定 <span class="math inline">\(D\)</span> 一致界开放（背靠 Zb242 定理 5.1）。</li>
+<li><strong>缺口 3（端到端成功率）</strong>：噪声、有限采样、驻点、小邻域初值、全环面初值与 <span class="math inline">\(p=1\)</span> 表达能力均有精确分离或数值实例（Zb249–Zb249、Zb250、Zb250、Zb250、Zb250、Zb250）；一般 <span class="math inline">\(N,p\)</span> 的严格下界开放（背靠 Zb241 定理 5.1）。</li>
+<li><strong>缺口 4（深层 <span class="math inline">\(V_p\)</span>）</strong>：两张固定 <span class="math inline">\(D=4\)</span> <span class="math inline">\(C_L\)</span> 图的 <span class="math inline">\(V_\infty\)</span> 上界与精确值（Zb251、Zb251、Zb251）及 <span class="math inline">\(p=30\)</span> 的 <span class="math inline">\(V_p\)</span> 数值（Zb251）均远小于 <span class="math inline">\(N^2\)</span>；无穷固定 <span class="math inline">\(D\)</span> 反例族开放（背靠 Zb241 定理 5.1）。</li>
+</ol>
+<hr />
+<h3 id="缺口-1c_l-与固定-d-图族">§1 缺口 1：<span class="math inline">\(C_L\)</span> 与固定 <span class="math inline">\(D\)</span> 图族</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">指针</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">简单谱-循环充分判据：<span class="math inline">\(H=C+tB\)</span> 简单谱、谱差两两不同、<span class="math inline">\(X=[C,B]\)</span> 在 <span class="math inline">\(H\)</span> 本征基全非对角项非零 <span class="math inline">\(\Rightarrow\operatorname{Lie}(C,B)=\mathfrak{sl}_a\)</span></td>
+<td style="text-align: left;">Zb247 定理 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Frucht 图（<span class="math inline">\(N=12,D=3\)</span>）满足简单谱但不满足 <span class="math inline">\(C_L\)</span>：<span class="math inline">\(Cv=-2v\)</span>、<span class="math inline">\(Bv=0\)</span> 为公共本征向量</td>
+<td style="text-align: left;">Zb247</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=10,D=4\)</span> 图（<span class="math inline">\(m=20\)</span>）：残差界证书给出 <span class="math inline">\(\operatorname{Lie}(C,B)=\mathfrak{sl}_{512}\)</span></td>
+<td style="text-align: left;">Zb247 §1、§2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=11,D=4\)</span> 图（<span class="math inline">\(m=22\)</span>）：残差界证书给出 <span class="math inline">\(\operatorname{Lie}(C,B)=\mathfrak{sl}_{1024}\)</span></td>
+<td style="text-align: left;">Zb247 §1、§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">固定 <span class="math inline">\(D\)</span> 无穷 <span class="math inline">\(C_L\)</span> 图族开放（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">Zb241 §5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定</strong>：<span class="math inline">\(C_L\)</span> 判据与两张固定 <span class="math inline">\(D=4\)</span> 的计算机辅助证书成立；无穷固定 <span class="math inline">\(D\)</span> 图族开放（背靠 Zb241 定理 5.1）。</p>
+<hr />
+<h3 id="缺口-2双拷贝通道混合时间-tau_n">§2 缺口 2：双拷贝通道混合时间 <span class="math inline">\(\tau_N\)</span></h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">指针</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=4\)</span> 六图真 gap 与单拷贝 gap 相差 <span class="math inline">\(&gt;0.06\)</span>；<span class="math inline">\(K_4\)</span> 真 gap <span class="math inline">\(1/4\)</span>、单拷贝 <span class="math inline">\(9/16\)</span></td>
+<td style="text-align: left;">Zb243 §2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=4\)</span> 六图的谱隙时间尺度 <span class="math inline">\(\tau_{\rm gap}\)</span> 均大于单拷贝时间尺度</td>
+<td style="text-align: left;">Zb248 §2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=2..6\)</span> 全部 11 张连通正则图 <span class="math inline">\(\tau_{\rm fix}\)</span>：<span class="math inline">\(1,2,5,4,9,4,16,6,14,12,5\)</span></td>
+<td style="text-align: left;">Zb248 §2</td>
+</tr>
+<tr>
+<td style="text-align: left;">同 <span class="math inline">\(N=6,D=3\)</span>：棱柱 <span class="math inline">\(\tau_{\rm fix}=14\)</span>、<span class="math inline">\(K_{3,3}=6\)</span></td>
+<td style="text-align: left;">Zb248 §2</td>
+</tr>
+<tr>
+<td style="text-align: left;">单拷贝 gap 时间尺度在 <span class="math inline">\(N=5,6\)</span> 七图上均大于精确 <span class="math inline">\(\tau_{\rm fix}\)</span>，最大比 <span class="math inline">\(4.5\)</span>（棱柱 <span class="math inline">\(63\)</span> 对 <span class="math inline">\(14\)</span>）</td>
+<td style="text-align: left;">Zb248 §2</td>
+</tr>
+<tr>
+<td style="text-align: left;">固定 <span class="math inline">\(D\)</span> 图族 <span class="math inline">\(\tau_N\)</span> 一致上界开放（背靠 Zb242 定理 5.1）</td>
+<td style="text-align: left;">Zb242 定理 5.1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定</strong>：<span class="math inline">\(N\le6\)</span> 全部连通正则图的精确 <span class="math inline">\(\tau_{\rm fix}\)</span> 与同 <span class="math inline">\(D\)</span> 分离成立；固定 <span class="math inline">\(D\)</span> 一致界与 <span class="math inline">\(N\)</span> 标度开放（背靠 Zb242 定理 5.1）。</p>
+<hr />
+<h3 id="缺口-3端到端训练成功率">§3 缺口 3：端到端训练成功率</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">指针</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">噪声分离：<span class="math inline">\(\rho_{p,q}=q^p\rho_p+(1-q^p)I/d\)</span>；有限采样分离 <span class="math inline">\(S_M=1-(1-P_{\rm succ})^M\)</span>；原点 <span class="math inline">\(\theta=0\)</span> 为驻点</td>
+<td style="text-align: left;">Zb249 §2–§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">小邻域初值（<span class="math inline">\(N=2\)</span> 边、<span class="math inline">\(p=1\)</span>、<span class="math inline">\(\delta=10^{-4}\)</span>）梯度下降成功 <span class="math inline">\(0/200\)</span>，同图 <span class="math inline">\(V_1&gt;0\)</span></td>
+<td style="text-align: left;">Zb249 §3</td>
+</tr>
+<tr>
+<td style="text-align: left;">噪声上界与小邻域+噪声+有限采样联合上界</td>
+<td style="text-align: left;">Zb249、Zb249 §1、§2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=2\)</span> 边、<span class="math inline">\(p=1\)</span> 全环面随机初值 BFGS <span class="math inline">\(300/300\)</span> 成功</td>
+<td style="text-align: left;">Zb250</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=2\)</span> 边、<span class="math inline">\(p=1\)</span> 噪声+有限采样精确曲线：最大单次 <span class="math inline">\((1+q)/2\)</span>，<span class="math inline">\(M\)</span> 次 <span class="math inline">\(1-(1-(1+q)/2)^M\)</span></td>
+<td style="text-align: left;">Zb250 §1、§2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=2\)</span> 边、<span class="math inline">\(p=2\)</span> 全环面随机初值 <span class="math inline">\(100/100\)</span> 成功；<span class="math inline">\(C_4\)</span>、<span class="math inline">\(p=2\)</span> 全环面 <span class="math inline">\(100/100\)</span> 达基态</td>
+<td style="text-align: left;">Zb250、Zb250 §2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_4\)</span>、<span class="math inline">\(p=1\)</span>：最大基态测量概率 <span class="math inline">\(0.539854\)</span>、最小 <span class="math inline">\(F=-2\)</span>；阈值 <span class="math inline">\(0.9\)</span> 下成功率 <span class="math inline">\(0\)</span> 而 <span class="math inline">\(V_1&gt;0\)</span></td>
+<td style="text-align: left;">Zb250 §2</td>
+</tr>
+<tr>
+<td style="text-align: left;">一般 <span class="math inline">\(N,p\)</span> 严格成功率下界开放（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">Zb241 定理 5.1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定</strong>：噪声、有限采样、驻点、小邻域初值、全环面初值与 <span class="math inline">\(p=1\)</span> 表达能力的分离成立；一般 <span class="math inline">\(N,p\)</span> 严格下界开放（背靠 Zb241 定理 5.1）。</p>
+<hr />
+<h3 id="缺口-4固定-d-连通正则图的深层-v_p">§4 缺口 4：固定 <span class="math inline">\(D\)</span> 连通正则图的深层 <span class="math inline">\(V_p\)</span></h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">指针</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=10,D=4\)</span> <span class="math inline">\(C_L\)</span> 图：<span class="math inline">\(V_\infty\le40/1026=0.038986\)</span></td>
+<td style="text-align: left;">Zb251 §1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=10,11,D=4\)</span> <span class="math inline">\(C_L\)</span> 图：<span class="math inline">\(V_\infty\le0.038986,0.021463\)</span></td>
+<td style="text-align: left;">Zb251 §2</td>
+</tr>
+<tr>
+<td style="text-align: left;">两图精确 <span class="math inline">\(V_\infty=0.0196607,0.0108308\)</span>（<span class="math inline">\(\mathrm{avg}=5076,11160\)</span>）</td>
+<td style="text-align: left;">Zb251 §2</td>
+</tr>
+<tr>
+<td style="text-align: left;">两图 <span class="math inline">\(p=30\)</span>：<span class="math inline">\(V_p=0.0210\pm0.0034\)</span>、<span class="math inline">\(0.00945\pm0.00222\)</span>，均远小于 <span class="math inline">\(N^2\)</span></td>
+<td style="text-align: left;">Zb251 §2</td>
+</tr>
+<tr>
+<td style="text-align: left;">固定 <span class="math inline">\(D\)</span> 无穷反例族开放（背靠 Zb241 定理 5.1）</td>
+<td style="text-align: left;">Zb241 定理 5.1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定</strong>：两张固定 <span class="math inline">\(D=4\)</span> <span class="math inline">\(C_L\)</span> 图的 <span class="math inline">\(V_\infty\)</span> 与 <span class="math inline">\(p=30\)</span> <span class="math inline">\(V_p\)</span> 远小于 <span class="math inline">\(N^2\)</span>；无穷固定 <span class="math inline">\(D\)</span> 反例族开放（背靠 Zb241 定理 5.1）。</p>
+<hr />
+<h3 id="未证项背靠-zb241-定理-5.1-或-zb242-定理-5.1与下一步">§5 未证项（背靠 Zb241 定理 5.1 或 Zb242 定理 5.1）与下一步</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">缺口</th>
+<th style="text-align: left;">未证项</th>
+<th style="text-align: left;">背靠</th>
+<th style="text-align: left;">下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">无穷固定 <span class="math inline">\(D\)</span> <span class="math inline">\(C_L\)</span> 图族；残差证书的独立形式化复证</td>
+<td style="text-align: left;">Zb241 定理 5.1</td>
+<td style="text-align: left;">构造可证无穷族；对 Zb247/Zb247 残差做区间算术复证</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">固定 <span class="math inline">\(D\)</span> 图族 <span class="math inline">\(\tau_N\)</span> 一致界；<span class="math inline">\(N\)</span> 标度；慢/快混合分类</td>
+<td style="text-align: left;">Zb242 定理 5.1</td>
+<td style="text-align: left;">对固定 <span class="math inline">\(D\)</span> 图族给 <span class="math inline">\(\tau_N\)</span> 的一致上界或反例族</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">一般 <span class="math inline">\(N,p\)</span> 噪声+采样+局部极小下的严格成功率下界；<span class="math inline">\(p=1\)</span> 表达能力一般上界</td>
+<td style="text-align: left;">Zb241 定理 5.1</td>
+<td style="text-align: left;">将 Zb250 的基态概率上界推广到一般图，并与优化器保证合并</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">固定 <span class="math inline">\(D\)</span> 无穷反例族；<span class="math inline">\(\mathrm{avg}\)</span> 的精确整数证明；显式 <span class="math inline">\(p\)</span> 阈值</td>
+<td style="text-align: left;">Zb241 定理 5.1</td>
+<td style="text-align: left;">由两张 <span class="math inline">\(C_L\)</span> 图构造无穷族；证明 <span class="math inline">\(\mathrm{avg}\)</span> 的精确值并给出 <span class="math inline">\(p\)</span> 阈值</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定</strong>：四项缺口的已证结论与未证项以本表为准；未证项均背靠 Zb241 定理 5.1 或 Zb242 定理 5.1。</p>
+<hr />
+<h3 id="自检与量纲-5">§6 自检与量纲</h3>
+<p>所有 <span class="math inline">\(N,D,m,a,p,\tau\)</span>、概率与方差均为无量纲量。数值核对（脚本 <code>zb274_four_gap_ledger.py</code>，数据 <code>zb274_four_gap_ledger.json</code>）：两张 <span class="math inline">\(C_L\)</span> 证书 <code>ok=True</code>；<span class="math inline">\(N=2..6\)</span> 正则图 11 张；<span class="math inline">\(N=2,p=1,q=0.9\)</span> 最大噪声成功率 <span class="math inline">\(0.95\)</span>；<span class="math inline">\(C_4,p=1\)</span> 最大基态概率 <span class="math inline">\(0.539854\)</span>；<span class="math inline">\(C_4,p=2\)</span> 成功数 <span class="math inline">\(100\)</span>；两图 <span class="math inline">\(V_\infty=0.0196607,0.0108308\)</span>；两图 <span class="math inline">\(p=30\)</span> <span class="math inline">\(V_p=0.0210,0.00945\)</span>；脚本判据 1/1 通过，运行 0.0 秒。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb251,
+  title  = {固定 D=4 C_L 图的 V∞ 与 V_p、以及四缺口总表},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb251},
+  url    = {https://sdoygb.github.io/Zero/Zb251/}
+}</pre></div><div class="nav"><a href="../Zb250/">← Zb250</a><a href="../Zb278/">Zb278 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

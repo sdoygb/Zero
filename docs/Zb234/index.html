@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb234 · 深度窗口的反例：D=1 匹配图对所有深度保持 Ω(N²)</title>
+<meta name="description" content="深度窗口的反例：D=1 匹配图对所有深度保持 Ω(N²)">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb234 · 深度窗口的反例：D=1 匹配图对所有深度保持 Ω(N²)</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb224（定理 8.6–8.7 Fejér 界、推论 8.10）、Zb230（固定 p 全参数）、Zb232（深度窗口）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb234_depth_counterexample.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb234_depth_counterexample.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-14</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zb232 整理出的 Fejér 深度界 <span class="math inline">\(\mathcal V_p\ge5^{-(p-1)}N^2D^22^{-2D-2}\)</span> 给出 <span class="math inline">\(p=O(\log N)\)</span> 的窗口。本篇给出<strong>反例</strong>：对 <span class="math inline">\(D=1\)</span> 的匹配图（<span class="math inline">\(N=2M\)</span> 个顶点、<span class="math inline">\(M\)</span> 条独立边），末层方差对<strong>所有</strong> <span class="math inline">\(p\ge1\)</span> 有精确式 <span class="math display">\[
+\mathbb E_{\theta_{\ne\gamma_p}}\operatorname{Var}_{\gamma_p}[C]
+\ =\ M^2\Bigl(\frac16+\frac{1}{12}4^{-(p-1)}\Bigr)
+\ =\ \frac{N^2}{24}+\frac{N^2}{48\cdot4^{p-1}}
+\ \ge\ \frac{N^2}{24}.
+\tag{0.1}
+\]</span> 因此，对任意 <span class="math inline">\(p\)</span>（包括 <span class="math inline">\(p\gg\log N\)</span>）方差都保持 <span class="math inline">\(\Omega(N^2)\)</span>，<strong>没有深度衰减</strong>。更一般地，<span class="math inline">\(M\)</span> 个同构固定分量的不交并 <span class="math inline">\(G^{\sqcup M}\)</span> 满足 <span class="math display">\[
+\mathcal V_p(G^{\sqcup M})=M^2\,\mathcal V_p(G_{\text{单分量}});
+\tag{0.2}
+\]</span> 若单分量对所有 <span class="math inline">\(p\)</span> 有正下界 <span class="math inline">\(c_H\)</span>，则总图对所有 <span class="math inline">\(p\)</span> 有 <span class="math inline">\(M^2c_H=\Omega(N^2)\)</span> 下界。<span class="math inline">\(D=2,3\)</span> 的固定小分量 <span class="math inline">\(C_3,C_4,C_5,K_4\)</span> 在 <span class="math inline">\(p=1\)</span>–<span class="math inline">\(20\)</span> 数值上均保持正下界。</p>
+<p><strong>判定</strong>：Zb224/Zb232 的 Fejér 界仍是正确下界，但 <span class="math inline">\(p=O(\log N)\)</span> 不是<strong>任意 <span class="math inline">\(D\)</span>-正则图</strong>上的普遍深度壁垒；至少 <span class="math inline">\(D=1\)</span> 匹配类对所有深度保持 <span class="math inline">\(\Omega(N^2)\)</span>。连通图（<span class="math inline">\(D\ge2\)</span>）中 <span class="math inline">\(p\)</span> 与 <span class="math inline">\(N\)</span> 同时增长的情形仍开放。</p>
+<hr />
+<h2 id="匹配图的主定理">§1 匹配图的主定理</h2>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（匹配图与末层方差）.</strong> 取 <span class="math inline">\(D=1\)</span> 的匹配图 <span class="math inline">\(G_M\)</span>：<span class="math inline">\(M\)</span> 条互不相交的边 <span class="math inline">\(\{2j,2j+1\}\)</span>（<span class="math inline">\(j=0,\dots,M-1\)</span>），<span class="math inline">\(N=2M\)</span>。<span class="math inline">\(C=\sum_{e}Z_e\)</span>，<span class="math inline">\(B=\sum_iX_i\)</span>，<span class="math inline">\(p\)</span> 层线路 <span class="math inline">\(|\psi\rangle=M_pP_p\cdots M_1P_1|+\rangle\)</span>，<span class="math inline">\(M_k=e^{-i\beta_kB}\)</span>，<span class="math inline">\(P_k=e^{-i\gamma_kC}\)</span>。记 <span class="math display">\[
+\mathcal V_p(G_M):=\mathbb E_{\beta_1,\dots,\beta_p,\gamma_1,\dots,\gamma_{p-1}}
+\operatorname{Var}_{\gamma_p}[C].
+\tag{1.1}
+\]</span></p>
+</blockquote>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1（匹配图全深度下界）.</strong> 对任意 <span class="math inline">\(M\ge1\)</span>、任意 <span class="math inline">\(p\ge1\)</span>， <span class="math display">\[
+\mathcal V_p(G_M)=M^2\Bigl(\frac16+\frac{1}{12}4^{-(p-1)}\Bigr)
+\ge\frac{N^2}{24}.
+\tag{1.2}
+\]</span> 特别地，<span class="math inline">\(\mathcal V_p(G_M)\)</span> 不随 <span class="math inline">\(p\)</span> 指数衰减；<span class="math inline">\(p\gg\log N\)</span> 时仍为 <span class="math inline">\(\Omega(N^2)\)</span>。</p>
+</blockquote>
+<p>证明分三步：单边不变子空间（引理 2.1）、单边方差公式（引理 2.2–2.3）、匹配图因子化（引理 3.1）。</p>
+<hr />
+<h2 id="单边不变子空间与精确递推">§2 单边：不变子空间与精确递推</h2>
+<blockquote>
+<p id="lem-2-1"><strong>引理 2.1（单边有效量子比特）.</strong> 对 <span class="math inline">\(N=2\)</span> 的单边图（<span class="math inline">\(C=Z_1Z_2\)</span>，<span class="math inline">\(B=X_1+X_2\)</span>），线路状态始终落在二维子空间 <span class="math display">\[
+\mathcal H_+:=\operatorname{span}\{\Phi_+,\Psi_+\},\qquad
+\Phi_+=\frac{|00\rangle+|11\rangle}{\sqrt2},\quad
+\Psi_+=\frac{|01\rangle+|10\rangle}{\sqrt2}.
+\tag{2.1}
+\]</span> 在该子空间上 <span class="math display">\[
+C|_{\mathcal H_+}=Z_{\rm eff},\qquad
+B|_{\mathcal H_+}=2X_{\rm eff},\qquad
+|++\rangle=\frac{\Phi_++\Psi_+}{\sqrt2}=|+_x\rangle .
+\tag{2.2}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 交换对称性使状态留在对称子空间；<span class="math inline">\(X_1X_2\)</span> 与 <span class="math inline">\(C,B\)</span> 对易且 <span class="math inline">\(|++\rangle\)</span> 是 <span class="math inline">\(X_1X_2\)</span> 的 <span class="math inline">\(+1\)</span> 本征态，故状态留在 <span class="math inline">\(X_1X_2=+1\)</span> 子空间；两者交为 (2.1)。直接作用：<span class="math inline">\(Z_1Z_2\Phi_+=\Phi_+\)</span>、<span class="math inline">\(Z_1Z_2\Psi_+=-\Psi_+\)</span>；<span class="math inline">\((X_1+X_2)\Phi_+=2\Psi_+\)</span>、<span class="math inline">\((X_1+X_2)\Psi_+=2\Phi_+\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p>于是单边电路等价于一量子比特旋转：<span class="math inline">\(P(\gamma)=e^{-i\gamma Z}\)</span>，<span class="math inline">\(M(\beta)=e^{-i2\beta X}\)</span>。bloch 向量 <span class="math inline">\(n_0=(1,0,0)\)</span>，每层 <span class="math display">\[
+n_t=R_x(2\beta_t)R_z(\gamma_t)n_{t-1}.
+\tag{2.3}
+\]</span></p>
+<blockquote>
+<p id="lem-2-2"><strong>引理 2.2（最后相位层的方差）.</strong> 设第 <span class="math inline">\(p\)</span> 层相位之前的态 Bloch 向量为 <span class="math inline">\(n=(x,y,z)\)</span>。则 <span class="math display">\[
+\mathbb E_{\beta_p}\operatorname{Var}_{\gamma_p}[C]=\frac{x^2+y^2}{4}.
+\tag{2.4}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 先 <span class="math inline">\(R_z(\gamma)\)</span>，再 <span class="math inline">\(R_x(\theta)\)</span>（<span class="math inline">\(\theta=2\beta\)</span>）。记 <span class="math inline">\(R_z\)</span> 后 <span class="math inline">\(y&#39;=x\sin\gamma+y\cos\gamma\)</span>。<span class="math inline">\(R_x(\theta)\)</span> 后的 <span class="math inline">\(z\)</span> 分量为 <span class="math display">\[
+z&#39;&#39;=y&#39;\sin\theta+z\cos\theta .
+\]</span> 对 <span class="math inline">\(\gamma\)</span> 平均：<span class="math inline">\(\mathbb E_\gamma z&#39;&#39;=z\cos\theta\)</span>；<span class="math inline">\(\mathbb E_\gamma z&#39;&#39;^2=\frac{x^2+y^2}{2}\sin^2\theta+z^2\cos^2\theta\)</span>。故 <span class="math display">\[
+\operatorname{Var}_\gamma[C]=\frac{x^2+y^2}{2}\sin^2\theta .
+\]</span> 对 <span class="math inline">\(\beta\)</span> 平均（<span class="math inline">\(\theta\)</span> 均匀，<span class="math inline">\(\mathbb E\sin^2\theta=1/2\)</span>）得 (2.4)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="lem-2-3"><strong>引理 2.3（均值递推）.</strong> 令 <span class="math inline">\(f(n):=1-z^2\)</span>，<span class="math inline">\(m_t:=\mathbb E f(n_t)\)</span>，<span class="math inline">\(n_0=x\)</span> 轴。则 <span class="math display">\[
+m_{t+1}=\frac12+\frac14m_t,\qquad
+m_t=\frac23+\frac13\,4^{-t}.
+\tag{2.5}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 由 (2.3) 的坐标变换，对 <span class="math inline">\(\gamma,\beta\)</span> 平均后 <span class="math display">\[
+\mathbb E z_{t+1}^2=\frac{x_t^2+y_t^2}{4}+\frac{z_t^2}{2}
+=\frac14+\frac{z_t^2}{4},
+\]</span> 故 <span class="math inline">\(m_{t+1}=\mathbb E(1-z_{t+1}^2)=3/4-\mathbb E z_t^2/4=1/2+m_t/4\)</span>。由 <span class="math inline">\(m_0=1\)</span> 解得 (2.5)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-4"><strong>推论 2.4（单边精确式）.</strong> 对单边、任意 <span class="math inline">\(p\ge1\)</span>， <span class="math display">\[
+\mathcal V_p(G_1)=\frac14m_{p-1}
+=\frac16+\frac{1}{12}4^{-(p-1)}.
+\tag{2.6}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 由引理 2.2，<span class="math inline">\(\mathcal V_p=\frac14\mathbb E(x_{p-1}^2+y_{p-1}^2)=\frac14m_{p-1}\)</span>；代入 (2.5)。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="匹配图与同构分量的因子化">§3 匹配图与同构分量的因子化</h2>
+<blockquote>
+<p id="lem-3-1"><strong>引理 3.1（同构分量不交并）.</strong> 设 <span class="math inline">\(G\)</span> 是固定图，<span class="math inline">\(G^{\sqcup M}\)</span> 是 <span class="math inline">\(M\)</span> 个与 <span class="math inline">\(G\)</span> 同构的不交并，顶点总数 <span class="math inline">\(N=ML\)</span>（<span class="math inline">\(L=|V(G)|\)</span>）。所有分量使用同一组角度，则 <span class="math display">\[
+C_{G^{\sqcup M}}(\theta)=M\,C_G(\theta),
+\qquad
+\mathcal V_p(G^{\sqcup M})=M^2\,\mathcal V_p(G).
+\tag{3.1}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(C\)</span> 与 <span class="math inline">\(B\)</span> 都是各分量算符之和，不同分量支撑不交、彼此对易，故线路在固定角度下张量分解到各分量，各分量状态相同、期望 <span class="math inline">\(C_G(\theta)\)</span> 相同；总期望为 <span class="math inline">\(M C_G(\theta)\)</span>。对 <span class="math inline">\(\gamma_p\)</span> 的方差于是为 <span class="math inline">\(M^2\operatorname{Var}_{\gamma_p}[C_G]\)</span>；再对其它角度平均得 (3.1)。<span class="math inline">\(\blacksquare\)</span></p>
+<p id="thm-1-1"><strong>定理 1.1 的证明.</strong> 匹配图 <span class="math inline">\(G_M\)</span> 是 <span class="math inline">\(M\)</span> 个单边图 <span class="math inline">\(K_2\)</span> 的不交并；用引理 3.1 与 (2.6) 得 (1.2)。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-3-2"><strong>推论 3.2（固定 <span class="math inline">\(D\)</span> 分量的不交并）.</strong> 若存在一个 <span class="math inline">\(D\)</span>-正则图 <span class="math inline">\(H\)</span>（<span class="math inline">\(|V(H)|=L\)</span>）及常数 <span class="math inline">\(c_H&gt;0\)</span>，使 <span class="math inline">\(\mathcal V_p(H)\ge c_H\)</span> 对所有 <span class="math inline">\(p\ge1\)</span> 成立，则 <span class="math inline">\(M\)</span> 个 <span class="math inline">\(H\)</span> 的不交并 <span class="math inline">\(G=H^{\sqcup M}\)</span>（<span class="math inline">\(N=ML\)</span>）满足 <span class="math display">\[
+\mathcal V_p(G)\ge M^2c_H=\frac{c_H}{L^2}N^2
+\qquad\text{对所有 }p\ge1.
+\tag{3.2}
+\]</span> 对 <span class="math inline">\(H=K_2\)</span>（<span class="math inline">\(D=1\)</span>），<span class="math inline">\(c_H=1/6\)</span>，<span class="math inline">\(L=2\)</span>，得到 (1.2)。</p>
+</blockquote>
+<hr />
+<h2 id="数值核验">§4 数值核验</h2>
+<p>脚本 <code>zb234_depth_counterexample.py</code> 的判据 4/4 全过，数据 <code>zb234_depth_counterexample.json</code>。</p>
+<p><strong>单边与匹配图（P1、P2）：</strong> 单边精确式 (2.6) 在 <span class="math inline">\(p=1,2,3,5,10\)</span> 的抽样均值与公式误差 <span class="math inline">\(&lt;0.02\)</span>。匹配图 <span class="math inline">\(N=4,6\)</span> 的抽均值在 <span class="math inline">\(4\)</span> 个标准误内与 <span class="math inline">\((N^2/4)\mathcal V_p(G_1)\)</span> 一致，并且 <span class="math inline">\(\ge N^2/24\)</span>。例如 <span class="math inline">\(N=6\)</span>：<span class="math inline">\(p=1,2,3,4\)</span> 的样本均值 <span class="math inline">\(2.42,1.64,1.80,1.57\)</span>（公式 <span class="math inline">\(2.25,1.69,1.55,1.51\)</span>；下界 <span class="math inline">\(1.50\)</span>）。</p>
+<p><strong>固定分量（P3）：</strong> <span class="math inline">\(p=1,2,5,10,20\)</span> 的平均末层方差（<span class="math inline">\(60\)</span> 样本）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">分量</th>
+<th style="text-align: right;"><span class="math inline">\(p=1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p=2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p=5\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p=10\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p=20\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_3\)</span></td>
+<td style="text-align: right;">0.904</td>
+<td style="text-align: right;">0.862</td>
+<td style="text-align: right;">0.801</td>
+<td style="text-align: right;">0.827</td>
+<td style="text-align: right;">0.786</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_4\)</span></td>
+<td style="text-align: right;">0.953</td>
+<td style="text-align: right;">1.430</td>
+<td style="text-align: right;">1.451</td>
+<td style="text-align: right;">1.274</td>
+<td style="text-align: right;">1.492</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_5\)</span></td>
+<td style="text-align: right;">1.476</td>
+<td style="text-align: right;">1.300</td>
+<td style="text-align: right;">1.312</td>
+<td style="text-align: right;">1.352</td>
+<td style="text-align: right;">1.362</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_4\)</span></td>
+<td style="text-align: right;">1.575</td>
+<td style="text-align: right;">1.747</td>
+<td style="text-align: right;">1.825</td>
+<td style="text-align: right;">1.729</td>
+<td style="text-align: right;">2.111</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fejér 界对照（P4）：</strong> 对 <span class="math inline">\(N=6\)</span>、<span class="math inline">\(p=30\)</span>，匹配图下界 <span class="math inline">\(N^2/24=1.5\)</span>，而 Fejér 界 <span class="math inline">\(5^{-29}\cdot 6^2\cdot 2^{-4}\approx1.2\times10^{-20}\)</span>——Fejér 界正确但比真实值松约 <span class="math inline">\(20\)</span> 个数量级。</p>
+<hr />
+<h2 id="判定与指针">§5 判定与指针</h2>
+<ol type="1">
+<li><strong>判定</strong>：<span class="math inline">\(D=1\)</span> 匹配图对任意 <span class="math inline">\(p\ge1\)</span>，<span class="math inline">\(\mathcal V_p(G_M)=N^2/24+N^2/(48\cdot4^{p-1})\ge N^2/24\)</span>（定理 1.1）。指针：§1–§3；P1、P2。</li>
+<li><strong>判定</strong>：对“任意固定 <span class="math inline">\(D\)</span>-正则图”这一类，<span class="math inline">\(p=O(\log N)\)</span> <strong>不是</strong>普遍的深度壁垒；<span class="math inline">\(D=1\)</span> 匹配图在所有 <span class="math inline">\(p\)</span> 上保持 <span class="math inline">\(\Omega(N^2)\)</span>。指针：§1、§5。</li>
+<li><strong>判定</strong>：同构分量不交并满足因子化 <span class="math inline">\(\mathcal V_p(G^{\sqcup M})=M^2\mathcal V_p(G)\)</span>；因此只要单分量有全深度正下界，总图就在所有 <span class="math inline">\(p\)</span> 上 <span class="math inline">\(\Omega(N^2)\)</span>（引理 3.1、推论 3.2）。指针：§3。</li>
+<li><strong>判定（数值）</strong>：<span class="math inline">\(D=2,3\)</span> 的固定小分量 <span class="math inline">\(C_3,C_4,C_5,K_4\)</span> 在 <span class="math inline">\(p=1\)</span>–<span class="math inline">\(20\)</span> 上保持正的平均末层方差；据此其同构不交并在所有已测深度上呈 <span class="math inline">\(M^2\)</span> 增长（§4）。解析的全深度下界仍<strong>开放</strong>（背靠 Zb224 定理 8.1：单分量随机线路的末层方差没有通用全深度下界证明）。</li>
+<li><strong>判定</strong>：连通图（<span class="math inline">\(D\ge2\)</span>）上 <span class="math inline">\(p\)</span> 与 <span class="math inline">\(N\)</span> 同时增长、以及在所有图类上是否存在统一的深度壁垒，仍<strong>开放</strong>（背靠 Zb232 定理 1.1 与 Zb224 定理 8.1）。指针：§6。</li>
+</ol>
+<hr />
+<h2 id="边界">§6 边界</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(D=1\)</span> 匹配图（<span class="math inline">\(N\ge4\)</span> 时为非连通 <span class="math inline">\(1\)</span>-正则图）</td>
+<td style="text-align: left;"><strong>具名条件（C）</strong></td>
+<td style="text-align: left;">定理 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(p\ge1\)</span> 任意深度（含 <span class="math inline">\(p\gg\log N\)</span>）</td>
+<td style="text-align: left;">导出（精确式 (1.2)）</td>
+<td style="text-align: left;">§1–§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">同构分量不交并的因子化</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">引理 3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(D=2,3\)</span> 固定分量的全深度正下界</td>
+<td style="text-align: left;"><strong>数值支持</strong>；解析证明开放（背靠 Zb224 定理 8.1）</td>
+<td style="text-align: left;">§4、P3</td>
+</tr>
+<tr>
+<td style="text-align: left;">连通图 <span class="math inline">\(D\ge2\)</span>、<span class="math inline">\(p\)</span> 与 <span class="math inline">\(N\)</span> 同时增长</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb232 定理 1.1：当前解析界来自逐层 Fejér）</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">“任意 <span class="math inline">\(D\)</span>-正则图的方差在 <span class="math inline">\(p\gg\log N\)</span> 时必衰减”</td>
+<td style="text-align: left;"><strong>已给出反例</strong>（D=1 匹配图，定理 1.1）</td>
+<td style="text-align: left;">定理 1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Fejér 界 (1.2) 的有效性</td>
+<td style="text-align: left;">仍然成立；在本例中远非紧</td>
+<td style="text-align: left;">§4、P4</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lean 形式化</td>
+<td style="text-align: left;"><strong>部分形式化</strong>：<code>zb234_recurrence_solution</code>（递推显式解）、<code>zb234_single_edge_floor</code>（单边 <span class="math inline">\(\ge1/6\)</span>）；匹配图主公式待形式化</td>
+<td style="text-align: left;"><code>ZeroLean/Zero/Zb234_Depth.lean</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="自检">§7 自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">引理 2.1</td>
+<td style="text-align: left;">单边有效量子比特与 (2.2)</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">引理 2.2</td>
+<td style="text-align: left;">末层方差与 Bloch 向量关系</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">引理 2.3</td>
+<td style="text-align: left;">递推 <span class="math inline">\(m_{t+1}=1/2+m_t/4\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.4</td>
+<td style="text-align: left;">单边精确式 (2.6)</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§2、P1</td>
+</tr>
+<tr>
+<td style="text-align: left;">引理 3.1</td>
+<td style="text-align: left;">同构分量不交并因子化</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 1.1</td>
+<td style="text-align: left;">匹配图全深度 <span class="math inline">\(\ge N^2/24\)</span></td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">§1–§3、P1/P2</td>
+</tr>
+<tr>
+<td style="text-align: left;">固定分量表</td>
+<td style="text-align: left;"><span class="math inline">\(C_3,C_4,C_5,K_4\)</span> 的 <span class="math inline">\(p=1\)</span>–<span class="math inline">\(20\)</span> 数值</td>
+<td style="text-align: left;">数值（小样本）</td>
+<td style="text-align: left;">§4、P3</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="量纲">§8 量纲</h2>
+<p>全部为计数、相位角与无量纲比值；<span class="math inline">\(N,M,p\)</span> 均为无量纲。本篇不引入有量纲常数。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb234,
+  title  = {深度窗口的反例：D=1 匹配图对所有深度保持 Ω(N²)},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb234},
+  url    = {https://sdoygb.github.io/Zero/Zb234/}
+}</pre></div><div class="nav"><a href="../Zb233/">← Zb233</a><a href="../Zb235/">Zb235 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

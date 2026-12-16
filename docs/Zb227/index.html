@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb227 · 对称性压到几个参数：交换子、像的维数与唯一性的价格</title>
+<meta name="description" content="对称性压到几个参数：交换子、像的维数与唯一性的价格">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb227 · 对称性压到几个参数：交换子、像的维数与唯一性的价格</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb074（定义 2.1、定理 2.2）；Zb102（定理 4.1）；Zb173（判定一、定理 3.1）；Zb226（定理 2.2、推论 2.3、2.4）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb227_commutant_orbits.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb227_commutant_orbits.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-14</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>回写 <span class="math inline">\(\mathrm{seed}=KR\)</span>（Zb074 定义 2.1）的核 <span class="math inline">\(K\)</span> 若是自由的，命题 1.1 的满射使「从区域来」不携带信息（Zb226）。本篇给 <span class="math inline">\(K\)</span> 加<strong>对称性</strong>：<span class="math inline">\(K\)</span> 与舞台的自同构群 <span class="math inline">\(G\le\mathrm{Aut}(\Gamma)\)</span> 交换（Zb102 定理 4.1 用的类），把交换子、像、唯一性都写成公式。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{交换子}:\quad \dim\{K:Kg=gK\ \forall g\in G\}=o(G)=\#\{G\text{ 在 }V\times V\text{ 上的轨道}\};\\
+&amp;\textbf{像}:\quad \{KR\}=\mathrm{span}\{A_O R\},\quad d(R)=\operatorname{rank}\{A_O R\}\le\min(o,|V|);\\
+&amp;\textbf{形状}:\quad \dim\sigma(\text{像})=d(R)-1\quad(\text{商标度后 }d(R)-2);\\
+&amp;\textbf{唯一性}:\quad o\ge2,\quad \text{行和归一并后自由参数}=o-1\ \text{（传递舞台）}.
+\end{aligned}\;}
+\]</span></p>
+<p><strong>四条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>轨道基</strong>（引理 1）：<span class="math inline">\(K\)</span> 与 <span class="math inline">\(G\)</span> 交换 <span class="math inline">\(\iff K=\sum_O c_O A_O\)</span>；交换子维数就是轨道数 <span class="math inline">\(o\)</span>。</li>
+<li><strong>像的维数</strong>（定理 2）：像恰是轨道矩阵作用在 <span class="math inline">\(R\)</span> 上的张成；<span class="math inline">\(d\le\min(o,|V|)\)</span>，且常数方向总在像里（<span class="math inline">\(\sum_O A_O=J\)</span>）。</li>
+<li><strong>对称性不唯一</strong>（推论 3）：<span class="math inline">\(o\ge2\)</span>；行和归一后自由参数 <span class="math inline">\(o-1\ge1\)</span>。所以「对称性把 <span class="math inline">\(K\)</span> 逼到唯一」在参数计数上就不成立——它最多把 <span class="math inline">\(|V|^2\)</span> 压到 <span class="math inline">\(o\)</span> 个参数。</li>
+<li><strong>唯一性的价格</strong>（定理 4）：2-传递舞台（<span class="math inline">\(K_4\)</span>、<span class="math inline">\(K_5\)</span>）上加「行和 1」与「无自留 <span class="math inline">\(K_{ii}=0\)</span>」才得到唯一的 <span class="math inline">\(K=(J-I)/(|V|-1)\)</span>；<span class="math inline">\(C_5\)</span>、<span class="math inline">\(C_6\)</span> 上加同样两条仍留 <span class="math inline">\(1\)</span>、<span class="math inline">\(2\)</span> 个参数。无自留是结构选择（I）。</li>
+</ol>
+<p><strong>一个判定</strong>：对称性把 <span class="math inline">\(K\)</span> 从 <span class="math inline">\(|V|^2\)</span> 个自由元压到 <span class="math inline">\(o(G)\)</span> 个；再要唯一，需要<strong>不在对称性里</strong>的一条额外条件。最后那个自由度在 2-传递舞台上是<strong>自留</strong>（<span class="math inline">\(K_{ii}\)</span>）。</p>
+<h2 id="设置">设置</h2>
+<ul>
+<li>舞台 <span class="math inline">\(\Gamma=(V,E)\)</span>，<span class="math inline">\(n=|V|\)</span>；<span class="math inline">\(G\le\mathrm{Aut}(\Gamma)\)</span> 是选定的对称群（Zb102 定理 4.1 的类）。</li>
+<li><span class="math inline">\(G\)</span> 在 <span class="math inline">\(V\times V\)</span> 上的轨道记 <span class="math inline">\(O\)</span>，其矩阵 <span class="math inline">\((A_O)_{ij}=\mathbf 1[(i,j)\in O]\)</span>；<span class="math inline">\(o:=|\{O\}|\)</span>。</li>
+<li>记录 <span class="math inline">\(R\in\mathbb R_{\ge0}^V\)</span>，回写 <span class="math inline">\(K\)</span> 非负（Zb074 定义 2.1）；形状 <span class="math inline">\(\sigma(x)=x-\bar x\,\mathbf 1\)</span>（Zb173 定理 3.1）。</li>
+<li>「与 <span class="math inline">\(G\)</span> 交换」指 <span class="math inline">\(KP_g=P_gK\)</span> 对一切 <span class="math inline">\(g\in G\)</span>。</li>
+</ul>
+<h2 id="轨道基交换子的维数">§1 轨道基：交换子的维数</h2>
+<blockquote>
+<p id="lem-1"><strong>引理 1（轨道基）.</strong> <span class="math inline">\(K\)</span> 与 <span class="math inline">\(G\)</span> 交换，当且仅当存在系数 <span class="math inline">\(c_O\)</span> 使 <span class="math display">\[K=\sum_{O}c_O\,A_O .\]</span> 故交换子维数等于轨道数 <span class="math inline">\(o\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> （<span class="math inline">\(\Leftarrow\)</span>）每个 <span class="math inline">\(A_O\)</span> 与置换矩阵交换：<span class="math inline">\(g\)</span> 把轨道映到自身。（<span class="math inline">\(\Rightarrow\)</span>）<span class="math inline">\(KP_g=P_gK\)</span> 给 <span class="math inline">\(K_{i,j}=K_{g(i),g(j)}\)</span> 对一切 <span class="math inline">\(g\)</span>，故 <span class="math inline">\(K\)</span> 在每条轨道上取常值。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 对称性的全部内容就是「<span class="math inline">\(K\)</span> 只看得见轨道」。<span class="math inline">\(G\)</span> 越大，轨道越少，<span class="math inline">\(K\)</span> 的参数越少；<span class="math inline">\(G\)</span> 平凡时 <span class="math inline">\(o=n^2\)</span>，回到全矩阵代数。</p>
+<h2 id="像的维数">§2 像的维数</h2>
+<blockquote>
+<p id="thm-2"><strong>定理 2（像）.</strong> 设 <span class="math inline">\(K\in\mathrm{End}_G\)</span>。则 <span class="math display">\[\operatorname{Im}(K\mapsto KR)=\mathrm{span}\{A_O R\},\qquad d(R):=\operatorname{rank}\{A_O R\}\le\min(o,n).\]</span> 且 <span class="math inline">\(\mathbf 1\in\operatorname{Im}\)</span>（因为 <span class="math inline">\(\sum_O A_O=J\)</span>），故 <span class="math display">\[\dim\sigma(\operatorname{Im})=d(R)-1 .\]</span></p>
+</blockquote>
+<p><em>证明.</em> 第一式由引理 1：<span class="math inline">\(KR=\sum c_O A_O R\)</span>。第二式：<span class="math inline">\(o\)</span> 个向量张成不超过 <span class="math inline">\(\min(o,n)\)</span> 维。第三式：<span class="math inline">\(\sum_O A_O=J\)</span>，故 <span class="math inline">\(JR=(\mathbf 1^{\mathsf T}R)\mathbf 1\)</span>。第四式：<span class="math inline">\(\sigma\)</span> 在像上的核是 <span class="math inline">\(\mathrm{span}\{\mathbf 1\}\)</span>（一维），故维数减一。<span class="math inline">\(\blacksquare\)</span></p>
+<p id="cor-2-1"><strong>推论 2.1（形状像）.</strong> 商掉整体标度后，形状像的维数是 <span class="math inline">\(d(R)-2\)</span>（<span class="math inline">\(d\ge2\)</span>）。<span class="math inline">\(d=2\)</span> 时形状是一个点——Zb226 定理 2.2 的 <span class="math inline">\(K_4\)</span> 情形（<span class="math inline">\(o=2\)</span>）。</p>
+<p><strong>读法.</strong> 对称性把种子的<strong>方向空间</strong>从 <span class="math inline">\(n\)</span> 维压到 <span class="math inline">\(d(R)\)</span> 维。<span class="math inline">\(K_4\)</span>（<span class="math inline">\(o=2\)</span>）只剩一个形状；<span class="math inline">\(C_6\)</span>（<span class="math inline">\(o=4\)</span>）留二维形状族；自同构群平凡时 <span class="math inline">\(d=n\)</span>，回到「任何种子都能到」。</p>
+<h2 id="对称性不唯一参数计数">§3 对称性不唯一：参数计数</h2>
+<blockquote>
+<p id="cor-3"><strong>推论 3（不唯一）.</strong> 设 <span class="math inline">\(n\ge2\)</span>。则 (i) <span class="math inline">\(o\ge2\)</span>（对角对与非对角对是不同轨道）； (ii) 若 <span class="math inline">\(G\)</span> 传递，行和约束 <span class="math inline">\(K\mathbf 1=\mathbf 1\)</span> 后自由参数为 <span class="math inline">\(o-1\ge1\)</span>； (iii) 一般地，自由参数为 <span class="math inline">\(o-\operatorname{rank}\{A_O\mathbf 1\}\)</span>（非传递舞台的秩可以大于 1）。</p>
+</blockquote>
+<p><em>证明.</em> (i) 群作用保持相等与不等。(ii) 传递时 <span class="math inline">\(A_O\mathbf 1\)</span> 逐分量相等，行和约束只给一个方程。(iii) 约束矩阵的秩。<span class="math inline">\(\blacksquare\)</span></p>
+<p id="cor-3-1"><strong>推论 3.1（<span class="math inline">\(K_4\)</span> 的一族）.</strong> <span class="math inline">\(G=S_4\)</span>、<span class="math inline">\(o=2\)</span>，行和后 <span class="math display">\[K=aI+\frac{1-a}{4}J,\qquad a\in[0,1].\]</span> <span class="math inline">\(a\)</span> 是自留：<span class="math inline">\(K_{ii}=a\)</span>，<span class="math inline">\(K_{i\ne j}=(1-a)/4\)</span>。同一 <span class="math inline">\(R\)</span>、不同 <span class="math inline">\(a\)</span> 给不同 seed（判据 F）。</p>
+<p><strong>读法.</strong> 对称性把 <span class="math inline">\(|V|^2\)</span> 个自由元压到 <span class="math inline">\(o\)</span> 个，但压不到 <span class="math inline">\(1\)</span>：对角轨道（自留）与非对角轨道是两个独立方向。想让 <span class="math inline">\(K\)</span> 唯一，必须再加一条<strong>不来自对称性</strong>的条件。</p>
+<h2 id="唯一性的价格">§4 唯一性的价格</h2>
+<blockquote>
+<p id="thm-4"><strong>定理 4（2-传递舞台的唯一解）.</strong> 设 <span class="math inline">\(G\)</span> 2-传递（<span class="math inline">\(K_n\)</span> 的 <span class="math inline">\(S_n\)</span>；<span class="math inline">\(o=2\)</span>）。在约束 <span class="math display">\[K\mathbf 1=\mathbf 1,\qquad K_{ii}=0\quad(\forall i)\]</span> 下，唯一解是 <span class="math display">\[K=\frac{J-I}{n-1}.\]</span></p>
+</blockquote>
+<p><em>证明.</em> 由引理 1，<span class="math inline">\(K=aI+b(J-I)\)</span>。行和：<span class="math inline">\(a+(n-1)b=1\)</span>；无自留：<span class="math inline">\(a=0\)</span>；故 <span class="math inline">\(b=1/(n-1)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>代价.</strong> <span class="math inline">\(C_5\)</span>（<span class="math inline">\(o=3\)</span>）加同样两条仍留 <span class="math inline">\(1\)</span> 个参数；<span class="math inline">\(C_6\)</span>（<span class="math inline">\(o=4\)</span>）留 <span class="math inline">\(2\)</span> 个。所以「无自留」只在 2-传递舞台上把最后一维关掉；它是<strong>结构选择（I）</strong>，不是对称性的推论。</p>
+<p><strong>读法.</strong> 唯一性不是「对称性够强」的结果，而是「对称性 + 归一行和 + 关掉自留」的结果。最后一条恰好是 Zb226 定理 2.2 里被形状定理消掉的那一维：<span class="math inline">\(b\)</span> 改均值，<span class="math inline">\(a\)</span> 改形状。</p>
+<h2 id="八个舞台的数">§5 八个舞台的数</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">舞台</th>
+<th style="text-align: right;"><span class="math inline">\(n\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(G\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(o\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(d\)</span></th>
+<th style="text-align: right;">行和自由</th>
+<th style="text-align: right;">无自留自由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_4\)</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;"><span class="math inline">\(S_4\)</span></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(K_5\)</span></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;"><span class="math inline">\(S_5\)</span></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_5\)</span></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;"><span class="math inline">\(D_5\)</span></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C_6\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;"><span class="math inline">\(D_6\)</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(P_4\)</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;"><span class="math inline">\(\mathbb Z_2\)</span></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(P_5\)</span></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;"><span class="math inline">\(\mathbb Z_2\)</span></td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td style="text-align: left;">星 <span class="math inline">\(K_{1,3}\)</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;"><span class="math inline">\(S_3\)</span></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;">非对称图</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">平凡</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">24</td>
+</tr>
+</tbody>
+</table>
+<p><strong>两处读数</strong>：</p>
+<ul>
+<li><strong>传递舞台</strong>（<span class="math inline">\(K_4\)</span>、<span class="math inline">\(K_5\)</span>、<span class="math inline">\(C_5\)</span>、<span class="math inline">\(C_6\)</span>）：<span class="math inline">\(d=\min(o,n)\)</span>，行和自由 <span class="math inline">\(=o-1\)</span>；对称性越强（<span class="math inline">\(o\)</span> 越小），像越小、参数越少。</li>
+<li><strong>星 <span class="math inline">\(K_{1,3}\)</span></strong>（非传递）：<span class="math inline">\(d=3&lt;\min(5,4)=4\)</span>——像可以严格小于上界；一般舞台的 <span class="math inline">\(d(R)\)</span> 由 <span class="math inline">\(\operatorname{rank}\{A_O R\}\)</span> 给，不用 <span class="math inline">\(\min(o,n)\)</span> 代替。</li>
+</ul>
+<h2 id="与库内结果的关系">§6 与库内结果的关系</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">条目</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">接点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Zb074 定义 2.1、定理 2.2</td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{seed}=KR\)</span>；三段核</td>
+<td style="text-align: left;">被约束的对象</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb102 定理 4.1、推论 4.2</td>
+<td style="text-align: left;">与等距群交换的 <span class="math inline">\(K\)</span> 传递偶极、不选择方向</td>
+<td style="text-align: left;">「交换」这一类核的来源；本篇把传递推到整个像</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb173 判定一、定理 3.1</td>
+<td style="text-align: left;">seed 空间三维；形状即零和部分</td>
+<td style="text-align: left;">形状像维数的记法</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb226 定理 2.2、推论 2.3</td>
+<td style="text-align: left;"><span class="math inline">\(K_4\)</span> 上 <span class="math inline">\(K=aI+bJ\)</span> 只复制形状；完美区域给常数 seed</td>
+<td style="text-align: left;"><span class="math inline">\(o=2\)</span> 的特例；本篇给一般 <span class="math inline">\(o\)</span> 的公式</td>
+</tr>
+</tbody>
+</table>
+<h2 id="边界">§7 边界</h2>
+<ul>
+<li><strong><span class="math inline">\(G\)</span> 是选择（I）</strong>：取哪个对称群（全自同构群、格点等距群、某个子群）改变 <span class="math inline">\(o\)</span>，从而改变 <span class="math inline">\(K\)</span> 的参数数。本篇的公式对给定的 <span class="math inline">\(G\)</span> 成立。</li>
+<li><strong>「交换」是附加条件（I）</strong>：Zb074 的核只要求非负；交换性是 Zb102 用的类。</li>
+<li><strong>「无自留」是附加条件（I）</strong>：定理 4 的唯一性靠它；库内没有从更基本的结构推出 <span class="math inline">\(K_{ii}=0\)</span> 的定理。</li>
+<li><strong>等号的范围</strong>：<span class="math inline">\(d=\min(o,n)\)</span> 在 <span class="math inline">\(K_4\)</span>、<span class="math inline">\(K_5\)</span>、<span class="math inline">\(C_5\)</span>、<span class="math inline">\(C_6\)</span> 上核验；星图给出严格小于，故一般舞台只保留上界 <span class="math inline">\(d\le\min(o,n)\)</span>。</li>
+<li><strong>唯一性是「商掉标度」的</strong>：<span class="math inline">\(K\)</span> 与 <span class="math inline">\(\lambda K\)</span> 在 seed 上只差标度；行和归一把标度固定。</li>
+</ul>
+<h2 id="机检">§8 机检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">判据组</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">八个舞台：交换子维数 <span class="math inline">\(=o\)</span></td>
+<td style="text-align: left;">全过</td>
+</tr>
+<tr>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;"><span class="math inline">\(\sum_O A_O=J\)</span>；<span class="math inline">\(\mathbf 1\)</span> 在像里</td>
+<td style="text-align: left;">全过</td>
+</tr>
+<tr>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;"><span class="math inline">\(d\le\min(o,n)\)</span>；传递舞台 <span class="math inline">\(d=\min(o,n)\)</span></td>
+<td style="text-align: left;">全过</td>
+</tr>
+<tr>
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">行和自由 <span class="math inline">\(=o-1\)</span>（传递）／<span class="math inline">\(o-\operatorname{rank}\)</span>（一般）</td>
+<td style="text-align: left;">全过</td>
+</tr>
+<tr>
+<td style="text-align: left;">E</td>
+<td style="text-align: left;"><span class="math inline">\(o\ge2\)</span>；自由参数 <span class="math inline">\(\ge1\)</span></td>
+<td style="text-align: left;">全过</td>
+</tr>
+<tr>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;"><span class="math inline">\(K_4\)</span>、<span class="math inline">\(K_5\)</span> 无自留唯一；<span class="math inline">\(C_5\)</span> 留 1、<span class="math inline">\(C_6\)</span> 留 2</td>
+<td style="text-align: left;">全过</td>
+</tr>
+<tr>
+<td style="text-align: left;">G</td>
+<td style="text-align: left;"><span class="math inline">\(K_4\)</span> 两参数给不同 seed</td>
+<td style="text-align: left;">全过</td>
+</tr>
+</tbody>
+</table>
+<p>脚本：<code>ZeroGPU/src/zb227_commutant_orbits.py</code>（<span class="math inline">\(52/52\)</span>）；数据：<code>ZeroGPU/results/zb227_commutant_orbits.json</code>。</p>
+<h2 id="结论">结论</h2>
+<p><span class="math display">\[
+\boxed{\;\begin{gathered}
+\dim\mathrm{End}_G=o(G)=\#\text{轨道};\qquad
+\{\mathrm{seed}\}=\mathrm{span}\{A_O R\},\ d\le\min(o,n);\\
+\text{行和归一并后自由参数}=o-1\ge1;\\
+\text{唯一解 }K=(J-I)/(n-1)\ \text{需要额外一条「无自留」（I）}.
+\end{gathered}\;}
+\]</span></p>
+<p>对称性把核从 <span class="math inline">\(|V|^2\)</span> 压到 <span class="math inline">\(o(G)\)</span> 个参数，并把种子方向压到 <span class="math inline">\(d(R)\)</span> 维；它给出的是<strong>参数计数</strong>，不是唯一性。唯一性的最后一维在 2-传递舞台上是自留 <span class="math inline">\(K_{ii}\)</span>；关掉它（I）才得到唯一的 <span class="math inline">\(K\)</span>。</p>
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">引理 1</td>
+<td style="text-align: left;">交换子 = 轨道矩阵张成，维数 <span class="math inline">\(o\)</span></td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2</td>
+<td style="text-align: left;">像 = <span class="math inline">\(\mathrm{span}\{A_O R\}\)</span>；<span class="math inline">\(d\le\min(o,n)\)</span>；形状维数 <span class="math inline">\(d-1\)</span></td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 3</td>
+<td style="text-align: left;"><span class="math inline">\(o\ge2\)</span>；行和自由 <span class="math inline">\(o-1\)</span>（传递）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 4</td>
+<td style="text-align: left;">2-传递 + 行和 + 无自留 <span class="math inline">\(\Rightarrow\)</span> 唯一</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">八舞台表</td>
+<td style="text-align: left;"><span class="math inline">\(o,d\)</span>、行和自由、无自留自由</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;"><span class="math inline">\(G\)</span>、交换、无自留、等号范围、标度</td>
+<td style="text-align: left;">§7</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb227,
+  title  = {对称性压到几个参数：交换子、像的维数与唯一性的价格},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb227},
+  url    = {https://sdoygb.github.io/Zero/Zb227/}
+}</pre></div><div class="nav"><a href="../Zb226/">← Zb226</a><a href="../Zb228/">Zb228 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

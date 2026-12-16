@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb239 · 条件 C 的小图分类、配对障碍与正则候选</title>
+<meta name="description" content="条件 C 的小图分类、配对障碍与正则候选">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb239 · 条件 C 的小图分类、配对障碍与正则候选</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb238（条件 C 与对称性障碍）</td></tr><tr><th>关联脚本</th><td><details><summary>6 项</summary><div>`ZeroGPU/src/zb246_condition_c_enumeration.py`、`ZeroGPU/src/zb247_frucht_condition_c_counterexample.py`、`ZeroGPU/src/zb248_singlet_pairing_obstruction.py`、`ZeroGPU/src/zb249_n7_condition_c_counterexample.py`、`ZeroGPU/src/zb250_regular_condition_c_candidate.py`、`ZeroGPU/src/zb251_deep_phase_families.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>6 项</summary><div>`ZeroGPU/results/zb246_condition_c_enumeration.json`、`ZeroGPU/results/zb247_frucht_condition_c_counterexample.json`、`ZeroGPU/results/zb248_singlet_pairing.json`、`ZeroGPU/results/zb249_n7_condition_c_counterexample.json`、`ZeroGPU/results/zb250_regular_condition_c_candidate.json`、`ZeroGPU/results/zb251_deep_phase_families.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-14</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p><strong>判定</strong>：</p>
+<ol type="1">
+<li>对连通简单图且 <span class="math inline">\(N\le6\)</span>，条件 <span class="math inline">\(C\)</span> 成立当且仅当 <span class="math inline">\(\operatorname{Aut}(G)\)</span> 平凡（§1，定理 1.1；计算机辅助穷举 8 张 <span class="math inline">\(N=6\)</span> 不对称图，公共对易子维数均为 1）。</li>
+<li>Frucht 图（<span class="math inline">\(N=12\)</span>，3-正则，<span class="math inline">\(\operatorname{Aut}=1\)</span>）条件 <span class="math inline">\(C\)</span> 不成立：存在 <span class="math inline">\(v\)</span> 支撑在 64 个基态、系数 <span class="math inline">\(\pm1/8\)</span>，满足 <span class="math inline">\(Cv=-2v\)</span>、<span class="math inline">\(Bv=0\)</span>（§2，定理 2.1）。故平凡自同构不充分。</li>
+<li>单态配对障碍：<span class="math inline">\(N=4m\)</span>、配对 <span class="math inline">\(\pi\)</span>、相位 <span class="math inline">\(\ell\)</span>、<span class="math inline">\(S_{AB}=0\)</span> 时，构造的 <span class="math inline">\(v\)</span> 满足 <span class="math inline">\(Bv=0\)</span>、<span class="math inline">\(Cv=cv\)</span>（§3，定理 3.1）。</li>
+<li><span class="math inline">\(N=7\)</span> 存在精确反例：8 边图 <span class="math inline">\(G_7\)</span>、<span class="math inline">\(v\)</span> 支撑 16 个基态、系数 <span class="math inline">\(\pm1/4\)</span>，<span class="math inline">\(Cv=0\)</span>、<span class="math inline">\(Bv=-v\)</span>（§4，定理 4.1）；<span class="math inline">\(N=7\)</span> 是“平凡自同构但条件 <span class="math inline">\(C\)</span> 失败”的最小阶。</li>
+<li>简单谱＋耦合图连通是条件 <span class="math inline">\(C\)</span> 的充分判据；<span class="math inline">\(N=12\)</span> 的 <span class="math inline">\(G^*\)</span> 与 <span class="math inline">\(N=10\)</span> 的 <span class="math inline">\(G_4,G_5\)</span> 是该判据的数值候选（§5，命题 5.1、表 1）。</li>
+<li>深层方差数值：<span class="math inline">\(G^*\)</span> 在 <span class="math inline">\(p=100,200\)</span> 为 <span class="math inline">\(0.003418\pm0.000848\)</span>、<span class="math inline">\(0.005017\pm0.000845\)</span>，低于条件上界 <span class="math inline">\(36/4098=0.008785\)</span>（§6）。</li>
+</ol>
+<hr />
+<h2 id="nle6-穷举分类">§1 <span class="math inline">\(N\le6\)</span> 穷举分类</h2>
+<blockquote>
+<p id="thm-1-1"><strong>定理 1.1.</strong> 对连通简单图 <span class="math inline">\(G\)</span> 且 <span class="math inline">\(N\le6\)</span>，条件 <span class="math inline">\(C\)</span> 成立当且仅当 <span class="math inline">\(\operatorname{Aut}(G)\)</span> 平凡。</p>
+</blockquote>
+<p><strong>证明.</strong> 必要性由 Zb238 §5 对称性障碍：非平凡自同构给出非标量公共对易子。充分性由穷举：NetworkX <code>graph_atlas_g()</code> 中 <span class="math inline">\(N=6\)</span> 的连通不对称图恰有 8 个（边数 <span class="math inline">\(6,7,7,7,8,8,8,9\)</span>），对每个图在 <span class="math inline">\(H_+\)</span> 上精确构造 <span class="math inline">\(C_+,B_+\)</span>，对线性映射 <span class="math inline">\(X\mapsto([C_+,X],[B_+,X])\)</span> 作 SVD，公共对易子维数全部为 <span class="math inline">\(1\)</span>；<span class="math inline">\(N=2\)</span>–<span class="math inline">\(5\)</span> 无连通不对称图；<span class="math inline">\(N=1\)</span> 按 <span class="math inline">\(a=1\)</span> 成立。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>判定</strong>：<span class="math inline">\(N=6\)</span> 不对称图全部满足条件 <span class="math inline">\(C\)</span>（§1，P1–P3）；非平凡自同构图不满足（Zb238 §5）。</p>
+<hr />
+<h2 id="frucht-图的精确反例">§2 Frucht 图的精确反例</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（Frucht 图）.</strong> 取 <span class="math inline">\(G=\mathrm{frucht\_graph}()\)</span>（<span class="math inline">\(N=12,m=18,\operatorname{Aut}=1,a=2048\)</span>）。存在单位向量 <span class="math inline">\(v\)</span>，支撑在 64 个计算基态、系数均为 <span class="math inline">\(\pm1/8\)</span>，满足 <span class="math display">\[
+Cv=-2v,\qquad Bv=0.
+\]</span></p>
+</blockquote>
+<p><strong>证明.</strong> 在 <span class="math inline">\(H_+\)</span> 的互补对基 <span class="math inline">\(b_x=(|x\rangle+|\bar x\rangle)/\sqrt2\)</span> 中，<span class="math inline">\(C_+\)</span> 对角、<span class="math inline">\(B_+\)</span> 为 0/1 邻接型矩阵。取 <span class="math inline">\(A=C_++0.731B_+\)</span>，数值对角化得简单谱（最小间隙 <span class="math inline">\(5.133\times10^{-5}\)</span>），在 <span class="math inline">\(C,B\)</span> 的非零耦合图中出现分量 <span class="math inline">\([2047,1]\)</span>：一个本征矢与其余 2047 个本征态在 <span class="math inline">\(C,B\)</span> 下都不耦合。把该矢量支撑四舍五入为 <span class="math inline">\(\pm1/\sqrt{64}\)</span>，直接整数计数验证：支撑大小 64（互补对 32 对），每个支撑基态满足 <span class="math inline">\(C_x=-2\)</span>，且对每个 <span class="math inline">\(z\in\{0,1\}^{12}\)</span> 有 <span class="math inline">\(\langle z|Bv\rangle=0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>判定</strong>：Frucht 图条件 <span class="math inline">\(C\)</span> 不成立（§2，P4–P7）；平凡自同构不充分。</p>
+<hr />
+<h2 id="单态配对障碍">§3 单态配对障碍</h2>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（配对障碍）.</strong> 设 <span class="math inline">\(N=4m\)</span>，顶点划分为 <span class="math inline">\(k=N/2=2m\)</span> 个无序对 <span class="math inline">\(\pi\)</span>；取 <span class="math inline">\(x\in\mathbb F_2^N\)</span> 与线性相位 <span class="math inline">\(\ell\in\mathbb F_2^N\)</span>，使每对 <span class="math inline">\(\{u,v\}\in\pi\)</span> 满足 <span class="math inline">\(\ell\cdot(e_u+e_v)=1\)</span>。令 <span class="math inline">\(W=\operatorname{span}\{e_u+e_v:\{u,v\}\in\pi\}\)</span>， <span class="math display">\[
+v=2^{-k/2}\sum_{w\in W}(-1)^{\ell\cdot w}|x+w\rangle.
+\]</span> 若对任意两对不同顶点集 <span class="math inline">\(A\ne B\)</span>， <span class="math display">\[
+S_{AB}:=\sum_{\substack{u\in A,\ v\in B\\ uv\in E}}(-1)^{x_u+x_v}=0,
+\tag{3.1}
+\]</span> 则 <span class="math inline">\(Bv=0\)</span>、<span class="math inline">\(Cv=cv\)</span>，其中 <span class="math inline">\(c=\sum_{\{u,v\}\in\pi,\ uv\in E}(-1)^{x_u+x_v}\)</span>；且 <span class="math inline">\(v\in H_+\)</span>。因此 <span class="math inline">\(|v\rangle\langle v|\)</span> 是与 <span class="math inline">\(C,B\)</span> 都对易的非标量算子，条件 <span class="math inline">\(C\)</span> 不成立。</p>
+</blockquote>
+<p><strong>证明.</strong> <span class="math inline">\(W\)</span> 中每条配对边贡献相位因子 <span class="math inline">\((-1)^{\ell\cdot(e_u+e_v)}=-1\)</span>；对单点翻转 <span class="math inline">\(X_u\)</span>，配对内的相位与 <span class="math inline">\(S_{AB}=0\)</span> 使两两抵消，故 <span class="math inline">\(Bv=0\)</span>。<span class="math inline">\(C\)</span> 在 <span class="math inline">\(|x+w\rangle\)</span> 上的本征值只依赖配对内的边和 <span class="math inline">\(c\)</span>，配对间边由 <span class="math inline">\(S_{AB}=0\)</span> 抵消，故 <span class="math inline">\(Cv=cv\)</span>。<span class="math inline">\(v\)</span> 对全体顶点翻转不变，因 <span class="math inline">\(\ell\cdot\mathbf1=k\equiv0\pmod2\)</span>，故 <span class="math inline">\(v\in H_+\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p>Frucht 图证书是此构造的实例：配对 <span class="math inline">\(\{0,1\},\{2,6\},\{3,8\},\{7,9\},\{5,10\},\{4,11\}\)</span>，<span class="math inline">\(x=169\)</span>，<span class="math inline">\(\ell=189\)</span>，<span class="math inline">\(c=-2\)</span>；脚本以整数计数验证 8/8（§3，P8）。</p>
+<hr />
+<h2 id="n7-最小反例">§4 <span class="math inline">\(N=7\)</span> 最小反例</h2>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（<span class="math inline">\(N=7\)</span>）.</strong> 取 <span class="math display">\[
+E(G_7)=\{(0,1),(0,2),(0,5),(1,2),(1,4),(1,6),(2,3),(3,4)\}.
+\]</span> 则 <span class="math inline">\(\operatorname{Aut}(G_7)=1\)</span>，且存在单位向量 <span class="math inline">\(v\)</span> 支撑在 16 个计算基态、系数均为 <span class="math inline">\(\pm1/4\)</span>，满足 <span class="math display">\[
+Cv=0,\qquad Bv=-v.
+\]</span></p>
+</blockquote>
+<p><strong>证明.</strong> 脚本验证自同构群阶为 1；在 <span class="math inline">\(H_+\)</span> 互补对基中取 <span class="math inline">\(A=C_++0.731B_+\)</span>，其简单的耦合图出现分量 <span class="math inline">\([63,1]\)</span>，孤立本征矢的支撑四舍五入为 <span class="math inline">\(\pm1/4\)</span> 后由整数计数直接验证 <span class="math inline">\(Cv=0\)</span>、<span class="math inline">\(Bv=-v\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p>扫描 graph atlas 全部 144 个 <span class="math inline">\(N=7\)</span> 连通不对称图：99 个的 <span class="math inline">\(C,B\)</span> 耦合图连通，45 个出现分量 <span class="math inline">\([63,1]\)</span>（§4，P9–P10）。结合 §1，<span class="math inline">\(N=7\)</span> 是“平凡自同构但条件 <span class="math inline">\(C\)</span> 失败”的最小阶。</p>
+<hr />
+<h2 id="条件-c-的数值候选">§5 条件 <span class="math inline">\(C\)</span> 的数值候选</h2>
+<blockquote>
+<p id="prop-5-1"><strong>命题 5.1（简单谱判据）.</strong> 设 <span class="math inline">\(A=C_++tB_+\)</span> 有简单谱；以 <span class="math inline">\(A\)</span> 的本征矢为顶点，若 <span class="math inline">\((C_+)_{ij}\ne0\)</span> 或 <span class="math inline">\((B_+)_{ij}\ne0\)</span> 则连边，得耦合图。若耦合图连通，则条件 <span class="math inline">\(C\)</span> 成立。</p>
+</blockquote>
+<p><strong>证明.</strong> 若 <span class="math inline">\(X\)</span> 与 <span class="math inline">\(C_+,B_+\)</span> 对易，则 <span class="math inline">\(X\)</span> 与 <span class="math inline">\(A\)</span> 对易；简单谱使 <span class="math inline">\(X\)</span> 对角。<span class="math inline">\([C_+,X]=[B_+,X]=0\)</span> 给出沿耦合图每条边对角元相等；连通性给出所有对角元相等，故 <span class="math inline">\(X\)</span> 为标量。<span class="math inline">\(\blacksquare\)</span></p>
+<p>按此判据筛选的候选（连通、正则、<span class="math inline">\(\operatorname{Aut}=1\)</span>，在 <span class="math inline">\(t=0.3,0.5,0.731,1.0,1.3\)</span> 下耦合图连通）：</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(D\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(m\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\operatorname{Tr}C_+^2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(V_\infty\)</span>（条件公式）</th>
+<th style="text-align: right;">上界 <span class="math inline">\(2m/(2^N+2)\)</span></th>
+<th style="text-align: right;">比值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(G_4\)</span></td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">10240</td>
+<td style="text-align: right;">0.0196606969</td>
+<td style="text-align: right;">0.0389863548</td>
+<td style="text-align: right;">0.5043</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(G_5\)</span></td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">12800</td>
+<td style="text-align: right;">0.0251698038</td>
+<td style="text-align: right;">0.0487329435</td>
+<td style="text-align: right;">0.5165</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(G^*\)</span></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">36864</td>
+<td style="text-align: right;">0.0042551245</td>
+<td style="text-align: right;">0.00878477</td>
+<td style="text-align: right;">0.4844</td>
+</tr>
+<tr>
+<td style="text-align: left;">reg4 N12</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">49152</td>
+<td style="text-align: right;">0.00591371</td>
+<td style="text-align: right;">0.01171303</td>
+<td style="text-align: right;">0.5049</td>
+</tr>
+<tr>
+<td style="text-align: left;">reg5 N12</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">61440</td>
+<td style="text-align: right;">0.00760232</td>
+<td style="text-align: right;">0.01464129</td>
+<td style="text-align: right;">0.5192</td>
+</tr>
+<tr>
+<td style="text-align: left;">reg6 N12</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">73728</td>
+<td style="text-align: right;">0.00923945</td>
+<td style="text-align: right;">0.01756955</td>
+<td style="text-align: right;">0.5259</td>
+</tr>
+</tbody>
+</table>
+<p>（§5，P11；<span class="math inline">\(G^*\)</span> 为 <code>random_regular_graph(3,12,seed=3)</code>，<span class="math inline">\(G_4,G_5\)</span> 为 <code>random_regular_graph(4/5,10,seed=3)</code>；表中 <span class="math inline">\(V_\infty\)</span> 为条件公式值，条件 <span class="math inline">\(C_L\)</span> 见 Zb241。）</p>
+<hr />
+<h2 id="深层方差">§6 深层方差</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">图</th>
+<th style="text-align: right;"><span class="math inline">\(p\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(V_p\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(G^*\)</span></td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;"><span class="math inline">\(0.003418\pm0.000848\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(G^*\)</span></td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;"><span class="math inline">\(0.005017\pm0.000845\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Frucht</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;"><span class="math inline">\(0.0043\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Frucht</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;"><span class="math inline">\(0.0043\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>环图 <span class="math inline">\(N=6,8,10,12\)</span> 在 <span class="math inline">\(p=30\)</span> 的均值与 <span class="math inline">\(N^2/24\)</span> 同量级；随机 4-正则 <span class="math inline">\(N=10,12\)</span> 在 <span class="math inline">\(p=50\)</span> 为 <span class="math inline">\(0.0415,0.00625\)</span>（§6，P12；脚本 <code>zb251_deep_phase_families.py</code>、<code>zb263_mc_gstar.py</code>）。</p>
+<p><strong>判定</strong>：<span class="math inline">\(G^*\)</span> 在 <span class="math inline">\(p=100,200\)</span> 的数值低于条件上界 <span class="math inline">\(0.008785\)</span>，且 <span class="math inline">\(p=200\)</span> 与条件固定值 <span class="math inline">\(0.004255\)</span> 之差为 <span class="math inline">\(0.000762&lt;1\mathrm{se}\)</span>。</p>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N\le6\)</span> 条件 <span class="math inline">\(C\)</span> ⇔ 平凡自同构</td>
+<td style="text-align: left;">导出（穷举）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N=7,12\)</span> 反例</td>
+<td style="text-align: left;">导出（整数证书）</td>
+<td style="text-align: left;">§2，§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">配对障碍</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(N\ge7\)</span> 平凡自同构的充分性</td>
+<td style="text-align: left;">未定</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(G^*\)</span>、<span class="math inline">\(G_4,G_5\)</span> 的条件 <span class="math inline">\(C\)</span> 精确证明</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb238 定理 1.1）</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">固定 <span class="math inline">\(D\)</span> 的 <span class="math inline">\(p\gg\log N\)</span> 判定</td>
+<td style="text-align: left;"><strong>开放</strong>（背靠 Zb238 定理 1.1）</td>
+<td style="text-align: left;">§6</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="自检与量纲">§8 自检与量纲</h2>
+<p>所有 <span class="math inline">\(N,D,m,p,a\)</span> 为无量纲计数；<span class="math inline">\(V_p,V_\infty\)</span> 为 <span class="math inline">\(C\)</span> 的无量纲平方；数值误差以各行标准误为准。脚本判据：<code>zb246</code> 3/3、<code>zb247</code> 8/8、<code>zb248</code> 8/8、<code>zb249</code> 10/10、<code>zb250</code> 5/5、<code>zb251</code> 1/1。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb239,
+  title  = {条件 C 的小图分类、配对障碍与正则候选},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb239},
+  url    = {https://sdoygb.github.io/Zero/Zb239/}
+}</pre></div><div class="nav"><a href="../Zb238/">← Zb238</a><a href="../Zb240/">Zb240 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

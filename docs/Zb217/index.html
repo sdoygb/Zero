@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb217 · 三处开放的闭合：无驱动释放、任意核的矩阵元与两体散射值</title>
+<meta name="description" content="三处开放的闭合：无驱动释放、任意核的矩阵元与两体散射值">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb217 · 三处开放的闭合：无驱动释放、任意核的矩阵元与两体散射值</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb216（三处开放）、Zb157（转换层与矩阵元）、Zb014（LS 方程与 S 矩阵）、Zb025（GKSL）、Zb074（记录释放）、Zb096（吸收与发射记账）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb217_three_closures.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb217_three_closures.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-11</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zb216 §七把三处线头留在开放：自发发射的真空侧、转换层的散射矩阵元、两体散射的具体值。本篇给三处各一个对象、一条定理与一个档位。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{真空侧}:\ \text{零态方差为零；自发＝「激发态＋出口」的源转换，率是}\ \mathbf C;\\
+&amp;\textbf{矩阵元}:\ \text{任意平移不变核}\ \Longrightarrow\ M(q)=\tilde V(q)\ (\text{Fourier 变换});\\
+&amp;\textbf{两体值}:\ S_{fi}=\delta_{fi}-2\pi i\langle f|T|i\rangle,\quad t(k)=\frac{2i\sin k}{2i\sin k-V_0}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>六条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>零态精确（定理 2.1）</strong>：库内的零是 <span class="math inline">\(\ker L\)</span>，方差为零；「真空涨落」在库内没有承载对象（Zb054 定理 1.2、Zb065 命题 3.14）。</li>
+<li><strong>无驱动为零（定理 2.2）</strong>：受迫解与驱动幅度成正比，<span class="math inline">\(g=0\)</span> 时解为零（Zb014 定理 1.2）。</li>
+<li><strong>无出口保谱（定理 2.3）</strong>：幺正演化保 <span class="math inline">\(\rho\)</span> 的谱，激发态不衰减（Zb019 推论 1.3）。</li>
+<li><strong>有出口衰减（定理 2.4）</strong>：GKSL 耗散给 <span class="math inline">\(\rho_{ee}(t)=e^{-\gamma t}\)</span>；数值 <span class="math inline">\(\rho_{ee}(1)=0.7408\)</span>（Zb025 定义 3.1）。</li>
+<li><strong>释放的账（命题 2.5）</strong>：记录只增而更均匀时 <span class="math inline">\(E_{\rm store}\)</span> 下降，<span class="math inline">\(Q=\Delta E_{\rm store}\)</span>（Zb074 命题 11.4）。</li>
+<li><strong>矩阵元与两体值（定理 3.1、4.1–4.4）</strong>：任意平移不变核的一阶 Born 元＝Fourier 变换；两体散射由 LS 方程与一维杂质闭式给；两体 <span class="math inline">\(S=S\otimes S\)</span> 幺正。</li>
+</ol>
+<hr />
+<h2 id="一三处待接的对象">一、三处待接的对象</h2>
+<h3 id="三处出处">1.1 三处出处</h3>
+<p><strong>判定 1.1（三处开放的对象）.</strong> Zb216 §七留的三处是：<strong>真空侧</strong>（自发发射需要真空涨落）、<strong>散射矩阵元</strong>（转换层的一般相互作用）、<strong>两体散射值</strong>（具体数）。三处各自的对象不同：前者是「真空」这一层，中者是「核”这一对象」，后者是「S 矩阵元」这一数值。</p>
+<p><em>论证.</em> Zb096 §8 把自发发射的真空侧记为开放（背靠 Zb074 命题 10.4、Zb054 的真空能读法）；Zb157 §20 把矩阵元记为开放（背靠 Zb012 定理 1.2）；Zb157 定理 20.5 只给「有解」，未给具体矩阵元。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="闭合的判据">1.2 闭合的判据</h3>
+<p id="crit-1-2"><strong>判据 1.2（闭合＝对象＋定理＋档位）.</strong> 一条开放项要闭合，须给三件：对象（它落在哪个层、由什么定义）、定理（关于它的可证陈述）、档位（导出／条件／具名输入／锚）。三件缺一仍是开放。</p>
+<p><em>论证.</em> 这是库内判定的通行口径：判定表每行都带「依据」列（如 Zb215 §0）；只有对象没有定理的条目属于读法，只有定理没有对象的条目属于形式。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="记账">1.3 记账</h3>
+<p><strong>记账.</strong> 「真空侧」这条的剩余输入是浴模型的耦合 <span class="math inline">\(\gamma\)</span>（<strong>C</strong>）；「矩阵元」这条的剩余输入是核的选择（<strong>I／C</strong>）；「两体值」这条的剩余输入是势 <span class="math inline">\(V_0\)</span>（<strong>C</strong>）。三条的剩余输入都在 §五 逐项登记。</p>
+<hr />
+<h2 id="二真空侧无驱动释放">二、真空侧：无驱动释放</h2>
+<h3 id="零态是精确零">2.1 零态是精确零</h3>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（零态没有方差）.</strong> 对连通舞台，<span class="math inline">\(\ker L=\operatorname{span}\{\mathbf 1\}\)</span>，<span class="math inline">\(E(\mathbf 1)=0\)</span> 且是最小值；零态上 <span class="math inline">\(E\)</span> 的方差为零（Zb054 定理 1.2；<span class="math inline">\(L\)</span> 的读法属第二层）。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(L\)</span> 半正定给 <span class="math inline">\(E\ge0\)</span>；<span class="math inline">\(L\mathbf 1=0\)</span> 给 <span class="math inline">\(E(\mathbf 1)=0\)</span>。零态是 <span class="math inline">\(\mathbf 1\)</span> 上的确定态（或记录上的确定计数），<span class="math inline">\(E\)</span> 的期望与方差同时为零。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>判定 2.1（真空涨落没有承载层）.</strong> 真空涨落需要一个方差非零的层；库内的零是精确零，故自发发射的「真空侧」没有对象。真空能密度为零（Zb065 命题 3.14）是同一件事的能量面。</p>
+<p><em>论证.</em> 定理 2.1 给零方差；Zb054 命题 4.1 与 Zb065 命题 3.14 把真空能读作零。两者合起来：库内没有非零的真空方差可用。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="无驱动为零">2.2 无驱动为零</h3>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（无驱动受迫解为零，引用）.</strong> 受迫方程 (Zb014 定义 1.1) 的频域解满足 <span class="math display">\[
+\bigl(c^2L-f^2+2i\gamma f\bigr)U=g\,e_v ,
+\tag{2.1}
+\]</span> 故 <span class="math inline">\(g=0\)</span> 时 <span class="math inline">\(U=0\)</span>（Zb014 定理 1.2 的特例）。</p>
+</blockquote>
+<p><em>证明.</em> 算子 <span class="math inline">\(M=c^2L-f^2+2i\gamma f\)</span> 可逆（Zb014 定理 1.2 的证明：虚部非零），故 <span class="math inline">\(U=M^{-1}(g e_v)\)</span>；<span class="math inline">\(g=0\)</span> 给 <span class="math inline">\(U=0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 A1）.</strong> <span class="math inline">\(f=1.3\)</span>、<span class="math inline">\(\gamma=0.1\)</span> 时 <span class="math inline">\(g=0\)</span> 给 <span class="math inline">\(\max|U|=0.0\)</span>。</p>
+<h3 id="无出口保谱">2.3 无出口保谱</h3>
+<blockquote>
+<p id="thm-2-3"><strong>定理 2.3（无出口时激发态不衰减，引用）.</strong> 幺正演化 <span class="math inline">\(U\rho U^\ast\)</span> 与 <span class="math inline">\(\rho\)</span> 有相同本征值；无出口时激发态的占据不变（Zb019 推论 1.3）。</p>
+</blockquote>
+<p><em>证明.</em> 相似变换不改变本征值；占据数由本征值（或对角元的谱投影）给，故不变。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 A2）.</strong> 随机 <span class="math inline">\(\rho\)</span> 在 <span class="math inline">\(U(t)\)</span> 下谱偏差 <span class="math inline">\(2.78\times10^{-17}\)</span>。</p>
+<h3 id="有出口时指数衰减">2.4 有出口时指数衰减</h3>
+<blockquote>
+<p id="thm-2-4"><strong>定理 2.4（GKSL 的指数衰减，引用）.</strong> 取两能级 <span class="math inline">\(H=\operatorname{diag}(0,\omega)\)</span>、跃迁算符 <span class="math inline">\(\sigma_-\)</span>，GKSL 演化给 <span class="math display">\[
+\rho_{ee}(t)=e^{-\gamma t}\rho_{ee}(0).
+\tag{2.2}
+\]</span> （Zb025 定义 3.1、定理 3.2 的耗散项。）</p>
+</blockquote>
+<p><em>证明.</em> GKSL 的耗散项对 <span class="math inline">\(\rho_{ee}\)</span> 给 <span class="math inline">\(-\gamma\rho_{ee}\)</span>；对角元的方程解为指数。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 A3）.</strong> <span class="math inline">\(\gamma=0.3\)</span>、<span class="math inline">\(t=1\)</span> 的 RK4 数值给 <span class="math inline">\(\rho_{ee}=0.7408182\)</span>，与 <span class="math inline">\(e^{-0.3}=0.7408182\)</span> 一致。</p>
+<h3 id="记录释放的账">2.5 记录释放的账</h3>
+<blockquote>
+<p id="prop-2-5"><strong>命题 2.5（记录释放的账，引用）.</strong> 发射的记账是 <span class="math inline">\(R\le R&#39;\)</span> 而 <span class="math inline">\(E_{\rm store}\)</span> 下降， <span class="math display">\[
+Q=E_{\rm store}(R)-E_{\rm store}(R&#39;),\qquad E_{\rm store}=\delta^{\mathsf T}L\delta,\quad \delta=R-\bar R\mathbf 1 .
+\tag{2.3}
+\]</span> （Zb074 命题 11.4、§10–§11。）</p>
+</blockquote>
+<p><em>证明.</em> 发射把记录写得更均匀（<span class="math inline">\(R&#39;\)</span> 每点不小于 <span class="math inline">\(R\)</span> 而形状更平），故 <span class="math inline">\(E_{\rm store}\)</span> 下降；差额即释放量 <span class="math inline">\(Q\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 A4）.</strong> <span class="math inline">\(K_4\)</span> 上 <span class="math inline">\(R=(7,3,3,3)\)</span> 的 <span class="math inline">\(E_{\rm store}=48\)</span>；<span class="math inline">\(R&#39;=(7,7,7,7)\)</span> 的 <span class="math inline">\(E_{\rm store}=0\)</span>；<span class="math inline">\(Q=48\)</span>，且 <span class="math inline">\(R&#39;\ge R\)</span> 逐点。</p>
+<h3 id="判定自发发射的对象">2.6 判定：自发发射的对象</h3>
+<blockquote>
+<p><strong>判定 2.2（自发发射＝无驱动＋有出口的源转换）.</strong> 自发发射在库内的对象是：<strong>激发态（<span class="math inline">\(E_{\rm store}&gt;0\)</span>）＋出口（耗散或端口）</strong>。无驱动时受迫解为零（定理 2.2），无出口时占据不变（定理 2.3）；有出口时按定理 2.4 衰减，能量账由命题 2.5 闭合。率 <span class="math inline">\(\gamma\)</span> 是浴模型的<strong>具名条件（C）</strong>。</p>
+</blockquote>
+<p><em>论证.</em> 四条定理各自封住一段：驱动为零、出口为零、有出口的衰减、释放的账。真空侧不参与：零态方差为零（定理 2.1），没有非零方差可驱动发射。故「自发」的「自」由「无驱动」给出，「发」由「有出口」给出。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 自发发射不需要真空涨落：它需要的是「激发态与出口同时在场」。这一读法与 Zb096 定理 9.1 的发射记账（记录变均匀）是同一件事的两种写法。</p>
+<hr />
+<h2 id="三矩阵元任意核的-fourier-变换">三、矩阵元：任意核的 Fourier 变换</h2>
+<h3 id="定理">3.1 定理</h3>
+<blockquote>
+<p id="thm-3-1"><strong>定理 3.1（一阶 Born 元＝Fourier 变换）.</strong> 设 <span class="math inline">\(V\)</span> 是平移不变的局域核 <span class="math inline">\(V(x,y)=V(x-y)\)</span>，入态与出态是 Bloch 波。则 <span class="math display">\[
+\langle k&#39;|V|k\rangle=\tilde V(k&#39;-k),\qquad \tilde V(q):=\sum_x e^{-iqx}V(x).
+\tag{3.1}
+\]</span> （Zb157 定理 20.9。）</p>
+</blockquote>
+<p><em>证明.</em> 平移不变给 <span class="math inline">\(V(x,y)=V(x-y)\)</span>；Bloch 基下的矩阵元是 <span class="math inline">\(V(x-y)\)</span> 的 Fourier 变换，即 <span class="math inline">\(\tilde V(k&#39;-k)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="三类核">3.2 三类核</h3>
+<blockquote>
+<p id="thm-3-2"><strong>定理 3.2（三类核的闭式）.</strong> 一阶 Born 元对三类核给： <span class="math display">\[
+\begin{aligned}
+&amp;\text{格点泊松}:\ V=L^{+},\quad \tilde V(q)=\frac{1}{\lambda(q)}\ (q\ne0);\\
+&amp;\text{库仑}:\ \tilde V(q)=\frac{1}{q^2}\ (q\to0);\\
+&amp;\text{屏蔽}:\ \tilde V(q)=\frac{1}{q^2+\kappa^2}.
+\end{aligned}
+\tag{3.2}
+\]</span> 三者在 <span class="math inline">\(q\to0\)</span> 处分别给 <span class="math inline">\(1/q^2\)</span>、<span class="math inline">\(1/q^2\)</span>、<span class="math inline">\(1/\kappa^2\)</span>（Zb157 定理 20.10、命题 20.15、推论 20.18）。</p>
+</blockquote>
+<p><em>证明.</em> 格点：<span class="math inline">\(L=BB^{\mathsf T}\)</span> 的对角化给 <span class="math inline">\(\lambda(q)\)</span>，伪逆给 <span class="math inline">\(1/\lambda(q)\)</span>。连续极限 <span class="math inline">\(\lambda(q)\to q^2\)</span>（Zb017 的公式 2-2cos q= q²+O(q⁴)）。屏蔽：把 <span class="math inline">\(L\)</span> 换成 <span class="math inline">\(L+\kappa^2\)</span>，谱加 <span class="math inline">\(\kappa^2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 B1–B4）.</strong> 8 元环上 <span class="math inline">\(\tilde V(q)\lambda(q)=1\)</span> 的残差 <span class="math inline">\(6.21\times10^{-15}\)</span>；三维 <span class="math inline">\(4^3\)</span> 格点的 FFT 与 <span class="math inline">\(1/\lambda\)</span> 残差 <span class="math inline">\(2.67\times10^{-15}\)</span>；<span class="math inline">\(\lambda(q)/q^2\)</span> 在 <span class="math inline">\(q=10^{-3}/5\times10^{-4}/2.5\times10^{-4}\)</span> 上给 <span class="math inline">\(0.99999992/0.99999998/0.99999999\)</span>。</p>
+<p><strong>判定 3.1（矩阵元的档位）.</strong> 矩阵元本身是<strong>导出</strong>（定理 3.1）；核的选择是<strong>结构选择（I）</strong>或<strong>具名条件（C）</strong>（哪一类核由物理场景定，不由库内定）。二阶以上的有限部分用 Zb157 §20.3 的主值／屏蔽方案（那里已给 1D 可和、3D 对数发散）。</p>
+<p><em>论证.</em> 定理 3.1 只用平移不变与 Bloch 基，故是导出；核从外边选，故是 I／C。二阶项的量级与正则化在 Zb157 §20.3 已逐项算过，本篇不重做。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="四两体散射s-矩阵与具体值">四、两体散射：S 矩阵与具体值</h2>
+<h3 id="ls-方程与-s-矩阵">4.1 LS 方程与 S 矩阵</h3>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（Lippmann–Schwinger 与 S 矩阵，引用）.</strong> 对 <span class="math inline">\(H=H_0+V\)</span>， <span class="math display">\[
+S_{fi}=\delta_{fi}-2\pi i\,\langle f|T(E+i0)|i\rangle,\qquad
+T(z)=V+VG_0(z)V .
+\tag{4.1}
+\]</span> （Zb014 定理 2.4。）</p>
+</blockquote>
+<p><em>证明.</em> 把 <span class="math inline">\(S_{fi}=\langle\psi_f^-|\psi_i^+\rangle\)</span> 展开，能量守恒项给 <span class="math inline">\(\delta_{fi}\)</span>，其余用 <span class="math inline">\(G_0^+-G_0^-=-2\pi i\,\delta(E-H_0)\)</span> 收缩到 <span class="math inline">\(T\)</span> 矩阵元。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="一维杂质的具体值">4.2 一维杂质的具体值</h3>
+<blockquote>
+<p id="prop-4-2"><strong>命题 4.2（一维杂质的透射与反射，引用）.</strong> 取 <span class="math inline">\(H_0\)</span> 为一维链（hopping <span class="math inline">\(1\)</span>）、<span class="math inline">\(V=V_0|0\rangle\langle0|\)</span>，在带内 <span class="math inline">\(E=-2\cos k\)</span>， <span class="math display">\[
+t(k)=\frac{2i\sin k}{2i\sin k-V_0},\qquad
+r(k)=\frac{V_0}{2i\sin k-V_0},\qquad |t|^2+|r|^2=1 .
+\tag{4.2}
+\]</span> （Zb014 命题 2.6。）</p>
+</blockquote>
+<p><em>证明.</em> 带内 <span class="math inline">\(G_0(0,0;E^+)=-i/(2\sin k)\)</span>；LS 给 <span class="math inline">\(t=1+\frac{V_0}{2i\sin k-V_0}\)</span>，化简即 (4.2)。幺正性由 <span class="math inline">\(|t|^2+|r|^2=1\)</span> 直接算。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 C1）.</strong> <span class="math inline">\(V_0=0.5\)</span>、扫 <span class="math inline">\(k\)</span>：<span class="math inline">\(|t|^2+|r|^2\)</span> 的最大偏差 <span class="math inline">\(6.66\times10^{-16}\)</span>；<span class="math inline">\(k=\pi/2\)</span> 时 <span class="math inline">\(t=0.9412-0.2353i\)</span>。</p>
+<h3 id="两体-s-矩阵">4.3 两体 S 矩阵</h3>
+<blockquote>
+<p id="thm-4-3"><strong>定理 4.3（两体 S＝单粒子 S 的张量积）.</strong> 对可分离的两体散射， <span class="math display">\[
+S^{(2)}=S\otimes S .
+\tag{4.3}
+\]</span> 单粒子 <span class="math inline">\(S\)</span> 幺正时 <span class="math inline">\(S^{(2)}\)</span> 幺正。</p>
+</blockquote>
+<p><em>证明.</em> 两体 <span class="math inline">\(S\)</span> 作用在张量积空间上，可分离散射给 <span class="math inline">\(S\otimes S\)</span>；幺正性由 <span class="math inline">\((S\otimes S)^\dagger(S\otimes S)=(S^\dagger S)\otimes(S^\dagger S)=\mathbf 1\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 C3）.</strong> 单粒子 <span class="math inline">\(S\)</span> 的幺正偏差 <span class="math inline">\(1.21\times10^{-17}\)</span>；两体 <span class="math inline">\(S\otimes S\)</span> 的幺正偏差 <span class="math inline">\(1.11\times10^{-16}\)</span>；相移 <span class="math inline">\(\delta=\arg t=-14.036^\circ\)</span>。</p>
+<h3 id="两体配平的解集">4.4 两体配平的解集</h3>
+<blockquote>
+<p id="thm-4-4"><strong>定理 4.4（两体能量-动量配平，引用）.</strong> 对格点色散，方程 <span class="math display">\[
+\omega(k_1)+\omega(k_2)=\omega(k_1&#39;)+\omega(k_2&#39;),\qquad
+k_1+k_2=k_1&#39;+k_2&#39;
+\tag{4.4}
+\]</span> 有非平凡解：交换解 <span class="math inline">\(k_1&#39;=k_2\)</span>、<span class="math inline">\(k_2&#39;=k_1\)</span> 恒存在；此外存在 <span class="math inline">\(k_1&#39;\ne k_2\)</span> 的连续族（Zb157 定理 20.5）。</p>
+</blockquote>
+<p><em>证明.</em> 交换解代入即恒等；连续族取 <span class="math inline">\(k_1&#39;,k_2&#39;\)</span> 为 <span class="math inline">\(k_1,k_2\)</span> 绕和动量的旋转，旋转保持 <span class="math inline">\(|\mathbf k_i|\)</span> 与和动量。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 C2）.</strong> <span class="math inline">\(N_k=32\)</span> 的格点上：交换解 <span class="math inline">\(1024\)</span> 个（<span class="math inline">\(k_1,k_2\)</span> 各 <span class="math inline">\(32\)</span>），其他解 <span class="math inline">\(74\)</span> 个。</p>
+<p><strong>判定 4.1（两体散射的档位）.</strong> 两体散射的 S 矩阵是<strong>导出</strong>（定理 4.1–4.4）；具体值由单粒子闭式（命题 4.2）与张量积（定理 4.3）给；势 <span class="math inline">\(V_0\)</span> 是<strong>具名条件（C）</strong>。</p>
+<p><em>论证.</em> 定理 4.1 给 S 的构造；命题 4.2 给一维的具体值；定理 4.3 给两体的合成；定理 4.4 给动量-能量配平的解集。四步合起来是「两体散射的具体值」这一条的全部内容。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="五三处闭合的档位表">五、三处闭合的档位表</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">对象</th>
+<th style="text-align: left;">定理</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">剩余输入</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">自发发射的真空侧</td>
+<td style="text-align: left;">激发态＋出口的源转换</td>
+<td style="text-align: left;">2.1–2.5</td>
+<td style="text-align: left;">判定＋导出</td>
+<td style="text-align: left;">率 <span class="math inline">\(\gamma\)</span>（<strong>C</strong>，浴模型）</td>
+</tr>
+<tr>
+<td style="text-align: left;">转换层的散射矩阵元</td>
+<td style="text-align: left;">任意核的 Fourier 变换</td>
+<td style="text-align: left;">3.1–3.2</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">核的选择（<strong>I／C</strong>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">两体散射的具体值</td>
+<td style="text-align: left;">LS 方程＋一维杂质＋<span class="math inline">\(S\otimes S\)</span></td>
+<td style="text-align: left;">4.1–4.4</td>
+<td style="text-align: left;">导出＋数值</td>
+<td style="text-align: left;">势 <span class="math inline">\(V_0\)</span>（<strong>C</strong>）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>判定 5.1（三处闭合的共同结构）.</strong> 三条的闭合形式都是「对象＋定理＋档位」：真空侧的对象从「真空」换成「激发态＋出口」（零态方差为零是定理）；矩阵元的对象从「一般相互作用」收成「核的 Fourier 变换」；两体值的对象从「有解」收成「具体闭式＋张量积」。三条的剩余输入都明确登记为 <strong>C／I</strong>。</p>
+</blockquote>
+<p><em>论证.</em> 三条各自的对象在 §二–§四 逐条给出；剩余输入在表中列出。三条各自有对象与定理，剩余输入逐项登记。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="六边界">六、边界</h2>
+<ul>
+<li><strong>真空侧</strong>：率 <span class="math inline">\(\gamma\)</span> 是 <strong>C</strong>（浴模型）；「耗散的能量进入 <span class="math inline">\(E_{\rm store}\)</span>」是记账 <strong>C</strong>（Zb096 §11.7）。</li>
+<li><strong>矩阵元</strong>：二阶以上的有限部分用 Zb157 §20.3 的主值／屏蔽方案；本篇只给一阶与三类核的闭式。</li>
+<li><strong>两体散射</strong>：三体及以上不在本篇；多通道（自旋、味道）不在本篇。</li>
+<li><strong>结构选择（I）</strong>：GKSL 形式（Zb025 摘要）；核的选择；端口切分（Zb074 定义 5.1）。</li>
+<li><strong>边界</strong>：本篇不接管 Zb157 §20 的二阶项数值，只引用它的主值／屏蔽方案。</li>
+</ul>
+<hr />
+<h2 id="七机器核验索引">七、机器核验索引</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">组</th>
+<th style="text-align: left;">判据</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">A1</td>
+<td style="text-align: left;">无驱动受迫解为零</td>
+<td style="text-align: left;"><span class="math inline">\(\max|U|=0.0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">A2</td>
+<td style="text-align: left;">无出口保谱</td>
+<td style="text-align: left;">偏差 <span class="math inline">\(2.78\times10^{-17}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">A3</td>
+<td style="text-align: left;">有出口指数衰减</td>
+<td style="text-align: left;"><span class="math inline">\(0.7408182\)</span> vs <span class="math inline">\(e^{-0.3}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">A4</td>
+<td style="text-align: left;">记录释放的账</td>
+<td style="text-align: left;"><span class="math inline">\(E:48\to0\)</span>，<span class="math inline">\(Q=48\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">B1</td>
+<td style="text-align: left;">格点核 <span class="math inline">\(\tilde V(q)=1/\lambda(q)\)</span></td>
+<td style="text-align: left;">残差 <span class="math inline">\(6.21\times10^{-15}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">B2</td>
+<td style="text-align: left;"><span class="math inline">\(\lambda(q)/q^2\to1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.99999992\)</span>–<span class="math inline">\(0.99999999\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">B3</td>
+<td style="text-align: left;">屏蔽核 <span class="math inline">\(1/(q^2+\kappa^2)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1/\kappa^2=4\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">B4</td>
+<td style="text-align: left;">三维格点 FFT</td>
+<td style="text-align: left;">残差 <span class="math inline">\(2.67\times10^{-15}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">C1</td>
+<td style="text-align: left;">一维杂质幺正</td>
+<td style="text-align: left;">偏差 <span class="math inline">\(6.66\times10^{-16}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">C2</td>
+<td style="text-align: left;">两体配平解集</td>
+<td style="text-align: left;">交换 <span class="math inline">\(1024\)</span>、其他 <span class="math inline">\(74\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">C3</td>
+<td style="text-align: left;">两体 <span class="math inline">\(S\otimes S\)</span> 幺正、相移</td>
+<td style="text-align: left;">偏差 <span class="math inline">\(1.11\times10^{-16}\)</span>；<span class="math inline">\(\delta=-14.036^\circ\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>脚本 <code>ZeroGPU/src/zb217_three_closures.py</code>，数据 <code>ZeroGPU/results/zb217_three_closures.json</code>，<span class="math inline">\(11/11\)</span> 判据 PASS。</p>
+<hr />
+<h2 id="八一句话">八、一句话</h2>
+<p><strong>真空侧换成「激发态＋出口」的源转换（零态方差为零，率是 C）；矩阵元是任意核的 Fourier 变换（导出）；两体散射是 LS 方程加一维杂质闭式（导出，具体值可算）。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb217,
+  title  = {三处开放的闭合：无驱动释放、任意核的矩阵元与两体散射值},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb217},
+  url    = {https://sdoygb.github.io/Zero/Zb217/}
+}</pre></div><div class="nav"><a href="../Zb216/">← Zb216</a><a href="../Zb218/">Zb218 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

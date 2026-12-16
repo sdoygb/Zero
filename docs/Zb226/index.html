@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb226 · 区域到种子：核的两类与形状的传递</title>
+<meta name="description" content="区域到种子：核的两类与形状的传递">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb226 · 区域到种子：核的两类与形状的传递</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb074（定义 1.1、定义 2.1、定理 2.2）；Zb102（定理 4.1、推论 4.2）；Zb173（判定一、定理 3.1）；Zb169；Zb071（定义 7.1）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb226_region_seed_map.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb226_region_seed_map.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-14</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>区域把闭合记录 <span class="math inline">\(R\)</span> 写成种子：<span class="math inline">\(\mathrm{seed}=KR\)</span>（Zb074 定义 2.1）。本篇问：<strong>这个映射能不能把「区域」当成「种子形状」的来源？</strong> 答案分两类核：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{任意核}:\quad K\mapsto KR\ \text{满射} \Longrightarrow \text{「从区域来」不携带约束};\\
+&amp;\textbf{对称核}:\quad K=aI+bJ \Longrightarrow \mathrm{shape}(KR)=a\,\mathrm{shape}(R)\ \text{（只复制，不产生）};\\
+&amp;\textbf{推论}:\quad \text{完美区域 }(R\propto\mathbf 1)\ \Longrightarrow\ \text{常数 seed（无形状）}.
+\end{aligned}\;}
+\]</span></p>
+<p><strong>三条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>满射</strong>（命题 1.1）：对任意正 seed <span class="math inline">\(s\)</span>，秩一核 <span class="math inline">\(K=sR^{\mathsf T}/(R^{\mathsf T}R)\)</span> 非负且 <span class="math inline">\(KR=s\)</span>。</li>
+<li><strong>交换子</strong>（引理 2.1、定理 2.2）：<span class="math inline">\(K_4\)</span> 上与 <span class="math inline">\(S_4\)</span> 交换的核恰是 <span class="math inline">\(aI+bJ\)</span>；此时 <span class="math inline">\(KR=aR+bS\mathbf 1\)</span>，故 <span class="math inline">\(\mathrm{shape}(KR)=a\,\mathrm{shape}(R)\)</span>。</li>
+<li><strong>维数</strong>（§3）：seed 空间三维（Zb173 判定一），而固定 <span class="math inline">\(R\)</span> 时像的<strong>形状</strong>只有零维（一个点）；一般 seed 的形状不在像上（残差 <span class="math inline">\(1.41\)</span>）。</li>
+</ol>
+<p><strong>一个判定</strong>：区域的回写至多是<strong>形状的搬运</strong>，不是<strong>形状的来源</strong>；要它产生新形状，<span class="math inline">\(K\)</span> 就必须不受约束，而那使「从区域来」变成空转。</p>
+<h2 id="术语与记号">术语与记号</h2>
+<ul>
+<li><strong>记录</strong> <span class="math inline">\(R\in\mathbb R_{\ge0}^4\)</span>：闭合事件的逐顶点计数（Zb074 定义 1.1）；<strong>回写</strong> <span class="math inline">\(\mathrm{seed}=KR\)</span>（定义 2.1）。</li>
+<li><strong>形状</strong>：<span class="math inline">\(\mathrm{shape}(x):=x-\bar x\,\mathbf 1\)</span>（零和部分；Zb173 定理 3.1）；seed 空间商掉标度后三维（Zb173 判定一）。</li>
+<li><strong>交换核</strong>：与 <span class="math inline">\(K_4\)</span> 的等距群 <span class="math inline">\(S_4\)</span> 交换的核；Zb102 定理 4.1 用的正是这一类（那里的群是格点等距群）。</li>
+</ul>
+<h2 id="任意核满射">§1 任意核：满射</h2>
+<blockquote>
+<p id="prop-1-1"><strong>命题 1.1（秩一构造）.</strong> 设 <span class="math inline">\(R&gt;0\)</span>（逐分量）、<span class="math inline">\(s&gt;0\)</span>。则 <span class="math display">\[K:=\frac{sR^{\mathsf T}}{R^{\mathsf T}R}\ \ge0,\qquad KR=s .\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(K_{ij}=s_iR_j/(R^{\mathsf T}R)\ge0\)</span>；<span class="math inline">\((KR)_i=s_i\sum_jR_j^2/(R^{\mathsf T}R)=s_i\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 「<span class="math inline">\(s\)</span> 是从区域来的」对<strong>任意</strong> <span class="math inline">\(s\)</span> 成立——只要允许任意非负核。这不是发现了来源，是把「<span class="math inline">\(K\)</span> 是自由的」写了一遍。Zb074 定义 2.1 只要求 <span class="math inline">\(K\)</span> 非负；三段核（定理 2.2）的权重也任意。故<strong>只靠「<span class="math inline">\(KR\)</span>」这个形式，不携带任何关于 <span class="math inline">\(s\)</span> 的信息</strong>。</p>
+<h2 id="对称核交换子与形状">§2 对称核：交换子与形状</h2>
+<blockquote>
+<p id="lem-2-1"><strong>引理 2.1（交换子）.</strong> <span class="math inline">\(K_4\)</span> 上满足「与一切顶点置换交换」的实矩阵恰为 <span class="math display">\[K=aI+bJ,\qquad I=\mathbf 1_4,\ J=\mathbf 1\mathbf 1^{\mathsf T},\]</span> 空间二维。</p>
+</blockquote>
+<p><em>证明.</em> 置换表示 <span class="math inline">\(\mathbb R^4=\mathrm{span}\{\mathbf 1\}\oplus H_Q\)</span> 分解为平凡表示与三维标准表示；两者都不可约且各出现一次，故交换子维数 <span class="math inline">\(1^2+1^2=2\)</span>。显式地：与全部换位交换迫使对角元全相等、非对角元全相等。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（形状传递）.</strong> 设 <span class="math inline">\(K=aI+bJ\)</span> 且 <span class="math inline">\(a,b\ge0\)</span>，<span class="math inline">\(R\in\mathbb R_{\ge0}^4\)</span>，<span class="math inline">\(S:=\mathbf 1^{\mathsf T}R\)</span>。则 <span class="math display">\[KR=aR+bS\,\mathbf 1,\qquad \mathrm{shape}(KR)=a\,\mathrm{shape}(R).\]</span></p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(JR=S\mathbf 1\)</span>；<span class="math inline">\(\mathrm{shape}(\mathbf 1)=0\)</span>，故 <span class="math inline">\(\mathrm{shape}(KR)=a\,\mathrm{shape}(R)+bS\,\mathrm{shape}(\mathbf 1)=a\,\mathrm{shape}(R)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-3"><strong>推论 2.3（只复制，不产生）.</strong> 在定理 2.2 下，seed 的形状只有两种：<span class="math inline">\(a&gt;0\)</span> 时等于记录的形状；<span class="math inline">\(a=0\)</span> 时为零。<span class="math inline">\(b\)</span> 只改标度（均值），不改形状。</p>
+</blockquote>
+<blockquote>
+<p id="cor-2-4"><strong>推论 2.4（完美区域）.</strong> 若记录在 <span class="math inline">\(S_4\)</span> 下不变（<span class="math inline">\(R\propto\mathbf 1\)</span>，Zb071 定义 7.1 的「完美」读法），则 <span class="math inline">\(\mathrm{shape}(KR)=0\)</span>：常数 seed，无形状。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(R\propto\mathbf 1\)</span> 给 <span class="math inline">\(\mathrm{shape}(R)=0\)</span>；由定理 2.2。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 推论 2.4 是一个反向的代价：<strong>区域越「完美」（越均匀、越无偏好），它能给出的种子越没有形状</strong>。要一个结构化的种子，记录必须是结构化的——而「完美」的定义正是不偏袒任何一处（六个「无」）。</p>
+<h2 id="不可达与维数">§3 不可达与维数</h2>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（一个具体像）.</strong> 取 <span class="math inline">\(R=(3,0,0,0)\)</span>、<span class="math inline">\(a=1\)</span>、<span class="math inline">\(b=0.2\)</span>，则 <span class="math display">\[\mathrm{shape}(KR)=(2.25,-0.75,-0.75,-0.75)\ \propto\ (3,-1,-1,-1).\]</span> 这是固定 <span class="math inline">\(R\)</span> 下<strong>唯一</strong>的形状方向（定理 2.2 的 <span class="math inline">\(a\)</span> 只给标度）。</p>
+</blockquote>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（一般 seed 不可达）.</strong> 取 <span class="math inline">\(w=(1,2,3,4)\)</span>，则 <span class="math inline">\(\mathrm{shape}(w)=(-1.5,-0.5,0.5,1.5)\)</span> 不在命题 3.1 的像上：到该方向的残差为 <span class="math inline">\(1.4142\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 数值（判据 E2）：<span class="math inline">\(\mathrm{shape}(w)\)</span> 与 <span class="math inline">\((3,-1,-1,-1)\)</span> 的单位向量作投影，残差范数 <span class="math inline">\(1.4142&gt;0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>维数账.</strong> 形状空间是零和超平面，三维（Zb173 定理 3.1）；固定 <span class="math inline">\(R\)</span> 时像的形状是<strong>一个点</strong>（零维），余维三维。故「<span class="math inline">\(K_4\)</span> 上每个 seed 都从某区域来」不成立——只有形状恰等于该记录形状的那一类。</p>
+<h2 id="与库内结果的关系">§4 与库内结果的关系</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">条目</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">本篇的接点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Zb074 定义 1.1、2.1</td>
+<td style="text-align: left;">记录是逐顶点计数；seed <span class="math inline">\(=KR\)</span></td>
+<td style="text-align: left;">映射的定义</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb169</td>
+<td style="text-align: left;">永不消散的是一笔数，不是一个东西</td>
+<td style="text-align: left;">映射作用在计数上，不作用在「东西」上</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb098 定理 4.1</td>
+<td style="text-align: left;">循环不产生新可分辨性</td>
+<td style="text-align: left;">本篇的「不产生新形状」是它的形状版</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb102 定理 4.1、推论 4.2</td>
+<td style="text-align: left;">交换核传递偶极方向、不选择方向</td>
+<td style="text-align: left;">本篇把「传递」推到整个形状：连形状也不选择，只复制</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb173 判定一、定理 3.1</td>
+<td style="text-align: left;">seed 空间三维；形状即零和部分</td>
+<td style="text-align: left;">维数账的依据</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb071 定义 7.1</td>
+<td style="text-align: left;">「完美」＝六个「无」</td>
+<td style="text-align: left;">推论 2.4 的输入</td>
+</tr>
+</tbody>
+</table>
+<h2 id="边界">§5 边界</h2>
+<ul>
+<li><strong>舞台依赖</strong>：<span class="math inline">\(K_4\)</span> 是最大对称的舞台，交换子二维；一般舞台的交换子是结合 scheme 的代数。若舞台的自同构群平凡，交换子就是全矩阵代数，命题 1.1 的满射就是「全部」——对称越小，约束越少，直到没有约束。这条二分是本篇的骨架：<strong>对称核 ⟹ 只复制；任意核 ⟹ 空转</strong>。</li>
+<li><strong><span class="math inline">\(K\)</span> 的类</strong>：<span class="math inline">\(K\)</span> 是三段核（Zb074 定理 2.2）的权重仍任意；「交换」是 Zb102 用的附加条件，属结构选择（I）。</li>
+<li><strong>「完美」</strong>：Zb071 定义 7.1 的六个「无」是判据表；推论 2.4 只用到「记录在 <span class="math inline">\(S_4\)</span> 下不变」这一条。</li>
+<li><strong>开放（背靠 Zb074 定义 2.1）</strong>：若要把「区域是形状的来源」立成定理，必须给 <span class="math inline">\(K\)</span> 一个<strong>由结构逼出的</strong>约束（不是任意的 I），并证明像覆盖某个观测到的形状；本篇证明的是「任意 ⟹ 空转、对称 ⟹ 只复制」这个二分。</li>
+</ul>
+<h2 id="机检">§6 机检</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判据组</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">秩一构造非负；<span class="math inline">\(KR=s\)</span>；200 组随机目标</td>
+<td style="text-align: left;">全过</td>
+</tr>
+<tr>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">交换子维数 <span class="math inline">\(2\)</span>；<span class="math inline">\(I,J\)</span> 在交换子里</td>
+<td style="text-align: left;">全过</td>
+</tr>
+<tr>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;"><span class="math inline">\(KR=aR+bS\mathbf 1\)</span>；<span class="math inline">\(\mathrm{shape}(KR)=a\,\mathrm{shape}(R)\)</span>；200 组随机</td>
+<td style="text-align: left;">全过</td>
+</tr>
+<tr>
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">完美区域给常数 seed</td>
+<td style="text-align: left;">全过</td>
+</tr>
+<tr>
+<td style="text-align: left;">E</td>
+<td style="text-align: left;">像形状方向；一般 seed 不可达（残差 <span class="math inline">\(1.4142\)</span>）</td>
+<td style="text-align: left;">全过</td>
+</tr>
+<tr>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">形状空间三维；像形状一个点（9 个样本方向一致）</td>
+<td style="text-align: left;">全过</td>
+</tr>
+</tbody>
+</table>
+<p>脚本：<code>ZeroGPU/src/zb226_region_seed_map.py</code>（<span class="math inline">\(12/12\)</span>）；数据：<code>ZeroGPU/results/zb226_region_seed_map.json</code>。</p>
+<h2 id="结论">结论</h2>
+<p><span class="math display">\[
+\boxed{\;\begin{gathered}
+\text{任意核} \Longrightarrow \text{满射（「从区域来」无内容）};\\
+\text{对称核} \Longrightarrow \mathrm{shape}(KR)=a\,\mathrm{shape}(R)\ \text{（只复制）};\\
+\text{完美区域} \Longrightarrow \text{常数 seed（无形状）}.
+\end{gathered}\;}
+\]</span></p>
+<p>所以区域不是种子形状的<strong>来源</strong>：它要么允许一切（于是「来源」是空话），要么只把记录的形状搬过去（于是没有新东西）。这与 Zb098 的「循环不产生新可分辨性」、Zb169 的「是一笔数」同向：<strong>回写是搬运，不是创造。</strong></p>
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">命题 1.1</td>
+<td style="text-align: left;">秩一核满射</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">引理 2.1</td>
+<td style="text-align: left;">交换子 <span class="math inline">\(=\mathrm{span}\{I,J\}\)</span></td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;"><span class="math inline">\(KR=aR+bS\mathbf 1\)</span>，形状乘 <span class="math inline">\(a\)</span></td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.3</td>
+<td style="text-align: left;">只复制，不产生</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.4</td>
+<td style="text-align: left;">完美区域给常数 seed</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.1、3.2</td>
+<td style="text-align: left;">一个具体像；一般 seed 不可达</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">维数账</td>
+<td style="text-align: left;">形状空间三维，像零维</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">舞台依赖、<span class="math inline">\(K\)</span> 的类、完美、开放（背靠 Zb074 定义 2.1）</td>
+<td style="text-align: left;">§5</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb226,
+  title  = {区域到种子：核的两类与形状的传递},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb226},
+  url    = {https://sdoygb.github.io/Zero/Zb226/}
+}</pre></div><div class="nav"><a href="../Zb225/">← Zb225</a><a href="../Zb227/">Zb227 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

@@ -69,7 +69,7 @@ f(x_{i+1})+f(x_{i-1})-2f(x_i)=a^2f&#39;&#39;(x_i)+\frac{a^4}{12}f^{(4)}(x_i)+O(a
 <p id="def-1-4"><strong>定义 1.4（格点态的 Fourier 坐标）.</strong> 格距 <span class="math inline">\(a\)</span> 的态 <span class="math inline">\(\psi\in\ell^2(\mathbb Z)\)</span> 由 <span class="math display">\[
 \hat\psi_a(k)=\sqrt a\sum_n\psi_n e^{-ikna},\qquad k\in\Bigl[-\frac\pi a,\frac\pi a\Bigr]
 \tag{1.4}
-\]</span> 给出（<span class="math inline">\(\sqrt a\)</span> 使 Parseval 成立：<span class="math inline">\(\|\psi\|^2=\int_{-\pi/a}^{\pi/a}|\hat\psi_a(k)|^2dk\)</span>）。若 <span class="math inline">\(\psi\)</span> 的 Fourier 变换支撑在 <span class="math inline">\(|k|\le\pi/a\)</span>，取 <span class="math inline">\(\psi_n=\sqrt a\,\psi(na)\)</span>，则 Poisson 求和给 <span class="math inline">\(\hat\psi_a(k)=\hat\psi(k)\)</span>（无混叠）。平移 <span class="math inline">\(T_a\)</span> 与相位 <span class="math inline">\(V_\beta\)</span> 为 <span class="math display">\[
+\]</span> 给出（<span class="math inline">\(\sqrt a\)</span> 使 Parseval 成立：<span class="math inline">\(\frac1{2\pi}\int_{-\pi/a}^{\pi/a}|\hat\psi_a(k)|^2dk=\|\psi\|^2\)</span>）。若 <span class="math inline">\(\psi\)</span> 的 Fourier 变换支撑在 <span class="math inline">\(|k|\le\pi/a\)</span>，取 <span class="math inline">\(\psi_n=\sqrt a\,\psi(na)\)</span>，则 Poisson 求和给 <span class="math inline">\(\hat\psi_a(k)=\hat\psi(k)\)</span>（无混叠）。平移 <span class="math inline">\(T_a\)</span> 与相位 <span class="math inline">\(V_\beta\)</span> 为 <span class="math display">\[
 (T_a\psi)_n=\psi_{n+1},\qquad (V_\beta\psi)_n=e^{i\beta an}\psi_n .
 \tag{1.5}
 \]</span></p>
@@ -228,6 +228,24 @@ p_n(n)=2^{-n}\ \le\ p_n(k)\ \le\ p_n(0)=\binom{n}{n/2}\,2^{-n}\quad(n\ \text{偶
 </tbody>
 </table>
 <hr />
+<h2 id="波动方程的离散因果锥">§3.5 波动方程的离散因果锥</h2>
+<blockquote>
+<p id="def-3-5"><strong>定义 3.5（离散波更新）.</strong> 舞台 <span class="math inline">\(\Gamma=(V,E)\)</span>，<span class="math inline">\(L=D-A\)</span> 为图 Laplacian（<span class="math inline">\(A\)</span> 邻接、<span class="math inline">\(D\)</span> 度对角），<span class="math inline">\(c&gt;0\)</span>。离散波方程取中心差分</p>
+</blockquote>
+<p><span class="math display">\[
+u_{n+1}=2u_n-u_{n-1}-c^2Lu_n .
+\tag{3.5}
+\]</span></p>
+<blockquote>
+<p id="prop-3-6"><strong>命题 3.6（有限传播）.</strong> 对任意初值 <span class="math inline">\(u_0,u_1\)</span>，</p>
+</blockquote>
+<p><span class="math display">\[
+\operatorname{supp}u_n\subseteq N_n\bigl(\operatorname{supp}u_0\cup\operatorname{supp}u_1\bigr),
+\tag{3.6}
+\]</span></p>
+<p>其中 <span class="math inline">\(N_n(S):=\{v:\ d(v,S)\le n\}\)</span> 是图距离 <span class="math inline">\(\le n\)</span> 的邻域。特别地，若 <span class="math inline">\(\operatorname{supp}u_1\subseteq N_1(\operatorname{supp}u_0)\)</span>，则 <span class="math inline">\(\operatorname{supp}u_n\subseteq N_n(\operatorname{supp}u_0)\)</span>。</p>
+<p><em>证明.</em> <span class="math inline">\(L=D-A\)</span> 的每一行只涉及该点与其邻点，故 <span class="math inline">\((Lu_n)_v\)</span> 只依赖 <span class="math inline">\(u_n\)</span> 在 <span class="math inline">\(\{v\}\cup N(v)\)</span> 上的值；<span class="math inline">\(u_{n+1}(v)\)</span> 非零要求 <span class="math inline">\(u_n(v)\)</span>、<span class="math inline">\(u_n\)</span>（某邻点）或 <span class="math inline">\(u_{n-1}(v)\)</span> 非零。归纳：若 <span class="math inline">\(\operatorname{supp}u_n\subseteq N_n(S)\)</span>、<span class="math inline">\(\operatorname{supp}u_{n-1}\subseteq N_{n-1}(S)\)</span>，则 <span class="math inline">\(\operatorname{supp}u_{n+1}\subseteq N_{n+1}(S)\)</span>；基始 <span class="math inline">\(n=0,1\)</span> 由定义。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这是离散波的因果锥：<strong>一格一步</strong>，与 <span class="math inline">\(c\)</span> 无关——<span class="math inline">\(c\)</span> 只改振幅与频率，不改支撑的最大增速。取物理时间步长 <span class="math inline">\(\Delta t\)</span> 与格距 <span class="math inline">\(a\)</span>，速度界为 <span class="math inline">\(a/\Delta t\)</span>。连续时间热核 <span class="math inline">\(e^{-tL}\)</span> 没有这个界（任何 <span class="math inline">\(t&gt;0\)</span> 都可能全图非零），故 §2 的随机游走支撑、本节的波锥、连续光锥是三件事：前两者是离散有限步，第三者要 <span class="math inline">\(a\to0\)</span> 的极限（§1）＋本节界的一致化。</p>
 <h2 id="正则性的判据两条离散不等式">§4 正则性的判据：两条离散不等式</h2>
 <p>§1 的误差阶用到了 <span class="math inline">\(f\in C^6\)</span>。本节把”函数有多光滑”这件事换成<strong>可以逐格点核对的判据</strong>——不是函数类的抽象陈述，而是两条不等式。</p>
 <blockquote>
@@ -239,9 +257,10 @@ M_2:=\max_i\frac{|\Delta_i\Delta_jc|}{a^{2}} .
 \tag{4.1}
 \]</span></p>
 <blockquote>
-<p id="thm-4-1"><strong>定理 4.1（判据的等价性）.</strong> 存在与 <span class="math inline">\(a\)</span> 无关的延拓常数：<span class="math inline">\(c\)</span> 来自一个 <span class="math inline">\(C^{1,1}\)</span> 函数，当且仅当 <span class="math inline">\(M_1,M_2\)</span> 对一切 <span class="math inline">\(a\)</span> 一致有界。</p>
+<p id="thm-4-1"><strong>定理 4.1（必要性；充分性为具名条件）.</strong> 存在与 <span class="math inline">\(a\)</span> 无关的延拓常数：若 <span class="math inline">\(c\)</span> 来自一个 <span class="math inline">\(C^{1,1}\)</span> 函数，则 <span class="math inline">\(M_1,M_2\)</span> 对一切 <span class="math inline">\(a\)</span> 一致有界。反向需要额外的离散 Whitney 兼容条件（见边界）。</p>
 </blockquote>
-<p><em>证明.</em> <strong>（必要性）</strong> <span class="math inline">\(C^{1,1}\)</span> 给 <span class="math inline">\(|c&#39;|\le M_1\)</span>、<span class="math inline">\(|c&#39;&#39;|\le M_2\)</span>；Taylor 展开逐项给两条不等式。<strong>（充分性）</strong> 两条不等式是 Whitney 延拓条件：它们保证存在一个 <span class="math inline">\(C^{1,1}\)</span> 延拓，其 Whitney 常数只依赖维数与 <span class="math inline">\(M_1,M_2\)</span>，与 <span class="math inline">\(a\)</span> 无关。<span class="math inline">\(\blacksquare\)</span></p>
+<p><em>证明.</em> <strong>（必要性）</strong> <span class="math inline">\(C^{1,1}\)</span> 给 <span class="math inline">\(|c&#39;|\le M_1\)</span>、<span class="math inline">\(|c&#39;&#39;|\le M_2\)</span>；Taylor 展开逐项给两条不等式。<strong>（充分性）</strong> 两条不等式只是 Whitney 条件的必要部分；完整的 Whitney 延拓还要求跨尺度、跨方向的相容性（差分与差商的一致性）。给定这条相容性（具名条件 C），存在 <span class="math inline">\(C^{1,1}\)</span> 延拓，常数只依赖维数与 <span class="math inline">\(M_1,M_2\)</span>，与 <span class="math inline">\(a\)</span> 无关：这是标准 Whitney 延拓定理的引用。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>边界（充分性缺什么）.</strong> 本文只证必要性；充分性把「跨尺度、跨方向的离散相容性」登记为具名条件（C），并引用 Whitney 延拓定理。未核对这条相容性时，两条件一致有界不足以推出 <span class="math inline">\(C^{1,1}\)</span> 延拓。</p>
 <blockquote>
 <p id="thm-4-2"><strong>定理 4.2（判据尖锐）.</strong> 存在只满足一阶界、而二阶界以 <span class="math inline">\(1/a\)</span> 发散的族。</p>
 </blockquote>

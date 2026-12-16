@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb171 · 振动、零和与演化的账：哪一层能判、哪一层不能</title>
+<meta name="description" content="振动、零和与演化的账：哪一层能判、哪一层不能">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb171 · 振动、零和与演化的账：哪一层能判、哪一层不能</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb005（色散与简正模）、Zb004（守恒泛函唯一）、Zs001（定理 2.3 零和判据）、Zb085（定理 5.1 跨代不加分辨）、Zb043（毁灭与重播种）、Zb084（定理 2.2 归属）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb171_zero_and_selection.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb171_zero_and_selection.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-09</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>「人是零的振动化生、不伤害别的振动模式、宇宙才不会停振、慈悲为首、清净则演化更充分」——这条链有五环，逐环判定：<strong>两环落在简正模与边界条件上（有定理）、一环与定理冲突、两环落在读法与价值排序上。</strong></p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{振动模式}:\quad \text{耦合 }L\text{ 的本征向量（简正模），场是其叠加};\\
+&amp;\textbf{零和的位置}:\quad \text{整舞台自动（}\partial V=\varnothing\text{）；真子系统要边界条件（Zs001 定理 2.3）};\\
+&amp;\textbf{不伤害}:\quad \text{精确版本＝你的边界通量为零};\\
+&amp;\textbf{后代与演化}:\quad \text{跨代不加分辨（Zb085 定理 5.1）}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>一处记账</strong>：把「人」读成「一组简正模的叠加」是<strong>读法</strong>，不是定理。</p>
+<hr />
+<h2 id="判定表">§0 判定表</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">你的说法</th>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">人是零的振动化生</td>
+<td style="text-align: left;"><strong>读法</strong>：人可读成一组成员模的叠加；「化生」无库内对象</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">振动模式</td>
+<td style="text-align: left;"><strong>有对象</strong>：耦合 <span class="math inline">\(L\)</span> 的本征向量（简正模）</td>
+<td style="text-align: left;">判据 C</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>不伤害别的模式</strong></td>
+<td style="text-align: left;"><strong>有定理</strong>：真子系统的总量守恒 ⟺ 边界通量为零</td>
+<td style="text-align: left;">Zs001 定理 2.3；判据 A</td>
+</tr>
+<tr>
+<td style="text-align: left;">这样宇宙才停不下来</td>
+<td style="text-align: left;"><strong>库内无此定理</strong>：整舞台零和是<strong>自动</strong>的，不依赖谁去维护</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">慈悲是首位</td>
+<td style="text-align: left;"><strong>价值排序</strong>，库内不判</td>
+<td style="text-align: left;">§5</td>
+</tr>
+<tr>
+<td style="text-align: left;">清净＝无内耗 ⟹ 后代多、演化充分</td>
+<td style="text-align: left;"><strong>与定理冲突</strong>：跨代不加分辨</td>
+<td style="text-align: left;">Zb085 定理 5.1；判据 B</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="振动模式简正模">§1 振动模式：简正模</h2>
+<blockquote>
+<p><strong>定义（Zb005 系统；引用）.</strong> 耦合 <span class="math inline">\(L\)</span> 的本征向量 <span class="math inline">\(\varphi_q\)</span> 是舞台的<strong>简正模</strong>，本征值 <span class="math inline">\(\omega_q\)</span> 给色散。</p>
+</blockquote>
+<p><strong>机器核验（判据 C）.</strong> 八元环上 <span class="math inline">\(L\)</span> 的谱是 <span class="math inline">\(\{0,\,0.586\times2,\,2\times2,\,3.414\times2,\,4\}\)</span>；任意零和场写成非零模的叠加，重构误差 <span class="math inline">\(1.3\times10^{-15}\)</span>。</p>
+<p><strong>读法.</strong> 「人是振动模式」在库内能落到「人是一组成分明确的简正模叠加」这一句上——这是<strong>读法</strong>：库内没有「化生」这个对象，只有「场的模态展开」。</p>
+<hr />
+<h2 id="零和的位置自动与边界条件这一处你说对了">§2 零和的位置：自动与边界条件（这一处你说对了）</h2>
+<blockquote>
+<p id="thm-2-3"><strong>定理 2.3（Zs001；引用）.</strong> 设 <span class="math inline">\(\Gamma\)</span> 连通。(i) 若 <span class="math inline">\(S=V\)</span>，则 <span class="math inline">\(Q_V\)</span> 对一切历史不变；(ii) 若 <span class="math inline">\(S\subsetneq V\)</span> 且 <span class="math inline">\(\partial S\ne\varnothing\)</span>，则存在历史使 <span class="math inline">\(\Phi_{\partial S}\ne0\)</span>，故 <span class="math inline">\(Q_S\)</span> 对一切历史不变，当且仅当该历史族满足 <span class="math inline">\(\Phi_{\partial S}\equiv0\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> (i) <span class="math inline">\(\partial V=\varnothing\)</span>，由连续性方程 <span class="math inline">\(Q_V(\tau)=Q_V(0)\)</span>；Zb004 定理 4.2 说线性守恒泛函只有 <span class="math inline">\(\mathbf 1\)</span> 的倍数一个方向。(ii) 取一条割边，令该边流为 <span class="math inline">\(1\)</span>，则净通量 <span class="math inline">\(\pm1\ne0\)</span>，<span class="math inline">\(Q_S\)</span> 改变 <span class="math inline">\(\mp1\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 A）.</strong> 用关联矩阵 <span class="math inline">\(B\)</span>（<span class="math inline">\(\mathbf 1^{T}B=0\)</span>）构造边流：整舞台总量偏差 <span class="math inline">\(1.3\times10^{-15}\)</span>；取一半顶点作真子系统，边界通量引起的总量改变 <span class="math inline">\(0.1\)</span>。</p>
+<p><strong>这一处你的直觉落到了实处</strong>：「不伤害别的振动模式」在库内的精确版本是——</p>
+<blockquote>
+<p><strong>你的边界通量为零</strong>（<span class="math inline">\(\Phi_{\partial S}\equiv0\)</span>），而不是「你感觉没伤害谁」。</p>
+</blockquote>
+<p><strong>但注意位置</strong>：「整舞台不伤害」是<strong>自动</strong>的（<span class="math inline">\(\partial V=\varnothing\)</span>），不需要任何人的慈悲去维护；需要维护的是<strong>你这一块与别块的边界</strong>。</p>
+<hr />
+<h2 id="宇宙不会停振库内没有这一条">§3 「宇宙不会停振」：库内没有这一条</h2>
+<ul>
+<li>A2 的全分支让引擎成为确定映射（Zb049 定义 1.1）——<strong>「停」不是库内对象</strong>。</li>
+<li>「振」在库内是相位 <span class="math inline">\(\varphi\)</span> 的演化；「停振」没有对应状态。</li>
+<li>最接近的是<strong>毁灭—重播种</strong>（Zb043）：那是「重来」，不是「停」。</li>
+</ul>
+<blockquote>
+<p><strong>判定 3.1.</strong> 「所以宇宙不会停振」这句话在库内没有对应的定理；能说的只有「整舞台的总量自动守恒」（§2），守恒是<strong>结构性质</strong>，不是「大家守规矩」换来的。</p>
+</blockquote>
+<p><strong>读法.</strong> 这一环要把「求」与「自动」分清：总量守恒不用求，边界不越界才要修。</p>
+<hr />
+<h2 id="后代多-演化更充分与定理冲突">§4 「后代多 ⟹ 演化更充分」：与定理冲突</h2>
+<blockquote>
+<p id="thm-5-1"><strong>定理 5.1（Zb085；引用）.</strong> 连做 <span class="math inline">\(n\)</span> 轮毁灭—重播种，可分辨状态数单调不增。</p>
+</blockquote>
+<p><em>论证.</em> 每轮毁灭—重播种是有限集上的映射组合 <span class="math inline">\(g\circ f:X\to Y\)</span>，<span class="math inline">\(|Y|\le|X|\)</span>，故 <span class="math inline">\(\left|(g\circ f)(X)\right|\le|X|\)</span>；连做 <span class="math inline">\(n\)</span> 轮逐次套用即得单调不增。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 B）.</strong> 六代里后代数 <span class="math inline">\(1\to32\)</span>（翻五番），可分辨状态数 <span class="math inline">\(64\to2\)</span>（一路衰减）。</p>
+<blockquote>
+<p><strong>判定 4.1.</strong> 「后代多 ⟹ 演化更充分」在库内不成立：<strong>后代数属于计数账，可分辨性属于另一本账</strong>，两本账之间没有等号（Zb085 §1 的三栏表）。</p>
+</blockquote>
+<p><strong>读法.</strong> 「高效」若指「无内耗」而推「后代多」再推「演化充分」，链在第一跳就有问题：<strong>后代数不携带可分辨信息</strong>。</p>
+<hr />
+<h2 id="慈悲与清净能对应的那一半">§5 慈悲与清净：能对应的那一半</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">德目</th>
+<th style="text-align: left;">库内可对应</th>
+<th style="text-align: left;">强度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>慈悲</strong>（不伤害）</td>
+<td style="text-align: left;">边界通量为零（§2）</td>
+<td style="text-align: left;">读法（结构判据是真的，德目名是读法）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>清净</strong>（无内耗）</td>
+<td style="text-align: left;">未闭合的事件进终端，不留残留（Zb117 定理 3.2b）</td>
+<td style="text-align: left;">读法</td>
+</tr>
+<tr>
+<td style="text-align: left;">「慈悲为首」</td>
+<td style="text-align: left;"><strong>价值排序</strong>，库内不判</td>
+<td style="text-align: left;">——</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>判定 5.1.</strong> 「慈悲为首」是价值排序，库内没有判据可判「哪一德在前」；能判的只是：<strong>若把慈悲读成「边界通量为零」，那它在结构上是一件有判据的事</strong>——但「它比清净更要紧」不在库内。</p>
+</blockquote>
+<hr />
+<h2 id="记账表">§6 记账表</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">档</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">简正模＝<span class="math inline">\(L\)</span> 的本征向量</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb005；判据 C</td>
+</tr>
+<tr>
+<td style="text-align: left;">整舞台自动零和</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zs001 定理 2.3(i)；判据 A1</td>
+</tr>
+<tr>
+<td style="text-align: left;">真子系统零和＝边界条件</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zs001 定理 2.3(ii)；判据 A2</td>
+</tr>
+<tr>
+<td style="text-align: left;">跨代不加分辨</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb085 定理 5.1；判据 B</td>
+</tr>
+<tr>
+<td style="text-align: left;">人是模态叠加</td>
+<td style="text-align: left;"><strong>读法</strong></td>
+<td style="text-align: left;">本篇</td>
+</tr>
+<tr>
+<td style="text-align: left;">慈悲／清净的德目名</td>
+<td style="text-align: left;"><strong>读法</strong></td>
+<td style="text-align: left;">本篇</td>
+</tr>
+<tr>
+<td style="text-align: left;">「慈悲为首」</td>
+<td style="text-align: left;"><strong>价值排序（库外）</strong></td>
+<td style="text-align: left;">——</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="边界">§7 边界</h2>
+<ul>
+<li><strong>开放（背靠 Zb085 定理 5.1）</strong>：新可分辨性只能来自四类出口（初值、新层、结构改变、生长）；本篇不判哪类出口可取。</li>
+<li><strong>开放（背靠 Zb043 定理 2.2）</strong>：毁灭—重播种是结构选择（I）；它是否发生、周期多长，不在本篇。</li>
+<li><strong>读法</strong>：「人＝模态叠加」「德目名」；<strong>价值排序</strong>（慈悲为首）不在库内。</li>
+</ul>
+<hr />
+<h2 id="附机器核验索引">附：机器核验索引</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">判据</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A1</td>
+<td style="text-align: left;">整舞台总量不变</td>
+<td style="text-align: left;"><span class="math inline">\(1.3\times10^{-15}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">A2</td>
+<td style="text-align: left;">真子系统总量会变</td>
+<td style="text-align: left;"><span class="math inline">\(0.1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">B1</td>
+<td style="text-align: left;">跨代可分辨不增</td>
+<td style="text-align: left;"><span class="math inline">\(64\to2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">B2</td>
+<td style="text-align: left;">后代翻倍而可分辨不增</td>
+<td style="text-align: left;"><span class="math inline">\(1\to32\)</span> vs <span class="math inline">\(64\to2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">C1</td>
+<td style="text-align: left;">简正模＝<span class="math inline">\(L\)</span> 的本征向量</td>
+<td style="text-align: left;">谱 <span class="math inline">\(\{0,0.586,2,3.414,4\}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">C2</td>
+<td style="text-align: left;">零和场＝模叠加</td>
+<td style="text-align: left;">重构误差 <span class="math inline">\(1.3\times10^{-15}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>脚本 <code>ZeroGPU/src/zb171_zero_and_selection.py</code>，数据 <code>ZeroGPU/results/zb171_zero_and_selection.json</code>，<span class="math inline">\(6/6\)</span> 判据 PASS。</p>
+<hr />
+<h2 id="一句话">§8 一句话</h2>
+<p><strong>「不伤害别的振动模式」这一句有定理：精确版本是「你的边界通量为零」（真子系统的零和是边界条件）。但「宇宙不会停振」库内没有（整舞台零和自动，不用求）；「后代多 ⟹ 演化更充分」与定理冲突（跨代不加分辨）。慈悲与清净能落到结构上的部分，是「不越界」与「不留残留」；而「哪一个为首」是价值排序，不在库内。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb171,
+  title  = {振动、零和与演化的账：哪一层能判、哪一层不能},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb171},
+  url    = {https://sdoygb.github.io/Zero/Zb171/}
+}</pre></div><div class="nav"><a href="../Zb170/">← Zb170</a><a href="../Zb172/">Zb172 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

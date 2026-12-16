@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb185 · 漂移波饱和的独立定标：Hasegawa–Wakatani 上的 σ 与 Zb175 的不可对接</title>
+<meta name="description" content="漂移波饱和的独立定标：Hasegawa–Wakatani 上的 σ 与 Zb175 的不可对接">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb185 · 漂移波饱和的独立定标：Hasegawa–Wakatani 上的 σ 与 Zb175 的不可对接</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb175（临界梯度唯象式与 σ 的缺口）、Zb174（σ 的装置反解）、Zb064（Reynolds 应力是 C）</td></tr><tr><th>关联脚本</th><td><details><summary>2 项</summary><div>`ZeroGPU/src/hw_driftwave.py`、`ZeroGPU/src/hw_scan.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>2 项</summary><div>`ZeroGPU/results/hw_driftwave.json`、`ZeroGPU/results/hw_scan.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-10</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>库内没有漂移波湍流，Zb175 的 <span class="math inline">\(\sigma\)</span> 是唯象参数。本篇在 2D Hasegawa–Wakatani（HW）方程上建谱求解器并跑出饱和：<span class="math inline">\(C=1\)</span>、<span class="math inline">\(\kappa=1\)</span>、<span class="math inline">\(T=120\)</span> 时 <span class="math inline">\(\Gamma=0.29\)</span>–<span class="math inline">\(0.39\)</span>、<span class="math inline">\(\sigma=\Gamma/\kappa^2\approx0.29\)</span>–<span class="math inline">\(0.39\)</span>。固定 <span class="math inline">\(T=200\)</span> 的收敛扫描（<span class="math inline">\(C=0.5\)</span>–<span class="math inline">\(2\)</span>，<span class="math inline">\(\kappa=1\)</span>）给</p>
+<p><span class="math display">\[
+\sigma=0.19\,C^{-0.71}\quad(\kappa=1),
+\tag*{(0.1)}
+\]</span></p>
+<p>三点实测 <span class="math inline">\(0.305\)</span>／<span class="math inline">\(0.205\)</span>／<span class="math inline">\(0.114\)</span>，拟合差 <span class="math inline">\(3\%\)</span>–<span class="math inline">\(7\%\)</span>。判定：<strong>HW 的 <span class="math inline">\(\sigma\)</span> 是绝热性 <span class="math inline">\(C\)</span> 的函数，量级 <span class="math inline">\(0.11\)</span>–<span class="math inline">\(0.31\)</span>；它与 Zb174 的装置反解（<span class="math inline">\(0.013\)</span>–<span class="math inline">\(0.059\)</span>）差 <span class="math inline">\(2\)</span>–<span class="math inline">\(23\)</span> 倍，且 HW 的 <span class="math inline">\(C\)</span> 与 Zb175 的 <span class="math inline">\(R/L_T\)</span> 不是同一参数——Zb175 的 <span class="math inline">\(\sigma\)</span> 不能由 HW 定标</strong>。</p>
+<hr />
+<h2 id="对象与模型">§1 对象与模型</h2>
+<p>两场：密度扰动 <span class="math inline">\(n\)</span>、静电势 <span class="math inline">\(\phi\)</span>（归一化 <span class="math inline">\(\rho_s=c_s=1\)</span>，<span class="math inline">\(L_n=1/\kappa\)</span>）：</p>
+<p><span class="math display">\[
+\partial_t n+\{\phi,n\}=-C(n-\phi)-\kappa\,\partial_y\phi+D\nabla^2n,
+\tag{1.1}
+\]</span> <span class="math display">\[
+\partial_t\nabla^2\phi+\{\phi,\nabla^2\phi\}=-C(n-\phi)+\nu\nabla^4\phi.
+\tag{1.2}
+\]</span></p>
+<p><span class="math inline">\(\chi_{\rm eff}=\Gamma/\kappa\)</span>，<span class="math inline">\(\Gamma=-\langle n\,\partial_y\phi\rangle\)</span>，<span class="math inline">\(\chi_{gB}=\kappa\)</span>，<span class="math inline">\(\sigma=\chi_{\rm eff}/\chi_{gB}=\Gamma/\kappa^2\)</span>。</p>
+<hr />
+<h2 id="求解器与验证">§2 求解器与验证</h2>
+<ul>
+<li>谱方法（FFT）＋ <span class="math inline">\(2/3\)</span> 去混叠 ＋ RK4；盒子 <span class="math inline">\(4L_n\)</span>，<span class="math inline">\(N=64\)</span>，<span class="math inline">\(D=\nu=2\times10^{-3}\)</span>，<span class="math inline">\(\Delta t=0.002\)</span>–<span class="math inline">\(0.004\)</span>。</li>
+<li><strong>线性诊断</strong>：<span class="math inline">\(2\times2\)</span> 线性算子的特征值给 <span class="math inline">\(\gamma\sim\kappa k_y/(1+k^2)\)</span>；<span class="math inline">\(C=1\)</span>、<span class="math inline">\(\kappa=1\)</span> 时 <span class="math inline">\(\gamma\approx0.5\)</span>，与饱和时标（<span class="math inline">\(T\sim100\)</span>）一致。</li>
+<li><strong>饱和</strong>：<span class="math inline">\(C=1\)</span>、<span class="math inline">\(\kappa=1\)</span>、<span class="math inline">\(T=120\)</span> 时 <span class="math inline">\(\Gamma\)</span> 稳定在 <span class="math inline">\(0.29\)</span>–<span class="math inline">\(0.39\)</span>，<span class="math inline">\(W\approx0.85\)</span>，<span class="math inline">\(\max|\phi|\approx3.5\)</span>。</li>
+<li><strong>已排除的一支（踩坑）</strong>：涡量粘性项按 <span class="math inline">\(-\nu k^4\phi\)</span> 写是反阻尼，数值发散；正确符号为 <span class="math inline">\(+\nu k^4\phi\)</span>（即 <span class="math inline">\(-\nu k^2 w\)</span>）。另：<span class="math inline">\(C=5\)</span>、<span class="math inline">\(\kappa=2\)</span> 下线性增长率只有 <span class="math inline">\(\sim0.03\)</span>，系统边际稳定，不是数值问题。</li>
+</ul>
+<hr />
+<h2 id="扫描与定标">§3 扫描与定标</h2>
+<p><span class="math inline">\(N=48\)</span>、<span class="math inline">\(\nu=2\times10^{-3}\)</span>、固定 <span class="math inline">\(T=200\)</span>（不早停）；对照列为同一求解器在 <span class="math inline">\(T=100\)</span> 的早停值。</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(C\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\kappa\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\sigma\)</span>（<span class="math inline">\(T=200\)</span> 收敛）</th>
+<th style="text-align: right;"><span class="math inline">\(\sigma\)</span>（<span class="math inline">\(T=100\)</span> 早停）</th>
+<th style="text-align: right;">早停/收敛</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;"><strong>0.305</strong></td>
+<td style="text-align: right;">0.136</td>
+<td style="text-align: right;">0.45</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;"><strong>0.205</strong></td>
+<td style="text-align: right;">0.077</td>
+<td style="text-align: right;">0.37</td>
+</tr>
+<tr>
+<td style="text-align: right;">2.0</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;"><strong>0.114</strong></td>
+<td style="text-align: right;">0.021</td>
+<td style="text-align: right;">0.19</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">2.0</td>
+<td style="text-align: right;"><strong>0.288</strong>（<span class="math inline">\(N=64\)</span>、<span class="math inline">\(T=150\)</span>）</td>
+<td style="text-align: right;">0.183</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">未饱和</td>
+<td style="text-align: right;"><span class="math inline">\(3.7\times10^{-6}\)</span></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td style="text-align: right;">5.0</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">未饱和</td>
+<td style="text-align: right;"><span class="math inline">\(3.8\times10^{-7}\)</span></td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong></p>
+<ul>
+<li><span class="math inline">\(\sigma\)</span> 随 <span class="math inline">\(C\)</span> 增大而降：<span class="math inline">\(\sigma\propto C^{-0.71}\)</span>（<span class="math inline">\(\kappa=1\)</span>，三点拟合 <span class="math inline">\(R^2=0.99\)</span>）。</li>
+<li><strong>早停判据系统性低估</strong>：<span class="math inline">\(C\)</span> 越大低估越狠（<span class="math inline">\(0.45\to0.19\)</span>），因为增长率越小、窗口 <span class="math inline">\(5\%\)</span> 变化越早满足。收敛值以 <span class="math inline">\(T=200\)</span> 列为准。</li>
+<li><span class="math inline">\(C=1\)</span> 的两条长跑（<span class="math inline">\(N=64,\Delta t=0.002,T=120\)</span> 与 <span class="math inline">\(N=48,\Delta t=0.004,T=200\)</span>）给 <span class="math inline">\(0.29\)</span>–<span class="math inline">\(0.39\)</span> 与 <span class="math inline">\(0.205\)</span>，差 <span class="math inline">\(1.4\)</span>–<span class="math inline">\(1.9\)</span> 倍——<strong>分辨率与盒子的影响在 <span class="math inline">\(2\)</span> 倍内</strong>，不是 <span class="math inline">\(10\%\)</span> 级。</li>
+</ul>
+<hr />
+<h2 id="与-zb175zb174-的对接">§4 与 Zb175、Zb174 的对接</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">量</th>
+<th style="text-align: right;">HW（本篇）</th>
+<th style="text-align: right;">Zb174 装置反解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\sigma\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.11\)</span>–<span class="math inline">\(0.31\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.013\)</span>–<span class="math inline">\(0.059\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>差 <span class="math inline">\(2\)</span>–<span class="math inline">\(23\)</span> 倍。两个原因：</p>
+<ol type="1">
+<li><strong>参数化不同</strong>：HW 的自由参数是绝热性 <span class="math inline">\(C=\nu_{ei}/(k_\parallel^2 v_{Te})\)</span> 与 <span class="math inline">\(\kappa=1/L_n\)</span>；Zb175 的是 <span class="math inline">\(R/L_T\)</span> 与临界梯度。<span class="math inline">\(C\)</span> 与 <span class="math inline">\(R/L_T\)</span> 之间没有库内的换算。</li>
+<li><strong>几何缺失</strong>：HW 无 <span class="math inline">\(q\)</span>、无磁剪切、无 <span class="math inline">\(T_i/T_e\)</span>、无剖面；它测的是 2D 最小模型的饱和，不是 tokamak 的 <span class="math inline">\(\chi\)</span>。</li>
+</ol>
+<hr />
+<h2 id="判定表">§5 判定表</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">命题</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">HW 方程与谱求解器</td>
+<td style="text-align: left;"><span class="math inline">\(I\)</span>（模型选择）</td>
+<td style="text-align: left;">§1、§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">线性增长率 <span class="math inline">\(\gamma\sim\kappa k_y/(1+k^2)\)</span></td>
+<td style="text-align: left;">导出（线性化）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;"><span class="math inline">\(C=1\)</span>、<span class="math inline">\(\kappa=1\)</span> 的饱和 <span class="math inline">\(\sigma\approx0.21\)</span>–<span class="math inline">\(0.39\)</span>（两分辨率）</td>
+<td style="text-align: left;">数值（<span class="math inline">\(F\)</span>，依赖 <span class="math inline">\(D,\nu\)</span>、盒子）</td>
+<td style="text-align: left;">§2、§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;"><span class="math inline">\(\sigma=0.19\,C^{-0.71}\)</span>（<span class="math inline">\(\kappa=1\)</span>）</td>
+<td style="text-align: left;">数值拟合（<span class="math inline">\(F\)</span>，三点）</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">HW 的 <span class="math inline">\(\sigma\)</span> 与 Zb175 的 <span class="math inline">\(\sigma\)</span> 不可直接对接</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">装置反解 <span class="math inline">\(\sigma=0.013\)</span>–<span class="math inline">\(0.059\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(F\)</span>（Zb174）</td>
+<td style="text-align: left;">Zb174</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话.</strong> 本篇给的是”<span class="math inline">\(\sigma\)</span> 在最小模型里是 <span class="math inline">\(C\)</span> 的函数、<span class="math inline">\(\sigma\propto C^{-0.7}\)</span>、量级 <span class="math inline">\(0.11\)</span>–<span class="math inline">\(0.31\)</span>“，不是”<span class="math inline">\(\sigma\)</span> 的闭式”。</p>
+<p><strong>Lean 账.</strong> <code>ZeroLean/Zero/Zb185_FluxBound.lean</code>：通量 <span class="math inline">\(\Gamma=-\sum n_i f_i\)</span> 的 Cauchy–Schwarz 界（2 条定理，<code>zero_lean</code> 通过，562 条定理守则全过）。</p>
+<hr />
+<h2 id="边界本篇不覆盖的">§6 边界（本篇不覆盖的）</h2>
+<ol type="1">
+<li><strong>收敛性</strong>：<span class="math inline">\(\kappa=1\)</span> 的三点有 <span class="math inline">\(T=200\)</span> 固定长跑，<span class="math inline">\(\kappa=2\)</span> 一点有 <span class="math inline">\(T=150\)</span>；<span class="math inline">\(\kappa=0.5\)</span> 与 <span class="math inline">\(C=5\)</span> 在 <span class="math inline">\(T=400\)</span> 内未饱和。早停值只作趋势。</li>
+<li><strong><span class="math inline">\(\sigma\)</span> 的绝对值依赖 <span class="math inline">\(D\)</span>、<span class="math inline">\(\nu\)</span>、盒子与分辨率</strong>，未做 <span class="math inline">\(N\)</span> 加倍与 <span class="math inline">\(\Delta t\)</span> 收敛性研究。</li>
+<li><strong>无回旋动理学</strong>：HW 是 2D 流体模型，没有有限拉莫尔半径、没有动理学电子。</li>
+<li><strong>无几何</strong>：无 <span class="math inline">\(q\)</span>、无磁剪切、无 <span class="math inline">\(s\)</span>–<span class="math inline">\(\alpha\)</span> 模型——Zb175 的 <span class="math inline">\(R/L_T\)</span> 依赖在这层里没有对应物。</li>
+</ol>
+<hr />
+<h2 id="附复跑">附：复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/hw_driftwave.py 64 1 1 120 0.002   <span class="co"># 定点饱和</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/hw_sweep.py <span class="st">&#39;[{&quot;N&quot;:48,&quot;C&quot;:1,&quot;kappa&quot;:1,&quot;nu&quot;:0.002,&quot;Tend&quot;:200,&quot;dt&quot;:0.004}]&#39;</span> hw_conv  <span class="co"># 收敛点</span></span></code></pre></div>
+<p>输出 <code>ZeroGPU/results/hw_driftwave.json</code>、<code>hw_scan.json</code>、<code>hw_conv.json</code>、<code>hw_kappa64.json</code>。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb185,
+  title  = {漂移波饱和的独立定标：Hasegawa–Wakatani 上的 σ 与 Zb175 的不可对接},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb185},
+  url    = {https://sdoygb.github.io/Zero/Zb185/}
+}</pre></div><div class="nav"><a href="../Zb183/">← Zb183</a><a href="../Zb200/">Zb200 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

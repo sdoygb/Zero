@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb178 · 快离子与 α 输运的接口：临界能量与慢化分配</title>
+<meta name="description" content="快离子与 α 输运的接口：临界能量与慢化分配">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb178 · 快离子与 α 输运的接口：临界能量与慢化分配</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb065（D-T 的 α 能量 3.52 MeV）、Zb174（0D 设计点）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb178_alpha_slowing.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb178_alpha_slowing.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-10</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>库内没有快离子动力学。外部临界能量公式（F）给 ITER 的 <span class="math inline">\(E_c=240\ \mathrm{keV}\)</span>（<span class="math inline">\(T_e=8.8\ \mathrm{keV}\)</span>）；<span class="math inline">\(\alpha\)</span> 的初始能量 <span class="math inline">\(3.52\ \mathrm{MeV}\)</span> 是它的 <span class="math inline">\(14.7\)</span> 倍，故 <span class="math inline">\(\alpha\)</span> 先在电子侧慢化、到 <span class="math inline">\(E_c\)</span> 以下才转入离子侧。慢化时间与输运分配是 F。</p>
+<hr />
+<h2 id="对象">§1 对象</h2>
+<p>三个量：临界能量 <span class="math inline">\(E_c\)</span>（<span class="math inline">\(\alpha\)</span> 与电子/离子碰撞的等能点）、慢化时间 <span class="math inline">\(\tau_s\)</span>、加热分配 <span class="math inline">\(P_{\alpha e}/P_{\alpha i}\)</span>。<span class="math inline">\(\alpha\)</span> 的初始能量由 Zb065 的 D-T 分解给：<span class="math inline">\(3.52\ \mathrm{MeV}\)</span>。</p>
+<hr />
+<h2 id="库内依据">§2 库内依据</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Zb065</td>
+<td style="text-align: left;">D-T 的 <span class="math inline">\(\alpha\)</span> 能量 <span class="math inline">\(3.52\ \mathrm{MeV}\)</span>（<span class="math inline">\(17.59\)</span> 的 <span class="math inline">\(20\%\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">库内无</td>
+<td style="text-align: left;">快离子分布函数、慢化算子、<span class="math inline">\(\alpha\)</span> 输运</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定.</strong> 库内只给 <span class="math inline">\(\alpha\)</span> 的<strong>出生能量</strong>；它怎么慢化、往哪走，都是 F。</p>
+<hr />
+<h2 id="临界能量f">§3 临界能量（F）</h2>
+<p><span class="math display">\[
+E_c=14.8\,T_e\left(\frac{A_i}{A_\alpha}\right)^{2/3}
+\left(\frac{Z_\alpha^2}{Z_i^2}\right)^{2/3}\ \mathrm{[keV]}.
+\tag{3.1}
+\]</span></p>
+<p>D-T 的因子 <span class="math inline">\((A_i/A_\alpha)^{2/3}(Z_\alpha^2/Z_i^2)^{2/3}=1.84\)</span>。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">装置</th>
+<th style="text-align: right;"><span class="math inline">\(T_e\)</span> / keV</th>
+<th style="text-align: right;"><span class="math inline">\(E_c\)</span> / keV</th>
+<th style="text-align: right;"><span class="math inline">\(E_\alpha/E_c\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">ITER</td>
+<td style="text-align: right;">8.8</td>
+<td style="text-align: right;">240</td>
+<td style="text-align: right;">14.7</td>
+</tr>
+<tr>
+<td style="text-align: left;">SPARC</td>
+<td style="text-align: right;">10.0</td>
+<td style="text-align: right;">273</td>
+<td style="text-align: right;">12.9</td>
+</tr>
+<tr>
+<td style="text-align: left;">DEMO</td>
+<td style="text-align: right;">12.0</td>
+<td style="text-align: right;">327</td>
+<td style="text-align: right;">10.8</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="读法">§4 读法</h2>
+<p><span class="math inline">\(E_\alpha/E_c\approx10\)</span>–<span class="math inline">\(15\)</span>：<span class="math inline">\(\alpha\)</span> 的大部分路程在 <span class="math inline">\(E&gt;E_c\)</span>，能量主要交给电子；只有末段 <span class="math inline">\(E&lt;E_c\)</span> 交给离子。这个”先电子后离子”的分配是 (3.1) 的直接读数，不需要快离子分布。</p>
+<p><strong>边界（必须写）.</strong> (3.1) 的系数 <span class="math inline">\(14.8\)</span> 与 <span class="math inline">\(E_c\)</span> 的标度是外部结论；本篇只代入设计点，不推导它。<span class="math inline">\(\alpha\)</span> 的输运（是否被湍流带走、是否驱动不稳定性）不在 (3.1) 里。</p>
+<hr />
+<h2 id="判定表">§5 判定表</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">命题</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;"><span class="math inline">\(\alpha\)</span> 出生能量 <span class="math inline">\(3.52\ \mathrm{MeV}\)</span></td>
+<td style="text-align: left;">导出（Zb065）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;"><span class="math inline">\(E_c=14.8T_e\times1.84\)</span>（D-T）</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;"><span class="math inline">\(E_\alpha/E_c=10\)</span>–<span class="math inline">\(15\)</span></td>
+<td style="text-align: left;">数值（代入设计点）</td>
+<td style="text-align: left;">§3；脚本</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">慢化时间 <span class="math inline">\(\tau_s\)</span></td>
+<td style="text-align: left;">F（未算）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;"><span class="math inline">\(\alpha\)</span> 输运与不稳定性</td>
+<td style="text-align: left;">库内无</td>
+<td style="text-align: left;">§2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话.</strong> 库内能给 <span class="math inline">\(\alpha\)</span> 的出生能量；“它把能量交给谁”需要一个外部慢化模型，而”它去哪”需要快离子输运——两者都不在库内。</p>
+<hr />
+<h2 id="边界本篇不覆盖的">§6 边界（本篇不覆盖的）</h2>
+<ol type="1">
+<li><strong><span class="math inline">\(E_c\)</span> 的系数与标度是 F</strong>：14.8 来自外部碰撞理论，本篇不推导。</li>
+<li><strong>不覆盖慢化时间</strong>：<span class="math inline">\(\tau_s\)</span> 依赖 <span class="math inline">\(T_e\)</span>、<span class="math inline">\(n_e\)</span> 与 <span class="math inline">\(Z_{\rm eff}\)</span>，本篇未算。</li>
+<li><strong>不覆盖 <span class="math inline">\(\alpha\)</span> 输运</strong>：湍流/阿尔芬本征模对 <span class="math inline">\(\alpha\)</span> 的输运是外部问题。</li>
+<li><strong>不覆盖自加热剖面</strong>：<span class="math inline">\(P_{\alpha e}/P_{\alpha i}\)</span> 的空间分布需要输运方程。</li>
+</ol>
+<hr />
+<h2 id="附复跑">附：复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zb178_alpha_slowing.py</span></code></pre></div>
+<p>输出 <code>ZeroGPU/results/zb178_alpha_slowing.json</code>。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb178,
+  title  = {快离子与 α 输运的接口：临界能量与慢化分配},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb178},
+  url    = {https://sdoygb.github.io/Zero/Zb178/}
+}</pre></div><div class="nav"><a href="../Zb177/">← Zb177</a><a href="../Zb179/">Zb179 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

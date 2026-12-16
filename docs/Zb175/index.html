@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb175 · 漂移波湍流饱和的接口：临界梯度唯象式与档位</title>
+<meta name="description" content="漂移波湍流饱和的接口：临界梯度唯象式与档位">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb175 · 漂移波湍流饱和的接口：临界梯度唯象式与档位</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb064（Reynolds 应力是具名条件 C）、Zb174（σ 是 C/F）、Zb050（比值分栏：锚在比值里相消）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb175_drift_wave.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb175_drift_wave.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-10</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>漂移波湍流饱和幅度 <span class="math inline">\(\sigma\)</span> 在库内没有对象（Zb064 边界 5.2：Reynolds 应力是具名条件 C）。本篇把 <span class="math inline">\(\sigma\)</span> 写成临界梯度的唯象式 <span class="math display">\[
+\sigma=\sigma_0+c\max\!\left(\frac{R}{L_T}-\frac{R}{L_{T,c}},0\right):
+\]</span> <strong>形式是 C，三个参数是 F</strong>。本篇给平台值与阈值的档案，并明确不预言三者。</p>
+<hr />
+<h2 id="对象">§1 对象</h2>
+<p><span class="math inline">\(\sigma:=\chi/\chi_{gB}\)</span>（Zb174 §4）。它是<strong>无量纲比值</strong>：由 Zb050 定理 1.2，比值里锚的幂次相消，所以 <span class="math inline">\(\sigma\)</span> 不依赖单位选择；但它的<strong>数值</strong>由漂移波湍流动力学定，不是锚能给的。</p>
+<hr />
+<h2 id="库内依据">§2 库内依据</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">依据</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Zb064 边界 5.2</td>
+<td style="text-align: left;">Reynolds 应力 <span class="math inline">\(R_{ij}\)</span> 是新的张量输入（C）；Zero 不导出它、不给闭合模型</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb174 §4.2</td>
+<td style="text-align: left;"><span class="math inline">\(\sigma\)</span> 的闭式档位是 C/F；库内无漂移波动力学</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb050 定理 1.2</td>
+<td style="text-align: left;">同量纲两量的比只含无量纲数，锚在商里相消</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判定.</strong> 库内能确定的是 <span class="math inline">\(\sigma\)</span> 的<strong>位置</strong>（它把 <span class="math inline">\(\chi\)</span> 归一化到 <span class="math inline">\(\chi_{gB}\)</span>）与<strong>档位</strong>（C/F）；不能确定的是它的数值。</p>
+<hr />
+<h2 id="唯象式">§3 唯象式</h2>
+<p>临界梯度模型把输运写成两段：</p>
+<p><span class="math display">\[
+\sigma=\begin{cases}
+\sigma_0, &amp; R/L_T\le R/L_{T,c}\quad(\text{平台}),\\[2pt]
+\sigma_0+c\left(R/L_T-R/L_{T,c}\right), &amp; R/L_T&gt;R/L_{T,c}\quad(\text{线性/刚性}).
+\end{cases}
+\tag{3.1}
+\]</span></p>
+<p>三个参数：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">参数</th>
+<th style="text-align: left;">含义</th>
+<th style="text-align: left;">档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\sigma_0\)</span></td>
+<td style="text-align: left;">平台值（阈值以下的饱和幅度）</td>
+<td style="text-align: left;">F</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(R/L_{T,c}\)</span></td>
+<td style="text-align: left;">临界梯度（阈值）</td>
+<td style="text-align: left;">F</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(c\)</span></td>
+<td style="text-align: left;">斜率（stiffness）</td>
+<td style="text-align: left;">F</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> (3.1) 是<strong>外部临界梯度模型</strong>的写法，不是 Zero 的导出；Zero 只提供 <span class="math inline">\(\sigma\)</span> 的定义位置（Zb174）与”为什么它是 C”的依据（Zb064 边界 5.2）。</p>
+<hr />
+<h2 id="示例数字不是拟合">§4 示例数字（不是拟合）</h2>
+<p>取 <span class="math inline">\(\sigma_0=0.025\)</span>（Zb174 的 ITER 反解量级）、<span class="math inline">\(R/L_{T,c}=4\)</span>、<span class="math inline">\(c=0.005\)</span>（示例值）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(R/L_T\)</span></th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">5</th>
+<th style="text-align: right;">6</th>
+<th style="text-align: right;">8</th>
+<th style="text-align: right;">10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\sigma\)</span></td>
+<td style="text-align: right;">0.025</td>
+<td style="text-align: right;">0.030</td>
+<td style="text-align: right;">0.035</td>
+<td style="text-align: right;">0.045</td>
+<td style="text-align: right;">0.055</td>
+</tr>
+</tbody>
+</table>
+<p><strong>边界（必须写）.</strong> 这些数只展示 (3.1) 的分段形状，<strong>不是对任何装置的拟合</strong>：改 <span class="math inline">\(c\)</span> 或阈值，整张表变。<span class="math inline">\(\sigma_0\)</span> 取的是 Zb174 的量级，不是本篇的测量。</p>
+<hr />
+<h2 id="判定表">§5 判定表</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">命题</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;"><span class="math inline">\(\sigma\)</span> 是无量纲比值，锚相消</td>
+<td style="text-align: left;">定理（Zb050 定理 1.2）</td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;"><span class="math inline">\(\sigma\)</span> 的闭式不在库内</td>
+<td style="text-align: left;">C/F（Zb064 边界 5.2）</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">临界梯度式 (3.1)</td>
+<td style="text-align: left;">形式 C；参数 F</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">示例数字</td>
+<td style="text-align: left;">演示，不是拟合</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;"><span class="math inline">\(\sigma\)</span> 的数值</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">§3–§4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话.</strong> 本库给的是 <span class="math inline">\(\sigma\)</span> 的<strong>位置与档位</strong>；数值只能由外部（实验或回旋动理学）给。</p>
+<hr />
+<h2 id="边界本篇不覆盖的">§6 边界（本篇不覆盖的）</h2>
+<ol type="1">
+<li><strong>不导出</strong> <span class="math inline">\(\sigma_0\)</span>、<span class="math inline">\(R/L_{T,c}\)</span>、<span class="math inline">\(c\)</span>：三者都是 F，需要多装置扫描或回旋动理学。</li>
+<li><strong>形式不是唯一</strong>：刚性也可以写成 <span class="math inline">\(\chi=\chi_0+\kappa(\nabla T-\nabla T_c)_+\)</span>，与 (3.1) 等价但参数不同名。</li>
+<li><strong>不做湍流模拟</strong>：库内没有漂移波（ITG/TEM/ETG）的对象。</li>
+<li><strong>不覆盖</strong> <span class="math inline">\(\beta\)</span>、<span class="math inline">\(\nu_*\)</span> 的依赖：Zb174 §7.3 已给 <span class="math inline">\(q=0.05\)</span>、<span class="math inline">\(r\)</span> 未定；本篇只写 <span class="math inline">\(R/L_T\)</span> 这一段。</li>
+</ol>
+<hr />
+<h2 id="附复跑">附：复跑</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ZeroGPU/src/zb175_drift_wave.py</span></code></pre></div>
+<p>输出 <code>ZeroGPU/results/zb175_drift_wave.json</code>。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb175,
+  title  = {漂移波湍流饱和的接口：临界梯度唯象式与档位},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb175},
+  url    = {https://sdoygb.github.io/Zero/Zb175/}
+}</pre></div><div class="nav"><a href="../Zb174/">← Zb174</a><a href="../Zb176/">Zb176 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

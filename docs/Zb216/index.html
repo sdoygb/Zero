@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb216 · 模→模转换层：三类通道、源项与对产生的账</title>
+<meta name="description" content="模→模转换层：三类通道、源项与对产生的账">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb216 · 模→模转换层：三类通道、源项与对产生的账</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（推导篇）</td></tr><tr><th>前置</th><td>Zb025（CPTP 与 Kraus）、Zb157（模→模转换层）、Zb074（记录、端口与释放）、Zb096（吸收与自发发射）、Zb019（幺正演化）、Zb008（差分能量）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb216_mode_conversion.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb216_mode_conversion.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-11</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>Zb215 判定 7.2 把「振动产生粒子」的缺口指到模→模转换层。本篇把那一层补齐成三件：通道的代数（CPTP 与 Kraus）、三类的判据（相干／耗散／源的四步算法）、源项与对产生的能量账。结论：<strong>三类转换各有代数判据；「产生」落在源转换，必须由记录释放或外部端口注入能量，下限是 <span class="math inline">\(2m_ec^2\)</span>；真空涨落在库内没有对象，替代链是受迫响应加记录释放。</strong></p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{通道}:\ T:\mathcal H_{\rm mod}\to\mathcal H_{\rm mod}\ \text{CPTP},\quad T=\sum_kK_k\cdot K_k^\dagger,\quad \sum_kK_k^\dagger K_k=\mathbf 1;\\
+&amp;\textbf{三类}:\ \text{单 Kraus＋保能＋保荷}=\text{相干};\ \text{多 Kraus}=\text{耗散};\ \text{不保能}=\text{源};\\
+&amp;\textbf{源}:\ \text{记录差分}\ \delta=R-\bar R\mathbf 1\ \text{作源},\ Q=\Delta E;\\
+&amp;\textbf{对产生}:\ \text{源注入}\ \ge2m_ec^2,\ \text{产物}=e^-+e^+.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>六条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>通道代数（定理 1.2–1.4）</strong>：Kraus 形式 ⟺ 完全正 ＋ 保迹；完全正与「系统-环境耦合＋部分迹」等价；转置映射正而不完全正（部分转置负本征值 <span class="math inline">\(-1/2\)</span>）。</li>
+<li><strong>三类判据（定理 2.1–2.4）</strong>：保荷 <span class="math inline">\(\iff[T,Q]=0\)</span>、保能 <span class="math inline">\(\iff[T,H]=0\)</span>；单 Kraus＋保迹 ⟺ 幺正；四步算法（Kraus 个数 → 保荷 → 保能）唯一分类。</li>
+<li><strong>源项（命题 3.2–3.4）</strong>：源是记录差分；释放量 <span class="math inline">\(Q=\Delta E\)</span>；释放需要耗散或辐射出口，没有出口时能量只在势与动能之间振荡。</li>
+<li><strong>对产生（定理 4.1–4.5）</strong>：零态是 <span class="math inline">\(L\)</span> 的最小值；保能转换把零态的能量期望留在零，而一对的能量的下界是 <span class="math inline">\(2m_ec^2\)</span>；产物是 <span class="math inline">\(e^-+e^+\)</span>，质能账闭合。</li>
+<li><strong>真空侧（判定 5.1–5.4）</strong>：库内的零是精确零（不是涨落态）；自由电子不发射零质量光子；自发发射的真空侧开放（背靠 Zb096 §8、Zb074 命题 10.4）。</li>
+<li><strong>振动与粒子数（定理 6.1–6.2）</strong>：相位演化不改变模集合；与 <span class="math inline">\(N\)</span> 对易的通道不改 <span class="math inline">\(N\)</span>，不对易的通道改 <span class="math inline">\(N\)</span> 且必付能量／荷的账。</li>
+</ol>
+<hr />
+<h2 id="一缺口与对象">一、缺口与对象</h2>
+<h3 id="缺口在哪">1.1 缺口在哪</h3>
+<p><strong>判定 1.1（缺口的位置）.</strong> Zb215 判定 7.2 把「振动产生粒子」的缺口记在模→模转换层上：模与模之间的转换需要一层对象，库内已有它的定义与分类（Zb157 定义 20.1、判定 20.13、20.19），缺的是三件接线——通道的代数出处、源的记账、对产生的能量账。</p>
+<p><em>论证.</em> Zb157 §20 给出 <span class="math inline">\(T\)</span> 的 CPTP 形式与四步分类；Zb025 给出 Kraus 与保迹的定理；Zb074 给出源与释放。三篇各管一段，没有一篇把「源 → 转换 → 对产生」连成一条账。本篇补这条账。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="通道的对象">1.2 通道的对象</h3>
+<blockquote>
+<p id="def-1-1"><strong>定义 1.1（模转换，引用）.</strong> 舞台的模空间上，一个转换是完全正保迹（CPTP）映射 <span class="math display">\[
+T:\ \mathcal H_{\rm mod}\to\mathcal H_{\rm mod},\qquad
+T=\sum_a K_a\,\cdot\,K_a^\dagger,\qquad \sum_a K_a^\dagger K_a=\mathbf 1 ,
+\tag{1.1}
+\]</span> 幺正演化是特例 <span class="math inline">\(T=\operatorname{ad}_U\)</span>（Zb157 定义 20.1、Zb019 定理 1.2）。</p>
+</blockquote>
+<p><em>论证.</em> 定义取 CPTP 而不取任意保迹正映射，是因为开放系统的转换要允许环境纠缠（Zb025 §2 的读法）。Kraus 形式与「系统-环境耦合＋部分迹」等价（命题 1.3）。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="通道的代数">1.3 通道的代数</h3>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（Kraus ⟹ 完全正，引用）.</strong> 若 <span class="math inline">\(T(\rho)=\sum_kK_k\rho K_k^\ast\)</span>，则 <span class="math inline">\(T\)</span> 完全正（Zb025 定理 1.2）。</p>
+</blockquote>
+<p><em>证明.</em> 对任意辅助维数 <span class="math inline">\(d\)</span> 与任意 <span class="math inline">\(\rho&#39;\ge0\)</span>，<span class="math inline">\((T\otimes I_d)(\rho&#39;)=\sum_k(K_k\otimes I_d)\rho&#39;(K_k\otimes I_d)^\ast\)</span>；每一项是 <span class="math inline">\(BXX^\ast B^\ast\)</span> 型半正定，有限和半正。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-1-3"><strong>定理 1.3（保迹判据，引用）.</strong> <span class="math inline">\(\operatorname{tr}T(\rho)=\operatorname{tr}\rho\)</span> 对一切 <span class="math inline">\(\rho\)</span> 成立，当且仅当 <span class="math inline">\(\sum_kK_k^\ast K_k=\mathbf 1\)</span>（Zb025 定理 2.1）。</p>
+</blockquote>
+<p><em>证明.</em> 充分性由迹的循环性：<span class="math inline">\(\operatorname{tr}(\sum_kK_k\rho K_k^\ast)=\operatorname{tr}((\sum_kK_k^\ast K_k)\rho)=\operatorname{tr}\rho\)</span>。必要性取 <span class="math inline">\(\rho=|v\rangle\langle v|\)</span>，得 <span class="math inline">\(\langle v|S|v\rangle=\langle v|v\rangle\)</span> 对一切 <span class="math inline">\(v\)</span>，极化恒等式给 <span class="math inline">\(S=\mathbf 1\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-1-4"><strong>命题 1.4（完全正与耦合等价，引用）.</strong> 每个 Kraus 形式都可由酉耦合加部分迹实现，反之亦然（Zb025 命题 1.3）。</p>
+</blockquote>
+<p><em>证明.</em> 「耦合 ⟹ Kraus」：取环境的基 <span class="math inline">\(\{|e_k\rangle\}\)</span>，<span class="math inline">\(\operatorname{tr}_E(U(\rho\otimes|0\rangle\langle0|)U^\ast)=\sum_kM_k\rho M_k^\ast\)</span>，其中 <span class="math inline">\(M_k=(I\otimes\langle e_k|)U(I\otimes|0\rangle)\)</span>。反方向由 Zb023 定理 2.2。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-1-5"><strong>命题 1.5（转置正而不完全正，引用）.</strong> 转置映射 <span class="math inline">\(T(\rho)=\rho^{\mathsf T}\)</span> 正、保迹，但部分转置在 <span class="math inline">\(|\Omega\rangle=(|00\rangle+|11\rangle)/\sqrt2\)</span> 上给本征值 <span class="math inline">\((-1/2,1/2,1/2,1/2)\)</span>，故不完全正（Zb025 命题 2.2）。</p>
+</blockquote>
+<p><em>证明.</em> 正性与保迹由转置保持本征值与迹给出；部分转置的本征值逐项算出，有一个负值。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 A1–A3）.</strong> 单 Kraus 保纯 <span class="math inline">\(1.000\)</span>，多 Kraus 不保纯 <span class="math inline">\(0.500\)</span>；保迹判据残差 <span class="math inline">\(2.22\times10^{-16}\)</span>；部分转置本征值 <span class="math inline">\([-0.5,0.5,0.5,0.5]\)</span>。</p>
+<hr />
+<h2 id="二三类判据与四步算法">二、三类判据与四步算法</h2>
+<h3 id="守恒判据">2.1 守恒判据</h3>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（保荷与保能，引用）.</strong> 对 CPTP 的 <span class="math inline">\(T\)</span>： <span class="math display">\[
+T\ \text{保荷}\iff[T,Q]=0,\qquad T\ \text{保能}\iff[T,H]=0;
+\tag{2.1}
+\]</span> 不保能的 <span class="math inline">\(T\)</span> 必须配一个外部源，源的强度由 <span class="math inline">\(Q=\Delta E\)</span> 给（Zb157 定理 20.2）。</p>
+</blockquote>
+<p><em>证明.</em> 保荷：<span class="math inline">\(\operatorname{tr}(Q\,T\rho)=\operatorname{tr}(T^\dagger(Q)\rho)\)</span>，对一切 <span class="math inline">\(\rho\)</span> 等于 <span class="math inline">\(\operatorname{tr}(Q\rho)\)</span> 当且仅当 <span class="math inline">\(T^\dagger(Q)=Q\)</span>，即 <span class="math inline">\([T,Q]=0\)</span>。能量同理。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="三类的定义">2.2 三类的定义</h3>
+<blockquote>
+<p id="def-2-2"><strong>定义 2.2（三类转换）.</strong> 给定 CPTP 的 <span class="math inline">\(T\)</span>： <span class="math display">\[
+\begin{aligned}
+&amp;\text{相干}:\ \text{单 Kraus＋保能＋保荷};\\
+&amp;\text{耗散}:\ \text{多 Kraus};\\
+&amp;\text{源}:\ \text{不保能（或换荷）}.
+\end{aligned}
+\tag{2.2}
+\]</span> （Zb157 判定 20.13。）</p>
+</blockquote>
+<p><em>论证.</em> 三类来自两个代数条件的组合（Kraus 个数、保能／保荷），不是三种物理。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-3"><strong>定理 2.3（单 Kraus＋保迹 ⟺ 幺正，引用）.</strong> 对 CPTP 的 <span class="math inline">\(T\)</span>，以下等价：<span class="math inline">\(T=\operatorname{ad}_U\)</span>；<span class="math inline">\(T\)</span> 只有一个 Kraus 算符；<span class="math inline">\(T\)</span> 保纯；<span class="math inline">\(T\)</span> 保 <span class="math inline">\(\operatorname{tr}(\rho^2)\)</span>（Zb157 定理 20.11）。</p>
+</blockquote>
+<p><em>证明.</em> 单 Kraus 时 <span class="math inline">\(T(\rho)=U\rho U^\dagger\)</span>，保纯与保 <span class="math inline">\(\operatorname{tr}\rho^2\)</span> 直接成立。反之，若 <span class="math inline">\(T\)</span> 保 <span class="math inline">\(\operatorname{tr}(\rho^2)\)</span> 对一切纯态成立，则 <span class="math inline">\(T(\rho)\)</span> 是纯态；对叠加态的要求逼出 Kraus 算符之间的正交性，故只剩一个（Zb025 定理 1.2 的 Kraus 形式）。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="四步算法">2.3 四步算法</h3>
+<blockquote>
+<p id="thm-2-4"><strong>定理 2.4（分类算法，引用）.</strong> 给定任意 CPTP 的 <span class="math inline">\(T\)</span>，按四步唯一分类（Zb157 判定 20.19）：</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">步</th>
+<th style="text-align: left;">检查</th>
+<th style="text-align: left;">通过</th>
+<th style="text-align: left;">不通过</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;"><span class="math inline">\(\sum_iK_i^\dagger K_i=\mathbf 1\)</span></td>
+<td style="text-align: left;">是 CPTP，继续</td>
+<td style="text-align: left;">不是转换</td>
+</tr>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Kraus 个数 <span class="math inline">\(n\)</span></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;"><span class="math inline">\(n=1\)</span> 且 <span class="math inline">\(K_1^\dagger K_1=\mathbf 1\)</span></td>
+<td style="text-align: left;">相干候选</td>
+<td style="text-align: left;"><span class="math inline">\(n&gt;1\)</span> ⟹ 耗散</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;"><span class="math inline">\([T,Q]=0\)</span></td>
+<td style="text-align: left;">保荷</td>
+<td style="text-align: left;">换荷 ⟹ 耗散／源</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{tr}(H\,T(\rho_i))=E_i\)</span></td>
+<td style="text-align: left;">相干</td>
+<td style="text-align: left;">源</td>
+</tr>
+</tbody>
+</table>
+<p><em>证明.</em> 步 2 由定理 2.3；步 3 由定理 2.1 的保荷判据；步 4 由定理 2.1 的保能判据（对 <span class="math inline">\(H\)</span> 的本征态检验即得）。三步互不重叠，输出唯一。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 B1）.</strong> 三个通道的四步输出：幺正通道 → 相干；退相干通道（多 Kraus）→ 耗散；Hadamard → 源。</p>
+<p><strong>读法.</strong> 三类不是三种物理，而是三个代数条件的组合；分类不需要知道 <span class="math inline">\(T\)</span> 的物理来源。</p>
+<hr />
+<h2 id="三源项能量从哪来">三、源项：能量从哪来</h2>
+<h3 id="源的定义">3.1 源的定义</h3>
+<blockquote>
+<p id="def-3-1"><strong>定义 3.1（源）.</strong> 转换层的源是不保能那一类转换所配的外部量：它把能量（或荷）从转换之外送进来，使 <span class="math inline">\(T\)</span> 的像的能量期望偏离初态的能量期望（定理 2.1）。源的强度由 <span class="math display">\[
+Q:=\operatorname{tr}(H\,T(\rho))-\operatorname{tr}(H\rho)
+\tag{3.1}
+\]</span> 给，符号约定取放出为正。</p>
+</blockquote>
+<p><em>论证.</em> 定义只用一个差，不引入新常数。<span class="math inline">\(Q\)</span> 的量纲与能量同；对保能转换 <span class="math inline">\(Q=0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="记录差分作源">3.2 记录差分作源</h3>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（记录差分作源，引用）.</strong> 闭合的源跳变把能量注入势的模态： <span class="math display">\[
+\partial_t^2\varphi=-c^2L\varphi+x(t),
+\tag{3.2}
+\]</span> 之后由耗散或辐射边界送出；没有耗散时，能量只在势与动能之间振荡（Zb074 §10）。</p>
+</blockquote>
+<p><em>证明.</em> 二阶方程的能量导数 <span class="math inline">\(\dot E=-2\gamma\|\dot\varphi\|^2\)</span> 在 <span class="math inline">\(\gamma=0\)</span> 时为零，故总能量守恒、只在两项间转移；<span class="math inline">\(\gamma&gt;0\)</span> 时单调下降。<span class="math inline">\(x(t)\)</span> 的跳变给注入项。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-3"><strong>命题 3.3（存储能由形状定，引用）.</strong> 取记录 <span class="math inline">\(R\)</span> 的零和部分 <span class="math inline">\(\delta=R-\bar R\mathbf 1\)</span>， <span class="math display">\[
+E_{\rm store}=\delta^{\mathsf T}L\delta .
+\tag{3.3}
+\]</span> 均匀记录 <span class="math inline">\(R=\bar R\mathbf 1\)</span> 给 <span class="math inline">\(E_{\rm store}=0\)</span>；同一总量下不同形状给不同的 <span class="math inline">\(E_{\rm store}\)</span>（Zb074 §11 命题 11.1–11.2）。</p>
+</blockquote>
+<p><em>证明.</em> 均匀记录 <span class="math inline">\(\delta=0\)</span>，故 <span class="math inline">\(E=0\)</span>。同一总量不同形状：<span class="math inline">\(L\)</span> 的二次型只看 <span class="math inline">\(\delta\)</span> 的形状，形状不同则值不同（机器核验 C3：总量 <span class="math inline">\(16\)</span> 时均匀 <span class="math inline">\(0\)</span>、集中 <span class="math inline">\(48\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-4"><strong>命题 3.4（释放需要出口，引用）.</strong> 释放量 <span class="math inline">\(Q=E_{\rm store}(R)-E_{\rm store}(R&#39;)\)</span> 要变成可送出的能量，需要耗散或辐射边界；闭合的源跳变只把能量注入势的模态（Zb074 命题 11.4、§10）。</p>
+</blockquote>
+<p><em>证明.</em> 由命题 3.2，<span class="math inline">\(\gamma=0\)</span> 时能量只在势与动能间振荡，不离开系统；<span class="math inline">\(\gamma&gt;0\)</span> 时 <span class="math inline">\(\dot E&lt;0\)</span>，差额被送走。故出口是释放的必要件。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="两条库内源通道">3.3 两条库内源通道</h3>
+<p><strong>判定 3.5（源的两条通道）.</strong> 库内可用的源只有两条：<strong>记录释放</strong>（Zb074 命题 11.4 的 <span class="math inline">\(Q\)</span>）与<strong>外部端口</strong>（Zb074 定义 5.1：外部的改变只落在端口，端口侧任意幺正不改系统约化态——机器核验过的偏差 <span class="math inline">\(5.6\times10^{-16}\)</span>）。</p>
+<p><em>论证.</em> 记录释放由记录差分的二次型给（命题 3.3），端口由张量积结构给（Zb074 定义 5.1）。两条都落在转换层之外：前者在记录层，后者在边界。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 C3）.</strong> 同总量 <span class="math inline">\(16\)</span>：均匀记录 <span class="math inline">\(E_{\rm store}=0\)</span>，集中记录 <span class="math inline">\(E_{\rm store}=48\)</span>。</p>
+<hr />
+<h2 id="四对产生完整的链">四、对产生：完整的链</h2>
+<h3 id="零态">4.1 零态</h3>
+<blockquote>
+<p id="thm-4-1"><strong>定理 4.1（零态是 <span class="math inline">\(L\)</span> 的最小值，引用）.</strong> 对连通舞台，<span class="math inline">\(E(\varphi)=\varphi^{\mathsf T}L\varphi\ge0\)</span>，且 <span class="math inline">\(\ker L=\operatorname{span}\{\mathbf 1\}\)</span>，故 <span class="math inline">\(E(\mathbf 1)=0\)</span> 是最小值（Zb008 定理 4.1、Zb054 定理 1.2）。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(L\)</span> 半正定给 <span class="math inline">\(E\ge0\)</span>；<span class="math inline">\(L\mathbf 1=0\)</span> 给 <span class="math inline">\(E(\mathbf 1)=0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 D1）.</strong> 200 个随机 <span class="math inline">\(\varphi\)</span> 的能量最小 <span class="math inline">\(0.49\)</span>；<span class="math inline">\(E(\mathbf 1)=0\)</span>。</p>
+<h3 id="保能转换与对产生">4.2 保能转换与对产生</h3>
+<blockquote>
+<p id="thm-4-2"><strong>定理 4.2（保能转换留在零态的能量期望）.</strong> 若 <span class="math inline">\(T\)</span> 保能且作用在零态 <span class="math inline">\(\rho_0\)</span>（能量期望 <span class="math inline">\(0\)</span>）上，则 <span class="math display">\[
+\operatorname{tr}(H\,T(\rho_0))=0 .
+\tag{4.1}
+\]</span> 而一对模的能量期望有下界 <span class="math inline">\(2m_ec^2\)</span>（每个模至少 <span class="math inline">\(m_ec^2\)</span>，定理 4.3）。</p>
+</blockquote>
+<p><em>证明.</em> 保能给 <span class="math inline">\(\operatorname{tr}(H\,T(\rho_0))=\operatorname{tr}(H\rho_0)=0\)</span>。一对模的能量期望是两个模的能量期望之和，每个 <span class="math inline">\(\ge m_ec^2\)</span>（单模质量下限），故下界 <span class="math inline">\(2m_ec^2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-4-3"><strong>定理 4.3（对产生的阈值，引用）.</strong> 从零态产生一对模需要注入能量 <span class="math display">\[
+Q\ge2m_ec^2,\qquad 2m_ec^2=1.0219894\ \text{MeV}.
+\tag{4.2}
+\]</span> （Zb157 判定 20.6。）</p>
+</blockquote>
+<p><em>证明.</em> 产物是两个有质量模，每个能量 <span class="math inline">\(\ge m_ec^2\)</span>（在静止系取等号）；初态能量 <span class="math inline">\(0\)</span>，故注入量 <span class="math inline">\(\ge2m_ec^2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 C1）.</strong> 阈值 <span class="math inline">\(1.0219894\)</span> MeV；<span class="math inline">\(0.9\)</span> 倍阈值不给对产生，<span class="math inline">\(1.1\)</span> 倍给。</p>
+<blockquote>
+<p><strong>判定 4.4（对产生的类属）.</strong> 由定理 2.1 与定理 4.2，对产生落在<strong>源转换</strong>：保能转换做不到，必须由记录释放或外部端口注入 <span class="math inline">\(\ge2m_ec^2\)</span>。</p>
+</blockquote>
+<p><em>论证.</em> 保能转换的能量期望不变（定理 4.2），而一对的下界是 <span class="math inline">\(2m_ec^2&gt;0\)</span>；故对产生属于不保能的那一类，即定义 2.2 的源。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-4-5"><strong>定理 4.5（产物，引用）.</strong> 源注入后末态是电子加正电子：同质量、反电荷、同自旋；「一对」读作正能支与负能支各一个（Zb157 判定 21.6、定理 21.3）。</p>
+</blockquote>
+<p><em>证明.</em> Dirac 零空间的负极值支给正电子（定理 21.1–21.3）；电荷共轭翻转荷、保质量与自旋。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-4-6"><strong>命题 4.6（质能账闭合）.</strong> 初末构型之间 <span class="math display">\[
+m_{\rm in}c^2=m_{\rm out}c^2+Q,\qquad \Delta E=\Delta m\,c^2 .
+\tag{4.3}
+\]</span> （Zb065 定理 3.2、命题 3.4。）</p>
+</blockquote>
+<p><em>证明.</em> 把能量读作静止能（结构选择 <strong>I</strong>），初末质量差即 <span class="math inline">\(Q/c^2\)</span>；两式互为移项。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 C4）.</strong> <span class="math inline">\(m_{\rm in}=3\)</span>、<span class="math inline">\(Q=1.0219894\)</span> 给 <span class="math inline">\(m_{\rm out}=1.978\)</span>，账闭合。</p>
+<hr />
+<h2 id="五真空涨落的位置">五、真空涨落的位置</h2>
+<h3 id="库内的零是精确零">5.1 库内的零是精确零</h3>
+<blockquote>
+<p><strong>判定 5.1（零态没有涨落）.</strong> 库内的零是 <span class="math inline">\(\ker L\)</span>：它是精确零（<span class="math inline">\(E(\mathbf 1)=0\)</span>，且是最小值），不是「平均为零、方差非零」的态。真空涨落需要一个方差非零的层，库里没有这一层（Zb054 定理 1.2）。</p>
+</blockquote>
+<p><em>论证.</em> 零态的密度矩阵是 <span class="math inline">\(\mathbf 1\)</span> 上的纯态（或记录上的确定计数），其能量期望与方差都为零；涨落要求 <span class="math inline">\(E(\varphi)\)</span> 在零态附近有分布。库内的零态是 <span class="math inline">\(L\)</span> 的核，核上没有分布。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="自发发射">5.2 自发发射</h3>
+<blockquote>
+<p><strong>判定 5.2（自发发射的真空侧，引用）.</strong> 自发发射需要真空涨落的机制；本库只有受迫响应，真空侧属<strong>开放</strong>（背靠 Zb074 命题 10.4 的耗散形式；Zb054 的真空能读法给出边界）（Zb096 §8）。</p>
+</blockquote>
+<p><em>论证.</em> 受迫响应由频率锁定给出（Zb014 定理 1.2）；无驱动时响应为零。自发发射的率需要真空侧的非零方差，库内没有该对象，故这一支登记为开放。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-5-3"><strong>定理 5.3（自由电子不发射零质量光子，引用）.</strong> 设 <span class="math inline">\(|\partial_k\omega|&lt;c\)</span> 处处，则 <span class="math display">\[
+\omega(k)=\omega(k-q)+c|q|
+\tag{5.4}
+\]</span> 无解，故自由电子的单光子发射被能量-动量守恒禁止（Zb157 定理 20.4）。</p>
+</blockquote>
+<p><em>证明.</em> 设 <span class="math inline">\(x=|k-q|\)</span>：<span class="math inline">\(\omega(k)-\omega(x)=\int_x^k\partial_k\omega&lt; c(k-x)\le c|q|\)</span>，与等式矛盾。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 D2）.</strong> 格点色散 <span class="math inline">\(\omega(k)=\sqrt{4\sin^2(k/2)+m^2}\)</span>（<span class="math inline">\(m=0.5\)</span>）扫 <span class="math inline">\(k,q\)</span>，最小残差 <span class="math inline">\(2.19\times10^{-4}&gt;0\)</span>，无解。</p>
+<h3 id="替代链">5.3 替代链</h3>
+<p><strong>判定 5.4（真空侧的替代链）.</strong> 库内在「无真空涨落」的条件下能做的替代是：<strong>受迫响应</strong>（Zb014 定理 1.2 的频率锁定；Zb096 的吸收线，半宽 <span class="math inline">\(2\gamma\)</span>）＋<strong>记录释放</strong>（Zb074 命题 11.4）＋<strong>外部端口</strong>（Zb074 定义 5.1）。三件合起来给「有源激发」的账，不给「自发」的账。</p>
+<p><em>论证.</em> 受迫给频率与幅度；记录释放给能量；端口给外部接入。三件都在库内，且各有时刻的出处；自发发射的方差不在其中。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="六振动与粒子数">六、振动与粒子数</h2>
+<h3 id="振动只转相位">6.1 振动只转相位</h3>
+<blockquote>
+<p id="thm-6-1"><strong>定理 6.1（相位演化不改变模集合）.</strong> 对幺正演化 <span class="math inline">\(U(t)=e^{-iHt}\)</span>，模 <span class="math inline">\(\varphi_q\)</span> 满足 <span class="math display">\[
+U(t)\varphi_q=e^{-i\omega_qt}\varphi_q,\qquad \bigl|(U(t)\varphi_q,\varphi_q)\bigr|=1 .
+\tag{6.1}
+\]</span> 故模本身不被演化改变，改变的只是相位（Zb019 定义 1.1、定理 1.2）。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\varphi_q\)</span> 是 <span class="math inline">\(H\)</span> 的本征向量，指数作用只给相位；模长与内积模均为 <span class="math inline">\(1\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 E1）.</strong> 两个模的本征值相位演化后模长均为 <span class="math inline">\(0.9999999999999999\)</span>。</p>
+<h3 id="粒子数在转换层">6.2 粒子数在转换层</h3>
+<blockquote>
+<p id="thm-6-2"><strong>定理 6.2（粒子数只被不对易通道改变）.</strong> 取模的占据数算符 <span class="math inline">\(N\)</span>（格点升降算符 <span class="math inline">\(a,a^\dagger\)</span>，<span class="math inline">\([a,a^\dagger]=1+O(a^2)\)</span>，Zb108 命题 3.1）。若 <span class="math inline">\(T\)</span> 与 <span class="math inline">\(N\)</span> 对易，则 <span class="math inline">\(\operatorname{tr}(N\,T(\rho))=\operatorname{tr}(N\rho)\)</span>；若 <span class="math inline">\(T\)</span> 不与 <span class="math inline">\(N\)</span> 对易（如位移算符），则 <span class="math inline">\(N\)</span> 的期望改变，而由定理 2.1 该改变必付能量或荷的账。</p>
+</blockquote>
+<p><em>证明.</em> 对易给 <span class="math inline">\(\operatorname{tr}(N\,T\rho)=\operatorname{tr}(T^\dagger(N)\rho)=\operatorname{tr}(N\rho)\)</span>。不对易时取 <span class="math inline">\(n=1\)</span> 的态与位移 <span class="math inline">\(D=e^{i\theta(a+a^\dagger)}\)</span>：数值给 <span class="math inline">\(N\)</span> 的期望从 <span class="math inline">\(1\)</span> 变到 <span class="math inline">\(0.848\)</span>，故改变存在；能量账由定理 2.1 的 <span class="math inline">\([T,H]\)</span> 判据给。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机器核验（判据 E2）.</strong> 与 <span class="math inline">\(N\)</span> 对易的相位通道给 <span class="math inline">\(n=1.0\)</span>；位移通道给 <span class="math inline">\(n=0.848\)</span>。</p>
+<h3 id="完整的句子">6.3 完整的句子</h3>
+<p><strong>判定 6.3（「振动产生粒子」的账）.</strong> 舞台给定 → 谱给定；振动（相位演化）只转相位、不改变模集合（定理 6.1）；「产生粒子」＝占据数改变，落在转换层（定理 6.2）；要「产生」必须开源（记录释放或端口，判定 3.5），能量下限 <span class="math inline">\(2m_ec^2\)</span>（定理 4.3）；真空涨落在库内没有对象（判定 5.1），自发的一支开放（判定 5.2）。</p>
+<p><em>论证.</em> 四步各自有定理：演化保模（6.1）、粒子数在转换层（6.2）、源的两条通道（3.5）、阈值（4.3）。四步合起来就是「振动 + 源 → 粒子数改变」的完整账；「振动本身产生粒子」缺的正是中间那两步。自发的一支开放（背靠 Zb074 命题 10.4、Zb096 §8）。<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="七边界与记账">七、边界与记账</h2>
+<ul>
+<li><strong>自发发射的真空侧</strong>：见 Zb217 §二（无驱动释放：激发态＋出口的源转换）。</li>
+<li><strong>转换层的散射矩阵元</strong>：见 Zb217 §三（任意平移不变核的 Fourier 变换）。</li>
+<li><strong>两体散射的具体值</strong>：见 Zb217 §四（LS 方程、一维杂质闭式与 <span class="math inline">\(S\otimes S\)</span>）。</li>
+<li><strong>具名条件（C）</strong>：系统-浴耦合 <span class="math inline">\(g\)</span>（Zb025 的 GKSL 形式是 <strong>I</strong>，<span class="math inline">\(g\)</span> 是 <strong>C</strong>）；记录释放量的锚值（Zb074 命题 13.1）。</li>
+<li><strong>结构选择（I）</strong>：GKSL 形式（Zb025 摘要）；记录差分作源（Zb074）；端口切分（Zb074 定义 5.1）。</li>
+<li><strong>边界</strong>：三部件的记账是分开的——通道代数（Zb025）、分类（Zb157）、源与释放（Zb074）；本篇只把「源 → 转换 → 对产生」连成一条账，不替代任一篇的定理。</li>
+</ul>
+<hr />
+<h2 id="八机器核验索引">八、机器核验索引</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">组</th>
+<th style="text-align: left;">判据</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">A1</td>
+<td style="text-align: left;">单 Kraus 保纯、多 Kraus 不保纯</td>
+<td style="text-align: left;"><span class="math inline">\(1.000\)</span> vs <span class="math inline">\(0.500\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">A2</td>
+<td style="text-align: left;">保迹判据 <span class="math inline">\(\sum K^\dagger K=\mathbf 1\)</span></td>
+<td style="text-align: left;">残差 <span class="math inline">\(2.22\times10^{-16}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">A3</td>
+<td style="text-align: left;">部分转置负本征值</td>
+<td style="text-align: left;"><span class="math inline">\([-0.5,0.5,0.5,0.5]\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">B1</td>
+<td style="text-align: left;">四步分类</td>
+<td style="text-align: left;">相干／耗散／源</td>
+</tr>
+<tr>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">C1</td>
+<td style="text-align: left;">对产生阈值 <span class="math inline">\(2m_ec^2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.0219894\)</span> MeV</td>
+</tr>
+<tr>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">C3</td>
+<td style="text-align: left;">存储能由形状定</td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span> vs <span class="math inline">\(48\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">C4</td>
+<td style="text-align: left;">质能账闭合</td>
+<td style="text-align: left;">通过</td>
+</tr>
+<tr>
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">D1</td>
+<td style="text-align: left;">零态是 <span class="math inline">\(L\)</span> 的最小值</td>
+<td style="text-align: left;">通过</td>
+</tr>
+<tr>
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">D2</td>
+<td style="text-align: left;">自由电子不发射零质量光子</td>
+<td style="text-align: left;">最小残差 <span class="math inline">\(2.19\times10^{-4}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">E</td>
+<td style="text-align: left;">E1</td>
+<td style="text-align: left;">相位演化不改变模集合</td>
+<td style="text-align: left;">模长 <span class="math inline">\(1.000\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">E</td>
+<td style="text-align: left;">E2</td>
+<td style="text-align: left;">对易与不对易通道</td>
+<td style="text-align: left;"><span class="math inline">\(1.0\)</span> vs <span class="math inline">\(0.848\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>脚本 <code>ZeroGPU/src/zb216_mode_conversion.py</code>，数据 <code>ZeroGPU/results/zb216_mode_conversion.json</code>，<span class="math inline">\(12/12\)</span> 判据 PASS。</p>
+<hr />
+<h2 id="九一句话">九、一句话</h2>
+<p><strong>「振动」只转相位（模集合不变）；「产生」是源转换——需要记录释放或外部端口注入能量，下限 <span class="math inline">\(2m_ec^2\)</span>，产物是电子加正电子；真空涨落不在库内，库内的替代是受迫响应加记录释放。</strong></p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb216,
+  title  = {模→模转换层：三类通道、源项与对产生的账},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb216},
+  url    = {https://sdoygb.github.io/Zero/Zb216/}
+}</pre></div><div class="nav"><a href="../Zb215/">← Zb215</a><a href="../Zb217/">Zb217 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

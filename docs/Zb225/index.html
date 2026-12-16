@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb225 · 区域与存续：接续封闭的分类与两个判定</title>
+<meta name="description" content="区域与存续：接续封闭的分类与两个判定">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb225 · 区域与存续：接续封闭的分类与两个判定</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb001（定义 1.1–1.4、命题 1.5、定义 6.3）；Zb071（命题 3.2、4.2、4.3、5.1、§3.3）；Zb084（定理 6.2）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb225_region_survival.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb225_region_survival.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-13</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>「一个区域能不能永远延续」在库里至少落在两个对象上：事件集上的<strong>接续封闭</strong>，与因果偏序上的<strong>端点</strong>。本篇给一个分类与两个判定：</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{分类}:\ \text{非空接续封闭集} = \text{若干连通分支的全部事件};\\
+&amp;\textbf{判定一}:\ \text{无限接续不需要封闭，且两步来回是零流} \Longrightarrow \text{接续封闭不构成存续判据};\\
+&amp;\textbf{判定二}:\ \text{有限因果区域必有端点} \Longrightarrow \text{「永久」要对象无限，或放弃反对称}.
+\end{aligned}\;}
+\]</span></p>
+<p><strong>三条正面结果</strong>：</p>
+<ol type="1">
+<li><strong>接续集是前接集</strong>（命题 1.1）：<span class="math inline">\(P(e)=\{f: e\circ f\ \text{有定义}\}=\mathrm{In}(s(e))\)</span>，且 <span class="math inline">\(e^\dagger\in P(e)\)</span>；每个有效节点的 <span class="math inline">\(P(e)\)</span> 非空。</li>
+<li><strong>分类</strong>（定理 2.1）：非空接续封闭集恰是若干连通分支的全部事件；连通舞台上唯一非空的是 <span class="math inline">\(E\)</span>（推论 2.2）。</li>
+<li><strong>无限接续是零流</strong>（命题 3.1、3.2）：<span class="math inline">\(e,e^\dagger,e,\dots\)</span> 是任意长的可复合链，按无向边计的边流为零（Zb071 命题 4.3）。</li>
+</ol>
+<p><strong>两个判定</strong>：判定 3.3（接续封闭不构成存续判据）、判定 4.2（永久区域的代价：对象无穷，或放弃反对称）。</p>
+<h2 id="术语与记号">术语与记号</h2>
+<ul>
+<li><strong>结构</strong>：Zb001 定义 1.1 的有向事件图 <span class="math inline">\((V,E,s,t,\dagger,\circ)\)</span>；<span class="math inline">\(e\circ f\)</span> 有定义当且仅当 <span class="math inline">\(t(f)=s(e)\)</span>。次序是 <span class="math inline">\(f\)</span> 在前、<span class="math inline">\(e\)</span> 在后（标准复合次序），所以下面 <span class="math inline">\(P(e)\)</span> 读作<strong>前接集</strong>。</li>
+<li><strong>底层图</strong>：忽略方向与重边，得到无向图 <span class="math inline">\(\Gamma=(V,\{\{s(e),t(e)\}:e\in E\})\)</span>；「分支」指 <span class="math inline">\(\Gamma\)</span> 的连通分支。</li>
+<li><strong>区域</strong>：<span class="math inline">\(C\subseteq E\)</span> 非空。<strong>接续封闭</strong>：<span class="math inline">\(\forall e\in C,\ P(e)\subseteq C\)</span>。</li>
+<li><strong>「闭合」不用</strong>：库内已指三件事——逐词自含（Zb003 命题 2.3）、闭合流（Zb004 命题 3.2、Zb071 命题 4.2）、闭合系统保能（各篇条件 C）。本篇只说「接续封闭」。</li>
+</ul>
+<h2 id="结构事实">§1 结构事实</h2>
+<blockquote>
+<p id="prop-1-1"><strong>命题 1.1（<span class="math inline">\(P\)</span> 的形状）.</strong> 对 <span class="math inline">\(e\in E\)</span>， <span class="math display">\[
+P(e):=\{f\in E:\ e\circ f\ \text{有定义}\}=\{f:\ t(f)=s(e)\}=\mathrm{In}(s(e)),
+\qquad e^\dagger\in P(e),
+\]</span> 且 <span class="math inline">\(P(e)\)</span> 非空：<span class="math inline">\(|P(e)|\)</span> 等于 <span class="math inline">\(s(e)\)</span> 的入度（计重数），由 <span class="math inline">\(\dagger\)</span> 与出度相等，而每个有效节点至少有一个出事件（Zb001 定义 6.3 读法）。</p>
+</blockquote>
+<p><em>证明.</em> 第一式是定义 1.1 的改写。<span class="math inline">\(e^\dagger\)</span>：<span class="math inline">\(t(e^\dagger)=s(e)\)</span>，故 <span class="math inline">\(e^\dagger\in\mathrm{In}(s(e))\)</span>。非空：<span class="math inline">\(\mathrm{In}(v)=\{e^\dagger:e\in\mathrm{Out}(v)\}\)</span>，故 <span class="math inline">\(|\mathrm{In}(v)|=|\mathrm{Out}(v)|\)</span>；每个有效节点是某事件的端点，若 <span class="math inline">\(v=s(e)\)</span> 则 <span class="math inline">\(e\in\mathrm{Out}(v)\)</span>，若 <span class="math inline">\(v=t(e)\)</span> 则 <span class="math inline">\(e^\dagger\in\mathrm{Out}(v)\)</span>，故 <span class="math inline">\(\mathrm{Out}(v)\ne\varnothing\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 「后继」这个名字会读反：按 Zb001 的复合次序，<span class="math inline">\(P(e)\)</span> 是能<strong>接在 <span class="math inline">\(e\)</span> 前面</strong>的事件集。接续封闭说的是「往前追溯不离开区域」，不是「往后走不离开区域」。</p>
+<h2 id="接续封闭集的分类">§2 接续封闭集的分类</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（分类）.</strong> 对非空 <span class="math inline">\(C\subseteq E\)</span>，下列等价： (i) <span class="math inline">\(C\)</span> 接续封闭； (ii) 存在 <span class="math inline">\(U\subseteq V\)</span> 为若干连通分支之并，使 <span class="math inline">\(C=E_U:=\{e\in E:\ s(e),t(e)\in U\}\)</span>。 此时 <span class="math inline">\(U\)</span> 由 <span class="math inline">\(C\)</span> 唯一确定，<span class="math inline">\(U=\{s(e):e\in C\}\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> (ii)<span class="math inline">\(\Rightarrow\)</span>(i)：设 <span class="math inline">\(C=E_U\)</span>，<span class="math inline">\(U\)</span> 为分支之并。对 <span class="math inline">\(e\in C\)</span>，<span class="math inline">\(s(e)\in U\)</span>，<span class="math inline">\(P(e)=\mathrm{In}(s(e))\subseteq E_U=C\)</span>（任何终点在 <span class="math inline">\(U\)</span> 的事件，起点也在 <span class="math inline">\(U\)</span>，因为 <span class="math inline">\(U\)</span> 是分支之并）。</p>
+<p>(i)<span class="math inline">\(\Rightarrow\)</span>(ii)：设 <span class="math inline">\(C\)</span> 封闭，令 <span class="math inline">\(U=\{s(e):e\in C\}\)</span>。先证 <span class="math inline">\(U\)</span> 邻点封闭：取 <span class="math inline">\(v\in U\)</span>，取 <span class="math inline">\(e\in C\)</span> 使 <span class="math inline">\(s(e)=v\)</span>；<span class="math inline">\(P(e)=\mathrm{In}(v)\subseteq C\)</span>，故每条终点在 <span class="math inline">\(v\)</span> 的事件都在 <span class="math inline">\(C\)</span>。若 <span class="math inline">\(v\)</span> 只有自环，则「邻点」即 <span class="math inline">\(v\)</span> 本身，结论平凡；否则取 <span class="math inline">\(v\)</span> 的邻点 <span class="math inline">\(w\)</span>：终点在 <span class="math inline">\(v\)</span> 的事件里有一条从 <span class="math inline">\(w\)</span> 出发（取连接 <span class="math inline">\(v,w\)</span> 的边及其反向），其起点 <span class="math inline">\(w\)</span> 故在 <span class="math inline">\(U\)</span>。邻点封闭的 <span class="math inline">\(U\)</span> 是若干分支之并。再证 <span class="math inline">\(C=E_U\)</span>：<span class="math inline">\(C\subseteq E_U\)</span> 是因为对 <span class="math inline">\(f\in C\)</span>，<span class="math inline">\(s(f)\in U\)</span> 而 <span class="math inline">\(t(f)\)</span> 与 <span class="math inline">\(s(f)\)</span> 相邻或相同，故 <span class="math inline">\(t(f)\in U\)</span>；<span class="math inline">\(E_U\subseteq C\)</span> 是因为对 <span class="math inline">\(f\in E_U\)</span>，<span class="math inline">\(s(f)=v\in U\)</span>，取 <span class="math inline">\(e\in C\)</span> 使 <span class="math inline">\(s(e)=v\)</span>，则 <span class="math inline">\(f\in\mathrm{In}(v)=P(e)\subseteq C\)</span>。最后 <span class="math inline">\(U\)</span> 由 <span class="math inline">\(C\)</span> 唯一确定：<span class="math inline">\(C=E_U\)</span> 时端点集恰为 <span class="math inline">\(U\)</span>，而端点集就是 <span class="math inline">\(\{s(e):e\in C\}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-2"><strong>推论 2.2（连通舞台）.</strong> 若 <span class="math inline">\(\Gamma\)</span> 连通，则唯一的非空接续封闭集是 <span class="math inline">\(E\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 连通时 <span class="math inline">\(V\)</span> 本身是唯一非空分支之并，故 <span class="math inline">\(C=E_V=E\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>机检.</strong> K₄（<span class="math inline">\(|E|=12\)</span>）的 <span class="math inline">\(2^{12}\)</span> 个子集里，非空接续封闭集只有 <span class="math inline">\(1\)</span> 个、尺寸 <span class="math inline">\(12\)</span>；连通环 <span class="math inline">\(C_6\)</span> 同样只有全 <span class="math inline">\(E\)</span>；不连通的两个分支给出 <span class="math inline">\(3\)</span> 个（尺寸 <span class="math inline">\(2,2,4\)</span>）；<span class="math inline">\(50\)</span> 个随机连通图 <span class="math inline">\(0\)</span> 个出现真子封闭集（判据 B）。</p>
+<h2 id="无限接续与零流">§3 无限接续与零流</h2>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（无限链）.</strong> 对任意 <span class="math inline">\(e\in E\)</span>，序列 <span class="math inline">\(e,e^\dagger,e,e^\dagger,\dots\)</span> 的相邻两项可复合：<span class="math inline">\(e\circ e^\dagger\)</span> 与 <span class="math inline">\(e^\dagger\circ e\)</span> 都有定义。故存在任意长的可复合链。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(t(e^\dagger)=s(e)\)</span> 给 <span class="math inline">\(e\circ e^\dagger\)</span> 有定义；<span class="math inline">\(t(e)=s(e^\dagger)\)</span> 给 <span class="math inline">\(e^\dagger\circ e\)</span> 有定义；归纳即得。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-3-2"><strong>命题 3.2（零流）.</strong> 命题 3.1 的链只在 <span class="math inline">\(e\)</span> 的那条无向边上走；链长 <span class="math inline">\(2n\)</span> 时正反向各用 <span class="math inline">\(n\)</span> 次，故按边计的净流为零（Zb071 命题 4.3 的逐边计算）。</p>
+</blockquote>
+<p><em>证明.</em> 链在 <span class="math inline">\(e\)</span> 与 <span class="math inline">\(e^\dagger\)</span> 之间交替，正向次数与反向次数相等；Zb071 命题 4.3：正反向次数相等当且仅当边流为零。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 无限接续是<strong>结构</strong>给的——<span class="math inline">\(\dagger\)</span> 把每一步原路退回；它不是区域的性质，也不携带流。</p>
+<blockquote>
+<p><strong>判定 3.3（接续封闭不构成存续判据）.</strong> 条件「<span class="math inline">\(C\)</span> 非空、<span class="math inline">\(\forall e\in C,\ \varnothing\ne P(e)\subseteq C\)</span>」不能区分「区域在延续」与「原地折返」： (i) <span class="math inline">\(\varnothing\ne P(e)\)</span> 是命题 1.1 的推论（<span class="math inline">\(\dagger\)</span> 给 <span class="math inline">\(|\mathrm{In}(v)|=|\mathrm{Out}(v)|\ge1\)</span>），不是条件； (ii) 封闭性只把 <span class="math inline">\(C\)</span> 分类成连通分支之并（定理 2.1），在连通舞台上逼出 <span class="math inline">\(C=E\)</span>（推论 2.2）； (iii) 结论「无限延伸」不需要封闭性：<span class="math inline">\(C=\{e,e^\dagger\}\)</span> 的两步来回就无限（命题 3.1），而它是零流（命题 3.2）。</p>
+</blockquote>
+<p><em>论证.</em> 逐条：(i) 命题 1.1；(ii) 定理 2.1 与推论 2.2；(iii) 命题 3.1、3.2。三条合起来说明这个条件要么是定理（无终止）、要么是分类（封闭），要么与结论无关（无限链）——它没有给「延续」增加内容。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>边界.</strong> 判定 3.3 不否认「区域可以持续」；它否认的是<strong>用接续封闭来定义持续</strong>。持续若要有内容，读法应落在非零流上：Zb071 命题 4.2 把闭合成流，命题 4.3 判掉纯来回，命题 5.1 给「非零闭合流 <span class="math inline">\(\iff\beta_1&gt;0\)</span>」——那是流（边上的量），不是事件集。</p>
+<h2 id="有限因果区域">§4 有限因果区域</h2>
+<blockquote>
+<p><strong>判定 4.1（有限区域必有端点）.</strong> 设 <span class="math inline">\(\prec\)</span> 是有限集 <span class="math inline">\(S\)</span> 上的严格偏序，且每个 <span class="math inline">\(s\in S\)</span> 都有原因与结果落在 <span class="math inline">\(S\)</span> 内；则 <span class="math inline">\(S=\varnothing\)</span>。</p>
+</blockquote>
+<p><em>证明.</em> 有限严格偏序有极大元 <span class="math inline">\(s\)</span>；「有结果在 <span class="math inline">\(S\)</span> 内」要求存在 <span class="math inline">\(e\in S\)</span> 使 <span class="math inline">\(s\prec e\)</span>，与极大性矛盾。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 这与 Zb071 命题 3.2 同一条、与 Zb084 定理 6.2 的「两端」形式同向：有限区域的因果偏序总有端点。</p>
+<blockquote>
+<p><strong>判定 4.2（永久区域的代价）.</strong> 「永久区域」只有两条路：对象无限，或放弃严格偏序的反对称。Zb071 §3.3 已给三种读法各自的定价：</p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">读法</th>
+<th style="text-align: left;"><span class="math inline">\(\tau\)</span></th>
+<th style="text-align: left;">「闭合」是什么</th>
+<th style="text-align: left;">代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">有界单向</td>
+<td style="text-align: left;"><span class="math inline">\(0..T\)</span></td>
+<td style="text-align: left;">回到起点</td>
+<td style="text-align: left;">有箭头、有历史、有端点</td>
+</tr>
+<tr>
+<td style="text-align: left;">双向无穷</td>
+<td style="text-align: left;"><span class="math inline">\(\mathbb Z\)</span></td>
+<td style="text-align: left;">轨道周期</td>
+<td style="text-align: left;">Zb071 命题 3.4：吃掉「只增」，L1 不再有历史</td>
+</tr>
+<tr>
+<td style="text-align: left;">放弃反对称</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">环</td>
+<td style="text-align: left;">Zb071 命题 2.4：退化为连通性，失去因果</td>
+</tr>
+</tbody>
+</table>
+<p><em>论证.</em> 第一行与判定 4.1 相容：有限区间必有端点；第二行把 <span class="math inline">\(\tau\)</span> 双向无穷，命题 3.4 排除严格单调的量；第三行放弃反对称，可达关系对称、偏序退化为连通性（Zb071 命题 2.4）。三行覆盖「无端点」的全部读法，各自付一项。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>判定 4.3（与不终止定理的分界）.</strong> Zb218 定理 3.1 的「不终止」是「保能 ＋ 非零初值 <span class="math inline">\(\Longrightarrow\)</span> <span class="math inline">\(x(t)\)</span> 不恒为零」，量化到具体轨道的振幅；本篇的「无限接续」是「路径可续」。两者不是同一命题：前者要二阶惯性动力学、能量与非零初值（条件 C 与初值类），后者只要 <span class="math inline">\(\dagger\)</span>（命题 3.1）。把后者当作前者的对应物，会丢掉「非零初值」这一整层。</p>
+</blockquote>
+<p><em>论证.</em> 前者见 Zb218 定理 3.1 的陈述与条件；后者见命题 3.1，其证明只用 <span class="math inline">\(t(e^\dagger)=s(e)\)</span>，不用能量、<span class="math inline">\(c\)</span> 或初值。<span class="math inline">\(\blacksquare\)</span></p>
+<h2 id="机检">§5 机检</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">判据组</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;"><span class="math inline">\(P(e)=\mathrm{In}(s(e))\)</span>、<span class="math inline">\(e^\dagger\in P(e)\)</span>、每点出度 <span class="math inline">\(3\)</span>、无终止事件</td>
+<td style="text-align: left;">全过</td>
+</tr>
+<tr>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">K₄ 唯一非空封闭集（尺寸 <span class="math inline">\(12\)</span>）；不连通 <span class="math inline">\([2,2,4]\)</span>；<span class="math inline">\(C_6\)</span> 唯一；<span class="math inline">\(50\)</span> 个随机连通图 <span class="math inline">\(0\)</span> 个真子</td>
+<td style="text-align: left;">全过</td>
+</tr>
+<tr>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">两步来回；零流</td>
+<td style="text-align: left;">全过</td>
+</tr>
+<tr>
+<td style="text-align: left;">D</td>
+<td style="text-align: left;"><span class="math inline">\(5\)</span> 元链 <span class="math inline">\(31\)</span> 个子集 <span class="math inline">\(0\)</span> 命中；<span class="math inline">\(200\)</span> 个随机偏序 <span class="math inline">\(\times31\)</span> 子集 <span class="math inline">\(0\)</span> 命中</td>
+<td style="text-align: left;">判定本身</td>
+</tr>
+<tr>
+<td style="text-align: left;">E</td>
+<td style="text-align: left;">K₄ 的 <span class="math inline">\(\beta_1=3\)</span>；树的 <span class="math inline">\(\beta_1=0\)</span></td>
+<td style="text-align: left;">全过</td>
+</tr>
+</tbody>
+</table>
+<p>脚本：<code>ZeroGPU/src/zb225_region_survival.py</code>（<span class="math inline">\(17/17\)</span>）；数据：<code>ZeroGPU/results/zb225_region_survival.json</code>。D 组的「<span class="math inline">\(0\)</span> 命中」是判定 4.1 的机检形式，不是缺陷。</p>
+<h2 id="边界">§6 边界</h2>
+<ul>
+<li><strong>签名</strong>：本篇的对象是 <span class="math inline">\((E,\circ,\dagger)\)</span> 与它上面的接续封闭集；区域存在性需要另一条构造，不在签名内。</li>
+<li><strong>舞台与初值</strong>：非中心 <span class="math inline">\(K_4\)</span> 与多区域宇宙要舞台、度量与初值（Zb006 §4 的输入、Zb017 的锚），不在本篇签名内。</li>
+<li><strong>无 <span class="math inline">\(\dagger\)</span> 的改写</strong>：定理 2.1 的分类变成「无出边的强连通分支」，不是「分支之并」（开放，背靠 Zb001 定义 3.1 的三层结构）。</li>
+</ul>
+<h2 id="结论">结论</h2>
+<p><span class="math display">\[
+\boxed{\;\begin{gathered}
+\text{接续封闭集} = \text{分支之并};\qquad \text{连通舞台} \Longrightarrow C=E;\\
+\text{无限接续由 } \dagger \text{ 免费给出，且是零流};\\
+\text{有限因果区域必有端点} \Longrightarrow \text{「永久」要无穷或放弃反对称}.
+\end{gathered}\;}
+\]</span></p>
+<p>所以「区域能否永远延续」不能由接续封闭回答：它要么把区域逼成整个舞台，要么只给一条原地折返的链。能回答「延续」的对象是流（<span class="math inline">\(\beta_1\)</span>，Zb071 命题 5.1）与无限区域（判定 4.2）。</p>
+<h2 id="自检">自检</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">命题 1.1</td>
+<td style="text-align: left;"><span class="math inline">\(P(e)=\mathrm{In}(s(e))\)</span>，<span class="math inline">\(e^\dagger\in P(e)\)</span></td>
+<td style="text-align: left;">§1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;">接续封闭集＝分支之并</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.2</td>
+<td style="text-align: left;">连通舞台只有 <span class="math inline">\(E\)</span></td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.1</td>
+<td style="text-align: left;">无限可复合链</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.2</td>
+<td style="text-align: left;">两步来回零流</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">判定 3.3</td>
+<td style="text-align: left;">接续封闭不构成存续判据</td>
+<td style="text-align: left;">§3</td>
+</tr>
+<tr>
+<td style="text-align: left;">判定 4.1</td>
+<td style="text-align: left;">有限区域必有端点</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">判定 4.2</td>
+<td style="text-align: left;">永久区域的三种读法与代价</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">判定 4.3</td>
+<td style="text-align: left;">与不终止定理的分界</td>
+<td style="text-align: left;">§4</td>
+</tr>
+<tr>
+<td style="text-align: left;">边界</td>
+<td style="text-align: left;">区域存在、<span class="math inline">\(K_4\)</span> 非中心、无 <span class="math inline">\(\dagger\)</span> 的改写</td>
+<td style="text-align: left;">§6</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb225,
+  title  = {区域与存续：接续封闭的分类与两个判定},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb225},
+  url    = {https://sdoygb.github.io/Zero/Zb225/}
+}</pre></div><div class="nav"><a href="../Zb224/">← Zb224</a><a href="../Zb226/">Zb226 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>
