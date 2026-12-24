@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zb293 · 标量扇区的源映射与张量耦合：最小应力的 TT 投影</title>
+<meta name="description" content="标量扇区的源映射与张量耦合：最小应力的 TT 投影">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zb293 · 标量扇区的源映射与张量耦合：最小应力的 TT 投影</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（条件推导篇）</td></tr><tr><th>前置</th><td>Zb008（场方程形式与源映射边界）、Zb013（张量扇区两偏振）、Zb015（ADM 与 K^TT 自由数据）、Zb017（演化账）、Zb292（静态标量扇区有效度规与质量源）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zb293_source_tt.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zb293_source_tt.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-17</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇在 <strong>Zb008 推论 12.1 的场方程形式</strong>与<strong>最小耦合标量物质</strong>两条前提下，把 Zb008 §12 边界里”源映射未证”的三步在标量扇区写成可核对的条件定理：格点标量位形经低能模连续化到连续标量场，最小应力张量 <span class="math inline">\(T_{\mu\nu}=\partial_\mu\phi\partial_\nu\phi-\tfrac12 g_{\mu\nu}(\partial\phi)^2\)</span> 在壳上守恒；<span class="math inline">\(T_{\mu\nu}\)</span> 取不同位形给不同值（$ =ax$ 给纯空间非零 TT 部分）；线性化 Einstein 方程在 TT 规范下给出显式源耦合 <span class="math display">\[
+(\partial_t^2-\nabla^2)h^{\rm TT}_{ij}=16\pi G\,T^{\rm TT}_{ij}.
+\tag{0.1}
+\]</span></p>
+<p>三条正面结果：</p>
+<ol type="1">
+<li><strong>源映射（定理 1.2）</strong>：标量位形到 <span class="math inline">\(T_{\mu\nu}\)</span> 的映射的散度等于 <span class="math inline">\((\Box\phi)\partial_\mu\phi\)</span>，故在壳守恒；边界步骤 ①（映射）与 ②（两配置不同）在标量扇区成立。</li>
+<li><strong>非平凡源（命题 1.3）</strong>：取 <span class="math inline">\(\phi=ax\)</span> 的常梯度配置，<span class="math inline">\(T_{ij}=\operatorname{diag}(\tfrac12,-\tfrac12,-\tfrac12)a^2\)</span>，对沿 <span class="math inline">\(z\)</span> 的波矢其 TT 投影为 <span class="math inline">\(\operatorname{diag}(\tfrac12,-\tfrac12,0)a^2\ne0\)</span>。故标量物质确实有非零的 TT 源。</li>
+<li><strong>显式张量耦合（定理 2.2）</strong>：TT 规范的线性化 Einstein 张量为 <span class="math inline">\(G^{(1)}_{ij}=\tfrac12(\partial_t^2-\nabla^2)h_{ij}\)</span>；与 <span class="math inline">\(G^{(1)}_{ij}=8\pi G T^{\rm TT}_{ij}\)</span> 合并得 (0.1)。这把 Zb015 命题 3.6／Zb017 §6 的”显式耦合形式”在标量物质与线性阶上写出。</li>
+</ol>
+<p><strong>边界</strong>：本篇沿用 Zb008 推论 12.1 的场方程形式与 Lovelock 前提（局域、二阶、线性、四维、光滑），不导出它们；<span class="math inline">\(G\)</span> 是单位／选择；物质限最小耦合标量；方程是线性化、非自持、无完整应力张量微观映射与非球对称动力学。张量载体见 Zb013／Zb015，其演化律的量子—物质微观来源仍是 Zb017 §6 的开放项。</p>
+<hr />
+<h2 id="源映射与守恒">§1 源映射与守恒</h2>
+<h3 id="输入与定义">1.1 输入与定义</h3>
+<blockquote>
+<p><strong>前提（标量物质作用量）.</strong> 取四维光滑 Lorentzian 时空 <span class="math inline">\((M,g)\)</span>（号差 <span class="math inline">\((-,+,+,+)\)</span>），无质量最小耦合标量 <span class="math display">\[
+S_m=-\frac12\int\sqrt{-g}\,g^{\mu\nu}\partial_\mu\phi\,\partial_\nu\phi\,d^4x .
+\tag{1.1}
+\]</span> <strong>定义 1.1（源映射）.</strong> 由 (1.1) 对 <span class="math inline">\(g^{\mu\nu}\)</span> 的变分定义 <span class="math display">\[
+T_{\mu\nu}:=\partial_\mu\phi\,\partial_\nu\phi-\frac12 g_{\mu\nu}\,g^{\alpha\beta}\partial_\alpha\phi\,\partial_\beta\phi .
+\tag{1.2}
+\]</span></p>
+</blockquote>
+<p><strong>连续化输入（I）.</strong> 位形 <span class="math inline">\(x\in\mathbb R^V\)</span> 到连续标量场 <span class="math inline">\(\phi\)</span> 的映射取 Zb292 §2 的低能标量模：Bloch 最低支的逆变换 <span class="math inline">\(x_v\mapsto\phi(v)\)</span>，在长波展开下保留 <span class="math inline">\(q^0,q^1,q^2\)</span> 项。对常数与仿射位形（如 <span class="math inline">\(\phi=ax\)</span>）该映射在立方格点上精确到一次差；一般位形只到长波阶。这一步登记为结构选择（I），与 Zb008 边界第 ③ 步对应。</p>
+<blockquote>
+<p id="thm-1-2"><strong>定理 1.2（在壳守恒）.</strong> 在平直背景（<span class="math inline">\(\partial_\alpha g_{\mu\nu}=0\)</span>）或任意背景上使用协变导数，对标量场方程 <span class="math inline">\(\Box_g\phi=0\)</span> 的任意解，(1.2) 满足 <span class="math display">\[
+\nabla^\mu T_{\mu\nu}=(\nabla^\mu\nabla_\mu\phi)\,\partial_\nu\phi=0 .
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 在平直背景上直接展开： <span class="math display">\[
+\partial^\mu T_{\mu\nu}
+=(\partial^\mu\partial_\mu\phi)\partial_\nu\phi
++\partial^\mu\phi\,\partial_\mu\partial_\nu\phi
+-\frac12\partial_\nu(\partial^\alpha\phi\,\partial_\alpha\phi)
+=(\Box\phi)\partial_\nu\phi
++\partial^\mu\phi\,\partial_\mu\partial_\nu\phi
+-\partial^\mu\phi\,\partial_\nu\partial_\mu\phi
+=(\Box\phi)\partial_\nu\phi .
+\]</span> 其中中间两项相等相消；用标量场方程 <span class="math inline">\(\Box\phi=0\)</span> 得零。一般背景只多出 Christoffel 项，协变导数作用在标量上同样相消，剩 <span class="math inline">\((\Box_g\phi)\partial_\nu\phi\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="prop-1-3"><strong>命题 1.3（两配置给出不同 <span class="math inline">\(T\)</span>；非零 TT 源）.</strong> 取 <span class="math inline">\(\phi=ax\)</span>（<span class="math inline">\(a&gt;0\)</span> 为常数，<span class="math inline">\(x\)</span> 为直角坐标），则 <span class="math inline">\(T_{00}=a^2/2\)</span>、<span class="math inline">\(T_{ij}=\operatorname{diag}(\tfrac12,-\tfrac12,-\tfrac12)a^2\)</span>（<span class="math inline">\(i,j=x,y,z\)</span>）、<span class="math inline">\(T_{0i}=0\)</span>。取沿 <span class="math inline">\(z\)</span> 轴传播的横波极化，TT 投影为 <span class="math inline">\(\operatorname{diag}(\tfrac12,-\tfrac12,0)a^2\ne0\)</span>。另一方面 <span class="math inline">\(\phi=0\)</span> 给 <span class="math inline">\(T_{\mu\nu}=0\)</span>。故 <span class="math inline">\(T\)</span> 不是常值映射。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\partial_x\phi=a\)</span>，其余导数为零，<span class="math inline">\((\partial\phi)^2=a^2\)</span>。代入 (1.2) 得上述对角分量。对波矢 <span class="math inline">\(\hat k=e_z\)</span>，TT 投影算符为 <span class="math display">\[
+(\mathcal P_{\rm TT}T)_{ij}
+=P_{ik}P_{jl}T_{kl}-\frac12P_{ij}P_{kl}T_{kl},\qquad
+P_{ij}=\delta_{ij}-\hat k_i\hat k_j .
+\]</span> <span class="math inline">\(P=\operatorname{diag}(1,1,0)\)</span>；<span class="math inline">\(T_{ij}\)</span> 的空间迹为 <span class="math inline">\(-a^2/2\)</span>，代入得 <span class="math inline">\(\mathcal P_{\rm TT}T=\operatorname{diag}(\tfrac12,-\tfrac12,0)a^2\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 命题 1.3 说明标量物质不是”无方向荷”：常梯度标量场的应力在对角方向有非零 TT 部分。<span class="math inline">\(T_{\mu\nu}\)</span> 的时间分量 <span class="math inline">\(T_{00}=a^2/2&gt;0\)</span>，总能量密度正；这与 Zb017 定理 2.2”纯标量荷 <span class="math inline">\(T_{ab}=\rho g_{ab}\)</span> 只能退化为常数项”不矛盾：这里的 <span class="math inline">\(T_{ab}\)</span> 不是 <span class="math inline">\(\rho g_{ab}\)</span>，它的空间部分带方向。</p>
+<blockquote>
+<p id="prop-1-4"><strong>命题 1.4（振荡波源）.</strong> 取 <span class="math inline">\(\phi=a x\cos(kz-kt)\)</span>（<span class="math inline">\(k&gt;0\)</span>，已取光速 1），则 <span class="math inline">\(\Box\phi=0\)</span>，且沿 <span class="math inline">\(z\)</span> 的 TT 投影为 <span class="math display">\[
+T^{\rm TT}_{xx}=-T^{\rm TT}_{yy}=\frac{a^2}{2}\cos^2(kz-kt),
+\qquad T^{\rm TT}_{xy}=T^{\rm TT}_{xz}=T^{\rm TT}_{yz}=T^{\rm TT}_{zz}=0 .
+\]</span> 故源以频率 <span class="math inline">\(2k\)</span> 随时间振荡。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(\partial_x\phi=a\cos\theta\)</span>、<span class="math inline">\(\partial_z\phi=-a x k\sin\theta\)</span>、<span class="math inline">\(\partial_t\phi=a x k\sin\theta\)</span>（<span class="math inline">\(\theta=kz-kt\)</span>），于是 <span class="math inline">\(\partial_t^2\phi=-k^2\phi\)</span>、<span class="math inline">\(\partial_z^2\phi=-k^2\phi\)</span>、<span class="math inline">\(\partial_x^2\phi=0\)</span>，故 <span class="math inline">\(-\partial_t^2\phi+\nabla^2\phi=0\)</span>。同时 <span class="math inline">\((\partial\phi)^2=-\phi_t^2+\phi_x^2+\phi_z^2=a^2\cos^2\theta\)</span>（动量项相消）。代入 (1.2) 与 (2.3) 的 TT 投影，沿 <span class="math inline">\(z\)</span> 的 <span class="math inline">\(P=\operatorname{diag}(1,1,0)\)</span> 消去 <span class="math inline">\(xz,yz,zz\)</span> 分量，且 <span class="math inline">\(T_{xx}+T_{yy}=0\)</span>，故 <span class="math inline">\(\mathcal P_{\rm TT}T=\operatorname{diag}(T_{xx},T_{yy},0)\)</span>，得上述结果。脚本判据 S4 核验 <span class="math inline">\(\Box\phi=0\)</span>、<span class="math inline">\(T^{\rm TT}\)</span> 的等式与时间导数的非零。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法（为什么这个例子重要）.</strong> 命题 1.3 是静态常梯度；命题 1.4 是满足标量场方程的振荡解，且它的 TT 应力以 <span class="math inline">\(2k\)</span> 振荡，故线性化方程 (2.3) 的右端是一个可随时间变化、可辐射的源。它不证明辐射功率的绝对值（那依赖 <span class="math inline">\(G\)</span> 与源的单极矩归一化），但把”标量应力有非零 TT 部分”从静态构造提升到动力学配置。</p>
+<p><strong>记账.</strong> Zb008 §12 边界列了三步：①源映射 <span class="math inline">\(\mathcal T:\mathcal X\to\operatorname{Sym}^2(T^*M)\)</span>；②两配置使 <span class="math inline">\(\mathcal T(x)\ne\mathcal T(x&#39;)\)</span>；③从位形到连续物质场的连续化映射。本篇在最小耦合标量扇区对①（定义 1.1 与定理 1.2）、②（命题 1.3）给出显式构造，③以低能 Bloch 连续化为一笔结构选择（I）。它没有把一般物质（非标量、多分量、自旋、规范）的 <span class="math inline">\(T_{ab}\)</span> 都构造出来。</p>
+<hr />
+<h2 id="tt-投影与线性化张量耦合">§2 TT 投影与线性化张量耦合</h2>
+<h3 id="tt-规范与线性化-einstein-张量">2.1 TT 规范与线性化 Einstein 张量</h3>
+<p>在背景 <span class="math inline">\(\eta_{\mu\nu}=\operatorname{diag}(-1,1,1,1)\)</span> 上取 <span class="math inline">\(g_{\mu\nu}=\eta_{\mu\nu}+h_{\mu\nu}\)</span>，<span class="math inline">\(|h|\ll1\)</span>。取横-无迹规范 <span class="math display">\[
+\partial^\mu h_{\mu\nu}=0,\qquad h^\mu{}_\mu=0,\qquad h_{0\mu}=0 .
+\tag{2.1}
+\]</span> 对空间对称无迹张量 <span class="math inline">\(h_{ij}(t,\mathbf x)\)</span>，线性化 Einstein 张量的空间分量为 <span class="math display">\[
+G^{(1)}_{ij}=\frac12\bigl(\partial_t^2-\nabla^2\bigr)h_{ij}.
+\tag{2.2}
+\]</span></p>
+<p><em>证明.</em> 线性化 Christoffel 与 Ricci： <span class="math display">\[
+\Gamma^{(1)}{}^\rho{}_{\mu\nu}=\frac12\eta^{\rho\sigma}
+(\partial_\mu h_{\nu\sigma}+\partial_\nu h_{\mu\sigma}-\partial_\sigma h_{\mu\nu}),
+\]</span> <span class="math display">\[
+R^{(1)}_{\mu\nu}=\frac12\bigl(\partial_\rho\partial_\mu h^\rho{}_\nu
++\partial_\rho\partial_\nu h^\rho{}_\mu
+-\partial_\rho\partial^\rho h_{\mu\nu}
+-\partial_\mu\partial_\nu h\bigr).
+\]</span> 在规范 (2.1) 下，前两项为零、<span class="math inline">\(h=0\)</span>，故 <span class="math inline">\(R^{(1)}_{ij}=-\tfrac12\Box h_{ij}\)</span>，其中 <span class="math inline">\(\Box=\eta^{\rho\sigma}\partial_\rho\partial_\sigma=-\partial_t^2+\nabla^2\)</span>；标量曲率 <span class="math inline">\(R^{(1)}=\partial_\mu\partial_\nu h^{\mu\nu}-\Box h=0\)</span>。因此 <span class="math inline">\(G^{(1)}_{ij}=R^{(1)}_{ij}-\tfrac12\eta_{ij}R^{(1)}=\tfrac12(\partial_t^2-\nabla^2)h_{ij}\)</span>。脚本用完整的 Christoffel–Ricci 展开对 <span class="math inline">\(h=\operatorname{diag}(0,A(t,z),-A(t,z),0)\)</span> 逐项复核了 <span class="math inline">\(G^{(1)}_{xx}=\tfrac12(\partial_t^2-\partial_z^2)A\)</span>，其余分量为零。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="带源方程">2.2 带源方程</h3>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（TT 带源方程）.</strong> 设 Zb008 推论 12.1 的场方程形式成立（<span class="math inline">\(\Lambda=0\)</span>；<span class="math inline">\(\Lambda g_{\mu\nu}\)</span> 是纯迹项，TT 投影下消失），则线性阶 TT 扰动满足 <span class="math display">\[
+\bigl(\partial_t^2-\nabla^2\bigr)h^{\rm TT}_{ij}
+=16\pi G\,T^{\rm TT}_{ij},\qquad
+T^{\rm TT}_{ij}=\mathcal P_{\rm TT}\,T_{ij}.
+\tag{2.3}
+\]</span></p>
+</blockquote>
+<p><em>证明.</em> 线性化场方程 <span class="math inline">\(G^{(1)}_{ij}=8\pi G\,T^{(1)}_{ij}\)</span> 的 TT 部分为 <span class="math inline">\(\tfrac12(\partial_t^2-\nabla^2)h^{\rm TT}_{ij}=8\pi G\,T^{\rm TT}_{ij}\)</span>，两边乘 2 即得 (2.3)。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>非平凡性.</strong> 由命题 1.3，取 <span class="math inline">\(\phi=ax\)</span>、波矢 <span class="math inline">\(e_z\)</span>，<span class="math inline">\(T^{\rm TT}_{xx}=-T^{\rm TT}_{yy}=a^2/2\)</span>，故 (2.3) 的右端不为零；源会激发 <span class="math inline">\(h^{\rm TT}_{xx}=-h^{\rm TT}_{yy}\)</span> 的 <span class="math inline">\(+\)</span> 偏振（Zb013 定义 3.1 的 <span class="math inline">\(e_+\)</span>）。取沿 <span class="math inline">\(y\)</span> 传播的波矢，同一 <span class="math inline">\(T\)</span> 的 <span class="math inline">\((x,z)\)</span> 投影为 <span class="math inline">\(\operatorname{diag}(\tfrac12,0,-\tfrac12)a^2\)</span>（与沿 <span class="math inline">\(z\)</span> 的 <span class="math inline">\(e_+\)</span> 正交的线偏振），故两个偏振方向都可被标量应力激发；沿梯度轴 <span class="math inline">\(x\)</span> 传播时 <span class="math inline">\(T_{yy}=T_{zz}\)</span>，TT 投影为零。</p>
+<p><strong>与 Zb017 载体的对应.</strong> Zb017 命题 6.4 给出 <span class="math inline">\(Q=\operatorname{diag}(1,1+\epsilon\cos kx,1-\epsilon\cos kx)\)</span> 对应 <span class="math inline">\(\delta h=\epsilon\cos kx\,\operatorname{diag}(0,-1,+1)\)</span>，即沿 <span class="math inline">\(x\)</span> 调制的 <span class="math inline">\(e_+\)</span> 偏振。源 (2.3) 的右端正是 <span class="math inline">\(T^{\rm TT}\)</span>；两者的线性关系是 <span class="math inline">\(h^{\rm TT}=(\mathcal P_{\rm TT}T)\)</span> 的响应，演化由 (2.3) 给出。Zb015 命题 3.6 所说的”源的一个分量驱动 <span class="math inline">\(K^{\rm TT}\)</span>“在这里具体化为：<strong>源的横-无迹空间应力分量</strong>驱动自由数据 <span class="math inline">\(h^{\rm TT}\)</span>。</p>
+<h3 id="线性响应与守恒检查">2.3 线性响应与守恒检查</h3>
+<p>对无界平坦背景，(2.3) 的推迟解为 <span class="math display">\[
+h^{\rm TT}_{ij}(t,\mathbf x)
+=16\pi G\int\frac{T^{\rm TT}_{ij}(t-|\mathbf x-\mathbf y|,\mathbf y)}{4\pi|\mathbf x-\mathbf y|}\,d^3y
++\text{齐次波解},
+\tag{2.4}
+\]</span> 其中齐次部分由初值给定。源的总能量守恒由定理 1.2 保证；时间平均能流正比于 <span class="math inline">\(\langle(\partial_t h^{\rm TT})^2\rangle\propto G^2\langle(\partial_t T^{\rm TT})^2\rangle\)</span>，故源必须随时间变化才有净辐射。命题 1.4 的 <span class="math inline">\(\cos^2(kz-kt)\)</span> 给出 <span class="math inline">\(\partial_t T^{\rm TT}\sim k a^2\sin(2kz-2kt)\)</span>，非零；这与 Zb013 §5 的”时变四极矩才辐射”方向一致，但本篇不重算 Zb013 的功率幂次与系数。</p>
+<p><strong>规范与守恒的核对.</strong> 线性化 Bianchi 恒等式保证 <span class="math inline">\(\partial^\mu G^{(1)}_{\mu\nu}=0\)</span> 恒成立，故 (2.3) 可解要求 <span class="math inline">\(\partial^\mu T^{\rm TT}_{\mu\nu}=0\)</span> 在横向无迹扇区成立；源的在壳守恒（定理 1.2）在 TT 投影后给 <span class="math inline">\(\partial^\mu T^{\rm TT}_{\mu\nu}=0\)</span>。反向检验：对命题 1.4 的 <span class="math inline">\(T^{\rm TT}_{xx}=a^2\cos^2(kz-kt)/2\)</span>，<span class="math inline">\(\partial_x T^{\rm TT}_{xx}=0\)</span>、<span class="math inline">\(\partial_y T^{\rm TT}_{yy}=0\)</span>，时间分量 <span class="math inline">\(T^{\rm TT}_{0\mu}=0\)</span>（因为 <span class="math inline">\(h_{0\mu}=0\)</span>、TT 投影只作用在空间部分），故该源满足 TT 扇区的守恒方程。脚本判据 S1 检查一般 <span class="math inline">\(\phi(t,x,y,z)\)</span> 的散度恒等式，E1/E2 检查方程与系数。</p>
+<p><strong>记账.</strong> 定理 2.2 的输入是：Zb008 推论 12.1 的场方程形式（仍以 Lovelock 四条前提为条件）；<span class="math inline">\(G\)</span> 是单位／选择（Zb017 §1、Zb007 §4）；物质作用量 (1.1) 是最小耦合标量（C）；线性化与 TT 规范（I）。它不给出 <span class="math inline">\(G\)</span> 的数值来源，也不从 Zb001 直接推出爱因斯坦张量的二阶/线性形式；那部分仍按 Zb008 §11–§12 的记账。</p>
+<hr />
+<h2 id="与-zb008zb013zb015zb017zb292-的关系">§3 与 Zb008、Zb013、Zb015、Zb017、Zb292 的关系</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">条目</th>
+<th style="text-align: left;">本篇给出的内容</th>
+<th style="text-align: left;">仍限定的条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Zb008 §12 边界</td>
+<td style="text-align: left;">标量扇区的 <span class="math inline">\(\mathcal T\)</span>、两配置不同、连续化映射（I）；<span class="math inline">\(T_{\mu\nu}\)</span> 在壳守恒</td>
+<td style="text-align: left;">一般物质、多分量/自旋场、非线性 <span class="math inline">\(T\)</span> 未构造</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb013 张量扇区</td>
+<td style="text-align: left;">与两个偏振一致的 TT 源 <span class="math inline">\(T^{\rm TT}_{ij}\)</span></td>
+<td style="text-align: left;">未导出 <span class="math inline">\(T\)</span> 的微观材料组成</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb015 命题 3.6</td>
+<td style="text-align: left;">显式耦合形式 <span class="math inline">\(16\pi G\,T^{\rm TT}_{ij}\)</span>（线性阶）</td>
+<td style="text-align: left;"><span class="math inline">\(K^{\rm TT}\)</span> 的初值、非线性演化与自持反馈未给</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb017 §6</td>
+<td style="text-align: left;">源如何驱动 <span class="math inline">\(K^{\rm TT}\)</span> 的线性形式；<span class="math inline">\(\phi=ax\)</span> 给非零源</td>
+<td style="text-align: left;">自持激发、量子/采集效应与完整引力动力学仍是开放项</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zb292 §2/§4</td>
+<td style="text-align: left;">标量场即低能标量支，应力源可用同一场定义；质量源 <span class="math inline">\(m=S/(2\pi\sigma_c)\)</span> 与 <span class="math inline">\(T_{00}\)</span> 的关系仍是耦合输入</td>
+<td style="text-align: left;">强场/非线性、全物质共同时钟未覆盖</td>
+</tr>
+</tbody>
+</table>
+<p><strong>自检</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">脚本</td>
+<td style="text-align: left;"><code>ZeroGPU/src/zb293_source_tt.py</code>，判据 S1/S2/S3/E1/E2 全 PASS</td>
+<td style="text-align: left;">数据 <code>ZeroGPU/results/zb293_source_tt.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">应力守恒</td>
+<td style="text-align: left;"><span class="math inline">\(\partial^\mu T_{\mu\nu}=(\Box\phi)\partial_\nu\phi\)</span>，在壳为零</td>
+<td style="text-align: left;">定理 1.2；S1</td>
+</tr>
+<tr>
+<td style="text-align: left;">振荡波源</td>
+<td style="text-align: left;"><span class="math inline">\(\phi=ax\cos(kz-kt)\)</span> 满足 <span class="math inline">\(\Box\phi=0\)</span>；<span class="math inline">\(T^{\rm TT}_{xx}=-T^{\rm TT}_{yy}=\frac{a^2}{2}\cos^2(kz-kt)\)</span></td>
+<td style="text-align: left;">命题 1.4；S4</td>
+</tr>
+<tr>
+<td style="text-align: left;">非平凡源</td>
+<td style="text-align: left;"><span class="math inline">\(\phi=ax\)</span> 给空间 <span class="math inline">\(T_{ij}=\operatorname{diag}(1/2,-1/2,-1/2)a^2\)</span>，<span class="math inline">\(e_z\)</span> 波矢的 TT 投影为 <span class="math inline">\(\operatorname{diag}(1/2,-1/2,0)a^2\)</span></td>
+<td style="text-align: left;">命题 1.3；S2</td>
+</tr>
+<tr>
+<td style="text-align: left;">TT 投影</td>
+<td style="text-align: left;">幂等、无迹、横向</td>
+<td style="text-align: left;">S3</td>
+</tr>
+<tr>
+<td style="text-align: left;">线性化方程</td>
+<td style="text-align: left;"><span class="math inline">\(G^{(1)}_{xx}=\tfrac12(\partial_t^2-\partial_z^2)A\)</span></td>
+<td style="text-align: left;">定理 2.2 证明；E1</td>
+</tr>
+<tr>
+<td style="text-align: left;">源系数</td>
+<td style="text-align: left;"><span class="math inline">\((\partial_t^2-\nabla^2)h^{\rm TT}_{ij}=16\pi G\,T^{\rm TT}_{ij}\)</span></td>
+<td style="text-align: left;">定理 2.2；E2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>边界.</strong> 本篇的结论为条件定理：<span class="math inline">\(G\)</span> 的数值与 Lovelock 前提未导出；物质只取最小耦合标量；方程为线性化且不含自持反馈；连续化映射在长波展开下成立。Zb017 §6 关于 <span class="math inline">\(K^{\rm TT}\)</span> 演化与自持激发的开放项仍留在该篇；Zb015 命题 3.6 的耦合形式在本篇得到标量—线性阶的显式化，完整的非线性、多物质与量子效应不在本篇结论内。</p>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zb293,
+  title  = {标量扇区的源映射与张量耦合：最小应力的 TT 投影},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zb293},
+  url    = {https://sdoygb.github.io/Zero/Zb293/}
+}</pre></div><div class="nav"><a href="../Zb292/">← Zb292</a><a href="../Zc001/">Zc001 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

@@ -1,6 +1,6 @@
 # Zero · 合并库（Zb／Zc／Zd／Zs）
 
-> 从基础关系结构与两条约束出发的离散推导库。当前 **375 篇**正式稿：`Zb001`–`Zb291`（理论主库，缺 `Zb184`、`Zb186`–`Zb199`、`Zb201`–`Zb210`、`Zb244`–`Zb246`、`Zb252`–`Zb277`［激光链已并成 `Zb200`–`Zb204`，旧篇在 `_staging/归档_激光链_15篇_20261210/`；原三条公理篇已归档到 `_staging/归档_Zb001_20261213/`；Zb238–Zb242 为五篇汇编，原 42 篇在 `_staging/归档_合并_Zb238-Zb279_20261214/`；Zb247–Zb251 为五篇汇编；Zb243 为四篇汇编］；下一篇 `Zb292`）、`Zc001`–`Zc078`（75 篇，缺 `Zc068`／`Zc070`／`Zc071`）、`Zd001`–`Zd052`（52 篇）、`Zs001`–`Zs012`（11 篇，缺 `Zs007`）。
+> 从基础关系结构与两条约束出发的离散推导库。当前 **378 篇**正式稿：`Zb000`–`Zb293`（理论主库，缺 `Zb184`、`Zb186`–`Zb199`、`Zb201`–`Zb210`、`Zb244`–`Zb246`、`Zb252`–`Zb277`［激光链已并成 `Zb200`–`Zb204`，旧篇在 `_staging/归档_激光链_15篇_20261210/`；原三条公理篇已归档到 `_staging/归档_Zb001_20261213/`；Zb238–Zb242 为五篇汇编，原 42 篇在 `_staging/归档_合并_Zb238-Zb279_20261214/`；Zb247–Zb251 为五篇汇编；Zb243 为四篇汇编］；下一篇 `Zb294`）、`Zc001`–`Zc078`（75 篇，缺 `Zc068`／`Zc070`／`Zc071`）、`Zd001`–`Zd052`（52 篇）、`Zs001`–`Zs012`（11 篇，缺 `Zs007`）。
 > `ZeroLean` 机器检查（`zero_lean`）：**635 条定理，守则全过**（无 `sorryAx`；公理仅 `propext`／`Classical.choice`／`Quot.sound`）。
 > 在线站点：**<https://sdoygb.github.io/Zero/>**——每篇一个 URL，命题/定理可直接锚点引用（如 `/Zb072/#prop-11-5`）。
 > 另外：**方法**（<https://sdoygb.github.io/Zero/method/>）；**检索 Space**（<https://huggingface.co/spaces/sdoygb/zero-vault>）；**Tc 评分 Space**（<https://huggingface.co/spaces/sdoygb/zero-tc-bench>）。
@@ -34,12 +34,12 @@ $$
 
 | 前缀 | 篇数 | 范围 | 缺号 | 主题 |
 |:--|--:|:--|:--|:--|
-| `Zb` | 237 | `Zb001`–`Zb291` | `Zb184`、`Zb186`–`Zb199`、`Zb201`–`Zb210`、`Zb244`–`Zb246`、`Zb252`–`Zb277` | 理论主库 |
+| `Zb` | 240 | `Zb000`–`Zb293` | `Zb184`、`Zb186`–`Zb199`、`Zb201`–`Zb210`、`Zb244`–`Zb246`、`Zb252`–`Zb277` | 理论主库 |
 | `Zc` | 75 | `Zc001`–`Zc078` | `Zc068`、`Zc070`、`Zc071` | 分子·生物·经络 |
 | `Zd` | 52 | `Zd001`–`Zd052` | 无 | 超导 |
 | `Zs` | 11 | `Zs001`–`Zs012` | `Zs007` | 社会·政治场 |
 
-合计 **375 篇**。每篇前言含：篇号、状态、篇性、前置、关联脚本、数据、登记日期。
+合计 **378 篇**。每篇前言含：篇号、状态、篇性、前置、关联脚本、数据、登记日期。
 
 ---
 
@@ -77,7 +77,7 @@ $$
 
 | 路径 | 内容 |
 |:--|:--|
-| `Zb*.md`／`Zc*.md`／`Zd*.md`／`Zs*.md`（根） | 正式稿 375 篇 |
+| `Zb*.md`／`Zc*.md`／`Zd*.md`／`Zs*.md`（根） | 正式稿 378 篇 |
 | `notes/` | 四类篇的推导笔记（`zb`／`zc`／`zd`／`zs`），进检索语料 |
 | `ZeroLean/` | Lean 形式化：**999 条定理**，`lake build` 通过；覆盖矩阵由 `ZeroLean/scripts/coverage_matrix.py` 重跑；见 `ZeroLean/README.md` |
 | `ZeroGPU/` | 各篇的关联脚本（`src/`）与结果数据（`results/`） |
@@ -124,7 +124,7 @@ bash verify/run_all.sh    # 末行 ALL PASS
 
 ## 给 AI 客户端
 
-`tools/zero_mcp.py` 是一个零依赖的 MCP server：挂到 Claude Desktop／Cursor 后，模型可以直接检索这 375 篇。
+`tools/zero_mcp.py` 是一个零依赖的 MCP server：挂到 Claude Desktop／Cursor 后，模型可以直接检索这 378 篇。
 配置与三个工具见 [MCP.md](MCP.md)。
 
 ## 体例
