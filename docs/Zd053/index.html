@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zd053 · 净记录看不见环流：超导电流扇区与零电阻的判读</title>
+<meta name="description" content="净记录看不见环流：超导电流扇区与零电阻的判读">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+</head>
+<body>
+<header class="site"><a href="../index.html">Zero</a>
+<nav><a href="../method/index.html">方法</a><a href="../index.html#Zb">Zb 理论</a><a href="../index.html#Zc">Zc 分子</a><a href="../index.html#Zd">Zd 超导</a><a href="../index.html#Zs">Zs 社会</a><a href="https://github.com/sdoygb/Zero">GitHub</a></nav></header>
+<main><h1>Zd053 · 净记录看不见环流：超导电流扇区与零电阻的判读</h1><div class="meta"><table><tr><th>状态</th><td>正式篇（判定篇）</td></tr><tr><th>前置</th><td>Zb000（§1.2 物理零的测量义）、Zb001（定义 5.3、定理 5.6″、三种记录）、Zb004（定理 6.1 边空间正交分解）、Zb026（定理 1.2 绕数、定理 2.2 通量量子化）、Zb037（配对荷 $2e$）、Zb071（命题 4.2 圆＝守恒流）、Zb072（定理 7.1、8.1、9.1，命题 9.2–9.6，推论 9.5，命题 9.8–9.9）、Zd001（对象表与门槛）、Zd050（电阻五步）</td></tr><tr><th>关联脚本</th><td><details><summary>1 项</summary><div>`ZeroGPU/src/zd053_cycle_record.py`</div></details></td></tr><tr><th>数据</th><td><details><summary>1 项</summary><div>`ZeroGPU/results/zd053_cycle_record.json`</div></details></td></tr><tr><th>登记日期</th><td>2026-12-24</td></tr></table></div><h2 id="摘要">摘要</h2>
+<p>本篇给出「净方向差记录」与「环流」的结构关系，并把它接到超导电流与零电阻的判读上。</p>
+<p><span class="math display">\[
+\boxed{\;\begin{aligned}
+&amp;\textbf{记录因子化}:\quad d_w=B N_w,\quad N_w=N_w^{\rm g}+N_w^{\rm c},\quad
+d_w=B N_w^{\rm g},\quad B N_w^{\rm c}=0;\\
+&amp;\textbf{闭合＝环流}:\quad w\ \text{闭合}\iff d_w=0\iff N_w\in\ker B;\\
+&amp;\textbf{电流扇区}:\quad \text{环上持续电流}\in\ker B,\quad d_w=0,\quad
+\dim\ker B=1;\\
+&amp;\textbf{零电阻三档}:\quad \text{精确零（模型）／指数小（有限温）／操作零（测量义）};\\
+&amp;\textbf{操作零上界}:\quad \Gamma\le C&#39;e^{-2\Delta/T}\ \Longrightarrow\
+T\le T_{\rm op}:=\frac{2\Delta}{\ln(C&#39;/\Gamma_{\rm meas})}.
+\end{aligned}\;}
+\tag{0.1}
+\]</span></p>
+<p><strong>判定</strong>：在 Zb001 的三种记录中，净方向差记录 <span class="math inline">\(d_w\)</span> 只承载「源」（梯度）部分；闭合历史的边计数是环流（<span class="math inline">\(\ker B\)</span>），超导环上的持续电流正是这个扇区的非零元，故 <span class="math inline">\(d_w\)</span> 不读电流。电阻（Zb072 的 <span class="math inline">\(-\langle D[J]\rangle/\langle J\rangle\)</span>）衰减的是电流本身，不是 <span class="math inline">\(d_w\)</span>。零电阻按 Zb000 §1.2 的测量义分三档，各有条件；操作零的温度上界由平均场门槛的上界给出，耦合与谱权仍是具名条件。</p>
+<p><strong>结果清单</strong>：</p>
+<ol type="1">
+<li><strong>记录因子化（定理 2.1）</strong>：<span class="math inline">\(d_w=B N_w\)</span>；与 Zb001 定理 5.6″ 的端点式一致。</li>
+<li><strong>梯度／环流分解（定理 2.2）</strong>：边空间 <span class="math inline">\(\mathbb R^E=\operatorname{im}B^{\mathsf T}\oplus\ker B\)</span>（Zb004 定理 6.1）；<span class="math inline">\(d_w\)</span> 只依赖 <span class="math inline">\(N_w^{\rm g}\)</span>，环流部分对 <span class="math inline">\(d_w\)</span> 不可见。</li>
+<li><strong>闭合判据（命题 2.3）</strong>：合法词闭合 <span class="math inline">\(\iff d_w=0\iff N_w\in\ker B\)</span>。</li>
+<li><strong>环上的绕数（推论 2.4）</strong>：<span class="math inline">\(C_N\)</span> 上绕环 <span class="math inline">\(m\)</span> 周的闭合历史 <span class="math inline">\(N_w=m\mathbf 1\)</span>、<span class="math inline">\(d_w=0\)</span>（任意 <span class="math inline">\(m\)</span>）；净记录种数 <span class="math inline">\(N(N-1)+1\)</span> 与绕数无关，区分绕数要靠 <span class="math inline">\(N_w\)</span> 或完整历史。</li>
+<li><strong>电流扇区（命题 3.1）</strong>：超导环的持续电流在 <span class="math inline">\(\ker B\)</span> 中，<span class="math inline">\(d_w\)</span> 对它透明；环 <span class="math inline">\(L=4\)</span>、<span class="math inline">\(\Phi=\pi/2\)</span> 的基态电流与 Zb072 命题 9.2 的 <span class="math inline">\(0.765367\)</span> 一致，位置浴 <span class="math inline">\(D[J]=-\gamma J\)</span>，动量浴 <span class="math inline">\([A_p,J]=0\)</span>。</li>
+<li><strong>零电阻三档（命题 4.1）与操作零上界（命题 4.2）</strong>：精确零是模型条件；有限温是指数小非零；操作零是测量义；给定 <span class="math inline">\(\Gamma\le C&#39;e^{-2\Delta/T}\)</span> 与分辨率 <span class="math inline">\(\Gamma_{\rm meas}&lt;C&#39;\)</span>，<span class="math inline">\(T\le T_{\rm op}\)</span> 时 <span class="math inline">\(\Gamma\le\Gamma_{\rm meas}\)</span>。</li>
+</ol>
+<hr />
+<h2 id="记号与对象">§1 记号与对象</h2>
+<p><strong>舞台图.</strong> 设 <span class="math inline">\(\Gamma=(V,E)\)</span> 连通，<span class="math inline">\(|V|=N\)</span>，每条边定向为 <span class="math inline">\(e:i\to j\)</span>。关联矩阵 <span class="math inline">\(B\in\mathbb R^{V\times E}\)</span> 的列 <span class="math display">\[B_e=\mathbf e_j-\mathbf e_i .\tag{1.1}\]</span></p>
+<p><strong>方向差.</strong> Zb001 定义 5.3 的方向差 <span class="math display">\[b_e=\mathbf e_{t(e)}-\mathbf e_{s(e)}=B_e,\tag{1.2}\]</span> 是节点关联空间里的代数向量，不是三维空间向量；它只用事件两端、反向与零和，不预设空间度量、时间或能量（Zb001 §5.1 读法）。</p>
+<p><strong>历史与三种记录.</strong> 合法词 <span class="math inline">\(w=(e_1,\dots,e_n)\)</span> 的事件计数与净方向差记录为 <span class="math display">\[N_w(e):=\#\{i:e_i=e\}\in\mathbb Z_{\ge0}^{E},\qquad
+d_w:=\sum_{i=1}^n b_{e_i}=\sum_{e\in E}N_w(e)B_e .\tag{1.3}\]</span> Zb001 §5.1 的三种记录分工如下（表 1）。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">记录</th>
+<th style="text-align: left;">对象</th>
+<th style="text-align: left;">保留的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">净方向差</td>
+<td style="text-align: left;"><span class="math inline">\(d_w\in\mathbb R^V\)</span></td>
+<td style="text-align: left;">净端点差；所有闭合词都给零（定理 5.6″）</td>
+</tr>
+<tr>
+<td style="text-align: left;">有向事件计数</td>
+<td style="text-align: left;"><span class="math inline">\(N_w\in\mathbb Z_{\ge0}^{E}\)</span></td>
+<td style="text-align: left;">各基事件出现次数，通常丢失次序</td>
+</tr>
+<tr>
+<td style="text-align: left;">完整历史</td>
+<td style="text-align: left;"><span class="math inline">\(w=(e_1,\dots,e_n)\)</span></td>
+<td style="text-align: left;">事件标识与发生次序</td>
+</tr>
+</tbody>
+</table>
+<p><strong>两类「电流」的分工.</strong> 本文把「净输运」与「环流」分开：净输运由端点差 <span class="math inline">\(d_w\)</span> 读；环流是 <span class="math inline">\(\ker B\)</span> 中的边流（<span class="math inline">\(\operatorname{div}f=0\)</span>；Zb004 定理 6.1、Zb071 命题 4.2）。超导的持续电流属后者（Zb072 §6、命题 9.2）；两者不是同一个对象。</p>
+<hr />
+<h2 id="记录因子化与环流不可见">§2 记录因子化与环流不可见</h2>
+<blockquote>
+<p id="thm-2-1"><strong>定理 2.1（记录因子化）.</strong> 对任意合法历史 <span class="math inline">\(w\)</span>， <span class="math display">\[d_w=B N_w .\tag{2.1}\]</span> 等价地，<span class="math inline">\(d_w=\mathbf e_{v_n}-\mathbf e_{v_0}\)</span>（Zb001 定理 5.6″）。</p>
+</blockquote>
+<p><em>证明.</em> 由 (1.3)，<span class="math inline">\(d_w=\sum_e N_w(e)B_e=B N_w\)</span>。对一条合法词，相邻端点差求和望远镜消去中间项，得 <span class="math inline">\(d_w=\mathbf e_{v_n}-\mathbf e_{v_0}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="thm-2-2"><strong>定理 2.2（梯度／环流分解）.</strong> 设 <span class="math inline">\(\Gamma\)</span> 连通。边空间有正交分解 <span class="math display">\[\mathbb R^E=\operatorname{im}B^{\mathsf T}\oplus\ker B .\tag{2.2}\]</span> 对每个 <span class="math inline">\(N_w\)</span> 存在唯一分解 <span class="math inline">\(N_w=N_w^{\rm g}+N_w^{\rm c}\)</span>，其中 <span class="math inline">\(N_w^{\rm g}\in\operatorname{im}B^{\mathsf T}\)</span>、<span class="math inline">\(N_w^{\rm c}\in\ker B\)</span>，且 <span class="math display">\[d_w=B N_w=B N_w^{\rm g},\qquad B N_w^{\rm c}=0 .\tag{2.3}\]</span></p>
+</blockquote>
+<p><em>证明.</em> (2.2) 是 Zb004 定理 6.1（梯度型＝源，环流型＝守恒，正交且张满边空间）。因 <span class="math inline">\(\ker B^{\mathsf T}=\operatorname{im}B\)</span> 的维数为 <span class="math inline">\(N-1\)</span>（连通），<span class="math inline">\(\operatorname{im}B^{\mathsf T}\)</span> 与 <span class="math inline">\(\ker B\)</span> 互为正交补，分解唯一。<span class="math inline">\(B\)</span> 在 <span class="math inline">\(\ker B\)</span> 上为零，故 <span class="math inline">\(B N_w=B N_w^{\rm g}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>读法.</strong> 定理 2.2 说：<strong>净记录 <span class="math inline">\(d_w\)</span> 是「源」的记录。</strong> 把 <span class="math inline">\(N_w\)</span> 的环流分量换成任意别的环流，<span class="math inline">\(d_w\)</span> 不变；改 <span class="math inline">\(N_w^{\rm g}\)</span> 才会改 <span class="math inline">\(d_w\)</span>。</p>
+<blockquote>
+<p id="prop-2-3"><strong>命题 2.3（闭合＝环流）.</strong> 对合法词 <span class="math inline">\(w\)</span>（起于 <span class="math inline">\(v_0\)</span>、终于 <span class="math inline">\(v_n\)</span>）， <span class="math display">\[w\ \text{闭合}\iff d_w=0\iff N_w\in\ker B .\tag{2.4}\]</span></p>
+</blockquote>
+<p><em>证明.</em> 由定理 2.1 与定理 5.6″，<span class="math inline">\(d_w=\mathbf e_{v_n}-\mathbf e_{v_0}\)</span>；标准基线性无关，故 <span class="math inline">\(d_w=0\iff v_n=v_0\)</span>。又 <span class="math inline">\(d_w=B N_w\)</span>，故 <span class="math inline">\(d_w=0\iff N_w\in\ker B\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p id="cor-2-4"><strong>推论 2.4（环上的绕数）.</strong> 设 <span class="math inline">\(\Gamma=C_N\)</span> 是 <span class="math inline">\(N\)</span> 点环。<span class="math inline">\(\ker B\)</span> 是一维的，由 <span class="math inline">\(\mathbf 1_E\)</span> 张成。绕环 <span class="math inline">\(m\)</span> 周的闭合历史满足 <span class="math display">\[N_w=m\mathbf 1_E,\qquad d_w=0\qquad(m\ge1).\tag{2.5}\]</span> 因此 <span class="math inline">\(d_w\)</span> 对不同的 <span class="math inline">\(m\)</span> 取同一个值 <span class="math inline">\(0\)</span>；区分 <span class="math inline">\(m\)</span> 要靠 <span class="math inline">\(N_w\)</span> 或完整历史。Zb001 定理 5.6″ 的净记录种数 <span class="math inline">\(N(N-1)+1\)</span> 与 <span class="math inline">\(m\)</span> 无关。</p>
+</blockquote>
+<p><em>证明.</em> <span class="math inline">\(C_N\)</span> 的每条边进入与离开各一次，故 <span class="math inline">\(\mathbf 1_E\in\ker B\)</span>；秩 <span class="math inline">\(\operatorname{rank}B=N-1\)</span> 给 <span class="math inline">\(\dim\ker B=1\)</span>。绕环 <span class="math inline">\(m\)</span> 周即每条边正向通过 <span class="math inline">\(m\)</span> 次，<span class="math inline">\(N_w=m\mathbf 1_E\)</span>，<span class="math inline">\(d_w=B N_w=0\)</span>。净记录由有序端点对 <span class="math inline">\((v_0,v_n)\)</span> 决定，共 <span class="math inline">\(N(N-1)+1\)</span> 个（连通图达到上界，Zb001 定理 5.6″），与 <span class="math inline">\(m\)</span> 无关。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值核验（判据 G1–G3）.</strong> 对 <span class="math inline">\(C_3,C_4,C_5,C_6\)</span> 计算（<code>ZeroGPU/src/zd053_cycle_record.py</code>；数据 <code>ZeroGPU/results/zd053_cycle_record.json</code>）：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\operatorname{rank}B\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\dim\ker B\)</span></th>
+<th style="text-align: right;">环流残量</th>
+<th style="text-align: right;">绕数 <span class="math inline">\(m=1,2,3\)</span> 的 <span class="math inline">\(d_w\)</span></th>
+<th style="text-align: right;">净记录种数（理论）</th>
+<th style="text-align: right;">分解残量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0,0,0</td>
+<td style="text-align: right;">7（7）</td>
+<td style="text-align: right;"><span class="math inline">\(\le2.3\times10^{-16}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0,0,0</td>
+<td style="text-align: right;">13（13）</td>
+<td style="text-align: right;"><span class="math inline">\(\le1.1\times10^{-16}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0,0,0</td>
+<td style="text-align: right;">21（21）</td>
+<td style="text-align: right;"><span class="math inline">\(\le3.0\times10^{-16}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0,0,0</td>
+<td style="text-align: right;">31（31）</td>
+<td style="text-align: right;"><span class="math inline">\(\le4.6\times10^{-16}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>绕环 <span class="math inline">\(m\)</span> 周的事件计数分别为 <span class="math inline">\(m\mathbf 1\)</span>，与 (2.5) 一致。</p>
+<hr />
+<h2 id="超导电流住在环流扇区">§3 超导电流住在环流扇区</h2>
+<blockquote>
+<p id="prop-3-1"><strong>命题 3.1（电流扇区）.</strong> 设 <span class="math inline">\(\Gamma\)</span> 连通。闭合历史 <span class="math inline">\(w\)</span> 的事件计数 <span class="math inline">\(N_w\)</span> 落在 <span class="math inline">\(\ker B\)</span> 中；其净记录 <span class="math inline">\(d_w=0\)</span>。环上的非零环流 <span class="math inline">\(f\in\ker B\)</span> 给出 <span class="math inline">\(B f=0\)</span>、<span class="math inline">\(d_w=0\)</span>，其非零性由 <span class="math inline">\(N_w\)</span> 或完整历史读出。超导环上的持续电流是 <span class="math inline">\(\ker B\)</span> 中的非零元（Zb072 §6 的 <span class="math inline">\(J\)</span> 满足 <span class="math inline">\(\operatorname{div}J=0\)</span>；命题 9.2）。</p>
+</blockquote>
+<p><em>证明.</em> 闭合历史的事件计数由每条边通过次数给出；Zb071 命题 4.2 给出闭合走道的边多重集落在 <span class="math inline">\(\ker B\)</span>（<span class="math inline">\(\ker B\)</span> 正是环流型，Zb004 定理 6.1）。净记录由命题 2.3 为零。Zb072 §6 的源落在环流块（<span class="math inline">\(\operatorname{div}J=0\)</span>），环上的持续电流由命题 9.2 给；<span class="math inline">\(L=4\)</span>、<span class="math inline">\(\Phi=\pi/2\)</span> 的基态电流非零（下表）。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值核验（判据 Q1–Q2）.</strong> <span class="math inline">\(L=4\)</span> 环、跳跃 <span class="math inline">\(-t\)</span>、磁通 <span class="math inline">\(\Phi=\pi/2\)</span>、<span class="math inline">\(t=1\)</span>，取 Zb072 §9.2 的总电流算符（不除 <span class="math inline">\(N\)</span>）：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">数值</th>
+<th style="text-align: left;">对照</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">能级</td>
+<td style="text-align: left;"><span class="math inline">\((-1.847759,-0.765367,0.765367,1.847759)\)</span></td>
+<td style="text-align: left;">Zb072 命题 9.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">各本征态电流</td>
+<td style="text-align: left;"><span class="math inline">\((0.765367,-1.847759,1.847759,-0.765367)\)</span></td>
+<td style="text-align: left;">Zb072 命题 9.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">基态电流 <span class="math inline">\(\langle J\rangle\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.7653668647\)</span></td>
+<td style="text-align: left;">命题 9.2 的基态携流</td>
+</tr>
+<tr>
+<td style="text-align: left;">同一闭历史 <span class="math inline">\(d_w\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;">命题 2.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">位置浴 <span class="math inline">\(D[J]+\gamma J\)</span> 的最大元</td>
+<td style="text-align: left;"><span class="math inline">\(0.0\)</span></td>
+<td style="text-align: left;">Zb072 命题 8.3（<span class="math inline">\(D[J]=-\gamma J\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">动量浴 <span class="math inline">\(\max|[A_p,J]|\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(8.9\times10^{-16}\)</span></td>
+<td style="text-align: left;">Zb072 命题 8.2（对易）</td>
+</tr>
+<tr>
+<td style="text-align: left;">动量浴 <span class="math inline">\(\max|D[J]|\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(5.0\times10^{-16}\)</span></td>
+<td style="text-align: left;">定理 8.1（不衰减）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法.</strong> 同一个态上同时成立：<span class="math inline">\(d_w=0\)</span> 与 <span class="math inline">\(\langle J\rangle=0.765367\ne0\)</span>。净记录读不到电流；位置浴把 <span class="math inline">\(J\)</span> 按 <span class="math inline">\(e^{-\gamma t}\)</span> 衰减（Zb072 命题 8.3），动量浴让它不衰减（命题 8.2），而 <span class="math inline">\(d_w\)</span> 在两种浴下都保持为零（它是结构记录，不含动力学）。因此：</p>
+<ul>
+<li><strong>「净记录为零」与「电流为零」是两件事</strong>；超导电流住在环流扇区，不在 <span class="math inline">\(d_w\)</span> 里。</li>
+<li>电阻按 Zb072 定理 7.1 与 Zd050 第三步是 <span class="math inline">\(-\langle D[J]\rangle/\langle J\rangle\)</span>：它衰减的是 <span class="math inline">\(J\)</span>（环流扇区），不是 <span class="math inline">\(d_w\)</span>。</li>
+<li>绕数的物理标签在相位层由 Zb026 定理 1.2 给；配对荷 <span class="math inline">\(2e\)</span> 把磁通量子给成 <span class="math inline">\(h/2e\)</span>（Zb037 定理 3.1、Zb026 定理 2.2）。本篇不把 <span class="math inline">\(d_w\)</span> 当作绕数或配对荷的读数。</li>
+</ul>
+<p><strong>边界.</strong> 命题 3.1 的「<span class="math inline">\(d_w\)</span> 不可见」是纯代数事实（定理 2.1、2.2）；「电流被浴衰减」需要 Zb072 的 GKSL 动力学与浴模型（I3、I_bath）。<span class="math inline">\(L=4\)</span> 的数值是模型内核对，不给材料参数。</p>
+<hr />
+<h2 id="零电阻的三档判据">§4 零电阻的三档判据</h2>
+<h3 id="三档">4.1 三档</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">档</th>
+<th style="text-align: left;">条件</th>
+<th style="text-align: left;">库内出处</th>
+<th style="text-align: left;">性质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">精确零（模型内）</td>
+<td style="text-align: left;">(a) <span class="math inline">\([A_k,J]=0\ \forall k\)</span>；(b) 初态是基态且 <span class="math inline">\(A_k|0\rangle=0\)</span>；(c) 浴在 <span class="math inline">\((0,2\Delta)\)</span> 上无谱权</td>
+<td style="text-align: left;">Zb072 定理 8.1、定理 9.1、推论 9.5(i)</td>
+<td style="text-align: left;">模型条件给出的 <span class="math inline">\(\Gamma=0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">指数小非零（有限温）</td>
+<td style="text-align: left;">热浴 <span class="math inline">\(n_{\rm bath}(\omega)\le C e^{-\omega/T}\)</span> 给 <span class="math inline">\(\Gamma\le C&#39;e^{-2\Delta/T}\)</span>；精确谱起点可低于 <span class="math inline">\(2\Delta\)</span></td>
+<td style="text-align: left;">Zb072 推论 9.5(ii)、命题 9.8–9.9</td>
+<td style="text-align: left;"><span class="math inline">\(T&gt;0\)</span> 时一般 <span class="math inline">\(\Gamma&gt;0\)</span>；零电阻是 <span class="math inline">\(T\to0\)</span> 极限（Zd001 §7、Zd050 §4）</td>
+</tr>
+<tr>
+<td style="text-align: left;">操作零（测量）</td>
+<td style="text-align: left;">在给定精度与能标下读数与零一致；精确零是理想极限</td>
+<td style="text-align: left;">Zb000 §1.2 物理零的测量义</td>
+<td style="text-align: left;">测量协议陈述；需报告分辨率</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法（三档各有条件）.</strong> 精确零是模型条件（浴对电流透明、暗态、或浴谱支持在门槛之上）；有限温的指数小是平均场门槛给出的上界；操作零是测量精度陈述。Zb000 §1.2 明确：实际实验只能在给定精度与能标下说「与零一致」，精确零是理想极限；「测不出来」不自动是零。</p>
+<blockquote>
+<p id="prop-4-1"><strong>命题 4.1（三档的条件）.</strong> 精确零、指数小非零、操作零是三个不同的陈述：精确零由定理 8.1／9.1／推论 9.5(i) 的条件给出；有限温由推论 9.5(ii) 的上界给出且不推出 <span class="math inline">\(\Gamma=0\)</span>；操作零由测量分辨率给出，与模型是否 <span class="math inline">\(\Gamma=0\)</span> 独立。把后两档写成「<span class="math inline">\(\Gamma=0\)</span>」需要补上对应条件（浴无低能谱权，或精度取理想极限）。</p>
+</blockquote>
+<p><em>证明.</em> 逐档读条件：定理 8.1 与 9.1 给 <span class="math inline">\(D[J]=0\)</span> 的算符条件；推论 9.5(i) 给浴谱支撑条件；推论 9.5(ii) 给 <span class="math inline">\(T&gt;0\)</span> 的上界 <span class="math inline">\(C&#39;e^{-2\Delta/T}&gt;0\)</span>；Zb000 §1.2 给测量义。<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="操作零的温度上界">4.2 操作零的温度上界</h3>
+<blockquote>
+<p id="prop-4-2"><strong>命题 4.2（操作零上界）.</strong> 设推论 9.5(ii) 的界 <span class="math inline">\(\Gamma\le C&#39;e^{-2\Delta/T}\)</span> 成立（<span class="math inline">\(C&#39;&gt;0\)</span>，<span class="math inline">\(\Delta&gt;0\)</span>），测量分辨率为 <span class="math inline">\(\Gamma_{\rm meas}\in(0,C&#39;)\)</span>。则 <span class="math display">\[T\le T_{\rm op}:=\frac{2\Delta}{\ln(C&#39;/\Gamma_{\rm meas})}\quad\Longrightarrow\quad
+\Gamma\le\Gamma_{\rm meas}.\tag{4.1}\]</span></p>
+</blockquote>
+<p><em>证明.</em> 由 <span class="math inline">\(T\le T_{\rm op}\)</span> 得 <span class="math inline">\(2\Delta/T\ge\ln(C&#39;/\Gamma_{\rm meas})\)</span>，故 <span class="math inline">\(e^{-2\Delta/T}\le\Gamma_{\rm meas}/C&#39;\)</span>，乘 <span class="math inline">\(C&#39;\)</span> 得 <span class="math inline">\(\Gamma\le\Gamma_{\rm meas}\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>数值核验（判据 Q3）.</strong> 取 <span class="math inline">\(\Delta=1\)</span>、<span class="math inline">\(C&#39;=1\)</span>、<span class="math inline">\(\Gamma_{\rm meas}=10^{-6}\)</span>：<span class="math inline">\(T_{\rm op}=2/\ln(10^{6})=0.1447648273\)</span>；在该点 <span class="math inline">\(C&#39;e^{-2\Delta/T_{\rm op}}=1.0000\times10^{-6}=\Gamma_{\rm meas}\)</span>。</p>
+<p><strong>边界.</strong> (4.1) 是上界的充分条件，不是精确等式；<span class="math inline">\(C&#39;\)</span> 含 <span class="math inline">\(g^2\)</span> 与 <span class="math inline">\(S_A\rho_\omega\)</span>（Zb072 推论 9.7；<span class="math inline">\(g\)</span> 是具名条件 C，谱形由 I_bath 给）；<span class="math inline">\(2\Delta\)</span> 是平均场标尺，精确谱的偶激发底线可低于 <span class="math inline">\(2\Delta\)</span>（Zb072 命题 9.8–9.9）；<span class="math inline">\(\Gamma_{\rm meas}\)</span> 是测量量，不是模型参数。给定 <span class="math inline">\(\Gamma\)</span>、<span class="math inline">\(n\)</span>、<span class="math inline">\(m_e\)</span> 后 <span class="math inline">\(\rho=m_e\Gamma/(ne^2)\)</span>（Zb072 §10、Zd050 第三步）把 (4.1) 接到电阻读数；<span class="math inline">\(n\)</span> 是材料量（C，Zb130 §四）。</p>
+<h3 id="与配对能隙的接口">4.3 与配对、能隙的接口</h3>
+<p>零电阻门槛 <span class="math inline">\(2\Delta\)</span>、配对荷 <span class="math inline">\(2e\)</span> 与通量量子 <span class="math inline">\(h/2e\)</span> 来自 Zb037 与 Zb026：配对荷 <span class="math inline">\(q=2e\)</span> 代入通量量子化得 <span class="math inline">\(\Phi_0=h/2e\)</span>（Zb037 定理 3.1、命题 3.2）；<span class="math inline">\(\Delta\)</span> 由能隙方程给出（Zb037 定理 2.2、Zb063 定理 2.2），其中吸引相互作用是<strong>具名条件（C）</strong>（Zb037 §5、§5.5）。本篇不导出 <span class="math inline">\(2e\)</span>、<span class="math inline">\(\Delta\)</span>、<span class="math inline">\(g\)</span> 或 <span class="math inline">\(T_c\)</span>；它只确定电流与净记录的所属扇区，以及零电阻三档的条件。</p>
+<hr />
+<h2 id="记账与边界">§5 记账与边界</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(b_e=B_e\)</span>、<span class="math inline">\(d_w\)</span> 与三种记录</td>
+<td style="text-align: left;">定义／Zb001</td>
+<td style="text-align: left;">Zb001 定义 5.3、§5.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 5.6″（端点式、<span class="math inline">\(N(N-1)+1\)</span>）</td>
+<td style="text-align: left;">Zb001 定理</td>
+<td style="text-align: left;">Zb001 §5.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(d_w=B N_w\)</span>（定理 2.1）</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2；代数</td>
+</tr>
+<tr>
+<td style="text-align: left;">边空间分解（定理 2.2）</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb004 定理 6.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">闭合 <span class="math inline">\(\iff d_w=0\iff N_w\in\ker B\)</span>（命题 2.3）</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">环上绕数 <span class="math inline">\(N_w=m\mathbf 1_E\)</span>、<span class="math inline">\(d_w=0\)</span>（推论 2.4）</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2；数值 G1–G3</td>
+</tr>
+<tr>
+<td style="text-align: left;">电流扇区（命题 3.1）</td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb071 命题 4.2、Zb072 §6、命题 9.2；数值 Q1–Q2</td>
+</tr>
+<tr>
+<td style="text-align: left;">位置浴 <span class="math inline">\(D[J]=-\gamma J\)</span>、动量浴 <span class="math inline">\([A_p,J]=0\)</span></td>
+<td style="text-align: left;">导出（给定 GKSL）</td>
+<td style="text-align: left;">Zb072 定理 8.1、命题 8.2–8.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">精确零／指数小／操作零三档（命题 4.1）</td>
+<td style="text-align: left;">定理＋测量义判定</td>
+<td style="text-align: left;">Zb072 定理 8.1、9.1、推论 9.5；Zb000 §1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">操作零上界（命题 4.2）</td>
+<td style="text-align: left;">导出（给定推论 9.5(ii)）</td>
+<td style="text-align: left;">§4.2；数值 Q3</td>
+</tr>
+<tr>
+<td style="text-align: left;">浴模型 I_bath、GKSL I3</td>
+<td style="text-align: left;">结构选择（I）</td>
+<td style="text-align: left;">Zb072 §7、§9</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(g\)</span>、<span class="math inline">\(\Gamma_{\rm meas}\)</span>、<span class="math inline">\(n\)</span></td>
+<td style="text-align: left;">具名条件（C）／测量量</td>
+<td style="text-align: left;">Zb072 §9、§10；Zd050 §4</td>
+</tr>
+<tr>
+<td style="text-align: left;">能隙 <span class="math inline">\(\Delta\)</span>、吸引、<span class="math inline">\(2e\)</span></td>
+<td style="text-align: left;">配对结论／具名条件（C）</td>
+<td style="text-align: left;">Zb037 定理 2.2、定理 3.1、§5.5；Zb063 定理 2.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">凝聚体作为关系组织模式</td>
+<td style="text-align: left;">定义层读法</td>
+<td style="text-align: left;">Zb000 定义 4.1、§4.2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>边界</strong>：</p>
+<ol type="1">
+<li><strong>结构事实不依赖度量</strong>：定理 2.1、2.2、命题 2.3 只用 <span class="math inline">\((E,\circ,\dagger)\)</span> 与图定向（Zb001、Zb004）；空间度量、维数、时间与能量仍在后续层。舞台的维数与材料选择是结构选择（I，Zb006 命题 4.0 的登记；见 Zd001 §6）。</li>
+<li><strong>连续极限与精确谱</strong>：<span class="math inline">\(2\Delta\)</span> 是平均场门槛（Zb072 命题 9.4、9.8–9.9）；精确偶激发可低于 <span class="math inline">\(2\Delta\)</span>，精确 <span class="math inline">\(S_A\)</span> 无闭式（Zb072 §9；Zb130 §三）。命题 4.2 只用推论 9.5(ii) 的上界，不作精确阈值陈述。</li>
+<li><strong>配对与 <span class="math inline">\(2e\)</span></strong>：<span class="math inline">\(2e\)</span> 是 Zb037 定理 3.1 的输入；Zb001 的反向配对 <span class="math inline">\(e\leftrightarrow e^\dagger\)</span> 是结构零和（Zb001 §0、§1.2），其与物理补偿的连接是开放（背靠 Zb001 §12 第 11 条）。<span class="math inline">\(d_w\)</span> 的容量定理不承担配对荷或通量量子的推导。</li>
+<li><strong>凝聚体语言</strong>：Zb000 定义 4.1 的原始物质模式与 §4.2 的成员更换给出「同类模式／模式接续／同一物体」的定义层语言；它与 <span class="math inline">\(\Delta\)</span>、<span class="math inline">\(T_c\)</span>、配对强度的定量联系是开放（背靠 Zb000 定义 4.1、Zb001 §12 第 15 条）。</li>
+<li><strong>数值范围</strong>：图检查 <span class="math inline">\(N=3\)</span>–<span class="math inline">\(6\)</span>；量子检查 <span class="math inline">\(L=4\)</span>、单粒子紧束缚、<span class="math inline">\(\Delta\)</span> 不在该模型中；它们核对的是结构等式与 Zb072 的浴判据，不是材料预言。</li>
+</ol>
+<hr />
+<h2 id="自检">自检</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">档位</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">定理 2.1</td>
+<td style="text-align: left;"><span class="math inline">\(d_w=B N_w\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">定理 2.2</td>
+<td style="text-align: left;">边空间分解与 <span class="math inline">\(d_w=B N_w^{\rm g}\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb004 定理 6.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 2.3</td>
+<td style="text-align: left;">闭合 <span class="math inline">\(\iff d_w=0\iff N_w\in\ker B\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2</td>
+</tr>
+<tr>
+<td style="text-align: left;">推论 2.4</td>
+<td style="text-align: left;">环上绕数 <span class="math inline">\(m\)</span> 与 <span class="math inline">\(d_w=0\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§2；数值 G1–G3</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 3.1</td>
+<td style="text-align: left;">电流扇区 <span class="math inline">\(\ker B\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">Zb071 命题 4.2；Zb072 §6、命题 9.2；Q1–Q2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.1</td>
+<td style="text-align: left;">零电阻三档各有条件</td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;">Zb072 8.1、9.1、推论 9.5；Zb000 §1.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">命题 4.2</td>
+<td style="text-align: left;"><span class="math inline">\(T_{\rm op}=2\Delta/\ln(C&#39;/\Gamma_{\rm meas})\)</span></td>
+<td style="text-align: left;">导出</td>
+<td style="text-align: left;">§4.2；Q3</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">记账与边界</td>
+<td style="text-align: left;">记账</td>
+<td style="text-align: left;">表内指针</td>
+</tr>
+</tbody>
+</table>
+<div class="cite"><strong>引用</strong>
+<pre>@misc{zero_Zd053,
+  title  = {净记录看不见环流：超导电流扇区与零电阻的判读},
+  author = {Ouyang, Guobin},
+  year   = {2026},
+  note   = {Zero 库，篇号 Zd053},
+  url    = {https://sdoygb.github.io/Zero/Zd053/}
+}</pre></div><div class="nav"><a href="../Zd052/">← Zd052</a><a href="../Zd054/">Zd054 →</a></div></main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+    {left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+    throwOnError:false});
+});
+</script>
+</body></html>

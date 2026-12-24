@@ -1,0 +1,160 @@
+\documentclass[aps,prl,twocolumn,superscriptaddress,nofootinbib]{revtex4-2}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\begin{document}
+\title{More Copies, Easier Gradients:\\Shot-Limited Gradient Estimation on Decomposable QAOA Instances}
+\author{Zero Project (draft)}
+\date{\today}
+
+\begin{abstract}
+A common intuition in variational quantum algorithms is that larger instances make gradients harder to estimate with finite measurement shots. We show the opposite direction for decomposable QAOA instances: for \(M\) independent identical components driven by the same angles, the gradient signal grows linearly in \(M\) while the single-shot cost variance also grows only linearly in \(M\). Hence the gradient signal-to-noise ratio squared at a fixed total shot budget \(S\) scales as \(\Theta(MS)\), and the shot threshold decays as \(1/M\). For the simplest instance---\(M\) disjoint edges---we give a self-contained exact analysis: the last-phase gradient variance is \(N^2/6+N^2/(12\cdot 4^{p-1})\ge N^2/6\) for every depth \(p\), and the exact binomial shot variance yields a degree-2 Fourier estimator with threshold \(S_{\rm thr}\simeq 30/M\) shots (a four-point symmetric estimator gives \(\simeq 21.75/M\)) on a positive-measure parameter set. We discuss the readout-noise threshold law, validate the scaling with exact shot simulations, and specify a two-qubit experiment. The advantage is strictly local to decomposable (here disconnected, trivial) instances and is not a general barren-plateau solution.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Barren plateaus (BPs) are usually discussed through the scaling of gradient variance with system size or circuit depth~\cite{ref-review}. For fixed-depth QAOA on structured graphs, however, the relation between parameter-space flatness, finite measurement shots, and practical trainability is subtle: a gradient can be exponentially small on average and still be resolved if its signal-to-noise ratio under a finite shot budget is not small. Recent works have studied finite-shot concentration~\cite{ref-2507}, shallow QAOA landscapes~\cite{ref-2608}, low-depth local minima~\cite{ref-2402}, dynamical Lie algebras~\cite{ref-dla}, classical symmetries~\cite{ref-2012}, and one-dimensional free-fermion solvability~\cite{ref-2206}. Here we isolate a simple positive statement that runs opposite to the usual ``larger is harder'' intuition.
+
+Consider a QAOA instance made of \(M\) independent identical components, all driven by the same \(2p\) angles. Because the components have disjoint supports, the cost is additive and the state factorizes. A single measurement of the total cost is a sum of \(M\) independent component outcomes, so its variance is \emph{linear} in \(M\), not quadratic. Meanwhile the gradient is also summed over components and grows linearly in \(M\). Consequently, at a fixed total shot budget \(S\), the squared signal-to-noise ratio of a gradient estimator grows linearly in \(M\). This is the main message: \emph{more copies can make a shot-limited gradient easier to estimate}. We develop the statement exactly for a matching graph, where all constants can be proved and a hardware-ready two-qubit test exists, and we state clearly its scope.
+
+\section{Decomposition law}
+
+Let \(H\) be a fixed \(N_H\)-qubit component with cost \(C_H\), mixer \(B_H\), and depth-\(p\) QAOA state \(|\psi_H(\theta)\rangle\), where \(\theta=(\beta_1,\dots,\beta_p,\gamma_1,\dots,\gamma_p)\). Let \(G=H^{\sqcup M}\) be the disjoint union of \(M\) copies with cost \(C=\sum_{j=1}^M C_{j}\) and mixer \(B=\sum_j B_j\). For every \(\theta\),
+\begin{equation}
+|\psi_G(\theta)\rangle=|\psi_H(\theta)\rangle^{\otimes M},\qquad
+C(\theta)=M C_H(\theta),
+\label{eq:factor}
+\end{equation}
+and therefore \(\partial_{\theta_k}C=M\,\partial_{\theta_k}C_H\).
+
+At a fixed angle \(\theta\), a computational-basis measurement gives \(C^{\rm shot}=\sum_{j=1}^M C_j^{\rm shot}\), where the \(C_j^{\rm shot}\) are independent with variance \(\sigma_H^2(\theta)\). Thus
+\begin{equation}
+\operatorname{Var}(C^{\rm shot})=M\,\sigma_H^2(\theta).
+\label{eq:varM}
+\end{equation}
+For an unbiased linear estimator of \(\partial_{\theta_k}C\) using total \(S\) shots, with grid constant \(c_{\rm est}\) (defined below), its variance is \(M\sigma_H^2 c_{\rm est}/S\), while its signal squared is \(M^2(\partial_{\theta_k}C_H)^2\). Hence
+\begin{equation}
+\mathrm{SNR}^2(M,S)=\frac{M\,S\,(\partial_{\theta_k}C_H)^2}{\sigma_H^2(\theta)\,c_{\rm est}}.
+\label{eq:snrM}
+\end{equation}
+At fixed \(S\), \(\mathrm{SNR}^2\) is linear in \(M\); the shot threshold for a target SNR scales as \(1/M\). Equations~\eqref{eq:factor}--\eqref{eq:snrM} hold for \emph{any} decomposable instance; the matching graph below makes every factor explicit.
+
+\section{Matching graph: exact all-depth analysis}
+
+Take \(H=K_2\): two qubits with \(C_H=Z_1Z_2\) and \(B_H=X_1+X_2\), starting from \(|++\rangle\). The state stays in the two-dimensional subspace
+\(\mathcal H_+=\mathrm{span}\{\Phi_+,\Psi_+\}\) with
+\(\Phi_+=(|00\rangle+|11\rangle)/\sqrt2\),
+\(\Psi_+=(|01\rangle+|10\rangle)/\sqrt2\).
+On this subspace \(C_H=Z\) and \(B_H=2X\), and \(|++\rangle=(\Phi_++\Psi_+)/\sqrt2\) is the \(+x\) eigenstate of the effective qubit. In the Bloch representation, a layer rotates the vector first about \(z\) by an angle uniform in \([0,2\pi)\) and then about \(x\) by an angle uniform in \([0,2\pi)\).
+
+Let \(n=(x,y,z)\) be the Bloch vector before the last phase, with \(\rho=|n\rangle\langle n|\). Averaging over the last phase \(\gamma\) and the last mixer \(\beta\) gives
+\begin{equation}
+\mathbb E_\beta\operatorname{Var}_\gamma[C_H|n]=\frac{x^2+y^2}{4}
+=\frac{1-\mathbb E z^2}{4}.
+\label{eq:last}
+\end{equation}
+For the recursion, let \(m_t=\mathbb E(1-z_t^2)\) after \(t\) layers; \(m_0=1\). Averaging one layer over its two angles gives
+\[
+\mathbb E z_{t+1}^2=\frac{\mathbb E(x_t^2+y_t^2)}{4}+\frac{\mathbb E z_t^2}{2}
+=\frac14+\frac{\mathbb E z_t^2}{4},
+\]
+so \(m_{t+1}=\tfrac12+\tfrac14 m_t\) and
+\(m_t=\tfrac23+\tfrac13 4^{-t}\). Using Eq.~\eqref{eq:last} with \(p-1\) layers,
+\begin{equation}
+\mathbb E\operatorname{Var}_{\gamma_p}[C_H]
+=\frac14 m_{p-1}
+=\frac16+\frac{1}{12\cdot4^{p-1}}.
+\label{eq:vphase}
+\end{equation}
+As a function of \(\gamma_p\), \(C_H\) has frequency \(2\): its expectation is a constant plus \(A\cos 2\gamma_p+B\sin 2\gamma_p\). Hence
+\(\operatorname{Var}_{\gamma_p}[\partial_{\gamma_p}C_H]
+=4\operatorname{Var}_{\gamma_p}[C_H]\).
+For \(M\) copies, \(C_{\rm tot}=M C_H\), so Eqs.~\eqref{eq:factor}--\eqref{eq:vphase} give the exact all-depth floor
+\begin{equation}
+\mathbb E\operatorname{Var}_{\gamma_p}[\partial_{\gamma_p}C_{\rm tot}]
+=\frac{N^2}{6}+\frac{N^2}{12\cdot4^{p-1}}\ge\frac{N^2}{6},
+\label{eq:floor}
+\end{equation}
+with \(N=2M\). This holds for every \(p\ge1\), with no sampling assumption.
+
+\section{Estimators, tight variance, and shot thresholds}
+
+For a fixed angle let \(c=\langle C_H\rangle\in[-1,1]\). A single-shot measurement of the total cost has variance \(M(1-c^2)\) by Eq.~\eqref{eq:varM}, and in fact it is distributed as \(2\,\mathrm{Binomial}(M,(1+c)/2)-M\). This binomial identity is the tight variance law: the variance is linear in \(M\), not \(M^2\).
+
+\paragraph*{Five-point DFT estimator.}
+Since \(C_H\) has degree \(2\) in \(\gamma_p\), the five-point DFT derivative estimator is exact. With total \(S\) shots equally split over the five grid points, its variance is
+\begin{equation}
+\operatorname{Var}(\hat\partial_{\gamma_p}C_{\rm tot})
+=\frac{M(1-c^2)\,S_2(2)}{S}
+=\frac{10M(1-c^2)}{S},
+\label{eq:dftvar}
+\end{equation}
+where \(S_2(2)=\sum_{r=-2}^2 r^2=10\). (For general degree \(d\), \(S_2(d)=d(d+1)(2d+1)/3\).)
+
+To obtain a positive-measure guarantee, note that \(X=(\partial_{\gamma_p}c)^2\) satisfies \(\mathbb E X=\operatorname{Var}_{\gamma_p}[\partial c]\ge4(\frac16+\frac1{12\cdot4^{p-1}})\ge2/3\), and pointwise \(X\le4\) because \(|c|\le1\) gives \(|\partial_{\gamma_p}c|\le2\). Paley--Zygmund yields
+\[
+\Pr(X\ge \tfrac12\mathbb E X)\ge\frac{\mathbb E X}{4\max X}\ge\frac1{24},
+\]
+and on this event \(X\ge1/3\). Thus, using Eq.~\eqref{eq:dftvar},
+\begin{equation}
+\mathrm{SNR}^2\ \ge\ \frac{M^2/3}{10M/S}
+=\frac{MS}{30},
+\qquad S_{\rm thr}=\frac{30}{M},
+\label{eq:dftthr}
+\end{equation}
+on a parameter set of measure at least \(1/24\). In particular \(S=30\) already gives \(\mathrm{SNR}^2\ge M\ge1\) for every \(M\); the threshold improves as \(1/M\).
+
+\paragraph*{Four-point symmetric estimator.}
+For degree \(2\), the two symmetric pairs \(\theta_0\pm\delta_1,\theta_0\pm\delta_2\) with weights \(w\) solving \(A^{\mathsf T}w=(1,2)^{\mathsf T}\), \(A_{ik}=2\sin(k\delta_i)\), give an exact derivative estimator with \(\sum_iw_i^2=0.9061279\ldots\) (verified to \(10^{-15}\)). With \(S\) shots equally split over the four points, its variance is \(8\|w\|^2M(1-c^2)/S\), giving
+\begin{equation}
+S_{\rm thr}=\frac{24\|w\|^2}{M}\simeq\frac{21.75}{M}.
+\label{eq:symthr}
+\end{equation}
+This is the smallest constant among the two estimators used here and gives an integer threshold of 22 for \(M=1\).
+
+\section{Noise law}
+
+For readout-only noise with per-qubit flip probability \(r\), the measured edge variable is multiplied by \(\epsilon_1\epsilon_2\), where \(\Pr(\epsilon_i=-1)=r\). Its mean is \((1-2r)^2c\) and its variance is \(1-(1-2r)^4c^2\). The deterministic signal scales by \((1-2r)^2\); since the shot variance remains bounded by \(M\), the DFT bound~\eqref{eq:dftthr} is replaced by
+\begin{equation}
+S_{\rm thr}(r)\ \simeq\ \frac{30}{M(1-2r)^4}.
+\label{eq:readout}
+\end{equation}
+For \(p=1\) with local depolarizing strength \(p_{\rm dep}\) after each two-qubit gate, the cost expectation additionally scales as \((1-p_{\rm dep})^2\); hence the threshold acquires a factor \((1-p_{\rm dep})^4(1-2r)^4\) at fixed \(M\). For \(p\ge2\), depolarizing noise can deform the landscape rather than merely rescale it; Eq.~\eqref{eq:readout} is exact only for readout, and the depolarizing extension should be calibrated per device.
+
+\section{Numerical validation and experimental protocol}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_shot_gain.pdf}
+\caption{(a) Mean empirical \(\mathrm{SNR}^2\) from exact binomial shot simulations of the matching graph at \(p=2\), \(S=30\), \(40\) random angle samples and \(400\) estimator repetitions per sample. The dashed line is the theoretical slope \(1\). (b) Shot thresholds \(30/M\) (DFT) and \(21.75/M\) (symmetric estimator).}
+\label{fig:scaling}
+\end{figure}
+
+Figure~\ref{fig:scaling}(a) shows exact shot simulations of the matching construction. For \(M=1,2,4,8,16,32,64\) the mean empirical \(\mathrm{SNR}^2\) grows from \(4.12\) to \(194.1\); a log--log fit gives slope \(0.93\) (theory \(1\), with finite-sample fluctuations). Earlier fixed-angle runs using \(800\) repetitions at \(S=30\) gave \(\mathrm{SNR}^2=2.16,10.9,53.0,195.9\) for \(M=1,5,25,100\), also consistent with \(\Theta(MS)\). All numbers are reproducible from the supplemental scripts; no hardware data are included.
+
+The protocol for a two-qubit hardware test is as follows. Prepare \(|++\rangle\); for \(p=1\) or \(2\), apply per layer \(P(\gamma)=e^{-i\gamma Z_1Z_2}\) and \(M(\beta)=e^{-i\beta(X_1+X_2)}\), and measure \(Z_1Z_2\) in the computational basis. For random \(\beta\), use five values of \(\gamma\) separated by \(2\pi/5\) and six shots each (total \(30\) shots per gradient point), compute the DFT derivative, and repeat for \(100\) random \(\beta\); this uses \(3000\) shots on two qubits. Repeating with \(M=3\) edges (\(6\) qubits) tests the predicted \(M\)-gain and the \(1/M\) threshold. Comparing the measured variance with Eqs.~\eqref{eq:dftthr} and~\eqref{eq:readout} provides a direct, falsifiable test.
+
+\section{Scope and limitations}
+
+The gain requires independent tensor factors driven by aligned angles. It does not apply to connected hard instances such as two-dimensional torus QAOA, where light-cone and spacetime treewidth grow with depth and where a simple symmetry-quotient counting bound \(\dim\mathcal H^\Gamma\ge2^N/|\Gamma|\) already rules out automorphism-based compression. The matching graph is \(D=1\), disconnected, and has trivial MaxCut; the result should be read as a sharp measurement-budget statement, not as an optimization or barren-plateau solution. The positive-measure statement is angle-averaged; pointwise SNR fluctuates, and the worst-case Popoviciu bound loses the \(M\)-gain. Finally, the simple noise law applies to readout and \(p=1\) depolarizing noise; general \(p\) noise requires calibration.
+
+\section{Conclusion}
+
+For decomposable QAOA instances, more copies make a fixed-shot gradient \emph{easier} to estimate: \(\mathrm{SNR}^2=\Theta(MS)\) and \(S_{\rm thr}\propto1/M\). The matching graph provides an exactly solvable all-depth anchor where this law is explicit, including a binomial tight variance bound, optimal degree-2 estimators, and a two-qubit experimental protocol. We hope this counter-direction encourages a more careful separation between structural gradient smallness and shot-limited distinguishability, while keeping the scope of the result honest.
+
+\begin{acknowledgments}
+Draft manuscript; code and data are available in the project repository (supplemental files). No hardware experiment was executed for this draft.
+\end{acknowledgments}
+
+\begin{thebibliography}{9}
+\bibitem{ref-review} M. Cerezo \emph{et al.}, ``Variational quantum algorithms,'' Nat. Rev. Phys. \textbf{3}, 625 (2021).
+\bibitem{ref-2507} arXiv:2507.22054 (finite-shot concentration in variational quantum algorithms).
+\bibitem{ref-2608} arXiv:2608.04252, ``Dynamical Lie Algebras Cannot Describe Shallow QAOA: Cragged Terrains, Barren Plateaus, and Empirical Hardness Models.''
+\bibitem{ref-2402} arXiv:2402.10188 (low-depth QAOA local minima).
+\bibitem{ref-dla} J. Allcock, M. Santha, P. Yuan, and S. Zhang, ``On the dynamical Lie algebras of quantum approximate optimization algorithms,'' Quantum \textbf{10}, 2119 (2026), arXiv:2407.12587.
+\bibitem{ref-2012} arXiv:2012.04713, ``Classical symmetries and the Quantum Approximate Optimization Algorithm.''
+\bibitem{ref-2206} arXiv:2206.06400 (one-dimensional free-fermion QAOA at arbitrary depth).
+\end{thebibliography}
+
+\end{document}

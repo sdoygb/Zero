@@ -91,6 +91,19 @@ TIER_WEIGHT = {"篇": 1.25, "文档": 1.0, "暂存": 0.85, "旧稿": 0.6}
 # 显示口径：与 zretrieval 的档位一致（内部键不变，只改展示）
 TIER_LABEL = {"篇": "正式", "文档": "文档", "暂存": "暂存", "旧稿": "旧稿"}
 
+# 第一阶段池 = 正式篇＋文档，另加用户声明的主文章区 `_staging/推导`。
+# 其余暂存仍只在第一阶段 0 命中时降级或 `--staging` 强制时参与，
+# 避免 4000+ 篇暂存（第三方项目/归档外工作稿）在词法上糊住正式篇。
+ACTIVE_STAGING_PREFIX = "_staging/推导/"
+
+
+def first_stage_pool(all_docs=None):
+    """第一阶段检索池：篇＋文档＋`_staging/推导`（后者仍按暂存档低权重）。"""
+    all_docs = docs() if all_docs is None else all_docs
+    return [d for d in all_docs
+            if d["tier"] in ("篇", "文档")
+            or (d["tier"] == "暂存" and d.get("rel", "").startswith(ACTIVE_STAGING_PREFIX))]
+
 # 判定型标记词：只用来找"既有判定"，不算对象名，也不触发必读（否则「导出」命中 50 篇标题）
 MARKER = {"导出", "定理", "构造", "已证", "判定", "开放", "具名输入", "存在",
           "不能", "不可能", "排除", "缺", "没有", "证明", "定义"}
@@ -274,8 +287,8 @@ def expand(terms, groups=None):
 def rank(terms, expanded, pool=None):
     """对 pool（默认全语料）打分。
 
-    两阶段检索用：先对「正式篇＋文档」打分（~600 篇），0 命中再对全库降级，
-    这样常见查询不必扫 3800 篇暂存。
+    两阶段检索用：先对「正式篇＋文档＋`_staging/推导`」打分，0 命中再对全库降级，
+    这样常见查询不必扫 4000+ 篇其它暂存，又能让主文章区的推导稿与正式篇同场排序。
     """
     pool = docs() if pool is None else pool
     n = len(pool)
@@ -417,10 +430,11 @@ def cmd_search(a):
         print("用法：zfind.py search \"词1 词2\" --family obj")
         return 2
     expanded = expand(terms)
-    # 两阶段：先扫「正式篇＋文档」；0 命中才降级扫全库（含 3781 篇暂存）。
-    # 暂存篇在词法上会糊住正式篇（实测 ClimX 稿挤掉 MoB2 标定），也占 97% 的加载量。
+    # 两阶段：先扫「正式篇＋文档＋_staging/推导」；0 命中才降级扫全库（含其余暂存）。
+    # 其它暂存会在词法上糊住正式篇（实测 ClimX 稿挤掉 MoB2 标定），也占 97% 的加载量；
+    # `_staging/推导` 是用户声明的主文章区，按暂存档低权重进第一阶段。
     staged = bool(getattr(a, "staging", False))
-    pool = None if staged else [d for d in docs() if d["tier"] in ("篇", "文档")]
+    pool = None if staged else first_stage_pool()
     rows, df, _ = rank(terms, expanded, pool)
     escalated = False
     if pool is not None and not rows:
@@ -488,11 +502,12 @@ def cmd_search(a):
 
     print(f"━━ 查询族 {a.family}｜词：{' '.join(terms)}")
     print(f"   同义扩展：{'、'.join(x for x in expanded if x not in terms) or '（无）'}")
-    print(f"   可搜 {len(docs())} 篇（正式 {sum(1 for d in docs() if d['tier'] == '篇')}）；本题命中 {len(rows)} 篇")
+    print(f"   可搜 {len(docs())} 篇（正式 {sum(1 for d in docs() if d['tier'] == '篇')}）；"
+          f"第一阶段池 {len(pool) if pool is not None else len(docs())} 篇；本题命中 {len(rows)} 篇")
     if prefixes:
         print(f"   编号族过滤：{'、'.join(prefixes)}（其余前缀不参与排序与必读）")
     if escalated:
-        print("   ⓘ 正式篇＋文档 0 命中，已降级扫全库（含暂存）")
+        print("   ⓘ 正式篇＋文档＋_staging/推导 0 命中，已降级扫全库（含其余暂存）")
     if dead:
         print(f"   ⚠ 库内 0 命中：{'、'.join(dead)}（拼写？该换说法？）")
     if must:
@@ -1161,6 +1176,14 @@ def cmd_selftest(a):
         if not cond:
             fails.append(msg)
 
+    fs_pool = first_stage_pool()
+    fs_rels = {d["rel"] for d in fs_pool}
+    deriv = [d for d in docs() if d["tier"] == "暂存" and d["rel"].startswith(ACTIVE_STAGING_PREFIX)]
+    other_staging = [d for d in docs() if d["tier"] == "暂存" and not d["rel"].startswith(ACTIVE_STAGING_PREFIX)]
+    chk({d["rel"] for d in deriv} <= fs_rels, f"第一阶段池含 _staging/推导（{len(deriv)} 篇）")
+    chk(not (fs_rels & {d["rel"] for d in other_staging}),
+        f"第一阶段池不含其它暂存（{len(other_staging)} 篇留待 0 命中降级／--staging）")
+
     formal = [d for d in docs() if d["tier"] == "篇"]
     # 语料回归项绑定“某个具体库”的内容（哪篇该被命中）。空库／新库上它们必然失败，
     # 但失败不说明工具坏了。故：库太小或篇号不是旧库风格（裸 Z 号）则跳过这些项，
@@ -1336,7 +1359,7 @@ def main():
     s.add_argument("--prefix", default="",
                    help="只保留这些编号族，如 Zb,Zd（合并库后防跨主题挤占必读）")
     s.add_argument("--staging", action="store_true",
-                   help="强制扫全库（含暂存）；默认先扫正式篇＋文档，0 命中才降级")
+                   help="强制扫全库（含暂存）；默认先扫正式篇＋文档＋_staging/推导，0 命中才降级")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_search)
 
